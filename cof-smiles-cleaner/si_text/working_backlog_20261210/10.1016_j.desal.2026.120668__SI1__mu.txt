@@ -1,0 +1,191 @@
+Supporting materials
+Explainable Machine Learning and Pareto Optimization Enable Data-Driven Design of COF-TFN Nanofiltration Membranes for Desalination
+Shengnan Haoa, b, Yulin Gea, b, Zhu Fana, b, Xiaoman Zhangc, Zhanlin Jic, *, Dalei Songc, *, Yingchao Dongd, * 
+a College of Artificial Intelligence, North China University of Science and Technology, Tangshan, 063210, China
+b Hebei Key Laboratory of Industrial Intelligent Perception, Tangshan 063210, China
+c College of Mathematics and Computer Science, Zhejiang A&F University, Hangzhou 311300, China
+d School of Science and Engineering, The Chinese University of Hong Kong, Shenzhen, 518172, China
+* Corresponding author
+Prof. Zhanlin Ji (zhanlin.ji@ncst.edu.cn, Zhejiang Agriculture and Forestry University)
+Prof. Dalei Song (Songdl@eav.top, Zhejiang Agriculture and Forestry University)
+Prof. Yingchao Dong (ycdong@cuhk.edu.cn, The Chinese University of Hong Kong-Shenzhen)
+S1: Data processing and analysis
+S1.1 Dataset Construction
+The dataset adopted in this work was systematically constructed via an exhaustive literature retrieval focusing on covalent organic framework-incorporated thin-film nanocomposite (COF-TFN) nanofiltration membranes intended for desalination. Literature spanning the previous eight years was retrieved from the Web of Science Core Collection with a combined set of search terms: “covalent organic framework” OR “COF”, “thin-film nanocomposite” OR “TFN”, “nanofiltration” OR “NF”, “polyamide membrane”, “interfacial polymerization”, and “desalination”. An initial pool of 56 potentially relevant articles was obtained, followed by rigorous screening against pre-established inclusion criteria. Manuscripts were retained for further analysis only if they fulfilled all four requirements: the reported COF-TFN nanofiltration membranes were designed for desalination or selective salt separation; complete membrane fabrication protocols and comprehensive material characterizations were documented; full operational parameters and quantitative separation performance were provided; all quantitative results were convertible into unified metric units. Exclusion criteria encompassed review papers, duplicate records, articles with incomplete experimental descriptions, and studies containing unstandardizable quantitative data. After multi-stage screening, 10 qualified publications were retained to form the final dataset, which contained 158 independent experimental entries for subsequent machine learning (ML) model training.
+For each eligible reference, four categories of information were manually extracted from the main text and supporting information: membrane microstructural features, fabrication variables, operational parameters, and desalination separation performance. Where quantitative data were only presented in graphical diagrams, the open-source tool WebPlotDigitizer was utilized for precise data digitization. Redundant experimental entries were eliminated by cross-referencing membrane compositions, manufacturing procedures, operational settings, and measured performance metrics, guaranteeing that each distinct experimental trial appeared only once within the curated dataset. Prior to ML model construction, universal standardization was implemented across all extracted variables to enhance data homogeneity. Continuous variables recorded under disparate unit systems were unified into consistent metrics, whereas categorical variables were processed via one-hot encoding for numerical modeling.
+The GitHub repository associated with this study is available at https://github.com/111gyl/COF-TFN-Membrane-Performance-Prediction-and-Multi-Objective-Optimization. The repository currently provides the DOI information of the original references used for data collection.
+S1.2 IterativeImputer Algorithm
+The IterativeImputer algorithm is a multivariate imputation method based on iterative regression modeling, designed to estimate missing values by exploiting the relationships among variables. In this approach, each feature containing missing data is treated as the target variable in turn, while the remaining features are used as predictors [1]. The algorithm iteratively fits regression models to the observed data and updates the missing entries until convergence is achieved. Compared with simple imputation methods, IterativeImputer can better preserve the statistical characteristics and correlations within the dataset, thereby improving the reliability and robustness of subsequent analyses. The missing values were estimated according to the following iterative regression equation:
+Where  denotes the updated imputed value at iteration ,  is the intercept term, and  represent the regression coefficients estimated from the observed data.   correspond to the predictor variables used to estimate the missing observations. Through repeated iterations, the imputed values gradually stabilize and converge to consistent estimates.
+S2: Introduction to machine learning models
+S2.1 Ensemble Models
+Random Forest (RF): RF is an ensemble learning algorithm based on the bagging strategy [2]. It constructs multiple decision trees using randomly sampled subsets of the training data and predictor variables, and the final prediction is obtained by averaging the outputs of all trees. By integrating multiple weak learners, RF can effectively reduce variance, suppress overfitting, and improve model stability and prediction accuracy. The prediction of RF can be expressed as:
+where denotes the final predicted value, represents the total number of decision trees in the forest, and is the prediction result generated by the -th decision tree for input sample . Each tree is trained independently using bootstrap samples, and the averaging operation helps reduce the influence of individual tree errors, thereby enhancing the robustness and generalization capability of the model.
+Extreme Gradient Boosting (XGB): XGB is an advanced boosting algorithm that sequentially constructs weak learners to minimize the residual errors generated by previous iterations [3]. The model incorporates regularization techniques and second-order gradient optimization, enabling improved prediction accuracy, computational efficiency, and resistance to overfitting. The prediction model of XGB is formulated as:
+where is the predicted value for the -th sample, denotes the total number of boosting trees, and represents the prediction generated by the -th regression tree. indicates the functional space containing all regression trees. During training, each newly added tree aims to fit the residuals of the previous ensemble model, gradually improving overall predictive performance.
+Light Gradient Boosting Machine (LGB): LGB is an efficient gradient boosting framework that adopts histogram-based feature discretization and a leaf-wise tree growth strategy [4]. Compared with conventional boosting algorithms, LGB significantly improves training speed and memory efficiency while maintaining strong predictive capability, particularly for large-scale datasets. The prediction function of LGB is given by:
+where denotes the predicted value of the -th sample, represents the number of weak learners, and is the output of the -th decision tree. Each learner iteratively minimizes the loss function by fitting the residuals from the previous stage, thereby enhancing the model’s prediction accuracy.
+CatBoost: CatBoost is a gradient boosting algorithm specifically designed for handling categorical features [5]. It introduces ordered boosting and target statistics encoding methods to effectively reduce prediction bias and overfitting during model training. CatBoost can automatically process categorical variables without requiring extensive preprocessing. The prediction process of CatBoost can be represented as:
+where denotes the ensemble prediction model at iteration , is the prediction result from the previous iteration, is the learning rate controlling the contribution of the new learner, and represents the weak learner added at iteration . Through iterative boosting, the model continuously reduces prediction errors and improves generalization performance.
+S2.2 Non-Ensemble Models
+Support Vector Regression (SVR): SVR is a regression algorithm derived from Support Vector Machines (SVM) [6]. SVR attempts to construct an optimal regression hyperplane by minimizing prediction errors while maximizing the margin between samples and the fitted function. Kernel functions are commonly employed to handle nonlinear relationships in high-dimensional feature spaces. The SVR regression function is expressed as:
+where denotes the predicted output, represents the nonlinear feature mapping function that transforms the input data into a higher-dimensional space, is the weight vector determining the orientation of the regression hyperplane, and is the bias term controlling the offset of the hyperplane. The model aims to achieve optimal regression performance while maintaining maximum margin.
+Least Absolute Shrinkage and Selection Operator (LASSO): LASSO is a linear regression method incorporating L1 regularization [7]. By constraining the absolute values of regression coefficients, LASSO can shrink insignificant coefficients toward zero, thereby simultaneously performing feature selection and regularization. This property improves model interpretability and reduces overfitting. The optimization objective of LASSO is:
+where denotes the observed target value, is the predicted value generated by the regression model, is the regularization parameter controlling the penalty strength, and represents the regression coefficients corresponding to predictor variables. The first term minimizes prediction error, while the second term penalizes large coefficients to simplify the model structure.
+K-Nearest Neighbor (KNN): KNN is a nonparametric learning algorithm based on distance measurements [8]. The prediction for a target sample is determined according to the average response of its nearest neighboring samples in the feature space. KNN does not require an explicit training process and relies heavily on sample similarity. The KNN prediction equation is:
+where denotes the predicted value for sample , is the number of nearest neighboring samples considered in the prediction process, and represents the observed target values of the neighboring samples. The algorithm assumes that samples with similar feature characteristics tend to exhibit similar output responses.
+Multiple Linear Regression (MLR): Multiple Linear Regression (MLR) is a classical statistical learning model used to describe the linear relationship between a dependent variable and multiple independent variables [9]. The model estimates regression coefficients through the least squares method to minimize prediction residuals. The MLR model is formulated as:
+where represents the predicted dependent variable, is the intercept term, and are the regression coefficients associated with predictor variables . Each coefficient reflects the contribution of the corresponding predictor variable to the model output, assuming all other variables remain constant.
+Figure S1-S8 
+Fig S1. Missing value distribution matrix of the experimental dataset. Blue regions indicate existing data, whereas white regions represent missing values.
+Fig S2. Frequency distributions of (a) feed solution types and (b) substrate materials in the dataset.
+Fig S3. Scatter plots of the predicted and experimental water permeance values for seven machine learning models: (a) XGBoost, (b) SVR, (c) RF, (d) LASSO, (e) MLR, (f) KNN, and (g) LGB.
+Fig S4. Scatter plots of the predicted and experimental salt rejection values for seven machine learning models: (a) XGBoost, (b) KNN, (c) LGB, (d) SVR, (e) CatBoost, (f) LASSO, and (g) MLR.
+Fig S5. Permutation test distribution for evaluating the statistical significance of the CatBoost model in predicting water permeance.
+Fig S6. Permutation test distribution for evaluating the statistical significance of the RF model in predicting salt rejection.
+Fig S7. Validation learning curves evaluating sample efficiency and model stability for membrane performance predictions. (a) Water permeance prediction model (CatBoost) and (b) salt rejection prediction model (RF).
+Fig S8. Applicability domain validation for the multi-objective Pareto-optimal solutions.
+Table S1-S12
+Table S1. The specific range of parameters for salt rejection and water permeance prediction of COF-TFN nanofiltration membranes.
+Table S2. Machine learning model prediction results on the train set for water permeance and salt rejection.
+Table S3. Performance evaluation of the surrogate models under a membrane-type grouped train-test split scenario.
+Table S4. Predictive performance and stability evaluation of optimal machine learning models based on 20-fold repeated cross-validation.
+Table S5. Uncertainty quantification of the optimal machine learning models based on 1,000 Bootstrap resampling iterations.
+Table S6. Representative Pareto-optimal solutions for COF-TFN membranes under different feed salt systems.
+Table S7. Representative Pareto-optimal membrane design parameters identified by NSGA-II under different feed salt systems. (The operating conditions were fixed for all cases: substrate = PSF, operating pressure = 4 bar, pH = 7, and feed concentration = 1000 ppm.)
+Table S8. Optimized hyperparameters of different machine learning models used for water permeance prediction of COF-TFN nanofiltration membranes.
+Table S9. Optimized hyperparameters of different machine learning models used for salt rejection prediction of COF-TFN nanofiltration membranes.
+Table S10. Hyperparameter search spaces used for water permeance model optimization.
+Table S11. Hyperparameter search spaces used for salt rejection model optimization.
+Table S12. Parameters used for NSGA-II multi-objective optimization.
+Reference
+[1] D. Jarrett, B.C. Cebere, T. Liu, A. Curth, M. van der Schaar, Hyperimpute: Generalized iterative imputation with automatic model selection, in:  International Conference on Machine Learning, PMLR, 2022, pp. 9916-9937.
+[2] S.J. Rigatti, Random forest, Journal of insurance medicine, 47 (2017) 31-39.
+[3] A.B. Parsa, A. Movahedi, H. Taghipour, S. Derrible, A.K. Mohammadian, Toward safer highways, application of XGBoost and SHAP for real-time accident detection and feature analysis, Accident Analysis Prevention, 136 (2020) 105405.
+[4] J. Gong, Z. Qu, Z. Zhu, H. Xu, Q. Yang, Ensemble models of TCN-LSTM-LightGBM based on ensemble learning methods for short-term electrical load forecasting, Energy, 318 (2025) 134757.
+[5] J.T. Hancock, T.M. Khoshgoftaar, CatBoost for big data: an interdisciplinary review: JT Hancock, TM Khoshgoftaar, Journal of big data, 7 (2020) 94.
+[6] A.S. Khanfar, F.A. Lone, M. Moizuddin, A Comprehensive Survey on Support Vector Machines for Intrusion Detection System, International Journal of Knowledge Based Computer Systems, 10 (2022).
+[7] J.H. Friedman, T. Hastie, R. Tibshirani, Regularization paths for generalized linear models via coordinate descent, Journal of statistical software, 33 (2010) 1-22.
+[8] S. Uddin, I. Haque, H. Lu, M.A. Moni, E. Gide, Comparative performance analysis of K-nearest neighbour (KNN) algorithm and its different variants for disease prediction, Scientific Reports, 12 (2022) 6256.
+[9] D.C. Montgomery, E.A. Peck, G.G. Vining, Introduction to linear regression analysis, John Wiley & Sons, 2021.
+Parameters | Range
+Pore Size (nm) | （0.5-3.2）
+Loading Density(g/cm2) | （0-136.9）
+Active Layer Thickness (nm) | （20-300）
+Surface Roughness (nm) | （5-100.9）
+Water Contact Angle (°) | （19-88.6）
+Zeta Potential (mV) | （-71-29）
+Operating Pressure (bar) | （1-8）
+pH | （3-11）
+Feed Concentration (ppm) | （585-5000）
+Water Permeance (L m-2 h-1 bar-1) | （3.9-116.0）
+Salt Rejection (%) | （7.5-99.3）
+Model | Water permeance | Water permeance | Water permeance | Salt rejection | Salt rejection | Salt rejection
+ | MAE | RMSE | R2 | MAE | RMSE | R2
+RF | 1.9700 | 5.7402 | 0.8536 | 2.8337 | 4.9262 | 0.9787
+XGBoost | 1.4969 | 2.8821 | 0.9631 | 1.6325 | 2.5540 | 0.9943
+LGB | 1.8903 | 5.3119 | 0.8746 | 5.6058 | 8.6139 | 0.9348
+CatBoost | 0.4834 | 0.6844 | 0.9979 | 5.4468 | 7.9792 | 0.9441
+SVR | 1.6349 | 4.6461 | 0.9041 | 6.3077 | 11.2201 | 0.8894
+LASSO | 7.0235 | 10.0538 | 0.5508 | 9.2456 | 13.6648 | 0.8360
+KNN | 5.4850 | 9.0617 | 0.6351 | 24.7094 | 28.0237 | 0.3102
+MLR | 6.5279 | 9.4736 | 0.6012 | 9.3901 | 13.5500 | 0.8387
+ | Water Permeance | Salt Rejection
+Train R2 | 0.9978 | 0.9837
+Train RMSE | 0.7035 | 4.3364
+Train MAE | 0.5103 | 2.5829
+Test R2 | 0.9447 | 0.9268
+Test RMSE | 2.1802 | 8.8363
+Test MAE | 1.8893 | 5.2793
+ | Water Permeance [95%CI] | Salt Rejection [95%CI]
+R2 | 0.87790.0039 [0.8762,0.8796] | 0.86500.0060 [0.8624,0.8676]
+RMSE | 5.08090.0989 [5.0375,5.1242] | 11.83920.4076 [11.6606,12.0179]
+MAE | 2.58220.1002 [2.5383,2.6261] | 7.26290.1863 [7.1813,7.3446]
+Target Variable |  | Bootstrap Mean | 95% CI
+Water Permeance | R2 | 0.9686 | [0.9411,0.9854]
+Water Permeance | RMSE | 2.1111 | [1.5417,2.7891]
+Water Permeance | MAE | 1.6310 | [1.2033,2.1488]
+Salt Rejection | R2 | 0.9569 | [0.8745, 0.9910]
+Salt Rejection | RMSE | 6.4685 | [3.1386,10.9113]
+Salt Rejection | MAE | 3.9446 | [2.3729, 6.3511]
+Feed Salt System | Solution Type | Water Permeance
+(L m-2 h-1 bar-1) | Salt Rejection (%)
+NaCl | Max Water Permeance | 35.47 | 11.9
+ | Max Salt Rejection | 10.18 | 29.7
+ | Knee Point | 32.35 | 27.1
+Na2SO4 | Max Water Permeance | 43.78 | 59.1
+ | Max Salt Rejection | 18.88 | 98.0
+ | Knee Point | 30.63 | 94.4
+MgSO4 | Max Water Permeance | 34.70 | 81.1
+ | Max Salt Rejection | 18.30 | 96.6
+ | Knee Point | 28.54 | 94.3
+MgCl2 | Max Water Permeance | 36.30 | 34.1
+ | Max Salt Rejection | 22.94 | 51.9
+ | Knee Point | 33.34 | 49.7
+Feed Salt System | Solution Type | COF pore size (nm) | COF loading density (g/cm2) | Active layer thickness (nm) | Surface roughness (nm) | Water contact angle () | Zeta potential(mV)
+NaCl | Max Water Permeance | 1.0950 | 39.5420 | 58.7410 | 103.1367 | 33.0274 | -29.8751
+ | Max Salt Rejection | 0.6242 | 2.4172 | 82.1384 | 27.0635 | 50.0841 | -53.5348
+ | Knee Point | 0.9893 | 38.3918 | 34.1092 | 107.0004 | 40.5527 | -53.3903
+Na2SO4 | Max Water Permeance | 1.1697 | 44.0494 | 61.2288 | 109.9360 | 33.2977 | -34.3429
+ | Max Salt Rejection | 3.2086 | 7.0804 | 42.1482 | 29.5907 | 27.0164 | -39.7599
+ | Knee Point | 1.0725 | 42.2138 | 56.6630 | 86.5831 | 34.05341 | -17.8316
+MgSO4 | Max Water Permeance | 1.2146 | 19.7941 | 58.3806 | 103.1509 | 33.3753 | -34.1625
+ | Max Salt Rejection | 2.5861 | 16.8870 | 28.8543 | 32.6720 | 49.0711 | -45.8505
+ | Knee Point | 1.0347 | 17.7672 | 53.1630 | 75.5822 | 33.9841 | -18.0372
+MgCl2 | Max Water Permeance | 1.1809 | 19.5352 | 58.3253 | 106.5064 | 34.1074 | -30.1206
+ | Max Salt Rejection | 3.0022 | 18.2110 | 28.7922 | 81.6859 | 30.4965 | -51.4320
+ | Knee Point | 1.1229 | 19.8182 | 28.7718 | 102.4746 | 34.3856 | -51.1727
+Model | Optimized Hyperparameters
+RF | n_estimators=700, max_depth=7, min_samples_leaf=2, min_samples_split=4, max_features=0.9235, max_samples=0.9177, random_state=42
+RF | n_estimators=700, max_depth=7, min_samples_leaf=2, min_samples_split=4, max_features=0.9235, max_samples=0.9177, random_state=42
+XGBoost | n_estimators=200, max_depth=3, learning_rate=0.0779, min_child_weight=3, subsample=0.8796, colsample_bytree=0.8309, reg_alpha=0.2643, reg_lambda=3.7678, gamma=1.3630, random_state=42
+XGBoost | n_estimators=200, max_depth=3, learning_rate=0.0779, min_child_weight=3, subsample=0.8796, colsample_bytree=0.8309, reg_alpha=0.2643, reg_lambda=3.7678, gamma=1.3630, random_state=42
+LGB | n_estimators=400, max_depth=5, num_leaves=14, learning_rate=0.04439,  min_child_samples=12, subsample=0.8350, colsample_bytree=0.8224, reg_alpha=0.0322, reg_lambda=3.1158, random_state=42
+LGB | n_estimators=400, max_depth=5, num_leaves=14, learning_rate=0.04439,  min_child_samples=12, subsample=0.8350, colsample_bytree=0.8224, reg_alpha=0.0322, reg_lambda=3.1158, random_state=42
+CatBoost | iterations=500, depth=4, learning_rate=0.0794, l2_leaf_reg=3.0358， random_strength=3.2509, bagging_temperature=2.2763, rsm=0.7214, random_state=42
+SVR | C=49.5969, epsilon=0.2775, random_state=42
+LASSO | alpha=0.5506, random_state=42
+KNN | n_neighbors=10, random_state=42
+MLR | fit_intercept=True, random_state=42
+Model | Optimized Hyperparameters
+RF | n_estimators=282, max_depth=7, min_samples_leaf=2, min_samples_split=5, max_features=0.7000,  random_state=42
+RF | n_estimators=282, max_depth=7, min_samples_leaf=2, min_samples_split=5, max_features=0.7000,  random_state=42
+XGBoost | n_estimators=850, max_depth=3, learning_rate=0.0714, min_child_weight=3, subsample=0.8439, colsample_bytree=0.8273, reg_alpha=0.0502, reg_lambda=3.6450, gamma=2.5324, random_state=42
+XGBoost | n_estimators=850, max_depth=3, learning_rate=0.0714, min_child_weight=3, subsample=0.8439, colsample_bytree=0.8273, reg_alpha=0.0502, reg_lambda=3.6450, gamma=2.5324, random_state=42
+LGB | n_estimators=450, max_depth=4, num_leaves=11, learning_rate=0.0566,  min_child_samples=13, subsample=0.7100, colsample_bytree=0.9963, reg_alpha=1.0490, reg_lambda=3.0400, random_state=42
+LGB | n_estimators=450, max_depth=4, num_leaves=11, learning_rate=0.0566,  min_child_samples=13, subsample=0.7100, colsample_bytree=0.9963, reg_alpha=1.0490, reg_lambda=3.0400, random_state=42
+CatBoost | iterations=250, depth=4, learning_rate=0.0697, l2_leaf_reg=10.1418， random_strength=3.1672, bagging_temperature=2.8997, rsm=0.7205, random_state=42
+SVR | C=49.4794, epsilon=0.4089, random_state=42
+LASSO | alpha=0.1647, random_state=42
+KNN | n_neighbors=10, random_state=42
+MLR | fit_intercept=True, random_state=42
+Model | Search range or setting
+RF | n_estimators:400-800, step = 50, max_depth:3-8, min_samples_split:4-16, min_samples_leaf:2-8, max_features:0.5-1.0, max_samples:0.7-1.0, random_state=42
+RF | n_estimators:400-800, step = 50, max_depth:3-8, min_samples_split:4-16, min_samples_leaf:2-8, max_features:0.5-1.0, max_samples:0.7-1.0, random_state=42
+XGBoost | n_estimators:100-300, step = 50, step = 50, max_depth:2-4, learning_rate:0.015-0.08, min_child_weight:3-15, subsample:0.7-1.0, colsample_bytree:0.7-1.0, reg_alpha:0.01-5.0, reg_lambda:2.0-30.0, gamma:0.0-3.0, random_state=42
+XGBoost | n_estimators:100-300, step = 50, step = 50, max_depth:2-4, learning_rate:0.015-0.08, min_child_weight:3-15, subsample:0.7-1.0, colsample_bytree:0.7-1.0, reg_alpha:0.01-5.0, reg_lambda:2.0-30.0, gamma:0.0-3.0, random_state=42
+LGB | n_estimators:400-800, step = 50, max_depth:2-5, num_leaves:2 to min (2^max_depth - 1, 20), learning_rate:0.015-0.08, min_child_samples:12-30, subsample:0.7-1.0, colsample_bytree:0.7-1.0, reg_alpha:0.01-5.0, reg_lambda:2.0-30.0, random_state=42
+LGB | n_estimators:400-800, step = 50, max_depth:2-5, num_leaves:2 to min (2^max_depth - 1, 20), learning_rate:0.015-0.08, min_child_samples:12-30, subsample:0.7-1.0, colsample_bytree:0.7-1.0, reg_alpha:0.01-5.0, reg_lambda:2.0-30.0, random_state=42
+CatBoost | iterations:200-500, step = 50, depth:2-5, learning_rate:0.015-0.08, l2_leaf_reg:3.0-50.0, random_strength:0.5-8.0, bagging_temperature:0.0-3.0, rsm:0.7-1.0, random_state=42
+SVR | C:0.1-50.0, epsilon:0.01-0.5, kernel:RBF, fixed, random_state=42
+LASSO | alpha=0.01-5.0, max_iter:5000, random_state=42
+KNN | n_neighbors=10-40, random_state=42
+MLR | fit_intercept=True, random_state=42
+Model | Search range or setting
+RF | n_estimators:200-600, step = 50, max_depth:2-8, min_samples_split:2-10, min_samples_leaf:2-18, max_features:0.5-1.0, random_state=42
+RF | n_estimators:200-600, step = 50, max_depth:2-8, min_samples_split:2-10, min_samples_leaf:2-18, max_features:0.5-1.0, random_state=42
+XGBoost | n_estimators:400-1000, step = 50, max_depth:2-4, learning_rate:0.015-0.08, min_child_weight:3-15, subsample:0.7-1.0, colsample_bytree:0.7-1.0, reg_alpha:0.01-5.0, reg_lambda:2.0-30.0, gamma:0.0-3.0, random_state=42
+XGBoost | n_estimators:400-1000, step = 50, max_depth:2-4, learning_rate:0.015-0.08, min_child_weight:3-15, subsample:0.7-1.0, colsample_bytree:0.7-1.0, reg_alpha:0.01-5.0, reg_lambda:2.0-30.0, gamma:0.0-3.0, random_state=42
+LGB | n_estimators:400-800, step = 50, max_depth:2-5, num_leaves:2 to min (2^max_depth - 1, 20), learning_rate:0.015-0.08, min_child_samples:12-30, subsample:0.7-1.0, colsample_bytree:0.7-1.0, reg_alpha:0.01-5.0, reg_lambda:2.0-30.0, random_state=42
+LGB | n_estimators:400-800, step = 50, max_depth:2-5, num_leaves:2 to min (2^max_depth - 1, 20), learning_rate:0.015-0.08, min_child_samples:12-30, subsample:0.7-1.0, colsample_bytree:0.7-1.0, reg_alpha:0.01-5.0, reg_lambda:2.0-30.0, random_state=42
+CatBoost | iterations:1000-250, step = 50, depth:1-5, learning_rate:0.015-0.07, l2_leaf_reg:10.0-50.0, random_strength:0.5-8.0, bagging_temperature:0.0-3.0, rsm:0.7-1.0, random_state=42
+SVR | C:0.1-50.0, epsilon:0.01-0.5, kernel:RBF, fixed, random_state=42
+LASSO | alpha=0.01-5.0, max_iter:5000, random_state=42
+KNN | n_neighbors=10-40, random_state=42
+MLR | fit_intercept=True, random_state=42
+Category | Parameter | Value
+Population | Population size | 100
+Initialization | Sampling method | FloatRandomSampling
+Evolution | Number of generations | 150
+Termination | Criterion | Maximum number of generations (n_gen = 150)
+Reproducibility | Random seed | 42
