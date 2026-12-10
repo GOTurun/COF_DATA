@@ -1,0 +1,29 @@
+V3.3: 三角色审计 + 人工审核覆盖层 + SMILES 根因修复
+
+审计(12 抽样 + 2 试点, verification_traces/):
+- 8 MATCH / 2 PARTIAL / 2 MISMATCH + 2 试点 MISMATCH
+- 发现 EPMC 摘要级命中 ≠ 首次报道(应用/综述文也提及材料名)
+
+人工审核覆盖层(reviewed_doi_overrides.json, 按 cof_name+配体名集合匹配):
+- verified: COF-808→10.1002/anie.201909020, TPB-TP-COF (1)→10.1021/jacs.6b08377
+- rejected: TAPT-COF×2, g-C3N4@COF, COF-SO3H×2, COFilm(错误 DOI 显式清空)
+- unresolved: TP-Por CON, TPB-TP-COF×2(待正文级反查真实来源)
+
+记录修复(record_repairs.json):
+- TAPT-COF 配体 SMILES: 4-aminophenyl 自由基片段 → 正确 TAPT
+- COF-808 L-3C 四醛 SMILES: 按 SI 合成路线重建(C46H30O4, 4 CHO)
+- COF-808 溶剂字段去重(乙酸只留催化剂)
+- 用量小数点疑点(DPP2/TAPT)标记 pending 待 SI 确认
+
+管道改动:
+- resolve_dois.py: 摘要命中不再标为首报;verified 共识 DOI 以 source=manual
+  写入 doi_map, 不被自动重评分覆盖
+- regrade_cache.py: 跳过 manual/verified 条目
+- apply_dois.py: 按记录级覆盖层应用(verified/rejected/unresolved)+
+  字段修复;输出 paper_status/paper_review_id/paper_evidence
+- smiles_dict.py: clean_query 不再把括号取代基(4-aminophenyl 等)当作
+  完整分子查询(SMILES [C] 自由基污染根因);新增 is_valid_complete_smiles()
+  质量门(RDKit 可用时加严)
+- add_smiles.py: 字典/缓存/PubChem/OPSIN 四层查询均过质量门
+
+另含 undownloaded_papers.md(110 篇无法下载论文清单, 含 Crossref 补齐期刊)

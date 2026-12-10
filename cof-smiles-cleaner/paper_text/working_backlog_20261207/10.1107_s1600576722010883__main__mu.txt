@@ -1,0 +1,1312 @@
+research papers
+116
+https://doi.org/10.1107/S1600576722010883
+J. Appl. Cryst. (2023). 56, 116–127
+Received 9 June 2022
+Accepted 13 November 2022
+Edited by S. Boutet, SLAC National Accelerator
+Laboratory, Menlo Park, USA
+Keywords: quantum crystallography; aspherical
+atom refinement; transferable aspherical atom
+model; TAAM; MATTS; Hirshfeld atom
+refinement; HAR; NoSpherA2; disorder;
+structure refinement.
+Supporting information: this article has
+supporting information at journals.iucr.org/j
+Aspherical atom refinements on X-ray data of
+diverse structures including disordered and
+covalent organic framework systems: a time–
+accuracy trade-off
+Kunal Kumar Jha,a Florian Kleemiss,b Michał Leszek Chodkiewicza and
+Paulina Maria Dominiaka*
+aBiological and Chemical Research Centre, Department of Chemistry, University of Warsaw, ul. Z.wirki i Wigury 101,
+Warsaw, 02-089, Poland, and bFakulta¨t fu¨r Chemie und Pharmazie, Universita¨t Regensburg, Universita¨tstrasse 31,
+Regensburg, Bayern 93053, Germany. *Correspondence e-mail: pdomin@chem.uw.edu.pl
+Aspherical atom reﬁnement is the key to achieving accurate structure models,
+displacement parameters, hydrogen-bond lengths and analysis of weak
+interactions, amongst other examples. There are various quantum crystal-
+lographic methods to perform aspherical atom reﬁnement, including Hirshfeld
+atom reﬁnement (HAR) and transferable aspherical atom model (TAAM)
+reﬁnement. Both HAR and TAAM have their limitations and advantages, the
+former being more accurate and the latter being faster. With the advent of non-
+spherical atoms in Olex2 (NoSpherA2), it is now possible to overcome some
+limitations, like treating disorder, twinning and network structures, in aspherical
+reﬁnements using HAR, TAAM or both together. TAAM reﬁnement in
+NoSpherA2 showed signiﬁcant improvement in reﬁnement statistics compared
+with independent atom model (IAM) reﬁnements on a diverse set of X-ray
+diffraction data. The sensitivity of TAAM towards poor data quality and
+disorder was observed in terms of higher reﬁnement statistics for such
+structures. A comparison of IAM with TAAM and HAR in NoSpherA2
+indicated that the time taken by TAAM reﬁnements was of the same order of
+magnitude as that taken by IAM, while in HAR the time taken using a minimal
+basis set was 50 times higher than for IAM and rapidly increased with increasing
+size of the basis sets used. The displacement parameters for hydrogen and non-
+hydrogen atoms were very similar in both HAR and TAAM reﬁnements. The
+hydrogen-bond lengths were slightly closer to neutron reference values in the
+case of HAR with higher basis sets than in TAAM. To beneﬁt from the
+advantages of each method, a new hybrid reﬁnement approach has been
+introduced, allowing a combination of IAM, HAR and TAAM in one structure
+reﬁnement. Reﬁnement of coordination complexes involving metal–organic
+compounds and network structures such as covalent organic frameworks and
+metal–organic frameworks is now possible in a hybrid mode such as IAM–
+TAAM or HAR–TAAM, where the metal atoms are treated via either the IAM
+or HAR method and the organic part via TAAM, thus reducing the
+computational costs without compromising the accuracy. Formal charges on
+the metal and ligand can also be introduced in hybrid-mode reﬁnement.
+1. Introduction
+The recent advances in quantum crystallography have facili-
+tated a shift from the common but approximate independent
+atom model (IAM) used in structure determination to a more
+appropriate aspherical atom model (Jelsch et al., 2005; Dittrich
+et al., 2006, 2008; Wandtke et al., 2017; Woin´ska et al., 2016;
+Jayatilaka & Dittrich, 2008; Malaspina et al., 2019; Volkov et
+al., 2007; Hoser et al., 2009; Malinska & Dauter, 2016; Kumar
+ISSN 1600-5767
+Published under a CC BY 4.0 licence
+
+et al., 2014; Jha et al., 2020; Lu¨bben et al., 2019; Bergmann et
+al., 2020; Sanjuan-Szklarz et al., 2020). With IAM, which is
+based on scattering factors precomputed for isolated, spheri-
+cally averaged, non-interacting atoms or ions, the structural
+information is limited to nucleus position only (Coppens,
+1997). This model has been adopted for years due to its
+simplicity and the resulting convenience of use and quick
+output. However, there are many shortfalls associated with
+IAM, such as a loss of information about bonding between the
+atoms or lone pairs, incorrect positioning of light atoms like
+hydrogen etc., leading to physically meaningless properties
+(Stalke, 2012).
+Asphericity was experimentally observed by X-ray diffrac-
+tion from the very beginning (Bragg, 1920; Franklin, 1950).
+Asphericity in atoms arises from the fact that atoms are
+bonded covalently or non-covalently and the electrons are
+shared, pulled/pushed towards each other, depending on the
+electronegativity of the interacting atoms. The impact of such
+events can only be revealed when the atoms are reﬁned
+aspherically (Stewart et al., 1965; Coppens, 1968, 1997; Hansen
+& Coppens, 1978; Ewald & Ho¨nl, 1936; McWeeny, 1951;
+Dawson, 1967; Stewart, 1969, 1976; Hirshfeld, 1971). Asphe-
+rical reﬁnements lead to more accurate and precise informa-
+tion on chemical bonding, non-covalent interactions, lone
+pairs, partial charges, hydrogen-atom positions etc. (Munshi &
+Guru Row, 2005; Dittrich et al., 2017; Hoser et al., 2009; Stalke,
+2012). However, a lot of experimental or computational effort
+is required to get such information with high accuracy.
+The asphericity can be modelled using experimental high-
+resolution data (with the minumum interplanar spacing d <
+0.5 A˚ ) by reﬁning core and valence electron populations and
+expansion–contraction
+parameters
+via
+the
+Hansen
+and
+Coppens multipole model of electron charge density (Hansen
+& Coppens, 1978). However, such aspherical models require
+many additional parameters to be reﬁned and hence highly
+accurate, redundant and high-resolution data sets are neces-
+sary. As well as the long data collection time, experimental
+data sets are often still of insufﬁcient quality for full charge-
+density reﬁnements. Parametrization of aspherical models
+from experimental data is a very time-consuming and tedious
+process. Moreover, there are cases of disorder that are almost
+impossible to model on the basis of charge-density reﬁne-
+ments using experimental data.
+The computational efforts have been focused on achieving
+highly accurate aspherical models and at the same time on
+reducing the computational cost. Hirshfeld atom reﬁnement
+(HAR) (Hirshfeld, 1977; Jayatilaka & Dittrich, 2008; Capelli et
+al., 2014) achieves high accuracy and precision but requires
+the calculation of wavefunctions, which takes signiﬁcantly
+longer than IAM. HAR combined with extremely localized
+molecular orbitals (ELMOs) (Meyer et al., 2016), together
+called HAR–ELMO (Malaspina et al., 2019), reduces the
+computational time. HAR–ELMO is based on the transfer-
+ability of ELMOs; however, its use is restricted by the limited
+availability of precomputed molecular orbitals.
+A convenient and computationally cheaper approach was
+developed in which a transferable aspherical atom model
+(TAAM) was used for the reﬁnement (Pichon-Pesme et al.,
+1995; Volkov et al., 2004; Dominiak et al., 2007; Zarychta et al.,
+2007; Dittrich et al., 2013). TAAM uses sets of multipole
+parameters taken from a databank. Atoms with similar
+chemical environments and hybridization have similar multi-
+pole parameters, and this information can be stored in a
+databank for parametrization of similar atoms present in a
+new structure. The three most popular databanks available are
+ELMAM2, Invariom and UBDB, the later superseded by
+MATTS (Domagała et al., 2012; Dittrich et al., 2006, 2013;
+Dominiak et al., 2007; Jarzembska et al., 2012; Kumar et al.,
+2019; Jha et al., 2022). The advantage of using such a databank
+transfer approach is that the time taken in the reﬁnement is
+comparable to that of using IAM. TAAM reﬁnements have
+been applied to both X-ray and electron diffraction (ED) data,
+largely improving the physical representation and reﬁnement
+statistics of the crystal structures (Ba˛k et al., 2011; Jha et al.,
+2020; Gruza et al., 2020). With non-spherical atoms in Olex2
+(NoSpherA2) (Kleemiss et al., 2021), it is now possible to fully
+integrate TAAM with NoSpherA2 and perform the reﬁnement
+on X-ray and ED data of even disordered structures in a short
+period of time, which was not otherwise possible in an auto-
+matic way with any databank transfer approach. Within
+NoSpherA2, TAAM can also be used for hybrid reﬁnement
+together with IAM and HAR. Hybrid reﬁnement of a protein
+structure bound with inhibitor was shown earlier by Guillot et
+al. (2008), where the inhibitor part was reﬁned using IAM and
+the protein part was reﬁned aspherically using TAAM. The
+idea of a hybrid reﬁnement using IAM for the metal and an
+aspherical model for the organic ligand in a coordination
+compound was presented by Dittrich et al. (2015) and
+Wandtke et al. (2017) to resolve the ambiguity of the type of
+the central metal atom in deposited structures. This can
+further be utilized for more diverse structures such as metal–
+organic frameworks (MOFs) or multi-component structures
+using an IAM/HAR/TAAM hybrid approach.
+In this paper we highlight the possibility of TAAM reﬁne-
+ment for organic molecules, co-crystals, and disordered,
+twinned, network and polymeric structures such as covalent
+organic frameworks (COFs) etc. using NoSpherA2. TAAM
+reﬁnement was performed using the MATTS2021 databank
+(Jha et al., 2022), which was built upon the restructuring and
+extension of UBDB2018 (Kumar et al., 2019). TAAM reﬁne-
+ment is comparatively quicker; however, HAR gives slightly
+better reﬁnement statistics and hydrogen-bond distances, as
+discussed in an earlier report (Jha et al., 2020). Here we have
+used the density functional theory approach with a series of
+basis sets and the same functional to compute the scattering
+factors for HAR and compared the reﬁnement statistics as
+well as the time taken in each calculation with the TAAM
+reﬁnement in NoSpherA2 on selected model molecules. This
+comparison aims to highlight the use of an aspherical model
+even on structures with poor data quality and moderate
+resolution for achieving a better structural model. Finally, we
+introduce a hybrid IAM/TAAM/HAR reﬁnement, where
+various chemical moieties including MOFs can be para-
+metrized using different scattering models to speed up the
+research papers
+J. Appl. Cryst. (2023). 56, 116–127
+Kunal Kumar Jha et al.
+ Aspherical atom refinements of diverse structures
+117
+
+procedure or to overcome the lack of proper parametrization
+in TAAM or HAR.
+2. Methodology
+2.1. Implementation
+The DiSCaMB library, capable of calculating scattering
+factors for the Hansen–Coppens multipole model (Chodkie-
+wicz et al., 2018), was extended to support TAAM by adding
+the capability to recognize atom types and handle TAAM
+parameters from the MATTS2021 pseudoatom databank. The
+details of the atom-typing algorithm implementation and new
+databank format MATTS2021 have been published elsewhere
+(Jha et al., 2022). The DiSCaMB library was further integrated
+into NoSpherA2.
+For this study, we have used NoSpherA2 in Olex2-1.5
+(Dolomanov et al., 2009) for the reﬁnements. It incorporates
+the TAAM scattering factors available in the DiSCaMB
+library into the olex2.reﬁne module and permits the use of
+these aspherical atomic form factors via a text ﬁle in the .tsc
+ﬁle format (Kleemiss et al., 2021). The aspherical atomic form
+factors in the .tsc ﬁle are used during the least-squares
+reﬁnement against experimental intensities in an iterative
+cycle until convergence is achieved. The DiSCaMB compo-
+nent necessary to run TAAM reﬁnements under NoSpherA2
+can be downloaded from http://4xeden.uw.edu.pl/.
+2.2. Crystal structures used for the TAAM refinement
+A diverse set of already published crystal structures was
+chosen for this study, which included small organic molecules,
+co-crystals, multi-component systems, disordered structures,
+COFs and twinned structures (Fig. 1). Structure 1 [molecular
+formula (MF) = C8H8N2] is a simple organic system and
+contains half a molecule in the asymmetric unit (Michaels et
+al., 2017). Structure 2 (MF = C12H15N7O2) is a co-crystal
+(Jarzembska et al., 2013). In cases 1 and 2 the reported data set
+contained only merged reﬂections. Structures 3–6 are two-
+component systems (Bhowal et al., 2021) having MFs
+C31H26N6O5 (3), C44H25N11 (4), C23H23N5O4 (5) and C26H22N6
+(6). In these cases, data collected at two different temperatures
+(100 and 300 K) were also considered to highlight the effect of
+temperature on the reﬁnement statistics. Structure 6 has half a
+molecule of both components in the asymmetric unit. Struc-
+ture 7 (MF = C19H23N3O3) shows disorder in a terminal alkyl
+chain; the disorder was not modelled in the reported structure
+(Yi-Hua et al., 2019). Structures 8 and 9 are COF systems with
+masked solvent disorder (Ma et al., 2018); in the case of 9 there
+is also disorder in the ring. Structure 10 (MF = C77H93N3O6) is
+a hydrogen-bonded liquid crystal based on resveratrol having
+two different components in a 3:1 ratio in the asymmetric unit
+(Blanke et al., 2020). Structure 11 (MF = C20H26N2O8S2) is
+twinned and contains two molecules in the asymmetric unit
+(Shaﬁq et al., 2009). Structure 12 (MF = C6H10NNaO3) is a
+network alkali metal coordination complex with organic
+molecules (Clegg & Tooke, 2013). The coordinated metal–
+organic complex structure 12 represents an ideal case for
+hybrid IAM/HAR/TAAM reﬁnement.
+2.3. Refinement process using IAM
+The initial geometries taken from the published structures
+were re-reﬁned using the default IAM framework (Wilson &
+Geist, 1993) with olex2.reﬁne in Olex2-1.5 (Dolomanov et al.,
+2009) without making any changes in resolution limit or
+diffraction data. Hydrogen atoms were reﬁned with isotropic
+displacement parameters freely without any restraints or
+constraints. The most commonly used spherical density model
+for bonded hydrogen in the IAM approach recommended by
+Stewart et al. (1965) was used for hydrogen-atom reﬁnement.
+The published results from SHELXL (Sheldrick, 2015) IAM
+reﬁnement were used for comparison.
+2.4. Refinement process using TAAM in NoSpherA2
+The structures obtained from IAM were further reﬁned
+with olex2.reﬁne using the TAAM approach and MATTS
+databank (Jha et al., 2022). The DiSCaMB library (Chodkie-
+wicz et al., 2018) integrated into NoSpherA2 (Kleemiss et al.,
+2021) was used for the transfer of aspherical atomic form
+factors into the .tsc ﬁle format (Kleemiss et al., 2021).
+Hydrogen atoms were reﬁned with isotropic displacement
+parameters freely without any restraints or constraints. The
+maximum number of iterative cycles was set to ten in
+NoSpherA2 for the TAAM reﬁnement; however, convergence
+was usually achieved after four to ﬁve cycles.
+2.5. Refinement process using HAR in NoSpherA2
+The structures obtained from IAM were also reﬁned with
+olex2.reﬁne using HAR in NoSpherA2. ORCA version 4.2.1
+was used for wavefunction calculation (Neese, 2012). HAR in
+NoSpherA2 was performed using the B3LYP functional (Lee
+et al., 1988) and various basis sets. Hydrogen atoms were
+reﬁned with isotropic displacement parameters freely without
+any restraints or constraints. The integration accuracy, self-
+consistent ﬁeld (SCF) threshold and SCF strategy (conver-
+gence) were set to normal. Ten iterative cycles were set in the
+NoSpherA2 setting. The calculations were performed on a
+laptop computer with a single-node 64-bit Intel i7 processor
+with four cores running at 2.60 GHz and 16 GB RAM.
+2.6. Refinement process using hybrid-mode IAM–TAAM and
+HAR–TAAM in NoSpherA2
+Hybrid-mode reﬁnements were performed in two ways. In
+the ﬁrst case, IAM–TAAM hybrid reﬁnement was used for the
+coordinated metal–organic complex, where the metal atoms
+were reﬁned spherically using IAM and organic parts were
+treated aspherically using TAAM. In the second case of hybrid
+HAR–TAAM reﬁnement, the metal atoms were treated using
+HAR and organic molecules were treated using TAAM. The
+metal and organic parts were parametrized either with formal
+charge assigned to them or as neutral moieties. A level of
+theory of B3LYP/6-31G(d,p) was used for HAR in hybrid
+reﬁnement. The hybrid reﬁnements were performed like the
+disorder case, where separate .tsc ﬁles were generated for
+each part and combined before the ﬁnal reﬁnement. Other
+research papers
+118
+Kunal Kumar Jha et al.
+ Aspherical atom refinements of diverse structures
+J. Appl. Cryst. (2023). 56, 116–127
+
+research papers
+J. Appl. Cryst. (2023). 56, 116–127
+Kunal Kumar Jha et al.
+ Aspherical atom refinements of diverse structures
+119
+Figure 1
+Visualization of structures used for spherical and aspherical reﬁnement in this study. Atom labels are shown on the structures; the same atom labels
+indicate the symmetry-generated atoms. In COF structures 8 and 9, only the atoms in the asymmetric unit are labelled for clarity. In structure 10, out of
+the three identical molecules in the asymmetric unit, atoms of only one molecule are shown labelled.
+
+reﬁnement settings for HAR are described in the previous
+section. More details can be found in the supporting infor-
+mation.
+3. Results
+3.1. Comparison of IAM refinements obtained from SHELXL
+as originally reported and from olex2.refine used in this study
+The reported structures (Fig. 1) were originally reﬁned with
+SHELXL (Sheldrick, 2015). In this paper, we have used
+olex2.reﬁne (Dolomanov et al., 2009) for the IAM reﬁnement.
+The initial models obtained from IAM using olex2.reﬁne were
+used as a basis for further reﬁnements using TAAM or HAR.
+Although both SHELXL and olex2.reﬁne are based on least-
+squares reﬁnements and the same IAM scattering model,
+there are subtle differences in how the reliability factors (R1)
+and residual densities are calculated by these two programs.
+While these differences were not so apparent for good-quality
+data when reﬁned with SHELXL or olex.2reﬁne, the differ-
+ences became more prominent when the data were of poor
+quality or the data were collected at high temperature. Here
+we have compared the reﬁnement statistics of structures 1–11
+which are purely organic systems reﬁned at atomic resolutions
+(dmin in the range of 0.65–0.89 A˚ ). Structure 12, a network
+structure consisting of an aqueous sodium salt of methyl
+pyridone, will be discussed separately.
+In structures 1 and 2 the data sets were merged and are of
+good quality (Fig. S1); there were no differences in reliability
+factors and residual densities obtained from SHELXL and
+olex2.reﬁne (Table 1). For structures 3–6, the data quality was
+poor with low I/, especially in the high-resolution region
+(Table 1 and Fig. S1), and the model did not ﬁt well to the data,
+as indicated by a very high R1 for the high-resolution region
+[2 > 35 (sin / > 0.42 A˚ 1);  is the incident angle, I/ the
+signal-to-noise ratio and  the incident beam wavelength]. The
+differences between reﬁnements in SHELXL and olex2.reﬁne
+were visible in the reﬁnement statistics, especially in residual
+densities (Table 1). For some of the structures 3–6, data
+collected at low temperature (4100 K and 6100 K) were of better
+quality than those collected at ambient temperatures (4300 K
+and 6300 K) (Fig. S1). The differences in reﬁnement statistics
+resulting from the usage of different software were also
+minimal in structures 4100 K and 6100 K. The reported structure
+7 showed disorder in the terminal alkenyl chain which was not
+modelled, as can be seen from the large displacement ellip-
+soids and residual densities [Fig. 1 and Table 1 (7)]. The R1
+and residuals were reduced after modelling the disorder in
+olex2.reﬁne. The major and minor conformers have occu-
+pancies of 0.65 and 0.35, respectively. In the case of COFs 8
+and 9, again the data quality was poor due to trapped solvent
+which could not be modelled properly and was masked in the
+IAM reﬁnement (Fig. S1). Differences in R1 and the residual
+densities in the case of 8 and 9 obtained from SHELXL and
+olex2.reﬁne were apparent (Table 1). For structure 10, the data
+quality was good and there was not much difference between
+SHELXL and olex2.reﬁne results. However, a high residual
+density was observed in structure 10 (Table 1). In the case of
+the twinned structure 11, the data quality was poor at high
+resolution [2 > 35 (sin / > 0.42 A˚ 1)] and slightly higher
+residuals were observed in olex2.reﬁne compared with the
+reported values (Table 1 and Fig. S1).
+3.2. Comparison of IAM and TAAM refinements
+The improvement in reﬁnement statistics from TAAM
+reﬁnement compared with IAM has been discussed on
+numerous occasions (Ba˛k et al., 2011; Sanjuan-Szklarz et al.,
+2016; Jha et al., 2020). TAAM reﬁnement has been generalized
+on a set of small organic molecules using the MATTS2021
+research papers
+120
+Kunal Kumar Jha et al.
+ Aspherical atom refinements of diverse structures
+J. Appl. Cryst. (2023). 56, 116–127
+Table 1
+Comparison of reﬁnements using different methods on X-ray diffraction data.
+The subscript in Structure No. indicates the data collection temperature. dm, disorder modelled during the reﬁnement. ND, not determined. gt, reﬂections fulﬁlling
+the following threshold: |F|2 > 2(|F|2). all, all the collected reﬂections.
+Reported IAM SHELXL
+IAM olex2.reﬁne
+TAAM
+Structure
+No.
+Resolution
+dmin (A˚ )
+R1gt (%)
+R1all (%)
+Hole/peak
+(e A˚ 3)
+R1gt (%)
+R1all (%)
+Hole/peak
+(e A˚ 3)
+R1gt (%)
+R1all (%)
+Hole/peak
+(e A˚ 3)
+1
+0.84
+3.33
+3.64
+0.18/0.17
+3.33
+3.64
+0.15/0.16
+2.27
+2.52
+0.09/0.09
+2
+0.75
+3.49
+3.49
+0.46/0.26
+3.48
+3.48
+0.47/0.24
+1.62
+1.62
+0.13/0.14
+3100 K
+0.73
+9.29
+20.68
+0.64/0.51
+9.25
+20.82
+0.96/0.94
+9.17
+20.75
+1.04/1.03
+3300 K
+0.71
+9.89
+31.98
+0.26/0.32
+9.92
+31.99
+0.98/1.14
+9.20
+31.52
+1.16/1.11
+4100 K
+0.72
+4.91
+6.65
+0.42/0.27
+4.92
+6.65
+0.46/0.32
+3.53
+5.25
+0.27/0.26
+4300 K
+0.73
+6.17
+18.53
+0.23/0.19
+6.18
+18.61
+0.49/0.46
+5.30
+17.97
+0.51/0.52
+5100 K
+0.70
+5.64
+8.66
+0.44/0.36
+5.64
+8.65
+0.50/0.44
+4.89
+7.94
+0.53/0.39
+5300 K
+0.80
+5.34
+10.11
+0.32/0.16
+5.34
+10.10
+0.35/0.29
+4.42
+9.30
+0.42/0.26
+6100 K
+0.72
+4.93
+7.02
+0.33/0.20
+4.94
+7.02
+0.39/0.28
+3.56
+5.58
+0.23/0.24
+6300 K
+0.72
+5.26
+13.25
+0.15/0.16
+5.18
+13.23
+0.27/0.30
+4.22
+12.56
+0.32/0.27
+7
+0.80
+5.67
+5.75
+1.19/0.64
+5.75
+5.83
+1.30/0.62
+5.04
+5.10
+1.41/0.54
+7dm
+0.80
+ND
+ND
+ND
+3.32
+3.36
+0.17/0.19
+2.32
+2.37
+0.11/0.13
+8
+0.85
+6.14
+13.24
+0.15/0.13
+6.18
+13.03
+0.35/0.36
+6.29
+13.12
+0.34/0.29
+9
+0.89
+7.61
+8.64
+0.26/0.18
+7.81
+8.86
+0.36/0.22
+7.83
+8.91
+0.37/0.20
+10
+0.65
+5.16
+8.49
+0.62/0.33
+5.17
+8.50
+0.69/0.37
+3.71
+7.06
+0.72/0.46
+10dm
+0.65
+ND
+ND
+ND
+ND
+ND
+ND
+3.31
+6.65
+0.36/0.35
+11
+0.75
+4.32
+8.37
+0.20/0.29
+4.32
+8.37
+0.28/0.48
+3.92
+8.09
+0.34/0.40
+
+databank to achieve a better description of atom positions,
+hydrogen-bond distances and anisotropic displacement para-
+meters (Jha et al., 2020). However, it was not possible to
+perform such a comparison on structures involving disorder,
+twinned structures, MOFs etc. Integration of TAAM into
+NoSpherA2 now enables reﬁnement and comparison of the
+improvements in these classes of crystal structures.
+In the following we will compare the results obtained from
+IAM and TAAM reﬁnements for structures 1–11. Structures 1
+and 2 show an improvement of 1 percentage point in R1 and
+>50% of the electron-density residuals after TAAM reﬁne-
+ments, compared with IAM. This is in good agreement with
+our previous study (Jha et al., 2020). For the multi-component
+structures 3–6, only structures 4100 K and 6100 K showed
+considerable improvement in R1 and residual densities upon
+the description of the aspherical density. As mentioned earlier,
+the data quality of structures 4100 K and 6100 K was much better
+than that for the other multi-component structures 3–6
+(Fig. S1). For 3, 4300 K, 5 and 6300 K the TAAM reﬁnement
+showed a small improvement in R1; however, the residual
+densities in these structures were found to be even higher than
+for the IAM reﬁnement. We also compared the residual
+electron-density map and fractal dimension plot for structure
+3100 K as one of the representatives of structures 3–6 (Figs. S2
+and S3). A parabolic shape of a fractal dimension plot is an
+indicator of Gaussian noise distribution on a residual map and
+data are considered devoid of any systematic error (Meindl &
+Henn, 2008). The residual electron-density map from TAAM
+was found to be more populated and less featureless compared
+with that from IAM; also the fractal dimension plot showed
+behaviour that deviated more from ideal Gaussian noise in
+TAAM than in IAM. These observations again highlight the
+poor quality of the data and the sensitivity of TAAM reﬁne-
+ment in detecting problematic data (Jha et al., 2020).
+In the data set of structure 7, the data quality was good
+(Fig. S1), but the initial TAAM reﬁnement led to higher
+residual densities than the corresponding IAM reﬁnement,
+clearly supporting the observation that there is unmodelled
+disorder in the structure. After appropriate modelling of the
+disorder, TAAM reﬁnement showed further improvements in
+R1, residual densities and fractal plots [Table 1 and Fig. S7(a)].
+The fractal dimension plot of the reported IAM structure of 7
+with disorder unmodelled deviates greatly from the parabolic
+shape and indicates the biases in the model [Fig. S7(a)]. The
+fractal dimension plots after proper disorder treatment are
+parabolic for IAM and TAAM reﬁnement, but the plot is
+much steeper for TAAM reﬁnement [Fig. S7(a)]. COFs 8 and
+9 both had disordered solvents, which could not be modelled
+and were masked. These reﬁnements of structures with
+masked solvent disorder using TAAM are only possible in
+NoSpherA2. Structures 8 and 9 also showed issues with data
+quality, which is reﬂected in the TAAM reﬁnements by a high
+R1 and residual densities (Table 1). In structure 8, the data at
+high resolution were found to be mostly contributing to noise
+(Fig. S1). The residual electron-density map and fractal
+dimension plot indicated a small improvement in TAAM
+compared with IAM for structure 8 (Figs. S4 and S5). Struc-
+ture 10 shows higher residual density after TAAM reﬁnements
+than after IAM, although the data quality for structure 10
+appears to be without problems (Fig. S1). TAAM reﬁnement
+results in an almost featureless residual density map except
+around the C
+C bond and ring of one component in the
+research papers
+J. Appl. Cryst. (2023). 56, 116–127
+Kunal Kumar Jha et al.
+ Aspherical atom refinements of diverse structures
+121
+Figure 2
+Comparison of residual density maps obtained for structure 10 from IAM (a) and TAAM [(b), (c)] reﬁnements. The presence of disorder is easily visible
+in the residual density obtained from the TAAM reﬁnement (b), but was not distinguishable from the unmodelled bonding density in IAM (a). The
+disorder-treated TAAM (c) clearly shows a featureless residual density map. The contour level was set to 0.35 e A˚ 3.
+
+structure [Fig. 2(b)], which clearly shows the presence of
+disorder that was not visible in the IAM results [Fig. 2(a)]. The
+TAAM reﬁnement, which included proper modelling of the
+disorder, further improved the structure model (R1gt = 3.31%
+compared with 3.71% for TAAM with disorder not modelled)
+and gives a featureless residual density map [peak/hole = 0.36/
+0.35 (e A˚ 3) compared with 0.72/0.46 (e A˚ 3) for TAAM
+with disorder not modelled] [Table 1 and Fig. 2(c)]. The minor
+conformer reﬁned to an occupancy of 0.0430 (16) for TAAM
+and to 0.048 (2) for IAM. Structure 11 is twinned; the data
+quality was poor and we observed a higher residual density in
+TAAM compared with IAM. The comparison of the C—C
+bond-length precision obtained from IAM and TAAM on
+structures 1–11 showed signiﬁcant changes; the TAAM
+reﬁnement showed better precision compared with IAM in all
+cases except in 8 and 9 (Table S1 and Fig. S6). In the case of 8
+and 9 there was unmodelled solvent disorder which was left
+out of the reﬁnement and, since TAAM is sensitive to such
+unmodelled atoms, this may lead to higher values of ﬁtting
+statistics and lower precision compared with IAM.
+We can conclude that, when employing TAAM reﬁnements,
+any unmodelled features, like disorder or data quality issues,
+are more clearly exposed. Similarly to our earlier observations
+(Jha et al., 2020) and despite the issues of data quality, it was
+always possible to observe signiﬁcant improvements in the
+geometry,
+displacement
+parameters
+and
+hydrogen-bond
+lengths
+in TAAM compared with IAM. The detailed
+comparisons of these individual parameters will be exempli-
+ﬁed on a selected model structure later in the text.
+3.3. Comparison of IAM and hybrid refinement on selected
+model structures
+Hybrid reﬁnements were performed for structure 12 using
+IAM–TAAM and HAR–TAAM and compared with the IAM
+results. The hybrid reﬁnements were performed with and
+without assignment of formal charges to the sodium atom and
+hydroxymethylpyridone, respectively.
+The improvements in R1 and electron-density residuals
+from hybrid reﬁnement compared with the IAM results were
+found to be similar to those of pure HAR (Woin´ska et al.,
+2016) and TAAM reﬁnements (Jha et al., 2020) in structures
+with good data quality. For the hybrid IAM–TAAM reﬁne-
+ment of structure 12, without assigning any formal charges, an
+improvement
+of
+0.7
+percentage
+points
+in
+R1
+and
+0.13 e A˚ 3 in residual electron density was found (Table 2).
+We observed no signiﬁcant changes in reﬁnement statistics
+between the IAM–TAAM neutral and IAM–TAAM and
+IAM–HAR with formal charge hybrid models (Table 2). The
+comparison of displacement parameters Ueq (non-hydrogen
+atoms) and Uiso (hydrogen atoms) between IAM and hybrid
+reﬁnements showed lower values for the hybrid reﬁnements
+(Fig. 3). However, there were no signiﬁcant differences found
+in Ueq (non-hydrogen atoms) and Uiso (hydrogen atoms)
+among the different types of hybrid reﬁnements (Fig. 3). The
+Uiso for hydrogen atoms in the hybrid reﬁnements showed the
+opposite trend to those for pure TAAM reﬁnement, where the
+Uiso values for hydrogen atoms were found to be higher than
+those from IAM (Jha et al., 2020).
+There were three types of bonds involving hydrogen atoms
+in structure 12, namely the hydrogen atom attached to (a)
+oxygen in water (H2O), (b) carbon in the aromatic ring
+[C(ar)—H] and (c) carbon in a terminal methyl group (C—
+Csp3—H3). A comparison of the X—H bond lengths shows a
+signiﬁcant improvement in hybrid reﬁnements compared with
+the IAM reﬁnement in all three cases, with the data
+research papers
+122
+Kunal Kumar Jha et al.
+ Aspherical atom refinements of diverse structures
+J. Appl. Cryst. (2023). 56, 116–127
+Table 2
+Comparison of IAM and hybrid reﬁnements for structure 12.
+All reﬁnements were performed iteratively until convergence was achieved.
+Model
+R1gt
+(%)
+R1all
+(%)
+wR2gt
+(%)
+wR2all
+(%)
+Peak/hole
+(e A˚ 3)
+IAM
+3.35
+4.00
+9.06
+9.56
+0.40/0.20
+IAM–TAAM (neutral)
+2.62
+3.27
+6.59
+6.94
+0.26/0.27
+IAM–TAAM (charge)
+2.64
+3.29
+6.71
+7.05
+0.27/0.28
+HAR–TAAM (charge)
+2.64
+3.29
+6.69
+7.05
+0.27/0.28
+Figure 3
+Comparison of (a) Ueq (A˚ 2) for non-hydrogen atoms and (b) Uiso (A˚ 2) for
+hydrogen atoms obtained for structure 12 from IAM and hybrid
+reﬁnements.
+
+approaching corresponding neutron bond lengths (Allen &
+Bruno, 2010). There is no signiﬁcant difference in the X—H
+bond lengths between different hybrid-mode reﬁnements. The
+improvement in bond lengths compared with IAM was
+approximately 4, 12 and 7% for H2O, C(ar)—H and C—
+Csp3—H3 bond lengths, respectively (Fig. 4).
+3.4. Comparison of accuracy and computational costs in
+IAM, HAR and TAAM refinements on selected model
+structures
+We used structures 7 and 3100 K for the comparison of IAM,
+HAR and TAAM reﬁnements. Structure 7 has strong and
+high-resolution data. Additionally, it shows disorder. Structure
+3100 K has comparatively weak data. The IAM reﬁnement
+(SHELXL or olex2.reﬁne) on both structures converges in less
+than 10 s (Tables 2 and S2). However, R1 and the residual
+densities were higher in the IAM results compared with the
+aspherical reﬁnements in the case of structure 7, while for
+structure 3100 K the residuals were lower.
+We used B3LYP along with different basis sets for the
+wavefunction calculation for HAR for structures 7 and 3100 K.
+R1 and the residual densities improved with higher basis sets;
+however, the time taken for the reﬁnement increased expo-
+nentially with the complexity of the basis sets in HAR. It took
+around 7–8 min for a small basis set (3-21G) to run one cycle
+of HAR, which consists of wavefunction calculation, scat-
+tering factor calculation from the wavefunction and ﬁnally the
+least-squares reﬁnement. To achieve convergence the whole
+process was repeated iteratively, and it took 24 min for 3100 K
+(Table S2) and 39 min for structure 7 (Table 3). Moderate
+basis sets such as 6-31G(d,p) took around 1–1.5 h to achieve
+convergence in HAR. It took around 5–6.5 h for a higher basis
+set such as Def2-TZVP in HAR to achieve convergence
+(Tables 3 and S2). The improvement in R1gt and the residuals
+going from 3-21G to Def2-TZVP was around 0.13 percentage
+points and 0.05/0.06 e A˚ 3, respectively, for 3100 K (Table S2).
+For structure 7 R1 improves by 0.15 percentage points and
+there was no signiﬁcant difference in residuals (Table 3), while
+there was a tenfold increase in time in both cases.
+The reﬁnement statistics for TAAM were found to be
+comparable to those obtained by HAR. A close resemblance
+was found with HAR using 6-31G(d,p) (Tables 3 and S2). The
+B3LYP functional and 6-31G(d,p) basis set were also used for
+the calculation of wavefunctions for the creation of the
+MATTS2021 databank (Jha et al., 2022) used in this study.
+With a larger basis set (Def2-TZVP) in HAR R1 decreases,
+but the highest and lowest residuals remain almost the same.
+One cycle of TAAM reﬁnement, consisting of databank
+transfer, scattering factor calculation and ﬁnally the least-
+squares reﬁnement, took around 20 s, which is on the same
+order as that of the IAM reﬁnement. To achieve convergence
+iteratively the TAAM reﬁnement took 2 and 5 min for struc-
+ture 3100 K (Table S2) and 7 (Table 3), respectively.
+We also compared the fractal dimension plots from the
+different models for structure 7. The comparison of the fractal
+dimension plots between TAAM and HAR with different
+basis sets for disorder-treated structure 7 [Fig. S7(b)] shows a
+parabolic shape with minimal variations among the different
+models [Fig. S7(b)].
+Additionally, a comparison of the atomic displacement
+parameters between IAM, HAR and TAAM for non-
+hydrogen (anisotropic, Uij) and hydrogen atoms (isotropic,
+Uiso) was performed. The Uij values of non-hydrogen atoms
+were compared by focusing on their equivalent isotropic
+displacement parameters (Ueq) (Fischer & Tillmanns, 1988).
+Aspherical reﬁnements – both HAR and TAAM – showed a
+10–11% decrease in all atomic displacement parameters
+compared with the corresponding atomic displacement para-
+meter from IAM [Figs. 5(a) and S8(a)] for non-hydrogen
+atoms. There was no signiﬁcant difference between the
+average Ueq of non-hydrogen atoms obtained from HAR
+using different basis sets and TAAM. Signiﬁcant differences
+appeared in Uiso values for hydrogen atoms when using HAR
+or TAAM. In the case of structure 7, the average Uiso from
+HAR was 9% smaller compared with the IAM results, while
+research papers
+J. Appl. Cryst. (2023). 56, 116–127
+Kunal Kumar Jha et al.
+ Aspherical atom refinements of diverse structures
+123
+Table 3
+Comparison of IAM, HAR and TAAM reﬁnement statistics for crystal
+structure 7.
+HAR was performed using a level of theory of B3LYP with different basis sets,
+once for a single cycle and iteratively until convergence was achieved. TAAM
+reﬁnement was also performed for a single cycle and iteratively.
+Method
+R1gt
+(%)
+R1all
+(%)
+wR2gt
+(%)
+wR2all
+(%)
+Peak/hole
+(e A˚ 3)
+Time
+olex2.reﬁne IAM
+3.32
+3.36
+8.77
+8.33
+0.17/0.19 10 s
+3-21G
+2.72
+2.76
+7.46
+7.53
+0.11/0.15 8 min
+3-21G iterative
+2.57
+2.61
+6.83
+6.88
+0.11/0.15 39 min
+6-31G(d,p)
+2.61
+2.65
+7.17
+7.24
+0.14/0.14 18 min
+6-31G(d,p) iterative
+2.41
+2.45
+6.39
+6.43
+0.12/0.13 1 h 28 min
+Def2-TZVP
+2.65
+2.69
+7.24
+7.31
+0.14/0.15 1 h 12 min
+Def2-TZVP iterative 2.42
+2.46
+6.45
+6.50
+0.13/0.14 6 h 26 min
+TAAM
+2.43
+2.47
+6.67
+6.74
+0.12/0.13 20 s
+TAAM iterative
+2.32
+2.37
+6.18
+6.23
+0.11/0.13 5 min
+Figure 4
+Comparison of the X—H average bond lengths of various bond types
+[H2O, C(ar)—H, C—Csp3—H3] for structure 12 with neutron bond
+lengths as deﬁned previously (Allen & Bruno, 2010). The O—H bonds in
+water molecules are compared with the corresponding neutron bond
+lengths taken from Woin´ska et al. (2016). The numbers in parentheses in
+the bond type labels indicate the number of occurrences.
+
+the average Uiso using TAAM was higher (28%) compared
+with the IAM results [Fig. 5(a)]. The overall difference
+between HAR and TAAM average Uiso values for hydrogen
+atoms in 7 was 34%. In structure 7, the nitrogen- and
+carbon-bound hydrogen atoms showed higher Uiso values and
+the oxygen-bound hydrogen atoms lower Uiso values in the
+TAAM reﬁnement compared with IAM and HAR [Fig. 5(b)].
+In 3100 K, the Uiso values for C—H atoms from HAR and
+TAAM showed a different trend, with higher values compared
+with those from IAM [Fig. S8(b)]. The Uiso values for O—H
+and N—H hydrogen atoms from HAR and TAAM were
+slightly smaller than those from IAM. The Uiso of hydrogen
+atoms obtained from HAR using different basis sets showed
+very similar values. The average TAAM Uiso for C—H
+hydrogen atoms increased by approximately 34%, while after
+HAR the corresponding difference was only around 16%
+compared with the IAM results [Fig. S8(b)].
+A comparison of the X—H bond lengths reveals that the
+IAM bond lengths were the shortest in both structures 7
+(Fig. 6) and 3100 K (Fig. S9) compared with HAR, TAAM and
+neutron bond lengths, which is consistent with earlier ﬁndings
+(Woin´ska et al., 2016; Jha et al., 2020). The bond lengths
+obtained from TAAM reﬁnement were comparable to those
+obtained by HAR in both structures. The TAAM bond lengths
+were moderately longer compared with those from HAR
+employing the 3-21G basis sets and slightly shorter in the case
+of the higher basis sets, 6-31G(d,p) and Def2-TZVP (Figs. 6
+and S9). The biggest differences appeared in the case of water
+molecules in both structures 7 and 3100 K. In structure 7 with
+good data quality, the O—H bond lengths of the water
+molecule from both HAR and TAAM were comparable to
+neutron bond lengths and much longer than those from IAM
+(Fig. 6). In the case of structure 3100 K, the O—H bond lengths
+were overestimated in all aspherical reﬁnements and were the
+longest for TAAM (Fig. S9). This conﬁrms that, irrespective of
+the data quality, there is a signiﬁcant improvement in structure
+models for both bond lengths and displacement parameters
+from any aspherical reﬁnement compared with the spherical
+IAM reﬁnement.
+4. Discussion
+In the case of good-data-quality structures, TAAM reﬁnement
+showed considerable improvement in reﬁnement statistics
+such as R1 and electron-density residuals compared with IAM.
+The R1 in good-quality structures was reduced by 1
+percentage points and electron-density residuals by 50%.
+The achievement of better ﬁtting statistics conﬁrms that
+aspherical reﬁnement is more accurate than IAM and allows
+us to describe better the physical reality of the sample. While
+there is always a risk of overﬁtting, here the risk seems to be
+the same for TAAM (and HAR) as for IAM, since the same
+number of parameters is reﬁned. Moreover, in the case of
+TAAM, like for IAM, the values of electron-density para-
+meters needed to build the model are obtained beforehand. To
+a large extent, they do not depend on the current geometry of
+research papers
+124
+Kunal Kumar Jha et al.
+ Aspherical atom refinements of diverse structures
+J. Appl. Cryst. (2023). 56, 116–127
+Figure 6
+Comparison of X—H average bond lengths of various bond types [Z2—
+N—H, H2O, C(ar)—G, C
+Csp2—H, C2—Csp3—H2, Z3—Csp3—H] for
+structure 7 with neutron bond lengths as deﬁned previously (Allen &
+Bruno, 2010). The O—H bonds in water molecules are compared with the
+corresponding neutron bond lengths taken from Woin´ska et al. (2016).
+The numbers in parentheses in the bond type labels indicate the number
+of occurrences.
+Figure 5
+Comparison of displacement parameters of structure 7 after IAM, HAR
+and TAAM reﬁnements: (a) Ueq (A˚ 2) for non-hydrogen atoms, (b) Uiso
+(A˚ 2) for hydrogen atoms.
+
+the reﬁned structure, and thus there is no risk of artiﬁcially
+freezing the structure at the false minimum.
+With the more credible models, there is less room for error
+or misinterpretation of the data. By removing the systematic
+error present in IAM resulting from a lack of modelling of
+bonding features, other as-yet unmodelled features are more
+visible. Aspherical reﬁnements may help us to understand the
+origin of the remaining errors, and sometimes allow for error
+elimination by building a correct model taking into account
+their source. For example, disordered regions of a molecule
+are easier to detect and interpret. The sensitivity of TAAM
+reﬁnement towards any problems in the measured data or
+unmodelled features in reﬁned structures was shown by higher
+R1 values and electron-density residuals. In some cases where
+the data or model quality was very poor, the electron-density
+residuals obtained from TAAM were found to be even higher
+than those from IAM. In the case of the disordered structures
+7 and 10, where the data quality was good, after proper
+modelling of the disorder, TAAM reﬁnement showed similar
+improvements in R1 (1%) and residuals (50%). These
+observations are consistent with earlier ﬁndings (Jha et al.,
+2020).
+A comparison of IAM, HAR and TAAM reﬁnement on one
+of the model structures showed that the time taken by TAAM
+is of a similar order of magnitude to the time taken for IAM,
+while HAR takes 50 times longer with a small basis set
+(3-21G). The time taken by HAR reﬁnements increases
+exponentially with larger basis sets: reﬁnement takes several
+minutes to hours, whereas with IAM it takes less than 10 s. In
+the case of TAAM reﬁnements, it took less than 20 s for one
+cycle of reﬁnement, while for iterative reﬁnements it took 2–
+5 min to achieve convergence.
+The reﬁnement statistics such as R1 and residual electron
+density from TAAM were comparable to those from HAR,
+with slightly lower values in favour of HAR with a very high
+basis set (Def2-TZVP). The displacement parameters Ueq for
+non-hydrogen atoms in HAR and TAAM were smaller than
+those from IAM. For hydrogen atoms, the trend in Uiso values
+depended upon the data quality and the atom type to which
+the hydrogen atoms were attached. In the case of strong good-
+quality data, the Uiso values for hydrogen atoms from HAR
+were smaller than those from IAM, and for TAAM they were
+signiﬁcantly bigger than those from IAM, except in the case of
+O—H hydrogen atoms where the TAAM Uiso values were
+smaller than those of HAR. In the case of weak poor-quality
+data the Uiso values for C—H hydrogen atoms were larger in
+both HAR and TAAM compared with IAM. Hydrogen atoms
+attached to the more electronegative oxygen and nitrogen
+show smaller Uiso values from HAR and TAAM in compar-
+ison with IAM. The X—H bond lengths from HAR and
+TAAM showed considerable improvement compared with the
+IAM results and approached neutron bond lengths. The bond
+lengths obtained from TAAM reﬁnements were comparable
+to those obtained by HAR, although on the slightly smaller
+side in the case of a higher basis set.
+We have introduced the hybrid IAM–TAAM and HAR–
+TAAM reﬁnements for coordination compounds and network
+salt-containing metal ions. In the hybrid IAM–HAR–TAAM,
+various chemical moieties can be parametrized using different
+scattering models to speed up the procedure or to overcome
+the lack of proper parametrization in TAAM or HAR. The
+improvements in the reﬁnement statistics such as R1 and
+residual electron density when using the hybrid model were
+similar to those achieved by full HAR or TAAM in compar-
+ison with the IAM reﬁnement. The non-hydrogen and
+hydrogen atomic displacement parameters were found to be
+lower in hybrid reﬁnements than in IAM reﬁnement. The
+lower value of hydrogen atomic displacement parameters
+obtained from hybrid reﬁnement compared with IAM are in
+contrast to the pure TAAM reﬁnement where the atomic
+displacement parameters for hydrogen atoms were higher
+(Jha et al., 2020). However, there were no signiﬁcant differ-
+ences among atomic displacement parameters, irrespective of
+the different hybrid methods used for both non-hydrogen and
+hydrogen atoms. There was a signiﬁcant improvement in bond
+lengths to hydrogen atoms from hybrid reﬁnements compared
+with the IAM results, and the bond lengths approached
+neutron values (Allen & Bruno, 2010). Hybrid reﬁnements
+were much quicker than the conventional HAR approach.
+5. Conclusions
+TAAM reﬁnements in NoSpherA2 on a diverse set of struc-
+tures, containing organic small molecules, co-crystals, disorder,
+twinning, and network and polymeric structures such as COFs
+and salts containing metal ions, were performed successfully
+and compared with IAM reﬁnements.
+There were clear beneﬁts of using aspherical models for
+crystal structure reﬁnement on standard X-ray diffraction
+data, irrespective of the quality of the data and resolution.
+With good-quality X-ray data and a correct atomic model,
+the increase in reliability of the structural model achieved
+from TAAM reﬁnement was manifested by a reduction of R1
+by 1 percentage points, lowering of the electron-density
+residual by 50%, improved accuracy of the X—H bond
+lengths usually by 0.2 A˚ and improved C—C bond precision
+by 0.0004 A˚ . Clearly better electron-density models allowed us
+to obtain more accurate and more precise geometrical para-
+meters than were accessible from IAM reﬁnements.
+Whenever the above-mentioned indicators did not improve,
+this pointed to poor quality of the experimental data or the
+presence of systematic errors in the data, the source of which
+was not properly accounted for by the models applied during
+data reduction or reﬁnement. Thanks to aspherical reﬁne-
+ment, the presence of disorder was easily detected and
+appropriate modelling of it was conﬁrmed by improvements in
+ﬁtting statistics.
+Aspherical reﬁnement on X-ray data, compared with IAM,
+led to smaller values of displacement parameters Ueq in the
+case of most of the non-hydrogen atoms. For hydrogen atoms,
+the trends for Uiso parameters changed, depending on the type
+of atom to which the hydrogen atom was attached, and also
+the type of electron-density model (TAAM or various ﬂavours
+of HAR) and the quality of the data. Understanding the
+research papers
+J. Appl. Cryst. (2023). 56, 116–127
+Kunal Kumar Jha et al.
+ Aspherical atom refinements of diverse structures
+125
+
+reasons for that behaviour requires more study. Certainly, a
+model of atomic motion with a more physical framework
+would be beneﬁcial here.
+TAAM is available for most organic molecules, covering
+large areas of the Cambridge Structural Database, but its
+major limitation is the availability of atom types for much
+heavier elements. The main problem of HAR is the compu-
+tation time. The hybrid IAM/TAAM/HAR method was
+introduced to beneﬁt as much as possible from aspherical
+reﬁnement. The comparable statistics among HAR, TAAM
+and hybrid-mode reﬁnements give the crystallographer the
+choice of using various combinations of options under one
+software umbrella, without losing accuracy and precision, in a
+convenient and quick time frame.
+Although one should proceed on a case-by-case basis, in
+general we can give the following recommendations:
+(i) Never stop at the IAM reﬁnement.
+(ii) Perform TAAM reﬁnement whenever possible, because
+it is fast and gives about the same structural parameters as
+HAR, including for hydrogen atoms.
+(iii) Perform hybrid HAR/TAAM or pure HAR if TAAM is
+not possible.
+(iv) Perform HAR if time is not an issue, or you want to
+account for ﬁne features of electron density, like charge
+polarization by neighbouring molecules, relativistic effects etc.
+(v) Perform aspherical reﬁnement even with poor data or
+low resolution, because most often some improvements of the
+structural model are still achievable and often the source of
+problems in the data or modelling can be detected.
+Although, for heavier elements, it seems that IAM is good
+enough to determine geometry, we still recommend carrying
+out aspherical reﬁnement just to be sure that no hidden errors
+or unaccounted-for features are present in the data.
+Funding information
+KKJ, MLC and PMD received funding from the National
+Centre of Science (Poland) through grant OPUS No. UMO-
+2017/27/B/ST4/02721. FK received funding from the DFG
+under grant No. KL3500/1-1.
+References
+Allen, F. H. & Bruno, I. J. (2010). Acta Cryst. B66, 380–386.
+Ba˛k, J. M., Domagała, S., Hu¨bschle, C., Jelsch, C., Dittrich, B. &
+Dominiak, P. M. (2011). Acta Cryst. A67, 141–153.
+Bergmann, J., Davidson, M., Oksanen, E., Ryde, U. & Jayatilaka, D.
+(2020). IUCrJ, 7, 158–165.
+Bhowal, R., Balaraman, A. A., Ghosh, M., Dutta, S., Dey, K. K. &
+Chopra, D. (2021). J. Am. Chem. Soc. 143, 1024–1037.
+Blanke, M., Balszuweit, J., Saccone, M., Wo¨lper, C., Doblas Jime´nez,
+D., Mezger, M., Voskuhl, J. & Giese, M. (2020). Chem. Commun.
+56, 1105–1108.
+Bragg, W. H. (1920). Proc. Phys. Soc. London, 33, 304–311.
+Capelli, S. C., Bu¨rgi, H.-B., Dittrich, B., Grabowsky, S. & Jayatilaka, D.
+(2014). IUCrJ, 1, 361–379.
+Chodkiewicz, M. L., Migacz, S., Rudnicki, W., Makal, A., Kalinowski,
+J. A., Moriarty, N. W., Grosse-Kunstleve, R. W., Afonine, P. V.,
+Adams, P. D. & Dominiak, P. M. (2018). J. Appl. Cryst. 51, 193–199.
+Clegg, W. & Tooke, D. M. (2013). Acta Cryst. B69, 603–612.
+Coppens, P. (1968). Acta Cryst. B24, 1272–1274.
+Coppens, P. (1997). X-ray Charge Densities and Chemical Bonding.
+International Union of Crystallography/Oxford University Press.
+Dawson, B. (1967). Proc. R. Soc. London Ser. A Math. Phys. Sci. 298,
+255–263.
+Dittrich, B., Hu¨bschle, C. B., Luger, P. & Spackman, M. A. (2006).
+Acta Cryst. D62, 1325–1335.
+Dittrich, B., Hu¨bschle, C. B., Pro¨pper, K., Dietrich, F., Stolper, T. &
+Holstein, J. J. (2013). Acta Cryst. B69, 91–104.
+Dittrich, B., Lu¨bben, J., Mebs, S., Wagner, A., Luger, P. & Flaig, R.
+(2017). Chem. Eur. J. 23, 4605–4614.
+Dittrich, B., McKinnon, J. J. & Warren, J. E. (2008). Acta Cryst. B64,
+750–759.
+Dittrich, B., Strumpel, M., Scha¨fer, M., Spackman, M. A. &
+Koritsa´nszky, T. (2006). Acta Cryst. A62, 217–223.
+Dittrich, B., Wandtke, C. M., Meents, A., Pro¨pper, K., Mondal, K. C.,
+Samuel, P. P., Amin SK, N., Singh, A. P., Roesky, H. W. & Sidhu, N.
+(2015). ChemPhysChem, 16, 412–419.
+Dolomanov, O. V., Bourhis, L. J., Gildea, R. J., Howard, J. A. K. &
+Puschmann, H. (2009). J. Appl. Cryst. 42, 339–341.
+Domagała, S., Fournier, B., Liebschner, D., Guillot, B. & Jelsch, C.
+(2012). Acta Cryst. A68, 337–351.
+Dominiak, P. M., Volkov, A., Li, X., Messerschmidt, M. & Coppens, P.
+(2007). J. Chem. Theory Comput. 3, 232–247.
+Ewald, P. P. & Ho¨nl, H. (1936). Ann. Phys. 417, 281–308.
+Fischer, R. X. & Tillmanns, E. (1988). Acta Cryst. C44, 775–776.
+Franklin, R. E. (1950). Nature, 165, 71–72.
+Gruza, B., Chodkiewicz, M. L., Krzeszczakowska, J. & Dominiak,
+P. M. (2020). Acta Cryst. A76, 92–109.
+Guillot, B., Jelsch, C., Podjarny, A. & Lecomte, C. (2008). Acta Cryst.
+D64, 567–588.
+Hansen, N. K. & Coppens, P. (1978). Acta Cryst. A34, 909–921.
+Hirshfeld, F. L. (1971). Acta Cryst. B27, 769–781.
+Hirshfeld, F. L. (1977). Theor. Chim. Acta, 44, 129–138.
+Hoser, A. A., Dominiak, P. M. & Woz´niak, K. (2009). Acta Cryst. A65,
+300–311.
+Jarzembska, K. N., Goral, A. M., Gajda, R. & Dominiak, P. M. (2013).
+Cryst. Growth Des. 13, 239–254.
+Jarzembska, K. N., Kubsik, M., Kamin´ski, R., Woz´niak, K. &
+Dominiak, P. M. (2012). Cryst. Growth Des. 12, 2508–2524.
+Jayatilaka, D. & Dittrich, B. (2008). Acta Cryst. A64, 383–393.
+Jelsch, C., Guillot, B., Lagoutte, A. & Lecomte, C. (2005). J. Appl.
+Cryst. 38, 38–54.
+Jha, K. K., Gruza, B., Kumar, P., Chodkiewicz, M. L. & Dominiak,
+P. M. (2020). Acta Cryst. B76, 296–306.
+Jha, K. K., Gruza, B., Sypko, A., Kumar, P., Chodkiewicz, M. L. &
+Dominiak, P. M. (2022). J. Chem. Inf. Model. 62, 3752–3765.
+Kleemiss, F., Dolomanov, O. V., Bodensteiner, M., Peyerimhoff, N.,
+Midgley, L., Bourhis, L. J., Genoni, A., Malaspina, L. A., Jayatilaka,
+D., Spencer, J. L., White, F., Grundko¨tter-Stock, B., Steinhauer, S.,
+Lentz, D., Puschmann, H. & Grabowsky, S. (2021). Chem. Sci. 12,
+1675–1692.
+Kumar, P., Bojarowski, S. A., Jarzembska, K. N., Domagała, S.,
+Vanommeslaeghe, K., MacKerell, A. D. & Dominiak, P. M. (2014).
+J. Chem. Theory Comput. 10, 1652–1664.
+Kumar, P., Gruza, B., Bojarowski, S. A. & Dominiak, P. M. (2019).
+Acta Cryst. A75, 398–408.
+Lee, C., Yang, W. & Parr, R. G. (1988). Phys. Rev. B, 37, 785–789.
+Lu¨bben, J., Wandtke, C. M., Hu¨bschle, C. B., Ruf, M., Sheldrick, G. M.
+& Dittrich, B. (2019). Acta Cryst. A75, 50–62.
+Ma, T., Kapustin, E. A., Yin, S. X., Liang, L., Zhou, Z., Niu, J., Li, L.,
+Wang, Y., Su, J., Li, J., Wang, X., Wang, W. D., Wang, W., Sun, J. &
+Yaghi, O. M. (2018). Science, 361, 48–52.
+Malaspina, L. A., Wieduwilt, E. K., Bergmann, J., Kleemiss, F., Meyer,
+B., Ruiz-Lo´pez, M. F., Pal, R., Hupf, E., Beckmann, J., Piltz, R. O.,
+Edwards, A. J., Grabowsky, S. & Genoni, A. (2019). J. Phys. Chem.
+Lett. 10, 6973–6982.
+Malinska, M. & Dauter, Z. (2016). Acta Cryst. D72, 770–779.
+McWeeny, R. (1951). Acta Cryst. 4, 513–519.
+research papers
+126
+Kunal Kumar Jha et al.
+ Aspherical atom refinements of diverse structures
+J. Appl. Cryst. (2023). 56, 116–127
+
+Meindl, K. & Henn, J. (2008). Acta Cryst. A64, 404–418.
+Meyer, B., Guillot, B., Ruiz-Lopez, M. F. & Genoni, A. (2016). J.
+Chem. Theory Comput. 12, 1052–1067.
+Michaels, C. A., Zakharov, L. N. & Lamm, A. N. (2017). Acta Cryst.
+E73, 1517–1519.
+Munshi, P. & Guru Row, T. N. (2005). Crystallogr. Rev. 11, 199–241.
+Neese, F. (2012). WIREs Comput. Mol. Sci. 2, 73–78.
+Pichon-Pesme, V., Lecomte, C. & Lachekar, H. (1995). J. Phys. Chem.
+99, 6242–6250.
+Sanjuan-Szklarz, W. F., Hoser, A. A., Gutmann, M., Madsen, A. Ø. &
+Woz´niak, K. (2016). IUCrJ, 3, 61–70.
+Sanjuan-Szklarz, W. F., Woin´ska, M., Domagała, S., Dominiak, P. M.,
+Grabowsky, S., Jayatilaka, D., Gutmann, M. & Woz´niak, K. (2020).
+IUCrJ, 7, 920–933.
+Shaﬁq, M., Khan, I. U., Kia, R., Arshad, M. N. & Aslam, M. (2009).
+Acta Cryst. E65, o2588.
+Sheldrick, G. M. (2015). Acta Cryst. C71, 3–8.
+Stalke, D. (2012). Electron Density and Chemical Bonding I:
+Experimental Charge Density Studies. Berlin, Heidelberg: Springer.
+Stewart, R. F. (1969). J. Chem. Phys. 51, 4569–4577.
+Stewart, R. F. (1976). Acta Cryst. A32, 565–574.
+Stewart, R. F., Davidson, E. R. & Simpson, W. T. (1965). J. Chem.
+Phys. 42, 3175–3187.
+Volkov, A., Li, X., Koritsanszky, T. & Coppens, P. (2004). J. Phys.
+Chem. A, 108, 4283–4300.
+Volkov, A., Messerschmidt, M. & Coppens, P. (2007). Acta Cryst. D63,
+160–170.
+Wandtke, C. M., Weil, M., Simpson, J. & Dittrich, B. (2017). Acta
+Cryst. B73, 794–804.
+Wilson, A. J. C. & Geist, V. (1993). Cryst. Res. Technol. 28, 110.
+Woin´ska, M., Grabowsky, S., Dominiak, P. M., Woz´niak, K. &
+Jayatilaka, D. (2016). Sci. Adv. 2, e1600192.
+Yi-Hua, Y., Kai-Li, Y., Qian, L., Xu-Guang, M. & Shou-Xin, L.
+(2019). Chin. J. Struct. Chem. 38, 2077–2082.
+Zarychta, B., Pichon-Pesme, V., Guillot, B., Lecomte, C. & Jelsch, C.
+(2007). Acta Cryst. A63, 108–125.
+research papers
+J. Appl. Cryst. (2023). 56, 116–127
+Kunal Kumar Jha et al.
+ Aspherical atom refinements of diverse structures
+127

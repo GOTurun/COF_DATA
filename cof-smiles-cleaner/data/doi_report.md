@@ -1,0 +1,2408 @@
+# cof_name -> DOI 反查报告
+
+来源:OpenAlex(优先)→ Crossref → Semantic Scholar 三源;
+每个名字每源只试一次(缓存记录 tried),配额恢复后重跑只补缺。
+标题检索优先,无字面命中再全文兜底;match 只认名字以完整
+单词边界出现在标题/摘要(COF 不匹配 cofactor,COF-1 不匹配
+COF-10,TpPa-1 兼容 TpPa1 写法);短名(≤6 字符)须有 COF 语境
+(covalent/framework/porous/cof);
+单 token ≤3 字符(COF/CTF/PIA)视为不可解析直接跳过。
+打分:标题 +5 / 摘要 +2 / COF 语境 +1 / 综述 -3;best <2 分
+判为未找到;材料名不可能早于其命名,故取最早年份的摘要级
+提及 = 首次报道(未命中条目重跑时自动重试)
+
+| 指标 | 数量 |
+|---|---|
+| 唯一 cof_name | 2430 |
+| 找到 DOI | 643 (26.5%) |
+| 标题命中(高置信) | 53 |
+| 摘要命中(需人工确认) | 590 |
+| 未找到/仅正文提及 | 1787 |
+| 唯一 DOI | 478 |
+| 开放获取 | 109 |
+| 有直接 PDF 链接 | 2 |
+
+## 摘要命中(需人工确认)
+
+- `(R)-BHTP-COF` -> 10.1039/d4cc02028f (2024, Chemical Communications, Binaphthyl-based chiral covalent organic frameworks for chiral drug se)
+- `18C6-COF` -> 10.1021/acsami.3c15170 (2023, , Water-Mediated Hydrogen Bond Network Drives Highly Crystalline Structu)
+- `2,3-DhaTab` -> 10.1002/anie.201600087 (2016, , Decoding the Morphological Diversity in Two Dimensional Crystalline Po)
+- `2,3-DhaTph` -> 10.1039/c4cc07104b (2015, , Bifunctional covalent organic frameworks with two dimensional organoca)
+- `2,3-DhaTta` -> 10.1002/anie.201600087 (2016, , Decoding the Morphological Diversity in Two Dimensional Crystalline Po)
+- `2D-BPTA-COF` -> 10.1021/jacs.9b13824 (2020, , Twist Building Blocks from Planar to Tetrahedral for the Synthesis of )
+- `2D-COF-1` -> 10.1002/chem.201904860 (2020, , Covalent Organic Frameworks: A Sustainable Photocatalyst toward Visibl)
+- `2D-NiPc-BTDA COF` -> 10.1021/ja2052396 (2011, Journal of the American Chemical Society, An n -Channel Two-Dimensional Covalent Organic Framework)
+- `2D-PPQV1` -> 10.1002/anie.202010398 (2020, , Synthesis of Vinylene-Linked Two-Dimensional Conjugated Polymers via t)
+- `2D-PPQV2` -> 10.1002/anie.202010398 (2020, , Synthesis of Vinylene-Linked Two-Dimensional Conjugated Polymers via t)
+- `3D-BMTA-COF` -> 10.1021/jacs.9b13824 (2020, Journal of the American Chemical Society, Twist Building Blocks from Planar to Tetrahedral for the Synthesis of )
+- `3D-COF-1` -> 10.1021/jacs.6b10316 (2016, , Metalation of a Mesoporous Three-Dimensional Covalent Organic Framewor)
+- `3D-COOH-COF` -> 10.1021/acs.nanolett.1c02919 (2021, , Flexible and Robust Three-Dimensional Covalent Organic Framework Membr)
+- `3D-CageCOF-1` -> 10.1021/jacs.0c07732 (2020, Journal of the American Chemical Society, 3D Cage COFs: A Dynamic Three-Dimensional Covalent Organic Framework w)
+- `3D-CuPor-COF` -> 10.1021/jacs.7b04141 (2017, , 3D Porphyrin-Based Covalent Organic Frameworks.)
+- `3D-HNU5` -> 10.1039/c9cc05710b (2019, Chemical Communications, A novel crystalline azine-linked three-dimensional covalent organic fr)
+- `3D-IL-COF-1` -> 10.1021/jacs.8b01320 (2018, , Fast, Ambient Temperature and Pressure Ionothermal Synthesis of Three-)
+- `3D-IL-COF-2` -> 10.1016/j.chroma.2022.463463 (2022, , Synthesis of spherical three-dimensional covalent organic frameworks a)
+- `3D-OH-COF` -> 10.1039/d0cp01792b (2020, , Water desalination of a new three-dimensional covalent organic framewo)
+- `3D-Por-COF` -> 10.1021/jacs.7b04141 (2017, Journal of the American Chemical Society, 3D Porphyrin-Based Covalent Organic Frameworks)
+- `3D-Py-BDA-S-COF` -> 10.1021/jacs.4c15825 (2025, , Transforming 2D Imine into 3D Thiazole Covalent Organic Frameworks by )
+- `3D-Py-COF` -> 10.1021/jacs.6b00652 (2016, Journal of the American Chemical Society, A Pyrene-Based, Fluorescent Three-Dimensional Covalent Organic Framewo)
+- `3D-TABPA-COF` -> 10.1021/jacs.4c12286 (2024, , Three-Dimensional Mesoporous Covalent Organic Framework for Photocatal)
+- `3D-TPB-COF-H` -> 10.1038/s41467-024-47377-3 (2024, , Fine-tuning the pore environment of ultramicroporous three-dimensional)
+- `3D-TPB-COF-OMe` -> 10.1021/jacs.1c03042 (2021, , Tuning the Topology of Three-Dimensional Covalent Organic Frameworks v)
+- `3D-TPB-COF-Ph` -> 10.1021/jacs.1c03042 (2021, , Tuning the Topology of Three-Dimensional Covalent Organic Frameworks v)
+- `3D-flu-COF` -> 10.1039/d0cc08129a (2021, , Facile synthesis of 3D covalent organic frameworks  via  a two-in-one )
+- `3D-scu-COF-1` -> 10.1021/jacs.2c07596 (2022, , Conjugated Three-Dimensional High-Connected Covalent Organic Framework)
+- `3D-scu-COF-2` -> 10.1021/jacs.2c07596 (2022, , Conjugated Three-Dimensional High-Connected Covalent Organic Framework)
+- `4PE-1P COF` -> 10.1021/jacs.6b08377 (2016, Journal of the American Chemical Society, Chemical Conversion of Linkages in Covalent Organic Frameworks)
+- `AAm-Py` -> 10.1002/anie.202108684 (2021, , Arylamine-Linked 2D Covalent Organic Frameworks for Efficient Pseudoca)
+- `AAm-TPB` -> 10.1002/anie.202108684 (2021, , Arylamine-Linked 2D Covalent Organic Frameworks for Efficient Pseudoca)
+- `AB-COF` -> 10.1039/d4cp00882k (2024, , Topology and giant circular dichroism of enantiomorphic Kagome bands i)
+- `ACOF-1` -> 10.1039/c4cc05665e (2014, , A 2D azine-linked covalent organic framework for gas storage applicati)
+- `ACR-COF` -> 10.1002/adma.73821 (2026, , Enhanced Photocatalytic H 2 O 2  Production on Terpyridine-Based Acryl)
+- `AIE-COF` -> 10.1021/jacs.3c04027 (2023, , Activation of Pyroptosis Using AIEgen-Based sp 2  Carbon-Linked Covale)
+- `AMCOF-1` -> 10.1002/anie.202423220 (2025, , Autocatalytic Interfacial Synthesis of Self-Standing Amide-Linked Cova)
+- `AMCOF-2` -> 10.1021/acs.inorgchem.6c01623 (2026, , Amorphous Ru-bda MCOF: A Frontier in Heterogeneous Molecular Catalysis)
+- `AO-COF` -> 10.1039/d6dt00154h (2026, , The highly efficient photoreduction of U(VI) using triazine-linked cov)
+- `APCOF-1` -> 10.1016/j.jhazmat.2022.128831 (2022, , Synthesis of covalent organic frameworks via Kabachnik-Fields reaction)
+- `Ace-COF` -> 10.1002/anie.202407575 (2024, , Fabrication of Azacrown Ether-Embedded Covalent Organic Frameworks for)
+- `AmCOF-1` -> 10.1002/anie.202423220 (2025, , Autocatalytic Interfacial Synthesis of Self-Standing Amide-Linked Cova)
+- `AmCOF-2` -> 10.1021/acs.inorgchem.6c01623 (2026, , Amorphous Ru-bda MCOF: A Frontier in Heterogeneous Molecular Catalysis)
+- `Azo-COF` -> 10.1021/acs.jafc.1c02895 (2021, , Ketoenamine Covalent Organic Framework Coating for Efficient Solid-Pha)
+- `B-COF-2` -> 10.1021/jacs.0c00923 (2020, , Construction of Fully Conjugated Covalent Organic Frameworks via Facil)
+- `BCz-COF` -> 10.1002/smll.74271 (2026, , 3D qtz-Topology COFs With Bicarbazole-Centered Nodes for High-Performa)
+- `BCzP-COF` -> 10.1002/chem.202001385 (2020, , An Upgraded "Two-in-One" Strategy toward Highly Crystalline Covalent O)
+- `BD-COF` -> 10.3390/polym16182578 (2024, , Benzodiazole-Based Covalent Organic Frameworks for Enhanced Photocatal)
+- `BDP-TFP-COF` -> 10.1002/anie.202423676 (2025, , A BODIPY-Containing Covalent Organic Framework as a Highly Porous Phot)
+- `BDT COF` -> 10.1021/nn5000223 (2014, , Oriented thin films of a benzodithiophene covalent organic framework.)
+- `BF-COF-1` -> 10.1002/anie.201310500 (2014, , 3D microporous base-functionalized covalent organic frameworks for siz)
+- `BF-COF-2` -> 10.1002/anie.201310500 (2014, , 3D microporous base-functionalized covalent organic frameworks for siz)
+- `BLP-2(H)` -> 10.1039/c2cc33583b (2012, , Targeted synthesis of a porous borazine-linked covalent organic framew)
+- `BPy-COF` -> 10.1039/d5cc03568f (2025, , Two-dimensional porphyrin-based covalent organic frameworks for visibl)
+- `BPy-COF-Co` -> 10.1002/smll.202409117 (2025, , Isomeric Covalent Organic Frameworks for High-Efficiency Photocatalyti)
+- `BT-DG` -> 10.1016/j.jhazmat.2021.128167 (2022, , Production of polyacrylonitrile/ionic covalent organic framework hybri)
+- `BT-Dg` -> 10.1016/j.jhazmat.2021.128167 (2022, , Production of polyacrylonitrile/ionic covalent organic framework hybri)
+- `BTT-DAB-COF` -> 10.1038/s41467-023-42513-x (2023, , Twistedly hydrophobic basis with suitable aromatic metrics in covalent)
+- `BTT-DADP-COF` -> 10.1038/s41467-023-42513-x (2023, , Twistedly hydrophobic basis with suitable aromatic metrics in covalent)
+- `BTT-DATP-COF` -> 10.1038/s41467-023-42513-x (2023, , Twistedly hydrophobic basis with suitable aromatic metrics in covalent)
+- `BTT-H` -> 10.1039/c1dt11590a (2011, , Syntheses, structural characterization and properties of transition me)
+- `BUCT-COF-4` -> 10.1021/jacs.1c06986 (2021, , A Three-Dimensional sp 2  Carbon-Conjugated Covalent Organic Framework)
+- `BZ-CTP` -> 10.1016/j.msec.2019.110482 (2020, , Covalent polybenzimidazole-based triazine frameworks: A robust carrier)
+- `Biph DBC-COF` -> 10.1039/c9nr08007d (2019, , Dibenzochrysene enables tightly controlled docking and stabilizes phot)
+- `Bpy-COF` -> 10.1039/d5cc03568f (2025, , Two-dimensional porphyrin-based covalent organic frameworks for visibl)
+- `Br-COF` -> 10.1016/j.foodchem.2022.135359 (2023, , Online solid-phase extraction based on size-controllable spherical cov)
+- `BrCOF-2` -> 10.26434/chemrxiv.12948638.v1 (2020, , A Versatile Protocol for Functionalization of Covalent Organic Framewo)
+- `Bth-Dha` -> 10.1021/acsami.9b02640 (2019, , Stable Hydrazone-Linked Covalent Organic Frameworks Containing O,N,O'-)
+- `Bth-Dma` -> 10.1021/acsami.9b02640 (2019, , Stable Hydrazone-Linked Covalent Organic Frameworks Containing O,N,O'-)
+- `C2N-h2D crystal` -> 10.1038/ncomms7486 (2015, , Nitrogenated holey two-dimensional structures.)
+- `CCOF-1` -> 10.1002/smtd.202401120 (2025, , Design of Self-Standing Chiral Covalent-Organic Framework Nanochannel )
+- `CCOF-2` -> 10.1002/smtd.202401120 (2025, , Design of Self-Standing Chiral Covalent-Organic Framework Nanochannel )
+- `CN-COF-1` -> 10.1038/s41467-025-56009-3 (2025, , Deciphering a volcano-shaped relationship between radical stability an)
+- `CN-COF-2` -> 10.1038/s41467-025-56009-3 (2025, , Deciphering a volcano-shaped relationship between radical stability an)
+- `CNF-COF` -> 10.1021/jacs.3c10691 (2024, , Ambient Aqueous Synthesis of Imine-Linked Covalent Organic Frameworks )
+- `COF 2` -> 10.1038/s41467-025-66679-8 (2025, , Charge transfer in triphenylamine-tetrazine covalent organic framework)
+- `COF 2-Zn` -> 10.1021/jacs.4c13982 (2025, , Rapid Crystallization and Versatile Metalation of Acetylhydrazone-Link)
+- `COF 3` -> 10.1021/acsami.4c09568 (2025, , Single Na- and K-Ion-Conducting Sulfonated -NH-Linked Covalent Organic)
+- `COF powder` -> 10.1021/acsami.3c06435 (2023, , Salt-Assisted Fabrication of a Water-Based Covalent Organic Framework )
+- `COF-0CN` -> 10.1002/anie.202318562 (2024, , Efficient Photosynthesis of Hydrogen Peroxide by Cyano-Containing Cova)
+- `COF-103` -> 10.1126/science.1139915 (2007, , Designed synthesis of 3D covalent organic frameworks.)
+- `COF-105` -> 10.1021/ja803247y (2008, , Covalent organic frameworks as exceptional hydrogen storage materials.)
+- `COF-112` -> 10.1021/jacs.7b07457 (2017, , A Synthetic Route for Crystals of Woven Structures, Uniform Nanocrysta)
+- `COF-119` -> 10.1021/jacs.0c07015 (2020, , Ester-Linked Crystalline Covalent Organic Frameworks.)
+- `COF-11Å` -> 10.1021/ja203807h (2011, , Enhanced hydrolytic stability of self-assembling alkylated two-dimensi)
+- `COF-120` -> 10.1021/jacs.0c07015 (2020, , Ester-Linked Crystalline Covalent Organic Frameworks.)
+- `COF-122` -> 10.1021/jacs.0c07015 (2020, , Ester-Linked Crystalline Covalent Organic Frameworks.)
+- `COF-14Å` -> 10.1021/ja203807h (2011, , Enhanced hydrolytic stability of self-assembling alkylated two-dimensi)
+- `COF-16Å` -> 10.1021/ja203807h (2011, , Enhanced hydrolytic stability of self-assembling alkylated two-dimensi)
+- `COF-1CN` -> 10.1002/anie.202318562 (2024, , Efficient Photosynthesis of Hydrogen Peroxide by Cyano-Containing Cova)
+- `COF-2` -> 10.1038/s41467-025-66679-8 (2025, , Charge transfer in triphenylamine-tetrazine covalent organic framework)
+- `COF-202` -> 10.1021/ja805064f (2008, , Reticular synthesis of covalent organic borosilicate frameworks.)
+- `COF-2CN` -> 10.1002/anie.202318562 (2024, , Efficient Photosynthesis of Hydrogen Peroxide by Cyano-Containing Cova)
+- `COF-3` -> 10.1021/acsami.4c09568 (2025, , Single Na- and K-Ion-Conducting Sulfonated -NH-Linked Covalent Organic)
+- `COF-303` -> 10.1126/science.aat7679 (2018, , Single-crystal x-ray diffraction structures of covalent organic framew)
+- `COF-305` -> 10.21203/rs.3.rs-3402628/v1 (2023, , Encoding Ordered Complexity to Covalent Organic Frameworks)
+- `COF-308` -> 10.1021/jacs.4c18749 (2025, , Rigidity Reinforcement of 3D Covalent Organic Frameworks by Controllin)
+- `COF-316` -> 10.1021/jacs.8b08374 (2018, , Crystalline Dioxin-Linked Covalent Organic Frameworks from Irreversibl)
+- `COF-320N` -> 10.1002/anie.202424184 (2025, , Regulating Water Molecules via Bioinspired Covalent Organic Framework )
+- `COF-340` -> 10.1021/jacs.9b05626 (2019, , Reticular Synthesis of Multinary Covalent Organic Frameworks.)
+- `COF-346` -> 10.1021/jacs.9b05626 (2019, , Reticular Synthesis of Multinary Covalent Organic Frameworks.)
+- `COF-360` -> 10.1021/jacs.9b05626 (2019, , Reticular Synthesis of Multinary Covalent Organic Frameworks.)
+- `COF-366` -> 10.1021/acsnano.4c18473 (2025, , Heterogeneity-Segment Charge-Induced-Coupling Catalysis of Component-S)
+- `COF-366-Co` -> 10.1002/smll.202004933 (2021, , Construction of Donor-Acceptor Heterojunctions in Covalent Organic Fra)
+- `COF-38` -> 10.1021/jacs.1c13468 (2022, , Entanglement of Square Nets in Covalent Organic Frameworks.)
+- `COF-39` -> 10.1021/jacs.1c13468 (2022, , Entanglement of Square Nets in Covalent Organic Frameworks.)
+- `COF-42` -> 10.1021/ja204728y (2011, , Crystalline covalent organic frameworks with hydrazone linkages.)
+- `COF-43` -> 10.1021/ja204728y (2011, , Crystalline covalent organic frameworks with hydrazone linkages.)
+- `COF-505` -> 10.1126/science.aad4011 (2016, , Weaving of organic threads into a crystalline covalent organic framewo)
+- `COF-6` -> 10.1021/ja9015765 (2009, , Storage of hydrogen, methane, and carbon dioxide in highly porous cova)
+- `COF-609` -> 10.1021/acs.nanolett.1c02050 (2021, , Three-Dimensional Covalent Organic Frameworks with Cross-Linked Pores )
+- `COF-609-Im` -> 10.1021/jacs.2c05382 (2022, , Covalent Organic Frameworks for Carbon Dioxide Capture from Air.)
+- `COF-616` -> 10.1002/anie.201912579 (2020, , Amidation, Esterification, and Thioesterification of a Carboxyl-Functi)
+- `COF-66` -> 10.1039/d2cp04196k (2022, , Electronic structure evolution induced by the charge redistribution du)
+- `COF-701` -> 10.1021/jacs.9b02848 (2019, , Porous Crystalline Olefin-Linked Covalent Organic Frameworks.)
+- `COF-709` -> 10.1021/jacs.4c14971 (2024, , Bonding of Polyethylenimine in Covalent Organic Frameworks for CO 2  C)
+- `COF-76` -> 10.1021/jacs.9b13971 (2020, , Reticulating 1D Ribbons into 2D Covalent Organic Frameworks by Imine a)
+- `COF-77` -> 10.1021/jacs.9b13971 (2020, , Reticulating 1D Ribbons into 2D Covalent Organic Frameworks by Imine a)
+- `COF-78` -> 10.1021/jacs.9b13971 (2020, , Reticulating 1D Ribbons into 2D Covalent Organic Frameworks by Imine a)
+- `COF-8` -> 10.1021/ja9015765 (2009, , Storage of hydrogen, methane, and carbon dioxide in highly porous cova)
+- `COF-808` -> 10.1002/anie.201909020 (2019, , Covalent Organic Frameworks as Favorable Constructs for Photodynamic T)
+- `COF-909` -> 10.1002/anie.201909020 (2019, , Covalent Organic Frameworks as Favorable Constructs for Photodynamic T)
+- `COF-919` -> 10.1038/s41467-023-41121-z (2023, , Integration of AIEgens into covalent organic frameworks for pyroptosis)
+- `COF-921` -> 10.1021/acsami.4c20420 (2025, , Harnessing Pore Size in COF Membranes: A Concentration Gradient-Driven)
+- `COF-923` -> 10.1002/anie.202216073 (2023, , Isomeric Oligo(Phenylenevinylene)-Based Covalent Organic Frameworks wi)
+- `COF-932` -> 10.1002/anie.202216073 (2023, , Isomeric Oligo(Phenylenevinylene)-Based Covalent Organic Frameworks wi)
+- `COF-BDP` -> 10.1039/d1cc06330h (2022, , A CuS- and BODIPY-loaded nanoscale covalent organic framework for syne)
+- `COF-BFTB-H` -> 10.1002/anie.202420218 (2025, , Covalent Organic Frameworks for Boosting H 2 O 2  Photosynthesis via t)
+- `COF-BT` -> 10.1002/anie.202112924 (2021, , Towards High-Performance Resistive Switching Behavior through Embeddin)
+- `COF-BTT-TAPT` -> 10.1002/anie.202409926 (2024, , High Performance Memristors Based on Imine-Linked Covalent Organic Fra)
+- `COF-Bu` -> 10.1016/j.jcis.2021.02.010 (2021, , Cationic covalent-organic framework for sulfur storage with high-perfo)
+- `COF-CN` -> 10.1021/acsami.0c15780 (2020, , Construction of the 1D Covalent Organic Framework/2D g-C 3 N 4  Hetero)
+- `COF-CN-S` -> 10.1002/adma.202305818 (2024, , Constructing Cooperative Interface via Bi-Functional COF for Facilitat)
+- `COF-COOH` -> 10.1021/acsami.2c13402 (2022, , Superhydrophilic Modification of Polyvinylidene Fluoride Membrane via )
+- `COF-DH-Eth` -> 10.1002/anie.202420218 (2025, , Covalent Organic Frameworks for Boosting H 2 O 2  Photosynthesis via t)
+- `COF-DH-H` -> 10.1002/anie.202420218 (2025, , Covalent Organic Frameworks for Boosting H 2 O 2  Photosynthesis via t)
+- `COF-DM` -> 10.1021/acs.inorgchem.0c03783 (2021, , Gram-Scale Synthesis of Cu(II)@COF via Solid-State Coordination Approa)
+- `COF-DP` -> 10.3724/sp.j.1123.2021.03013 (2022, , [Preparation of molecularly imprinted polymers based on covalent organ)
+- `COF-DhaTab` -> 10.1021/acsami.9b17324 (2019, , Thiol-Ene Click Synthesis of Phenylboronic Acid-Functionalized Covalen)
+- `COF-F6` -> 10.1039/d3cp01510f (2023, ,  In silico  screening of nanoporous materials for urea removal in hemo)
+- `COF-H` -> 10.1021/acs.nanolett.4c01048 (2024, , Efficient Proton Transfer and Charge Separation within Covalent Organi)
+- `COF-H1` -> 10.1016/j.aca.2024.342502 (2024, , Visually evaluating drug efficacy in living cells using COF-based fluo)
+- `COF-HNU38` -> 10.1002/anie.202406855 (2024, , Efficient Capture and Low Energy Release of NH 3  by Azophenol Decorat)
+- `COF-HQ` -> 10.1021/acsami.8b05484 (2018, , Covalent Organic Framework Functionalized with 8-Hydroxyquinoline as a)
+- `COF-IL` -> 10.1021/acs.inorgchem.5c04647 (2025, , Cu(I)-Anchored NHC-Functionalized Covalent Organic Framework (COF) for)
+- `COF-IM` -> 10.3390/molecules29215076 (2024, , Metal Imidazole-Modified Covalent Organic Frameworks as Electrocatalys)
+- `COF-Im` -> 10.3390/molecules29215076 (2024, , Metal Imidazole-Modified Covalent Organic Frameworks as Electrocatalys)
+- `COF-JLU2` -> 10.1002/chem.201501206 (2015, , An Azine-Linked Covalent Organic Framework: Synthesis, Characterizatio)
+- `COF-JLU3` -> 10.1039/c6cc01476c (2016, , A robust and luminescent covalent organic framework as a highly sensit)
+- `COF-JLU4` -> 10.1039/c6cc05748a (2016, , Covalent organic frameworks as pH responsive signaling scaffolds.)
+- `COF-JLU44` -> 10.1002/anie.202501869 (2025, , Fully Conjugated Benzobisoxazole-Bridged Covalent Organic Frameworks f)
+- `COF-JLU45` -> 10.1002/anie.202501869 (2025, , Fully Conjugated Benzobisoxazole-Bridged Covalent Organic Frameworks f)
+- `COF-JLU51` -> 10.1002/anie.202411546 (2024, , Tris(triazolo)triazine-Based Covalent Organic Frameworks for Efficient)
+- `COF-JLU52` -> 10.1002/anie.202411546 (2024, , Tris(triazolo)triazine-Based Covalent Organic Frameworks for Efficient)
+- `COF-LZU8` -> 10.1021/jacs.5b10754 (2016, , Thioether-Based Fluorescent Covalent Organic Framework for Selective D)
+- `COF-N` -> 10.1021/acsami.2c14882 (2022, , Linker Engineering of 2D Imine Covalent Organic Frameworks for the Het)
+- `COF-NHC` -> 10.1002/anie.202207478 (2022, , A CO 2  -Masked Carbene Functionalized Covalent Organic Framework for )
+- `COF-NN` -> 10.1021/acsami.0c12785 (2020, , Design of Fluorescent and Robust Covalent Organic Framework Host Matri)
+- `COF-Na` -> 10.1021/acsami.0c12317 (2020, , Versatile Platform of Ion Conducting 2D Anionic Germanate Covalent Org)
+- `COF-O` -> 10.1002/smll.202405974 (2024, , Sulfur and Wavy-Stacking Boosted Superior Lithium Storage in 2D Covale)
+- `COF-OEt` -> 10.1016/j.matchemphys.2021.125382 (2022, , Atomistic insight into 2D COFs as antiviral agents against SARS-CoV-2.)
+- `COF-OMe` -> 10.1016/j.jcis.2025.138180 (2025, , Integration of heterojunction and pore wall engineering on functionali)
+- `COF-PAN` -> 10.1021/acs.langmuir.9b02661 (2019, , Bioinspired Superwettable Covalent Organic Framework Nanofibrous Compo)
+- `COF-PI-2` -> 10.1021/acs.inorgchem.1c01975 (2021, , Metalloporphyrin and Ionic Liquid-Functionalized Covalent Organic Fram)
+- `COF-PTO` -> 10.1002/adma.202314050 (2024, , Self-Charging Aqueous Zn//COF Battery with UltraHigh Self-Charging Eff)
+- `COF-Ph` -> 10.1016/j.talanta.2018.06.032 (2018, , Covalent organic framework as a novel electrochemical platform for hig)
+- `COF-Ph-OH` -> 10.1016/j.jcis.2023.07.096 (2023, , Metalation of functionalized benzoquinoline-linked COFs for electrocat)
+- `COF-S-SH` -> 10.1021/jacs.6b12885 (2017, , Postsynthetically Modified Covalent Organic Frameworks for Efficient a)
+- `COF-SDU1` -> 10.1016/j.jphotobiol.2017.07.013 (2017, , Triazine-based covalent organic frameworks for photodynamic inactivati)
+- `COF-SQ` -> 10.1016/j.jcis.2021.09.150 (2022, , Functionalized triazine-based covalent organic frameworks containing q)
+- `COF-TFPA` -> 10.3390/nano15050354 (2025, , The Preparation of Robust Gully-like Surface of Stainless Steel Fiber-)
+- `COF-TMT-BT` -> 10.1002/anie.202216136 (2023, , Supramolecular Engineering of Cathode Materials for Aqueous Zinc-ion E)
+- `COF-TPBD` -> 10.1002/chir.23405 (2022, , A covalent organic framework for chiral capillary electrochromatograph)
+- `COF-TPT-Azo` -> 10.1002/anie.202409250 (2024, , Azobenzene-Bridged Covalent Organic Frameworks Boosting Photocatalytic)
+- `COF-TPT-TPA` -> 10.1002/anie.202409250 (2024, , Azobenzene-Bridged Covalent Organic Frameworks Boosting Photocatalytic)
+- `COF-TT-BT` -> 10.1002/anie.202112924 (2021, , Towards High-Performance Resistive Switching Behavior through Embeddin)
+- `COF-TT-TVT` -> 10.1002/anie.202112924 (2021, , Towards High-Performance Resistive Switching Behavior through Embeddin)
+- `COF-TZ` -> 10.1021/acsami.1c21264 (2022, , Metal Nanoparticles@Covalent Organic Framework@Enzymes: A Universal Pl)
+- `COF-TfpBpy` -> 10.1002/anie.202200413 (2022, , Molecularly Engineered Covalent Organic Frameworks for Hydrogen Peroxi)
+- `COF-TpAzo` -> 10.1021/jacs.3c03562 (2023, , Covalent Organic Framework Cladding on Peptide-Amphiphile-Based Biomim)
+- `COF-TpPa-1` -> 10.2116/analsci.21c001 (2021, , Adsorption Performances of an Acid-stable 2D Covalent Organic Framewor)
+- `COF-hcb` -> 10.1016/bs.amb.2018.09.004 (2018, , Modification of Hexachlorobenzene to Molecules with Lower Long-Range T)
+- `COFs-Trif-Benz` -> 10.1016/j.jphotobiol.2017.07.013 (2017, , Triazine-based covalent organic frameworks for photodynamic inactivati)
+- `COOH-COF` -> 10.1021/acs.nanolett.1c02919 (2021, , Flexible and Robust Three-Dimensional Covalent Organic Framework Membr)
+- `CS-COF` -> 10.1002/anie.202412279 (2024, , Structure-Controlled Interpenetrated MOF@COF via C-C Linkage for Enhan)
+- `CTC-COF` -> 10.1016/j.chroma.2020.460867 (2020, , Photochemical synthesis of magnetic covalent organic framework/carbon )
+- `CTF-1-600` -> 10.3762/bjnano.11.62 (2020, , Nickel nanoparticles supported on a covalent triazine framework as ele)
+- `CTF-BT` -> 10.1039/d3cc02880a (2023, , Thiazole functionalized covalent triazine frameworks for C 2 H 6 /C 2 )
+- `CTF-BTT` -> 10.1002/anie.202416350 (2025, , Unprecedented Photocatalytic Hydrogen Peroxide Production via Covalent)
+- `CTF-FUM-350` -> 10.1021/acs.est.6b00425 (2016, , Covalent Triazine-Based Frameworks with Ultramicropores and High Nitro)
+- `CTV-COF-1` -> 10.1039/c3cc47652a (2014, , Thermally/hydrolytically stable covalent organic frameworks from a rig)
+- `CTV-COF-2` -> 10.1039/c3cc47652a (2014, , Thermally/hydrolytically stable covalent organic frameworks from a rig)
+- `Co-COF` -> 10.3390/molecules28124680 (2023, , Modulating the Oxygen Reduction Reaction Performance via Precisely Tun)
+- `Co-PI-COF` -> 10.1021/acsami.1c20729 (2022, , Metallated Isoindigo-Porphyrin Covalent Organic Framework Photocatalys)
+- `Co-TB COF` -> 10.1021/jacs.4c05555 (2024, , A Wurster-Type Covalent Organic Framework with Internal Electron Trans)
+- `CoPc-COF` -> 10.1021/jacs.1c06238 (2021, , Stable Bimetallic Polyphthalocyanine Covalent Organic Frameworks as Su)
+- `Cu(II)@COF-DM` -> 10.1021/acs.inorgchem.0c03783 (2021, , Gram-Scale Synthesis of Cu(II)@COF via Solid-State Coordination Approa)
+- `Cu-COF` -> 10.1021/acsami.2c07739 (2022, , Cu 2+  Embedded Three-Dimensional Covalent Organic Framework for Multi)
+- `CuDAPP-TP-COF layer` -> 10.1039/d4dt02658f (2024, , Noble metal-free porphyrin covalent organic framework layer for CO 2  )
+- `CuP-COF` -> 10.1002/advs.202407133 (2024, , Bacteria-Mediated Tumor-Targeting Delivery of Multienzyme-Mimicking Co)
+- `CuPc-COF` -> 10.1002/adma.202503086 (2025, , Directionally Modulated Zinc Deposition by a Robust Zincophilic Cu-Pht)
+- `CzBD COF` -> 10.1021/jacs.4c08951 (2024, , 3D Covalent Organic Frameworks with 16-Connectivity for Photocatalytic)
+- `CzBpy COF` -> 10.1021/jacs.4c08951 (2024, , 3D Covalent Organic Frameworks with 16-Connectivity for Photocatalytic)
+- `D-CCOF-F` -> 10.1002/anie.202413171 (2024, , Self-Standing Chiral Covalent Organic Framework Thin Films with Full-C)
+- `DAAQ-COF` -> 10.1002/anie.202210871 (2022, , Synergistic Manipulation of Hydrogen Evolution and Zinc Ion Flux in Me)
+- `DAAQ-TFP COF` -> 10.1016/j.jhazmat.2019.120983 (2020, , A redox-active covalent organic framework for the efﬁcient detection a)
+- `DAAQ-TFP-COF` -> 10.1016/j.jhazmat.2019.120983 (2020, , A redox-active covalent organic framework for the efﬁcient detection a)
+- `DAPH-TFP COF` -> 10.26434/chemrxiv.9185948.v1 (2019, , Phenazine–Based Covalent Organic Framework Cathode Materials with High)
+- `DBA-3D-COF 1` -> 10.1021/jacs.6b10316 (2016, , Metalation of a Mesoporous Three-Dimensional Covalent Organic Framewor)
+- `DBA-COF 1` -> 10.1021/jacs.6b06546 (2016, , Luminescent Covalent Organic Frameworks Containing a Homogeneous and H)
+- `DBA-COF 2` -> 10.1021/jacs.6b06546 (2016, , Luminescent Covalent Organic Frameworks Containing a Homogeneous and H)
+- `DBC-2P` -> 10.1002/anie.201909554 (2019, , Stable 2D Heteroporous Covalent Organic Frameworks for Efficient Ionic)
+- `DBD-BTTH` -> 10.1021/acsami.1c04419 (2021, , Covalent Organic Framework Sponges for Efficient Solar Desalination an)
+- `DF-TAPB-COF` -> 10.1039/d2ra05534a (2022, , Fluorinated covalent organic frameworks for efficient drug delivery.)
+- `DF-TATB-COF` -> 10.1039/d2ra05534a (2022, , Fluorinated covalent organic frameworks for efficient drug delivery.)
+- `DHBD-COF` -> 10.1021/acs.langmuir.3c01719 (2023, , Hydroxy-Rich Covalent Organic Framework for the Efficient Catalysis of)
+- `DHP-COF` -> 10.1021/jacs.1c13534 (2022, , Nonplanar Rhombus and Kagome 2D Covalent Organic Frameworks from Disto)
+- `DMTA-TPB2` -> 10.1021/acsami.4c20420 (2025, , Harnessing Pore Size in COF Membranes: A Concentration Gradient-Driven)
+- `DPA-MOF` -> 10.1007/s00216-021-03369-6 (2021, , A structure-dependent ratiometric fluorescence sensor based on metal-o)
+- `DPP-COF` -> 10.1021/acsami.2c12542 (2022, , Two-Dimensional Porphyrin-Based Covalent Organic Framework with Enlarg)
+- `DPP2-HHTP-COF` -> 10.1021/acs.chemmater.8b02882 (2019, , Scaffold-Induced Diketopyrrolopyrrole Molecular Stacks in a Covalent O)
+- `DQTb-COFs` -> 10.1016/j.jhazmat.2025.140554 (2025, , Anthraquinone sites engineering of covalent organic frameworks enables)
+- `DVA-COF` -> 10.1016/j.chroma.2023.463955 (2023, , In-situ growth of covalent organic framework on stainless steel needle)
+- `Dha-COF-Cu` -> 10.1002/anie.202413030 (2025, , Solid-Liquid-Gas Three-Phase Indirect Electrolysis Enabled by Affinity)
+- `DhaTab` -> 10.1002/cplu.202000104 (2020, , Cationic Surfactant-Modified Covalent Organic Frameworks for Nitrate R)
+- `DhaTab powder` -> 10.1016/j.aca.2024.342528 (2024, , Developing a novel strategy for fabricating matrix film to assess the )
+- `DhaTab-COF` -> 10.1021/acsami.9b14795 (2019, , Europium Ionic Liquid Grafted Covalent Organic Framework with Dual Lum)
+- `DhaTab-PBA` -> 10.1021/acsami.9b17324 (2019, , Thiol-Ene Click Synthesis of Phenylboronic Acid-Functionalized Covalen)
+- `DhaTab-V` -> 10.1021/acsami.9b17324 (2019, , Thiol-Ene Click Synthesis of Phenylboronic Acid-Functionalized Covalen)
+- `DiSe-Por` -> 10.1039/d2tb01015a (2022, , A diselenium-bridged covalent organic framework with pH/GSH/photo-trip)
+- `DvDf-C3XJ-COF` -> 10.1039/d4cc05468g (2024, , Hydrazone-linked covalent organic frameworks for fluorescence detectio)
+- `ECOF-3` -> 10.1118/1.4735800 (2012, , MO-D-218-02: Ultrasound Phantoms in Image Quality Measurements and Per)
+- `ETTA-Tz COF` -> 10.1021/acsami.2c04391 (2022, , Construction of Donor-Acceptor Heteroporous Covalent Organic Framework)
+- `FCOF-5` -> 10.1021/jacs.0c12505 (2021, , A Crystalline Three-Dimensional Covalent Organic Framework with Flexib)
+- `FDM-71` -> 10.1002/anie.202012947 (2021, , An Imine-Linked Metal-Organic Framework as a Reactive Oxygen Species G)
+- `FL-COF-1` -> 10.1021/acsami.6b14916 (2017, , Fluorene-Based Two-Dimensional Covalent Organic Framework with Thermoe)
+- `FPDC-TPA-COF` -> 10.1002/anie.202417493 (2025, , Integrating Multiple Redox-Active Units into Conductive Covalent Organ)
+- `FPDC-TPB-COF` -> 10.1002/anie.202417493 (2025, , Integrating Multiple Redox-Active Units into Conductive Covalent Organ)
+- `FPDC-TPT-COF` -> 10.1002/anie.202417493 (2025, , Integrating Multiple Redox-Active Units into Conductive Covalent Organ)
+- `FS-COFs` -> 10.1002/anie.202305355 (2023, , Sulfone-Modified Covalent Organic Frameworks Enabling Efficient Photoc)
+- `FS-OHOME-COF` -> 10.1002/anie.202403926 (2024, , Mixed-Linker Strategy for the Construction of Sulfone-Containing D-A-A)
+- `H-COF` -> 10.1021/jacs.5c09144 (2025, , Enantiopure Dual-Helical Covalent Organic Framework Nanotubes Mediated)
+- `HAT-COF` -> 10.1002/anie.9770638 (2026, , Dual-Redox Conjugated Bipolar Covalent Organic Framework Enables High-)
+- `HBC-COF` -> 10.1021/jacs.1c13534 (2022, , Nonplanar Rhombus and Kagome 2D Covalent Organic Frameworks from Disto)
+- `HEP-TAPB-COF` -> 10.1002/anie.202217479 (2023, , Covalent Organic Frameworks Containing Dual O 2  Reduction Centers for)
+- `HEP-TAPT-COF` -> 10.1002/anie.202217479 (2023, , Covalent Organic Frameworks Containing Dual O 2  Reduction Centers for)
+- `HFPB-TAPA` -> 10.1021/jacs.2c01199 (2022, , Isoreticular Series of Two-Dimensional Covalent Organic Frameworks wit)
+- `HOF/COF` -> 10.1002/anie.202414229 (2025, , 2D/2D Hydrogen-Bonded Organic Frameworks/Covalent Organic Frameworks S)
+- `HP-COF-1` -> 10.1021/jacs.5b09487 (2015, , Desymmetrized Vertex Design for the Synthesis of Covalent Organic Fram)
+- `HP-COF-2` -> 10.1021/jacs.5b09487 (2015, , Desymmetrized Vertex Design for the Synthesis of Covalent Organic Fram)
+- `HPB-COF` -> 10.1039/d1tb02255e (2022, , Polyoxometalate-covalent organic framework hybrid materials for pH-res)
+- `Hb-DBD` -> 10.1002/smll.202006882 (2021, , Low Band Gap Benzoxazole-Linked Covalent Organic Frameworks for Photo-)
+- `HqTpCOF` -> 10.1039/d3nr00898c (2023, , Stabilizing a zinc anode  via  a tunable covalent organic framework-ba)
+- `Hydrated COF-300` -> 10.1039/d3ra02202a (2023, , COF-300 synthesis and colloidal stabilization with substituted benzoic)
+- `IZ-COF` -> 10.1002/anie.202309480 (2023, , Linkage Microenvironment of Azoles-Related Covalent Organic Frameworks)
+- `Ionic-COF-Cl` -> 10.1002/anie.202414366 (2025, , Anion-Regulated Ionic Covalent Organic Frameworks for Highly Selective)
+- `JNM-1` -> 10.1002/adma.202311519 (2024, , Hot-Pressing Metal Covalent Organic Frameworks as Personal Protection )
+- `JNU-1` -> 10.1002/anie.201904160 (2019, , Induced Fit of C 2  H 2  in a Flexible MOF Through Cooperative Action )
+- `JUC-505` -> 10.1016/j.jhazmat.2021.127301 (2022, , Fabrication of synergistic sites on an oxygen-rich covalent organic fr)
+- `JUC-505-COOH` -> 10.1016/j.jhazmat.2021.127301 (2022, , Fabrication of synergistic sites on an oxygen-rich covalent organic fr)
+- `JUC-564` -> 10.26434/chemrxiv.12479075.v1 (2020, , Three-Dimensional Large-Pore Covalent Organic Framework with Stp Topol)
+- `JUC-565` -> 10.1002/anie.202108357 (2021, , Three-Dimensional Radical Covalent Organic Frameworks as Highly Effici)
+- `JUC-566` -> 10.1002/anie.202108357 (2021, , Three-Dimensional Radical Covalent Organic Frameworks as Highly Effici)
+- `JUC-568` -> 10.26434/chemrxiv.13311602.v1 (2020, , Three-Dimensional Triptycene-Based Covalent Organic Frameworks with ce)
+- `JUC-569` -> 10.26434/chemrxiv.13311602.v1 (2020, , Three-Dimensional Triptycene-Based Covalent Organic Frameworks with ce)
+- `JUC-663-X` -> 10.1021/jacs.4c10071 (2024, , Morphological Tuning of Covalent Organic Framework Single Crystals.)
+- `JUC-675` -> 10.1002/anie.202416240 (2025, , Constructing Donor-Acceptor Covalent Organic Frameworks for Highly Eff)
+- `JUC-677` -> 10.1002/anie.202416240 (2025, , Constructing Donor-Acceptor Covalent Organic Frameworks for Highly Eff)
+- `KUF-3` -> 10.1002/smll.202303640 (2023, , Aminal-Linked Covalent Organic Frameworks with hxl-a and Quasi-hcb Top)
+- `LZU-111` -> 10.1126/science.aat7679 (2018, , Single-crystal x-ray diffraction structures of covalent organic framew)
+- `LZU-192` -> 10.1021/jacs.8b00571 (2018, , Benzoxazole-Linked Ultrastable Covalent Organic Frameworks for Photoca)
+- `LZU-72` -> 10.1021/jacs.6b07516 (2016, , Constructing Crystalline Covalent Organic Frameworks from Chiral Build)
+- `LZU-76` -> 10.1021/jacs.6b07516 (2016, , Constructing Crystalline Covalent Organic Frameworks from Chiral Build)
+- `LZU-79` -> 10.1126/science.aat7679 (2018, , Single-crystal x-ray diffraction structures of covalent organic framew)
+- `MB-COF` -> 10.1016/j.jhazmat.2024.135791 (2024, , Nanozyme coating-gated multifunctional COF composite based dual-ratio )
+- `MCOF-1` -> 10.1039/c3cc45217d (2013, , A 3D microporous covalent organic framework with exceedingly high C3H8)
+- `MCOF3` -> 10.1021/acsami.3c05728 (2023, , Biomimetic Metal-Chalcogenide Agents Enable Synergistic Cancer Therapy)
+- `MOF-688` -> 10.1021/jacs.9b10418 (2019, , A Metal-Organic Framework of Organic Vertices and Polyoxometalate Link)
+- `MOF-901` -> 10.1021/jacs.6b01233 (2016, , A Titanium-Organic Framework as an Exemplar of Combining the Chemistry)
+- `MPCOF` -> 10.1016/j.jhazmat.2016.04.031 (2016, , "Stereoscopic" 2D super-microporous phosphazene-based covalent organic)
+- `MT-COF` -> 10.1021/acsami.4c01165 (2024, , Template-Free Self-Assembly of Hollow Microtubular Covalent Organic Fr)
+- `Me-COF` -> 10.1002/anie.202516235 (2026, , Cationic Covalent Organic Framework for Photocatalytic Defluorinative )
+- `N-COF` -> 10.1016/j.foodchem.2022.133007 (2022, , Novel N-riched covalent organic framework for solid-phase microextract)
+- `NCOF-1` -> 10.1016/j.jhazmat.2025.138055 (2025, , Constructing asymmetric D'-A-D" imine covalent organic frameworks to o)
+- `ND-COF-1` -> 10.1039/d1nr07593d (2022, , Norbornane-based covalent organic frameworks for gas separation.)
+- `ND-COF-2` -> 10.1039/d1nr07593d (2022, , Norbornane-based covalent organic frameworks for gas separation.)
+- `NDA-TN` -> 10.1002/anie.202007895 (2020, , Regenerable Covalent Organic Frameworks for Photo-enhanced Uranium Ads)
+- `NDA-TN-AO` -> 10.1002/anie.202007895 (2020, , Regenerable Covalent Organic Frameworks for Photo-enhanced Uranium Ads)
+- `NGA-COF` -> 10.21203/rs.3.rs-3720943/v1 (2023, , Single-Atom Platinum Sites with Asymmetric Coordination Environment on)
+- `NU-401` -> 10.1021/acsami.9b14439 (2019, , Modular Synthesis of Highly Porous Zr-MOFs Assembled from Simple Build)
+- `NUS-120` -> 10.1021/jacs.4c13256 (2024, , A Fully Saturated Covalent Organic Framework.)
+- `NUS-2` -> 10.1088/1361-648x/ab087e (2019, , Covalent organic framework with high capacity for the lithium ion batt)
+- `Ni-DBA-3D-COF` -> 10.1021/jacs.6b10316 (2016, , Metalation of a Mesoporous Three-Dimensional Covalent Organic Framewor)
+- `Ni-TAA` -> 10.1021/jacs.2c01996 (2022, , Redox-Active Covalent Organic Frameworks with Nickel-Bis(dithiolene) U)
+- `Ni@CzBpy COF` -> 10.1021/jacs.4c08951 (2024, , 3D Covalent Organic Frameworks with 16-Connectivity for Photocatalytic)
+- `N₀-COF` -> 10.1016/j.foodchem.2022.133007 (2022, , Novel N-riched covalent organic framework for solid-phase microextract)
+- `N₁-COF` -> 10.1016/j.foodchem.2022.133007 (2022, , Novel N-riched covalent organic framework for solid-phase microextract)
+- `N₂-COF` -> 10.1016/j.foodchem.2022.133007 (2022, , Novel N-riched covalent organic framework for solid-phase microextract)
+- `N₃-COF` -> 10.1016/j.foodchem.2022.133007 (2022, , Novel N-riched covalent organic framework for solid-phase microextract)
+- `N₄-COF` -> 10.1016/j.foodchem.2022.133007 (2022, , Novel N-riched covalent organic framework for solid-phase microextract)
+- `OC-COF` -> 10.1021/acsami.2c05220 (2022, , Antioxidant Biodegradable Covalent Cyclodextrin Frameworks as Particul)
+- `OH-COF` -> 10.1007/s00604-024-06860-w (2024, , Electrochemical sensor based on molecularly imprinted polypyrrole-MWCN)
+- `OH-TPBP-COF` -> 10.1002/chem.202000552 (2020, , Docking Site Modulation of Isostructural Covalent Organic Frameworks f)
+- `OMe-OH-TPBP-COF` -> 10.1002/chem.202000552 (2020, , Docking Site Modulation of Isostructural Covalent Organic Frameworks f)
+- `OZ-COF` -> 10.1002/anie.202309480 (2023, , Linkage Microenvironment of Azoles-Related Covalent Organic Frameworks)
+- `Obq-COF` -> 10.1038/s41467-025-56103-6 (2025, , Insights into excitonic behavior in single-atom covalent organic frame)
+- `P-COF` -> 10.1002/smll.202303897 (2023, , Positional Isomers of Covalent Organic Frameworks for Indoor Humidity )
+- `PA-COF` -> 10.1002/anie.202217103 (2023, , 2D Covalent Organic Framework for Water Harvesting with Fast Kinetics )
+- `PAF-6` -> 10.1016/j.talanta.2018.08.011 (2018, , From porous aromatic frameworks to nanoporous carbons: A novel solid-p)
+- `PB-COF` -> 10.1016/j.jhazmat.2024.135424 (2024, , Selective lead capture using amide-containing COFs: A novel strategy f)
+- `PB-PT-COF` -> 10.1002/smll.202406527 (2025, , Isomerization of Covalent Organic Frameworks for Efficiently Activatin)
+- `PB@COF` -> 10.1016/j.jhazmat.2024.135424 (2024, , Selective lead capture using amide-containing COFs: A novel strategy f)
+- `PC-COF` -> 10.1002/adma.202207245 (2022, , Ionothermal Synthesis of Fully Conjugated Covalent Organic Frameworks )
+- `PCOF-2` -> 10.1021/acsami.4c20420 (2025, , Harnessing Pore Size in COF Membranes: A Concentration Gradient-Driven)
+- `PCTF-1` -> 10.1002/anie.201801128 (2018, , Direct Synthesis of a Covalent Triazine-Based Framework from Aromatic )
+- `PD-COF` -> 10.1039/d3tb02939e (2024, , Phenanthroline-functionalized donor-acceptor covalent organic framewor)
+- `PD-COF-23` -> 10.1039/d0dt03205k (2020, , Donor-acceptor covalent organic frameworks of nickel(II) porphyrin for)
+- `PD-COF-23-Ni` -> 10.1039/d0dt03205k (2020, , Donor-acceptor covalent organic frameworks of nickel(II) porphyrin for)
+- `PD-COF1` -> 10.1002/anie.202417115 (2025, , Phenanthridine-based Covalent Organic Frameworks for Boosting Overall )
+- `PD-COF2` -> 10.1002/anie.202417115 (2025, , Phenanthridine-based Covalent Organic Frameworks for Boosting Overall )
+- `PDA-TAPB-COF` -> 10.1039/d2cc04374b (2022, , Synthesis of highly crystalline imine-linked covalent organic framewor)
+- `PEO-COF` -> 10.3390/molecules29081759 (2024, , Covalent Organic Framework Enhanced Solid Polymer Electrolyte for Lith)
+- `PER@PDA-COF-1` -> 10.1039/d2sc00260d (2022, , Efficacious and sustained release of an anticancer drug mitoxantrone f)
+- `PI-2-COF` -> 10.1039/d5cc02795k (2025, , A strategy for constructing chiral covalent organic frameworks from ac)
+- `PI-3-COF` -> 10.1021/jacs.3c02572 (2023, , Postsynthetic Transformation of Imine- into Nitrone-Linked Covalent Or)
+- `PI-COF` -> 10.1002/marc.202000402 (2020, , Design and Synthesis of Polyimide Covalent Organic Frameworks.)
+- `PI-COF-1` -> 10.1021/jacs.1c02145 (2021, , Two-Dimensional Covalent Organic Frameworks with Cobalt(II)-Phthalocya)
+- `PI-COF-2` -> 10.1021/jacs.1c02145 (2021, , Two-Dimensional Covalent Organic Frameworks with Cobalt(II)-Phthalocya)
+- `PI-COF-m10` -> 10.1038/s41598-017-00738-z (2017, , Amine-Functionalized Covalent Organic Framework for Efficient SO 2  Ca)
+- `PI-DP-COF` -> 10.1002/anie.202403918 (2024, , Zigzag Hopping Site Embedded Covalent Organic Frameworks Coating for Z)
+- `PI-DT-COF` -> 10.1002/anie.202403918 (2024, , Zigzag Hopping Site Embedded Covalent Organic Frameworks Coating for Z)
+- `PIC-BPY` -> 10.1021/ja0539802 (2006, , Ultrafast charge separation in a photoreactive rhenium-appended porphy)
+- `PIC-DP` -> 10.1007/s12119-021-09920-y (2022, , The Three Dimensions of Unsolicited Dick Pics: Men Who have Sex with M)
+- `PMDA-NiPc` -> 10.1002/smll.202303353 (2023, , Two Birds One Stone: Graphene Assisted Reaction Kinetics and Ionic Con)
+- `POR-COF` -> 10.1016/j.aca.2025.344760 (2025, , Preparation of cobalt porphyrin-based covalent organic framework doped)
+- `PP-COF` -> 10.20944/preprints202312.2004.v1 (2023, , Pyrene-Derived Covalent Organic Framework Films: Advancements in Acid )
+- `PPy-COF` -> 10.1016/j.aca.2025.344318 (2025, , Synthesis of a novel COF and its composite with PPY during cyclic volt)
+- `PT-COF` -> 10.1002/anie.202410097 (2024, , Tailoring Catalysis of Encapsulated Platinum Nanoparticles by Pore Wal)
+- `PT-COF50` -> 10.1021/jacs.2c02196 (2022, , A Pyrene-4,5,9,10-Tetraone-Based Covalent Organic Framework Delivers H)
+- `PT-PB-COF` -> 10.1002/smll.202406527 (2025, , Isomerization of Covalent Organic Frameworks for Efficiently Activatin)
+- `PTH-S-COF` -> 10.1002/anie.202423055 (2025, , Photosynthesis of H 2 O 2  using Phenothiazine-Based Covalent-Organic )
+- `PTP-COF` -> 10.1039/c7fd00051k (2017, , Structure-property-activity relationships in a pyridine containing azi)
+- `PV-COF` -> 10.1039/c9sc04663a (2019, , Remarkably efficient removal of toxic bromate from drinking water with)
+- `PY-BPY-COF` -> 10.1039/d3cc02948d (2023, , Constructing single atom sites on bipyridine covalent organic framewor)
+- `PY-COF` -> 10.1021/acsami.4c11616 (2024, , Orientation-Dependent Photocatalysis of Imine-Linked Covalent Organic )
+- `PYTA-PTDE-COF` -> 10.1021/acsami.4c11479 (2024, , Construction of One-Dimensional Covalent-Organic Framework Coordinated)
+- `Pc-PBBA COF` -> 10.1039/c3cp50492a (2013, , New Li-doped fullerene-intercalated phthalocyanine covalent organic fr)
+- `Ph-An-COF` -> 10.1007/s00894-019-4134-0 (2019, , Computational insights into the mechanism of formaldehyde detection by)
+- `Phos-COF-1` -> 10.1002/smll.201906005 (2020, , Phosphine-Based Covalent Organic Framework for the Controlled Synthesi)
+- `Por-CD-COF` -> 10.1039/d5ra08102e (2025, , Structural design of porous organic polymers to mitigate π-stacking-in)
+- `Por-COF` -> 10.1016/j.aca.2025.344760 (2025, , Preparation of cobalt porphyrin-based covalent organic framework doped)
+- `Por-COF-cya` -> 10.1002/anie.202423205 (2025, , Porphyrin-based Vinylene-linked 3D Covalent Organic Framework with Unp)
+- `Por-HQ-COF` -> 10.1002/adma.202415126 (2025, , A Covalent Organic Framework as Photocatalyst for Smart Conversion Bet)
+- `Por-PN-COF` -> 10.1002/anie.202417973 (2025, , Three-Dimensional Covalent Organic Framework with Dense Lithiophilic S)
+- `PorSe-CuPt` -> 10.1002/adma.202413002 (2025, , Radioactive Diselenide Bonded Covalent Organic Framework.)
+- `Pristine COF Membrane` -> 10.1002/anie.202104106 (2021, , Surface-Mediated Construction of an Ultrathin Free-Standing Covalent O)
+- `Pristine COFs` -> 10.1016/j.chroma.2024.465398 (2024, , Advances in covalent organic frameworks for sample preparation.)
+- `Py-1P` -> 10.1038/s41467-022-29086-x (2022, , Growing single crystals of two-dimensional covalent organic frameworks)
+- `Py-1P COF` -> 10.1073/pnas.2217081120 (2023, , Insertion of CO 2  in metal ion-doped two-dimensional covalent organic)
+- `Py-BDA-COF` -> 10.1021/jacs.4c15825 (2025, , Transforming 2D Imine into 3D Thiazole Covalent Organic Frameworks by )
+- `Py-Bpy-COF` -> 10.1039/d3cc02948d (2023, , Constructing single atom sites on bipyridine covalent organic framewor)
+- `Py-COF` -> 10.1021/acsami.4c11616 (2024, , Orientation-Dependent Photocatalysis of Imine-Linked Covalent Organic )
+- `Py-COF-αβ` -> 10.1002/adma.202500063 (2025, , Regulating the Isomerization Geometry and Energy State of Covalent Org)
+- `Py-COF-ββ` -> 10.1002/adma.202500063 (2025, , Regulating the Isomerization Geometry and Energy State of Covalent Org)
+- `Py-DBA-COF 1` -> 10.1021/jacs.6b06546 (2016, , Luminescent Covalent Organic Frameworks Containing a Homogeneous and H)
+- `Py-DBA-COF 2` -> 10.1021/jacs.6b06546 (2016, , Luminescent Covalent Organic Frameworks Containing a Homogeneous and H)
+- `Py-Da-COF` -> 10.1126/sciadv.aeb5242 (2026, , Pressure-driven steric hindrance engineering for maximizing photolumin)
+- `Py-FTP-BT-COF` -> 10.1002/anie.202006925 (2020, , Modulating Benzothiadiazole-Based Covalent Organic Frameworks via Halo)
+- `Py-HOF` -> 10.1021/acs.analchem.2c03635 (2022, , Pyrene-Based Hydrogen-Bonded Organic Frameworks as New Emitters with P)
+- `Py-HTP-BT-COF` -> 10.1002/anie.202006925 (2020, , Modulating Benzothiadiazole-Based Covalent Organic Frameworks via Halo)
+- `Py-MV-DBA-COF` -> 10.1021/jacs.6b06546 (2016, , Luminescent Covalent Organic Frameworks Containing a Homogeneous and H)
+- `Py-Py-COF` -> 10.1002/anie.202216719 (2023, , Pyrene-Based Covalent Organic Frameworks for Photocatalytic Hydrogen P)
+- `Py-TFIm-25 COF` -> 10.1038/s41467-023-40704-0 (2023, , Efficient and selective capture of thorium ions by a covalent organic )
+- `Py-TFImI-25 COF` -> 10.1038/s41467-023-40704-0 (2023, , Efficient and selective capture of thorium ions by a covalent organic )
+- `PyBp-COF` -> 10.1002/cssc.202402535 (2025, , Noble-Metal-Free Zn II -Anchored Pyrene-Based Covalent Organic Framewo)
+- `PyCOF-F` -> 10.1016/j.jcis.2024.09.189 (2025, , Interfacial design of pyrene-based covalent organic framework for over)
+- `PyCOF-H` -> 10.1016/j.jcis.2024.09.189 (2025, , Interfacial design of pyrene-based covalent organic framework for over)
+- `PyCOF-OH` -> 10.1016/j.jcis.2024.09.189 (2025, , Interfacial design of pyrene-based covalent organic framework for over)
+- `PyCOFamide` -> 10.1021/jacs.1c12020 (2022, , Supramolecular Reinforcement of a Large-Pore 2D Covalent Organic Frame)
+- `PyIm-COF` -> 10.1002/anie.202404563 (2024, , Pyridine-Based Covalent Organic Frameworks with Pyridyl-Imine Structur)
+- `PyPor-COF` -> 10.1021/acsnano.2c10423 (2022, , Highly Effective Generation of Singlet Oxygen by an Imidazole-Linked R)
+- `PyTz-COF` -> 10.1002/anie.202014408 (2021, , Thiazolo[5,4-d]thiazole-Based Donor-Acceptor Covalent Organic Framewor)
+- `Pyr-2D` -> 10.1021/acsami.0c00643 (2020, , Pyrazine-Linked 2D Covalent Organic Frameworks as Coating Material for)
+- `RICE-1` -> 10.1111/pbi.70020 (2025, , Gibberellin signalling mediates nucleocytoplasmic trafficking of Sucro)
+- `RT-COF-1` -> 10.1002/chem.201501692 (2015, , Direct On-Surface Patterning of a Crystalline Laminar Covalent Organic)
+- `S-COF` -> 10.1016/j.isci.2023.107348 (2023, , Tumor-derived covalent organic framework nanozymes for targeted chemo-)
+- `S-COFs` -> 10.1016/j.scitotenv.2022.156082 (2022, , A mussel-pearl side chain interaction in mercury(II) and phenol remova)
+- `S1-TP COF` -> 10.1039/d4sc06633b (2025, , Diacetylene-bridged covalent organic framework as crystalline graphdiy)
+- `S2-TP COF` -> 10.1039/d4sc06633b (2025, , Diacetylene-bridged covalent organic framework as crystalline graphdiy)
+- `S3-TP COF` -> 10.1039/d4sc06633b (2025, , Diacetylene-bridged covalent organic framework as crystalline graphdiy)
+- `SA-COF` -> 10.1021/jacs.7b02696 (2017, , Salicylideneanilines-Based Covalent Organic Frameworks as Chemoselecti)
+- `SB-PORPy-COF` -> 10.1021/acsami.7b06968 (2017, , Electrochemical Stimuli-Driven Facile Metal-Free Hydrogen Evolution fr)
+- `SCOF-2` -> 10.1021/ja800906f (2008, , Organized formation of 2D extended covalent organic frameworks at surf)
+- `SS-COF` -> 10.1002/smll.202205062 (2022, , Biodegradable Redox-Responsive AIEgen-Based-Covalent Organic Framework)
+- `Salen-COF` -> 10.1021/jacs.7b01523 (2017, , Salen-Based Covalent Organic Framework.)
+- `Salphen-COF` -> 10.1021/jacs.9b00485 (2019, , Three-dimensional Salphen-based Covalent-Organic Frameworks as Catalyt)
+- `Sb-COF` -> 10.1039/d2cc00254j (2022, , A nanostructured covalent organic framework with readily accessible tr)
+- `SiCOF-5` -> 10.1021/jacs.8b01774 (2018, , 3D Anionic Silicate Covalent Organic Framework with srs Topology.)
+- `SonoCOF-9` -> 10.1002/anie.202415088 (2025, , Achieving Sub-ppm Sensitivity in SO 2  Detection with a Chemically Sta)
+- `T-COF` -> 10.1039/d1sc05893b (2021, , Design of well-defined shell-core covalent organic frameworks/metal su)
+- `T-COF 1` -> 10.1002/anie.202522512 (2026, , Engineering Intralayer Anisotropy in Covalent Organic Frameworks.)
+- `T-COF 2` -> 10.1021/jacs.0c00923 (2020, , Construction of Fully Conjugated Covalent Organic Frameworks via Facil)
+- `T-COF-1` -> 10.1002/anie.202522512 (2026, , Engineering Intralayer Anisotropy in Covalent Organic Frameworks.)
+- `T-COF-2` -> 10.1021/jacs.0c00923 (2020, , Construction of Fully Conjugated Covalent Organic Frameworks via Facil)
+- `TABQ-COF` -> 10.1002/anie.202424025 (2025, , Dual Active Site Covalent Organic Framework Anode Enables Stable Aqueo)
+- `TACOF-1` -> 10.1002/anie.202408802 (2024, , Integrating Multipolar Structures and Carboxyl Groups in sp 2 -Carbon )
+- `TACOF-1-COOH` -> 10.1002/anie.202408802 (2024, , Integrating Multipolar Structures and Carboxyl Groups in sp 2 -Carbon )
+- `TAEB-COF` -> 10.1021/acsami.1c10870 (2021, , Alkynyl-Based Covalent Organic Frameworks as High-Performance Anode Ma)
+- `TAM-TFPB-COF` -> 10.1021/jacs.4c09680 (2024, , Single-Crystalline 3D Covalent Organic Frameworks with Exceptionally H)
+- `TANG-COF` -> 10.1021/jacs.9b11528 (2020, , A Two-Dimensional Poly(azatriangulene) Covalent Organic Framework with)
+- `TAPA-PDA` -> 10.1021/acsami.2c14341 (2022, , Microwave Facilitated Covalent Organic Framework/Transition Metal Dich)
+- `TAPA-PDA COF` -> 10.1021/acsami.2c14341 (2022, , Microwave Facilitated Covalent Organic Framework/Transition Metal Dich)
+- `TAPB-BMTTPA-COF` -> 10.3390/nano15100714 (2025, , Enhanced Separation of Palladium from Nuclear Wastewater by the Sulfur)
+- `TAPB-BPTA` -> 10.1016/j.jpha.2022.06.005 (2022, ,  In situ  synthesis of a spherical covalent organic framework as a sta)
+- `TAPB-BTCA` -> 10.1016/j.chroma.2023.463905 (2023, , In situ growth of imine-based covalent organic framework as stationary)
+- `TAPB-COF` -> 10.1021/acsami.4c14161 (2024, , Primary Amine-Functionalized Chiral Covalent Organic Framework Enables)
+- `TAPB-DMPDA` -> 10.1021/jacs.2c07166 (2022, , Single-Crystalline Imine-Linked Two-Dimensional Covalent Organic Frame)
+- `TAPB-DMTA-COF` -> 10.1039/d1sc03963f (2021, , Solvothermal depolymerization and recrystallization of imine-linked tw)
+- `TAPB-DMTP COF` -> 10.1002/asia.202400753 (2024, , Construction of a Defective Chiral Covalent Organic Framework for Fluo)
+- `TAPB-DMTP-COF` -> 10.1002/asia.202400753 (2024, , Construction of a Defective Chiral Covalent Organic Framework for Fluo)
+- `TAPB-OMeTA` -> 10.1021/jacs.2c08214 (2022, , Tunable Interlayer Shifting in Two-Dimensional Covalent Organic Framew)
+- `TAPB-PDA` -> 10.1016/j.chroma.2023.464474 (2023, , Synthesis of composite materials combining magnetic metal-organic fram)
+- `TAPB-PDA COF` -> 10.1002/chem.202000837 (2020, , pH-Dependent Slipping and Exfoliation of Layered Covalent Organic Fram)
+- `TAPB-TA` -> 10.1021/jacs.4c10273 (2024, , Preserving High Porosity of Covalent Organic Frameworks via Functional)
+- `TAPB-TA COF` -> 10.1016/j.foodchem.2025.145616 (2025, , Preparation of stir bars coated with N-modified COFs and application t)
+- `TAPB-TA/PDA` -> 10.1021/jacs.4c10273 (2024, , Preserving High Porosity of Covalent Organic Frameworks via Functional)
+- `TAPB-TFP` -> 10.1002/jssc.70488 (2026, , Determination of Pyrrolizidine Alkaloids and Their N‑Oxides in Bee Pol)
+- `TAPB-TFPA` -> 10.1016/j.talanta.2026.130537 (2026, , Photoelectrochemical highly efficient detection of β-amyloid 1-42 base)
+- `TAPB-TFPB` -> 10.1002/rcm.9987 (2025, , Covalent Organic Framework Nanofilm-Assisted Laser Desorption Ionizati)
+- `TAPB-TFS-COF` -> 10.1021/jacs.4c09680 (2024, , Single-Crystalline 3D Covalent Organic Frameworks with Exceptionally H)
+- `TAPFY-COF` -> 10.1021/jacs.1c02932 (2021, , Construction of Interlayer Conjugated Links in 2D Covalent Organic Fra)
+- `TAPFY-COF-film` -> 10.1021/jacs.1c02932 (2021, , Construction of Interlayer Conjugated Links in 2D Covalent Organic Fra)
+- `TAPP-BDP` -> 10.1021/acsami.2c05953 (2022, , Construction of D-A-Conjugated Covalent Organic Frameworks with Enhanc)
+- `TAPP-COF` -> 10.1002/anie.201708526 (2018, , Microtubular Self-Assembly of Covalent Organic Frameworks.)
+- `TAPP-ETTB COF` -> 10.1021/acsami.1c20398 (2022, , Ion-Selective Covalent Organic Framework Membranes as a Catalytic Poly)
+- `TAPP-TFPP-COF` -> 10.1021/acsami.0c06022 (2020, , Semiconductive Porphyrin-Based Covalent Organic Frameworks for Sensiti)
+- `TAPT-COF` -> 10.1039/d4cp01963f (2024, , Characterization of a conjugate between poly( N -vinyl caprolactam) an)
+- `TAPT-DHTA` -> 10.1021/acsami.7b05870 (2017, , Two-Dimensional Imine-Linked Covalent Organic Frameworks as a Platform)
+- `TAPT-DHTA-COF` -> 10.1021/acsami.7b05870 (2017, , Two-Dimensional Imine-Linked Covalent Organic Frameworks as a Platform)
+- `TAPT-HTA-COF` -> 10.1016/j.jcis.2022.09.111 (2023, , Rational modification of hydroxy-functionalized covalent organic frame)
+- `TB COF` -> 10.1021/jacs.4c05555 (2024, , A Wurster-Type Covalent Organic Framework with Internal Electron Trans)
+- `TB-COF` -> 10.1021/jacs.4c05555 (2024, , A Wurster-Type Covalent Organic Framework with Internal Electron Trans)
+- `TB-COF membrane` -> 10.1002/anie.202419946 (2025, , Vacuum-Assisted Confined Growth of MOF@COF Composite Membranes with En)
+- `TBC-COF` -> 10.1002/anie.202405763 (2024, , Regulating the Topology of Covalent Organic Frameworks for Boosting Ov)
+- `TBD-COF` -> 10.1021/acsami.2c14882 (2022, , Linker Engineering of 2D Imine Covalent Organic Frameworks for the Het)
+- `TBT-COF` -> 10.1039/d3cc03446a (2023, , Fabricating  s -collidine-derived vinylene-linked covalent organic fra)
+- `TBp-COF` -> 10.3390/nano14070643 (2024, , Nitrogen-Rich Triazine-Based Covalent Organic Frameworks as Efficient )
+- `TCOF` -> 10.1002/smll.202301928 (2023, , Single-Atom Engineering of Covalent Organic Framework for Photocatalyt)
+- `TD-COF` -> 10.1016/j.scib.2022.09.010 (2022, , Engineering single-atom active sites anchored covalent organic framewo)
+- `TDFP-1` -> 10.1002/cssc.201601571 (2017, , A New Triazine-Based Covalent Organic Framework for High-Performance C)
+- `TF-COF` -> 10.1093/nar/gkae706 (2024, , Rapid profiling of transcription factor-cofactor interaction networks )
+- `TFBAzine` -> 10.1039/d1ra02104d (2021, , Facile fabrication of hollow tubular covalent organic frameworks using)
+- `TFBFH` -> 10.1039/d1ra02104d (2021, , Facile fabrication of hollow tubular covalent organic frameworks using)
+- `TFP-BT-COF` -> 10.1002/anie.202303606 (2023, , Regulation of Redox Molecular Junctions in Covalent Organic Frameworks)
+- `TFPA-TAPT-COF` -> 10.1038/s41467-024-45457-y (2024, , Robust links in photoactive covalent organic frameworks enable effecti)
+- `TFPA-TAPT-COF-Q` -> 10.1038/s41467-024-45457-y (2024, , Robust links in photoactive covalent organic frameworks enable effecti)
+- `TFPA-TAPT-COF-Q'` -> 10.1038/s41467-024-45457-y (2024, , Robust links in photoactive covalent organic frameworks enable effecti)
+- `TFPA-TPB-COF` -> 10.1038/s41467-024-45457-y (2024, , Robust links in photoactive covalent organic frameworks enable effecti)
+- `TFPA-TPB-COF-Q` -> 10.1038/s41467-024-45457-y (2024, , Robust links in photoactive covalent organic frameworks enable effecti)
+- `TFPA-TPB-COF-Q'` -> 10.1038/s41467-024-45457-y (2024, , Robust links in photoactive covalent organic frameworks enable effecti)
+- `TFPB-BD` -> 10.1016/j.chroma.2021.462239 (2021, , In situ room-temperature preparation of a covalent organic framework a)
+- `TFPB-DAPO-COF` -> 10.1039/d4cc06620k (2025, , Phenoxazine-based covalent organic frameworks as a turn-off fluorescen)
+- `TFPB-TAPB-COF` -> 10.1021/acs.nanolett.5c05584 (2026, , Electronic Structure Modulation in Covalent Organic Frameworks through)
+- `TFPB-TRZ` -> 10.1039/d4sc03163f (2024, , A triazole-based covalent organic framework as a photocatalyst toward )
+- `TFPPy-PyTTA-COF` -> 10.1039/d0ra02142c (2020, , Post-synthetic modification of imine linkages of a covalent organic fr)
+- `TFPT-COF` -> 10.1002/smll.202301998 (2023, , From Supramolecular Organic Cages to Porous Covalent Organic Framework)
+- `TFPT-DAPO-COF` -> 10.1039/d4cc06620k (2025, , Phenoxazine-based covalent organic frameworks as a turn-off fluorescen)
+- `TG-PD COF` -> 10.1038/s41467-024-53945-4 (2024, , Cationic covalent organic framework for the fluorescent sensing and co)
+- `TMT-COF` -> 10.1021/acsami.5c03943 (2025, , Benzophenone-Based Polymers and Covalent Organic Framework for Photoca)
+- `TN-COF` -> 10.1002/anie.202525690 (2026, , Tri(Thiophene-Nitrile) Covalent Organic Frameworks With Low HOMO/LUMO )
+- `TP-COF` -> 10.1016/j.jcis.2025.01.231 (2025, , Sea urchin-like covalent organic frameworks/TiO 2  heterostructure for)
+- `TP-COF-BZ` -> 10.1021/jacs.7b02303 (2017, , Toward Covalent Organic Frameworks Bearing Three Different Kinds of Po)
+- `TP-COF-DAB` -> 10.1021/jacs.7b02303 (2017, , Toward Covalent Organic Frameworks Bearing Three Different Kinds of Po)
+- `TP-EDDA COF` -> 10.1039/d2ra06838a (2022, , Adsorption of sulfur into an alkynyl-based covalent organic framework )
+- `TP-Por` -> 10.1021/acsami.1c10031 (2021, , Light-Activated Biodegradable Covalent Organic Framework-Integrated He)
+- `TP-Por CON` -> 10.1021/acsami.1c10031 (2021, , Light-Activated Biodegradable Covalent Organic Framework-Integrated He)
+- `TP@VL-COF` -> 10.1039/d4dt00788c (2024, , Synergistic reductive catalytic effects of an organic and inorganic hy)
+- `TPA-COF` -> 10.1021/acs.langmuir.2c03379 (2023, , Covalent Organic Framework as a Metal-Free Photocatalyst for Dye Degra)
+- `TPAD-COF` -> 10.1002/anie.202201900 (2022, , Superhydrophilic 2D Covalent Organic Frameworks as Broadband Absorbers)
+- `TPAPC-COF` -> 10.1002/anie.201915569 (2020, , A Corrole-Based Covalent Organic Framework Featuring Desymmetrized Top)
+- `TPB-COF` -> 10.1021/jacs.1c03042 (2021, , Tuning the Topology of Three-Dimensional Covalent Organic Frameworks v)
+- `TPB-COF-OMe` -> 10.1021/jacs.1c03042 (2021, , Tuning the Topology of Three-Dimensional Covalent Organic Frameworks v)
+- `TPB-PEO-9-COF` -> 10.1039/d4dt01424c (2024, , Superionic conduction in a Mg 2+ -containing covalent organic framewor)
+- `TPB-PEO-9-COF-Mg` -> 10.1039/d4dt01424c (2024, , Superionic conduction in a Mg 2+ -containing covalent organic framewor)
+- `TPB-TFB COF` -> 10.1016/j.talanta.2022.123341 (2022, , Covalent organic framework-based solid phase microextraction coupled w)
+- `TPB-TP-COF` -> 10.1021/jacs.6b08377 (2016, , Chemical Conversion of Linkages in Covalent Organic Frameworks.)
+- `TPDA` -> 10.1021/acs.analchem.4c04534 (2024, , Analyte-Induced Specific Regulation of Light-Responsive COF-Cu Nanozym)
+- `TPDA COF` -> 10.1016/j.jcis.2024.06.124 (2024, , A singlet oxygen-storing covalent organic framework for "Afterglow" ph)
+- `TPDA-BDA COF` -> 10.1002/anie.202424720 (2025, , Rational Design Two- or Four-Electron Reaction Pathway Covalent Organi)
+- `TPE-COF` -> 10.1038/s41467-018-07670-4 (2018, , An AIEgen-based 3D covalent organic framework for white light-emitting)
+- `TPE-COF-I` -> 10.1021/acsami.4c20420 (2025, , Harnessing Pore Size in COF Membranes: A Concentration Gradient-Driven)
+- `TPT-COF` -> 10.1039/c6cc01171c (2016, , Highly crystalline covalent organic frameworks from flexible building )
+- `TPT-COF-1` -> 10.1039/c6cc01171c (2016, , Highly crystalline covalent organic frameworks from flexible building )
+- `TPT-COF-2` -> 10.1039/c6cc01171c (2016, , Highly crystalline covalent organic frameworks from flexible building )
+- `TPTF-COF` -> 10.1039/d5cc02252e (2025, , Fluorinated 2D covalent organic frameworks with  hcb  topology for sel)
+- `TPTt-COF` -> 10.1002/advs.202101884 (2021, , Construction of Core-Shell MOF@COF Hybrids with Controllable Morpholog)
+- `TPy-COF` -> 10.1002/anie.202415202 (2025, , Covalent Organic Framework Stabilized Single CoN 4 Cl 2  Site Boosts P)
+- `TPy-COF-Co` -> 10.1002/anie.202415202 (2025, , Covalent Organic Framework Stabilized Single CoN 4 Cl 2  Site Boosts P)
+- `TRITER-1` -> 10.1039/c5cc02147b (2015, , A triazine-based covalent organic polymer for efficient CO2 adsorption)
+- `TT DBC-COF` -> 10.1039/c9nr08007d (2019, , Dibenzochrysene enables tightly controlled docking and stabilizes phot)
+- `TT-COF` -> 10.3390/polym14224893 (2022, , Zn (II) Porphyrin Built-in D-A Covalent Organic Framework for Efficien)
+- `TTB-TTA` -> 10.1021/acsami.4c14391 (2025, , Facile Transformation of Imine Linkages and Functionalization of Aldeh)
+- `TTBA` -> 10.1021/ac2006558 (2011, , Electropolymerized self-assembled layer on gold nanoparticles: detecti)
+- `TTCOF-Zn` -> 10.1002/anie.201906890 (2019, , Rational Design of Crystalline Covalent Organic Frameworks for Efficie)
+- `TTF-BT-COF` -> 10.1002/anie.202218868 (2023, , Oxidation-Reduction Molecular Junction Covalent Organic Frameworks for)
+- `TTF-COF` -> 10.1002/chem.201405330 (2014, , A tetrathiafulvalene-based electroactive covalent organic framework.)
+- `TTF-COF1` -> 10.1039/d0cc04109b (2020, , A 2D donor-acceptor covalent organic framework with charge transfer fo)
+- `TTF-DMTA` -> 10.1021/acsami.0c03280 (2020, , Reversible Interlayer Sliding and Conductivity Changes in Adaptive Tet)
+- `TTF-PDI-COF` -> 10.1002/anie.202405476 (2024, , Programming Tetrathiafulvalene-Based Covalent Organic Frameworks for P)
+- `TTF-TA` -> 10.1021/acsami.0c03280 (2020, , Reversible Interlayer Sliding and Conductivity Changes in Adaptive Tet)
+- `TTF-TFPP-COF` -> 10.1002/anie.202405476 (2024, , Programming Tetrathiafulvalene-Based Covalent Organic Frameworks for P)
+- `TTI-COF` -> 10.1039/d0sc03048a (2020, , Total scattering reveals the hidden stacking disorder in a 2D covalent)
+- `TTT-DHTD COF` -> 10.1002/anie.202410300 (2024, , Covalent Organic Framework Catalyzed Amide Synthesis Directly from Alc)
+- `TUS-64` -> 10.1002/anie.202300172 (2023, , Record Ultralarge-Pores, Low Density Three-Dimensional Covalent Organi)
+- `TUS-84` -> 10.1021/acsami.2c15152 (2022, , Three-Dimensional Covalent Organic Framework with  scu-c  Topology for)
+- `TZ-COF` -> 10.3390/molecules29071677 (2024, , Robust Thiazole-Linked Covalent Organic Frameworks for Water Sensing w)
+- `TbPa COF` -> 10.1038/s41467-025-67569-9 (2025, , Ultra-rapid preparation of large-area high-crystallinity covalent orga)
+- `TfpBDH` -> 10.1039/c5sc00512d (2015, , Chemical sensing in two dimensional porous covalent organic nanosheets)
+- `Th-Bta COF` -> 10.1021/acsmacrolett.1c00607 (2021, , Facile and Site-Selective Synthesis of an Amine-Functionalized Covalen)
+- `ThiaHAT-1` -> 10.1039/d1sc02690a (2021, , Construction of isostructural hydrogen-bonded organic frameworks: limi)
+- `Thio-COF` -> 10.1039/d1nr06587d (2022, , Glutathione-functionalized magnetic thioether-COFs for the simultaneou)
+- `Ti-COF-1` -> 10.1002/anie.202102665 (2021, , A 3D Anionic Metal Covalent Organic Framework with soc Topology Built )
+- `TolHAT-1` -> 10.1039/d1sc02690a (2021, , Construction of isostructural hydrogen-bonded organic frameworks: limi)
+- `Tp-Azo` -> 10.1021/ja502212v (2014, , Phosphoric acid loaded azo (-N═N-) based covalent organic framework fo)
+- `Tp-Azo-COF` -> 10.1021/acs.jafc.1c02895 (2021, , Ketoenamine Covalent Organic Framework Coating for Efficient Solid-Pha)
+- `Tp-Bpy` -> 10.1021/jacs.7b06640 (2017, , Selective Molecular Separation by Interfacially Crystallized Covalent )
+- `Tp-DBD` -> 10.1002/smll.202006882 (2021, , Low Band Gap Benzoxazole-Linked Covalent Organic Frameworks for Photo-)
+- `Tp-PTO-COF` -> 10.1039/d1sc06412f (2022, , A carbonyl-rich covalent organic framework as a high-performance catho)
+- `Tp-Stb` -> 10.1021/ja502212v (2014, , Phosphoric acid loaded azo (-N═N-) based covalent organic framework fo)
+- `Tp-Tta` -> 10.1002/anie.201912381 (2020, , Nanoparticle Size-Fractionation through Self-Standing Porous Covalent )
+- `TpAQ` -> 10.1016/j.jcis.2023.04.017 (2023, , Selective oxidation of amines powered with green light and oxygen over)
+- `TpASH` -> 10.1039/c8sc03393e (2018, , Ultrathin two-dimensional covalent organic framework nanoprobe for int)
+- `TpAzine` -> 10.1039/d1ra02104d (2021, , Facile fabrication of hollow tubular covalent organic frameworks using)
+- `TpBD (MC)` -> 10.1021/ja4017842 (2013, , Mechanochemical synthesis of chemically stable isoreticular covalent o)
+- `TpBD(NO2)2` -> 10.1021/ja408121p (2013, , Chemically stable multilayered covalent organic nanosheets from covale)
+- `TpBD-(NO2)2` -> 10.1021/ja408121p (2013, , Chemically stable multilayered covalent organic nanosheets from covale)
+- `TpBD-(OMe)2` -> 10.1021/ja408121p (2013, , Chemically stable multilayered covalent organic nanosheets from covale)
+- `TpBD-3COOH` -> 10.1021/acsami.1c09238 (2021, , Chiral Carboxyl-Functionalized Covalent Organic Framework for Enantios)
+- `TpBD-Am7CD` -> 10.1021/acsami.1c09238 (2021, , Chiral Carboxyl-Functionalized Covalent Organic Framework for Enantios)
+- `TpBD-Me2` -> 10.1021/ja408121p (2013, , Chemically stable multilayered covalent organic nanosheets from covale)
+- `TpBDH` -> 10.1039/c5sc00512d (2015, , Chemical sensing in two dimensional porous covalent organic nanosheets)
+- `TpDA` -> 10.1021/acs.analchem.4c04534 (2024, , Analyte-Induced Specific Regulation of Light-Responsive COF-Cu Nanozym)
+- `TpDA-COF` -> 10.1016/j.jcis.2024.06.124 (2024, , A singlet oxygen-storing covalent organic framework for "Afterglow" ph)
+- `TpDa-COF` -> 10.1016/j.jcis.2024.06.124 (2024, , A singlet oxygen-storing covalent organic framework for "Afterglow" ph)
+- `TpDz` -> 10.1002/anie.202310556 (2023, , Regulating Relative Nitrogen Locations of Diazine Functionalized Coval)
+- `TpHz/Alumina` -> 10.1002/anie.202406830 (2024, , Vapor/Vapor-Solid Interfacial Growth of Covalent Organic Framework Mem)
+- `TpMd` -> 10.1039/c9ra09782a (2020, , Two-dimensional square-grid iron(ii) coordination polymers showing ani)
+- `TpPa-(OH)2` -> 10.1039/d0cc02907f (2020, , Screen printing directed synthesis of covalent organic framework membr)
+- `TpPa-1/Alumina` -> 10.1002/anie.202406830 (2024, , Vapor/Vapor-Solid Interfacial Growth of Covalent Organic Framework Mem)
+- `TpPa-2` -> 10.1021/ja308278w (2012, , Construction of crystalline 2D covalent organic frameworks with remark)
+- `TpPa-2 (MC)` -> 10.1021/ja4017842 (2013, , Mechanochemical synthesis of chemically stable isoreticular covalent o)
+- `TpPa-COF@CNT nanocables` -> 10.1002/anie.202422851 (2025, , In Situ Growth of Covalent Organic Frameworks on Carbon Nanotubes for )
+- `TpPa-Cl` -> 10.1016/j.jcis.2024.06.087 (2024, , Unveiling the influence of hydrophobicity on inhibiting hydrogen disso)
+- `TpPa-F4` -> 10.1021/ja408121p (2013, , Chemically stable multilayered covalent organic nanosheets from covale)
+- `TpPa-NO2` -> 10.1021/ja408121p (2013, , Chemically stable multilayered covalent organic nanosheets from covale)
+- `TpPa-Py` -> 10.1002/jssc.202400140 (2024, , Room temperature synthesis of a chiral covalent organic framework core)
+- `TpPa2Cl/Alumina` -> 10.1002/anie.202406830 (2024, , Vapor/Vapor-Solid Interfacial Growth of Covalent Organic Framework Mem)
+- `TpTt-COF` -> 10.1002/advs.202101884 (2021, , Construction of Core-Shell MOF@COF Hybrids with Controllable Morpholog)
+- `TpTta COF` -> 10.1039/d5nr02849c (2026, , One-step microwave-assisted synthesis of a MoO 3- x  -covalent organic)
+- `Tph-BDP` -> 10.1002/smll.202102944 (2021, , Facile Construction of Covalent Organic Framework Nanozyme for Colorim)
+- `TzDa` -> 10.1021/acsami.7b08060 (2017, , High-Crystallinity Covalent Organic Framework with Dual Fluorescence E)
+- `TzPm-COF` -> 10.1002/anie.202403093 (2024, , Microwave Assisted Fast Synthesis of a Donor-Acceptor COF Towards Phot)
+- `UPC-COF-1` -> 10.1002/anie.202420801 (2025, , Functionalization of Covalent Organic Frameworks with Cyclopentadienyl)
+- `UPC-COF-2` -> 10.1002/anie.202420801 (2025, , Functionalization of Covalent Organic Frameworks with Cyclopentadienyl)
+- `V-COF-1` -> 10.1002/anie.201905886 (2019, , Vinylene-Linked Covalent Organic Frameworks by Base-Catalyzed Aldol Co)
+- `V-COF-2` -> 10.1002/anie.201905886 (2019, , Vinylene-Linked Covalent Organic Frameworks by Base-Catalyzed Aldol Co)
+- `WBDT` -> 10.1039/d0sc03909h (2020, , Highly conducting Wurster-type twisted covalent organic frameworks.)
+- `ZIF-67@TB-COF membrane` -> 10.1002/anie.202419946 (2025, , Vacuum-Assisted Confined Growth of MOF@COF Composite Membranes with En)
+- `ZIF-8@TB-COF membrane` -> 10.1002/anie.202419946 (2025, , Vacuum-Assisted Confined Growth of MOF@COF Composite Membranes with En)
+- `Zn-Salen-COF` -> 10.1038/s41467-020-18154-9 (2020, , Enhanced carbon dioxide conversion at ambient conditions via a pore en)
+- `ZnP-COF` -> 10.1038/s41598-024-57291-9 (2024, , On topological analysis of two-dimensional covalent organic frameworks)
+- `ZnP-Py` -> 10.1021/jp807692w (2008, , Metal ion-dependent fluorescent dynamics of photoexcited zinc-porphyri)
+- `ZnP-Pz` -> 10.1002/anie.202418319 (2025, , Induced Charge-Compensation Effect for Boosting Photocatalytic Water S)
+- `ZnP-Tt` -> 10.1002/anie.202418319 (2025, , Induced Charge-Compensation Effect for Boosting Photocatalytic Water S)
+- `ZnPc-COF` -> 10.1007/s00604-026-08074-8 (2026, , A phthalocyanine‑derived covalent organic framework nanoplatform with )
+- `ZnPor-COF` -> 10.1002/anie.202307632 (2023, , Dual Photosensitizer Coupled Three-Dimensional Metal-Covalent Organic )
+- `ZnZn-Salen-COF` -> 10.1002/anie.202414287 (2025, , Dual Metallosalen-Based Covalent Organic Frameworks for Artificial Pho)
+- `dual-pore COF` -> 10.1021/ja5092936 (2014, , One-step construction of two different kinds of pores in a 2D covalent)
+- `iCOF-AB-50` -> 10.1002/anie.202108522 (2021, , Ionic Functionalization of Multivariate Covalent Organic Frameworks to)
+- `iQPPy-COF` -> 10.1002/anie.202425617 (2025, , Terpyridine- and Quarterpyridine-Based Cationic Covalent Organic Frame)
+- `iTPPy-COF` -> 10.1002/anie.202425617 (2025, , Terpyridine- and Quarterpyridine-Based Cationic Covalent Organic Frame)
+- `iTPy-COF` -> 10.1002/anie.202425617 (2025, , Terpyridine- and Quarterpyridine-Based Cationic Covalent Organic Frame)
+- `im-PY-BPY-COF` -> 10.1038/s41467-024-46291-y (2024, , Charging modulation of the pyridine nitrogen of covalent organic frame)
+- `imine-COF-709` -> 10.1021/jacs.4c14971 (2024, , Bonding of Polyethylenimine in Covalent Organic Frameworks for CO 2  C)
+- `ion-PY-BPY-COF` -> 10.1038/s41467-024-46291-y (2024, , Charging modulation of the pyridine nitrogen of covalent organic frame)
+- `polymer-DM` -> 10.1080/15459624.2015.1091962 (2016, , Replacement of filters for respirable quartz measurement in coal mine )
+- `sonoCOF-F2` -> 10.1021/jacs.2c02666 (2022, , Accelerated Synthesis and Discovery of Covalent Organic Framework Phot)
+- `sp²-COF` -> 10.1038/s41467-020-18844-4 (2020, , Self-templated synthesis of uniform hollow spheres based on highly con)
+- `sp²c-COF` -> 10.1016/j.jhazmat.2025.138616 (2025, , In-situ growth of olefin-linked covalent organic framework nanofiber m)
+- `β-CD COF` -> 10.1007/s00604-020-04360-1 (2020, , β-Cyclodextrin covalent organic framework-modified organic polymer mon)
+
+## 未找到
+
+- `(Azo)0.1-COF`
+- `(Azo)0.2-COF`
+- `(Azo)0.5-COF`
+- `(Azo)1.0-COF`
+- `(R)-CuTAPBP-COF`
+- `(R)-DTM-COF`
+- `(R)-DTP-COF`
+- `(R)-DTP-COF-QA`
+- `(R)-NHC-Au-SA-COF`
+- `(R)-TTP-COF`
+- `(R,R)-CCOF 5`
+- `(R,R)-CCOF 6`
+- `(S)-BHTP-COF`
+- `(S)-CuTAPBP-COF`
+- `(S)-DTM-COF`
+- `(S)-DTP-COF-QA`
+- `(S)-NHC-Au-SA-COF`
+- `(S)-TTP-COF`
+- `0.50-TpPa-SO3H/CS aerogel`
+- `100% OMe-TFB-BD COF`
+- `12C4-COF`
+- `15C5-COF`
+- `2,3-DhaTph COF`
+- `2,3-DmaTph`
+- `2,5-DhaTph`
+- `2,5-DhaTph COF`
+- `2D D-A COF`
+- `2D-PN-1`
+- `2D-PN-2-H`
+- `2D-PN-2-Me`
+- `2D-PN-2-OMe`
+- `2D-PN-3`
+- `2D-PN-4`
+- `2D-PPV1`
+- `2D-TTFB-TAPA`
+- `2D-TTFB-TAPB`
+- `33% OMe-TFB-BD COF`
+- `3D-BMTA-COF (modified with aniline)`
+- `3D-COF-1a`
+- `3D-COF-HNU10`
+- `3D-COF-PEG2`
+- `3D-COF-PEG3`
+- `3D-COF-PEG6`
+- `3D-ETTA-TFPA`
+- `3D-ETTA-TFPB`
+- `3D-IL-COF-1b`
+- `3D-IL-COF-3`
+- `3D-PN-1`
+- `3D-Py-BDA-COF`
+- `3D-Py-BDA-S-COF-1`
+- `3D-TPB-COF-F`
+- `3D-TPB-COF-Me`
+- `3D-hea-COF`
+- `3PA-2P COF`
+- `3PA-TT COF`
+- `3PB-TT COF`
+- `4A2E-BZ-COF`
+- `4A2E-Naph-COF`
+- `4A2E-PDA-COF`
+- `4A2E-TAD-COF`
+- `4PE-1P-COF (2)`
+- `4PE-2P`
+- `4PE-2P COF`
+- `4PE-3P COF`
+- `4PE-TT COF`
+- `4PE-TT COF (Film)`
+- `50% OMe-TFB-BD COF`
+- `50% OMe-TFB-BD COF (Solvothermal)`
+- `67% OMe-TFB-BD COF`
+- `A2B2-Por-COFCHCl3`
+- `A2B2-Por-COFDCE`
+- `A2B2-Por-COFDCM`
+- `ACOF-1 powder`
+- `ACOF-1-72 composite membrane (PTSA, Structural Study)`
+- `ACOF-1/PI2000-24 membrane (Acetic Acid)`
+- `ACOF-1/PI2000-7 separation membrane (PTSA)`
+- `ACQ-COF`
+- `ACR-TAPB-BDA`
+- `ACR-TAPB-Py`
+- `AEM-COF-1`
+- `AEM-COF-2`
+- `AEM-COF-2 (Microwave)`
+- `AF-COF 10`
+- `AF-COF 20`
+- `AICOF-1`
+- `AICOF-2`
+- `AICOF-3`
+- `AICOF-4`
+- `AICOF-5`
+- `AICOF-6`
+- `AICOF-7`
+- `AICOF-8`
+- `AICOF-9`
+- `AMCOF-1 (Solution-Refluxing)`
+- `AMCOF-10`
+- `AMCOF-11`
+- `AMCOF-12`
+- `AMCOF-13`
+- `AMCOF-3`
+- `AMCOF-4`
+- `AMCOF-5`
+- `AMCOF-6`
+- `AMCOF-7`
+- `AMCOF-8`
+- `AMCOF-9`
+- `AN-COF`
+- `AP-TfbBpy`
+- `AP-TfpBpy`
+- `APCOF-2`
+- `ATFG-COF`
+- `ATNT-2-HB`
+- `ATNT-4`
+- `AZO-1`
+- `AZO-1@CNT`
+- `AZO-2`
+- `AZO-2@CNT`
+- `AZO-3`
+- `Ag@ZnPor-COF`
+- `Am-COF-BFTPD-MDA`
+- `Am-COF-BTCA-TATTA`
+- `Am-COF-ETTA-TPA`
+- `Am-COF-PTTA-TPA`
+- `Am-COF-QPTA-PDA`
+- `Am-COF-QPTA-PDA (gram-scale)`
+- `Am-COF-TFPPy-BD`
+- `Am-COF-TFPPy-PDA`
+- `AmCOF-3`
+- `AmCOF-4`
+- `AmCOF-5`
+- `AmCOF-6`
+- `AmCOF-7`
+- `AmCOF-8`
+- `AmCOF-9`
+- `Amide 4PE-1P-COF (2')`
+- `Amide TPB-TP-COF (1')`
+- `Aminal-COF-1`
+- `Aminal-COF-2`
+- `Amine COF-170-OH (3')`
+- `Amine COF-170-OH (3)`
+- `Amorphous NTU-BDA-THTA`
+- `Amorphous Poly(Py-BBT)`
+- `Amorphous TAPT-DHTA membrane`
+- `Amorphous TAPT-PA membrane`
+- `Amorphous-118(H)`
+- `Amorphous-14`
+- `AnPD-COF`
+- `Anionic COF for organic pollutant removal`
+- `Atmospheric Imine COF (Zamora)`
+- `B-COF-1`
+- `B@DMTP-COF`
+- `B@DVA-COF`
+- `B@TP-COF`
+- `BABE-TFPY COF`
+- `BABF-DP COF (Benzyl Alcohol, 50 mM)`
+- `BABF-DP COF (DCE, 50 mM)`
+- `BABF-DP COF (DCM, 50 mM)`
+- `BABF-DP COF (THF, 50 mM)`
+- `BABF-SP COF (DCM, 75 mM)`
+- `BABF-SP COF (Mesitylene, 75 mM)`
+- `BABN-DP COF (DCM, 50 mM)`
+- `BABN-DP COF (DCM, 75 mM)`
+- `BABN-SP COF (Mesitylene, 25 mM)`
+- `BABN-SP COF (Mesitylene, 50 mM)`
+- `BABN-SP COF (Mesitylene, 75 mM)`
+- `BBO-COF 1`
+- `BBO-COF 2`
+- `BBT-ACN COF-1`
+- `BBT-ACN COF-2`
+- `BCCTP-COF-Cu(111)`
+- `BCCTP-COF-Cu/Au(111)`
+- `BCTA-TP COF`
+- `BCTB-BCTA COF`
+- `BCTB-PD COF`
+- `BDA-TN`
+- `BDA-TN-AO`
+- `BDF-TAPT-COF`
+- `BDOH-Tb-BO-a`
+- `BDOH-Tb-BO-b`
+- `BDOH-Tb-IM`
+- `BDT TAPB-COF`
+- `BDT-OEt COF`
+- `BDT-OEt TAPB-COF`
+- `BDT-OMe TAPB-COF`
+- `BDT-OPr TAPB-COF`
+- `BDT:BDT-OEt 1:1 COF`
+- `BDT:BDT-OEt 1:3 COF`
+- `BDT:BDT-OEt 3:1 COF`
+- `BFBAEB-COFTHF`
+- `BFBAEPy-COFTHF`
+- `BFTB-BCTA COF`
+- `BFTB-BFTB COF`
+- `BFTB-PyTA COF`
+- `BFTDA COF`
+- `BIT6`
+- `BITA-PDA COF`
+- `BPDA-COF`
+- `BPTp-1`
+- `BT-CzBuOH`
+- `BT-CzDioxane`
+- `BT-CzEtOH`
+- `BT-PyBuOH`
+- `BT-PyDioxane`
+- `BT-PyEtOH`
+- `BT-TAPT-COF (1)`
+- `BTCH-PTA-COF`
+- `BTT-Hz-1`
+- `BTT-Hz-2`
+- `BTT-MD-COF`
+- `BTT-Me`
+- `BTT-OH`
+- `BTT-PD-COF`
+- `BTT-Ph-COF`
+- `BTZ-BCA-COF`
+- `BTZ-TPA-COF`
+- `Bd-DBD`
+- `Benzothiadiazole-HHTP COF (in COF@CNT)`
+- `Bpy-TAPB`
+- `Bpy-TAPT`
+- `Bpy-TAPT-CN`
+- `BrCOF-1`
+- `BrCOF-1-SCH3`
+- `BrCOF-2-CF3`
+- `BrCOF-2-CHO`
+- `BrCOF-2-CN`
+- `BrCOF-2-COOCH3`
+- `BrCOF-2-SCH3`
+- `BrPOP-2`
+- `BrPOP-2-SCH3`
+- `C4-SHz COF`
+- `C@COF (Boroxane COF)`
+- `CAA-COF-1`
+- `CAA-COF-2`
+- `CCF-1`
+- `CCLSM-1`
+- `CCOF 15`
+- `CCOF 16`
+- `CCOF 17`
+- `CCOF 17-R`
+- `CCOF 18`
+- `CCOF 18-R`
+- `CCOF 7`
+- `CCOF 8`
+- `CCOF-MPC (1)`
+- `CD-COF-1`
+- `CD-COF-1'`
+- `CD-COF-2`
+- `CF-25`
+- `CF3-ImCOF`
+- `CF3-Li-ImCOF`
+- `CF3-TFP-TAPB`
+- `CF3-TFP-TTA`
+- `CH3-ImCOF`
+- `CH3-Li-ImCOF`
+- `CN-COF`
+- `CN-COF-3`
+- `CN-COF-4`
+- `CN83.3-COF`
+- `CN90-COF`
+- `CNTD-0.02`
+- `COF`
+- `COF (Tfa-Tta)`
+- `COF 1-Zn`
+- `COF Onion Nanostructure (BTA+HKH)`
+- `COF Tp-DAP`
+- `COF Tp-TAPA`
+- `COF Tp-TAPT`
+- `COF(TpBD)-HOAc (Bulk)`
+- `COF(TpBD)-Pyrrolidine (Bulk)`
+- `COF-0`
+- `COF-102BM`
+- `COF-102RAM`
+- `COF-112-Fe`
+- `COF-121`
+- `COF-170 (1)`
+- `COF-170-OH (2')`
+- `COF-170-OH (2)`
+- `COF-1BM`
+- `COF-1RAM`
+- `COF-284`
+- `COF-285`
+- `COF-300 (polycrystalline)`
+- `COF-300 (single crystal, ~60 µm)`
+- `COF-304`
+- `COF-320 (p-Xylene synthesis)`
+- `COF-366-(F)4-Co`
+- `COF-366-(OMe)2-Co`
+- `COF-366-Co (AcOH catalyzed)`
+- `COF-366-Co (Sc(OTf)3 catalyzed)`
+- `COF-366-F-Co`
+- `COF-524-Cu`
+- `COF-525-Cu`
+- `COF-609-13C`
+- `COF-609-15N`
+- `COF-609-Im-13C`
+- `COF-609-THQ,Im`
+- `COF-609-THQ,Im-13C`
+- `COF-616-CON(CH3)R1`
+- `COF-616-COOR2`
+- `COF-616-COSR2`
+- `COF-616-CY`
+- `COF-616-DTT`
+- `COF-616-IMD`
+- `COF-616-MTE`
+- `COF-616-NS4'`
+- `COF-76-P2`
+- `COF-818`
+- `COF-AC4trim`
+- `COF-Alkynyl (1)`
+- `COF-Azo-50`
+- `COF-AzoCO2H-50`
+- `COF-AzoSO3H-50`
+- `COF-BTT-BPy (Powder)`
+- `COF-BTT-BPy thin film`
+- `COF-BTT-BPy@PTSA (Powder)`
+- `COF-BTT-BPy@PTSA thin film`
+- `COF-BTT-DAB`
+- `COF-BTT-DADP`
+- `COF-BTT-TAB`
+- `COF-BTT-TAPT (Powder)`
+- `COF-BTT-TAPT thin film`
+- `COF-BTT-TAPT@PTSA (Powder)`
+- `COF-BTT-TAPT@PTSA thin film`
+- `COF-Bmim`
+- `COF-C16`
+- `COF-C2v-CHO`
+- `COF-C2v-NH2`
+- `COF-C3-CHO`
+- `COF-C3-CHO (from COF-C2v-CHO)`
+- `COF-C3-NH2`
+- `COF-C3-NH2 (from COF-C2v-NH2)`
+- `COF-C4`
+- `COF-C4N`
+- `COF-C8`
+- `COF-CH2OH`
+- `COF-DAAQ-Tp`
+- `COF-DH-Br`
+- `COF-DH-F`
+- `COF-DH-OMe`
+- `COF-DM (Gram-Level)`
+- `COF-DhaBad`
+- `COF-ETTA-ETTCA`
+- `COF-F0N0`
+- `COF-F0N6`
+- `COF-F10`
+- `COF-F1N5`
+- `COF-F2N4`
+- `COF-F3N3`
+- `COF-F6N0`
+- `COF-F8`
+- `COF-FD1`
+- `COF-GZU1`
+- `COF-H (TpPaSO3H)`
+- `COF-H2`
+- `COF-H3`
+- `COF-H4`
+- `COF-HCoTBD`
+- `COF-HCuTBD`
+- `COF-HFeTBD`
+- `COF-HNU6`
+- `COF-HNU7`
+- `COF-HTBD`
+- `COF-IHEP10`
+- `COF-IHEP11`
+- `COF-IM-1`
+- `COF-IM-2`
+- `COF-IM-SO3H`
+- `COF-Im+-SO3-`
+- `COF-Imine (Powder)`
+- `COF-Imine Nanofiber (Hollow)`
+- `COF-JLU16`
+- `COF-JLU20`
+- `COF-LZU1 (FS)`
+- `COF-LZU1 (SSA)`
+- `COF-LZU1 (powder, conventional)`
+- `COF-LZU1 Monolith`
+- `COF-MC4trim`
+- `COF-MF`
+- `COF-NHOH`
+- `COF-NUST-1`
+- `COF-NUST-11`
+- `COF-NUST-12`
+- `COF-NUST-13`
+- `COF-NUST-2`
+- `COF-NUST-7`
+- `COF-NUST-8`
+- `COF-NUST-9`
+- `COF-OAI`
+- `COF-OAI-CR`
+- `COF-OH-0`
+- `COF-OH-1`
+- `COF-OH-100`
+- `COF-OH-2`
+- `COF-OH-33`
+- `COF-OH-35`
+- `COF-OH-50`
+- `COF-OH-50 (0.15 um thick)`
+- `COF-OH-50 (1.5 um thick)`
+- `COF-OH-67`
+- `COF-Olefin-0`
+- `COF-Olefin-1`
+- `COF-Olefin-2`
+- `COF-PAO`
+- `COF-PEG-B1`
+- `COF-PEG-B3`
+- `COF-PEG-B6`
+- `COF-PI-1`
+- `COF-QA-2 membrane`
+- `COF-QA-2 powder`
+- `COF-QA-4 membrane`
+- `COF-QA-4 powder`
+- `COF-QA-6 membrane`
+- `COF-QA-6 powder`
+- `COF-QA-EO membrane`
+- `COF-QA-EO powder`
+- `COF-QL-Ph (Powder)`
+- `COF-QL-Ph Nanofiber (Hollow)`
+- `COF-S-Et`
+- `COF-S-Ph-SH`
+- `COF-S0.2`
+- `COF-S0.33`
+- `COF-S0.5`
+- `COF-S0.67`
+- `COF-S1`
+- `COF-S1.0`
+- `COF-S2`
+- `COF-SDU2`
+- `COF-SDU3`
+- `COF-SO3Zn0.5`
+- `COF-TAB-Hex`
+- `COF-TAPB-BPDA`
+- `COF-TAPB-PD`
+- `COF-TAPP-BPDA`
+- `COF-TAPP-PCBA`
+- `COF-TAPT-BPDA`
+- `COF-TFBPa-CF3`
+- `COF-TMPT`
+- `COF-TPA/TPB`
+- `COF-TTADHTA`
+- `COF-TVBT-PA`
+- `COF-TZ-1`
+- `COF-TZ-2`
+- `COF-TfpBd`
+- `COF-TfpBpy-Mo`
+- `COF-TfpDaaq`
+- `COF-TfpPa`
+- `COF-Tp-BDDA/NT`
+- `COF-Tp-TAT/NT`
+- `COF-Tp-Tt/NT`
+- `COF-TpBb`
+- `COF-TpBth powder`
+- `COF-TpBth/PES`
+- `COF-TpHt`
+- `COF-TpPa-1-CF3`
+- `COF-TpPa-F4`
+- `COF-TpPh`
+- `COF-TpTph/PES`
+- `COF-V`
+- `COF-V0.2`
+- `COF-V0.33`
+- `COF-V0.5`
+- `COF-V0.67`
+- `COF-V1.0`
+- `COF-hcb-defect`
+- `COF-m-3Ph`
+- `COF-p-2Ph`
+- `COF-p-3Ph`
+- `COF10v-72h`
+- `COF15C5`
+- `COF18C6`
+- `COF21C7`
+- `COF2OMe`
+- `COF2v-72h`
+- `COF366-Zn`
+- `COF4v-72h`
+- `COF6v-120h`
+- `COF6v-36h`
+- `COF6v-48h`
+- `COF6v-72h`
+- `COF8v-72h`
+- `COF@NHC-CO2`
+- `COF@NHC-CuCl`
+- `COF@NHC-CuCl/CO2`
+- `COF@g-C3N4-0.05`
+- `COF@g-C3N4-0.1`
+- `COF@g-C3N4-0.2`
+- `COF@g-C3N4-0.3`
+- `COFTAPA-BTPA`
+- `COFTAPB-BTPA`
+- `COFTAPB-PDA on Fe/Fe3C@SiO2-NH2 template (Sample T0 precursor)`
+- `COFTPDA-PDA`
+- `COFTTA-BPDA`
+- `COFTTA-BTPA`
+- `COFTTA-DHTA@MWCNT`
+- `COFTTA-iso-BPDA`
+- `COFilm/R-BBNA`
+- `CON`
+- `CONN`
+- `CONNCO`
+- `COP (Covalent Organic Polymer)`
+- `CPF-1`
+- `CPF-2`
+- `CPM-100a-InCo`
+- `CPTPA-COF`
+- `CTF`
+- `CTF-0-400-10-0.5`
+- `CTF-0-400-10-1`
+- `CTF-0-400-10-1.5`
+- `CTF-0-400-40-0.5`
+- `CTF-0-400-40-1`
+- `CTF-0-400-40-1.5`
+- `CTF-0-400-40-5`
+- `CTF-0-400-80-1`
+- `CTF-0-400/600-20/20-5`
+- `CTF-2`
+- `CTF-DCN-400`
+- `CTF-DCN-500`
+- `CTF-FUM-400`
+- `CTF-FUM-500`
+- `CTF-TT`
+- `CTF-TTB`
+- `CZ-DHZ-COF`
+- `Car-ETTA COF`
+- `Carbamide COF-170 (4')`
+- `Carbamide COF-170 (4)`
+- `Co-COF-BT`
+- `Co-COF-C4N`
+- `Co-Fe-COF`
+- `Co-N3C1-COF`
+- `Co-N4-COF`
+- `Co-NC@TpBD-Me2`
+- `Co-PCD@TD-COF`
+- `Co-THD-COF`
+- `Co-TP-COF`
+- `Co/Salen-COF (one-pot)`
+- `CoFe-COFbpda`
+- `CoPc-BP-COF`
+- `CoPc-BPDA COF`
+- `CoPc-EA-COF`
+- `CoPc-PDQ-COF`
+- `CoPcF8-CoNPc-COF`
+- `CoPor-Dha`
+- `CoTAPP-COF`
+- `Crystalline TAPT-DHTA membrane`
+- `Cu(II)-TADH COF`
+- `Cu(II)@polymer-DM`
+- `Cu-Salphen-COF`
+- `Cu-THD-COF`
+- `Cu3-BT-COF`
+- `Cu3-BTDA-COF`
+- `Cu3-BTDE-COF`
+- `Cu3-DT-COF`
+- `Cu3-TAPB-COF`
+- `Cu3-TAPT-COF`
+- `Cu3-TPA-COF`
+- `Cu3-pT-COF`
+- `Cu3L3-TAPT-COF`
+- `CuCu-Salen-COF`
+- `CuP-Ph COF`
+- `CuP-SQ COF`
+- `CuP-TFPh COF`
+- `CuP-TFPh25 COF`
+- `CuP-TFPh50 COF`
+- `CuP-TFPh75 COF`
+- `CuPc-pz COF`
+- `CuPcF8-CoNPc-COF`
+- `CuPcF8-CoPc-COF`
+- `CuPcF8-CuNPc-COF`
+- `CuPcF8-H2NPc-COF`
+- `CuPor-Dha`
+- `D-CCOF powder`
+- `D-PDC BTA COF (pristine film)`
+- `D-PT-PB-COF`
+- `DA-HATN COF`
+- `DAAQ-TFP COF film on Au`
+- `DAAQ-TFP-COF@GF`
+- `DAAQ-TP-COF`
+- `DAB-TFP COF`
+- `DAPO-TFB-COF`
+- `DAPO-TpOMe-COF`
+- `DAQ-HATN COF`
+- `DASD-TFP-COF`
+- `DATb-COFs`
+- `DBD-BTT`
+- `DBD-COF`
+- `DBTB-DETH-COF (Heating 60°C)`
+- `DBTB-DETH-COF (Solvothermal)`
+- `DBTB-DETH-COF (Ultrasound 0°C)`
+- `DBTB-DETH-COF (Ultrasound)`
+- `DC-COF`
+- `DCB network (Monomer/ZnCl2 = 0.1)`
+- `DCBP network (Monomer/ZnCl2 = 0.1)`
+- `DCP network (Monomer/ZnCl2 = 0.1)`
+- `DCT network (Monomer/ZnCl2 = 0.1)`
+- `DCuPc-ANDI-COF`
+- `DCuPc-APDI-COF`
+- `DCuPc-ApyrDI-COF`
+- `DE-NM/Pt@TpBpy-COF`
+- `DEG+HEP-COF`
+- `DEG-COF`
+- `DEG-HEP-COF`
+- `DFDM-THz COF`
+- `DI-NM/Pt@TpBpy-COF`
+- `DL-COF-1`
+- `DL-COF-2`
+- `DMTA-TPB1/2`
+- `DMTA-TPB1/2'`
+- `DMTA-TPB1/3`
+- `DMTA-TPB1/3'`
+- `DMTA-TPB1/4`
+- `DMTA-TPB1/4'`
+- `DMTA-TPB1/5`
+- `DMTA-TPB1/5'`
+- `DMTA-TPB10.25/20.75`
+- `DMTA-TPB10.75/20.25`
+- `DMTA-TPB3`
+- `DMTA-TPB4`
+- `DNiPc-ANDI-COF`
+- `DNiPc-ApyrDI-COF`
+- `DPP2-HHTP-COF (amorphous)`
+- `DTP-ANDI-COF`
+- `DTP-ApyrDI-COF`
+- `DTP-TF-COF`
+- `DUT-136_amide`
+- `DUT-177`
+- `DZnPc-APDI-COF`
+- `DaTp`
+- `DhTta COF`
+- `Dha-COF-H`
+- `DhaTph (shell of M@DhaTph)`
+- `DhaTph-COOH`
+- `DmTta COF`
+- `EB-COF-1`
+- `EB-COF-1 (300 kGy synthesis)`
+- `EB-COF-1 (5 kGy synthesis)`
+- `EB-COF-1 (500 kGy synthesis)`
+- `EB-COF-TFSI`
+- `EBA-COF`
+- `ECOF`
+- `ECOF-1`
+- `ECOF-2`
+- `ECOF-4`
+- `ECOF-5`
+- `ECOF-6`
+- `ECOF-6@β-CD`
+- `ECOF-MnMo6`
+- `ECOF-TP (Control Linker Exchange)`
+- `ECUT-COF-20`
+- `ECUT-COF-50`
+- `ECUT-COF-51`
+- `ETBA-PDA COF Monolith`
+- `ETBA-PDA COFs (powder, conventional)`
+- `ETTA-TPA COF Monolith`
+- `ETTA-TPA COF Powder`
+- `ETTA-Td COF`
+- `ETTF-DABP-COF`
+- `F-TBT-COF`
+- `FCTF-1`
+- `FCTF-1-600`
+- `FLT-COF-1`
+- `FLT-COP-2`
+- `FLT-COP-3`
+- `FS-COF (Reflux)`
+- `FS-COF (Solvothermal)`
+- `FS-COF/NT`
+- `FS-OH-COF`
+- `FS-OMe-COF`
+- `FS-P`
+- `Fe-2D-COF`
+- `Fe-COF membrane (1.9 wt% Fe)`
+- `Fe-COFTAPB-BPA`
+- `Fe-COFTAPB-PDA`
+- `Fe-COFTTA-BPA`
+- `Fe-COFTTA-PDA`
+- `Fe-PCD@TD-COF`
+- `Fe-PTTA-PTDE-COF`
+- `Fe-PYTA-PTDE-COF`
+- `Fe-THD-COF`
+- `Fe/Fe3C@COFTAPB-PDA (Control Sample)`
+- `Fe3O4@Ag@COF`
+- `Fe3O4@COF (from 2,5-difluoroterephthalaldehyde and TAPB)`
+- `Fe3O4@COF(TpBD)`
+- `Fe3O4@COF-IL`
+- `Fe3O4@COF/IL`
+- `Fe3O4@COFS-1`
+- `Fe3O4@COFS-2`
+- `Fe3O4@COFS-3`
+- `Fe3O4@COFS-4`
+- `Fe3O4@DhTta COF`
+- `Fe3O4@DmTta COF`
+- `Fe3O4@TpTta COF`
+- `FePc-BBL COF`
+- `Fluorescent Amine COF (Gong & Liu)`
+- `Free-standing ACOF-1 membrane (Acetic Acid)`
+- `Free-standing ACOF-1 membrane (PTSA)`
+- `Freestanding TB-COF membrane`
+- `Freestanding ZIF-8@TB-COF membrane`
+- `G-CCOF1`
+- `GS-COF-1`
+- `GS-COF-2`
+- `GTUB5-COF`
+- `Graphene/DBTB-DETH-COF (Composite)`
+- `H-ImCOF`
+- `H-Li-ImCOF`
+- `H-SMON`
+- `H-TP-COF`
+- `H-TPC`
+- `H-TPC (CTAB)`
+- `H-TPC (DTAB)`
+- `H-TPC (HTAB)`
+- `H-TPC (MTAB)`
+- `H-TPC (SDS)`
+- `H-TPC (STAB)`
+- `H-TPC-TPHZ (SDS) TFC`
+- `H2P-COF`
+- `H2PcF8-CoNPc-COF`
+- `HAPTP-TFPA 2DCOF`
+- `HAPTP-TFPB 2DCOF`
+- `HAPTP-TPA 2DCOF`
+- `HAT-NTBA-COF`
+- `HAT-NTBCA-COF`
+- `HBAB-TAPA-COF Membrane`
+- `HBAB-TAPA-COF Membrane without nanorods`
+- `HBAB-TAPA-COF Powder`
+- `HEP-COF`
+- `HEP-HEP-Polymer`
+- `HEP-TPA-COF`
+- `HFH-COF-1`
+- `HFH-COF-2`
+- `HFH-COF-3`
+- `HFH-COF-4`
+- `HFH-COF-5`
+- `HFH-COF-6`
+- `HFH-COF-7`
+- `HFH-COF-8`
+- `HFH-COF-9`
+- `HHTP-DPB COF`
+- `HIAM-0001`
+- `HIAM-0004`
+- `HITMS-COF-10`
+- `HITMS-COF-11`
+- `HKCO-DANT-COF`
+- `HPs@RCOFS-SH@BA-MIPs`
+- `HUT4`
+- `Hollow COF-DAAQ-Tp`
+- `Hydrazide-MTH-TFPB COF`
+- `Hydrazone-MTH-TFPB COF`
+- `Hz-TPFTZ-COF`
+- `I-COF-B`
+- `I-COF-T`
+- `ICOF-1`
+- `ICOF-2`
+- `ICOF-PyrBpy`
+- `IISERP-COF15`
+- `IISERP-COF20-NH2`
+- `IISERP-COF20-NO2`
+- `IISERP-COF20-Ppy`
+- `IISERP-COF20-Pyr`
+- `IISERP-COF22`
+- `Im-COF-Br`
+- `Imine-based 2D COF (Akyuz)`
+- `Isoreticular COFs based on TP (Method A)`
+- `Isoreticular COFs based on TP (Method B)`
+- `JLNU-301`
+- `JLNU-302`
+- `JLNU-303`
+- `JLNU-304`
+- `JUC-500`
+- `JUC-505-NH2`
+- `JUC-506`
+- `JUC-508`
+- `JUC-509`
+- `JUC-509-Cu`
+- `JUC-509-Eu`
+- `JUC-509-Mn`
+- `JUC-510`
+- `JUC-511`
+- `JUC-512`
+- `JUC-518`
+- `JUC-519`
+- `JUC-520`
+- `JUC-521`
+- `JUC-521-Fe`
+- `JUC-522`
+- `JUC-523`
+- `JUC-527`
+- `JUC-528`
+- `JUC-530`
+- `JUC-531`
+- `JUC-550`
+- `JUC-551`
+- `JUC-552`
+- `JUC-556-[HZ]0.25 (E)`
+- `JUC-556-[HZ]0.50 (E)`
+- `JUC-556-[HZ]0.75 (E)`
+- `JUC-556-[HZ]1.00 (E)`
+- `JUC-560`
+- `JUC-561`
+- `JUC-626`
+- `JUC-627`
+- `JUC-676`
+- `KUF-2`
+- `Kf-AQ`
+- `LZU-1 nanocrystals`
+- `LZU-1 thin film`
+- `LZU-101`
+- `LZU-301`
+- `LZU-306 (1 µm)`
+- `LZU-306 (10 µm)`
+- `LZU-306 (20 µm)`
+- `LZU-306 (200 nm)`
+- `LZU-306 (5 µm)`
+- `LZU-306 (50 µm)`
+- `LZU-306 (500 nm)`
+- `LZU-501`
+- `LZU-506`
+- `LZU-508`
+- `LZU-512`
+- `LZU-561`
+- `LZU-562`
+- `LZU-563`
+- `LZU-564`
+- `LZU-565`
+- `LZU-566`
+- `LZU-567`
+- `LZU-568`
+- `LZU-600`
+- `LZU-600-imine`
+- `LZU-601`
+- `LZU-602`
+- `LZU-603`
+- `LZU-70`
+- `LZU-72-Boc`
+- `LZU-76-Boc`
+- `LZUAQ`
+- `Linear bipyridine non-porous polymer`
+- `M-TpAQ`
+- `M-TpAzo`
+- `M-TpBD`
+- `M-TpBD-Me2`
+- `M-TpBD-OMe2`
+- `M-TpPa-1/CS aerogel`
+- `M-TpTD`
+- `MC-COF-NiPc-E1E7`
+- `MC-COF-TP-E11E72`
+- `MC-COF-TP-E12E71`
+- `MC-COF-TP-E1E3E7`
+- `MCOF-Ti6BTT`
+- `MCOF-Ti6Cu3`
+- `MCOF2`
+- `MH-CCOF1`
+- `MH-CCOF2`
+- `MH-CCOF3`
+- `MH-CCOF4`
+- `MT-COF-Au`
+- `MT-COF-S-SH`
+- `MTS-COF`
+- `MeO-COF`
+- `MeO-TBT-COF`
+- `MeO-TBT-POP`
+- `Mechanochemical COF for U(VI) removal`
+- `Methylated BD-COF`
+- `Methylated PDA-COF`
+- `Mn-Anderson-COFs`
+- `Mn-CPF-1`
+- `Mn-CPF-2`
+- `Mn-TP-COF`
+- `MnFe2O4@COF`
+- `MnFe2O4@COF-SO3H`
+- `MnMo6@TCOF`
+- `N-TAPB-MeTA`
+- `N-TAPB-OMeTA`
+- `N3-COF (SSA)`
+- `N3C1-COF`
+- `N4-COF`
+- `NAA-COF`
+- `NH2-Th-Bta COF`
+- `NH2-Ti3C2Tx@COF`
+- `NIES-COF-1`
+- `NIES-COF-2`
+- `NIES-COF-3`
+- `NKCOF-108`
+- `NKCOF-109`
+- `NKCOF-110`
+- `NKCOF-111`
+- `NKCOF-118(Cu)`
+- `NKCOF-118(H)`
+- `NKCOF-118(Ni)`
+- `NKCOF-118(Zn)`
+- `NKCOF-12`
+- `NKCOF-14`
+- `NKCOF-15`
+- `NKCOF-21`
+- `NKCOF-22`
+- `NKCOF-23`
+- `NKCOF-28`
+- `NKCOF-28*`
+- `NKCOF-28**`
+- `NKCOF-29`
+- `NKCOF-30`
+- `NKCOF-31`
+- `NKCOF-32`
+- `NKCOF-33`
+- `NKCOF-34`
+- `NKCOF-35`
+- `NKCOF-36`
+- `NKCOF-6`
+- `NKCOF-7`
+- `NO-CTF-1`
+- `NO-CTF-2`
+- `NP5-AM-COF`
+- `NP5-DM-COF`
+- `NP5-TF-CMP`
+- `NP5-TM-COF`
+- `NPN-1`
+- `NPN-1 (benzene/ethanol solvate)`
+- `NPN-1 (mesitylene solvate)`
+- `NPN-2`
+- `NPN-2 (mesitylene solvate)`
+- `NPN-3`
+- `NPN-3 (mesitylene/tetrahydrofuran solvate)`
+- `NT-TPI COF`
+- `NTU-BDA-DHTA`
+- `NTU-BDA-HTA`
+- `NTU-COF-1`
+- `NTU-COF-2`
+- `NU-401Q`
+- `NUS-10(G)`
+- `NUS-10(R)`
+- `NUS-119 (for microED)`
+- `NUS-119 (optimal synthesis)`
+- `NUS-14 (SSA)`
+- `NUS-15 (SSA)`
+- `NUS-3`
+- `NUS-55`
+- `NUS-55(Co)`
+- `NUS-55/[Co(bpy)3]Cl2`
+- `NUS-9(G)`
+- `NUS-9(R)`
+- `NUST-5`
+- `NUST-6`
+- `Naph-COF-Cu`
+- `Ni-COF-C4N`
+- `Ni-N3C1-COF`
+- `Ni-N4-COF`
+- `Ni-PCD@TD-COF`
+- `Ni-PDA-COF`
+- `Ni-Salphen-COF`
+- `Ni-TAP`
+- `Ni-TAPB-COF`
+- `Ni-TAPT-COF`
+- `Ni-THD-COF`
+- `Ni-TMFB-COF`
+- `Ni-TP-COF`
+- `NiFe-Salphen-COF`
+- `NiN4Por-PDAN-COF`
+- `NiNi-Salen-COF`
+- `NiPc-NH-CoPcF8`
+- `NiPc-NH-CuPcF8`
+- `NiPcF8-NiNPc-COF`
+- `NiPcF8-NiPc-COF`
+- `NiPor-Dha`
+- `NiSN3Por-PDAN-COF`
+- `NiTpBpy`
+- `NiTpBpy@CNTs`
+- `NiTpBpy@NCNTs`
+- `Non-fluorinated COF-284 analogue`
+- `OB-POP-2`
+- `OB-POP-3`
+- `OB-POP-4`
+- `OC-NM/Pt@TpBpy-COF`
+- `OCH3-COF`
+- `OH-TFP-TAPB`
+- `OH-TFP-TTA`
+- `OMe-TPBP-COF`
+- `OPTz-BTA-COF`
+- `OZBT-COF`
+- `Ox-BD-COF`
+- `Ox-BD-COF-SO3H`
+- `Ox-DBD-COF`
+- `Ox-DBD-COF-SO3H`
+- `P(TTA-BPA)`
+- `P-COF-1`
+- `P-COF-2`
+- `P-CON`
+- `P-DpTaDm-COF (12)`
+- `P-StPtDm-COF (6)`
+- `P-StPtTp-COF (8)`
+- `P-StTaDm-COF (2)`
+- `P-StTaDm-COF (2) via PSM`
+- `P-StTaTp-COF (4)`
+- `P-StTtDm-COF (10)`
+- `PAN/PEG1-COM`
+- `PAN/PEG2-COM`
+- `PBT-COF (Pyrene tetra(phenyl) biphenyl thiazole COF)`
+- `PC-COF-2`
+- `PCN-161`
+- `PCOF (TAPB-DMTP)`
+- `PCOF-1`
+- `PCOF-1-Co`
+- `PCOF-1-Fe`
+- `PCOF-2-Co`
+- `PCOF-2-Fe`
+- `PCP-COF`
+- `PCTF-2`
+- `PD2+-COF16.7`
+- `PD2+-COF33.3`
+- `PDA-FPBA-HHTP COF`
+- `PEBP-COF`
+- `PEG1-COF`
+- `PEG2-COF`
+- `PETZ-COF`
+- `PFPP-COF-1a`
+- `PFPP-COF-1b`
+- `PFPP-COF-2`
+- `PI-COF-4`
+- `PI-COF-5`
+- `PI-COF-TT`
+- `PI-COF-m`
+- `PI-COF-m20`
+- `PI-COF-m40`
+- `PI-COF-m60`
+- `PI-COF-s`
+- `PI-CTF`
+- `PI-NT COF film`
+- `PI-NT COF powder`
+- `PIA`
+- `PIB`
+- `PIC`
+- `PID`
+- `PIQ-COF`
+- `PL-COF-1 (1.2 eq Bp, Sc(OTf)3 catalyzed)`
+- `PL-COF-1 (AcOH catalyzed, 1.0 eq Bp)`
+- `PL-COF-2 (1.2 eq Pz, Sc(OTf)3 catalyzed)`
+- `PL-COF-2 (AcOH catalyzed, 0.5 eq Pz)`
+- `PM-TPI COF`
+- `PMDA-NiPc@Si`
+- `PMDA-NiPc@Si-1`
+- `PMDA-NiPc@Si-2`
+- `POP-MTBD (M = Co, Cu, Fe)`
+- `PT-B-COF`
+- `PT-COF10`
+- `PT-COF30`
+- `PT-N-COF`
+- `PT2B-COF`
+- `PTH-SO-COF`
+- `PTH-SO2-COF`
+- `PTTA-PTDE-COF`
+- `PTz-BTA-COF`
+- `PTz-Py-COF`
+- `PTz-TPB-COF`
+- `PY-NCS-COF`
+- `PY2B-COF`
+- `PZ-COF-1`
+- `PZ-COF-2`
+- `Pd@TpBpy`
+- `Per-1P COF (Bulk)`
+- `Per-1P COF (Film)`
+- `Per-N COF (Bulk)`
+- `Per-N COF (Film)`
+- `Per-Py COF (Bulk)`
+- `Per-Py COF (Film)`
+- `Phos-polymers`
+- `Poly-AnPD`
+- `Poly-PD-TTA`
+- `Polyimide-linked COF (Amine 1)`
+- `Polyimide-linked COF (Amine 2)`
+- `Por-COF nanocrystals`
+- `Por-PD-COF`
+- `Por-sp²c-COF`
+- `Pt@COF (2)`
+- `Pt@COF-BDP (3)`
+- `Py-1P COF (Film)`
+- `Py-1P powder`
+- `Py-1P-AB`
+- `Py-1P-CN-40%`
+- `Py-1P-CN-65%`
+- `Py-1P-CN-80%`
+- `Py-1P-Ox`
+- `Py-1P-Ox-dry`
+- `Py-1P-semiAB`
+- `Py-1PF COF`
+- `Py-1POH COF (Bulk)`
+- `Py-1POH COF (Film)`
+- `Py-1P·H2O`
+- `Py-2,2'-BPyPh COF`
+- `Py-2,3-DHPh COF`
+- `Py-2P COF`
+- `Py-2PE COF`
+- `Py-3,3'-BPyPh COF`
+- `Py-3PE COF`
+- `Py-3PEBTD COF`
+- `Py-An COF`
+- `Py-Azine COF`
+- `Py-C-DBT-COF`
+- `Py-CITP-BT-COF`
+- `Py-COF-aa`
+- `Py-COF12M HCl`
+- `Py-COF6M AcOH`
+- `Py-COFDCM`
+- `Py-COFTHF`
+- `Py-COFo-DCB/n-BuOH`
+- `Py-DHPh COF`
+- `Py-N-COF`
+- `Py-N-DBT-COF`
+- `Py-N-S-COF`
+- `Py-NH2-COF`
+- `Py-Py COF (Film)`
+- `Py-TAPD-COF`
+- `Py-TD-COF`
+- `Py-TD-COF-NH`
+- `Py-TPh-COF`
+- `Py-TT COF (Film)`
+- `Py-sp²c-COF`
+- `PyBBT-COF`
+- `PyTTA-2,3-DHTA COF`
+- `PyTTA-BFBIm-iCOF`
+- `PyTTA-TPhA-COF`
+- `PyTz-amp`
+- `Pyrene-2,7 TAPB-COF`
+- `Pythz-COF`
+- `Pyurea-COF`
+- `Q-COF-B`
+- `Q-COF-T`
+- `QL-COF-2`
+- `QTD-COF-1`
+- `QTD-COF-2`
+- `QTD-COF-3`
+- `QTD-COF-4`
+- `QTD-COF-V`
+- `QTD-COF-V (Gram scale)`
+- `R-DhaTab COF`
+- `R-TPC`
+- `R-TPC (CTAB)`
+- `R-TPC (DTAB)`
+- `R-TPC (HTAB)`
+- `R-TPC (MTAB)`
+- `R-TPC (SDS)`
+- `R-TPC (STAB)`
+- `R-chirCOFilm`
+- `RCOFs-DDS`
+- `RCOFs-SH`
+- `RCOFs-SH-Br`
+- `RCOFs-SH@BA-MIPs`
+- `RE-COF-1`
+- `RE-COF-2`
+- `RICE-2`
+- `Racemic DTP-COF`
+- `Re-Oxidized COF-170 (16)`
+- `Re-Oxidized ILCOF-1 (18)`
+- `Red-PV-COF`
+- `Reduced COF-170 (15)`
+- `Reduced ILCOF-1 (17)`
+- `S-DUT-177`
+- `S-DhaTab COF`
+- `S-DpTaDm-COF (11)`
+- `S-TmPtDm-COF (5)`
+- `S-TmPtTp-COF (7)`
+- `S-TmTaDm-COF (1)`
+- `S-TmTaDm-COF (1) via PSM`
+- `S-TmTaTp-COF (3)`
+- `S-TmTtDm-COF (9)`
+- `S-chirCOFilm`
+- `SAH-CCOF1-Boc`
+- `SBFdiyne-COF`
+- `SDD-COF-1`
+- `SDD-COF-2`
+- `SDD-COF-3`
+- `SH-COF-1`
+- `SH-COF-2`
+- `SIOC-COF`
+- `SIOC-COF-3`
+- `SIOC-COF-4`
+- `SIOC-COF-5`
+- `SIOC-COF-6`
+- `SIOC-COF-7`
+- `SO3-COF`
+- `SO3-COF@Al2O3`
+- `ST-CMP`
+- `Sb-POP`
+- `SiO2@COFTAPB-PDA (Control Sample)`
+- `SiO2@TpPa-An`
+- `Sonochemical Boronate Ester COF (Ahn)`
+- `Star-COF-1`
+- `Star-COF-2`
+- `Star-COF-3`
+- `T-COF 3`
+- `T-COF 4`
+- `T-CON`
+- `T1.2H1-COF`
+- `T1H1-COF`
+- `T1H1.2-COF`
+- `T1H1.5-COF`
+- `T1H1.8-COF`
+- `T1H2-COF`
+- `TA DBC-COF`
+- `TA TAPB-COF`
+- `TA-DH-COF`
+- `TA-DH-COF/GA`
+- `TAACOF`
+- `TAACOF (Ethanol)`
+- `TAACOF (Water)`
+- `TAB-BTA membrane`
+- `TAB-TP membrane`
+- `TAB-TP-P membrane`
+- `TABTA-COF-1`
+- `TABTA-COF-2`
+- `TACOF-2`
+- `TACOF-2-COOH`
+- `TACOF-3`
+- `TACOF-3-COOH`
+- `TACOF-4`
+- `TACOF-4-COOH`
+- `TADH COF`
+- `TAEPy-COF`
+- `TAH-CCOF1`
+- `TAH-CCOF2`
+- `TAM-BFBIm-iCOF`
+- `TAM-BFBIm-iCOF Membrane`
+- `TAM-BFBZ-COF`
+- `TAM-BFBZ-COF Membrane`
+- `TAM-BPDA`
+- `TAM-TPDA-COF`
+- `TAM-TPDA-COF Membrane`
+- `TAM-Tp`
+- `TAPA-PCBA`
+- `TAPA-TFPP`
+- `TAPB-BDA COF`
+- `TAPB-BPDA COF (COF 3) (0.005 equiv catalyst)`
+- `TAPB-BPDA COF (COF 3) (0.02 equiv catalyst)`
+- `TAPB-BPDA COF (COF 3) (0.06 equiv catalyst)`
+- `TAPB-BPDA COF (COF 3) (0.12 equiv catalyst)`
+- `TAPB-BTCA/PDA`
+- `TAPB-COF-P`
+- `TAPB-DHA`
+- `TAPB-DHBD COF`
+- `TAPB-DHTA COF film (120°C)`
+- `TAPB-DHTA COF film (30°C)`
+- `TAPB-DHTA COF film (50°C)`
+- `TAPB-DHTA COF film (70°C)`
+- `TAPB-DHTA COF film (Temp-Swing)`
+- `TAPB-DHTA COF powder (Temp-Swing)`
+- `TAPB-DMPDA (Jiang's method)`
+- `TAPB-DMPDA (Marder's method)`
+- `TAPB-DMTP-PA-COF`
+- `TAPB-MeTA`
+- `TAPB-OMeTA COF`
+- `TAPB-OMeTA-A`
+- `TAPB-OMeTA-H`
+- `TAPB-OMeTA-M`
+- `TAPB-OMeTA/PDA`
+- `TAPB-PA-COF`
+- `TAPB-PDA COF (0 eq benzaldehyde)`
+- `TAPB-PDA COF (1 eq benzaldehyde)`
+- `TAPB-PDA COF (3 eq benzaldehyde)`
+- `TAPB-PDA COF (6 eq benzaldehyde)`
+- `TAPB-PDA COF (9 eq benzaldehyde)`
+- `TAPB-PDA COF (COF 2)`
+- `TAPB-PDA COF (from amorphous network)`
+- `TAPB-PDA amorphous network`
+- `TAPB-Py COF`
+- `TAPB-TFPA COF (0 eq benzaldehyde)`
+- `TAPB-TFPA COF (1 eq benzaldehyde)`
+- `TAPB-TFPA COF (2 eq benzaldehyde)`
+- `TAPB-TFPA COF (3 eq benzaldehyde)`
+- `TAPB-TFPA COF (4 eq benzaldehyde)`
+- `TAPB-TFPB-PA-COF`
+- `TAPB-TP-PA-COF`
+- `TAPB-TPA COF Monolith`
+- `TAPB-TPA COFs (powder, conventional)`
+- `TAPB-TPDA COF (COF 4)`
+- `TAPB-mOBPy`
+- `TAPFY-COF-P`
+- `TAPOB-PDA COF (COF 5)`
+- `TAPP(Co)-B18C6-COF`
+- `TAPP(H2)-B18C6-COF`
+- `TAPP-COF-P`
+- `TAPP-COF-film`
+- `TAPP-DMTA`
+- `TAPP-TFPA`
+- `TAPT-2,3-DHTA COF`
+- `TAPT-BTA-COF`
+- `TAPT-BTCA COF`
+- `TAPT-COF-X (End-capped)`
+- `TAPT-DATA-DMTA-50`
+- `TAPT-DHNDA`
+- `TAPT-PA-COF`
+- `TAPT-PDA-COF`
+- `TAPT-TFPB-PA-COF`
+- `TAPT-THTA-COF`
+- `TAPT-TP-PA-COF`
+- `TAPTt COF`
+- `TAQ-BQ-COF`
+- `TAT-COF-1`
+- `TAT-COF-2`
+- `TAT-TP membrane`
+- `TAT-TP powder`
+- `TAT-TP-B membrane`
+- `TAT-TP-B powder`
+- `TAT-TP-P membrane`
+- `TAT-TP-P powder`
+- `TATP-SO3H`
+- `TB-COF powder`
+- `TB-COF-2-MIM membrane (modification)`
+- `TB-COF-2-MIM powder (modification)`
+- `TB-COF-Zn2+ membrane (modification)`
+- `TB-COF-Zn2+ powder (modification)`
+- `TB-COF-Zn2+-2-MIM membrane (modification)`
+- `TB-DTDA-COF`
+- `TBA-COF`
+- `TBA-COF1`
+- `TBDH (TAPB-DHTP)`
+- `TBI-COF`
+- `TBICOF`
+- `TBPB-based 2D covalent network on Au(111)`
+- `TBTN-COF`
+- `TBp-COF-Co`
+- `TCA-COF`
+- `TCA-COF1`
+- `TCN-PPDA-COF`
+- `TCOF-MnMo6`
+- `TCT network (Monomer/ZnCl2 = 0.033)`
+- `TDB-COF`
+- `TDCOF-1`
+- `TDCOF-2`
+- `TDCOF-3`
+- `TDCOF-5`
+- `TF50-COF`
+- `TFB-BD COF`
+- `TFB-BD(Me)2`
+- `TFB-Bp-COF`
+- `TFB-DAB COF (COF 1)`
+- `TFB-HZ (SSA)`
+- `TFB-Hz-1`
+- `TFB-Hz-2`
+- `TFB-TAPB COF`
+- `TFP-DB-COF`
+- `TFP-DP-COF`
+- `TFP-HZ (SSA)`
+- `TFP-TAPB`
+- `TFP-TTA`
+- `TFPA-TAPT-COF-Q (Gram scale)`
+- `TFPA-TGcl-iCOF`
+- `TFPB-DHTH COF`
+- `TFPB-DHz1DAII2DS COF`
+- `TFPB-DHz1DAll2DPr COF`
+- `TFPB-DHz2DAII1DS COF`
+- `TFPB-DHz2DAll1DPr COF`
+- `TFPB-DHzDAll COF`
+- `TFPB-DHzDM COF`
+- `TFPB-DHzDPr COF`
+- `TFPB-DHzDS COF`
+- `TFPB-HZ (SSA)`
+- `TFPB-NBPDA COF nanocrystals`
+- `TFPB-TAPT-COF`
+- `TFPB-TGcl-iCOF`
+- `TFPB-THz COF`
+- `TFPPY-PDA-COF`
+- `TFPPy-ETTA COF`
+- `TFPPy-PDA-COF`
+- `TFPT-BD-CF3 (amorphous powder)`
+- `TFPT-COF (from protected TFPT)`
+- `TFPT-TAPT-COF`
+- `TFPT-TGcl-iCOF`
+- `TFPT-TPA-COF`
+- `TFTDA COF`
+- `TGCl-COF`
+- `TGCl-DMTP bulk powder`
+- `TGCl-DMTP nanosheets`
+- `THD-COF`
+- `THZ-DMTD COF`
+- `TJNU-201`
+- `TJNU-202`
+- `TJU-1`
+- `TK-COF-1`
+- `TK-COF-2`
+- `TK-COF-3`
+- `TMFB-COF`
+- `TMHzcB-DCTA-COF`
+- `TMHzcB-DHTA-COF`
+- `TMHzcB-DMeOTA-COF`
+- `TMHzcB-DMeOTA1/DHTA1-COF`
+- `TMHzcB-DMeOTA1/DHTA2-COF`
+- `TMHzcB-DMeOTA2/DHTA1-COF`
+- `TMHzcB-DMeTA-COF`
+- `TMHzcB-TA-COF`
+- `TMHzcB-TA2/DHTA1-COF`
+- `TMHzcB-TA2/DMeOTA1/DHTA2-COF`
+- `TMHzcB-TA3/DMeOTA1/DHTA2-COF`
+- `TMHzcB-TA4/DMeOTA1/DHTA4-COF`
+- `TMHzcB-TFB-COF`
+- `TMHzcB-TFPB-COF`
+- `TMT-TA`
+- `TNAu-COF`
+- `TP-BDDA COF`
+- `TP-COF-DAB (via transformation from TP-COF-BZ)`
+- `TP-DBN`
+- `TP-DBN/PDA`
+- `TP-DMPTU-COF`
+- `TP-DMTU-COF`
+- `TP-DT-COF`
+- `TP-DTP COF`
+- `TP-Por COF`
+- `TP-TU-COF`
+- `TPA-Benzidine COF (Gong)`
+- `TPA-COF-2`
+- `TPAD-Py-COF`
+- `TPAPL-COF`
+- `TPAPL-COF-OX`
+- `TPB-COF-OH`
+- `TPB-DABI-COF`
+- `TPB-DABI-POP`
+- `TPB-DBBA-COF`
+- `TPB-DHTA-COF`
+- `TPB-DHTP-COF`
+- `TPB-PEO-9-COF-recovered`
+- `TPB-TP-COF (1)`
+- `TPB/EM-2 (Control)`
+- `TPB/EM-3 (Control)`
+- `TPB/EM-4 (Control)`
+- `TPB/EM-5 (Control)`
+- `TPB2-COF`
+- `TPCH-BPDA`
+- `TPCH-mOBPy`
+- `TPDA-BDD COF`
+- `TPDA-BT-COF`
+- `TPDA-DHTA-COF`
+- `TPDA-DMTA-COF`
+- `TPDA-TDTA-COF`
+- `TPDA-VIBT-COF`
+- `TPE-BT-COF`
+- `TPE-COF-BF2`
+- `TPE-COF-II`
+- `TPE-COF-III`
+- `TPE-COF-OH`
+- `TPE-COF-OMe`
+- `TPE-Ph COF`
+- `TPE-TAP-COF`
+- `TPFB-BZ-COF`
+- `TPH-TAPM COF`
+- `TPHAT-P`
+- `TPHZ COF fiber`
+- `TPMA`
+- `TPP-COF-OH`
+- `TPP-HTD COF`
+- `TPPA-SO3H-COF`
+- `TPPDA-TPPyr COF`
+- `TPPDA-TPTPE COF`
+- `TPPy-PBT-COF`
+- `TPT-DAHQ COF`
+- `TPy-COF-Co-Cu`
+- `TPy-COF-Co-H`
+- `TPy-COF-Co/Cu`
+- `TPy-COF-Cu`
+- `TPy-COF-Cu-Co`
+- `TRIPTA`
+- `TRITER-2`
+- `TT TAPB-COF`
+- `TT-DTDA-COF`
+- `TTA-BPY-COF`
+- `TTA-DFP-nCOF`
+- `TTA-PDA`
+- `TTA-TP COF`
+- `TTB-TTA-Ph-3F`
+- `TTB-TTA-Ph-F`
+- `TTCOF-2H`
+- `TTCOF-Cu`
+- `TTCOF-Ni`
+- `TTD-COF`
+- `TTF (CTF from Terephthalonitrile)`
+- `TTF-COF2`
+- `TTF-Ph-COF`
+- `TTF-Py-COF`
+- `TTF-pT-COF`
+- `TTO-COF`
+- `TTPE-COF`
+- `TTT-BTDA COF`
+- `TTT-COF (Triazine triphenyl thiazole COF)`
+- `TTT-DTDA COF`
+- `TThPP film`
+- `Tb-BD`
+- `Tb-BD-P`
+- `Tb-BD-P/rGO`
+- `Tb-BD/rGO`
+- `Tb-DANT-COF`
+- `Tb-DBD`
+- `Tb-Sa`
+- `TbPa COF film (Temp-Swing)`
+- `TetPB-TetPB-COF`
+- `Tf-DHz1DAll1DPr COF`
+- `Tf-DHz1DAll2DPr COF`
+- `Tf-DHz2DAll1DPr COF`
+- `Tf-DHzDAll COF`
+- `Tf-DHzDM COF`
+- `Tf-DHzDPr COF`
+- `Tfp2-COF`
+- `Tfpa-Mth COF`
+- `Thiocarbamide COF-170 (5')`
+- `Thiocarbamide COF-170 (5)`
+- `Ti-MOF@DATp`
+- `Ti3C2@iCON`
+- `TiCOF-spn`
+- `TiOCs
+∈
+COF-TZ`
+- `TiOCs@COF-TZ`
+- `Tp-Bpy film`
+- `Tp-DANT-COF`
+- `Tp-Da`
+- `Tp-P-CON`
+- `Tp-PaSO3K-COF`
+- `Tp-PaSO3Li-COF`
+- `Tp-PaSO3Na-COF`
+- `Tp-Sa`
+- `Tp-T-CON`
+- `Tp-Tta film`
+- `Tp-Ttba`
+- `Tp-Ttba film`
+- `Tp/CS aerogel`
+- `TpAPH`
+- `TpAQ-COF-12`
+- `TpAQ-COF-24`
+- `TpAQ-COF-6`
+- `TpAnq-Cym`
+- `TpAnq-DF`
+- `TpAnq-IDE`
+- `TpAnq-PC`
+- `TpAnq-PCI`
+- `TpAzo-Cym`
+- `TpAzo-DC`
+- `TpAzo-DF`
+- `TpAzo-GBL`
+- `TpAzo-Gly`
+- `TpAzo-IDE`
+- `TpAzo-MP`
+- `TpAzo-PC`
+- `TpAzo-PCI`
+- `TpAzo-Tn`
+- `TpBD (MC) (Ball Mill)`
+- `TpBD (ST)`
+- `TpBD powder`
+- `TpBD(NH2)2`
+- `TpBD(NHCOCH3)2`
+- `TpBD-(OCH3)2`
+- `TpBD-(OH)2`
+- `TpBD-(SO3H)2`
+- `TpBD-COF-An`
+- `TpBD-GBL`
+- `TpBD-IDE`
+- `TpBD-PC`
+- `TpBD-PCI`
+- `TpBD-SCOF`
+- `TpBD-SCOF-An`
+- `TpBD-Tn`
+- `TpBD/CS aerogel`
+- `TpBDMe COF`
+- `TpBpy-2-COF`
+- `TpBpy-Gly`
+- `TpBpy@NCNTs`
+- `TpDTPH-Gly`
+- `TpDh`
+- `TpDz-COF`
+- `TpFH`
+- `TpFn`
+- `TpHa COF`
+- `TpHa-Gly`
+- `TpHz powder`
+- `TpMA`
+- `TpPa COF film (Temp-Swing)`
+- `TpPa powder`
+- `TpPa-(COOH)2`
+- `TpPa-(OH)2/rGO-1`
+- `TpPa-(OH)2/rGO-2`
+- `TpPa-(OH)2/rGO-3`
+- `TpPa-(OH)2/rGO-4`
+- `TpPa-(OH)2/rGO-5`
+- `TpPa-(SO3H-Py)`
+- `TpPa-1 (MC)`
+- `TpPa-1 (MC) (Ball Mill)`
+- `TpPa-1 (SSA)`
+- `TpPa-1 powder`
+- `TpPa-1/CS aerogel`
+- `TpPa-2 (MC) (Ball Mill)`
+- `TpPa-CH3-Gly`
+- `TpPa-COF microparticles`
+- `TpPa-COF-An`
+- `TpPa-COOH Nanosheets`
+- `TpPa-Cl(H)`
+- `TpPa-Cym`
+- `TpPa-Cyr`
+- `TpPa-DC`
+- `TpPa-DF`
+- `TpPa-EG`
+- `TpPa-ES`
+- `TpPa-GBL`
+- `TpPa-Gly`
+- `TpPa-IDE`
+- `TpPa-MP`
+- `TpPa-PC`
+- `TpPa-PCI`
+- `TpPa-PS`
+- `TpPa-SCOF`
+- `TpPa-SCOF-An`
+- `TpPa-SO3H`
+- `TpPa-SO3H powder`
+- `TpPa-SO3H-COF`
+- `TpPa-SO3Li`
+- `TpPa-Tn`
+- `TpPa-U`
+- `TpPa2-GBL`
+- `TpPa2-PCI`
+- `TpPa2Cl (powder)`
+- `TpPaCl2`
+- `TpPy-COF`
+- `TpPy-COF-An`
+- `TpPy-SCOF`
+- `TpPy-SCOF-An`
+- `TpPz`
+- `TpTGBr`
+- `TpTGI`
+- `TpTGcı`
+- `TpTab-Cym`
+- `TpTab-Cyr`
+- `TpTab-DC`
+- `TpTab-DF`
+- `TpTab-ES`
+- `TpTab-GBL`
+- `TpTab-IDE`
+- `TpTab-MP`
+- `TpTab-PC`
+- `TpTab-PCI`
+- `TpTab-PS`
+- `TpTab-Tn`
+- `TpTt-COF/MS`
+- `TpTt-Poly`
+- `TpTta-GBL`
+- `TpTta-PCI`
+- `Tph-BDP-COF`
+- `Triazine-based COF membrane (Pristine)`
+- `Tx-COF-2`
+- `Tz-Dha`
+- `Tz-Dha-H`
+- `Tz-TT COF (Bulk)`
+- `Tz-TT COF (Film)`
+- `U-doped COF-PAN`
+- `VCOF-PyrBph`
+- `VCOF-PyrBpy`
+- `VCOF-PyrBpy-Cs2CO3`
+- `VCOF-PyrBpy-KOH`
+- `VCOF-PyrBpy-Piperidine`
+- `VCOF-PyrBpy-TBAH`
+- `VO-PyTTA-2,3-DHTA COF`
+- `VO-TAPT-2,3-DHTA COF`
+- `VO@Py-2,3-DHPh COF`
+- `WS2@COF`
+- `WTA`
+- `ZCS-COF-10`
+- `ZCS-COF-20`
+- `ZCS-COF-30`
+- `ZCS-COF-40`
+- `ZCS-P (Amorphous TpPa polymer hybrid)`
+- `ZIF-8@TB-COF powder`
+- `Zn-PV-COF`
+- `Zn-Salphen-COF`
+- `Zn-TFTDA COF`
+- `ZnFe2O4-seed@TpTt-COF`
+- `ZnFe2O4@TpTt`
+- `ZnP-Tp`
+- `ZnPc-DPB COF`
+- `ZnPc-NDI COF`
+- `ZnPc-PPE COF`
+- `ZnPc-Py COF`
+- `ZnPc-pz COF`
+- `[(BPyDC)]0%-ETTA COF`
+- `[(BPyDC)]100%-ETTA COF`
+- `[(BPyDC)]25%-ETTA COF`
+- `[(BPyDC)]50%-ETTA COF`
+- `[(BPyDC)]75%-ETTA COF`
+- `[BE]x%-TD-COFs (x = 25, 50, 75, 100)`
+- `[E-4F-Azo]0.17-TPB-DMTP-COF`
+- `[E-4F-Azo]0.34-TPB-DMTP-COF`
+- `[E-4F-Azo]0.50-TPB-DMTP-COF`
+- `[HC≡C]0-H2P-COF`
+- `[HC≡C]0.17-TPB-DMTP-COF`
+- `[HC≡C]0.34-TPB-DMTP-COF`
+- `[HC≡C]0.50-TPB-DMTP-COF`
+- `[HC≡C]1.0-TPB-DMTP-COF`
+- `[HC≡C]100-H2P-COF`
+- `[HC≡C]100-TPB-BPTA-COF`
+- `[HC≡C]25-H2P-COF`
+- `[HC≡C]50-H2P-COF`
+- `[HC≡C]50-TPB-BPTA-COF`
+- `[HC≡C]75-H2P-COF`
+- `[HO2C]100%-H2P-COF`
+- `[HO2C]25%-H2P-COF`
+- `[HO2C]50%-H2P-COF`
+- `[HO2C]75%-H2P-COF`
+- `[HO]100%-H2P-COF`
+- `[HO]100%-TAPH-COF`
+- `[HO]25%-H2P-COF`
+- `[HO]25%-TAPH-COF`
+- `[HO]50%-H2P-COF`
+- `[HO]50%-TAPH-COF`
+- `[HO]75%-H2P-COF`
+- `[HO]75%-TAPH-COF`
+- `[N=N]25%-TAPH-COF`
+- `[NH4]+[COF-SO3]`
+- `[OD-]100-TPB-BPTA-COF`
+- `[OH-]100-TPB-BPTA-COF`
+- `[OH-]50-TPB-BPTA-COF`
+- `[OH]x%-TD-COFs (x = 0, 25, 50, 75, 100)`
+- `[PF6-]100-TPB-BPTA-COF`
+- `[PF6-]50-TPB-BPTA-COF`
+- `amide-COF-709`
+- `amorphous DA-TD`
+- `amorphous NKCOF-108`
+- `amorphous1/3'`
+- `amorphous1/4'`
+- `amorphous1/5'`
+- `c-HBC-COF`
+- `cage-COF-TT`
+- `chiral DA-TD COF`
+- `control COF-1`
+- `control COF-2`
+- `control COF-3`
+- `d-LZU-306`
+- `dCOF-10.5 Membrane`
+- `dCOF-3 Membrane`
+- `dCOF-5 Membrane`
+- `dCOF-8.5 Membrane`
+- `g-C18N3-COF`
+- `g-C18N3-COF-Low`
+- `g-C33N3-COF`
+- `g-C34N6-COF`
+- `g-C52N6-COF`
+- `g-C54N6-COF`
+- `g-COF-DMDP-1`
+- `g-COF-DMDP-2`
+- `i-SCTF`
+- `iCOF-AB-1`
+- `iCOF-AB-100`
+- `iCOF-AB-2`
+- `iCOF-AB-33`
+- `iCOF-AB-67`
+- `iCOF-TMPT`
+- `iPrTAPB-TFP`
+- `iPrTAPB-TFPB`
+- `ivCOF-1-Br`
+- `ivCOF-2-Br`
+- `ivCOF-2-I`
+- `linear bipyridine non-porous polymer`
+- `m-TetPB-COF-K`
+- `m-TetPB-COF-M`
+- `mTPE-COF-1`
+- `mTPE-COF-2`
+- `mp-CTF-2`
+- `o-COF-TpBda`
+- `o-COF-TpPda`
+- `o-COF-TpPzda`
+- `o-TetPB-COF`
+- `p-COF-TpBda`
+- `p-COF-TpPda`
+- `p-COF-TpPzda`
+- `p-TetPB-COF-K`
+- `p-TetPB-COF-M`
+- `poly(p-phenylene)-Cu/Au(111)`
+- `rs-TTI-COF (Randomly stacked TTI-COF)`
+- `sDEG-COF`
+- `sHEP-COF`
+- `sonoCOF-A1`
+- `sonoCOF-B1`
+- `sonoCOF-C1`
+- `sonoCOF-D1`
+- `sonoCOF-E1`
+- `sonoCOF-F1`
+- `sonoCOF-G1`
+- `sonoCOF-H1`
+- `sonoCOF-I1`
+- `sonoCOF-J1`
+- `sonoCOF-K1`
+- `sp2c-CMP-4`
+- `sp2c-CMP-5`
+- `sp2c-COF`
+- `sp2c-COF-4`
+- `sp2c-COF-4@TPB-DMTP-COF`
+- `sp2c-COF-5`
+- `sp2c-COF-5@ETTF-DABP-COF`
+- `sp2c-COF@TFPPy-PDA-COF`
+- `surface COF BTA-PDA`
+- `π-COF`

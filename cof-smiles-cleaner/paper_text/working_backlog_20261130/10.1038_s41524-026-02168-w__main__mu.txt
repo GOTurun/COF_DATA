@@ -1,0 +1,1092 @@
+npj | computational materials
+Article
+
+Published in partnership with the Shanghai Institute of Ceramics of the Chinese Academy of Sciences
+
+https://doi.org/10.1038/s41524-026-02168-w
+Escaping the hydrolysis trap: a react agent
+for inverse design of durable
+photocatalytic covalent organic
+frameworks
+
+Check for updates
+
+Iman Peivaste1,2
+, Nicolas D. Boscher1, Ahmed Makradi1 & Salim Belouettar1
+
+Covalent organic frameworks (COFs) are promising photocatalysts for solar hydrogen production, yet
+the most electronically favorable linkages, imines,hydrolyze rapidly in water, creating a stabilityactivity trade-off that limits practical deployment. Navigating the combinatorial design space of nodes,
+linkers, linkages, and functional groups to identify candidates that are simultaneously active and
+durable remains a formidable challenge. Here we introduce Ara, a large-language-model (LLM) agent
+that leverages pretrained chemical knowledge, donor-acceptor theory, conjugation effects, and
+linkage stability hierarchies, to guide the search for photocatalytic COFs satisfying joint band-gap,
+band-edge, and hydrolytic-stability criteria. Evaluated against random search and Bayesian
+optimization (BO) over a space consisting of candidates with various nodes, linkers, linkages, and
+r-groups, screened with a GFN1-xTB fragment pipeline, Ara achieves a 52.7% hit rate (11.5 × random,
+p = 0.006), finds its first hit at iteration 12 versus 25 for random search, and significantly outperforms
+BO (p = 0.006). Inspection of the agent's reasoning traces reveal interpretable chemical logic: early
+convergence on vinylene and β-ketoenamine linkages for stability, node selection informed by
+electron-withdrawing character, and systematic R-group optimization to center the band gap at 2.0
+eV. Exhaustive evaluation of the full search space uncovers a complementary exploitation-exploration
+trade-off between the agent and BO, suggesting that hybrid strategies may combine the strengths of
+both approaches. These results demonstrate that LLM chemical priors can substantially accelerate
+multi-criteria materials discovery.
+
+Photocatalytic water splitting driven by solar energy offers a sustainable
+route to hydrogen fuel, and the search for efficient, stable photocatalysts
+remains one of the central challenges in materials science1-4. Covalent
+organic frameworks (COFs), crystalline, porous polymers assembled from
+organic building blocks through reversible covalent bonds, have emerged as
+attractive photocatalyst candidates owing to their tunable band gaps, high
+surfaceareas, and modularsynthetic chemistry5-7.In principle,theband gap
+and conduction-band minimum (CBM) of a COF can be rationally engineered
+by
+selecting
+appropriate
+electron-donating
+and
+electronwithdrawing building blocks, making COFs a natural platform for inverse
+design8,9. In practice, however, a fundamental tension exists between electronic performance and chemical durability: the imine (C=N) linkages that
+
+dominate the COF literature are susceptible to hydrolysis under the aqueous, often acidic conditions of photocatalytic operation10,11. This “hydrolysis trap" means that many COFs withpromising band gaps degrade before
+they can function.
+
+The design space for COF photocatalysts is vast. Combining a modest
+library of seven trigonal nodes, nineteen ditopic linkers, four linkage chemistries, and ten aromatic R-group substituents yields 820 compatibilityconstrained candidates, and realistic libraries can be orders of magnitude
+larger12. Density functional theory (DFT) calculations, while accurate,
+require hours per candidate for periodic structures, making exhaustive
+screening prohibitively expensive13,14. Even semiempirical methods such as
+theGFNn-xTBfamily15requireminutespergeometryoptimization,and the
+
+1Luxembourg Institute of Science and Technology (LIST), Esch-sur-Alzette, Luxembourg. 2Department of Physics and Materials Science, University of Luxembourg, Esch-sur-Alzette, Luxembourg.
+e-mail: iman.peivaste@list.lu
+
+npj Computational Materials | (2026) 12:299 
+1
+
+1234567890():,;
+
+1234567890():,;
+
+multi-criteria nature of the problem, simultaneous satisfaction of band-gap,
+band-edge, and stability requirements, rules out simple ranking on a single
+descriptor.
+
+Several computational strategies have been proposed to navigate large
+materials design spaces. High-throughput virtual screening enumerates and
+evaluates candidates sequentially but scales poorly beyond a few hundred
+evaluations16. Bayesian optimization (BO) places a Gaussian process surrogate over molecular fingerprints and uses an acquisition function to
+balance exploration and exploitation17,18; however, BO treats molecules as
+feature vectors and cannot reason about categorical chemical concepts such
+as linkage hydrolysis or band-gap tuning via donor-acceptor engineering.
+Machine-learning surrogate models accelerate screening once trained19-22
+
+but face a cold-start problem when no labeled data exist for a new materials
+class or property combination.
+
+Large language models (LLMs) offer a qualitatively different approach.
+Trained on the scientific literature, LLMs encode chemical knowledge,
+donor-acceptor theory, and conjugation effects, functional-group reactivity
+that can serve as a prior for materials design without task-specific training
+data23-25. Recent work has explored LLMs as assistants for retrosynthesis26,
+molecular property prediction27, deriving design rules28, and reaction
+optimization29, but their application to multi-criteria materials discovery
+with explicit chemical reasoning remains largely unexplored. Here we
+present Ara, an LLM-guided agent built on Google's Gemini model30 that
+navigates COF design space using an iterative reasoning loop: at each step,
+the agent receives feedback on its previous selections (band gap, CBM,
+stability score) and proposes a new candidate with a brief chemical justification.We pair the agentwith a fragment-based screening pipeline thatuses
+GFN1-xTB to compute vertical ionization potentials and electron affinities,
+calibrated against periodic DFT band gaps for 13 COFs (Spearman ρ = 0.71,
+p = 0.006; Fig. 1). A composite stability index (SCSI), a computational proxy
+integrating linkage chemistry, steric shielding, and hydrophobicity encodes
+the stability axis of the design problem.
+
+We evaluate Ara against random search and BO over 200 iterations
+acrossfiveindependentseeds.Theagentachievesa52.7%hitrate,11.5times
+that of random search (p = 0.006, Mann-Whitney U, one-sided), and significantly outperforms BO (p = 0.006) on cumulative hits. Analysis of the
+agent'sreasoningtracesrevealsinterpretablechemicallogic:convergenceon
+non-hydrolyzable vinylene linkages, avoidance of excessively electronwithdrawing nodes, and systematic R-group tuning. Exhaustive evaluation
+of all candidates identifies 38 ground-truth hits, enabling an oracle analysis
+that exposes a complementary exploitation-exploration trade-off: the agent
+excels at rapidly identifying high-quality candidates within a budgetconstrained campaign, while BO maps a larger fraction of the hit landscape
+through systematic exploration. Together, these results demonstrate that
+LLM chemical priors can substantially accelerate multi-criteria materials
+discovery and that agent-based and surrogate-based strategies serve complementary experimental goals.
+
+Results
+Calibration validates fragment-based screening
+The fragment-based fundamental gap (IP −EA) from GFN1-xTB correlated significantly with periodic DFT band gaps across six linkage types
+(Spearman ρ = 0.71, p = 0.006, n = 13; Supplementary Table S2), validating
+the screening pipeline for comparative ranking of candidates (Fig. 2). Three
+methodological pivots were required to reach this result. First, initial
+attempts using 2 × 2 periodic clusters inverted the gap ranking of known
+COFs, motivating a switch to repeat-unit fragments (~50-80 atoms) that
+preserved the correct ordering31. Second, HOMO-LUMO gaps from xTB
+Single-point calculations showed no correlation with DFT values (ρ = −
+0.18, p = 0.70 for a seven-COF imine-only subset), whereas fundamental
+gaps computed as IP −EA via the delta-SCF protocol (xtb --vipea)15
+
+recovered the expected trend, a finding consistent with the known inadequacy of Kohn-Sham eigenvalue differences for organic framework quasiparticle gaps. Third, five β-ketoenamine COFs were excluded from
+calibration because their fragment SMILES encoded the imine tautomeric
+
+Fig. 1 | ∣Overview of the Ara LLM-guided search workflow for COF photocatalyst
+discovery. a The combinatorial design space comprises 820 candidates formed from
+7 trigonal nodes, 19 ditopic linkers, 4 linkage chemistries of varying hydrolytic
+stability, and 10 aromatic R-group substituents, subject to chemical compatibility
+constraints. b Each candidate is evaluated through a fragment-based screening
+pipeline: a node--linker--node repeat unit is assembled via RDKit, embedded in 3D,
+optimized with GFN1-xTB, and scored for band gap (IP −EA, mapped to the DFT
+
+scale via a calibrated transfer function), conduction-band minimum (CBM), and
+composite stability index (SCSI). A candidate is classified as a hit if it satisfies all three
+criteria simultaneously. c Three search strategies are compared: random sampling,
+Bayesian optimization with a Gaussian process surrogate on Morgan fingerprints,
+and the Ara LLM agent, which iteratively proposes candidates with explicit chemical
+reasoning, receives quantitative feedback, and refines its selections over 200
+iterations.
+
+https://doi.org/10.1038/s41524-026-02168-w
+Article
+
+npj Computational Materials | (2026) 12:299 
+2
+
+form rather than the correct keto-enamine structure, producing erroneous
+electronic structures. A linear transfer function,
+
+gapDFT  0:65 × gapxTB  0:70 ðR2 ¼ 0:62Þ;
+ð1Þ
+
+mapped xTB fundamental gaps onto the DFT scale for downstream
+screening. The transfer function has an RMSE of 0.36 eV and a bootstrap
+95% prediction interval of approximately ±0.8 eV, wider than the 0.4 eV hit
+window(1.8-2.2 eV).Absolutehitclassificationthereforecarriessubstantial
+uncertainty at the single-candidate level. However, because all search
+methods use the identical transfer function, this uncertainty affects absolute
+hit counts equally across methods and does not biasthe comparative results,
+which depend on rank-order preservation (Spearman ρ = 0.71, p = 0.006)
+rather than absolute calibration accuracy.
+
+These results establish that fragment-level IP−EA calculations from
+GFN1-xTB provide a computationally inexpensive yet reliable proxy for
+periodic DFT band gaps. The transfer function and CBM calibration (see
+“Methods”) formed the quantitative backbone of all subsequent screening.
+
+Agent achieves superior sample efficiency
+We compared three searchmethods,randomsearch,Bayesian optimization
+(BO), and Ara (LLM agent), over 200 iterations with five independent
+random seeds each. A candidate was classified as a “hit” if it simultaneously
+satisfied three criteria: a corrected band gap between 1.8 and 2.2 eV, CBM
+below 0 V, and composite stability index SCSI≥0.7 (see “Methods”). Table 1
+summarizes the results.
+
+The Ara agent discovered hits at 11.5 times the rate of random search
+(p = 0.006, Mann-Whitney U, one-sided), with the earliest median first-hit
+iteration among all methods (iteration 12 versus 25 for random and 22 for
+BO; Table 1, Fig. 3). The cumulative hit curves (Fig. 3) show that the agent's
+advantage is not a transient early effect: the agent curve rises steeply from
+
+approximately iteration 15 and continues to dominate both baselines
+through iteration 200. The agent also significantly outperformed BO on
+cumulative hits (U = 25, p = 0.006). BO, however, achieved the highest
+single-candidate reward (0.921), reflecting its strength at scalar optimization: the GP surrogate and Expected Improvement acquisition function are
+designed to maximize a continuous reward, and BO excels at this task.
+The agent's advantage lay in the sustained identification of candidates
+meeting all three binary hit criteria simultaneously--a multi-criteria
+satisficing objective that is not naturally captured by scalar surrogate
+optimization. Because the agent operates with sampling-with-replacement,
+whereas BO deduplicates evaluated candidates by construction, these
+two methods optimize different objectives: the agent maximizes periteration yield (budget efficiency), while BO maximizes unique-candidate
+coverage (exploration breadth). Per-seed unique evaluation counts are
+reported in Supplementary Table S5; the oracle recovery analysis (Supplementary Fig. S2) provides the corresponding comparison of exploration
+breadth across methods.
+
+Despite 23% of agent iterations falling back to random selection due to
+model-output parsing failures, the agent achieved an 11.5-fold improvement over pure random search. This implies that the ≈77% of successfully
+guided iterations were dramatically more effective than chance, and that
+even partial LLM guidance provides substantial benefit. The xTB evaluation
+success rate was 95.7% for agent-selected candidates versus 82.1% for random, suggesting that the agent's chemistry-aware selections also avoided
+combinations prone to assembly or convergence failure. Each parse failure
+replaces a guided selection with a random draw from a distribution with a
+4.6% hit rate; the reported agent performance therefore represents a conservative lower bound on the method's capability with improved output
+reliability.
+
+The agent's decisive advantage in cumulative hits, combined with
+earlier first-hit discovery, establishes that LLM-guided search substantially
+
+Fig. 2 | ∣Scatter plot of xTB (IP-EA) fundamental
+gap versus DFT band gap for 13 COFs spanning
+six linkage types, with the linear transfer function
+overlaid. The calibration set includes boronate ester,
+boroxine, and triazine linkage types not present in
+the search space to broaden the range of the transfer
+function. Note that CTF-1 employs triazine ring
+formation as the linkage chemistry, distinct from
+triazine-containing nodes (e.g., TFPT-ald, TAPT)
+that connect via imine or other bond types.
+
+Table 1 | Comparative study results (mean ± s.d. over five seeds)
+
+Method
+Cum. hits
+Hit rate (%)
+First hit (iter.)
+Best reward
+Success rate (%)
+
+Random
+9.2 ± 1.9
+4.6
+25 ± 16
+0.903 ± 0.012
+82.1
+
+BO
+28.2 ± 3.8
+14.1
+22 ± 31
+0.921 ± 0.000
+100.0
+
+Agent
+105.4 ± 40.9
+52.7
+12 ± 13
+0.895 ± 0.016
+95.7
+
+https://doi.org/10.1038/s41524-026-02168-w
+Article
+
+npj Computational Materials | (2026) 12:299 
+3
+
+outperforms both random and surrogate-based strategies for this multicriteria design task.
+
+Chemical reasoning drives agent performance
+To understand why the agent outperforms BO, we collected detailed reasoningtracesfroma dedicated20-iterationrunwithincreasedoutput-token
+limits (see Methods). The traces reveal a coherent chemical strategy that
+unfolds over the first dozen iterations (Table 2).
+
+The reasoning traces reveal that the agent's selections were guided by
+explicit chemical logic, band-gap tuning via donor-acceptor engineering,
+linkage stability hierarchies, and iterative refinement based on quantitative
+feedback, rather than pattern matching or memorization of training data.
+The agent began by testing β-ketoenamine linkages (iterations 0-1), explicitly citing their hydrolytic stability via irreversible tautomerization.
+Although these candidates had adequate stability indices, their band gaps
+exceeded the 2.2 eV upper bound. At iteration 2, the agent switched to a
+vinylene linkage with the strongly electron-withdrawing TFPT-ald node,
+reasoning that the donor-acceptor combination would narrow the gap
+while providing non-hydrolysable C=C bonds. When the resulting gap
+(1.53 eV) fell below the 1.8 eV threshold, the agent corrected course at
+iteration 3 by replacing TFPT-ald with the electron-neutral TFB node, a
+move it justified as reducing excessive acceptor character, widening the gap
+to 2.13 eV and producing the first hit.
+
+From iteration 4 onward, the agent pursued a systematic optimization
+strategy within the vinylene-linked scaffold family. It first tested TFP-OH1,
+
+anodewithamildelectron-donatinghydroxylgroup,observingthatthegap
+narrowed slightly (2.11 eV). It then explored R-group substitutions, OMe
+(gap 2.02 eV), NH2 (2.10 eV), OH (2.14 eV), Me (2.12 eV), using donor and
+acceptor electronic effects to fine-tune the gap toward the 2.0 eV optimum.
+Each selection was accompanied by a reasoning statement that referenced
+the previous result and predicted the direction of the gap change, and these
+predictions were frequently correct. This iterative refinement loop, propose,
+evaluate, reason, adjust, is a qualitatively different mode of search from
+either random sampling or fingerprint-based acquisition functions.
+
+Analysisofthelinkage-typedistributionoverthefull200-iterationruns
+confirms the pattern quantitatively (Fig. 4): the agent shifts from a mixed
+distribution early on to an overwhelming preference for vinylene linkages
+(and, to a lesser extent, β-ketoenamine) by iteration 50, whereas random
+search maintains a uniform distribution throughout. The agent's three-level
+strategy, prioritize hydrolytically stable linkages, select electronically
+appropriate nodes, then tune the band gap through R-group substitution,
+mirrors the hierarchical reasoning a human chemist would apply and is not
+naturally accessible to fingerprint-based BO without explicit categorical
+features for linkage chemistry.
+
+Search space characterization and exploitation-exploration
+trade-off
+Exhaustive evaluation of all 820 candidates yielded 670 successful computations and identified 38 ground-truth hits, a global hit rate of 5.7% (see
+“Methods”).Thehitswereconcentratedintwolinkagefamilies:30vinylenelinked (79%) and 8 β-ketoenamine-linked (21%) COFs, with no imine- or
+hydrazone-linked candidates meeting all three criteria simultaneously
+(Supplementary Table S3). The concentration of hits in these two families
+reflects the fundamental stability-activity trade-off: only vinylene and
+β-ketoenamine linkages achieve SCSI≥0.7 while maintaining band gaps in
+the 1.8-2.2 eV window. Within the vinylene family, hit rates varied strongly
+by node: TFB and TFP-OH1 produced hits across nearly all R-groups, Tp
+was partially successful (9 of 10 R-groups, missing only SO3H), and TFPTald yielded only a single hit (CF3), as its strongly electron-withdrawing
+triazine core pushed the band gap below 1.8 eV for all other substitutions.
+
+Using this ground truth, we computed oracle recovery, the fraction of
+the 38unique hitsdiscovered at leastonce,for each method (Supplementary
+Fig. S2). BO achieved substantially higher oracle coverage than the agent,
+driven by the Gaussian process uncertainty term that actively pushes
+exploration into unsampled regions of fingerprint space. The agent's lower
+oracle recovery reflects its strong exploitation of a small number of productive vinylene-linked scaffolds: once it identified TFB + DVB + vinylene
+as a reliable hit source, it focused on R-group variants rather than exploring
+distant chemical families. Random search provided baseline diversity
+intermediate between the two. This exploitation-exploration trade-off has a
+practical interpretation: in a budget-constrained experimental campaign
+where each evaluation corresponds to a DFT calculation or laboratory
+synthesis, the agent's 53% per-iteration success rate is decisive; in a program
+seeking comprehensive characterization of the full design space, BO's
+
+Table 2|Selected reasoning traces from the agent (20-iteration dedicated run, seed 42).“Hit”columnmarks candidates meeting
+all three criteria
+
+Iter.
+Selection
+Gap (eV)
+SCSI
+Hit
+Reasoning (abbreviated)
+
+0
+Tp + BD + β-keto + H
+2.61
+0.67
+--
+β-Ketoenamine for stability via irreversible tautomerization.
+
+1
+Tp + BTDA + β-keto + H
+2.50
+0.64
+--
+Benzothiadiazole acceptor to narrow the gap into the target range.
+
+2
+TFPT-ald + DVB + vinyl + H
+1.53
+0.73
+--
+Triazine acceptor + vinylene for non-hydrolysable stability; gap too low.
+
+3
+TFB + DVB + vinyl + H
+2.13
+0.73
+Hit
+Electron-neutral TFB replaces strong acceptor TFPT-ald to widen the gap.
+
+4
+TFP-OH1 + DVB + vinyl + H
+2.11
+0.73
+Hit
+Mild e−-donor OH narrows the gap slightly from 2.13 toward 2.0 eV.
+
+5
+TFP-OH1 + DVB + vinyl + OMe
+2.02
+0.75
+Hit
+Methoxy donor narrows the gap toward the 2.0 eV ideal.
+
+8
+TFB + DVB + vinyl + OMe
+2.03
+0.73
+Hit
+Same strategy applied to TFB scaffold; gap centers at 2.0 eV.
+
+11
+TFB + DVB + viny + Me
+2.12
+0.73
+Hit
+Weak donor; gap remains in target window.
+
+Fig. 3 | ∣Cumulative hits versus iteration for random search (gray), Bayesian
+optimization (blue), and Ara (agent, pink). Shaded regions indicate mean ± s.d.
+across five random seeds (200 iterations per run). A hit is defined as a candidate
+satisfying 1.8-2.2 eV band gap, CBM < 0 V, and SCSI ≥0.7. The agent outperforms
+both random search and BO in cumulative hits and discovers its first hit sooner.
+
+https://doi.org/10.1038/s41524-026-02168-w
+Article
+
+npj Computational Materials | (2026) 12:299 
+4
+
+systematic exploration is preferable. These are complementary, not competing, strengths.
+
+Agent advantage is robust to scoring-function weights
+The composite stability index SCSI combines linkage stability (Slinkage),
+steric shielding (Sshielding), and hydrophobicity (Shydrophobicity) with
+weights 0.50, 0.30, and 0.20, respectively. To assess whether the agent's
+advantage depends on this specific weight choice, we performed a
+sensitivity analysis across 30 weight triples in which the linkage weight
+varied from 0.3 to 0.7 and the remaining weight was distributed
+between shielding and hydrophobicity in increments of 0.1 (Supplementary Fig. S1). For all 21 weight combinations where the search
+space contained at least 10 hits, the regime in which the comparison is
+statistically meaningful, the agent-to-random hit ratio ranged from
+2.5 × to 14.3 × , consistently exceeding the 2 × threshold. The nine
+excluded triples had extreme shielding weights (≥0.4) that reduced the
+
+number of hits in the space to fewer than three, rendering ratio comparisons uninformative.
+
+The robustness of the agent advantage across weight triples arises
+because the agent's primary learned strategy, preferring vinylene and βketoenamine linkages, produces high Slinkage scores regardless of the exact
+weight assigned to this component. Stated differently, the agent's categorical
+reasoning about linkage chemistry is orthogonal to the specific numerical
+weighting within SCSI, making the comparative result insensitive to this
+methodological choice.
+
+Prompt ablation confirms pretrained chemical priors
+To test whether the agent's chemical reasoning derives fromexplicit prompt
+instructions or from pretrained knowledge, we conducted a promptablation study with two additional conditions (Supplementary S6). In the
+Stripped condition, all chemistry-derived text was removed from the system
+prompt, including linkage stability descriptions, electronic character
+annotations, and donor-acceptor theory guidance, while retaining building
+block identifiers, numerical hit criteria, hard compatibility constraints, and
+outputformat.IntheMinimalcondition,thepromptwasfurtherreducedto
+task instructions, identifiers, compatibility constraints, and numerical criteria only. Both conditions were evaluated over 10 independent seeds and
+100 iterations each, using the same model, temperature, and evaluation
+cache as the main study.
+
+Both ablated conditions significantly outperformed random search
+(Minimal: 38.5% hit rate, p = 0.004, Mann-Whitney U, one-sided; Stripped:
+28.3%, p = 0.029), with no significant difference between any agent condition (all pairwise p > 0.27; Supplementary Table S4). The linkage-type
+selection distributions were most informative: all three agent conditions
+allocated 75-79% of their evaluation budget to hydrolytically stable linkages
+(vinylene and β-ketoenamine), compared with 19% for random search (χ2 >
+400, p < 10−90; Fig. 5). This preference persisted in the Minimal condition
+despite the complete absence of stability-related vocabulary in the prompt,
+confirming that the model's preferential selection of stable linkage types
+derives from pretrained chemical knowledge. The Full prompt provides
+additional value by reducing inter-seed variance (s.d. 21.7 versus 30.7 hits),
+accelerating convergence on the specific vinylene family that contains the
+majority of hits.
+
+Analysis of the agent's directional predictions in the 20-iteration reasoning trace revealed 67% accuracy on decidable cases (6 of 9), above the
+50% chance baseline. Incorrect predictions involved chemically plausible
+
+Fig. 4 | ∣Linkage-type distribution over search iterations. Fraction of candidate
+selections belonging to each linkage type (imine, β-ketoenamine, hydrazone, vinylene)
+in a rolling window of 20 iterations, averaged over five seeds. Left: random search
+maintains a roughly uniform distribution across linkage types throughout the run.
+
+Right: Ara (agent) shifts from a mixed distribution early in the search to a strong
+preference for vinylene and, to a lesser extent, β-ketoenamine by iteration 50, reflecting
+chemistry-aware prioritization of hydrolytically stable linkages (high SCSI) while
+exploring node and R-group choices to meet the band-gap and band-edge criteria.
+
+Fig. 5 | Prompt-ablation analysis. Llinkage-type selection distribution for the Full
+(published system prompt), Stripped (chemistry descriptions removed), Minimal
+(task instructions only),and Random conditions. Percentages indicate the combined
+fraction of hydrolytically stable linkages (vinylene + β-ketoenamine). All three agent
+conditions allocate 75-79% of selections to stable linkages versus 19% for random
+search (χ2 > 400, p < 10−90), despite the Stripped and Minimal prompts containing no
+stability-related vocabulary.
+
+https://doi.org/10.1038/s41524-026-02168-w
+Article
+
+npj Computational Materials | (2026) 12:299 
+5
+
+but system-specific errors, consistent with genuine but imperfect chemical
+reasoning.
+
+Discussion
+This work demonstrates that pretrained large language models encode
+chemical knowledge sufficient to guide efficient navigation of a multicriteria COF design space. The Ara agent achieved a hit rate 11.5 times that
+of random search (p < 0.01), with the fastest convergence to the first hit
+amongalltestedmethods(Table1).Sensitivityanalysisacross30SCSIweight
+combinations confirmed that this advantage persists throughout the plausible weight space (Supplementary Fig. S1), ruling out dependence on the
+specific scoring-function parameterization. The xTB-to-DFT transfer
+function, calibrated on 13 COFs, hasprediction uncertainty(±0.8 eV at 95%
+confidence) that exceeds the 0.4 eV hit window, and the CBM offset is
+calibrated on only three COFs. While these uncertainties do not affect the
+comparative results (all methods share the same pipeline), they underscore
+the need for periodic DFT validation of top-ranked candidates to confirm
+absolute band-gap and band-edge positions. These results establish that
+LLM chemical priors, specifically donor-acceptor theory, linkage stability
+knowledge, and structure-property reasoning, provide a viable foundation
+for materials discovery agents.
+
+The agent's performance can be traced to specific chemical reasoning strategies that are visible in its output and verifiable against
+chemical intuition. First, the agent rapidly converged on nonhydrolysable vinylene (C=C) linkages, recognizing, without being told,
+that the absence of a hydrolyzable bond provides the highest achievable
+stability score. Second, the agent learned to avoid the strongly electronwithdrawing TFPT-ald node, correctly reasoning that the resulting
+donor-acceptor mismatch pushes the band gap below the 1.8 eV
+threshold; this mirrors the node dependence observed in the exhaustive
+evaluation, where TFPT-ald + DVB + vinylene produced only one hit
+out of ten R-groups. Third, the agent systematically explored R-group
+substitutions, OMe, NH2, OH, Me, tBu, to fine-tune the band gap toward
+the 2.0 eV optimum. This three-level strategy (linkage →node →Rgroup) was discovered from evaluation feedback alone and mirrors the
+hierarchical reasoning a human chemist would apply. It is not naturally
+accessible to methods that encode molecules solely as numerical fingerprints without explicit categorical features for linkage chemistry. The
+agent was not, however, infallible: it occasionally proposed imine-linked
+candidates in early iterations despite their low Slinkage scores (8 imine
+attempts in the first 50 iterations of seed 42, none yielding hits), and it
+revisited the TFPT-ald node a second time at iteration 13 despite its
+earlier failure (gap 1.75 eV, still below threshold). These episodes,
+together with the 23% parse-failure rate, indicate that current LLMs
+remain imperfect chemical reasoners, though the overall strategy was
+sound. Quantitative analysis of the agent's directional predictions (e.g.,
+predicting whether a substitution would narrow or widen the band gap)
+yielded 67% accuracy on decidable cases, above the 50% chance baseline
+but reflecting the approximate, heuristic nature of the model's structureproperty reasoning.
+
+Exhaustive evaluation of all 670 successfully computed candidates
+identified 38 ground-truth hits (Supplementary Table S3), enabling
+assessment of each method's exploration breadth. The agent's high periteration hit rate reflects strong exploitation of a small number of productive chemical families, primarily vinylene-linked COFs with TFB,
+TFP-OH1, and Tp nodes, rather than broad coverage of the full hit
+landscape. Bayesian optimization, driven by its Gaussian process
+uncertainty term and built-in deduplication, achieved substantially
+higher unique-hit coverage (Supplementary Fig. S2). These complementary behaviors have a direct practical interpretation: in budgetconstrained campaigns where each evaluation is expensive, the agent's
+52.7% per-iteration hit rate maximizes the yield of actionable candidates;
+in programs seeking comprehensive coverage of the hit landscape, BO's
+deduplication and uncertainty-driven exploration map a larger fraction
+of the design space. Enforcing candidate-level deduplication on the
+
+agent while preserving its chemical reasoning is a straightforward
+engineering extension that could combine the strengths of both
+approaches.
+
+Approximately 23% of agent iterations produced outputs that could
+notbeparsedintovalidcandidateselectionsandwerereplacedwithrandom
+draws. Rather than invalidating the comparison, this failure mode introduces a conservative bias: the agent effectively operated at approximately
+77% agency, with nearly one quarter of its budget consumed by random
+sampling. That it nonetheless achieved an 11.5-fold improvement over pure
+random search implies that the guided iterations were dramatically more
+efficient than chance. Improving LLM instruction-following and output
+formatting, through fine-tuning, constrained decoding, or structuredoutput APIs, would further enhance performance. The prompt-ablation
+study (Fig. 5) showed that parse failure rates were comparable across
+prompt conditions (24.8-26.2%), suggesting that output reliability reflects
+themodel'sinstruction-followingcapabilityratherthanpromptcomplexity.
+Cross-model comparison of parse reliability and its impact on search performance is an important direction for future work.
+
+Several limitations should be acknowledged. First, although the
+prompt-ablation study demonstrates that the agent's chemical reasoning
+derives primarily from pretrained knowledge rather than prompt engineering, the study uses a single LLM (Gemini-3-flash-preview); generalization across model families and sizesremains to be established. Second, all
+evaluations are at the GFN1-xTB semiempirical level, while the transfer
+function provides a calibrated mapping to DFT band gaps (Spearman ρ =
+0.71),periodicDFTconfirmationofthetopagent-discoveredcandidatesisa
+necessary next step. Third, the search space is pre-enumerated (820 candidates). In larger spaces, the agent's categorical avoidance of nonproductive linkage families (Fig. 5) is expected to provide even greater
+relative advantage, because the imine branch that dominates the combinatorial productcontains no hits and would consume an increasing fraction
+of a random search budget. However, open-ended generative settings with
+104-106 candidates introduce challenges not tested here: novel building
+blocks outside the model's pretraining distribution, assembly failures from
+untemplated chemistries, and continuous structural parameters that fall
+outside the agent's discrete selection framework. Empirical validation at
+larger scale remains a necessary next step. Fourth, the agent operates with
+sampling-with-replacement, tending to re-evaluate known hits rather than
+explore; deduplication strategies that preserve chemical reasoning remain
+an open challenge. Finally, the composite stability index SCSI is a computational proxy that captures linkage chemistry, steric shielding, and
+hydrophobicity but does not account for the electronic influence of substituents proximal to the linkage bond on hydrolytic susceptibility, nor for
+framework crystallinity, both of which affect long-term durability under
+operating conditions. Experimental validation of hydrolytic stability under
+photocatalytic conditions is required to confirm the practical utility of the
+discovered candidates.
+
+These findings open several avenues for future investigation. DFT
+validation of the top-ranked vinylene-linked candidates (TFP-OH1 +
+DVB + vinylene + tBu, reward 0.895; TFB + DVB + vinylene + OMe,
+reward 0.900) is a necessary next step to establish whether the xTB-level
+predictions translate to accurate periodic band structures. Subsequent
+experimental synthesis and photocatalytic testing under aqueous conditions would be required to confirm the practical utility of the computationally identified candidates. Multi-model comparisons (Claude,
+GPT) would test whether the observed advantage reflects general LLM
+chemical priors or model-specific capabilities. Hybrid LLM-BO strategies could combine the agent's rapid convergence with BO's systematic
+exploration, potentially achieving both high sample efficiency and broad
+coverage. Multi-agent architectures, incorporating planner, critic, and
+memory components, may enable more sophisticated long-horizon
+reasoning. Expansion of the search space to include topology variation
+(honeycomb, kagome, square), pore-size engineering, and mixed-linker
+systems would test the agent's reasoning in higher-dimensional design
+spaces. Finally, extension to other material classes, metal-organic
+
+https://doi.org/10.1038/s41524-026-02168-w
+Article
+
+npj Computational Materials | (2026) 12:299 
+6
+
+frameworks, zeolites, and hybrid perovskites, would establish the generality of agent-guided inverse design.
+
+Methods
+COF search space definition
+The candidate space comprised 820 COF building-block combinations
+generated from a curated library of seven trigonal (C3 symmetric) nodes,
+nineteen ditopic linkers, four linkage chemistries (imine, β-ketoenamine,
+hydrazone, vinylene), and ten aromatic R-group substituents (H, OH, NH2,
+OMe, F, CF3, NO2, Me, tBu, SO3H). Compatibility constraints reduced the
+combinatorial product. Imine linkages (C=N) form by Schiff base condensation between aldehyde and primary amine functional groups; in our
+library, these arise from aldehyde nodes paired with diamine linkers, or
+amine nodes paired with dialdehyde linkers. β-Ketoenamine linkages
+require 1,3,5-triformylphloroglucinol-type aldehydes bearing enolisable βdiketone motifs paired with primary amines; here,only the Tp node satisfies
+this requirement, paired with diamine linkers. Hydrazone linkages form
+between aldehyde and hydrazide functional groups; in our library, aldehyde
+nodesarepairedwithdihydrazidelinkers.Vinylenelinkages(C=C)formvia
+Knoevenagel condensation between aldehydes and active methylene
+groups; in our library, aldehyde nodes are paired with DVB (1,4-bis(cyanomethyl)benzene).
+
+The aldehyde nodes were TFB (1,3,5-triformylbenzene), TFPT-ald
+(triazine-2,4,6-tricarbaldehyde),
+TFP-OH1
+(2-hydroxy-1,3,5-triformylbenzene), and Tp (1,3,5-triformylphloroglucinol); the amine nodes
+were TAPB (1,3,5-tris(4-aminophenyl)benzene), TAPT (2,4,6-tris(4-aminophenyl)-1,3,5-triazine), and TAPA (tris(4-aminophenyl)amine). The
+breakdown by linkage type was: imine (aldehyde + diamine) 440, imine
+(amine + dialdehyde) 150, β-ketoenamine 110, hydrazone 80, and vinylene
+40 candidates. Three node-linker combinations that consistently failed
+fragment assembly (TAPB + Thieno-DA, TAPT + OMe-PDA, TAPA +
+Thieno-DA) were retained in the enumeration but excluded from analysis
+when assembly failed.
+
+The 820-candidate search space results from applying these compatibility constraints to the full combinatorial product of nodes, linkers, linkages, and R-groups. Table 3 shows the derivation explicitly. The
+unconstrained product (7 × 19 × 4 × 10 = 5320 combinations) is reduced to
+820 by enforcing that each linkage chemistry requires specific functionalgroup pairings between the node and linker. Each candidate is uniquely
+identified by its (node, linker, linkage, R-group) tuple, so the enumeration
+contains no duplicates by construction. Of the 820 enumerated candidates,
+670 were successfully evaluated by the fragment-based screening pipeline;
+the remaining 150 failed at fragment assembly or xTB convergence (see
+Ground-truth evaluation below).
+
+Fragment-based screening pipeline
+Each candidate was evaluated through a fragment-based computational
+pipeline. First, a node-linker-node repeat-unit fragment was assembled
+
+from SMILES building blocks using RDKit32 reaction SMARTS specific to
+eachlinkagechemistry:iminecondensation(aldehyde+amine→C=N),βketoenamine tautomerization (via Tp + amine), hydrazone formation
+(aldehyde + hydrazide), and Knoevenagel condensation (aldehyde + vinyl
+→C=C). When the specified R-group was not hydrogen, SMARTS-based
+substitution replaced one aromatic hydrogen on the linker. The assembled
+fragment SMILES was converted to a three-dimensional structure via
+RDKit's ETKDGv3 embedding with subsequent MMFF94 force-field
+minimization, yielding an initial geometry of typically 50-80 atoms.
+
+Geometry optimization was performed with GFN1-xTB (version
+6.7.1)15atthe“tight”convergencelevel.Thefundamentalgapwascomputed
+via the vertical ionization potential and electron affinity protocol (xtb
+--vipea), which performs delta-SCF calculations on the optimized
+neutralgeometrytoobtainIPandEAvalues;thefundamentalgapwastaken
+as IP−EA. The linear transfer function (Eq. (1)) was applied to map xTB
+fundamental gaps onto the DFT scale, calibrated against literature DFT
+band gaps for 13 COFs spanning six linkage types (including boronate ester,
+boroxine, and triazine linkages not present in the search space; Supplementary Table S2). The correctedgap was clipped to the range 0.5-6.0 eV to
+suppress unphysical outliers. The CBM position relative to NHE was estimated as
+
+CBMvsNHE ¼ EAxTB þ 2:62 V;
+ð2Þ
+
+where the offset was calibrated from three COFs with experimentally
+determined band-edge positions: TpPa-1, TAPB-PDA, and sp2c-COF33-35.
+The typical computational cost was 5-10 seconds per candidate for
+geometry optimization and vipea on a single CPU core.
+
+Composite stability index
+To encode hydrolytic stability as a continuous, differentiable score, we
+defined a composite stability index SCSI combining three components:
+
+SCSI ¼ 0:50 Slinkage þ 0:30 Sshielding þ 0:20 Shydrophobicity:
+ð3Þ
+
+The linkage stability score Slinkage was assigned based on the wellestablished hydrolytic stability hierarchy of COF linkages10,36-39: imine 0.40,
+hydrazone 0.60, β-ketoenamine 0.80, and vinylene 0.95. This ordering
+reflects the underlying bond chemistry: imine C=N bonds undergo reversible hydrolysis; hydrazone linkages are moderately protected by the adjacent amide; β-ketoenamine bonds are stabilized by irreversible enol-keto
+tautomerization and intramolecular C=O ⋯H-N hydrogen bonding36; and
+vinylene C=C bonds are non-hydrolysable39.
+
+The steric shielding score Sshielding quantified the local protection of the
+linkage bond from nucleophilic attack by water. For each candidate, the
+atoms forming the linkage bond were identified via SMARTS pattern
+matching on the fragment SMILES: [CH]=[N] for imine, [NH]-[CX3]
+=[OX1](carbonylCandO)forβ-ketoenamine,[CH]=[N][NH](Cand
+first N) for hydrazone, and [CH]=[CH] for vinylene. The midpoint of
+these atoms in the xTB-optimized geometry served as the reference point,
+and Sshielding was computed as the number of heavy atoms within a 4 Å
+radius, normalized as clip((count −5)/15, 0, 1). When SMARTS matching
+failed (e.g., due to unusual valence states), the molecular center of mass was
+used as a fallback.
+
+The hydrophobicity score Shydrophobicity was computed as the Crippen
+partition coefficient (SLogP) of the fragment SMILES using RDKit, normalized to the range [0, 1]. Higher hydrophobicity disfavors water access to
+the linkage bond, contributing to hydrolytic stability.
+
+Asensitivityanalysisacross30weighttriples(Slinkageweightfrom0.3to
+0.7; remainder distributed between Sshielding and Shydrophobicity in 0.1 increments) confirmed that the agent's advantage over random search exceeded
+2 × for all weight combinations where the search space contained at least 10
+hits (Supplementary Fig. S1).
+
+Table 3 | Derivation of the 820-candidate search space
+
+Linkage
+Compatible
+nodes
+
+Compatible
+linkers
+
+R-groups
+Subtotal
+
+Imine (aldehyde
++ diamine)
+
+4 aldehyde
+11 diamine
+10
+440
+
+Imine (amine +
+dialdehyde)
+
+3 amine
+5 dialdehyde
+10
+150
+
+β-Ketoenamine
+1 (Tp only)
+11 diamine
+10
+110
+
+Hydrazone
+4 aldehyde
+2 dihydrazide
+10
+80
+
+Vinylene
+4 aldehyde
+1 (DVB only)
+10
+40
+
+Total
+820
+
+Hard compatibility constraints between node and linker functional groups reduce the unconstrained
+combinatorial product (7 × 19 × 4 × 10 = 5320) to 820 unique candidates.
+
+https://doi.org/10.1038/s41524-026-02168-w
+Article
+
+npj Computational Materials | (2026) 12:299 
+7
+
+Hit criteria and reward function
+A candidate was classified as a hit if it simultaneously satisfied three criteria:
+(1) corrected band gap between 1.8 and 2.2 eV, targeting the visible-light
+absorption window for photocatalytic water splitting; (2) CBM below 0 V
+versus NHE, the thermodynamic requirement for proton reduction; and (3)
+SCSI≥0.7, ensuring adequate hydrolytic stability.
+
+A continuous reward function was defined to guide the search methods:
+
+r ¼ 0:35 gscore þ 0:30 cbmscore þ 0:35 SCSI;
+ð4Þ
+
+where
+
+gscore ¼ exp
+ 1
+
+2
+g  2:0
+
+0:3
+
+
+2
+ 
+!
+
+;
+ð5Þ
+
+cbmscore ¼
+1
+1 þ exp 5:0 × CBMvsNHE
+
+ :
+ð6Þ
+
+The reward ranged from 0 to approximately 1, with values above 0.85
+typically corresponding to hits.
+
+Search methods
+Three search methods were compared, each evaluated over 200 iterations
+with five random seeds (42, 123, 456, 789, 2024) using a shared evaluation
+cache to ensure identical computational results for identical candidates.
+
+Random search. Candidates were sampled uniformly at random (with
+replacement) from the 820-member candidate pool. This served as the
+null-hypothesis baseline.
+
+Bayesian optimization (BO). A Gaussian process (GP) surrogate was
+fitted on 2048-bit Morgan fingerprints (radius 2) of assembled fragment
+SMILES, computed via RDKit. Features were standardized with a zeromean, unit-variance scaler. The GP used a Matérn kernel (ν = 2.5, length
+scale 1.0, bounds [10−3, 100]) with normalized targets, fitted with five
+random restarts of the L-BFGS-B optimizer40. The first 20 iterations used
+random initialization; subsequent iterations selected the candidate with
+the highest expected improvement (EI) among unevaluated candidates.
+Evaluated candidates were tracked and excluded from subsequent
+acquisition-function maximization, ensuring that each iteration evaluated a novel candidate. This built-in deduplication is a standard feature
+of BO that contributes to its exploration efficiency. By contrast, the LLM
+agent operated with sampling-with-replacement, preserving its natural
+tendency to exploit high-reward chemical families; the trade-off between
+this exploitative behavior and exploration breadth is examined in the
+Discussion.
+
+LLM agent (Ara). The term “agent” is used here to denote a single-model
+iterative loop with observe-reason-act (ReAct;41) structure: at each
+iteration, the model observes evaluation feedback, reasons about the next
+selection, and acts by proposing a candidate. The current implementation
+does not incorporate external tool use, persistent memory, or multi-agent
+coordination.
+
+The agent used Google's Gemini-3-flash-preview model30 in JSON
+output mode (temperature 0.3, max 1024 output tokens). At each iteration,
+the agent received a prompt containing: (a) a system instruction describing
+the COF design task, available building blocks, compatibility constraints,
+and chemical principles (donor-acceptor theory, conjugation effects,
+stability-activity trade-off); (b) the results of the last 10 evaluations and the
+top 5 by reward from the full history; and (c) a request to select one (node,
+linker, linkage, R-group) combination with 1-3 sentences of chemical reasoning. The agent's response was parsed for the four building-block identifiers; when parsing failed or the response was empty, a random candidate
+
+was substituted (contributing to the reported parse-failure rate). No explicit
+deduplication was enforced: the agent was free to re-evaluate previously
+selected candidates, relying on the soft guidance in the prompt (“choose a
+NEW combination you have not tried before if possible”) and the list of
+previouslyevaluatedcandidatestoencouragediversity.Theconsequencesof
+this sampling-with-replacement design for exploration diversity are
+examined through oracle recovery analysis in the Discussion.
+
+Statistical testing. Pairwise comparisons of cumulative hits across seeds
+were performed using the one-sided Mann-Whitney U test, with significance declared at p < 0.05.
+
+Ground-truth evaluation
+To establish a ground-truth benchmark, all 820 candidates in the search
+space were submitted to the fragment-based screening pipeline. Of these,
+670 (81.7%) were successfully evaluated; the remaining 150 failed at fragment assembly. All failures were concentrated in the imine (amine-node +
+dialdehyde-linker) branch (50 per amine node: TAPB, TAPT, TAPA),
+arisingfromSMARTS templateincompatibilities(SupplementaryNoteS2).
+No failures occurred in the β-ketoenamine, hydrazone, or vinylene branches. Because no imine candidates satisfied all three hit criteria even among
+the 440 successfully evaluated, the failures cannot conceal misclassified hits.
+Among the 670 evaluated candidates, 38 satisfied all three hit criteria
+(SupplementaryTable S3), yielding a global hit rateof 5.7%. Oracle recovery
+was defined as the fraction of these 38 ground-truth hits discovered at least
+once (unique hits only, with no double-counting of repeated evaluations)
+within a method's 200-iteration budget.
+
+Reasoning trace collection. To obtain interpretable reasoning
+examples (Table 2), a separate 20-iteration run was performed using
+the same model (Gemini-3-flash-preview) and system prompt, with
+the maximum output-token limit increased from 1024 to 4096 to avoid
+truncation of reasoning text and the temperature raised to 0.5 to
+encourage more diverse reasoning. All other generation parameters
+(JSON output mode, safety settings) were unchanged. This run was
+used for qualitative analysis only and did not contribute to the quantitative comparison.
+
+Data availability
+All data generated and analyzed during this study, including the building
+blocks library, calibration datasets, and comparative study outputs, are
+available in the project repository at https://github.com/Iman-Peivaste/
+Ara.The code that supports the findings of this study, including the
+fragment-based screening pipeline, search methods (random, Bayesian
+optimization, and LLM agent), and analysis scripts, is available at https://
+github.com/Iman-Peivaste/Ara.
+
+Code availability
+The code that supports the findings of this study, including the fragmentbased screening pipeline, search methods (random, Bayesian optimization,
+and LLM agent), and analysis scripts, is available at https://github.com/
+Iman-Peivaste/Ara.
+
+Received: 6 March 2026; Accepted: 26 May 2026;
+
+References
+1.
+Chen, S., Takata, T. & Domen, K. Particulate photocatalysts for overall
+water splitting. Nat. Rev. Mater. 2, 17050 (2017).
+2.
+Wang, Q. & Domen, K. Particulate photocatalysts for light-driven
+water splitting: mechanisms, challenges, and design strategies.
+Chem. Rev. 120, 919-985 (2019).
+3.
+Tao, X., Zhao, Y., Wang, S., Li, C. & Li, R. Recent advances and
+perspectives for solar-driven water splitting using particulate
+photocatalysts. Chem. Soc. Rev. 51, 3561-3608 (2022).
+
+https://doi.org/10.1038/s41524-026-02168-w
+Article
+
+npj Computational Materials | (2026) 12:299 
+8
+
+4.
+Qi, J., Zhang, W. & Cao, R. Solar-to-hydrogen energy conversion
+based on water splitting. Adv. Energy Mater. 8, 1701620 (2018).
+5.
+Ding, S.-Y. & Wang, W. Covalent organic frameworks (cofs): from
+design to applications. Chem. Soc. Rev. 42, 548-568 (2013).
+6.
+Côté, A. P. et al. Porous, crystalline, covalent organic frameworks.
+Science 310, 1166-1170 (2005).
+7.
+Geng, K. et al. Covalent organic frameworks: design, synthesis, and
+functions. Chem. Rev. 120, 8814-8933 (2020).
+8.
+Stegbauer, L., Schwinghammer, K. & Lotsch, B. V. A hydrazonebased covalent organic framework for photocatalytic hydrogen
+production. Chem. Sci. 5, 2789-2793 (2014).
+9.
+Vyas, V. S. et al. A tunable azine covalent organic framework platform
+for visible light-induced hydrogen generation. Nat. Commun. 6, 8508
+(2015).
+10. Lyu, H., Diercks, C. S., Zhu, C. & Yaghi, O. M. Porous crystalline olefinlinked covalent organic frameworks. J. Am. Chem. Soc. 141,
+6848-6852 (2019).
+11. Xu, H., Gao, J. & Jiang, D. Stable, crystalline, porous, covalent organic
+frameworks as a platform for chiral organocatalysts. Nat. Chem. 7,
+905-912 (2015).
+12. Ongari, D., Yakutovich, A. V., Talirz, L. & Smit, B. Building a consistent
+and reproducible database for adsorption evaluation in
+covalent-organic frameworks. ACS Cent. Sci. 5, 1663-1675 (2019).
+13. Haase, F. & Lotsch, B. V. Solving the cof trilemma: towards crystalline,
+stable and functional covalent organic frameworks. Chem. Soc. Rev.
+49, 8469-8500 (2020).
+14. Jain, A., Shin, Y. & Persson, K. A. Computational predictions of energy
+materials using density functional theory. Nat. Rev. Mater. 1, 1-13
+(2016).
+15. Grimme, S., Bannwarth, C. & Shushkov, P. A robust and accurate
+tight-binding quantum chemical method for structures, vibrational
+frequencies, and noncovalent interactions of large molecular systems
+parametrized for all spd-block elements (z= 1-86). J. Chem. theory
+Comput. 13, 1989-2009 (2017).
+16. Hachmann, J. et al. The Harvard Clean Energy Project: large-scale
+computational screening and design of organic photovoltaics on
+the world community grid. J. Phys. Chem. Lett. 2, 2241-2251
+(2011).
+17. Shields, B. J. et al. Bayesian reaction optimization as a tool for
+chemical synthesis. Nature 590, 89-96 (2021).
+18. Griffiths, R.-R. & Hernández-Lobato, J. M. Constrained Bayesian
+optimization for automatic chemical design using variational
+autoencoders. Chem. Sci. 11, 577-586 (2020).
+19. Butler, K. T., Davies, D. W., Cartwright, H., Isayev, O. & Walsh, A.
+Machine learning for molecular and materials science. Nature 559,
+547-555 (2018).
+20. Moosavi,S. M.,Jablonka,K.M. &Smit, B.The roleof machinelearning
+in the understanding and design of materials. J. Am. Chem. Soc. 142,
+20273-20287 (2020).
+21. Peivaste, I. et al. Artificial intelligence in materials science and
+engineering: Current landscape, key challenges, and future
+trajectories. Compos. Struct. 372, 119419 (2025).
+22. Peivaste, I., Makradi, A., Mercuri, F. & Belouettar, S. Hype-mad: highyield python environment for molecular automation and data
+generation. Acta Mech. 1-9 (2025).
+23. Jablonka, K. M., Schwaller, P., Ortega-Guerrero, A. & Smit, B.
+Leveraging large language models for predictive chemistry. Nat.
+Mach. Intell. 6, 161-169 (2024).
+24. Zheng, Z., Zhang, O., Borgs, C., Chayes, J. T. & Yaghi, O. M. Chatgpt
+chemistry assistant for text mining and the prediction of mof
+synthesis. J. Am. Chem. Soc. 145, 18048-18062 (2023).
+25. Boiko, D. A., MacKnight, R., Kline, B. & Gomes, G. Autonomous chemical
+research with large language models. Nature 624, 570-578 (2023).
+
+26. Schwaller, P. et al. Molecular transformer: a model for uncertaintycalibrated chemical reaction prediction. ACS Cent. Sci. 5, 1572-1583
+(2019).
+27. Caldas Ramos, M. et al. Bayesian Optimization of Catalysis with In-
+Context Learning. ACS Central Science (2023).
+28. Peivaste, I., Makradi, A. & Belouettar, S. Chemnavigator: agentic AI
+discovery of design rules for organic photocatalysts. Preprint at
+https://doi.org/10.48550/arXiv.2601.17084 (2026).
+29. M. Bran, A. et al. Augmenting large language models with chemistry
+tools. Nat. Mach. Intell. 6, 525-535 (2024).
+30. Team, G. et al. Gemini: a family of highly capable multimodal
+models. Preprint at https://doi.org/10.48550/arXiv.2312.11805
+(2023).
+31. Onida, G., Reining, L. & Rubio, A. Electronic excitations: densityfunctional versus many-body green's-function approaches. Rev.
+Mod. Phys. 74, 601 (2002).
+32. Rdkit: Open-source cheminformatics. https://www.rdkit.org.
+Accessed: 2026-02-17.
+33. Bi, S. et al. Two-dimensional semiconducting covalent organic
+frameworks via condensation at arylmethyl carbon atoms. Nat.
+Commun. 10, 2467 (2019).
+34. Wang, X. et al. Sulfone-containing covalent organic frameworks for
+photocatalytic hydrogen evolution from water. Nat. Chem. 10,
+1180-1189 (2018).
+35. Wei, S. et al. Semiconducting 2d triazine-cored covalent organic
+frameworks with unsubstituted olefin linkages. J. Am. Chem. Soc.
+141, 14272-14279 (2019).
+36. Kandambeth, S. et al. Construction of crystalline 2d covalent organic
+frameworks with remarkable chemical (acid/base) stability via a
+combined reversible and irreversible route. J. Am. Chem. Soc. 134,
+19524-19527 (2012).
+37. Banerjee, R. et al. Chemically stable multilayered covalent organic
+nanosheets from covalent organic frameworks via mechanical
+delamination. J. Am. Chem. Soc. 135, 17853-17861 (2013).
+38. DeBlase, C. R. & Dichtel, W. R. Moving beyond boron: the emergence
+of new linkage chemistries in covalent organic frameworks.
+Macromolecules 49, 5297-5305 (2016).
+39. Zhuang, X. et al. A two-dimensional conjugated polymer framework
+with fully sp2-bonded carbon skeleton. Polym. Chem. 7, 4176-4181
+(2016).
+40. Byrd, R. H., Lu, P., Nocedal, J. & Zhu, C. A limited memory algorithm
+for bound constrained optimization. SIAM J. Sci. Comput. 16,
+1190-1208 (1995).
+41. Yao, S. et al. React: synergizing reasoning and acting in language
+models. In Proc. International Conference on Learning
+Representations (2023).
+
+Acknowledgements
+This project was supported by the Luxembourg National Research Fund
+(PRIDE21/16758661/HYMAT) in the framework of the HYMAT project.
+
+Author contributions
+Iman Peivaste: Conceptualization, developing the initial concept and
+workflow, framework design, writing the original draft, visualization,
+methodology, investigation, and formal analysis. Nicolas Boscher: Writing,
+review, editing, resources, methodology, and formal analysis. Ahmed
+Makradi: Writing, review, editing, methodology, and formal analysis. Salim
+Belouettar: Supervision, funding acquisition, conceptualization (research
+direction and framing), writing--review and editing, methodology,
+resources.
+
+Competing interests
+The authors declare no competing interests.
+
+https://doi.org/10.1038/s41524-026-02168-w
+Article
+
+npj Computational Materials | (2026) 12:299 
+9
+
+Additional information
+Supplementary information The online version contains
+supplementary material available at
+https://doi.org/10.1038/s41524-026-02168-w.
+
+Correspondence and requests for materials should be addressed to
+Iman Peivaste.
+
+Reprints and permissions information is available at
+http://www.nature.com/reprints
+
+Publisher's note Springer Nature remains neutral with regard to
+jurisdictional claims in published maps and institutional affiliations.
+
+Open Access This article is licensed under a Creative Commons
+Attribution 4.0 International License, which permits use, sharing,
+adaptation, distribution and reproduction in any medium or format, as long
+as you give appropriate credit to the original author(s) and the source,
+provide a link to the Creative Commons licence, and indicate if changes
+were made. The images or other third party material in this article are
+included in the article's Creative Commons licence, unless indicated
+otherwise in a credit line to the material. If material is not included in the
+article's Creative Commons licence and your intended use is not permitted
+by statutory regulation or exceeds the permitted use, you will need to
+obtain permission directly from the copyright holder. To view a copy of this
+licence, visit http://creativecommons.org/licenses/by/4.0/.
+
+© The Author(s) 2026
+
+https://doi.org/10.1038/s41524-026-02168-w
+Article
+
+npj Computational Materials | (2026) 12:299 
+10

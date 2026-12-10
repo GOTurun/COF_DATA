@@ -1,0 +1,1300 @@
+Prediction of Carbon Dioxide Adsorption Performance of Covalent
+Organic Frameworks (COFs) Based on Machine Learning:
+Identification of Key Factors and Model Deployment
+Zheng Yin, Zhiyang Jiang, Zhongke Jiang, and Lijuan Zhang*
+Cite This: ACS Omega 2026, 11, 39973−39983
+Read Online
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+ABSTRACT: Covalent organic frameworks (COFs) have recently garnered significant
+recognition as environmentally friendly, high-performance adsorbents with exceptional
+greenhouse gas sequestration capabilities. This study systematically predicts the CO2
+adsorption performance of COFs by integrating six machine learning models, including
+XGBoost and Random Forest, etc., and interprets key influencing factors using SHAP
+analysis. As the best model, XGBoost’s performance on the test set can reach an R2 of
+0.9504, an MAE of 0.3129, and an RMSE of 0.5157, SHAP analysis shows that pressure
+is the most critical factor affecting the CO2 adsorption performance of COFs (accounting
+for about 38.8%). Furthermore, a graphical user interface (GUI) was developed to
+facilitate the direct utilization of the model for predicting CO2 adsorption performance in
+COF materials. This study presents a 3-fold contribution: (1) A systematic evaluation of
+six ML algorithms establishing XGBoost as the optimal predictor; (2) SHAP analysis
+providing a model-based interpretation of dominant factors and their nonlinear
+contribution trends; and (3) a deployable GUI was developed to facilitate user-friendly prediction of CO2 adsorption performance
+under reported descriptor and condition inputs.
+1. INTRODUCTION
+In recent years, covalent organic frameworks (COFs) have
+garnered significant attention as high-performance adsorbent
+materials due to their high adsorption capacity, large specific
+surface area, tunable porosity, and recyclable porous structures.
+They exhibit considerable potential in adsorbing heavy metals1
+and organic particles from aqueous solutions, as well as
+capturing gases such as carbon dioxide and other greenhouse
+gases.2−5 Compared to traditional porous materials, COFs
+demonstrate remarkable advantages including excellent water
+stability, chemical inertness, and thermal stability.6 Never-
+theless, for researchers developing novel COFs, identifying the
+factors influencing adsorption performance remains a critical yet
+challenging issue.
+With the continuous consumption of fossil fuels, anthro-
+pogenic greenhouse gases are causing the global warming crisis
+to become increasingly serious. Among the many greenhouse
+gases, carbon dioxide (CO2) is the primary target of carbon
+capture and storage (CCS) technology due to its largest
+emissions and most significant contribution to climate change.
+Although the traditional alcohol amine solution absorption
+method is mature, it has problems such as high energy
+consumption, equipment corrosion and solvent degradation.
+In contrast, covalent organic frameworks (COFs), as an
+emerging class of porous crystalline materials, show great
+application potential in the field of gas adsorption and separation
+due to their low density, high specific surface area, adjustable
+pore size structure, and excellent chemical stability. Especially
+for the carbon capture of flue gas after combustion, COFs
+materials can achieve highly selective adsorption through
+skeleton functionalization, which is of great practical significance
+for reducing industrial carbon emission reduction costs.
+Nowadays, conventional studies on the adsorption behavior
+of COFs have predominantly focused on adsorption kinetic
+modeling. These models, including classical adsorption
+isotherm models such as Langmuir, Freundlich, Sips, and
+Toth, have been extensively applied to investigate the
+adsorption of CO2 and other gases.7,8 Conventional adsorption
+models remain essential for mechanistic fitting under specific
+conditions but are inherently static and cannot integrate diverse
+structural and operational variables from broad data sets. While
+indispensable, they lack the capacity for dynamic, multifactor
+synergy analysis, making it difficult to systematically elucidate
+collective influences on CO2 adsorption or predict performance
+for novel conditions.9 Here, Machine Learning serves not as a
+replacement but as a complementary, data-driven framework for
+multivariable prediction across heterogeneous COF systems. To
+Received:
+February 11, 2026
+Revised:
+April 14, 2026
+Accepted:
+June 23, 2026
+Published: June 30, 2026
+Article
+http://pubs.acs.org/journal/acsodf
+© 2026 The Authors. Published by
+American Chemical Society
+39973
+https://doi.org/10.1021/acsomega.6c01641
+ACS Omega 2026, 11, 39973−39983
+This article is licensed under CC-BY-NC-ND 4.0
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​27/​39973/​65298726/​acsomega.​6c01641.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+overcome the limitations of traditional experimentation and
+computationally intensive simulations,10 there is a clear need for
+a generalizable, interpretable, and accessible predictive model
+that can uncover adsorption mechanisms and guide rational
+material design.
+Beyond classical isotherm fitting, quantum chemical calcu-
+lations and molecular simulations, including density functional
+theory and force-field-based adsorption simulations, have been
+widely used to probe local adsorption sites, bond-type effects,
+and guest−framework interactions in porous materials. These
+approaches provide valuable mechanistic insight at the
+molecular level, but they are often computationally demanding
+and typically focus on specific model structures or idealized
+conditions. By contrast, the present machine-learning frame-
+work is intended for rapid, data-driven prediction across
+literature-reported COF samples and operating conditions. Its
+purpose is not to replace atomistic simulation, but to provide a
+complementary screening and interpretability tool with lower
+computational barriers.
+Machine Learning (ML), as an emerging artificial intelligence
+technology, has been widely employed in the performance
+prediction and design optimization of porous materials. For
+instance, in metal−organic frameworks (MOFs) and COFs, ML
+has been used to analyze complex relationships between
+structural parameters and gas adsorption/separation perform-
+ance, thereby accelerating the discovery of high-performance
+materials.11 Numerous researchers have utilized ML models to
+identify key factors influencing the properties of various
+modified materials and to systematically analyze and predict
+outcomes.12,13 Algorithms such as Random Forest (RF) and
+Gradient Boosting Decision Trees (GBDT) have been applied
+to optimize the performance of COFs in methane storage,
+carbon dioxide capture, and gas separation.14 In addition,
+Mashhadimoslem et al. reviewed the latest advances in using ML
+algorithms combined with atomic simulation to accelerate the
+development of porous materials (such as MOFs), emphasizing
+the critical role of feature engineering in improving prediction
+accuracy. In the field of COFs.15 Van Speybroeck et al. recently
+screened more than 260,000 COFs structures through high-
+throughput calculations, and quickly identified candidate
+materials with excellent trapping potential using ML models,
+revealing the dominant influence of pore size and interlayer
+interaction on adsorption performance.16 In addition, Ma et al.’s
+research also shows that by integrating structure and chemical
+descriptors, ML models can effectively predict the gas
+adsorption behavior of porous carbon materials under different
+pressures.17 Although significant progress has been made in
+existing research, most of the work is still focused on metal−
+organic frameworks (MOFs) or single types of physical
+descriptors, and in-depth studies on the specific chemical
+environment of COFs materials, such as the effects of different
+linking bond types on adsorption sites, are still relatively
+lacking.11
+Therefore, in this study, we propose a machine learning
+(ML)-based approach that incorporates multiple advanced
+predictive modelsincluding XGBoost (XGB), Random Forest
+(RF), k-Nearest Neighbors (KNN), CatBoost, Gradient
+Boosting Decision Trees (GBDT), and Baggingto systemati-
+cally predict the influence of a series of easily quantifiable factors
+on the adsorption performance of COFs materials.18 Fur-
+thermore, we employ SHAP (SHapley Additive exPlanations) to
+conduct interpretability analysis, quantifying the contribution of
+various physical properties of COFs to the adsorption process.
+This approach identifies key influencing factors and provides
+model-based interpretive evidence for their associations with
+adsorption performance.19 To enhance accessibility and
+usability, we integrate the entire analytical workflow into a
+unified graphical user interface (GUI). This enables researchers
+from diverse disciplinary backgrounds to use the tool intuitively
+and efficiently, significantly reducing the technical threshold for
+applying machine learning in materials research. It thereby
+promotes the broader adoption of data-driven approaches in
+covalent organic framework (COF) design and optimization,
+facilitating data-driven screening and condition-aware predic-
+tion in COF studies.20 The novelty of this work lies in the
+integration of comprehensive model comparison, rigorous
+interpretability analysis, and the delivery of a practical tool,
+addressing the lack of deployable ML solutions in the COFs
+field.
+2. MATERIALS AND METHODS
+2.1. Data Collection
+Data were collected from online literature databases, including Google
+Scholar, using search terms such as “COFs”, “carbon dioxide”,
+“adsorption”, and “capture”. Peer-reviewed SCIE articles published
+between 2011 and 2024 were selected for analysis (see Table S1 for the
+reference list and specific COF materials). A total of 19 input features
+were selected according to three criteria: (i) frequent availability in
+peer-reviewed COF adsorption studies, (ii) physicochemical relevance
+to CO2 adsorption based on adsorption theory and porous-material
+literature, and (iii) extractability with acceptable consistency across
+heterogeneous literature sources. These features were organized into
+four categoriespore structure, crystal structure, chemical composi-
+tion, and operating conditionsto balance descriptor coverage and
+practical data completeness. To ensure data accuracy, adsorption curves
+from the selected publications were digitized using GetData software.
+We noted that some COF materials were referred to by different names
+across publications; all such data were carefully consolidated under
+their original nomenclature during machine learning processing to
+ensure credibility and precision. After preprocessing and removal of
+invalid entries, the final data set used for model construction contained
+553 data points from 10 unique COF materials. Table S2 summarizes
+the statistical characteristics of the target variable, including the
+minimum, maximum, mean, and standard deviation.
+Volumetric descriptors, such as adsorption capacity expressed on a
+volumetric basis, were not included because these values were
+inconsistently reported across the literature sources used for data set
+construction. To maintain descriptor consistency and maximize sample
+retention, the present study focused on the descriptors more frequently
+available in published reports.
+For doped or functionalized COFs, dopant identity, loading level,
+and local distribution may strongly affect adsorption behavior.
+However, these variables were not consistently reported in a structured
+and quantitative form across the literature-derived data set, preventing
+their robust inclusion in the current model. Future work should
+incorporate explicit dopant descriptors when more standardized data
+sets become available.
+To assess feature redundancy and sufficiency, we adopted a practical
+and robust strategy tailored to the characteristics of the literature-
+derived data set. Instead of relying solely on Pearson correlation, which
+may be sensitive to non-normality and outliers, feature redundancy was
+examined qualitatively through structured comparison of potential
+descriptor overlap (Table S3). Descriptors exhibiting partial overlap
+were retained when they represented distinct physicochemical
+meanings.
+Feature sufficiency was further evaluated using grouped ablation
+analysis. The selected descriptors were organized into four categories
+pore structure, crystal structure, chemical composition, and process
+parametersand model performance was re-evaluated after removing
+each category in turn (Table S4). This approach allows assessment of
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+https://doi.org/10.1021/acsomega.6c01641
+ACS Omega 2026, 11, 39973−39983
+39974
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​27/​39973/​65298726/​acsomega.​6c01641.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+whether each descriptor group provides complementary predictive
+information without altering the overall feature space required for
+subsequent SHAP analysis.
+The selected descriptors capture four dimensions relevant to CO2
+adsorption: pore structure, crystal structure, chemical composition, and
+process parameters.
+2.1.1. Pore Structure Characteristics. Pore volume, specific
+surface area, and representative pore size were used to describe the
+accessible adsorption space and pore environment of the COF
+materials. Pore volume reflects the total available void space, specific
+surface area characterizes the extent of accessible interface, and pore
+size influences diffusion and confinement effects. In this study, the most
+frequently reported pore-size value was used as the representative pore
+size for each material.
+2.1.2. Crystal Structure Characteristics. The primary PXRD
+peak position (2θ) and unit cell parameters (a, b, c, α, β, γ)21
+collectively decode the microscopic ordering of the material. Unit cell
+dimensions (a, b, c) precisely describe the physical extent of the
+repeating unit, determining pore cage size and connectivity. Unit cell
+angles (α, β, γ) reveal the degree of symmetry breaking in the topology.
+These crystallographic parameters together describe the structural basis
+for molecular sieving effects.
+2.1.3. Chemical Composition Characteristics. Elemental
+composition (C, H, O, N)22 and functional group characteristics
+(CN, CO)23 constitute the electronic foundation for chem-
+isorption. The mass fraction of carbon (C%) determines the material’s
+hydrophobicity and electron conduction properties. Heteroatom mass
+fractions (N, O) modulate surface charge distribution and polarity. The
+characteristic functional groups selected in this studyCN (imine
+bond) and CO (carbonyl group)serve as specific adsorption sites
+that enhance chemical capture of CO2 via the formation of temporary
+coordination bonds.
+2.1.4. Process Parameters. Operational condition variables
+initial adsorption pressure, reaction temperature, and absorption
+timebridge laboratory characterization and practical application. It
+is worth mentioning, absorption time (h) was recorded from the
+experimental reports as the stated adsorption duration or equilibrium
+time when explicitly available. Because the operational definition of
+equilibrium may vary among studies, this variable should be regarded as
+an approximate process descriptor rather than a rigorously standardized
+kinetic parameter. Because adsorption time is defined inconsistently
+across studies, it may introduce reporting-related variability into the
+data set and thereby affect model robustness. These three parameters
+collectively define the boundary conditions of the adsorption process,
+enabling the model predictions to be directly applicable to the
+optimization of operating parameters in industrial capture systems.
+2.2. Data Preprocessing
+Since some data points were not explicitly provided in the literature, the
+symbol “/” was used in the original table to denote missing values. In
+the program, df.replace(“/”, np.nan) was applied to replace “/” with
+NaN values from the NumPy library, ensuring no adverse effects on
+machine learning and subsequent predictions. For samples with
+partially missing values, numerical features were imputed using the
+median value of each column to ensure data completeness while
+minimizing the influence of extreme values. Rows containing entirely
+NaN values (i.e., empty rows) were removed.
+To prevent any single input variable from disproportionately
+influencing the accuracy of the ML models, mean-variance stand-
+ardization was applied to the data before prediction. Specifically, Z-
+score normalization was performed on the collected known data using
+the StandardScaler method from scikit-learn. This method automati-
+cally scales each feature to have a mean of 0 and a variance of 1, thereby
+ensuring that features with different scales are brought to a common
+scale. The standardization formula is as follows
+Z
+X
+=
+(1)
+where Z represents the standardized value, X is the original data, μ is the
+mean of the training data, and σ is the standard deviation of the training
+data.
+2.3. Machine Learning Model Construction
+This study employed six machine learning modelsXGBoost (XGB),
+Random Forest (RF), k-Nearest Neighbors (KNN), CatBoost,
+Gradient Boosting Decision Trees (GBDT), and Baggingto predict
+the carbon dioxide adsorption performance of covalent organic
+frameworks (COFs). These six models were selected to represent
+diverse algorithmic categories (boosting, bagging, distance-based).
+Comparing them systematically allows us to identify the most robust
+architecture for COF data characteristics and establish a benchmark for
+future studies, preventing reliance on a single, potentially biased
+algorithm.
+All models were implemented using the scikit-learn and CatBoost
+libraries in Python v3.8.1. To enhance model generalization, the data
+set was randomly split into training and test sets at an 8:2 ratio, and k-
+fold cross-validation (k = 5) was employed to evaluate model stability.
+Hyperparameter optimization was performed using grid search
+combined with 5-fold cross-validation. The optimal parameter set
+was selected based on the negative mean squared error (neg_mean_s-
+quared_error) scoring metric, as implemented in scikit-learn’s
+GridSearchCV. This ratio and parameter are widely adopted in similar
+studies.24 However, it is noted that a random split was used. While this
+effectively evaluates the model’s ability to predict adsorption behavior
+under varying conditions for the material classes represented, it may
+overestimate performance for completely unseen topologies.
+Additionally, code was incorporated to automatically generate model
+evaluation reportsincluding R2, MAE, and RMSE for both training
+and test setsalong with residual plots, training-test set distribution
+diagrams, SHAP value plots, SHAP dependence plots for the top ten
+influential factors, SHAP pie charts, and functionality to output
+prediction results based on input variable values. This facilitates
+subsequent researchers in directly using the models and generating
+intuitive predictive visualizations.
+2.4. Evaluation of Prediction Accuracy
+This study employed the coefficient of determination (R2), mean
+absolute error (MAE), and root-mean-square error (RMSE) to assess
+the predictive performance of the developed models. The formulas are
+as follows
+R
+y
+y
+y
+y
+1
+(
+)
+(
+)
+i
+n
+i
+i
+i
+n
+i
+2
+1
+2
+1
+2
+=
+=
+=
+(2)
+n
+y
+y
+MAE
+1
+i
+n
+i
+i
+1
+=
+|
+|
+=
+(3)
+n
+y
+y
+RMSE
+1
+(
+)
+i
+n
+i
+i
+1
+2
+=
+=
+(4)
+where yi is the observed value, ŷi is the predicted value, y̅ is the mean of
+the observed values, and n is the number of observations.
+2.5. Interpretability Analysis of Prediction Models and
+Identification of Factor Importance
+This study employed the SHAP (SHapley Additive exPlanations)
+method to interpret the models and identify factor importance. The
+mathematical foundation of SHAP is the Shapley value formula, which
+evaluates feature importance by traversing all possible subsets of
+features. Specifically, the Shapley value ϕi for feature i is defined as the
+weighted average of its marginal contributions across all possible feature
+subsets. The formula is as follows
+S
+M
+S
+M
+v S
+i
+v S
+(
+1)
+(
+)
+( )
+i
+S
+M
+i
+/
+=
+| |! |
+|
+| |
+!
+|
+|!
+[
+{ }
+]
+{ }
+(5)
+Here, M represents the set of all features, S denotes a subset
+excluding feature i, v(S) represents the model output when using subset
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+https://doi.org/10.1021/acsomega.6c01641
+ACS Omega 2026, 11, 39973−39983
+39975
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​27/​39973/​65298726/​acsomega.​6c01641.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+S (typically defined as the difference in predictions with and without the
+subset), and the weighting term
+S
+M
+S
+M
+(
+1)
+| |!
+|
+|
+| |
+!
+|
+|!
+ensures equitable
+distribution of contributions across all feature combinations.
+2.6. External Model Validation
+The optimized model was used to predict and validate the performance
+of amine-functionalized covalent organic framework (COF) adsorbents
+synthesized in the laboratory. This validation study was based on a
+recently published work by Zhao et al.25 TaTp-COF was synthesized
+via a spontaneous enol-keto tautomerization strategy using 2,4,6-
+Figure 1. Distribution of predicted and actual values of each model on the training set and test set (a) XGB; (b) RF; (c) KNN; (d) CatBoost; (e)
+GBDT; (f) Bagging.
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+https://doi.org/10.1021/acsomega.6c01641
+ACS Omega 2026, 11, 39973−39983
+39976
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​27/​39973/​65298726/​acsomega.​6c01641.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+triformylphloroglucinol (Tp) and 4,4′,4″-(1,3,5-triazine-2,4,6-triyl)-
+trianiline (Ta) as monomers. Its performance was compared with that
+of the nonfunctionalized TaTb-COF, where 1,3,5-triformylbenzene
+(Tb) was used instead of Tp.
+The study included multiple Tb/Tp-doped COF materials. To
+effectively utilize their adsorption data for experimental validation in
+this work, several data points with clearly reported physical property
+information were randomly selected and input into the machine
+learning model constructed in this study. These experimental results
+serve as an independent test set to rigorously evaluate the model’s
+generalization capability on novel materials not included in the training
+database. The specific data are presented in Section 3.3.
+Figure 2. Residual plot of each model (a) XGB; (b) RF; (c) KNN; (d) CatBoost; (e) GBDT; (f) Bagging.
+Table 1. Performance Indicators of Different Machine Learning Models in Predicting Carbon Dioxide Adsorption on the
+Training Set and Test Seta
+training set
+testing set
+model
+R2
+MAE (mmol/g)
+RMSE (mmol/g)
+R2
+MAE (mmol/g)
+RMSE (mmol/g)
+XGBoost
+0.9545
+0.2183
+0.4173
+0.9504
+0.3129
+0.5157
+RF
+0.9658
+0.1508
+0.3620
+0.9361
+0.2791
+0.5855
+KNN
+0.9481
+0.1983
+0.4457
+0.9427
+0.3131
+0.5543
+CatBoost
+0.9481
+0.2404
+0.4456
+0.9559
+0.2923
+0.4866
+GBDT
+0.9572
+0.2116
+0.4045
+0.9393
+0.3394
+0.5074
+Bagging
+0.8969
+0.4159
+0.6282
+0.9048
+0.5141
+0.7144
+aIndicators Include Coefficient of Determination (R2), Root Mean Square Error (RMSE), and Mean Absolute Error (MAE).
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+https://doi.org/10.1021/acsomega.6c01641
+ACS Omega 2026, 11, 39973−39983
+39977
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​27/​39973/​65298726/​acsomega.​6c01641.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+3. RESULTS AND DISCUSSION
+3.1. Training and Construction of Machine Learning Models
+This study employed six machine learning modelsXGBoost
+(XGB), Random Forest (RF), k-Nearest Neighbors (KNN),
+CatBoost, Gradient Boosting Decision Trees (GBDT), and
+Baggingto predict the carbon dioxide adsorption capacity. All
+models were optimized via 5-fold cross-validation (5-fold CV)
+to mitigate overfitting. Table S3 lists the R2, MAE, and RMSE for
+each fold of the 5-fold cross-validation for all six models. Figure
+1a−f illustrates the predicted versus actual values for each model
+on the training and test sets, while Figure 2a−f presents the
+corresponding residual plots. Together with the regression
+metrics reported in Table 1, these visualizations provide a
+consistent evaluation of model performance for the continuous
+target variable. It should be noted that the “actual values” in
+Figures 1 and 2 refer to the experimental data we have collected
+from the literature, while the “predicted values” refer to the
+predicted values given by the model based on our selected
+independent variable model. All actual and predicted values are
+in mmol/g. In addition, the search ranges and corresponding
+optimal hyperparameters for all models are summarized in Table
+S6 (Hyperparameter search ranges and optimal settings).
+The residual analysis (Figure 2) reveals heteroscedasticity,
+where errors increase with adsorption capacity. This is attributed
+to the right-skewed distribution of the data set, where high-
+performance COFs are underrepresented. Because high-
+performance COFs are often the primary targets in screening
+studies, the increased prediction error in this region has
+important implications: the model may be less reliable for
+accurately ranking the highest-capacity candidates. Therefore,
+predictions for top-performing materials should be interpreted
+cautiously and verified experimentally. At the same time, we
+have added the confusion matrix of each model (Figure S4) to
+the Supporting Information, but it is only used as a tool to
+evaluate the performance of classification models, and will not
+be discussed here.
+Table 1 shows the R2, MAE, and RMSE values of each model
+on the training set and test set.
+Among the evaluated models, XGBoost achieved the best
+overall balance of predictive metrics. However, despite the
+strong R2, the MAE (0.3129 mmol/g) and RMSE (0.5157
+mmol/g) indicate that non-negligible prediction errors remain.
+This likely reflects the heterogeneity of literature-derived
+adsorption data, including differences in measurement con-
+ditions, reporting precision, and feature completeness. Accord-
+ingly, the present model is better viewed as a screening and
+trend-analysis tool than as a substitute for direct experimental
+measurement. The minimal discrepancy between the training
+set R2 (0.9545) and the test set R2 further validates its
+generalization performance, indicating that the model maintains
+high prediction accuracy on unseen data. This is of great
+significance for guiding the design and synthesis of new
+materials.26
+For the other models: Random Forest (RF) achieved an R2 of
+0.9361 on the test set, slightly lower than XGBoost. The RF
+model is characterized by high robustness, granting it unique
+advantages in optimizing material design with high-dimensional
+data. The CatBoost model performed well, second only to
+XGBoost, with a test set R2 of 0.9559 and an MAE of 0.2923
+mmol/g. Its Ordered Boosting strategy effectively reduces
+gradient bias during the encoding of categorical variables,
+particularly demonstrating strong adaptability when handling
+imbalanced data sets (e.g., data from different synthesis batches
+or tested under varying adsorption pressure conditions), thereby
+avoiding target leakage and overfitting.27 GBDT excels in
+processing structured or tabular data, exhibiting inherent
+robustness to missing features, nonlinear relationships, and
+feature interactions, making it a preferred choice for most
+regression and classification tasks (e.g., financial risk control and
+recommendation systems). KNN remains competitive for rapid
+prototyping due to its training-free nature (test set R2 = 0.9427);
+however, its reliance on local similarity measures exposes
+limitations in data with low feature correlations (e.g., the weak
+correlation between pore size and adsorption pressure). Bagging
+demonstrated insufficient variance suppression capability for
+high-noise industrial data, yielding the lowest performance
+among the six models in terms of test set R2 (0.9048), MAE
+(0.5141 mmol/g), and RMSE (0.7144 mmol/g). This indicates
+a need for further optimization in base model selection or
+ensemble strategies for high-noise, high-variance scenarios, such
+as incorporating stronger base learners or adjusting sampling
+strategies. The 5-fold cross-validation results for all models have
+been placed in Table S5.
+3.2. Analysis of Input Variable Importance and Adsorption
+Mechanisms
+SHAP analysis was employed to interpret the importance of
+input variables in the machine learning model and quantify their
+impact on the predictions. This approach enhances the
+understanding of the model and improves its transparency and
+interpretability. Through SHAP value visualization, the positive
+and negative contributions of each variable to the prediction
+outcomes were quantified. Prior to SHAP-based interpretation,
+the distributions of key continuous descriptors and their
+pairwise correlations were systematically analyzed. A correlation
+heatmap was constructed to evaluate interfeature relationships.
+Several structural descriptors exhibited moderate correlations,
+which is expected for porous material systems where geometric
+properties are intrinsically related.
+To further assess the impact of feature redundancy, a detailed
+redundancy analysis and grouped ablation study were conducted
+(Tables S3 and S4 in the Supporting Material). The results show
+that removing correlated feature groups does not lead to a
+significant improvement in predictive performance, indicating
+that the model is relatively robust to multicollinearity.
+Therefore, SHAP results in this study are interpreted primarily
+as dominant contribution trends rather than strictly independ-
+ent causal effects.
+SHAP analysis was conducted for all six machine learning
+models evaluated in this study. The results consistently indicate
+that pressure, hydrogen mass fraction (H%), and temperature
+are the most influential variables across different models,
+although their exact contribution magnitudes vary depending
+on the algorithm. Because SHAP values are inherently model-
+dependent, the quantitative importance ranking and contribu-
+tion ratios should be interpreted as model-specific, while the
+cross-model consistency of dominant variables provides addi-
+tional confidence in their physical relevance. Based on the
+conclusions drawn in Section 3.1, the detailed SHAP analysis
+presented below focuses on the top-performing XGBoost model
+(Figures 3 and 4), revealing the core factors influencing the CO2
+adsorption performance of COF materials and their underlying
+mechanisms. To avoid overinterpretation, SHAP results are
+discussed here as model-derived association patterns rather than
+direct mechanistic proof.
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+https://doi.org/10.1021/acsomega.6c01641
+ACS Omega 2026, 11, 39973−39983
+39978
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​27/​39973/​65298726/​acsomega.​6c01641.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+To strengthen the interpretation, SHAP dependence plots
+were additionally generated for the leading variables (Figures 5,
+6, 7, and S1−S3). These plots reveal clear nonlinear relation-
+ships and interaction effects, providing deeper insight into the
+governing adsorption mechanisms.
+The dependence plot of pore volume in Figure 5 reveals a
+pronounced nonli-near relationship. At moderate pore volume
+values, the SHAP values reach their maximum, indicating an
+optimal pore volume range for CO2 adsorption. However, as
+pore volume further increases, the SHAP values decrease
+significantly and become negative, suggesting that excessively
+large pore volumes may reduce adsorption performance. This
+behavior can be attributed to the trade-off between adsorption
+capacity and interaction strength. While increasing pore volume
+enhances accessible space, overly large pores weaken the
+interaction between CO2 molecules and the framework, leading
+to reduced adsorption efficiency. Therefore, an optimal pore
+volume exists rather than a monotonically increasing relation-
+ship.
+Figure 6 shows the SHAP dependence of surface area, where
+the contribution is generally positive but relatively small
+compared to other features. Although higher surface area
+tends to enhance adsorption capacity, the effect is not
+consistently strong, as indicated by the scattered distribution
+of SHAP values. This suggests that while surface area provides
+Figure 3. Feature importance analysis based on SHAP value of
+XGBoost.
+Figure 4. SHAP value visualization.
+Figure 5. SHAP Dependence graph for Pressure and Pore Volume.
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+https://doi.org/10.1021/acsomega.6c01641
+ACS Omega 2026, 11, 39973−39983
+39979
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​27/​39973/​65298726/​acsomega.​6c01641.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+accessible adsorption sites, it is not the dominant factor
+governing adsorption performance. Instead, its influence is
+likely secondary to pore structure characteristics such as pore
+volume.
+As shown in Figure 7, temperature exhibits a clear and strong
+negative effect on CO2 adsorption capacity. At lower temper-
+ature regions, the SHAP values are predominantly positive,
+indicating that low temperatures significantly promote adsorp-
+tion. In contrast, as temperature increases, SHAP values
+decrease sharply and become strongly negative, demonstrating
+a pronounced inhibitory effect. This behavior reflects the
+exothermic nature of CO2 adsorption, where increasing
+temperature reduces adsorption affinity and favors desorption.
+Moreover, the color gradient indicates that this negative effect is
+amplified under higher pressure conditions, suggesting a
+synergistic interaction between temperature and pressure.
+Overall, these SHAP dependence results demonstrate that
+CO2 adsorption in COFs is governed by the combined effects of
+thermodynamic conditions and pore structure characteristics. In
+particular, temperature exhibits a strong inhibitory effect, while
+pore volume shows a nonlinear optimal behavior, and surface
+area plays a secondary role. These findings provide physically
+meaningful insights into the adsorption mechanism and further
+validate the interpretability of the machine learning model.
+Based on the SHAP analysis results of the XGBoost model,
+this study systematically reveals the key factors influencing the
+CO2 adsorption performance of COF materials and their
+underlying mechanisms. The global importance ranking of the
+feature variables is shown in Figure 3, with pressure emerging as
+the most influential factor by a significant margin (accounting
+for approximately 38.8% of the total SHAP value), followed by
+pore volume (≈8.4%) and temperature (≈8.4%).
+Pressure, as the most dominant factor, exhibits a distinctly
+nonlinear distribution in its SHAP values. At low pressures,
+SHAP values increase rapidly with rising pressure, indicating
+that micropore filling dominates the adsorption behavior,
+consistent with the characteristics of the Langmuir adsorption
+model. At medium pressures, the growth of SHAP values slows,
+reflecting multilayer adsorption or capillary condensation
+effects. At high pressures, SHAP values approach saturation,
+suggesting that the utilization of pore space nears its limit. This
+finding implies that COF materials hold greater advantages for
+low-pressure capture applications (e.g., flue gas treatment),
+whereas high-pressure storage requires prioritization of pore
+volume optimization. Studies also indicate that fluorinated COF
+materials (e.g., TATA-PAD-F) enhance adsorption capacity
+even at relatively high pressures by strengthening the electro-
+negative interactions between CO2 and the pore surface,
+providing valuable insights for material design in high-pressure
+storage.28
+Notably, the mass fraction of hydrogen (H%) emerged as a
+unexpectedly significant chemical descriptor in the model. The
+high SHAP importance of H content should be interpreted
+cautiously. In the present data set, H mass fraction is more likely
+to act as a proxy descriptor correlated with framework
+composition, gravimetric density, or the prevalence of certain
+organic linkages, rather than constituting direct evidence of
+classical hydrogen bonding with CO2 under the studied
+adsorption conditions. Accordingly, we avoid assigning a specific
+molecular interaction mechanism based on SHAP alone.
+Pore volume shows a positive correlation with adsorption
+capacity (most SHAP values are concentrated in the positive
+range). Notably, when pore volume becomes excessively large,
+SHAP values turn negative, indicating the existence of an
+optimal pore volume threshold beyond which the marginal
+contribution of additional pore volume to adsorption capacity
+diminishes. This aligns with microporous filling theory:
+excessively large pore volumes may originate from macropores
+or mesopores, which contribute limitedly to low-pressure
+adsorption. Research also demonstrates that in volatile iodine
+adsorption, the iodine uptake capacity of COF materials
+depends not only on their pore volume but is also significantly
+influenced by their intrinsic pore size, requiring synergistic
+regulation for optimal performance.29 Similarly, in dye
+adsorption, although adsorption capacity and rate may increase
+with larger pore sizes, the optimal adsorption performance often
+corresponds to a specific pore size range rather than infinitely
+increasing pore volume or size.30 Therefore, designing highly
+efficient adsorbents requires comprehensive consideration of
+pore volume, pore size distribution, and the characteristics of the
+adsorbate molecules to achieve optimal adsorption perform-
+ance.
+Furthermore, SHAP analysis reveals a clear pattern in the sign
+distribution of temperature-related SHAP values: low temper-
+atures correspond to positive values, while high temperatures
+correspond to negative values. This indicates that the model
+successfully captures and reproduces the core physicochemical
+principle that CO2 adsorption is an exothermic process.
+According to Le Chatelier’s Principle, lower temperatures shift
+the equilibrium toward adsorption, thereby increasing adsorp-
+Figure 6. SHAP Dependence graph for Pressure and Surface Area.
+Figure 7. SHAP Dependence graph for Pressure and Temperature.
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+https://doi.org/10.1021/acsomega.6c01641
+ACS Omega 2026, 11, 39973−39983
+39980
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​27/​39973/​65298726/​acsomega.​6c01641.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+tion capacity. Consequently, the model assigns positive
+corrections (SHAP >0) to low-temperature inputs. Conversely,
+higher temperatures promote desorption, leading the model to
+apply negative corrections (SHAP <0) to the predicted values.
+This finding not only validates the physical reliability of the
+machine learning model but also provides a theoretical basis for
+optimizing adsorbents in low-temperature capture and high-
+temperature regeneration cycles. For example, temperature
+swing adsorption (TSA), reported by Zhao et al.31 as a common
+carbon capture method, involves CO2 being captured by the
+adsorbent and forming an adsorbed phase during the adsorption
+stage, while external heat sources are used during the desorption
+stage to release CO2 from the adsorbed phase into the gas
+phase for enrichmenta process consistent with the trends
+validated in this study.
+While pressure and temperature are identified as dominant
+factors, they function as external stimuli that regulate the
+utilization of the material’s intrinsic structure. Pressure drives
+the physical filling of the pore volume, while temperature
+modulates the interaction strength with the surface. Beyond
+pore volume, our model identifies specific surface area and
+functional group content (CN, CO) as critical structural
+determinants that define the adsorption site density and affinity,
+particularly determining the upper limit of capacity that process
+parameters can access.
+Several descriptors exhibit near-zero mean SHAP contribu-
+tions in the global summary plot. These features were retained
+because they are physicochemically meaningful and sufficiently
+available in the literature-derived data set, even though their
+global contribution in the current model is limited.
+To further evaluate their necessity, a grouped ablation analysis
+was conducted (Table S4). The results indicate that removing
+these low-contribution or correlated features does not
+significantly improve model performance, suggesting that the
+model effectively downweights less informative descriptors. The
+grouped ablation analysis (Table S4) shows that removing the
+process-parameter group leads to the most substantial decrease
+in model performance. This indicates that the present model
+captures a considerable proportion of variation associated with
+operating conditions, especially pressure and temperature.
+Therefore, the model should be interpreted as a condition-
+aware predictor for literature-reported adsorption data rather
+than a purely structure-based predictor of intrinsic material
+performance. In addition, Table S3 summarizes the redundancy
+characteristics and retention rationale of all descriptors. These
+results support the decision to retain the full feature set in this
+study. Nevertheless, future work may consider more aggressive
+feature-selection strategies to improve model parsimony.
+In summary, the SHAP analysis elucidates a multifactor
+governance mechanism: pressure defines the thermodynamic
+boundary conditions, while pore volume and temperature
+modulate the available capacity and energetic feasibility,
+respectively.
+3.3. GUI-Based Deployment and External Validation of the
+Model
+To support the deployment of this machine learning model, a
+graphical user interface (GUI) was developed in Python (Figure
+S5), incorporating the XGB modelpreviously identified as the
+top-performing predictoras illustrated in the accompanying
+figure. Upon executing the Python code, the GUI depicted in the
+figure is launched. This interface allows users to quantitatively
+predict the CO2 adsorption capacity of COF materials by
+inputting relevant feature values, thereby providing an accessible
+interface for condition-aware prediction under reported input
+conditions.
+Users simply need to run the provided program and input
+parametersincluding physical parameters, material properties,
+and reaction conditions of the COFsinto the designated
+fields. Subsequently, clicking the “Predict CO2 Adsorption”
+button generates the predicted value displayed at the bottom of
+the screen. To enhance usability, especially for researchers less
+familiar with Python, a log area has been incorporated into the
+interface to intuitively display the operational status of the
+model. Additionally, for more Python-proficient users, the GUI
+includes an option allowing users to integrate their own
+pretrained models. It should be noted, however, that such
+pretrained models must be in. pkl format and should be trained
+exclusively using the XGB model. This restriction arises because
+the prediction functions embedded in the GUI software are
+derived from the XGBoost library in Python. Should users wish
+to employ alternative models, modifications to the source code
+may be required.
+The prediction system constructed in this study is used to
+predict the actual CO2 adsorption performance of the new
+COFs proposed by Zhao’s group25 mentioned in Section 2.6 of
+this article. The prediction results are shown in Table 2, and the
+prediction error of this model is less than 20% according to the
+results in the table.
+The systematic underestimation for TaTp-COF and over-
+estimation for TaTb-COF suggest that the model’s sensitivity to
+specific functional groups (e.g., keto-enamine vs imine linkages)
+depends on their prevalence in the training data. The unique
+electronic environment of the Tp unit may not be fully captured,
+highlighting the need for more diverse functionalized COFs
+data.
+3.4. Challenges and Future Directions
+In this study, six machine learning models were constructed to
+accurately predict the carbon dioxide adsorption performance of
+COF materials, with the SHAP method applied to interpret the
+Table 2. Prediction Results
+name of
+COFs
+initial
+pressure
+(bar)
+temperature
+(K)
+actual CO2
+adsorption
+(mmol/g)
+predicted
+CO2
+adsorption
+(mmol/g)
+error
+(%)
+TaTp-
+COF
+0.1910
+293
+1.1864
+1.0207
+−13.96
+0.3395
+293
+1.7700
+1.4425
+−18.50
+0.5889
+293
+2.5416
+2.2102
+−13.04
+0.7878
+293
+3.1071
+2.6233
+−15.57
+0.1008
+288
+0.8431
+0.6785
+−19.52
+0.5915
+288
+2.7246
+2.2102
+−18.88
+0.7427
+288
+3.0803
+2.5465
+−17.33
+0.1247
+283
+1.0925
+0.8814
+−19.33
+0.3475
+283
+2.1009
+1.7574
+−16.35
+0.5915
+283
+3.0588
+2.6145
+−14.52
+0.8408
+283
+3.8131
+3.5424
+−7.10
+0.3979
+273
+2.5256
+2.0810
+−17.60
+0.4987
+273
+2.9076
+2.3859
+−17.94
+0.7347
+273
+3.5666
+2.9078
+−18.47
+TaTb-
+COF
+0.6931
+288
+1.8804
+2.2309
+18.64
+0.8889
+288
+2.3442
+2.7571
+17.61
+0.8942
+283
+2.3323
+2.7888
+19.57
+0.7460
+273
+2.5293
+2.9751
+17.63
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+https://doi.org/10.1021/acsomega.6c01641
+ACS Omega 2026, 11, 39973−39983
+39981
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​27/​39973/​65298726/​acsomega.​6c01641.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+predictions of the top-performing XGBoost model. These
+models effectively captured the significance of key feature
+indicators during training, accurately reflecting the inherent
+patterns within the data set.32 However, the study of COF
+material properties involves numerous other potential influenc-
+ing variables, such as material synthesis parameters (reaction
+temperature, time, solvent), local chemical environment, defect
+density, and structural details like long-range order.33 Besides,
+among the process variables, adsorption time is potentially
+affected by interstudy differences in the definition of equilibrium
+and reporting practices. Consequently, the model may partly
+learn such reporting-related heterogeneity, which can reduce
+robustness and limit transferability. Future work should
+prioritize data sets with standardized equilibration criteria to
+mitigate this issue. Therefore, future research should focus on
+systematically collecting, integrating, and refining experimental
+and computational data that encompass a broader range of
+feature dimensions.
+Furthermore, although the data used in this study were
+sourced from authoritative SCIE journal articles, potential data
+biases or measurement errors may still introduce uncertainties
+that affect the performance of the machine learning models. To
+ensure data reliability, future studies should emphasize and
+implement standardized experimental protocols and stringent
+data quality control measures.
+Looking ahead, researchers in computer-related fields could
+focus on developing systems that integrate in situ/online
+characterization equipment with machine learning models for
+real-time linkage, enabling rapid and accurate prediction of the
+adsorption performance of COF materials, thereby significantly
+reducing experimental trial-and-error costs.34 Additionally, the
+application of advanced deep learning techniques represents a
+promising area for exploration. Investigating the use of advanced
+deep learning architectures such as graph neural networks
+(GNNs) and attention mechanisms could provide deeper
+insights into the complex structure-process-performance
+relationships between the physicochemical properties of COF
+materials (e.g., pore structure, specific surface area, functional
+group characteristics) and their CO2 adsorption performance,
+offering new perspectives for mechanistic studies.35
+Moreover, with the rapid development of artificial intelligence
+(AI) technologies, future efforts could be directed toward
+achieving AI-driven closed-loop synthesis optimization. Re-
+searchers could construct AI-assisted synthesis platforms that
+dynamically acquire physicochemical property data during the
+synthesis process, use machine learning models to predict
+performance in real time, and autonomously optimize synthesis
+conditions (e.g., reactant ratios, temperature programs) to
+enable intelligent regulation of synthesis routes.31 This closed-
+loop strategy of “design-predict-synthesize-validate-optimize”
+not only holds the potential to significantly enhance the
+synthesis efficiency and success rate of target products (e.g.,
+high-performance COF adsorbents) while reducing resource
+consumption and trial-and-error costs but also effectively
+minimizes waste generation, promoting green chemistry and
+sustainable material development.
+By deepening the integration and application of AI
+technologies in materials science, the development and synthesis
+processes of various functional materials, including COFs, will
+become more efficient, precise, and environmentally friendly,
+providing robust technical support for sustainable development
+goals.
+4. CONCLUSION
+This study systematically evaluated the predictive capabilities of
+six machine learning models for the CO2 adsorption perform-
+ance of COFs materials. The XGBoost model, as the best model
+of all, demonstrated optimal performance, achieving an R2 of
+0.9504, an MAE of 0.3129 mmol/g, and an RMSE of 0.5157
+mmol/g on the test set. SHAP analysis revealed that pressure is
+the most critical factor influencing the CO2 adsorption
+performance of COFs, with a relative importance of
+approximately 38.8%. The model demonstrated deployment
+potential for rapid screening and condition-aware prediction,
+although direct prospective material design validation remains
+to be established. Future integration of dynamic data and
+multiscale modeling holds promise for enabling end-to-end
+intelligent optimization of COFs materials from design to
+application, while further prospective validation is still required
+before strong material-design claims can be established.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acsomega.6c01641.
+SHAP dependence graphs for pressure with CN, C
+O, and PXRD (Figures S1−S3); original COF data set
+(Table S1) and target-variable statistics (Table S2);
+feature-overlap assessment and descriptor-retention
+rationale (Table S3); grouped descriptor-ablation analysis
+(Table S4); confusion matrices for all evaluated models
+(Figure S4); k-fold cross-validation results (Table S5);
+hyperparameter search ranges and optimal settings (Table
+S6); and GUI interface for CO2 adsorption prediction
+(Figure S5) (PDF)
+■AUTHOR INFORMATION
+Corresponding Author
+Lijuan Zhang −Guangdong Provincial Key Lab of Green
+Chemical Product Technology, School of Chemistry and
+Chemical Engineering, South China University of Technology,
+Guangzhou 510640, P. R. China;
+orcid.org/0000-0002-
+9765-1875; Email: celjzh@scut.edu.cn
+Authors
+Zheng Yin −Guangdong Provincial Key Lab of Green Chemical
+Product Technology, School of Chemistry and Chemical
+Engineering, South China University of Technology,
+Guangzhou 510640, P. R. China;
+orcid.org/0009-0004-
+8899-8238
+Zhiyang Jiang −College of Natural Resources and Environment,
+South China Agricultural University, Guangzhou 510006, P.
+R. China
+Zhongke Jiang −Biomimetic Engineering and Biological
+Intelligent Transformation Lab, School of Biological Science
+and Engineering, South China University of Technology,
+Guangzhou 510006, P. R. China
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acsomega.6c01641
+Notes
+The authors declare no competing financial interest.
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+https://doi.org/10.1021/acsomega.6c01641
+ACS Omega 2026, 11, 39973−39983
+39982
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​27/​39973/​65298726/​acsomega.​6c01641.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+■ACKNOWLEDGMENTS
+This work was financially supported by the National Training
+Program of Innovation and Entrepreneurship for Under-
+graduates (202510561052) and the National Key Research
+and Development Program of China (2023YFC3709100).
+■REFERENCES
+(1) Gendy, E. A.; Ifthikar, J.; Ali, J.; Oyekunle, D. T.; Elkhlifia, Z.;
+Shahib, I. I.; Khodair, A. I.; Chen, Z. Removal of heavy metals by
+covalent organic frameworks (COFs): a review on its mechanism and
+adsorption properties. J. Environ. Chem. Eng. 2021, 9, No. 105687.
+(2) Dawson, R.; Cooper, A. I.; Adams, D. J. Nanoporous organic
+polymer networks. Prog. Polym. Sci. 2012, 37, 530−563.
+(3) Feng, X.; Ding, X.; Jiang, D. Covalent organic frameworks. Chem.
+Soc. Rev. 2012, 41, 6010−6022.
+(4) Ding, S. Y.; Wang, W. Covalent organic frameworks (COFs): from
+design to applications. Chem. Soc. Rev. 2013, 42, 548−568.
+(5) Xu, Y.; Jin, S.; Xu, H.; Nagai, A.; Jiang, D. Conjugated microporous
+polymers: design, synthesis and application. Chem. Soc. Rev. 2013, 42,
+8012−8031.
+(6) Kaleeswaran, D.; Vishnoi, P.; Murugavel, R. [3 + 3] imine and β-
+ketoenamine tethered fluorescent covalent organic frameworks for CO2
+uptake and nitroaromatic sensing. J. Mater. Chem. C 2015, 3, 7159−
+7171.
+(7) Zhou, Z.; Ma, T.; Zhang, H.; Chheda, S.; Li, H.; Wang, K.; Yaghi,
+O. M.; et al. Carbon dioxide capture from open air using covalent
+organic frameworks. Nature 2024, 635, 96−101.
+(8) Wang, X.; Liu, H.; Zhang, J.; Chen, S. Covalent organic
+frameworks (COFs): a promising CO2 capture candidate material.
+Polym. Chem. 2023, 14, 1293−1317.
+(9) Liu, Z.; Shen, D.; Cai, S.; Tu, Z.; Li, S. Machine learning-assisted
+prediction of water adsorption isotherms and cooling performance. J.
+Mater. Chem. A 2023, 11, 19455−19464.
+(10) Wang, J.; Liu, J.; Wang, H.; Zhou, M.; Ke, G.; Zhang, L.; Lu, D. A
+comprehensive transformer-based approach for high-accuracy gas
+adsorption predictions in metal−organic frameworks. Nat. Commun.
+1904, 15, No. 2024.
+(11) Wang, H.; Li, Y.; Xuan, X.; Wang, K.; Yao, Y. F.; Pan, L. Machine
+learning accelerated discovery of covalent organic frameworks for
+environmental and energy applications. Environ. Sci. Technol. 2025, 59,
+6361−6378.
+(12) Zhao, F.; Tang, L.; Jiang, H.; Mao, Y.; Song, W.; Chen, H.
+Prediction of heavy metals adsorption by hydrochars and identification
+of critical factors using machine learning algorithms. Bioresour. Technol.
+2023, 383, No. 129223.
+(13) Zhao, F.; Tang, L.; Song, W.; Jiang, H.; Liu, Y.; Chen, H.
+Predicting and refining acid modifications of biochar based on machine
+learning and bibliometric analysis. Sci. Total Environ. 2024, 948,
+No. 174584.
+(14) Qiu, Y.; Chen, L.; Zhang, X.; Ping, D.; Tian, Y.; Zhou, Z. A
+universal machine learning framework to automatically identify high-
+performance covalent organic framework membranes for CH4/H2
+separation. AIChE J. 2024, 70, No. e18575.
+(15) Mashhadimoslem, H.; Abdol, M. A.; Karimi, P.; Zanganeh, K.;
+Shafeen, A.; Elkamel, A.; Kamkar, M. Computational and machine
+learning methods for CO2 capture using metal−organic frameworks.
+ACS Nano 2024, 18, 23842−23875.
+(16) De Vos, J. S.; Ravichandran, S.; Borgmans, S.; Vanduyfhuys, L.;
+Van Der Voort, P.; Rogge, S. M.; Van Speybroeck, V. High-throughput
+screening of covalent organic frameworks for carbon capture using
+machine learning. Chem. Mater. 2024, 36, 4315−4330.
+(17) Ma, X.; Xu, W.; Su, R.; Shao, L.; Zeng, Z.; Li, L.; Wang, H.
+Insights into CO2 capture in porous carbons from machine learning,
+experiments and molecular simulation. Sep. Purif. Technol. 2023, 306,
+No. 122521.
+(18) Liu, S.; Liang, L. Machine learning unveils the impacts of key
+elements and their interaction on tensile properties of cast titanium
+aluminides employing SHAP analysis. Crystals 2025, 15, No. 468.
+(19) Gou, F.; Ma, Z.; Yang, Q.; Du, H.; Li, Y.; Zhang, Q.; Xuan, N.;
+et al. Machine learning-assisted prediction and control of bandgap for
+organic−inorganic metal halide perovskites. ACS Appl. Mater. Interfaces
+2025, 17, 18383−18393.
+(20) Li, W.; Xia, X.; Li, S. Large-scale evaluation of cascaded
+adsorption heat pumps based on metal/covalent−organic frameworks.
+J. Mater. Chem. A 2019, 7, 25010−25019.
+(21) Ahmed, A. Machine-learning-enhanced symbolic regression for
+methane storage prediction in covalent organic frameworks. Phys. Rev.
+Mater. 2024, 8, No. 115408.
+(22) Ward, L.; Agrawal, A.; Choudhary, A.; Wolverton, C. A general-
+purpose machine learning framework for predicting properties of
+inorganic materials. npj Comput. Mater. 2016, 2, No. 16028.
+(23) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a
+generic force field for molecular simulations. J. Phys. Chem. A 1990, 94,
+8897−8909.
+(24) Palansooriya, K. N.; Li, J.; Dissanayake, P. D.; Suvarna, M.; Li, L.;
+Yuan, X.; Ok, Y. S.; et al. Prediction of soil heavy metal immobilization
+by biochar using machine learning. Environ. Sci. Technol. 2022, 56,
+4187−4198.
+(25) Zhao, F.; Xu, F.; García, H.; Yu, J. Amine-functionalized covalent
+organic frameworks for high-performance carbon dioxide capture. J.
+Colloid Interface Sci. 2025, 700, No. 138532.
+(26) Iddrisu, M.; Umar, A. A.; Onaizi, S.; Abdulraheem, A.; Quddus,
+M. R.; Hossain, M. M. Machine learning for data-driven insights into
+CO2 adsorption on amorphous porous organic polymers. Next Mater.
+2025, 9, No. 101119.
+(27) Li, Q.; Xu, W.; Wang, W.; Li, D.; Wang, H.; Chen, J.; Chen, D.
+Machine learning-driven screening and prediction of metal−organic
+frameworks for photocatalytic removal of methyl mercaptan. J. Hazard.
+Mater. Adv. 2025, 19, No. 100772.
+(28) Li, Q.; Xu, Y.; Lin, Z.; Sun, Z.; Liu, Y. Fluorinated covalent
+organic frameworks enhanced CO2 adsorption for boosting photo-
+catalytic CO2 reduction. Sep. Purif. Technol. 2025, 367, No. 132992.
+(29) An, S.; Zhu, X.; He, Y.; Yang, L.; Wang, H.; Liu, H.; et al. Porosity
+modulation in two-dimensional covalent organic frameworks leads to
+enhanced iodine adsorption performance. Ind. Eng. Chem. Res. 2019,
+58, 10495−10502.
+(30) Wang, S.; Vakili, M.; Guan, T.; Zhu, X.; Zhou, S.; Wang, W.;
+Gong, W. Adsorption of typical dyes in water by sponge based covalent
+organic frameworks: Pore size and mechanism. Colloids Surf., A 2024,
+685, No. 133312.
+(31) Lan, W.; Deng, S.; Li, S.; Huang, Z.; Zhu, R.; Zhao, R.
+Thermodynamic analysis of temperature-swing adsorption for CO2
+capture based on PVT differentiation of adsorbed phase on adsorbents.
+Energy 2025, 334, No. 137683.
+(32) Alabi, R. O.; Almangush, A.; Elmusrati, M.; Leivo, I.; Mäkitie, A.
+An interpretable machine learning prognostic system for risk
+stratification in oropharyngeal cancer. Int. J. Med. Inform. 2022, 168,
+No. 104896.
+(33) Chen, Z. A.; Zou, L.; Cao, R.; Huang, Y. B. Porous covalent
+organic framework liquid for boosting CO2 adsorption and catalysis via
+dynamically expanding effect. Natl. Sci. Rev. 2025, 12, No. nwaf032.
+(34) Xiong, R.; Xiong, J.; Zheng, Y.; Zhang, J.; Han, F.; Lu, H.; Zheng,
+Y. Improving real-time forecasting of bay water quality by integrating
+in-situ monitoring, machining learning, and process-based modeling. J.
+Environ. Manage. 2025, 386, No. 125816.
+(35) Li, G.; Wang, J.; Wang, Y.; Shan, G.; Zhao, Y.; Li, G. An in-situ
+visual analytics framework for deep neural networks. IEEE Trans. Vis.
+Comput. Graph. 2024, 30, 6770−6786.
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+https://doi.org/10.1021/acsomega.6c01641
+ACS Omega 2026, 11, 39973−39983
+39983
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​27/​39973/​65298726/​acsomega.​6c01641.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026

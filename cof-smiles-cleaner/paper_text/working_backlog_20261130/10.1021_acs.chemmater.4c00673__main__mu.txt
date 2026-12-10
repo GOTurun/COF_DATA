@@ -1,0 +1,1289 @@
+Insights into Isotherm Step and Pore-Filling Mechanisms for Water
+Adsorption in Covalent Organic Frameworks
+
+Published as part of Chemistry of Materialsvirtual special issue “C. N. R. Rao at 90”.
+
+Disha Brahma, Nimish Dwarkanath, and Sundaram Balasubramanian*
+
+Cite This: Chem. Mater. 2024, 36, 5651−5660
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Atmospheric water harvest using porous materials is
+an attractive solution to the water crisis. The inflection point (α) in
+the water adsorption isotherm is one of the crucial criteria to
+screen porous materials for their water-harvesting properties. Here,
+we propose a simulation protocol that can help predict α in
+covalent organic frameworks (COFs) via an implementation of the
+flat histogram atomistic Monte Carlo simulation method, NVT +
+W, with interpolation. The step positions for six COFs possessing
+diverse linkages and varied hydrophilicity as calculated from the
+simulations matched well with those from experiments. The
+simulations revealed two distinct types of pore-filling mechanisms
+in these COFs at water loadings before the inflection point that
+depended on both the binding strength and the number of hydrophilic binding sites. The work paves the way to use these structural
+attributes as descriptors which can be deployed for the large-scale screening of COFs as potential water harvesters.
+
+1. INTRODUCTION
+
+Water scarcity is a serious issue impacting many regions of the
+world that needs immediate attention. Among the various
+approaches developed to tackle it, a promising one that depends
+on material innovation is the use of appropriate porous materials
+to harvest ubiquitous atmospheric water; the latter makes up
+nearly 10% of the world's freshwater reserves. Various methods
+to collect atmospheric water have been developed, such as fog
+collection and cooling air below its dew point, but these methods
+require a substantial amount of energy input and are only
+practical in humid regions. However, the sorbent-assisted waterharvesting method can be operational with just solar energy and
+can be practical in arid regions.1−3
+
+Water capture with porous materials employs a temperature−
+pressure swing mechanism. Herein, water is captured during
+high relative humidity (RH) conditions prevalent at night and is
+released during the day, allowing it to be condensed for further
+use, yielding a passive water capture cycle. The production of
+water can be enhanced with the addition of a heat pump.3
+
+Researchers have investigated various porous materials, such as
+silica gels, zeolites, metal−organic frameworks (MOFs),4−7 and
+covalent organic frameworks (COFs) for their water adsorption
+properties. The present work explores COFs as atmospheric
+water harvesters (AWHs) from a molecular simulations'
+perspective.
+
+COFs or crystalline porous organic polymers (CPPs) are
+porous polymers made of organic secondary building units
+(SBUs, consisting of C, H, O, N, and B atoms) interconnected
+
+by robust covalent bonds. This results in 2D and 3D COFs,
+where the layers interact by π−π and van der Waals interactions
+and are covalently bonded, respectively.8,9 They are lightweight,
+possess good mechanical strength, and are safe to use, unlike
+their metal-containing counterparts, some of which can suffer
+from metal leaching.10 For COFs to be considered suitable as
+water harvesters, they must demonstrate high working capacity,
+low regeneration energy requirement, high water stability, and a
+steep S-shaped isotherm (IUPAC type IV or V, displayed by
+hydrophobic COFs) within a 15 to 40% RH range and with
+minimal hysteresis.1,10 Hence, COFs with micropores are
+preferred to avoid hysteresis.11
+
+Although COFs show potential as AWHs, so far, only a few
+have been experimentally investigated for this purpose (Table
+1). The two main experimental databases CoRE COF
+(computation-ready, experimental COF)12 and CURATED
+(Clean, Uniform, and Refined with Automatic Tracking from
+Experimental Database)13,14 contain 1242 (v7.0) and 875
+structures, respectively. Additionally, there are three major
+databases of hypothetical COF structures spanning a wide range
+
+Received:
+March 6, 2024
+Revised:
+May 16, 2024
+Accepted:
+May 17, 2024
+Published: May 30, 2024
+
+Article
+pubs.acs.org/cm
+
+© 2024 American Chemical Society
+
+5651
+https://doi.org/10.1021/acs.chemmater.4c00673
+
+Chem. Mater. 2024, 36, 5651−5660
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​11/​5651/​1730341/​cm4c00673.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+of linker cores, framework topologies, and linkages. These
+include ReDD-COFFEE (ready-to-use database of the COF)
+database,15 the database developed by Martin et al.,16 and the
+one developed by Mercado et al.17 with 268687, 4147, and
+69840 computationally ready COF structures, respectively.
+Thus, the potential for a large-scale investigation into the waterharvesting properties of COFs is vast. Experimental exploration
+of such a vast data space is not feasible in practice. However, this
+can be made amenable with computational tools.18 Recently,
+Zhang et al.19 developed a machine learning (ML) model that
+could identify top-performing MOFs as AWHs from the CoRE
+MOF database, trained on 344 experimental data of 285 MOFs.
+
+As mentioned earlier, the location of the isotherm step is a
+crucial factor in identifying COFs as AWHs. An associated
+quantity is the inflection point α, defined as the pressure where
+
+the water uptake is half of the maximum water adsorption
+capacity, qmax (generally considered at 0.9 P/Psat, where P and
+Psat stand for pressure and saturation pressure of water,
+respectively).1 For steep S-shaped isotherms, α generally
+coincides with the step position of the isotherm.
+
+In this work, we developed a molecular simulation protocol to
+predict the α of the water adsorption isotherm. To achieve this,
+we seek to reproduce the water adsorption isotherms of COFs
+that have been experimentally investigated for their waterharvesting potential. We chose six such COFs: Py-COF-2D,20
+
+TFBCz-PDA-COF,21 AB-COF,20,22 TpPa-1,23 PI-3-COF, and
+NO-PI-3-COF.24 Py-COF-2D and AB-COF, TFBCz-PDA-
+COF and PI-3-COF, TpPa-1, and NO-PI-3-COF are hydrazine,
+imine, β-ketoenamine, and nitrone-linked COFs, respectively.
+All these are 2D-COFs, with ordered planar networks that are
+
+Table 1. Summary of COFs Experimentally Studied for Their Water-Harvesting Properties Describing the Linkage Type, Pore
+Diameter (PDexp), Inflection Point (αexp)/Step, and qmax,exp as Measured in Experimentsa
+
+COF
+linkage
+PDexp (Å)
+αexp/step
+qmax,exp (g/g)
+refs
+
+Py-COF-2D
+hydrazine
+15.9 and 18.5
+0.52
+0.75
+20
+AB-COF
+hydrazine
+11.020/1322
+0.23,20 0.2622
+0.4520
+20, 22
+COF-670-hydrazine
+hydrazine
+6.0
+0.43
+0.33
+20
+COF-480-hydrazide
+hydrazine/hydrazide
+11.0
+0.18
+0.45
+20
+COF-482-hydrazide
+hydrazine/hydrazide
+15.4, 18.5
+0.42
+0.70
+20
+COF-670-hydrazide
+hydrazine/hydrazide
+6.0
+20
+HFPTP-PDA-COF
+imine
+11.0, 14.0
+0.42
+0.3
+21
+HFPTP-DMePDA-COF
+imine
+11.0, 14.0
+0.80
+0.12
+21
+HFPTP-BPDA-COF
+imine
+12.0, 16.0
+0.55
+0.35
+21
+TFBCz-PDA-COF
+imine
+15.0
+0.42
+0.47
+21
+TTA-TFB-COF
+imine
+15.0
+0.45
+0.53
+21
+TFPPy-PDA-COF
+imine
+21.0
+0.58
+0.65
+21
+TPB-DMTP-COF
+imine
+32.0
+0.77
+0.71
+21
+COF-432
+imine
+7.5
+0.34
+0.3
+10
+ATFG-COF
+azine
+13.0
+0.25
+22
+PI-3-COF
+imine
+17.0
+0.38
+0.34
+24
+TTI-COF
+imine
+23.0
+0.62
+24
+NO-PI-3-COF
+nitrone
+16.0
+0.21
+0.27
+24
+NO-TTI-3
+nitrone
+21.0
+0.47
+24
+TpPa-1
+β-ketoenamine
+18.0
+0.15
+0.45
+23
+TpPa-2
+β-ketoenamine
+15.0
+0.14−0.36
+0.23
+23
+TpPa-NO2
+β-ketoenamine
+16.0
+0.06−0.26
+0.31
+23
+TpPa-F4
+β-ketoenamine
+17.0
+0.55−0.7
+0.19
+23
+TpBD
+β-ketoenamine
+24.0
+0.41−0.5
+0.15
+23
+TpBD-(OMe)2
+β-ketoenamine
+23.0
+0.4−0.6
+0.17
+23
+TpBD-(NO2)2
+β-ketoenamine
+22.0
+0.39−0.59
+0.09
+23
+Tp-azo
+β-ketoenamine
+27.0
+0.4−0.60
+0.42
+23
+2,5-DhaTph
+β-ketoenamine
+20.0
+0.55−0.7
+0.45
+23
+2,3-DhaTph
+β-ketoenamine
+20.0
+0.16
+23
+COF-ok
+ortho-ketoenamine
+13.0
+0.27−0.34
+0.65
+40
+COF-pe
+para-enolimine
+15.0
+0.38−0.47
+0.51
+40
+TpBpy
+β-ketoenamine
+24.2
+0.30−0.51
+0.78
+41
+COF-SO3H
+β-ketoenamine
+9.0
+0.01−0.2
+0.31
+42
+Pythz-COF
+hydrazine
+23.4
+0.3−0.62
+0.78
+43
+Pyurea-COF
+hydrazine
+14.8
+0.49−0.65
+0.70
+43
+DHTA-Pa
+ketone
+14.0
+0.20
+0.73
+44
+SHTA-Pa
+ketone
+14.0
+0.35
+0.53
+44
+THTA-Pa
+ketone
+14.0
+0.15
+0.38
+44
+Py-MPA
+imine
+7.7
+0.32
+0.1
+45
+Py-PDCA
+imine
+7.8
+0.28
+0.2
+45
+Py-HMPA
+imine
+7.5
+0.25
+0.26
+45
+aαexp and qmax,exp values are as reported in the respective references, determined from water adsorption experiments at 25 °C. Where αexp values
+were not explicitly mentioned in reports, the range of the step in the experimentally determined isotherm (P/Psat range) is provided here.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.4c00673
+
+Chem. Mater. 2024, 36, 5651−5660
+5652
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​11/​5651/​1730341/​cm4c00673.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+stacked, resulting in 1D nanochannels (Figure 1). Herein, we
+assume an eclipsed AA style stacking of the sheets as presented
+
+in the CoRE COF database,12 as our aim is to obtain the
+inflection point from molecular simulations rather than to obtain
+structural models of the COFs. The COFs studied here have a
+pore diameter lesser than the critical diameter for hysteresis, i.e.,
+20.76 Å.11 These six COFs span a range of functional groups and
+exhibit inflection points in their isotherms over wide values of
+RH. Thus, the learning derived through molecular simulations
+of these six COFs can be applied to potentially understand water
+adsorption in any family of COFs.
+
+The grand canonical Monte Carlo (GCMC) setup is the
+conventional simulation method used to obtain gas adsorption
+isotherms in porous materials. Herein, the number of adsorbate
+molecules is allowed to fluctuate at constant chemical potential,
+temperature, and volume that match the experimental
+conditions. But unlike the case of adsorption isotherms of
+gases like CO2 and CH4, the GCMC simulation for water takes a
+large number of MC cycles to converge to the equilibrium state,
+the global minimum. This is a consequence of a strong hydrogen
+bond network being formed in water clusters, which results in
+the rejection of many addition/deletion MC moves. Hence, the
+system gets stuck in a local minimum for a considerably long
+number of MC cycles. This issue has earlier been reported in
+MOFs for the same reason.25,26 As a consequence, the
+computational cost to obtain reliable results for water
+adsorption isotherms from GCMC simulations is prohibitively
+high. In this regard, the GCMC simulations of Ge et al.27 for
+water adsorption in the TpPa-1 COF run for over a million MC
+
+cycles yielded results for the isotherm step position comparable
+to that in experiments, which we were able to reproduce.
+However, when applied to water adsorption in an illustrative
+hydrophobic COF, Py-COF-2D, the procedure showed nearly
+zero average water uptake (vide infra). Thus, herein, the
+alternate approach of the NVT + W method25,28 is employed to
+obtain the adsorption isotherms.
+
+Furthermore, crystalline materials are typically modeled as
+defect-free rigid frameworks in gas adsorption simulations. In
+general, such simulations display a higher gas uptake than that
+observed in experiments because of the disorder and defects
+present in the experimentally synthesized samples. Moreover,
+intrinsic defects, such as grain boundaries and sheet
+terminations, are inevitable.29,30 Hence, the accessible pore
+volume in these materials is overpredicted in simulations when
+compared to experimentally determined values.8,31−34 Second,
+gas adsorption can impact the structure of the sorbent,
+particularly those with flexible linkers.35,36 On top of these
+issues, while flexible water models are available to simulate
+water, the commonly used water models in simulations are rigid,
+follow classical, empirically derived interactions, and do not
+explicitly account for the quantum effects of the actual fluid
+phase.
+
+In this work, we implement the NVT + W simulation
+technique, a flat histogram method reported in ref 28. This has
+proved to be an efficient method to study water adsorption in
+MOFs.25,37 The theoretical background of the NVT + W
+simulation and its implementation is provided in the Supporting
+Information for the sake of completeness. We also investigate
+the pore-filling mechanism of water to understand how the
+characteristics of the pore influence α. Differences in the
+mechanisms across COFs will also help us explain why GCMC
+simulations failed to reproduce the water adsorption isotherm in
+Py-COF-2D.
+
+2. METHODS
+
+2.1. Quantum Mechanical Calculations. Geometry
+optimizations of the COFs were carried out in CP2K.9.146,47
+
+with the Broyden−Fletcher−Goldfarb−Shanno algorithm.
+These procedures were performed using the Gaussian plane
+wave method implemented in the QUICKSTEP48 module with
+the Perdew−Burke−Ernzerhof49 exchange−correlation functional including Grimme-D3 dispersion corrections.50,51 The
+valence and the core electrons for all the atoms were represented
+with the TZV2P-MOLOPT-GTH52 basis set and Goedecker−
+Teter−Hutter (GTH) pseudopotentials,53−55 respectively. The
+convergence criteria for both the outer and inner SCF were set
+to 1.0 × 10−7 Ha. The plane wave and relative cutoffs were 600
+and 60 Ry, respectively. Five multigrids were used. All these
+calculations employed three-dimensional periodic boundary
+conditions (PBC), and the electrostatic contribution was taken
+into account with the Poisson solver.
+
+2.2. MC Simulations. All the GCMC, NVT, and the NVT +
+W simulations were carried out with RASPA-2.0.56,57 The source
+code was modified to include Ghost Insertion/Deletion moves
+for the NVT + W method.25,28,58 GCMC and NVT + W
+simulations were used to study N2 adsorption at 77 K and H2O
+adsorption at 298.15 K, whereas NVT simulation was performed
+for the simulation of bulk water at 298.15 K. The computationally expensive GCMC simulations for water adsorption were
+limited to TpPa-1 and Py-COF-2D alone to demonstrate its
+limitations.
+
+Figure 1. Structures of COFs studied in this work, generated with
+iRASPA.38 The framework's carbon, hydrogen, nitrogen, and oxygen
+atoms are represented by gray, white, blue, and red, respectively. The
+pore diameter shown in the subfigures is calculated with Zeo++.39
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.4c00673
+
+Chem. Mater. 2024, 36, 5651−5660
+5653
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​11/​5651/​1730341/​cm4c00673.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+H2O and N2 molecules were modeled with the SPC/E59
+
+model and the one from ref 60, respectively. DREIDING force
+field parameters were employed for describing nonbonded
+interactions.61 We utilized the Lorentz−Berthelot mixing rules
+to obtain the LJ parameters for the cross terms. The long-range
+part of the Coulombic interactions was accounted for with
+Ewald summation at a precision of 1.0 × 10−6. The framework
+atoms were assigned DDEC6 (refinement of the density-derived
+electrostatic and chemical approach) charges with Chargemol62
+
+from the cube files generated from the quantum mechanical
+geometry-optimized structure with a supercell of 1 × 1 × 5 for all
+the COFs. The cutoffs for the nonbonded interactions for the
+H2O and N2 simulations were set as 12.8 and 12.0 Å,
+respectively. The supercell for the MC simulations is taken in
+accordance with this cutoff.
+
+The MC moves for the GCMC simulations were translation,
+rotation, reinsertion, identity change, and swap, carried at
+probabilities of 1:1:1:0:2 with 10,000 equilibration and 50,000
+production MC cycles and 1:1:1:1:1 with 1 million MC cycles
+each for equilibration and production, for N2 and H2O,
+respectively. The GCMC setup for water adsorption is similar
+to that in ref 27.
+
+The bulk water simulations were carried out on 729 H2O
+molecules in a 27.934 Å cubic box. Here, the simulation had
+25,000 equilibration MC cycles and 5,00,000 production MC
+cycles with translation, rotation, and reinsertion moves carried
+out in a ratio of 1:1:2.
+
+The NVT + W simulations were carried out on systems
+simulated in the constant NVT ensemble with the number of
+water molecules chosen in multiples of 25 until a value Nmax plus
+an additional buffer of 10% of Nmax. Nmax is the maximum
+number of water molecules that can occupy the pores which is
+obtained from an estimate of the pore volume and the molecular
+volume of water. Prediction of the isotherm with bin (or step)
+sizes smaller than 25 does not change the result much, as seen
+from Figure S5. Each simulation has 5,00,000 equilibration and
+production MC cycles with the transition matrix generated in
+the production segment of the run. The ratio of translation,
+rotation, reinsertion, and swap ghost MC moves for water
+molecules in the NVT + W simulations was 1:1:1:2. The
+simulations were carried out at 1226.4 Pa, which serves as a
+reference for extrapolation to other pressure values. The
+Supporting Information reports other computational details,
+including the procedures adopted for the analyses of the
+simulations.
+
+The water model considered here is rigid and does not include
+the quantum effects of the gaseous and liquid phases which are
+important in the estimation of the Gibbs free energies of
+vaporization (from which the saturation pressure is calculated).
+These corrections include vibrational (intramolecular and
+intermolecular vibrations), indistinguishability, self-polarization, and structure relaxation terms.63 Thus, the simulated
+isotherms were obtained with pressures scaled by the saturation
+pressure (Psat) of the SPC/E water model along with quantum
+corrections, i.e., Psat = 2044 Pa.37
+
+3. RESULTS AND DISCUSSION
+3.1. GCMC Results. To study the efficiency of GCMC
+simulations in the prediction of water adsorption isotherms, we
+chose to study the same in two of the six COFs considered here:
+TpPa-1 and Py-COF-2D, the former being hydrophilic and the
+latter being a hydrophobic COF. The results obtained for TpPa-
+1 align with the experimental data as seen in Figure 2a and that
+
+reported in ref 27 (Figure S4). However, the simulated isotherm
+for Py-COF-2D displayed two steps beyond the saturation
+pressure (P/Psat = 1), in contrast to the experimental result,
+Figure 2b.
+
+To obtain a more comprehensive understanding of this issue,
+the GCMC simulation for Py-COF-2D was extended from 2
+million to 10 million MC cycles. The pressure for this calculation
+needed to be beyond the experimentally observed step and thus
+P/Psat was chosen to be 0.8. It was seen that nearly 7.5 million
+MC cycles were required for the adsorption of a satisfactory
+number of water molecules. This observation can be correlated
+to the hydrophobic nature of the COF. Also, the water loading
+reached just half the capacity predicted from the pore volume,
+i.e., geometric loading (GL = 0.91 g/g) (see Supporting
+Information for a definition of GL), and was unchanged over
+almost a duration of 2.5 million MC cycles, as seen in the last
+segment of Figure 2c. The simulation box had two pores, and
+just one pore (PBC) got filled, as seen in Figure 2d,e, which
+depict the last frame of the extended GCMC run of Py-COF-2D.
+The system is trapped in a local minimum due to the stable water
+cluster formed in a single pore, as mentioned in the
+Introduction. Therefore, the GCMC approach to predict
+water adsorption isotherms demands a prohibitively large
+number of MC cycles.
+
+3.2. NVT + W Results. Unlike the isotherms obtained by the
+GCMC method, those predicted by the NVT + W approach
+display a steep S shape. The inflection point values predicted
+with NVT + W simulations, i.e., αsim, were very close to the
+experimental values, αexp as seen in Figure 3 and Table S6.
+
+However, the maximum H2O uptake obtained in the
+simulations is greater than that seen in experiments. Such a
+difference between simulations and experiments can arise for
+multiple reasons, as discussed in the Introduction: (i) the
+interaction potentials used in simulations may not be accurate
+and/or (ii) the assumption of a rigid framework in simulations65
+
+and/or (iii) the perfect crystallinity assumed in simulations is
+not reflective of the nature of the experimental samples.
+Although the SPC/E water model reproduces the density of
+
+Figure 2. Water adsorption isotherms determined from experiments
+and GCMC simulations for (a) TpPa-1 and (b) Py-COF-2D. Refs for
+experimental data: TpPa-123 and Py-COF-2D.20 (c) Water loading vs
+MC cycles for the extended GCMC run at P/Psat = 0.8 for Py-COF-2D.
+(d) and (e) are VMD64 snapshots of the system in the last frame of the
+extended GCMC run for water adsorption in Py-COF-2D, viewed
+perpendicular to and along the z-axis.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.4c00673
+
+Chem. Mater. 2024, 36, 5651−5660
+5654
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​11/​5651/​1730341/​cm4c00673.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+liquid water well,59 its ability to provide precise density
+estimations of confined water in COFs is still unexplored. As
+pointed out earlier, structural defects reduce the pore volume
+calculated from defect-free crystalline COFs. Nitrogen gas,
+being largely noninteractive with any framework, is usually used
+to obtain the pore volume in experiments. Furthermore, GCMC
+simulations reliably reproduce the N2 isotherms in crystallographically well-determined samples.66 Thus, we resorted to the
+calculation of N2 adsorption isotherms using GCMC for the six
+COFs considered here. We note that the maximum uptake of N2
+obtained from the simulations too is larger than those reported
+experimentally (as seen in Figure S3 and Table S7). It is also
+important to note that there are significant differences between
+the experimental data from two different sources for the same
+COF, which points to the dependence of the uptake on synthesis
+conditions. In addition to the imperfections mentioned
+previously, 2D COFs can also have stacking disorders. The
+structures proposed from X-ray diffraction are generally the
+“average structure”, where the 2D layers are assumed to be
+stacked in an eclipsed fashion.67 The work of Kessler et al.8
+
+showed a direct relationship between the reduction in BET
+surface area due to stacking disorder and the maximum amount
+of CO2 and N2 uptake in COF-LZU1. Stacking disorder in
+postsynthesized samples of NO-PI-3-COF too has been
+reported.24 Thus, the differences in the maximum water uptake
+between the current simulations and experiments can be
+rationalized.
+
+3.3. Pore-Filling Mechanism. To gain insights into the
+pore-filling mechanism, we examined the intermolecular
+structural aspects of the adsorbed water molecules from the
+NVT + W frames after equilibration. Two regions of the water
+
+adsorption isotherms are examined for this purpose, pressures
+before the step start (SS) and after the step end (SE). Since the
+bin size of the NVT + W simulations, i.e., 25, is comparable to
+water loadings at the SE for the six COFs (Table S5), finegrained simulations for water loadings lesser than NSS are needed
+for a detailed analysis of the adsorption phenomenon before the
+water isotherm step. For this purpose, additional NVT
+simulations were carried out for N = 1, 2, 3, ..., 24, 25, and 26
+water molecules (i.e., lesser than the maximum value of NSS
+across all the six COFs studied here). Two distinctive porefilling mechanisms are observed at these low loadings as seen in
+Figure 4a, which depicts the average number of water clusters
+
+per pore, ⟨Nwp⟩. The adsorbed water molecules in a pore are
+either present as several distinct water clusters (⟨Nwp⟩> 1) or as
+part of a single water cluster (⟨Nwp⟩≤1).
+
+Category I: In TpPa-1 and NO-PI-3-COF, most of the
+water molecules (>70%) bind to the linker atoms as seen
+in Figure 4b. They exist as discrete molecules bound to
+the linker atoms or as part of water chains that penetrate
+along the pore axis and anchored with the pore walls. This
+can be seen in Figure 5d,f.
+
+Figure 3. Calculated NVT + W water adsorption isotherms (lines)
+compared against experimentally determined ones (symbols) for the six
+COFs considered here. Refs for experimental data: Py-COF-2D,20
+
+TFBCz-PDA-COF,21 AB-COF,20 TpPa-1,23 PI-3-COF, and NO-PI-3-
+COF.24 The experimental water adsorption isotherm for AB-COF
+reported in the work of Stegbauer et al.22 has nearly the same α value as
+that in ref 20 (refer to Table 1).
+
+Figure 4. (a) Average number of water clusters per pore (⟨Nwp⟩) and
+(b) percentage of water molecules interacting with the linker atoms of
+the COF (Pw
+
+F), as a function of the number of water molecules scaled by
+NSS and NSE, at loadings lower and higher than αsim, respectively. (c)
+Schematic to illustrate the SS and SE of the isotherm. NSS and NSE are
+the water loadings at SS and SE, respectively. Table S5 provides the
+values.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.4c00673
+
+Chem. Mater. 2024, 36, 5651−5660
+5655
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​11/​5651/​1730341/​cm4c00673.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Category II: In contrast, in the rest of the COFs examined
+here (Py-COF-2D, TFBCz-PDA-COF, AB-COF, and PI-
+3-COF), although pore filling is initiated with water
+molecules binding to the linker sites (Figure 4b), the
+molecules prefer to be part of a single water cluster
+(Figure 4a) in a pore. The water clusters in these pore
+matrices extend to the center of the pore, away from the
+pore wall (refer Figure 5a,c,e), with much lower water−
+COF interactions than that seen in category I COFs
+(Figure 4b).
+
+The Movies S1 and S2 in the Supporting Information provide
+visual representations of the pore-filling mechanisms in PI-3-
+COF (category I) and NO-PI-3-COF (category II). These
+animations are generated from a sequence of frames (from NVT
++ W simulations) with increasing water loading.
+
+Further understanding of the local structure of the adsorbed
+water molecules was obtained by analyzing the tetrahedral order
+parameter, qtet, of oxygen atoms. The qtet parameter of a
+molecule measures the extent to which it, along with its four
+neighboring water molecules, forms a tetrahedron. Hence, qtet is
+zero and one when the molecule is part of an ideal gas and in
+perfect hexagonal ice (Ih), respectively.68,69
+
+Figure 6 shows the distribution of qtet for adsorbed water
+molecules in all the six COFs at the (a) SS pressure and at the
+(b) αsim of the isotherms. The distributions are compared
+against that for bulk liquid water at 298.15 K (black curve). The
+bulk water distribution is bimodal, with peaks at lower and
+higher qtet values corresponding to unstructured and betterstructured tetrahedral molecular environments. The relatively
+wider distribution in all the six cases for water confined in the
+COFs indicates their relatively disordered arrangement.
+
+Interestingly, two distinctive behaviors of qtet at the SS are
+seen that match the categorization of the pore-filling
+mechanisms described earlier. On the one hand, the COFs in
+category II display a broad hump at a position corresponding to
+the higher peak of the bulk water distribution (i.e., qtet ≈0.76). A
+peak is also seen at qtet close to the lower peak of bulk liquid
+water (i.e., qtet ≈0.55). This observation indicates a marginal
+structural similarity with bulk liquid water despite the fact that
+the tetrahedra in the COF environment are unstructured since
+
+the water clusters are not large enough. In contrast, the
+distributions for TpPa-1 and NO-PI-3-COF show peaks at much
+lower values of qtet. They also display much reduced intensities at
+higher qtet values. Similar behavior was seen in the NU-1500-Cr
+MOF70 for water loadings prior to the isotherm step. In NU-
+1500-Cr, hydration was seen to begin with the saturation of the
+open Cr3+ sites and proceeded with the formation of water
+chains (along the channels connecting the hexagonal pore).
+Similar water chain formation near the pore walls along the pore
+axis was seen in the two category I COFs studied here (Figure
+5f).
+At αsim, the P(qtet) distribution for all the six COFs shows a
+stronger structural resemblance to bulk water.
+
+To explain the different pore-filling mechanisms, we examined
+the energetics of the system below the SS, whose results are
+presented in Figure 7. The enthalpy of adsorption (ΔHads)
+corresponds to the enthalpy change upon the addition of an
+additional water molecule to the system. COFs in category I
+show a nearly constant value of ΔHads at low loadings. Since
+most of the water molecules interact with the framework rather
+than with other water molecules, Ew−w is rather low in
+magnitude; this behavior is associated with saturation of the
+COF binding sites (BSs). In contrast, in the case of COFs in
+category II, each water molecule, on average, contributes
+significantly to water−water interactions. This observation,
+along with the behavior of P(qtet), reveals that water molecules
+present in the COF of category II prefer other water molecules
+as their neighbors, rather than the atoms of the COF.
+
+Since the COFs in category I display lower values of αsim
+compared to those of category II, we examined the correlation
+between the average binding energy (⟨BE⟩) and αsim; the two
+quantities are highly correlated as seen in Figure 8a. However,
+the number of BSs per area of the pore is not so correlated with
+αsim (Figure 8b). Interestingly, AB-COF, despite exhibiting a
+low magnitude of ⟨BE⟩due to the relatively less-polar nitrogen
+atoms (in its hydrazine linkers) which interact only weakly with
+the water molecules, displays a reasonably low value of αsim, due
+to the preponderance of such sites (Figure 8b). Thus, low values
+of α seem to be achievable either by the presence of strong
+water-binding sites on the pore surface of the COF (such as in
+
+Figure 5. 3D density plots of adsorbed water molecules in the pores of the COFs. Isosurface with isovalue 0.1 Å−3 for (a) PI-3-COF and (b) NO-PI-3-
+COF. Water clusters in one illustrative frame, in a view along the pores: (c) PI-3-COF and (d) NO-PI-3-COF and in a view perpendicular to the pores
+for (e) PI-3-COF and (f) NO-PI-3-COF. Simulation results are presented for a loading of 25 water molecules for both COFs. Figures (a) and (b) were
+rendered with iRASPA,38 whereas figures (c−f) were made with VMD.64
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.4c00673
+
+Chem. Mater. 2024, 36, 5651−5660
+5656
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​11/​5651/​1730341/​cm4c00673.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+TpPa-1 or NO-PI-3-COF) or by a large number of moderately
+binding, surface-exposed sites (as in AB-COF).
+
+The dependency of α on the ⟨BE⟩can also be learnt through
+the COFs belonging to the TpPa series. TpPa-NO2 and TpPa-
+F4, COFs obtained from the functionalization of the pore of
+TpPa-1 with NO2 and fluorine, respectively, have ⟨BE⟩values of
+−36.42 and −53.66 kJ/mol which correlate with their isotherm
+step position relative to that of TpPa-1 (refer to Table 1), for
+which the ⟨BE⟩is −46.83 kJ/mol. Similarly, the imine-linked
+COFs, TFBCz-PDA-COF and TFPPy-PDA-COF, both display
+tetrahedral pore shape with an identical number of linker atoms,
+with a PDexp of 15 and 21 Å; their αexp values are 0.42 and 0.58,
+respectively. This observation further highlights the positive
+correlation of α with the number of BSs per pore area.
+
+4. CONCLUSIONS
+In this work, we could successfully reproduce the inflection
+point (αexp) values of water adsorption isotherms using NVT +
+W simulations for six COFs that have been studied
+
+experimentally. The chosen COFs span a wide range of
+hydrophilicity and display varied αexp values, ranging between
+0.15 and 0.5, and feature four widely studied linkages. The
+simulations revealed two interestingly distinct pore-filling
+mechanisms in the initial stages of hydration. In the two most
+hydrophilic COFs studied here, i.e., TpPa-1 and NO-PI-3-COF,
+water molecules saturated the BSs. However, in the other four
+COFs, they prefer to exist as part of a single water cluster. The
+revelation that α can be gauged from such a distinguishable
+
+Figure 6. Tetrahedral order parameter qtet of water oxygen adsorbed in
+Py-COF-2D, TFBCz-PDA-COF, AB-COF, TpPa-1, PI-3-COF, and
+NO-PI-3-COF; compared against that for bulk water (298.15 K), i.e.,
+the black curve at (a) SS and (b) αsim. Both panels have a common
+legend.
+
+Figure 7. (a) Water−water interaction energy per molecule of water
+(Ew−w/N) and (b) heat of adsorption (ΔHads, see Supporting
+Information for details of calculation), for low water loadings prior to
+the SS.
+
+Figure 8. Correlation between the inflection point (αsim) and (a)
+average binding energy of a water molecule (⟨BE⟩) and (b) BSs per
+pore area.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.4c00673
+
+Chem. Mater. 2024, 36, 5651−5660
+5657
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​11/​5651/​1730341/​cm4c00673.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+behavior of water at low loadings is promising from a simulation
+perspective, as the procedure can be deployed for a large number
+of COFs with minimal computational challenge.
+
+We also observed a strong correlation between αsim and the
+mean binding energy of a molecule to the COF, ⟨BE⟩stronger
+binding correlated to lower αsim.
+
+An interesting exception to this observation was AB-COF,
+which, despite possessing a low ⟨BE⟩, displayed a relatively low
+value of α due to the presence of a greater number of BSs per
+area of the pore. Such a characteristic can be incorporated into
+the design principles for better-performing COFs, particularly in
+the context of facile water release from the adsorbent.
+
+The simulation methodology itself can be used to predict αsim
+for COFs as well as for other porous materials not explored yet in
+experiments. Within a particular class of materials such as say
+COFs, this exercise can be carried out to add more data points to
+the training set of a ML model for the prediction of αsim.
+Furthermore, it has been seen that the postsynthetic oxidation of
+functional groups like imine and hydrazine to nitrone24 and
+hydrazide,20 respectively, decreases the value of α. Such
+functionalizations of the COFs can be carried out in silico and
+α values can be predicted for these hypothetical structures.
+These will constitute our efforts in the immediate future.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.chemmater.4c00673.
+
+System and force field details, theory of the NVT + W
+method, description of the analysis codes, nitrogen
+adsorption isotherms, and radial distribution functions
+(PDF)
+Visual representations of the pore-filling mechanisms in
+PI-3-COF (MP4)
+Visual representations of the pore-filling mechanisms in
+NO-PI-3-COF (MP4)
+■AUTHOR INFORMATION
+Corresponding Author
+
+Sundaram Balasubramanian −Chemistry and Physics of
+
+Materials Unit, Jawaharlal Nehru Centre for Advanced
+Scientific Research, Bangalore 560 064, India;
+orcid.org/
+0000-0002-3355-6764; Email: bala@jncasr.ac.in
+
+Authors
+
+Disha Brahma −Chemistry and Physics of Materials Unit,
+
+Jawaharlal Nehru Centre for Advanced Scientific Research,
+Bangalore 560 064, India
+Nimish Dwarkanath −Chemistry and Physics of Materials
+
+Unit, Jawaharlal Nehru Centre for Advanced Scientific
+Research, Bangalore 560 064, India;
+orcid.org/0000-
+0001-5881-1162
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.chemmater.4c00673
+
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+We gratefully acknowledge the support and the resources
+provided by “PARAM Yukti Facility” under the National
+Supercomputing Mission, Government of India, at the
+
+Jawaharlal Nehru Centre For Advanced Scientific Research.
+This work is partly funded by the NSM project entitled
+“Molecular Materials and Complex Fluids of Societal Relevance:
+HPC and AI to the Rescue” (grant no. DST/NSM/
+R&D_HPC_Applications/2021/05). D.B. thanks the Council
+of Scientific & Industrial Research (CSIR), India, for a
+fellowship.
+■REFERENCES
+
+(1) Nguyen, H. L. Covalent Organic Frameworks for Atmospheric
+Water Harvesting. Adv. Mater. 2023, 35, 2300018.
+
+(2) Zhang, S.; Fu, J.; Xing, G.; Zhu, W.; Ben, T. Porous Materials for
+Atmospheric Water Harvesting. ChemistryOpen 2023, 12,
+No. e202300046.
+
+(3) Hanikel, N.; Prévot, M. S.; Yaghi, O. M. MOF water harvesters.
+Nat. Nanotechnol. 2020, 15, 348−355.
+
+(4) Skarmoutsos, I.; Eddaoudi, M.; Maurin, G. Highly Efficient rareearth-based metal−organic frameworks for water adsorption: a
+molecular modeling approach. J. Phys. Chem. C 2019, 123, 26989−
+26999.
+(5) Mileo, P. G.; Ho Cho, K.; Park, J.; Devautour-Vinot, S.; Chang, J.-
+S.; Maurin, G. Unraveling the water adsorption mechanism in the
+mesoporous MIL-100 (Fe) metal−organic framework. J. Phys. Chem. C
+2019, 123, 23014−23025.
+(6) Keshavarz, F. Dissecting the Water Uptake Behavior of Metal−
+Organic Frameworks Using Their Isolated Linkers and Metal Nodes.
+Chem. Mater. 2024, 36, 439−449.
+
+(7) Chheda, S.; Jeong, W.; Hanikel, N.; Gagliardi, L.; Siepmann, J. I.
+Monte Carlo Simulations of Water Adsorption in Aluminum Oxide
+Rod-Based Metal−Organic Frameworks. J. Phys. Chem. C 2023, 127,
+7837−7851.
+(8) Kessler, C.; Schuldt, R.; Emmerling, S.; Lotsch, B. V.; Kästner, J.;
+Gross, J.; Hansen, N. Influence of layer slipping on adsorption of light
+gases in covalent organic frameworks: A combined experimental and
+computational study. Microporous Mesoporous Mater. 2022, 336,
+111796.
+(9) Guo, L.; Zhang, Q. Y.; Yu, Z.; Krishna, R.; Luo, F. Minute and
+Large-Scale Synthesis of Covalent-Organic Frameworks in Water at
+Room Temperature by a Two-Step Dissolution−Precipitation Method.
+Chem. Mater. 2023, 35, 5648−5656.
+
+(10) Nguyen, H. L.; Hanikel, N.; Lyle, S. J.; Zhu, C.; Proserpio, D. M.;
+Yaghi, O. M. A porous covalent organic framework with voided square
+grid topology for atmospheric water harvesting. J. Am. Chem. Soc. 2020,
+142, 2218−2221.
+(11) Canivet, J.; Fateeva, A.; Guo, Y.; Coasne, B.; Farrusseng, D.
+Water adsorption in MOFs: fundamentals and applications. Chem. Soc.
+Rev. 2014, 43, 5594−5617.
+
+(12) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the structureproperty relationships of covalent organic frameworks for noble gas
+separations. Chem. Eng. Sci. 2017, 168, 456−464.
+
+(13) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a
+consistent and reproducible database for adsorption evaluation in
+covalent−organic frameworks. ACS Cent. Sci. 2019, 5, 1663−1675.
+
+(14) Ongari, D.; Talirz, L.; Smit, B. Too many materials and too many
+applications: an experimental problem waiting for a computational
+solution. ACS Cent. Sci. 2020, 6, 1890−1900.
+
+(15) De Vos, J. S.; Borgmans, S.; Van Der Voort, P.; Rogge, S. M.; Van
+Speybroeck, V. ReDD-COFFEE: a ready-to-use database of covalent
+organic framework structures and accurate force fields to enable highthroughput screenings. J. Mater. Chem. A 2023, 11, 7468−7487.
+
+(16) Martin, R. L.; Simon, C. M.; Medasani, B.; Britt, D. K.; Smit, B.;
+Haranczyk, M. In silico design of three-dimensional porous covalent
+organic frameworks via known synthesis routes and commercially
+available species. J. Phys. Chem. C 2014, 118, 23790−23802.
+
+(17) Mercado, R.; Fu, R.-S.; Yakutovich, A. V.; Talirz, L.; Haranczyk,
+M.; Smit, B. In silico design of 2D and 3D covalent organic frameworks
+for methane storage applications. Chem. Mater. 2018, 30, 5069−5086.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.4c00673
+
+Chem. Mater. 2024, 36, 5651−5660
+5658
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​11/​5651/​1730341/​cm4c00673.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(18) Joodaki, F.; Rosen, A.; Bukowski, B.; Chen, H.; Snurr, R.
+Computational Screening to Identify Metal-Organic Frameworks for
+Water Harvesting. In 2021 AIChE Annual Meeting, 2021.
+
+(19) Zhang, Z.; Tang, H.; Wang, M.; Lyu, B.; Jiang, Z.; Jiang, J. Metal−
+Organic Frameworks for Water Harvesting: Machine Learning-Based
+Prediction and Rapid Screening. ACS Sustainable Chem. Eng. 2023, 11,
+8148−8160.
+(20) Nguyen, H.; Gropp, C.; Hanikel, N.; Möckel, A.; Lund, A.; Yaghi,
+O. Hydrazine-Hydrazide-Linked Covalent Organic Frameworks for
+Water Harvesting. ACS Cent. Sci. 2022, 8, 926−932.
+
+(21) Tan, K. T.; Tao, S.; Huang, N.; Jiang, D. Water cluster in
+hydrophobic crystalline porous covalent organic frameworks. Nat.
+Commun. 2021, 12, 6747.
+
+(22) Stegbauer, L.; Hahn, M. W.; Jentys, A.; Savasci, G.; Ochsenfeld,
+C.; Lercher, J. A.; Lotsch, B. V. Tunable water and CO2 sorption
+properties in isostructural azine-based covalent organic frameworks
+through polarity engineering. Chem. Mater. 2015, 27, 7874−7881.
+
+(23) Biswal, B. P.; Kandambeth, S.; Chandra, S.; Shinde, D. B.; Bera,
+S.; Karak, S.; Garai, B.; Kharul, U. K.; Banerjee, R. Pore surface
+engineering in porous, chemically stable covalent organic frameworks
+for water adsorption. J. Mater. Chem. A 2015, 3, 23664−23669.
+
+(24) Grunenberg, L.; Savasci, G.; Emmerling, S. T.; Heck, F.; Bette, S.;
+Cima Bergesch, A.; Ochsenfeld, C.; Lotsch, B. V. Postsynthetic
+Transformation of Imine-into Nitrone-Linked Covalent Organic
+Frameworks for Atmospheric Water Harvesting at Decreased
+Humidity. J. Am. Chem. Soc. 2023, 145, 13241−13248.
+
+(25) Datar, A.; Witman, M.; Lin, L.-C. Improving computational
+assessment of porous materials for water adsorption applications via flat
+histogram methods. J. Phys. Chem. C 2021, 125, 4253−4266.
+
+(26) Zhang, H.; Snurr, R. Q. Computational study of water adsorption
+in the hydrophobic metal−organic framework ZIF-8: adsorption
+mechanism and acceleration of the simulations. J. Phys. Chem. C
+2017, 121, 24000−24010.
+(27) Ge, Y.; Zhou, H.; Ji, Y.; Ding, L.; Cheng, Y.; Wang, R.; Yang, S.;
+Liu, Y.; Wu, X.; Li, Y. Understanding water adsorption and the impact
+on CO2 capture in chemically stable covalent organic frameworks. J.
+Phys. Chem. C 2018, 122, 27495−27506.
+
+(28) Witman, M.; Mahynski, N. A.; Smit, B. Flat-histogram Monte
+Carlo as an efficient tool to evaluate adsorption processes involving
+rigid and deformable molecules. J. Chem. Theory Comput. 2018, 14,
+6149−6158.
+(29) Daliran, S.; Blanco, M.; Dhakshinamoorthy, A.; Oveisi, A. R.;
+Alemán, J.; García, H. Defects and Disorder in Covalent Organic
+Frameworks for Advanced Applications. Adv. Funct. Mater. 2023, 34,
+2312912.
+(30) Castano, I.; Evans, A. M.; Reis, R. d.; Dravid, V. P.; Gianneschi,
+N. C.; Dichtel, W. R. Mapping grains, boundaries, and defects in 2D
+covalent organic framework thin films. Chem. Mater. 2021, 33, 1341−
+1352.
+(31) Surblé, S.; Millange, F.; Serre, C.; Düren, T.; Latroche, M.;
+Bourrelly, S.; Llewellyn, P. L.; Férey, G. Synthesis of MIL-102, a
+chromium carboxylate metal- organic framework, with gas sorption
+analysis. J. Am. Chem. Soc. 2006, 128, 14889−14896.
+
+(32) Dubbeldam, D.; Frost, H.; Walton, K. S.; Snurr, R. Q. Molecular
+simulation of adsorption sites of light gases in the metal-organic
+framework IRMOF-1. Fluid Phase Equilib. 2007, 261, 152−161.
+
+(33) Garberoglio, G. Computer simulation of the adsorption of light
+gases in covalent organic frameworks. Langmuir 2007, 23, 12154−
+12158.
+(34) Assfour, B.; Seifert, G. Adsorption of hydrogen in covalent
+organic frameworks: Comparison of simulations and experiments.
+Microporous Mesoporous Mater. 2010, 133, 59−65.
+
+(35) Baucom, T.; Budhathoki, S.; Steckel, J. A. Effect of Flexibility in
+Molecular Simulations of Carbon Dioxide Adsorption and Diffusion in
+a Cuprous Triazolate Framework. J. Phys. Chem. C 2023, 127, 17524−
+17531.
+(36) Zhou, Z.-B.; Sun, H.-H.; Qi, Q.-Y.; Zhao, X. Gradually Tuning
+the Flexibility of Two-Dimensional Covalent Organic Frameworks via
+
+Stepwise Structural Transformation and Their Flexibility-Dependent
+Properties. Angew. Chem. 2023, 135, No. e202305131.
+
+(37) Datar, A.; Witman, M.; Lin, L.-C. Monte Carlo simulations for
+water adsorption in porous materials: Best practices and new insights.
+AIChE J. 2021, 67, No. e17447.
+
+(38) Dubbeldam, D.; Calero, S.; Vlugt, T. J. iRASPA: GPUaccelerated visualization software for materials scientists. Mol. Simul.
+2018, 44, 653−676.
+(39) Willems, T. F.; Rycroft, C. H.; Kazi, M.; Meza, J. C.; Haranczyk,
+M. Algorithms and tools for high-throughput geometry-based analysis
+of crystalline porous materials. Microporous Mesoporous Mater. 2012,
+149, 134−141.
+(40) Chen, L.-H.; Han, W.-K.; Yan, X.; Zhang, J.; Jiang, Y.; Gu, Z.-G. A
+Highly Stable Ortho-Ketoenamine Covalent Organic Framework with
+Balanced Hydrophilic and Hydrophobic Sites for Atmospheric Water
+Harvesting. ChemSusChem 2022, 15, No. e202201824.
+
+(41) Karak, S.; Kandambeth, S.; Biswal, B. P.; Sasmal, H. S.; Kumar, S.;
+Pachfule, P.; Banerjee, R. Constructing ultraporous covalent organic
+frameworks in seconds via an organic terracotta process. J. Am. Chem.
+Soc. 2017, 139, 1856−1862.
+
+(42) Schweng, P.; Li, C.; Guggenberger, P.; Kleitz, F.; Woodward, R.
+A sulfonated covalent organic framework for atmospheric water
+harvesting. ChemRxiv 2023, 1−12.
+
+(43) Jiang, S.; Meng, L.; Ma, W.; Pan, G.; Zhang, W.; Zou, Y.; Liu, L.;
+Xu, B.; Tian, W. Dual-functional two-dimensional covalent organic
+frameworks for water sensing and harvesting. Mater. Chem. Front. 2021,
+5, 4193−4201.
+(44) Sun, C.; Zhu, Y.; Shao, P.; Chen, L.; Huang, X.; Zhao, S.; Ma, D.;
+Jing, X.; Wang, B.; Feng, X. 2D Covalent Organic Framework for Water
+Harvesting with Fast Kinetics and Low Regeneration Temperature.
+Angew. Chem. 2023, 135, No. e202217103.
+
+(45) Liu, Y.; Han, W.-K.; Chi, W.; Fu, J.-X.; Mao, Y.; Yan, X.; Shao, J.-
+X.; Jiang, Y.; Gu, Z.-G. One-dimensional covalent organic frameworks
+with atmospheric water harvesting for photocatalytic hydrogen
+evolution from water vapor. Appl. Catal., B 2023, 338, 123074.
+
+(46) Kühne, T. D.; Iannuzzi, M.; Del Ben, M.; Rybkin, V. V.; Seewald,
+P.; Stein, F.; Laino, T.; Khaliullin, R. Z.; Schütt, O.; Schiffmann, F.;
+Golze, D.; Wilhelm, J.; Chulkov, S.; Bani-Hashemian, M. H.; Weber, V.;
+Borštnik, U.; Taillefumier, M.; Jakobovits, A. S.; Lazzaro, A.; Pabst, H.;
+Müller, T.; Schade, R.; Guidon, M.; Andermatt, S.; Holmberg, N.;
+Schenter, G. K.; Hehn, A.; Bussy, A.; Belleflamme, F.; Tabacchi, G.;
+Glöß, A.; Lass, M.; Bethune, I.; Mundy, C. J.; Plessl, C.; Watkins, M.;
+VandeVondele, J.; Krack, M.; Hutter, J. CP2K: An electronic structure
+and molecular dynamics software package-Quickstep: Efficient and
+accurate electronic structure calculations. J. Chem. Phys. 2020, 152,
+194103.
+(47) Hutter, J.; Iannuzzi, M.; Schiffmann, F.; VandeVondele, J. cp2k:
+atomistic simulations of condensed matter systems. Wiley Interdiscip.
+Rev.: Comput. Mol. Sci. 2014, 4, 15−25.
+
+(48) VandeVondele, J.; Krack, M.; Mohamed, F.; Parrinello, M.;
+Chassaing, T.; Hutter, J. Quickstep: Fast and accurate density
+functional calculations using a mixed Gaussian and plane waves
+approach. Comput. Phys. Commun. 2005, 167, 103−128.
+
+(49) Perdew, J. P.; Burke, K.; Ernzerhof, M. Generalized gradient
+approximation made simple. Phys. Rev. Lett. 1996, 77, 3865−3868.
+
+(50) Grimme, S.; Antony, J.; Ehrlich, S.; Krieg, H. A consistent and
+accurate ab initio parametrization of density functional dispersion
+correction (DFT-D) for the 94 elements H-Pu. J. Chem. Phys. 2010,
+132, 154104.
+(51) Grimme, S.; Ehrlich, S.; Goerigk, L. Effect of the damping
+function in dispersion corrected density functional theory. J. Comput.
+Chem. 2011, 32, 1456−1465.
+
+(52) VandeVondele, J.; Hutter, J. Gaussian basis sets for accurate
+calculations on molecular systems in gas and condensed phases. J.
+Chem. Phys. 2007, 127, 114105.
+
+(53) Goedecker, S.; Teter, M.; Hutter, J. Separable dual-space
+Gaussian pseudopotentials. Phys. Rev. B: Condens. Matter Mater. Phys.
+1996, 54, 1703−1710.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.4c00673
+
+Chem. Mater. 2024, 36, 5651−5660
+5659
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​11/​5651/​1730341/​cm4c00673.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(54) Hartwigsen, C.; Gœdecker, S.; Hutter, J. Relativistic separable
+dual-space Gaussian pseudopotentials from H to Rn. Phys. Rev. B:
+Condens. Matter Mater. Phys. 1998, 58, 3641−3662.
+
+(55) Krack, M. Pseudopotentials for H to Kr optimized for gradientcorrected exchange-correlation functionals. Theor. Chem. Acc. 2005,
+114, 145−152.
+(56) Dubbeldam, D.; Calero, S.; Ellis, D. E.; Snurr, R. Q. RASPA:
+molecular simulation software for adsorption and diffusion in flexible
+nanoporous materials. Mol. Simul. 2016, 42, 81−101.
+
+(57) Dubbeldam, D.; Torres-Knoop, A.; Walton, K. S. On the inner
+workings of Monte Carlo codes. Mol. Simul. 2013, 39, 1253−1292.
+
+(58) Frenkel, D.; Smit, B. Understanding Molecular Simulation: From
+Algorithms to Applications; Elsevier, 2023.
+
+(59) Berendsen, H. J.; Grigera, J. R.; Straatsma, T. P. The missing term
+in effective pair potentials. J. Phys. Chem. 1987, 91, 6269−6271.
+
+(60) Martín-Calvo, A.; García-Pérez, E.; García-Sánchez, A.; Bueno-
+Pérez, R.; Hamad, S.; Calero, S. Effect of air humidity on the removal of
+carbon tetrachloride from air using Cu−BTC metal−organic framework. Phys. Chem. Chem. Phys. 2011, 13, 11165−11174.
+
+(61) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a
+generic force field for molecular simulations. J. Phys. Chem. 1990, 94,
+8897−8909.
+(62) Limas, N. G.; Manz, T. A. Introducing DDEC6 atomic
+population analysis: part 4. Efficient parallel computation of net atomic
+charges, atomic spin moments, bond orders, and more. RSC Adv. 2018,
+8, 2678−2707.
+(63) Horn, H. W.; Swope, W. C.; Pitera, J. W. Characterization of the
+TIP4P-Ew water model: Vapor pressure and boiling point. J. Chem.
+Phys. 2005, 123, 194504.
+
+(64) Humphrey, W.; Dalke, A.; Schulten, K. VMD: visual molecular
+dynamics. J. Mol. Graphics 1996, 14, 33−38.
+
+(65) Larentzos, J. P.; Schneider, W. F.; Maginn, E. J. Transferable force
+field for water adsorption in cation-exchanged titanosilicates. Ind. Eng.
+Chem. Res. 2007, 46, 5754−5765.
+
+(66) Sing, K. The use of nitrogen adsorption for the characterisation of
+porous materials. Colloids Surf., A 2001, 187−188, 3−9.
+
+(67) Pütz, A. M.; Terban, M. W.; Bette, S.; Haase, F.; Dinnebier, R. E.;
+Lotsch, B. V. Total scattering reveals the hidden stacking disorder in a
+2D covalent organic framework. Chem. Sci. 2020, 11, 12647−12654.
+(68) Errington, J. R.; Debenedetti, P. G. Relationship between
+structural order and the anomalies of liquid water. Nature 2001, 409,
+318−321.
+(69) Soper, A. K.; Ricci, M. A. Structures of high-density and lowdensity water. Phys. Rev. Lett. 2000, 84, 2881−2884.
+
+(70) Ho, C.-H.; Valentine, M. L.; Chen, Z.; Xie, H.; Farha, O.; Xiong,
+W.; Paesani, F. Structure and thermodynamics of water adsorption in
+NU-1500-Cr. Commun. Chem. 2023, 6, 70.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.4c00673
+
+Chem. Mater. 2024, 36, 5651−5660
+5660
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​11/​5651/​1730341/​cm4c00673.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

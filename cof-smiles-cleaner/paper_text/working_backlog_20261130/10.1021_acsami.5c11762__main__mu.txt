@@ -1,0 +1,1107 @@
+Design, Synthesis, and Screening of COFs for CO2 Adsorption by
+Gaussian Process
+
+Jian Guan, Zhenhua Dai, Hang Zhou, Zejiang Huang, Xuelu Wang, Wenlong Zhang, Xiaohong Guan,
+Mengshuai Liu, Haitao Lv,* and Shifa Zhong*
+
+Cite This: ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Effective CO2 capture requires careful design of
+Covalent Organic Frameworks (COFs). Current computational
+approaches often rely solely on simulated properties, neglecting
+critical chemical and synthetic factors that determine real-world
+COF performance. We present an integrated computationalexperimental framework combining machine learning with
+experimental validation. Our study analyzes 240 unique COFs
+(617 samples) with experimentally measured CO2 adsorption
+capacities across varied synthesis conditions. Gaussian Process and
+CatBoost models were developed to predict CO2 adsorption by
+simultaneously considering chemical structures, synthesis parameters, and measurement protocols. The GP model demonstrates
+improved generalization and uncertainty quantification compared to CatBoost. SHAP analysis reveals the model's focus on COF
+type and synthesis conditions. Using a database of 181 building blocks, we generated 5557 COF structures with synthesis condition
+recommendations based on experimental similarity. Experimental validation confirmed the predictions for three synthesized COFs,
+demonstrating the framework's practical utility for COF design and optimization.
+KEYWORDS: COF design, Gaussian process, CO2 adsorption, synthesis condition recommendation, machine learning
+
+1. INTRODUCTION
+
+The escalating global CO2 emissions necessitate the rapid
+development of advanced materials for carbon capture and
+sequestration (CCS).1−4 Covalent Organic Frameworks
+(COFs), with their tunable nanoporous structures, high internal
+surface areas, and exceptional stability, emerge as highly
+promising candidates for this critical application.1,3 Compared
+to well-established materials like zeolites and metal−organic
+frameworks (MOFs), COFs offer superior hydrothermal
+stability and lower molecular weights, attributes particularly
+advantageous for efficient CO2 capture.3,5 The ability to
+precisely tailor COFs for specific CO2 adsorption requirements,
+whether for high capacity or moderate adsorption strength, is
+therefore of paramount significance across various CO2 capture
+applications.6,7
+
+However, the sheer combinatorial vastness of potential COF
+structures presents a formidable challenge.8,9 Since the pioneering work by Yaghi et al. on COF-1 and COF-5, hundreds of
+distinct COFs have been experimentally synthesized, and
+computational design efforts have expanded the hypothetical
+COF landscape to over 530,000 structures.10,11 This immense
+chemical space renders traditional experimental trial-and-error
+methods impractical and resource-intensive for identifying
+optimal COFs.12
+
+Current computational strategies to navigate this vastness
+typically involve leveraging databases like CoRE-COF or
+CURATED-COFs to calculate structural properties (e.g., void
+fraction, surface area, pore limiting diameter) followed by Grand
+Canonical Monte Carlo (GCMC) simulations to predict
+performance.13,14 While this approach enables initial screening,
+it suffers from several fundamental limitations that create a
+significant disconnect between theoretical predictions and realworld applicability. First, the performance data used for model
+development are simulated rather than experimentally validated,
+raising concerns about their reliability in practical scenarios.
+Second, the structural representations of COFs often lack
+fidelity, they may omit crucial solvent molecules essential for
+framework integrity or introduce inaccuracies due to limitations
+in X-ray data.15,16 Third, these representations frequently
+overlook critical chemical information, such as specific atom
+groups and the underlying chemical skeleton (e.g., boron-based,
+triazine-based, imine-based), which profoundly influence COF
+
+Received:
+June 16, 2025
+Revised:
+September 22, 2025
+Accepted:
+October 8, 2025
+Published: October 13, 2025
+
+Research Article
+www.acsami.org
+
+© 2025 American Chemical Society
+
+58628
+https://doi.org/10.1021/acsami.5c11762
+ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​42/​58628/​40609408/​am5c11762.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+performance.1,3 Finally, and most critically, existing computational methods fail to provide recommendations for synthesis
+conditions, leaving a crucial void in translating theoretical
+designs into tangible materials.17 The experimental performance
+of COFs, including CO2 adsorption, is profoundly impacted by
+synthesis parameters (e.g., solvent type, temperature, time), an
+aspect largely unaccounted for in current models.17,18
+
+To address these pervasive challenges and bridge the critical
+gap between theoretical design and practical realization, this
+study presents a groundbreaking integrated framework for COF
+discovery. We introduce the first machine learning models
+developed purely on experimentally tested CO2 adsorption
+capacities, moving beyond simulation-derived data. Our
+approach uniquely employs Morgan fingerprints to capture
+rich chemical information from COF linkers and integrates
+diverse synthesis conditions (e.g., solvent type, temperature,
+time) as critical inputs for model training.19 More importantly,
+our innovative framework not only screens COFs with desirable
+performance but also recommends potential synthesis conditions for these materials. This novel, data-driven methodology
+provides an unprecedented pathway to accurately predict COF
+performance based on comprehensive chemical characteristics
+and their synthesis conditions, thereby overcoming key
+limitations of existing computational methods and significantly
+enhancing the practical applicability of COFs in CCS.
+Furthermore, the inherent flexibility of this approach positions
+it as a foundational blueprint, readily expandable to a broad
+spectrum of other material design applications beyond CCS.20,21
+
+2. MATERIALS AND METHODS
+
+2.1. Data Set Construction. Our study commenced with a
+rigorous literature review using the Web of Science, employing
+keywords such as “Covalent Organic Framework,” “COFs,” “Covalent
+Triazine Framework,” “CTFs,” “Covalent Organic Polymer,” and
+“COPs,” in combination with terms related to CO2 or Carbon Dioxide.
+This exhaustive search yielded 261 publications, from which we
+extracted 1097 samples comprising 382 unique COFs synthesized
+under diverse conditions, along with their experimentally measured
+CO2 adsorption capacities. To ensure data consistency and model
+interpretability, we excluded samples containing COFs synthesized
+with more than two linkers, as over 95% of the COFs in our initial pool
+were formed from one or two linkers (more detailed discussions and
+examples can be found in Text S1 and Figure S1 of the Supporting
+Information (SI)). Linkers were represented by their SMILES strings,
+and any samples with invalid SMILES were meticulously removed.22
+
+The comprehensive set of features extracted for each sample
+included: linker content (for linker 1 and linker 2; linker 2 content was
+set to 0 for single-linker COFs), synthesis temperature, synthesis time,
+catalyst type and content, and solvent types (solvent 1 and solvent 2)
+along with their respective contents. Crucially, experimental conditions
+such as adsorption temperature and pressure were also incorporated,
+recognizing their significant influence on COF's CO2 adsorption
+capacity. All numerical synthesis parameters underwent standardization
+to ensure consistent scaling across the data set. In instances where
+identical COFs were tested under the same conditions but exhibited
+varying CO2 adsorption capacities, the results were averaged to derive a
+single, representative sample.23 After rigorous outlier detection,
+duplicate removal, and handling of missing values, our final, highfidelity data set comprised 617 samples, representing 240 unique COFs.
+This data set, saved as data set.csv in the SI, encapsulates the linkers
+forming each COF, their synthesis conditions, experimental measurement conditions, and the corresponding experimentally measured CO2
+adsorption capacity. Statistical information for each feature is detailed
+in Figure S2.
+
+Incorporating synthesis conditions inherently introduces noise, as
+different research groups may employ varying experimental protocols.
+
+During data collection, we assumed that all reported values were
+accurate; however, this assumption may not always hold true.
+Nevertheless, as larger data sets are compiled, inaccuracies and noise
+tend to be mitigated through statistical averaging effects. Our primary
+focus is on capturing underlying trends rather than achieving absolute
+precision. For instance, model interpretation revealed that higher
+adsorption temperatures inversely correlate with CO2 uptake, a trend
+that aligns with established physicochemical principles. This consistency validates our approach and demonstrates the model's ability to
+extract meaningful relationships despite potential experimental
+variability. We further confirmed the robustness of including
+experimental conditions through systematic model interpretation
+analysis. The rationale for incorporating experimental conditions
+stems from our observation that identical COFs prepared under
+different synthesis conditions exhibit varying CO2 adsorption performance. While different research groups may utilize different experimental
+facilities and chemical reagents, capturing these performance trends
+provides valuable insights that outweigh the limitations of excluding
+such conditions entirely. This approach enables the model to account
+for synthesis-dependent property variations that would otherwise be
+overlooked.
+
+2.2. COF Representation and Feature Engineering. COFs are
+fundamentally constructed from organic linkers. To capture their
+chemical essence effectively, we represented the linkers using their
+concatenated SMILES strings, separated by a “.”. For instance, a twolinker COF would be represented as “NC1 = NC(N) = CC = C1.O =
+CC1 = CC = C(C = O)C = C1”. For COFs formed from a single linker,
+the second linker's SMILES was conventionally set as “C” (e.g., “NC1 =
+NC(N) = CC = C1.C”). This standardized formatting enabled the
+successful generation of count-based Morgan fingerprints using the
+RDKit package in Python, with a radius of 1 and a length of 1024.24,25
+
+Count-based Morgan fingerprints are a powerful molecular representation technique, encoding structural information into vectors where each
+bit position corresponds to a specific atom group type, and the
+numerical values reflect the frequency of that group within the
+molecule.25 Categorical features, such as catalyst and solvent types,
+were systematically converted into numerical values using robust
+encoding methods like one-hot encoding.26 Recognizing the sensitivity
+of certain machine learning (ML) algorithms to numerical scale, all
+numerical values underwent standardization using techniques such as
+StandardScaler prior to model input.27 Further details on these feature
+engineering processes can be found in Text S2.
+
+C-MF representation for COF linkers cannot fully capture complex
+3D structures and their associated properties, such as pore size
+distribution and surface area. The rationale behind employing C-MF for
+COF linker representation stems from our objective to predict CO2
+adsorption performance directly from raw starting materials (linkers
+and synthesis conditions) without prior synthesis or characterization.
+While we recognize that structural and textural properties are more
+directly correlated with CO2 adsorption performance, models based on
+these properties would require experimental synthesis and characterization of target COFs before predictions could be made. This approach
+contradicts our goal of enabling a priori predictions for virtual COF
+screening without experimental synthesis. From this perspective, using
+C-MF to represent linkers rather than relying on experimentally derived
+properties represents a logical methodological choice that aligns with
+our predictive framework's objectives.
+
+2.3. ML Model Development and Interpretation. To rigorously
+prevent data leakage and ensure the robust generalization of our
+models, we implemented a COF-type-based data splitting strategy,
+rather than a conventional random sample-based split. Given that our
+data set contains multiple samples of the same COFs synthesized under
+varying conditions, a random sample split could inadvertently place
+identical COFs in both training and test sets, leading to an inflated and
+misleading assessment of model performance.28 Consequently, we
+randomly selected 80% of the 240 unique COFs for the training set and
+allocated the remaining 20% to the test set. All corresponding samples
+associated with these selected COFs were then assigned to their
+respective training and test sets, forming the final, rigorously separated
+data sets.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://doi.org/10.1021/acsami.5c11762
+ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+58629
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​42/​58628/​40609408/​am5c11762.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+For our primary ML algorithm, we selected the Gaussian Process
+(GP) model, which is particularly well-suited for small data sets and
+offers a distinct advantage: it provides not only point predictions but
+also quantifiable uncertainties associated with those predictions.28,29
+
+This capability is invaluable for screening purposes, as it allows us to
+discern the reliability of predictions, focusing experimental validation
+efforts on the most confident candidates and thus significantly
+enhancing screening efficiency. Candidate GP kernels explored
+included Matern32, Matern52, RBF, RationalQuadratic, Exponential,
+and Matern12.30 For simplicity and consistency, fixed scaling and
+encoding methods (MinMaxScaler and JamesSteinEncoder) were
+employed for GP model development.31 We applied 5-fold crossvalidation to the training set, meticulously ensuring that each COF
+appeared in only one-fold at a time to maintain data integrity and
+prevent leakage. The length scale of the kernel, kernel variance, and
+noise variance were optimized based on the cross-validation performances. Model performance on the unseen test set was comprehensively
+evaluated using standard metrics: root-mean-square error (RMSE),
+mean absolute error (MAE), and the coefficient of determination (R2).
+Higher R2 values and lower RMSE and MAE values indicate superior
+predictive performance.32
+
+For comparative analysis, we also developed a popular CatBoost
+model (details in Text S2).33 Both the GP and CatBoost models were
+interpreted using SHapley Additive exPlanations (SHAP) to elucidate
+the influence of each feature on the COF's CO2 adsorption capacity,
+providing critical insights into the learned relationships.34
+
+2.4. COF Design and Their Synthesis Condition Recommendations. To effectively screen COFs with desirable CO2 adsorption
+capacity, a two-pronged approach was necessary: first, designing novel
+COF structures, and second, determining their optimal synthesis
+conditions. With both COF structures and their synthesis conditions in
+hand, our developed ML models could then predict their CO2
+adsorption capacities for high-throughput screening.35 For COF
+design, we initially constructed a comprehensive linker database
+comprising 181 linkers, each containing at least one of five key atom
+groups: −CO, −NH2, −CN, −B−OH, and −OH.9,18 COFs can be
+systematically assembled from these linkers based on well-established
+reaction rules: −CO reacts with -NH2 to form imine-based COFs;15
+
+−CN reacts with itself to form triazinyl-based COFs;18 and −B−OH
+reacts with −OH to form boron-based COFs.3 To automate the design
+process, we generated binary Morgan fingerprints (1, 1024) for each
+linker and precisely located the bit positions corresponding to these five
+critical atom groups: 1004 for −CO, 147 for −NH2, 790 for −CN,
+541 for −B−OH, and 578 for −OH.19 Utilizing these specific position
+numbers, we successfully generated 5557 new, hypothetical COFs by
+
+programmatically assembling the linker SMILES strings according to
+the defined reaction rules.
+
+With the designed COFs in hand, the next crucial step was to
+determine their synthesis conditions. Our guiding principle for
+obtaining these conditions was based on structural similarity: the
+more similar the COF structures are, the more similar their synthesis
+conditions should be. Based on this principle, we calculated the
+Tanimoto similarity between each newly designed COF and the COFs
+present in our experimental training data set.36 This yielded a ranking of
+similar training COFs, whose corresponding synthesis conditions
+served as a robust reference for the new COFs. Slight revisions to these
+reference synthesis conditions were then applied based on domainspecific knowledge to optimize the final recipes for the novel COFs.
+
+We fully acknowledge that our current strategy may indeed create an
+inherent bias toward established synthetic pathways and could
+potentially limit the discovery of truly novel synthetic routes. This
+represents a classic exploration-exploitation trade-off in computational
+materials discovery, where leveraging existing knowledge provides
+reliability but may constrain innovation. Our design philosophy
+prioritizes practical utility for the broader COF research community.
+Several considerations guided this choice:
+
+Risk mitigation: For most experimental groups, starting from
+validated precedents significantly reduces synthesis failure rates
+and resource waste.
+
+Foundation building: Known successful conditions provide
+reliable starting points that can be systematically optimized
+rather than explored blindly.
+Current data limitations: The existing COF synthesis
+literature, while growing rapidly, still has relatively sparse
+coverage of the vast chemical space, making similarity-based
+interpolation more reliable than extrapolation to entirely novel
+regimes.
+
+Upon obtaining both the designed COF structures and their
+recommended synthesis conditions, their CO2 adsorption capacity
+could be reliably predicted by our developed ML models. COFs
+exhibiting desirable CO2 adsorption performance were then prioritized
+for experimental synthesis and validation.
+
+2.5. COF Synthesis, Characterization and CO2 Adsorption
+Tests. Recognizing that not all computationally designed COFs can be
+successfully synthesized, further inspection was performed to confirm
+the synthetic feasibility of promising candidates. From the pool of
+designed COFs, we carefully selected two novel COFs and an existing
+COF that had not been tested for CO2 adsorption and derived their
+synthesis conditions using our recommendation approach. These
+
+Figure 1. Overview of workflow employed in this study. (a) Data set construction. (b) ML model development and COF screening. (c) Candidate
+COF design. (d) Synthesis condition (SC) recommendation.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://doi.org/10.1021/acsami.5c11762
+ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+58630
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​42/​58628/​40609408/​am5c11762.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+recommended conditions underwent a final expert review and revision
+to formulate the definitive experimental recipes. Based on these
+optimized recipes, a typical COF synthesis procedure was followed: A
+mixture of 4,4′,4″-((1,3,5-Triazine-2,4,6-triyl)tris(oxy))trianiline (0.06
+mmol, 24.2 mg) and 2,3,5,6-Tetrafluoroterephthalaldehyde (0.08
+mmol, 16.5 mg) was prepared in a o-Dichlorobenzene/n-Butanol/6
+M acetic acid (1.0 mL/1.0 mL/0.6 mL) solvent system within a Pyrex
+tube (10 × 8 mm o.d × i.d.). After 15 min of sonication, the tube was
+flash frozen at 77 K (in a liquid N2 bath). Following three freeze−
+pump−thaw cycles, the system was sealed and heated at 120 °C for 3
+days. The resulting wet sample was washed with methanol until
+colorless, then transferred to a Soxhlet extractor for thorough washing
+with tetrahydrofuran (24 h) and methanol (24 h). The final brown
+powder was dried at 60 °C under vacuum overnight.37 More detailed
+synthesis information for COFs is provided in Text S3.
+
+The synthesized COFs underwent comprehensive characterization.
+Fourier-transform infrared (FT-IR) spectroscopy was recorded on a
+Nicolet iS10 FTIR spectrophotometer, with samples prepared as KBr
+pellets, and data collected from 4000 to 400 cm−1 at a resolution of 4
+cm−1. Powder X-ray diffraction (PXRD) patterns were evaluated using
+a Japan Rigaku D/MAX-γA diffractometer with Cu Kα radiation (40
+kV, 100 mA) at room temperature, scanning from 2.5° to 40° at 5°/min.
+XPS spectra of the specimens were acquired using a Thermo Scientific
+K-Alpha spectrometer equipped with a monochromatic Al Kα X-ray
+source (1486.6 eV), with adventitious carbon (C 1s at 284.8 eV)
+serving as the charge reference. CO2 adsorption capacity measurements
+were performed on a Quantachrome iSorb-HP instrument using highly
+pure CO2 (99.99%). Prior to adsorption tests, COFs were degassed at
+403 K under vacuum for 6 h. Adsorption isotherms were measured at
+298 K and 1 bar. N2 adsorption−desorption isotherms and pore size
+distribution analyses were performed at 77 K using a Micromeritics
+ASAP 2460 analyzer (Micromeritics Instruments, USA), with samples
+degassed at 150 °C for 12 h under vacuum prior to measurement.
+
+The process for building a groundbreaking integration framework for
+COF discovery is shown in Figure 1.
+
+3. RESULTS AND DISCUSSIONS
+3.1. ML Model Performance. As depicted in Figure 2a,
+during the hyperparameter tuning process, the RMSEcv-val
+(cross-validation performance for the validation set) for the GP
+
+model remained remarkably close to that of the CatBoost model.
+However, the RMSEcv-train (cross-validation performance for
+the training set) for the GP model was notably higher than that
+of CatBoost. The smaller disparity between RMSEcv-train and
+RMSEcv-val for the GP model is a clear indicator of its superior
+resistance to overfitting.28 With the optimized hyperparameters
+for both GP and CatBoost, we retrained them on their respective
+training sets and evaluated their performance on the unseen test
+sets (Figure 2b). As anticipated, the GP model demonstrated
+higher generalization ability, yielding an RMSE-test of 17.61
+compared to CatBoost's RMSE-test of 18.25, further substantiating the reduced overfitting of the GP model.
+
+A deeper examination of the correlation plots (Figure 2c,d)
+provides crucial insights into the models' behaviors. The
+CatBoost model, while attempting to fit all data points, including
+sparsely distributed outliers with high CO2 adsorption values
+(e.g., >120 cm3/g), likely incorporated excessive noise
+information.38 In contrast, the GP model judiciously focused
+on the majority of data points, which contained richer
+information. For sparsely distributed samples, the GP model
+exhibited greater uncertainties and did not attempt to fit them
+perfectly, recognizing their less common nature. This strategic
+approach explains the GP model's superior generalization and
+reduced overfitting.39
+
+Beyond point predictions, this inherent feature allowed us to
+precisely define the applicability domain (AD) of the GP model.
+We established a threshold value based on the maximum
+standard deviation observed from predictions on the training
+samples. Any prediction whose standard deviation exceeded this
+threshold was deemed unreliable and excluded. This operation is
+paramount for effective screening, as it enables the systematic
+exclusion of false signals and unreliable predictions. By applying
+this rigorous criterion, we observed that several test samples
+deviating significantly from the perfect correlation line were
+effectively excluded (Figure 2d), leading to a further reduction in
+the RMSEtest to 15.14 (Figure 2b). Overall, the GP model's
+
+Figure 2. Performance of the CatBoost model and GP model for (a) cross validation and (b) the training and test sets. Correlation plots of the
+experimental values versus the predicted values for (c) the Catboost model and (d) the GP model.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://doi.org/10.1021/acsami.5c11762
+ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+58631
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​42/​58628/​40609408/​am5c11762.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+demonstrated resistance to overfitting, higher generalization
+
+ability, and its embedded applicability domain determination
+
+approach make it a robust and reliable tool for generating
+
+trustworthy predictions in materials discovery.
+
+Figure 3. (a) The importance ratio of COF type, synthesis conditions and measure conditions obtained from CatBoost and GP model. The SHAP
+summary plots for synthesis conditions and atom groups for (b,d,f) the Catboost model and (c,e,g) the GP model. fp_# represents the position in a
+fingerprint, that is, a specific atom group.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://doi.org/10.1021/acsami.5c11762
+ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+58632
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​42/​58628/​40609408/​am5c11762.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+3.2. Model Interpretation. To gain deeper insights into the
+learned knowledge of both models, we employed SHAP for
+model interpretation, enabling us to compare their feature
+importance and relationships. The importance ratio of the COF
+type was notably higher in the GP model (52.2%) compared to
+the CatBoost model (46.6%) (Figure 3a). Theoretically, once a
+COF type is fixed, its intrinsic CO2 adsorption capacity should
+be predominantly determined by its inherent structure. Thus,
+the GP model's higher emphasis on COF type aligns more
+closely with fundamental chemical principles. However, the
+physicochemical properties of COFs, including crystallinity, are
+also significantly influenced by synthesis conditions.16 For the
+GP model, synthesis conditions accounted for 24.7%
+importance, while for the CatBoost model, this value was higher
+at 29.1% (Figure 3a). The more pronounced inclusion of
+synthesis conditions in the CatBoost model may introduce more
+noise, as variations in chemicals, operations, and facilities across
+different laboratories can lead to inconsistencies. The CatBoost
+model's tendency to fit this type of noise more aggressively likely
+contributes to its higher importance ratio for synthesis
+conditions and, consequently, its reduced generalization ability
+compared to the GP model (Figure 3a). Both models
+demonstrated a similar importance ratio for the measurement
+conditions (24.3% for CatBoost vs 24.7% for GP) (Figure 3a).
+
+Given the complexities of comparing categorical synthesis
+conditions due to different encoding methods, we focused our
+
+investigation on the effects of numeric synthesis conditions on
+CO2 adsorption for both models. Generally, these numeric
+synthesis conditions exhibited similar effects on the target
+variable across both models. For instance, higher synthesis
+temperature and higher content of component 2 were
+consistently beneficial for CO2 adsorption (Figure 3b,c).
+However, the effects of synthesis conditions on CO2 adsorption
+derived from the GP model appeared to be significantly more
+“pure” and less convoluted than those from the CatBoost model.
+For example, the presence of mixed colors in the SHAP plots for
+features like synthesis temperature, content1, and content 2 in
+the CatBoost model indicates a nonmonotonic and more
+complex relationship learned by this model. This observation is
+consistent with our earlier conclusion that the CatBoost model
+may overfit noisy information, leading to higher model
+complexity and reduced generalization.
+
+Similar findings were observed concerning the effect of COF
+atom groups on CO2 adsorption capacity, where the GP model
+again presented a more “pure” and interpretable relationship
+compared to the CatBoost model (Figure 3d,e). Interestingly,
+the top-10 important atom groups differed between the two
+models (Figure 3f,g). Both models shared only one common
+feature, feature_726, which is associated with the benzene
+ringa ubiquitous and fundamental component of COFs. The
+consistency between the models also extended to the presence of
+atomic groups characteristic of the two primary COF types
+
+Figure 4. (a−c) SEM images, (d−f) experimental (blue dot) and simulated (red line) PXRD patterns with Bragg positions (ticks), and (g−i) XPS N 1s
+spectra of TPT-TFTA, TPT-DMTP and Pybpy.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://doi.org/10.1021/acsami.5c11762
+ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+58633
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​42/​58628/​40609408/​am5c11762.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(imine and triazine), such as −CO, −NH2, and −CN
+(features_650, 147, 888, 1004, 240, 790, 112, and 360).9,18
+
+However, the models diverged significantly in their identification of other critical atomic groups.
+
+In the CatBoost model, three fluorine-containing functional
+groups (features_904, 699, and 421) were identified as
+important. Thermally induced polymerization approaches
+facilitate the incorporation of fluorinated building blocks into
+CTFs, yielding fluorinated CTFs with high specific surface areas
+and well-defined ultramicroporous architectures. These materials exhibit BET surface areas of up to 2000 m2/g and a narrow
+pore size distribution centered below 0.7 nm, which closely
+corresponds to the kinetic diameter of CO2 molecules (∼0.33
+nm). This dimensional matching promotes selective CO2 uptake
+via molecular sieving and spatial confinement effects.
+Furthermore, the highly electronegative fluorine atoms generate
+strongly polarized C−F bonds within the framework, creating
+intense localized electrostatic fields. These fields promote
+dipole−quadrupole electrostatic interactions with the quadrupolar CO2 molecules, significantly enhancing the adsorption
+affinity, as reflected in elevated isosteric heats of adsorption. The
+synergistic interplay between ultramicroporous confinement
+and electrostatic contributions significantly enhances the CO2
+capture performance of fluorinated CTFs.40,41 These findings
+align with the earlier observation that CatBoost exhibited a
+stronger tendency to fit samples with CO2 adsorption capacities
+exceeding 120 cm3/g (Figure 2c). In contrast, the GP model
+identified hydroxyl groups (feature_583) and various nitrogencontaining heterocycles, including imidazole, pyrrole, and
+pyridine (features_431, 240, and 73), as critical atomic groups.
+These groups are more associated with COFs exhibiting CO2
+adsorption capacities below 120 cm3/g, where the GP model
+demonstrated superior performance. Hydroxyl groups enhance
+CO2 affinity through hydrogen-bonding capabilities, while
+nitrogen-containing heterocycles, with their higher electronegativity and lone pairs of electrons, increase COF polarity,
+
+thereby improving CO2 adsorption capacity.42,43 For example, a
+novel COF synthesized by condensing the triamine 9-(4aminophenyl)-carbazole-3, 6-diamine with triformyl linkers
+demonstrates a CO2 adsorption capacity of approximately 68
+cm3/g at 298 K and 1 bar (feature_73).44 These distinctions in
+feature importance highlight the unique contributions of
+different atomic groups to each model's predictions and their
+respective strengths in capturing specific aspects of the COF-
+CO2 interaction landscape.
+
+3.3. The Experimental Validation for COF Design,
+Synthesis Condition Recommendation and ML Model.
+Leveraging our innovative COF design approach, a substantial
+library of 5557 novel COFs was computationally generated from
+183 distinct linkers. Crucially, our framework then provided
+potential synthesis conditions for these newly designed COFs,
+enabling us to apply our robust GP model to predict their CO2
+adsorption capacities. Among this large pool, the model could
+reliably predict the CO2 adsorption capacity for 3597 COFs
+(detailed in new_COFs.xlsx in the SI), indicating that these
+candidates fell within the AD of our GP model.
+
+The morphologies of TPT-TFTA and TPT-DMTP were
+characterized by SEM, revealing distinct structural features
+(Figure 4a−c). TPT-TFTA exhibits a typical sponge-like/
+network morphology, while TPT-DMTP consists of spherical
+particles (diameter: 0.5−1.0 μm) interwoven with sheet-like
+structures, forming a complex three-dimensional porous network. In contrast, Pybpy displays a well-defined thin-film layered
+structure with sharp edges, uniform thickness, and densely
+packed arrangements, resulting in a smooth and homogeneous
+surface morphology. These structural differences highlight the
+tunable porosity and morphological diversity achievable in COF
+materials.
+
+As revealed in Figure 4d−f, the simulated PXRD patterns
+based on the AA stacking model successfully reproduce the
+experimentally observed profiles. Excellent agreement is
+observed between the experimental data points and the refined
+
+Figure 5. (a−c) N2 adsorption curve at 77 K (inset pore-size distribution profile) and (d) the Fourier-transform infrared (FTIR) spectra of TPT-
+TFTA, TPT-DMTP, and PyBpy-COF. (e) CO2 adsorption and desorption isotherms for TPT-TFTA, TPT-DMTP, and PyBpy-COF at 298 K and 1
+bar. (f) Comparison of model-predicted and experimentally determined CO2 adsorption capacities.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://doi.org/10.1021/acsami.5c11762
+ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+58634
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​42/​58628/​40609408/​am5c11762.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+calculated curves. The difference plots exhibit minimal intensity
+and random fluctuations, while the calculated Bragg peak
+positions accurately correspond to the experimental diffraction
+maxima. The exceptionally low reliability factors (TPT-TFTA
+(Figure 4d): Rp = 4.69%, Rwp = 3.12%; TPT-DMTP (Figure 4e):
+Rp = 7.95%, Rwp = 4.02%; Pybpy (Figure 4f): Rp = 9.70%, Rwp =
+4.11%) strongly indicate highly ordered crystalline structures for
+all three COFs and attest to the reliability of the structural
+refinements. Each COF exhibits an intense characteristic
+diffraction peak in the low-angle region (TPT-TFTA: 2.83°;
+TPT-DMTP: 2.81°; Pybpy: 3.34°), which is assigned to the
+(110) crystallographic plane.45−47 The crystal structures of these
+COFs were determined through a combination of experimental
+powder X-ray diffraction (PXRD) and theoretical structural
+simulations performed using Materials Studio software (version
+7.0). Detailed unit cell parameters are provided in Table S1.
+Based on X-ray photoelectron spectroscopy (XPS) analysis
+performed to elucidate the chemical bonding states of the three
+covalent organic frameworks (COFs), the survey spectra
+(Figure S3) confirmed the presence of C, N, and O elements
+in all three materials, with additional F detected in TPT-TFTA
+(Figure S4c). The high-resolution N 1s spectra (Figure 4g,h)
+revealed distinct nitrogen environments: for TPT-TFTA and
+TPT-DMTP, characteristic peaks corresponding to sp2hybridized nitrogen in the imine linkage (N−CN) and
+protonated imine species (NC) were observed. In contrast,
+the predominant nitrogen signal in Pybpy was exclusively
+attributed to pyridinic nitrogen (N−CN).48 Collectively, the
+N 1s spectra provide definitive evidence that the imine linkage
+(pyridinic nitrogen) serves as the primary connecting motif in all
+three COFs. The deconvoluted O 1s spectra of TPT-TFTA and
+TPT-DMTP exhibited a dominant peak centered at approximately 532.5 eV, which is assigned to oxygen atoms in carbon−
+oxygen bonds (C−O) within the framework structures (Figure
+S4).49 Furthermore, the characteristic peak at 1620 cm−1 in the
+FT-IR patterns further confirmed the successful formation of the
+critical −CN−bond (Figure 5d).50
+
+These comprehensive characterization results unequivocally
+demonstrate that the three selected COFs successfully crystallized under the recommended synthetic conditions, validating
+the practical applicability of our synthesis recommendation
+system.
+
+Based on N2 adsorption−desorption isotherm analysis, all
+three COFs exhibit typical Type IV isotherms accompanied by
+hysteresis loops, confirming the presence of mesoporous
+structures, while significant differences exist in their pore
+architectures and specific surface areas (Figure 5a−c).51 The
+Brunauer−Emmett−Teller (BET) specific surface areas of
+TPT-TFTA, TPT-DMTP, and Pybpy are 1163.73, 682.63,
+and 2332.53 m2 g−1, respectively. Concurrently, their primary
+pore diameters measure 3.92, 3.41, and 2.05 nm. These
+structural divergences suggest substantial variations in their
+CO2 adsorption capabilities. Correspondingly, TPT-DMTP
+exhibits the lowest CO2 uptake of 28.55 cm3 g−1, which is 7.18
+cm3 g−1 lower than that of Pybpy (35.73 cm3 g−1). Among the
+synthesized COFs, TPT-TFTA demonstrated the highest CO2
+adsorption capacity, reaching 42.49 cm3 g−1. This performance
+is attributed to its high specific surface area, which facilitates
+increased gas uptake, and the presence of electronegative
+fluorine atoms. These fluorine atoms induce strong dipole−
+quadrupole interactions with CO2 molecules, significantly
+enhancing adsorption affinity and capacity (Figure 5e).41
+
+Remarkably, our GP model predicted these values as 38.55,
+
+31.82, and 30.16 cm3/g, respectively (Figure 5f). The close
+agreement between the model-predicted and experimentally
+determined values provides robust validation for the accuracy
+and reliability of our GP model in predicting CO2 adsorption
+capacities for novel COFs under specific synthesis conditions. In
+summary, the integrated framework developed in this study not
+only accurately predicts the synthetic conditions for new COFs
+but also provides reliable predictions for their CO2 adsorption
+capacities, representing a significant leap forward in the rational
+design and experimental realization of high-performance
+materials.
+
+4. CONCLUSIONS
+The methodology presented in this study holds profound
+environmental implications, offering a transformative approach
+to addressing critical challenges in climate change mitigation and
+sustainable materials development. By accurately identifying
+COFs with tailored CO2 adsorption capacities and recommending optimal synthesis conditions, our proposed method
+fundamentally shifts the paradigm from laborious, resourceintensive, and time-consuming traditional trial-and-error experimental methods. This acceleration in the discovery of
+advanced materials directly translates to a more rapid deployment of highly efficient CCS technologies, enabling significant
+reductions in CO2 emissions from major industrial processes,
+power plants, and other anthropogenic sources.1
+
+Several limitations should be acknowledged in this study. The
+data set size is limited (617 samples), restricting comprehensive
+coverage of COF chemical diversity, which motivated the use of
+a Gaussian process model for its strength in small-sample
+learning and uncertainty quantification. Significant structural
+imbalance exists in the datafor example, 149 imine-linked
+COFs are included compared to only 3 boronate ester-linked
+COFslikely reducing predictive reliability for underrepresented categories. Furthermore, COFs with more than two
+linkers were excluded due to insufficient data, limiting the
+model's ability to predict complex multilinker systems. The
+framework can be extended to incorporate these structures as
+more data become available. To overcome data limitations, we
+will expand the COF database through four strategies:
+integrating newly published literature, incorporating in-house
+synthesized COF results, establishing a collaborative highthroughput platform for efficient data generation, and collecting
+unpublished data to improve diversity and coverage. This
+integrated approach will develop a comprehensive, high-quality
+database for COF research, enabling more accurate predictions
+across diverse structural categories. A key innovation of this
+study is the seamless integration of synthesis conditions into the
+machine learning framework. This crucial step bridges the longstanding gap between theoretical material design and practical
+implementation, ensuring that the identified high-performing
+COFs are not only theoretically promising but also practically
+feasible to produce. This holistic approach addresses a critical
+bottleneck in materials science, moving beyond mere computational prediction to provide actionable, experimentally validated
+synthesis recommendations.
+
+While the primary focus of this study is on CO2 capture, the
+developed methodology is inherently flexible and highly
+adaptable to a much broader spectrum of environmental
+applications. For instance, this robust framework can be readily
+extended to design COFs for diverse environmental challenges,
+including advanced air purification, efficient water treatment,
+and the selective removal of hazardous gases.52,53 The versatility
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://doi.org/10.1021/acsami.5c11762
+ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+58635
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​42/​58628/​40609408/​am5c11762.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+of our machine learning framework positions it as an invaluable
+tool for creating tailored, high-performance solutions to a wide
+array of pressing environmental issues, paving the way for a new
+era of sustainable materials innovation.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acsami.5c11762.
+
+Standardized numerical reaction conditions, acquisition
+of the SMILES of building blocks and repeating units, and
+the generation details of B-MF and C-MF; candidate
+encoding and scaling methods, and algorithms, along with
+detailed discussions on COF classifications, synthetic
+methodologies, and structural characterization results
+(PDF)
+Data set comprising Unit SMILES (XLSX)
+Data set of new COFs (XLSX)
+■AUTHOR INFORMATION
+
+Corresponding Authors
+
+Haitao Lv −Key Laboratory of Water Pollution Treatment and
+
+Resource Reuse of Hainan Province, School of Chemistry and
+Chemical Engineering, Hainan Normal University, Haikou
+571158, China; Email: 920345@hainnu.edu.cn
+Shifa Zhong −Department of Environmental Science, Institute
+
+of Eco-Chongming, School of Ecological and Environmental
+Sciences, East China Normal University, Shanghai 200241,
+China;
+orcid.org/0000-0002-5822-0837;
+Email: sfzhong@des.ecnu.edu.cn
+
+Authors
+
+Jian Guan −Department of Environmental Science, Institute of
+
+Eco-Chongming, School of Ecological and Environmental
+Sciences, East China Normal University, Shanghai 200241,
+China
+Zhenhua Dai −Department of Environmental Science, Institute
+
+of Eco-Chongming, School of Ecological and Environmental
+Sciences, East China Normal University, Shanghai 200241,
+China
+Hang Zhou −Physics Department & Shanghai Key Laboratory
+
+of Magnetic Resonance, School of Physics and Electronic
+Science, East China Normal University, Shanghai 200062,
+China
+Zejiang Huang −Physics Department & Shanghai Key
+
+Laboratory of Magnetic Resonance, School of Physics and
+Electronic Science, East China Normal University, Shanghai
+200062, China
+Xuelu Wang −Physics Department & Shanghai Key
+
+Laboratory of Magnetic Resonance, School of Physics and
+Electronic Science, East China Normal University, Shanghai
+200062, China;
+orcid.org/0000-0001-5096-5159
+Wenlong Zhang −Geogia Tech Shenzhen Institute, Tianjin
+
+University, Shenzhen 518055, China
+Xiaohong Guan −Department of Environmental Science,
+
+Institute of Eco-Chongming, School of Ecological and
+Environmental Sciences, East China Normal University,
+Shanghai 200241, China;
+orcid.org/0000-0001-5296-
+423X
+Mengshuai Liu −State Key Laboratory Base of Eco-Chemical
+
+Engineering, College of Chemical Engineering, Qingdao
+
+University of Science and Technology, Qingdao 266042, PR
+China
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acsami.5c11762
+
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+
+This work was supported by the National Natural Science
+Foundation of China (Grant No. 22306065). The authors
+would like to thank Qinchao Zheng from Ceshihui (www.
+ceshihui.cn) for tests of FT-IR and refinement of PXRD data.
+■REFERENCES
+
+(1) Li, H.; Dilipkumar, A.; Abubakar, S.; Zhao, D. Covalent organic
+frameworks for CO2 capture: from laboratory curiosity to industry
+implementation. Chem. Soc. Rev. 2023, 52 (18), 6294−6329.
+
+(2) Huck, J. M.; Lin, L.-C.; Berger, A. H.; Shahrak, M. N.; Martin, R.
+L.; Bhown, A. S.; Haranczyk, M.; Reuter, K.; Smit, B. Evaluating
+different classes of porous materials for carbon capture. Energy Environ.
+Sci. 2014, 7 (12), 4132−4146.
+
+(3) Zeng, Y.; Zou, R.; Zhao, Y. Covalent Organic Frameworks for CO2
+Capture. Adv. Mater. 2016, 28 (15), 2855−2873.
+
+(4) Zou, L.; Sun, Y.; Che, S.; Yang, X.; Wang, X.; Bosch, M.; Wang, Q.;
+Li, H.; Smith, M.; Yuan, S.; Perry, Z.; Zhou, H. Porous Organic
+Polymers for Post-Combustion Carbon Capture. Adv. Mater. 2017, 29
+(37), No. 1700229.
+
+(5) Zhang, Z.; Dai, Y.; Zhang, S.; Chen, L.; Gu, J.; Wang, Y.; Sun, W.
+Porous framework materials for CO2 capture. J. Energy Chem. 2025,
+101, 278−297.
+(6) Sun, T.; Wang, Z.; Wang, Y.; Xu, Q.; Wang, K.; Jiang, J. Porphyrin-
+Based Covalent Organic Frameworks for CO2 Photo/Electro-
+Reduction. Angew. Chem., Int. Ed. 2025, 64 (11), No. e202422814.
+
+(7) Cui, H.; Yang, F.; Liu, C.; Zhu, H.; Liu, M.; Guo, R. Recent
+Progress of Covalent Organic Frameworks-Based Materials Used for
+CO2 Electrocatalytic Reduction: A Review. Small 2025, 21 (18),
+No. 2502867.
+
+(8) Huang, N.; Zhai, L.; Coupry, D. E.; Addicoat, M. A.; Okushita, K.;
+Nishimura, K.; Heine, T.; Jiang, D. Multiple-component covalent
+organic frameworks. Nat. Commun. 2016, 7 (1), 12325.
+
+(9) Lohse, M. S.; Bein, T. Covalent Organic Frameworks: Structures,
+Synthesis, and Applications. Adv. Funct. Mater. 2018, 28 (33),
+No. 1705553.
+
+(10) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, Crystalline, Covalent Organic Frameworks.
+Science 2005, 310 (5751), 1166−1170.
+
+(11) Tang, H.; Jiang, J. Active learning boosted computational
+discovery of covalent−organic frameworks for ultrahigh CH4 storage.
+AIChE J. 2022, 68 (11), No. e17856.
+
+(12) Han, X.; Zhang, W.; Chen, Z.; Liu, Y.; Cui, Y. The future of
+metal−organic frameworks and covalent organic frameworks: rational
+synthesis and customized applications. Mater. Horiz. 2023, 10 (12),
+5337−5342.
+(13) Cao, X.; Zhang, Z.; He, Y.; Xue, W.; Huang, H.; Zhong, C.
+Machine-Learning-Aided Computational Study of Covalent Organic
+Frameworks for Reversed C2H6/C2H4 Separation. Ind. Eng. Chem. Res.
+2022, 61 (30), 11116−11123.
+(14) Mourino, B.; Jablonka, K. M.; Ortega-Guerrero, A.; Smit, B. In
+Search of Covalent Organic Framework Photocatalysts: A DFT-Based
+Screening Approach. Adv. Funct. Mater. 2023, 33 (32), No. 2301594.
+
+(15) Chen, C.; Cao, L.; Liu, Y.; Li, Z.; Li, Z.-H.; Zhou, G.; Zhang, D.;
+Huang, X.; Wang, Y.; Li, G.; Liu, L.; Yuan, Y.-Y.; Zhang, Y.; Wang, Q.;
+Chen, Y.; Shi, Z.; Fang, Q.; Huang, Z.; Lai, Z.; Han, Y. Investigating a
+Seemingly Simple Imine-Linked Covalent Organic Framework
+Structure. J. Am. Chem. Soc. 2024, 146 (51), 35504−35512.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://doi.org/10.1021/acsami.5c11762
+ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+58636
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​42/​58628/​40609408/​am5c11762.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(16) Huang, X.; Sun, C.; Feng, X. Crystallinity and stability of covalent
+organic frameworks. Sci. China Chem. 2020, 63 (10), 1367−1390.
+
+(17) Wang, H.; Li, Y.; Xuan, X.; Wang, K.; Yao, Y.-f.; Pan, L. Machine
+Learning Accelerated Discovery of Covalent Organic Frameworks for
+Environmental and Energy Applications. Environ. Sci. Technol. 2025, 59
+(13), 6361−6378.
+
+(18) Geng, K.; He, T.; Liu, R.; Dalapati, S.; Tan, K. T.; Li, Z.; Tao, S.;
+Gong, Y.; Jiang, Q.; Jiang, D. Covalent Organic Frameworks: Design,
+Synthesis, and Functions. Chem. Rev. 2020, 120 (16), 8814−8933.
+
+(19) Gao, H.; Zhong, S.; Zhang, W.; Igou, T.; Berger, E.; Reid, E.;
+Zhao, Y.; Lambeth, D.; Gan, L.; Afolabi, M. A.; Tong, Z.; Lan, G.; Chen,
+Y. Revolutionizing Membrane Design Using Machine Learning-
+Bayesian Optimization. Environ. Sci. Technol. 2022, 56 (4), 2572−2581.
+
+(20) Yin, H.; Xu, M.; Luo, Z.; Bi, X.; Li, J.; Zhang, S.; Wang, X.
+Machine learning for membrane design and discovery. Green Energy
+Environ. 2024, 9 (1), 54−70.
+
+(21) Yuan, S.; Feng, L.; Wang, K.; Pang, J.; Bosch, M.; Lollar, C.; Sun,
+Y.; Qin, J.; Yang, X.; Zhang, P.; Wang, Q.; Zou, L.; Zhang, Y.; Zhang, L.;
+Fang, Y.; Li, J.; Zhou, H. Stable Metal-Organic Frameworks: Stable
+Metal-Organic Frameworks: Design, Synthesis, and Applications. Adv.
+Mater. 2018, 30 (37), 1870277.
+
+(22) Yang, S.; Zhu, W.; Zhu, L.; Ma, X.; Yan, T.; Gu, N.; Lan, Y.;
+Huang, Y.; Yuan, M.; Tong, M. Multi-Scale Computer-Aided Design of
+Covalent Organic Frameworks for CO2 Capture in Wet Flue Gas. ACS
+Appl. Mater. Interfaces 2022, 14 (50), 56353−56362.
+
+(23) Pinheiro, J. M. H.; de Oliveira, S. V. B.; Silva, T. H. S.; Saraiva, P.
+A. R.; de Souza, E. F.; Godoy, R. V.; Ambrosio, L. A.; Becker, M. The
+Impact of Feature Scaling In Machine Learning: Effects on Regression
+and Classification Tasks. arXiv 2025. .
+
+(24) Bento, A. P.; Hersey, A.; Félix, E.; Landrum, G.; Gaulton, A.;
+Atkinson, F.; Bellis, L. J.; De Veij, M.; Leach, A. R. An open source
+chemical structure curation pipeline using RDKit. J. Cheminform. 2020,
+12 (1), 51.
+(25) Zhong, S.; Guan, X. Count-Based Morgan Fingerprint: A More
+Efficient and Interpretable Molecular Representation in Developing
+Machine Learning-Based Predictive Regression Models for Water
+Contaminants' Activities and Properties. Environ. Sci. Technol. 2023, 57
+(46), 18193−18202.
+
+(26) Liu, T.; Fan, D.; Chen, Y.; Dai, Y.; Jiao, Y.; Cui, P.; Wang, Y.; Zhu,
+Z. Prediction of CO2 solubility in ionic liquids via convolutional
+autoencoder based on molecular structure encoding. AIChE J. 2023, 69
+(10), No. e18182.
+
+(27) Ghazwani, M.; Hani, U. Data driven analysis of tablet design via
+machine learning for evaluation of impact of formulations properties on
+the disintegration time. Ain Shams Eng. J. 2025, 16 (9), No. 103512.
+
+(28) Roth, B.; Luz de Araujo, P. H.; Xia, Y.; Kaltenbrunner, S.; Korab,
+C. Specification overfitting in artificial intelligence. Artif. Intell. Rev.
+2024, 58 (2), 35.
+(29) Okadome, Y.; Aizono, T. Adversarial data-selection based workhours estimation method on a small dataset in a logistics center.
+Comput. Ind. Eng. 2022, 164, No. 107872.
+
+(30) Dao, D. V.; Adeli, H.; Ly, H.-B.; Le, L. M.; Le, V. M.; Le, T.-T.;
+Pham, B. T. A Sensitivity and Robustness Analysis of GPR and ANN for
+High-Performance Concrete Compressive Strength Prediction Using a
+Monte Carlo Simulation. Sustainability 2020, 12, 830.
+
+(31) Yan, P.; Wang, J.; Wang, W.; Li, G.; Zhao, Y.; Wen, Z.
+Transformer fault diagnosis based on DBO-BiLSTM algorithm and LIF
+technology. Meas. Sci. Technol. 2024, 35 (11), 115202.
+
+(32) Nurhuda, M.; Hafidh, Y.; Dogan, C.; Packwood, D.; Perry, C. C.;
+Addicoat, M. A. Machine learning of isomerization in porous molecular
+frameworks: exploring functional group pair distance distributions.
+Inorg. Chem. Front. 2023, 10 (18), 5379−5390.
+
+(33) Hancock, J. T.; Khoshgoftaar, T. M. CatBoost for big data: an
+interdisciplinary review. J. Big Data 2020, 7 (1), 94.
+
+(34) Lundberg, S. M.; Lee, S.-I. A unified approach to interpreting model
+predictions. In Proceedings of the 31st International Conference on
+Neural Information Processing Systems, Curran Associates Inc.: Long
+Beach, California, USA, 2017; pp 4768−4777.
+
+(35) De Vos, J. S.; Ravichandran, S.; Borgmans, S.; Vanduyfhuys, L.;
+Van Der Voort, P.; Rogge, S. M. J.; Van Speybroeck, V. High-
+Throughput Screening of Covalent Organic Frameworks for Carbon
+Capture Using Machine Learning. Chem. Mater. 2024, 36 (9), 4315−
+4330.
+(36) Bajusz, D.; Rácz, A.; Héberger, K. Why is Tanimoto index an
+appropriate choice for fingerprint-based similarity calculations? J.
+Cheminform. 2015, 7 (1), 20.
+
+(37) Li, J.; Chen, G.; Chen, C.; Lou, Y.; Xing, Z.; Zhang, T.; Gong, C.;
+Peng, Y. Modulated synthesis of stoichiometric and sub-stoichiometric
+two-dimensional covalent organic frameworks for enhanced ethylene
+purification. Chin. Chem. Lett. 2025, 36 (1), No. 109760.
+
+(38) Malinin, A.; Prokhorenkova, L.; Ustimenko, A. Uncertainty in
+Gradient Boosting via Ensembles. arXiv preprint 2021, ar-
+Xiv:2006.10562v4. .
+
+(39) Hernandez, A. F.; Grover, M. A. Error estimation properties of
+Gaussian process models in stochastic simulations. Eur. J. Oper. Res.
+2013, 228 (1), 131−140.
+(40) Wang, Y.; Chen, J.; Wang, G.; Li, Y.; Wen, Z. Perfluorinated
+Covalent Triazine Framework Derived Hybrids for the Highly Selective
+Electroconversion of Carbon Dioxide into Methane. Angew. Chem., Int.
+Ed. 2018, 57 (40), 13120−13124.
+
+(41) Yang, Z.; Wang, S.; Zhang, Z.; Guo, W.; Jie, K.; Hashim, M. I.;
+Miljanić, O. Š.; Jiang, D.-e.; Popovs, I.; Dai, S. Influence of fluorination
+on CO2 adsorption in materials derived from fluorinated covalent
+triazine framework precursors. J. Mater. Chem. A 2019, 7 (29), 17277−
+17282.
+(42) Yang, Y.; Li, Q.; Liu, P.; Xu, Q.; Zeng, Q.; Chen, Y.; Yang, Y.;
+Yang, H.; Yu, F.; Wang, Y.; Chen, Y.; Lan, Y. Subtle Tuning of Catalytic
+Well Effect in Phthalocyanine Covalent Organic Frameworks for
+Selective CO2 Electroreduction into C2H4. Adv. Mater. 2025, 37 (4),
+No. 2415799.
+
+(43) Huang, N.; Krishna, R.; Jiang, D. Tailor-Made Pore Surface
+Engineering in Covalent Organic Frameworks: Systematic Functionalization for Performance Screening. J. Am. Chem. Soc. 2015, 137 (22),
+7079−7082.
+(44) El-Mahdy, A. F. M.; Young, C.; Kim, J.; You, J.; Yamauchi, Y.;
+Kuo, S.-W. Hollow Microspherical and Microtubular [3 + 3]
+Carbazole-Based Covalent Organic Frameworks and Their Gas and
+Energy Storage Applications. ACS Appl. Mater. Interfaces 2019, 11 (9),
+9343−9354.
+(45) Singh, G.; Duhan, N.; Dhilip Kumar, T. J.; Nagaraja, C. M.
+Pyrene-Based Nanoporous Covalent Organic Framework for Carboxylation of C-H Bonds with CO2 and Value-Added 2-Oxazolidinones
+Synthesis under Ambient Conditions. ACS Appl. Mater. Interfaces 2024,
+16 (5), 5857−5868.
+(46) Gong, L.; Chen, B.; Gao, Y.; Yu, B.; Wang, Y.; Han, B.; Lin, C.;
+Bian, Y.; Qi, D.; Jiang, J. Covalent organic frameworks based on
+tetraphenyl-p-phenylenediamine and metalloporphyrin for electrochemical conversion of CO2 to CO. Inorg. Chem. Front. 2022, 9 (13),
+3217−3223.
+(47) Chang, S.; Xie, W.; Yao, C.; Xu, G.; Zhang, S.; Xu, Y.; Ding, X.
+Construction of 2D porphyrin-based covalent organic framework as
+adsorbent for organic dyes removal and carbon dioxide adsorption. J.
+Solid State Chem. 2021, 304, No. 122577.
+
+(48) Guo, S.; Xiao, Y.; Jiang, B. Encapsulation of Pd Nanoparticles in
+Covalent Triazine Frameworks for Enhanced Photocatalytic CO2
+Conversion. ACS Sustain. Chem. Eng. 2021, 9 (37), 12646−12654.
+
+(49) Wang, Z.; Huang, Y.; Li, H.; Li, X.-M. Imine-linked covalent
+organic frameworks with stable and microporous structure for effective
+carbon dioxide and iodine uptake. Microporous Mesoporous Mater.
+2023, 349, No. 112419.
+(50) Zhou, Z.-B.; Han, X.-H.; Qi, Q.-Y.; Gan, S.-X.; Ma, D.-L.; Zhao,
+X. A Facile, Efficient, and General Synthetic Method to Amide-Linked
+Covalent Organic Frameworks. J. Am. Chem. Soc. 2022, 144 (3), 1138−
+1143.
+(51) Yin, M.; Wang, L.; Tang, S. Amino-Functionalized Ionic-Liquid-
+Grafted Covalent Organic Frameworks for High-Efficiency CO2
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://doi.org/10.1021/acsami.5c11762
+ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+58637
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​42/​58628/​40609408/​am5c11762.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Capture and Conversion. ACS Appl. Mater. Interfaces 2022, 14 (50),
+55674−55685.
+(52) Huang, Y.; Hao, X.; Ma, S.; Wang, R.; Wang, Y. Covalent organic
+framework-based porous materials for harmful gas purification.
+Chemosphere 2022, 291, No. 132795.
+
+(53) Xia, Z.; Zhao, Y.; Darling, S. B. Covalent Organic Frameworks for
+Water Treatment. Adv. Mater. Interfaces 2021, 8 (1), No. 2001507.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://doi.org/10.1021/acsami.5c11762
+ACS Appl. Mater. Interfaces 2025, 17, 58628−58638
+58638
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​42/​58628/​40609408/​am5c11762.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

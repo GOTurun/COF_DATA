@@ -1,0 +1,1883 @@
+MlCOFSyn: A Machine Learning Framework To Facilitate the
+Synthesis of 2D Covalent Organic Frameworks
+
+Yue Shi, Jiaxin Tian, and Haoyuan Li*
+
+Cite This: J. Chem. Inf. Model. 2025, 65, 6027−6037
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Two-dimensional covalent organic frameworks (2D COFs)
+have been historically synthesized empirically, often resulting in
+uncontrolled crystallization and inferior crystal sizes, which limit their
+performance in various applications. Recently, crystallization models
+tailored for 2D COFs have been developed that demonstrate great
+potential in facilitating their rational synthesis. Nevertheless, effective
+strategies to leverage these models for 2D COF synthesis remain
+underdeveloped, and the specialized expertise required, combined with the
+high computational costs of exploring the vast chemical space, poses
+additional barriers to their practical application. In this work, we present a
+machine learning framework, named MlCOFSyn, that is designed to assist
+in the synthesis of 2D COFs. This framework explores the application of
+2D COF crystallization models by implementing three pivotal
+functionalities: predicting crystal sizes based on the input monomer
+addition sequence, reverse-engineering monomer addition sequences to achieve desired crystal sizes, and optimizing monomer
+addition sequences to produce larger crystals. These functionalities are critical for the controlled synthesis of 2D COFs but have
+been largely underexplored due to the lack of accessible theoretical tools. The MlCOFSyn framework leverages efficient machinelearning algorithms and features an intuitive graphical interface, enabling its use on consumer-grade computers by nonexperts. By
+addressing these gaps, the MlCOFSyn framework represents a substantial advancement in facilitating 2D COF research and
+synthesis.
+
+1. INTRODUCTION
+Two-dimensional covalent organic frameworks (2D COFs)
+have been widely studied for electronic devices,1,2 gas
+storage,3,4 electrochemistry,5,6 catalysis,7,8 and sensing.9−11
+
+One of the main obstacles preventing the further improvement
+of their performance and their large-scale production is the
+poor and nonuniform quality of their crystals due to
+uncontrolled crystallization.12−16 Classical nucleation and
+growth theories do not apply to 2D COFs.17−20 Currently,
+there is a lack of theoretical tools that can effectively guide the
+synthesis of 2D COFs, making the optimization of their
+synthetic conditions rely heavily on trial and error.21−23 2D
+COFs were first synthesized using solvothermal methods,
+where all monomers were added at once.24 This crystallization
+process in this experiment was difficult to control and often
+resulted in small crystallites (less than ∼50 nm).24,25 In 2018,
+Evans et al.12 successfully synthesized micron-sized COF
+crystals using a two-step approach with slow monomer
+addition, a strategy that was further explored by others.26
+
+Nucleation inhibitors were used in some cases, which have
+been found to promote crystallization.27−29 Despite these
+advances, the synthesis of 2D COFs still faces significant
+challenges, including long fabrication times and uncontrolled
+crystal growth dimensions.12,27 There is currently a need to
+
+develop theoretical tools that can quantitatively guide the
+synthesis of 2D COFs for improved quality and controlled
+crystallization.
+
+Accurately describing the crystallization of 2D COFs is
+challenging. Experimental studies and molecular simulations
+have revealed multiple pathways for 2D COF nucleation and
+growth, complicating the development of bottom-up models.16,20,30−32 Theoretical approaches have only recently been
+explored in quantifying their crystallization process. In 2023,
+Dighe et al. used a large set of ordinary differential equations
+describing the various species during polymerization; they used
+this model to analyze time-resolved in situ Fourier transform
+infrared spectroscopy data of COF-5, deriving its nucleation
+and growth rates at various concentrations and temperatures.33
+
+In 2024, Paliwal et al. applied a similar approach to analyze
+experimental data, taking into account the effect of inhibitors.34
+
+Received:
+March 3, 2025
+Revised:
+May 22, 2025
+Accepted:
+May 23, 2025
+Published: June 5, 2025
+
+Article
+pubs.acs.org/jcim
+
+© 2025 American Chemical Society
+
+6027
+https://doi.org/10.1021/acs.jcim.5c00446
+J. Chem. Inf. Model. 2025, 65, 6027−6037
+
+Downloaded from pubs.​acs.​org/​jcisd8/​article-pdf/​65/​12/​6027/​41161763/​ci5c00446.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+In the same year, Weatherspoon et al. derived expressions for
+the induction time and the initial growth rate of 2D COFs
+using a population balance model that assumes second-order
+nucleation and first-order growth rates.35 Among these studies,
+our group relied on a data-driven methodology,36 deriving a
+machine learning model (denoted as NEgen1) from a large
+kinetic Monte Carlo20,37 simulation data set, which has
+facilitated the discovery of an increasing-rate monomer
+addition strategy for accelerated growth of large 2D COF
+crystals.38 The prediction of the NEgen1 model has been
+validated by dynamic light scattering experiments, demonstrating its potential in guiding 2D COF synthesis.38 An important
+implication from this study is that the monomer addition
+sequence can be tuned to control 2D COF crystallization,
+which was only done empirically in previous research (e.g.,
+one-step or two-step approaches12,24). No doubt, the development of these quantitative crystallization models for 2D COF
+growth has demonstrated great potential for controlled 2D
+COF crystallization. Still, their practical usage in 2D COF
+synthesis is very limited. How to effectively leverage these
+rapidly developing nonclassical crystallization models to
+provide theoretical guidance for COF synthesis remains an
+area needing further exploration. Moreover, applying these
+models necessitates specialized expertise and often incurs high
+computational costs, which present substantial barriers to their
+practical application.
+
+In this work, we developed a machine-learning-accelerated
+framework to assist in 2D COF synthesis (denoted as
+MlCOFSyn). It explores ways to apply 2D COF crystallization
+models in experimental tasks for the fabrication of 2D COFs.
+Specifically, this framework enables the facile execution of
+three types of tasks associated with 2D COF synthesis (Figure
+1): prediction of crystal sizes based on input monomer
+
+addition sequence, reverse design of monomer addition
+sequences for target crystal sizes, and optimization of
+monomer addition sequences for larger crystals. Notably, the
+concept of applying crystallization models for prediction,
+optimization, and design has not been established in the field
+of 2D COF synthesis. These tasks have been performed
+empirically to date, and general methods/frameworks to
+precisely control the experimental process are nonexistent.
+The MlCOFSyn framework is designed for efficiency with the
+aid of machine-learning algorithms, making it suitable to run
+
+on consumer-grade computers. The NEgen1 model, as an
+open-source model for 2D COF crystallization, was integrated
+as the computational engine.38 We further optimized the
+NEgen1 model to alleviate the problem of an increasing
+computational time with each iteration. This improved
+“NEgen1o” model is then used as the base engine for the
+prediction task in the MlCOFSyn framework. To realize the
+design and optimization functions, we integrated a sequential
+model-based optimization algorithm (SMBO) to effectively
+explore the search space. To facilitate the easy use of the
+MlCOFSyn framework, we developed a graphical interface
+with intuitive parameter input. We illustrate using the
+MlCOFSyn framework in these three tasks, demonstrating its
+potential in aiding the precise synthesis of 2D COFs.
+
+2. METHODS
+2.1. MlCOFSyn Framework. As shown in Figure 1, the
+MlCOFSyn framework starts with a set of user-input
+parameters and executes the task accordingly. In particular,
+the prediction task takes the synthetic sequence of monomer
+addition as the input and outputs the distribution of crystal
+sizes; the optimization task produces the optimal monomer
+addition sequence that achieves large crystals with uniform size
+distributions; and the design task generates the monomer
+addition sequence that leads to the target crystal sizes.
+
+2.2. NEgen1o Model as the Computational Engine.
+The NEgen1 model describes the induction time (tinduction),
+nucleation rate (Jnuc), vertical growth rate (vvertical), and lateral
+growth rate (vlateral) of 2D COFs following the nucleationelongation mechanism (such as those with boronate ester
+linkages) under stoichiometric monomer ratios and mediumto-weak reverse reaction conditions38:
+
+t
+c
+k
+k
+c
+(
+,
+)
+0.0689
+induction
+A
+bf1
+
+bf1 A
+=
+
+(1)
+
+J
+c
+k
+k
+c
+(
+,
+,
+,
+)
+0.0304
+nuc
+A
+bf1
+2
+3
+bf1 A
+
+2
+2
+0.05
+3
+0.025
+=
+(2)
+
+Ä
+
+Ç
+
+ÅÅÅÅÅÅÅÅÅÅÅÅÉ
+
+Ö
+
+ÑÑÑÑÑÑÑÑÑÑÑÑ
+
+v
+c
+k
+
+dc k
+
+(
+,
+,
+,
+)
+
+53248.46
+13199.73
+199.49
+
+2008
+
+vertical
+A
+bf1
+2
+3
+
+A bf1
+
+2
+3
+3
+1/3
+
+2
+3
+3
+1/7
+=
++
+
++
+
+(3)
+
+v
+c k
+Sk
+c
+(
+,
+,
+)
+0.83
+1.26
+lateral
+A bf1
+2
+3
+bf1 A
+
+2
+2
+3
+
+2
+3
+=
++
+(4)
+
+where cA represents the monomer concentration; kbf1 is the
+bonding rate; λ2 = kbf2/kbf1, λ3 = kbf3/kbf1, with kbf2 and kbf3
+being the bonding rate constants on the crystal face and edge,
+respectively; d denotes the interlayer distance; S is a geometric
+factor; and κ denotes the lateral area divided by the number of
+vertices in the 2D lattice. These parameters vary for different
+2D COFs and the specific reaction conditions used. The
+bonding rate parameters can be obtained by a combination of
+experimental measurements and reaction pathway analysis,20,39
+
+while the remaining parameters can be calculated based on the
+2D COF lattice36,38 determined by experiment or simulation.
+
+Figure 1. Illustrations of functions of the MlCOFSyn framework.
+
+Journal of Chemical Information and Modeling
+pubs.acs.org/jcim
+Article
+
+https://doi.org/10.1021/acs.jcim.5c00446
+J. Chem. Inf. Model. 2025, 65, 6027−6037
+6028
+
+Downloaded from pubs.​acs.​org/​jcisd8/​article-pdf/​65/​12/​6027/​41161763/​ci5c00446.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Based on eqs 1−4, we have previously developed a set of
+differential equations describing the growth of multiple 2D
+COF crystals in solution and the occurrences of new nuclei38:
+
+D j t
+t
+D j t
+v
+j t
+t
+(
+)
+(
+)
+(
+)
+i
+i
+lateral
++
+=
++
+(5)
+
+H j t
+t
+H j t
+v
+j t
+t
+(
+)
+(
+)
+(
+)
+i
+i
+vertical
++
+=
++
+(6)
+
+v
+j t
+j t
+t
+
+d
+c
+j t
+H j t
+t
+
+D
+j t
+t
+H j t D
+j t
+
+(
+)
+
+4
+(
+)(
+(
+)
+
+(
+)
+(
+)
+(
+))
+
+i
+
+j
+
+i
+i
+
+i
+i
+i
+
+consum growth
+
+0
+,nuclei
+
+2
+2
+
++
+
+=
++
+
++
+
+_
+
+=
+
+(7)
+
+l
+m
+ooo
+
+n
+ooo
+
+|
+}
+ooo
+
+~
+ooo
+c
+j t
+
+j t
+t
+t
+
+J
+j t
+t
+j t
+t
+t
+(
+)
+
+0
+,
+
+(
+)
+,
+j
+
+k
+k
+
+k
+k
+,nuclei
+
+,addi
+,induction
+
+nuc
+,addi
+,induction
+=
+
++
+
+>
++
+
+(8)
+
+v
+j t
+j t
+t
+N
+J
+j t
+(
+)
+(
+)
+consum nucleation
+nuc nuc
++
+=
+_
+(9)
+
+c
+j t
+t
+c
+j t
+v
+j t
+
+j t
+t
+t
+v
+j t
+
+j t
+t
+t
+
+(
+)
+(
+)
+(
+
+)
+(
+
+)
+
+A
+A
+consum nucleation
+
+consum growth
+
++
+=
+
++
+
++
+
+_
+
+_
+
+(10)
+
+where j is the time step and increases by 1 at every simulation
+step; Δt represents the time interval; Di and Hi represent the
+diameter and height (both in nm) of the ith crystal, assuming a
+cylindrical shape as in our previous studies36,38; vconsum_growth
+and vconsum_nucleation are the monomer consumption rates (in
+mol/L) from growth and nucleation, respectively; cj,nuclei(jΔt)
+is the concentration (in mol/L) of generated nuclei at the jth
+time step; tk,addi is the time of the kth monomer addition and
+tk,induction is its associated induction time calculated by eq 1
+using the monomer concentration right after monomer
+addition. The values of tk,addi and tk,induction were not updated
+until the next monomer addition. At each monomer addition
+step, the monomer concentration and system volume are
+updated according to the added monomer amount and
+volume. The updated monomer concentration is calculated by
+
+c
+
+c
+V
+c
+V
+
+V
+V
+monomer
+
+prev prev
+add add
+
+prev
+add
+=
+
++
+
++
+(11)
+
+where Nnuc is the number of monomers (in core units) in the
+critical nucleus (assuming the value of 20).20 The total volume
+is updated as V = Vpre + Vadd. We note that nuclei produced in
+all previous time steps are accounted for in eq 7. Here, we have
+neglected the aggregation of crystals, which sometimes
+complicates colloidal systems that are unsuitable for the
+fabrication of large 2D COF crystals.12,13,40−42
+
+Equations 5−10 allow the computation of experimental
+solution synthesis of 2D COFs that follow the nucleationelongation mechanism. By eqs 5−10, the lists containing all ni
+crystals ({Di}1 ≤i ≤ni, {Hi}1 ≤i ≤ni, {ci,nuclei}1 ≤i ≤ni) get larger
+with each time step in the calculation. This would lead to an
+increasing computational cost with each iteration. Here, to
+reduce the computational cost, we introduce an approximate
+numerical treatment and convert the above lists to
+{D*k}1 ≤k ≤nk, {H*k}1 ≤k ≤nk, {c*k,nuclei}1 ≤k ≤nk, when ni >
+nthreshold. We first determine nk by a user-specified parameter
+τinterval:
+
+n
+
+D
+D
+
+k
+
+n
+1
+
+interval
+
+i
+=
+
+(12)
+
+The range of crystal diameters is divided into nk windows
+with nk + 1 boundary values ({D*k}1 ≤k ≤nk+1):
+
+D
+D
+k
+n
+(
+1)
+k
+n
+k
+interval
+i
+* =
++
+*
+(13)
+
+We then count crystals belonging to each (D**k, D**k+1]
+window, averaging their diameter and height and computing
+the total concentration:
+
+D
+
+Dc
+
+c
+k
+
+D
+D
+D
+i i
+
+D
+D
+D
+i
+
+(
+,
+,nuclei
+
+(
+,
+,nuclei
+
+i
+k
+k
+
+i
+k
+k
+
+1
+
+1
+* =
+*
+*
+
+*
+*
+
+]
+
+]
+
+*
++
+
+*
+
+*
++
+
+*
+(14)
+
+H
+
+Hc
+
+c
+k
+
+D
+D
+D
+i i
+
+D
+D
+D
+i
+
+(
+,
+,nuclei
+
+(
+,
+,nuclei
+
+i
+k
+k
+
+i
+k
+k
+
+1
+
+1
+* =
+*
+*
+
+*
+*
+
+]
+
+]
+
+*
++
+
+*
+
+*
++
+
+*
+(15)
+
+c
+c
+k
+
+D
+D
+D
+
+i
+,nuclei
+
+(
+,
+
+,nuclei
+
+i
+k
+k
+1
+
+*
+=
+
+*
+* ]
+*
++
+
+*
+(16)
+
+Finally,
+we
+update
+{Di}1 ≤i ≤ni,
+{Hi}1 ≤i ≤ni,
+and
+{ci,nuclei}1 ≤i ≤ni by perform the following operations: {ni =
+nk}1 ≤i ≤ni; {Di = D*i}1 ≤i ≤ni; {Hi = H*i}1 ≤i ≤ni; {ci =
+c*i,nuclei}1 ≤i ≤ni. We then continue to perform the calculations
+by eqs 5−10. This improved model is denoted as the NEgen1o
+model here.
+
+The outputs of the above calculation are lists {Di}, {Hi}, and
+{ci,nuclei}, which represent the crystal products. We assume a
+cylindrical shape of the crystals and their volume Vi is written:
+
+i
+
+k
+jjj
+
+y
+
+{
+zzz
+V
+D
+H
+2
+i
+
+i
+
+i
+
+2
+=
+
+(17)
+
+The volume proportion of crystals of each size is expressed
+by
+
+Vc
+
+Vc
+Volume Proportion
+
+i i
+n
+
+i i
+
+,nuclei
+
+1
+,nuclei
+k
+=
+
+(18)
+
+Here, each crystal's contribution is weighted by its volume and
+concentration. In practice, the diameter range is discretized
+into bins, and the total weighted volume of crystals within each
+bin is computed. This is then normalized across all bins to
+produce a histogram representing the relative volume
+contributions of different size intervals.
+
+To quantitatively characterize the distribution of crystals, we
+use the quality indicator Q (a larger Q indicates larger crystal
+diameters and a more uniform volume distribution) as in our
+previous work38:
+
+Q
+D
+
+RSD
+
+max
+
+1
+
+2
+=
+(19)
+
+where Dmax is the diameter of the largest crystal and RSD is the
+relative standard deviation of the volume-weighted crystal
+diameter distribution:
+
+D
+
+Vc
+D
+D
+
+Vc
+RSD
+1
+(
+)
+i
+n
+
+i i
+i
+
+i
+n
+
+i i
+
+1
+,nuclei
+
+2
+
+1
+,nuclei
+
+k
+
+k
+=
+=
+
+=
+(20)
+
+Here, the parameters θ1 and θ2 are the weights for user
+preference, which are both set to 1 in this study. D̅ is the
+average diameter of all crystals:
+
+Journal of Chemical Information and Modeling
+pubs.acs.org/jcim
+Article
+
+https://doi.org/10.1021/acs.jcim.5c00446
+J. Chem. Inf. Model. 2025, 65, 6027−6037
+6029
+
+Downloaded from pubs.​acs.​org/​jcisd8/​article-pdf/​65/​12/​6027/​41161763/​ci5c00446.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+D
+
+c
+D
+
+c
+
+i
+n
+
+i
+i
+
+i
+n
+
+i
+
+1
+,nuclei
+
+1
+,nuclei
+
+i
+
+i
+=
+=
+
+=
+(21)
+
+The computational engine is used across prediction,
+optimization, and design tasks. These tasks adopt the same
+input/output data structures, allowing the reuse of candidate
+monomer addition sequences and simulation outputs across
+the tasks.
+
+2.3. Prediction Task. In the prediction task, our goal is to
+simulate the experimental process and obtain the crystal size
+distribution for a given monomer addition sequence based on
+the computational engine (here being the NEgen1o model) in
+the MlCOFSyn framework. Figure 2a shows the computational
+flowchart. The user first loads the material parameters for the
+target 2D COF, inputs the monomer addition sequence (the
+sequence length can also be 1, which corresponds to adding all
+monomers at once), and optionally initial volume and nuclei
+concentration. In each time step, we calculate using the
+computational engine (calculation workflow shown in Figure
+S1 in the Supporting Information, SI) the change in crystal
+size, the number of newly formed nuclei (during the nucleation
+period), and the change in monomer concentration from
+nucleation and growth. At specific times, the monomer
+concentration and total volume are also updated according
+to the input monomer addition sequence. The simulation ends
+when all of the monomers have been added and the monomer
+reaction in the system is complete.
+
+All experimentally relevant parameters can be set via the
+graphical interface, as shown in Figure 2b. The output interface
+
+(Figure 2c) contains the size distribution of the final crystals
+and shows the values of Q, RSD, Dmax and D̅.
+
+2.4. Sequential Model-Based Optimization Algorithm
+with a Random Forest Surrogate Model for the
+Optimization and Design Tasks. In the optimization and
+design tasks, we need to find monomer addition sequences that
+either maximize Q or achieve the desired Q values within the
+given monomer addition constraints. Here, we use the SMBO
+with a random forest (RF) surrogate model strategy. In this
+process, a surrogate model is trained and then used to evaluate
+unexplored spaces iteratively; by balancing exploration
+(sampling where the uncertainty is high) and exploitation
+(sampling where the predicted mean is high) through an
+acquisition function, the next batch of candidate points to be
+explored is obtained.43−48
+
+A typical calculation flowchart for the optimization task is
+shown in Figure 3a, and the input and output interfaces are
+shown in Figure 3b. In the initialization stage, the user defines
+the monomer addition sequence constraints and simulation
+stop conditions (e.g., the maximum number of iterations). The
+monomer addition sequence space is then randomly sampled
+to construct a discrete space for subsequent search. The
+detailed procedure can be found in Section 2 of the SI.
+
+A surrogate model is trained to predict the target Q values
+using an accumulated dataset. In particular, a random forest
+surrogate model was employed, which is effective in handling
+discrete variables.49,50 Performance benchmarks on various
+surrogate models and uncertainty evaluations for the random
+forest model can be found in Sections 3 and 4 of the SI,
+respectively.
+
+Figure 2. (a) Flowchart for the prediction task. (b) Input and (c) output interfaces.
+
+Journal of Chemical Information and Modeling
+pubs.acs.org/jcim
+Article
+
+https://doi.org/10.1021/acs.jcim.5c00446
+J. Chem. Inf. Model. 2025, 65, 6027−6037
+6030
+
+Downloaded from pubs.​acs.​org/​jcisd8/​article-pdf/​65/​12/​6027/​41161763/​ci5c00446.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+As shown in Figure 3b, the optimization/design task can be
+categorized into two scenarios based on the availability of data
+(such as from previous optimization): cold start and warm
+start. In a cold start, where no existing data are available, a
+batch of random points in the chemical space is selected, and
+the computational engine is invoked to obtain results; the
+output is subsequently utilized to train a surrogate model. In a
+warm start, the existing data accumulated from previous
+optimization tasks are employed for the initial training of the
+surrogate model. Whether it is the cold or warm start, the
+dataset is progressively enriched with additional points selected
+by the acquisition function and evaluated by the computational
+engine at each iteration.
+
+In each iteration, the surrogate model is used to predict the
+Q values and uncertainties σ(x) for each point x in the
+monomer addition sequence space.47,50,51 For the RF surrogate
+model, each tree in the ensemble provides a prediction for a
+given input point x, and the mean μ(x) and uncertainty σ(x)
+are estimated as the average and standard deviation across all
+tree predictions:
+
+x
+T
+f x
+( )
+1
+( )
+
+t
+
+T
+
+t
+1
+=
+
+=
+(22)
+
+x
+T
+f x
+x
+( )
+1
+( ( )
+( ))
+
+t
+
+T
+
+t
+1
+
+2
+=
+
+=
+(23)
+
+where f t(x) denotes the prediction given by tree t, and T is the
+total number of trees in the ensemble. These are then used to
+compute the acquisition function for selecting the next batch of
+samples.
+
+A batch of sample points is selected based on the expected
+improvement (represented by the acquisition function EI-
+(x))50,51:
+
+i
+
+k
+
+jjjjj
+
+y
+
+{
+
+zzzzz
+
+i
+
+k
+
+jjjjj
+
+y
+
+{
+
+zzzzz
+
+x
+x
+f
+x
+f
+x
+x
+
+x
+f
+x
+
+EI( )
+( ( )
+)
+( )
+
+( )
+( )
+
+( )
+
+( )
+
+=
+*
+*
++
+
+*
+
+(24)
+
+Figure 3. (a) Flowchart for the optimization and design tasks. Interfaces for the (b) optimization and (c) design tasks.
+
+Journal of Chemical Information and Modeling
+pubs.acs.org/jcim
+Article
+
+https://doi.org/10.1021/acs.jcim.5c00446
+J. Chem. Inf. Model. 2025, 65, 6027−6037
+6031
+
+Downloaded from pubs.​acs.​org/​jcisd8/​article-pdf/​65/​12/​6027/​41161763/​ci5c00446.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+where f* is the current observed maximum value and μ(x) is
+the predicted mean for each point x. The functions φ() and
+Φ() denote the probability density function (PDF) and
+cumulative distribution function (CDF) of a standard normal
+distribution, respectively. These are used to balance the
+relationship between the predicted values and the uncertainties
+of each point. The next batch of sample points is chosen based
+on the ranking of the expected improvement calculated for
+each sample point. The Q values of the newly generated
+samples are then calculated by the computational engine, and
+the results are added to the dataset to retrain the random forest
+surrogate model. This process is repeated until there is no
+significant improvement in the Q values over several iterations,
+or the maximum number of iterations is reached.
+
+The calculation flow in the design task is similar to that in
+the optimization task, except that a target Q value is required as
+input, as shown in Figure 3a. The Bayesian algorithm is more
+often used for optimization, while also recently being explored
+for design tasks in materials design.52,53 The primary difference
+between using the Bayesian algorithm for design and
+optimization is the acquisition function. Notably, a new
+framework has recently been proposed for building acquisition
+functions, which focus on a subset of the design space aligned
+with an experimental goal.54 Here, MeanBAX54 is used as the
+acquisition function, where a random forest surrogate model is
+used. The posterior distribution over the designated space is
+first obtained using the surrogate model. Subsequently, the
+Multi Band Algorithm54 is applied to select the target subset T
+comprising sample points that meet the target Q value range;
+the MeanBAX function is used to calculate their acquisition
+values. For sample points not in subset T, the acquisition
+values are set to zero. Since we only consider a single property,
+we can write the MeanBAX54 function as
+
+l
+moo
+
+noo
+x
+x
+x
+T
+MeanBAX( )
+( ) if
+
+0
+else
+=
+
+(25)
+
+Here, uncertainty σ(x) is used as the acquisition value for
+points within the subset T. These values are sorted, and the
+candidates with the highest acquisition values are selected as
+the next batch of sample points to be evaluated by the
+computational model to obtain crystal quality Q values. This
+process iterates until either the maximum number of iterations
+is reached or a sufficient number of monomer addition
+sequences have been found that meet the target. The input and
+output interfaces of the design task are listed in Figure 3c.
+
+3. RESULTS AND DISCUSSION
+3.1. Benchmark of the Computational Engine. We first
+benchmarked the computational engine in the MlCOFSyn
+framework. Given that the parameters for COF-5 (a
+prototypical 2D COF synthesized from 2,3,6,7,10,11-hexahydroxytriphenylene (HHTP) and 1,4-phenylenebis(boronic
+acid) (PBBA)) are the most well-established,20,37,38 we first
+use COF-5 as a representative example in the benchmark. We
+“add” 0.5 L of 4 mmol/L HHTP and 0.5 L of 6 mmol/L PBBA
+mixture in a single step and tested the accuracy and
+computational time at various time steps (for solving the
+differential equation), τinterval and nthreshold (for accelerating the
+calculation) in the NEgen1o model. All calculations were run
+with a single core on an AMD EPYC 7713 CPU (2.0 GHz).
+
+Figure 4a,b shows the changes in nucleation and monomer
+concentrations over time, calculated by the original NEgen1
+
+model using different time steps. The final calculated crystal
+size distribution is shown in Figure 4c. It is observed that when
+the dt values range from 0.0005 to 0.1 s, the variations in
+monomer and nucleation concentrations over time are
+minimal. However, a noticeable deviation in the product
+crystal size distribution occurs for dt > 0.001 s, which likely
+introduced numerical errors at the initial stage of the reaction.
+As dt decreases, the computational time increases significantly.
+As shown in Figure 4d, reducing the time step from 0.1 to
+0.0005 s increases the computation time from 2 to 2679 s, an
+increase of 1340 times. Based on this benchmark, a time step of
+0.001 s is used in subsequent calculations.
+Next, we performed the same calculations but with the
+NEgen1o model using various τinterval and nthreshold values.
+Figure 5a,b show the changes in nucleation and monomer
+concentrations over time for different τinterval values, while
+Figure 5c displays the final crystal size distribution. It can be
+observed that as τinterval varies from 0.1 to 0.0005 nm, the
+calculated nucleation and monomer concentrations are close to
+those by the original NEgen1 model (no opt), with only small
+errors in the final crystal size distribution when τinterval ≥0.05
+nm. On the other hand, Figure 5d shows that using a larger
+τinterval can significantly reduce computational time. When
+τinterval is 0.001 nm, the computational time decreases by ∼55%
+compared to the time without optimization. In subsequent
+tasks, we use an τinterval value of 0.001 nm.
+
+Figure 6a−c shows the results of the nuclei concentration,
+monomer concentration, and final crystal size distribution for
+different nthreshold values. It can be observed that varying this
+value from 1000 to 50,000 does not affect the accuracy of the
+computational results, while the computation time significantly
+decreases as nthreshold is reduced. As shown in Figure 6d,
+compared with 672 s for the original NEgen1 model, the
+computational time for nthreshold = 1000 decreases to 247 s. We
+adopt the value of 10,000 for nthreshold in the following
+calculations.
+
+Additional benchmarks were performed at modified 2D
+COF parameters (see Tables S1−S2 and Figures S10−S21 for
+
+Figure 4. Evolution of (a) the nuclei and (b) the monomer
+concentrations at different times, (c) volume proportion of the
+crystals at different sizes, and (d) computational time of the original
+NEgen1 model, calculated using different time steps. The monomers
+were “added” at once (the total solution volume is 1 L, with 2 mmol/
+L HHTP and 3 mmol/L PBBA). The CPU used was AMD EPYC
+7713 (2.0 GHz).
+
+Journal of Chemical Information and Modeling
+pubs.acs.org/jcim
+Article
+
+https://doi.org/10.1021/acs.jcim.5c00446
+J. Chem. Inf. Model. 2025, 65, 6027−6037
+6032
+
+Downloaded from pubs.​acs.​org/​jcisd8/​article-pdf/​65/​12/​6027/​41161763/​ci5c00446.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+details). Overall, stricter criteria are suggested for 2D COFs
+with faster bond reaction rates.
+
+3.2. Prediction Task. We proceeded to illustrate the use of
+MlCOFSyn for the predictive task. Assume we have a 0.5 L
+solution of 4 mmol/L HHTP and a 0.5 L solution of 6 mmol/
+L PBBA and plan to either add all the solutions at once or
+employ a strategy of increasing-rate monomer addition38 for
+the synthesis of COF-5. In the input interface (Figure 2b) of
+the MlCOFSyn framework, we set the volume, concentration,
+and monomer addition sequence. The computational engine
+(the NEgen1o model) will be invoked for the calculations, with
+default parameters obtained from the above benchmark: dt =
+0.001 s, τinterval = 0.001 nm, and nthreshold = 10,000. In the case
+of a single addition, the calculation is complete in 300 s on a
+single core. The nuclei concentration, monomer concentration,
+
+and final crystal size distribution are shown in Figure 7a−c. It
+can be seen that the predicted final crystal size is less than 53
+nm, with an RSD of 0.492. In the case of increasing-rate
+addition, we used the following linear addition sequence:
+[0.019 0.037, 0.055, 0.073, 0.091, 0.109, 0.127, 0.145, 0.163,
+and 0.181 L]. This calculation takes 7241 s. The nucleation
+concentration, monomer concentration, and final crystal size
+distribution are shown in Figure 7d−f. The predicted final
+crystal size is less than 161 nm, with an RSD of 0.119. This
+indicates that incremental addition of monomers can achieve
+higher crystal quality compared to adding all the monomers at
+once, consistent with our previous calculation results.38
+
+3.3. Optimization Task. We next illustrate the optimization task. We still assume that we have a 0.5 L solution of 4
+mmol/L HHTP and a 0.5 L solution of 6 mmol/L PBBA. We
+plan to add all monomer solutions within 10−20 addition
+sequences and aim to use the MlCOFSyn framework to obtain
+a monomer addition sequence that maximizes crystal quality
+(highest Q). In the optimization task, we set the maximum
+number of iterations to 30. Based on the constraints entered by
+the user, a discrete space is first constructed (default 1000
+random sequences at each sequence size, see Sections 2 and 6
+of the SI for a detailed description and benchmarks). The
+MlCOFSyn framework first randomly selects 5 points from the
+monomer addition sequence space as the initial candidates.
+The computational engine is next used to calculate the Q
+values of the candidate sequences. These data are used to train
+a random forest surrogate model, which is then used to
+evaluate the remaining monomer addition sequence space to
+select the next batch of candidate sequences. This process is
+iterated until the stopping condition is reached. We recorded
+the changes in the range of Q values and computational time
+for each iteration.
+
+As shown in Figure 8, the maximum Q value rises rapidly,
+reaching 2483 in the second iteration. In the following eight
+iterations, it fluctuates and gradually increases to 5985. The
+optimization task terminates at the 13th iteration as the
+maximum Q value does not improve over 5 iterations.
+Throughout this process, only 0.59% of the entire monomer
+addition sequence space needed to be explored, with a total
+computational time of 55.93 h using a single CPU. Therefore,
+the computational cost is significantly reduced compared to
+previous full-space evaluation (see Figure S26 for additional
+illustration), making such a task suitable to be run on
+consumer-grade computers.38
+
+3.4. Design Task. Finally, we illustrate the task of reverseengineering the monomer addition sequence for the target
+crystal sizes. The overall computational process is similar to
+that of the optimization task, with the main difference being
+that we need to set an expected Q value. We use the same
+parameters as in Section 3.3 and use the maximum Q value
+found (Q*max), as well as 75, 50, and 25% of Q*max as targets.
+We illustrate using the MlCOFSyn framework to search for
+monomer addition sequences that lead to Q values that are
+within ±5% of each target value.
+
+For illustration purposes, we set the maximum number of
+iterations to 100 and kept track of the number of monomer
+addition sequences found for a given target Q with each
+iteration. In practice, the calculation can stop once a specified
+number of sequences have been found.
+
+Figure 9a shows the number of monomer addition
+sequences found with each iteration. It can be seen that
+within the first 4 iterations, very few monomer addition
+
+Figure 5. Evolution of (a) the nuclei and (b) the monomer
+concentrations at different times, (c) the volume proportion of the
+crystals at different sizes, and (d) the computational time of the
+NEgen1o model, calculated using different τinterval values. dt and
+nthreshold are set to 0.001 and 10,000 s, respectively. The other
+conditions are the same as those in Figure 4.
+
+Figure 6. Evolution of (a) the nuclei and (b) the monomer
+concentrations at different times, (c) volume proportion of the
+crystals at different sizes, and (d) computational time of the NEgen1o
+model, calculated using different nthreshold values. dt and τinterval are set
+to 0.001 s and 0.001 nm, respectively. The other conditions are the
+same as in Figure 4.
+
+Journal of Chemical Information and Modeling
+pubs.acs.org/jcim
+Article
+
+https://doi.org/10.1021/acs.jcim.5c00446
+J. Chem. Inf. Model. 2025, 65, 6027−6037
+6033
+
+Downloaded from pubs.​acs.​org/​jcisd8/​article-pdf/​65/​12/​6027/​41161763/​ci5c00446.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+sequences meet the target Q range. After 5−12 iterations, a
+linear regime appears, and the slopes are similar for tasks with
+different target Q values. This trend indicates that the search
+process is becoming effective at finding monomer addition
+sequences that meet the requirements.
+
+When the targets are set to 25, 50, 75, and 100% of Q*max,
+the average numbers of monomer addition sequences found
+after 100 iterations are 307, 88, 62, and 1, respectively. In
+comparison, the total number of monomer addition sequences
+that meet the targets is 334, 88, 62, and 1, respectively. This
+shows that the MlCOFSyn framework is effective in locating
+the desired monomer addition sequences. These results also
+show that smaller Q values are associated with larger numbers
+of additional sequences within the search space. As such,
+relying on a random or empirical setting of experimental
+conditions will likely result in poorer crystal quality, highlighting the importance of optimizing the experimental
+conditions.
+
+Figure 9b shows the distribution of crystal sizes corresponding to the monomer addition sequences found in the design
+tasks for different target Q values. It can be seen that the
+crystals exhibit an increasing trend in diameter for the 25, 50,
+75, and 100% Q*max targets. From a practical perspective, on
+average, the MlCOFSyn framework found 5 monomer
+addition sequences at the 8, 8, and 10 iterations, respectively,
+for the 25, 50, and 75% Q*max targets; these correspond to only
+
+0.36, 0.36, and 0.45% of the search space, respectively. These
+results demonstrate the efficiency of the MlCOFSyn framework in the inverse design of monomer addition sequences,
+showing its potential as a practical theoretical tool for the
+precise preparation of 2D COFs. We also analyzed the stability
+of the optimization and design calculations, which are shown
+in Section 8 of the SI. We note that Q can be tailored to meet
+the various user requirements. Refer to Section 9 of SI for
+illustrations.
+
+Figure 7. Evolution of (a) the nuclei and (b) the monomer concentrations at different times and (c) volume proportion of the crystals at different
+sizes in the prediction task when “adding” all monomers in a single step. Evolution of (d) the nuclei and (e) the monomer concentrations at
+different times. The discrete spikes correspond to monomer additions that cause chemical reactions. (f) volume proportion of the crystals at
+different sizes in the prediction task when assuming an increasing-rate monomer addition strategy. The total solution volume is 1 L, with 2 mmol/L
+HHTP and 3 mmol/L PBBA.
+
+Figure 8. Range of Q values at each iteration in the optimization task.
+
+Figure 9. (a) Number of monomer addition sequences meeting the
+target Q range with each iteration, averaged over 8 calculations. The
+dashed lines represent the total number of monomer addition
+sequences in the search space that meet the targets. The shaded area
+represents the standard deviation from 8 different calculations. (b)
+Crystal size distribution calculated by the computational engine based
+on the monomer addition sequence found in the design task.
+
+Journal of Chemical Information and Modeling
+pubs.acs.org/jcim
+Article
+
+https://doi.org/10.1021/acs.jcim.5c00446
+J. Chem. Inf. Model. 2025, 65, 6027−6037
+6034
+
+Downloaded from pubs.​acs.​org/​jcisd8/​article-pdf/​65/​12/​6027/​41161763/​ci5c00446.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+4. CONCLUSIONS AND OUTLOOK
+
+In summary, we present MlCOFSyn, a machine learning
+framework designed to assist in the synthesis of 2D COFs,
+which is a fundamental challenge in 2D COF research but is
+traditionally approached empirically due to the lack of
+methods/tools. MlCOFSyn explores the effective application
+of the nonclassical crystallization models by implementing
+three key functions: (1) predicting crystal sizes based on the
+input monomer addition sequence, (2) reverse-engineering
+monomer addition sequences to achieve targeted crystal sizes,
+and (3) optimizing monomer addition sequences to generate
+larger crystals. These tasks are essential for 2D COF synthesis,
+yet methods to precisely control the experimental process
+remain largely unexplored.
+
+The MlCOFSyn framework currently incorporates the
+NEgen1o model as the computational engine, which was
+developed for the nucleation-elongation mechanism of 2D
+COF formation under stoichiometric monomer ratios and
+medium-to-weak reverse reaction conditions.38 To improve its
+efficiency, we first optimized the computational engine to
+mitigate the issue of escalating the computational time with
+each iteration, achieving a reduction in the computational time
+of approximately 55%. The sequential model-based optimization algorithm with a random forest surrogate model is
+implemented to efficiently explore the search space, enabling
+these tasks to be executed on consumer-grade computers. To
+facilitate the usage of the MlCOFSyn framework, we developed
+an intuitive graphical interface for parameter input and results
+examination. We provide a detailed demonstration of how
+MlCOFSyn is used to accomplish these tasks, illustrating its
+user-friendly nature and its potential to facilitate 2D COF
+synthesis.
+
+For the effective use of the MlCOFSyn framework,
+appropriate material parameters for the studied 2D COF are
+needed. At present, only the parameters of COF-5 have been
+fully established for the NEgen1/NEgen1o model by a
+combination of measurement and calculation.20,36,38,39 For
+the other 2D COFs, these parameters have not been obtained,
+and we hope that the MlCOFSyn framework will stimulate
+further research in this direction. For rough estimations,
+material parameters from 2D COFs with analogous structures
+may be employed to identify data trends, although quantitative
+differences are likely. Additionally, the framework's capability
+to efficiently simulate experiment-level results could provide
+alternative approaches for determining these material parameters, for instance, by fitting comparable data from trial
+syntheses performed by users. This approach represents a
+promising avenue for future exploration.
+
+We note that 2D COF crystallization models are still under
+development. Currently, the NEgen1o model is integrated into
+the MlCOFSyn framework as the computational engine. The
+flexibility of the MlCOFSyn framework allows for the
+integration of additional 2D COF crystallization models as
+computational engines as they become publicly available in the
+future. We anticipate that MlCOFSyn will continue to evolve
+into a robust platform that integrates computational tools into
+routine 2D COF synthesis, making it a cornerstone for precise,
+predictive 2D COF fabrication.
+
+■ASSOCIATED CONTENT
+
+Data Availability Statement
+Source code of the MlCOFSyn framework is available at
+https://github.com/ShuSmeMat/MlCOFSyn.
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.jcim.5c00446.
+
+Flowchart of the Ngen1o model; algorithm for
+generating monomer addition sequence data sets;
+benchmarks on surrogate models and uncertainty
+evaluations for the random forest model; benchmarks
+the NEgen1o computational engine at different 2D COF
+parameters; performance of the surrogate model and
+optimization on data sets of different sizes; additional
+illustration of the optimization and design tasks; stability
+analyses for the optimization and design tasks; and
+optimization and design with different definition of Q
+(PDF)
+■AUTHOR INFORMATION
+
+Corresponding Author
+
+Haoyuan Li −School of Microelectronics, Shanghai University,
+
+Shanghai 201800, China; Key Laboratory of Advanced
+Display and System Applications, Ministry of Education,
+Shanghai University, Shanghai 200072, China;
+
+orcid.org/0000-0002-2469-5842; Email: lihaoyuan@
+shu.edu.cn
+
+Authors
+
+Yue Shi −School of Microelectronics, Shanghai University,
+
+Shanghai 201800, China;
+orcid.org/0009-0009-7109-
+4650
+Jiaxin Tian −School of Microelectronics, Shanghai University,
+
+Shanghai 201800, China
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.jcim.5c00446
+
+Author Contributions
+Y.S.: Investigation, Validation, Methodology, Data analysis,
+Software, Writing−Original draft; J.T.: Investigation, Methodology, Data analysis, Software, Writing−Original draft; H.L.:
+Conceptualization, Supervision, Methodology, Validation,
+Writing−Review & Editing. Y.S. and J.T. contributed equally.
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+This work was supported by the National Natural Science
+Foundation of China (grant number: 22103053) and the
+Shanghai Technical Service Center of Science and Engineering
+Computing at Shanghai University.
+■REFERENCES
+
+(1) Lohse, M. S.; Bein, T. Covalent Organic Frameworks: Structures,
+Synthesis, and Applications. Adv. Funct. Mater. 2018, 28 (33),
+No. 1705553.
+
+(2) Wang, W.; Zhao, W.; Xu, H.; Liu, S.; Huang, W.; Zhao, Q.
+Fabrication of Ultra-Thin 2D Covalent Organic Framework Nanosheets and Their Application in Functional Electronic Devices. Coord.
+Chem. Rev. 2021, 429, No. 213616.
+
+Journal of Chemical Information and Modeling
+pubs.acs.org/jcim
+Article
+
+https://doi.org/10.1021/acs.jcim.5c00446
+J. Chem. Inf. Model. 2025, 65, 6027−6037
+6035
+
+Downloaded from pubs.​acs.​org/​jcisd8/​article-pdf/​65/​12/​6027/​41161763/​ci5c00446.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(3) Wu, M.-X.; Yang, Y.-W. Applications of Covalent Organic
+Frameworks (COFs): From Gas Storage and Separation to Drug
+Delivery. Chin. Chem. Lett. 2017, 28 (6), 1135−1143.
+
+(4) Liu, R.; Tan, K. T.; Gong, Y.; Chen, Y.; Li, Z.; Xie, S.; He, T.; Lu,
+Z.; Yang, H.; Jiang, D. Covalent Organic Frameworks: An Ideal
+Platform for Designing Ordered Materials and Advanced Applications. Chem, Soc, Rev. 2021, 50 (1), 120−242.
+
+(5) Zhang, H.; Geng, Y.; Huang, J.; Wang, Z.; Du, K.; Li, H. Charge
+and Mass Transport Mechanisms in Two-Dimensional Covalent
+Organic Frameworks (2D COFs) for Electrochemical Energy Storage
+Devices. Energy Env., Sci. 2023, 16 (3), 889−951.
+
+(6) Zhao, X.; Pachfule, P.; Thomas, A. Covalent Organic
+Frameworks (COFs) for Electrochemical Applications. Chem, Soc,
+Rev. 2021, 50 (12), 6871−6913.
+
+(7) Guo, J.; Jiang, D. Covalent Organic Frameworks for
+Heterogeneous Catalysis: Principle, Current Status, and Challenges.
+ACS Cent. Sci. 2020, 6 (6), 869−879.
+
+(8) Qian, Y.; Jiang, H.-L. Structural Regulation of Covalent Organic
+Frameworks for Catalysis. Acc. Chem. Res. 2024, 57 (8), 1214−1226.
+
+(9) Niu, K.; Zhang, Y.; Chen, J.; Lu, X. 2D Conductive Covalent
+Organic Frameworks with Abundant Carbonyl Groups for Electrochemical Sensing. ACS Sens. 2022, 7 (11), 3551−3559.
+
+(10) Guo, L.; Yang, L.; Li, M.; Kuang, L.; Song, Y.; Wang, L.
+Covalent Organic Frameworks for Fluorescent Sensing: Recent
+Developments and Future Challenges. Coord. Chem. Rev. 2021, 440,
+No. 213957.
+
+(11) Liu, X.; Huang, D.; Lai, C.; Zeng, G.; Qin, L.; Wang, H.; Yi, H.;
+Li, B.; Liu, S.; Zhang, M.; Deng, R.; Fu, Y.; Li, L.; Xue, W.; Chen, S.
+Recent Advances in Covalent Organic Frameworks (COFs) as a
+Smart Sensing Material. Chem, Soc, Rev. 2019, 48 (20), 5266−5302.
+
+(12) Evans, A. M.; Parent, L. R.; Flanders, N. C.; Bisbey, R. P.;
+Vitaku, E.; Kirschner, M. S.; Schaller, R. D.; Chen, L. X.; Gianneschi,
+N. C.; Dichtel, W. R. Seeded Growth of Single-Crystal Two-
+Dimensional Covalent Organic Frameworks. Science 2018, 361
+(6397), 52−57.
+
+(13) Li, R. L.; Flanders, N. C.; Evans, A. M.; Ji, W.; Castano, I.;
+Chen, L. X.; Gianneschi, N. C.; Dichtel, W. R. Controlled Growth of
+Imine-Linked Two-Dimensional Covalent Organic Framework Nanoparticles. Chem, Sci. 2019, 10 (13), 3796−3801.
+
+(14) Wang, C.; Zhang, Z.; Zhu, Y.; Yang, C.; Wu, J.; Hu, W. 2D
+Covalent Organic Frameworks: From Synthetic Strategies to
+Advanced Optical-Electrical-Magnetic Functionalities. Adv. Mater.
+2022, 34 (17), No. 2102290.
+(15) Evans, A. M.; Strauss, M. J.; Corcos, A. R.; Hirani, Z.; Ji, W.;
+Hamachi, L. S.; Aguilar-Enriquez, X.; Chavez, A. D.; Smith, B. J.;
+Dichtel, W. R. Two-Dimensional Polymers and Polymerizations.
+Chem. Rev. 2022, 122 (1), 442−564.
+
+(16) Natraj, A.; Landman, I. R.; Pelkowski, C. E.; Burke, D. W.;
+Kewalramani, S.; Dichtel, W. R. Nonclassical Crystallization Processes
+of Single-Crystalline Two-Dimensional Covalent Organic Frameworks. J. Am. Chem. Soc. 2024, 146 (24), 16775−16786.
+
+(17) Thanh, N. T. K.; Maclean, N.; Mahiddine, S. Mechanisms of
+Nucleation and Growth of Nanoparticles in Solution. Chem. Rev.
+2014, 114 (15), 7610−7630.
+(18) Erdemir, D.; Lee, A. Y.; Myerson, A. S. Nucleation of Crystals
+from Solution: Classical and Two-Step Models. Acc. Chem. Res. 2009,
+42 (5), 621−629.
+(19) Karthika, S.; Radhakrishnan, T. K.; Kalaichelvi, P. A Review of
+Classical and Nonclassical Nucleation Theories. Cryst. Growth Des.
+2016, 16 (11), 6663−6681.
+(20) Li, H.; Chavez, A. D.; Li, H.; Li, H.; Dichtel, W. R.; Bredas, J.-L.
+Nucleation and Growth of Covalent Organic Frameworks from
+Solution: The Example of COF-5. J. Am. Chem. Soc. 2017, 139 (45),
+16310−16318.
+(21) Bourda, L.; Krishnaraj, C.; Voort, P. V. D.; Hecke, K. V.
+Conquering the Crystallinity Conundrum: Efforts to Increase Quality
+of Covalent Organic Frameworks. Mater. Adv. 2021, 2 (9), 2811−
+2845.
+
+(22) Ji, W.; Hamachi, L. S.; Natraj, A.; Flanders, N. C.; Li, R. L.;
+Chen, L. X.; Dichtel, W. R. Solvothermal Depolymerization and
+Recrystallization of Imine-Linked Two-Dimensional Covalent Organic Frameworks. Chem. Sci. 2021, 12 (48), 16014−16022.
+
+(23) Wang, W.; Schlüter, A. D. Synthetic 2D Polymers: A Critical
+Perspective and a Look into the Future. Macromol. Rapid Commun.
+2019, 40 (1), No. 1800719.
+(24) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, Crystalline, Covalent Organic Frameworks.
+Science 2005, 310 (5751), 1166−1170.
+
+(25) Smith, B. J.; Dichtel, W. R. Mechanistic Studies of Two-
+Dimensional Covalent Organic Frameworks Rapidly Polymerized
+from Initially Homogenous Conditions. J. Am. Chem. Soc. 2014, 136
+(24), 8783−8789.
+
+(26) Wang, X.; Liu, M.; Wang, X.; Tan, B. Synthesis of Highly
+Crystalline Imine-Linked Covalent Organic Frameworks via Controlling Monomer Feeding Rates in an Open System. Chem. Commun.
+2022, 58 (88), 12313−12316.
+(27) Castano, I.; Evans, A. M.; Li, H.; Vitaku, E.; Strauss, M. J.;
+Brédas, J.-L.; Gianneschi, N. C.; Dichtel, W. R. Chemical Control over
+Nucleation and Anisotropic Growth of Two-Dimensional Covalent
+Organic Frameworks. ACS Cent. Sci. 2019, 5 (11), 1892−1899.
+
+(28) Wang, Z.; Zhang, Y.; Wang, T.; Hao, L.; Lin, E.; Chen, Y.;
+Cheng, P.; Zhang, Z. Organic Flux Synthesis of Covalent Organic
+Frameworks. Chem. 2023, 9 (8), 2178−2193.
+
+(29) Calik, M.; Sick, T.; Dogru, M.; Döblinger, M.; Datz, S.; Budde,
+H.; Hartschuh, A.; Auras, F.; Bein, T. From Highly Crystalline to
+Outer Surface-Functionalized Covalent Organic Frameworksa
+Modulation Approach. J. Am. Chem. Soc. 2016, 138 (4), 1234−1239.
+
+(30) Feriante, C.; Evans, A. M.; Jhulki, S.; Castano, I.; Strauss, M. J.;
+Barlow, S.; Dichtel, W. R.; Marder, S. R. New Mechanistic Insights
+into the Formation of Imine-Linked Two-Dimensional Covalent
+Organic Frameworks. J. Am. Chem. Soc. 2020, 142 (43), 18637−
+18644.
+(31) Gruber, C. G.; Frey, L.; Guntermann, R.; Medina, D. D.;
+Cortés, E. Early Stages of Covalent Organic Framework Formation
+Imaged in Operando. Nature 2024, 630 (8018), 872−877.
+
+(32) Wang, Z.; Du, H.; Evans, A. M.; Ni, X.; Bredas, J.-L.; Li, H.
+Growth of Two-Dimensional Covalent Organic Frameworks on
+Substrates: Insight from Microsecond Atomistic Simulations. Chem,
+Sci. 2024, 15 (42), 17629−17641.
+
+(33) Dighe, A. V.; Bhawnani, R. R.; Podupu, P. K. R.; Dandu, N. K.;
+Ngo, A. T.; Chaudhuri, S.; Singh, M. R. Microkinetic Insights into the
+Role of Catalyst and Water Activity on the Nucleation, Growth, and
+Dissolution during COF-5 Synthesis. Nanoscale 2023, 15 (21), 9329−
+9338.
+(34) Paliwal, S.; Li, W.; Liu, P.; Govind Rajan, A. Generalized Model
+for Inhibitor-Modulated 2D Polymer Growth to Understand the
+Controlled Synthesis of Covalent Organic Frameworks. JACS Au
+2024, 4 (8), 2862−2873.
+(35) Weatherspoon, H.; Peters, B. A Population Balance Model for
+the Kinetics of Covalent Organic Framework Synthesis. J. Chem. Phys.
+2024, 160 (16), 164313.
+(36) Li, H.; Evans, A. M.; Dichtel, W. R.; Bredas, J.-L. Quantitative
+Description of the Lateral Growth of Two-Dimensional Covalent
+Organic Frameworks Reveals Self-Templation Effects. ACS Mater.
+Lett. 2021, 3 (4), 398−405.
+
+(37) Li, H.; Evans, A. M.; Castano, I.; Strauss, M. J.; Dichtel, W. R.;
+Bredas, J.-L. Nucleation-Elongation Dynamics of Two-Dimensional
+Covalent Organic Frameworks. J. Am. Chem. Soc. 2020, 142 (3),
+1367−1374.
+(38) Tian, J.; Treaster, K. A.; Xiong, L.; Wang, Z.; Evans, A. M.; Li,
+H. Taming Two-Dimensional Polymerization by a Machine-Learning
+Discovered Crystallization Model. Angew. Chem., Int. Ed. 2024, 63
+(39), No. e202408937.
+
+(39) Li, H.; Li, H.; Dai, Q.; Li, H.; Brédas, J.-L. Hydrolytic Stability
+of Boronate Ester-Linked Covalent Organic Frameworks. Adv. Theor.
+Simul. 2018, 1 (2), No. 1700015.
+
+Journal of Chemical Information and Modeling
+pubs.acs.org/jcim
+Article
+
+https://doi.org/10.1021/acs.jcim.5c00446
+J. Chem. Inf. Model. 2025, 65, 6027−6037
+6036
+
+Downloaded from pubs.​acs.​org/​jcisd8/​article-pdf/​65/​12/​6027/​41161763/​ci5c00446.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(40) Smith, B. J.; Parent, L. R.; Overholts, A. C.; Beaucage, P. A.;
+Bisbey, R. P.; Chavez, A. D.; Hwang, N.; Park, C.; Evans, A. M.;
+Gianneschi, N. C.; Dichtel, W. R. Colloidal Covalent Organic
+Frameworks. ACS Cent. Sci. 2017, 3 (1), 58−65.
+
+(41) Franco, C.; Rodríguez-San-Miguel, D.; Sorrenti, A.; Sevim, S.;
+Pons, R.; Platero-Prats, A. E.; Pavlovic, M.; Szilágyi, I.; Ruiz Gonzalez,
+M. L.; González-Calbet, J. M.; Bochicchio, D.; Pesce, L.; Pavan, G.
+M.; Imaz, I.; Cano-Sarabia, M.; Maspoch, D.; Pané, S.; De Mello, A.
+J.; Zamora, F.; Puigmartí-Luis, J. Biomimetic Synthesis of Sub-20 Nm
+Covalent Organic Frameworks in Water. J. Am. Chem. Soc. 2020, 142
+(7), 3540−3547.
+
+(42) Evans, A. M.; Castano, I.; Brumberg, A.; Parent, L. R.; Corcos,
+A. R.; Li, R. L.; Flanders, N. C.; Gosztola, D. J.; Gianneschi, N. C.;
+Schaller, R. D.; Dichtel, W. R. Emissive Single-Crystalline Boroxine-
+Linked Colloidal Covalent Organic Frameworks. J. Am. Chem. Soc.
+2019, 141 (50), 19728−19735.
+(43) Shields, B. J.; Stevens, J.; Li, J.; Parasram, M.; Damani, F.;
+Alvarado, J. I. M.; Janey, J. M.; Adams, R. P.; Doyle, A. G. Bayesian
+Reaction Optimization as a Tool for Chemical Synthesis. Nature
+2021, 590 (7844), 89−96.
+(44) Guo, J.; Ranković, B.; Schwaller, P. Bayesian Optimization for
+Chemical Reactions. Chimia (Aarau) 2023, 77 (1-2), 31.
+
+(45) Ranković, B.; Griffiths, R.-R.; Moss, H. B.; Schwaller, P.
+Bayesian Optimisation for Additive Screening and Yield Improvements−beyond One-Hot Encoding. Digital Discovery 2024, 3 (4),
+654−666.
+(46) Schilter, O.; Gutierrez, D. P.; Folkmann, L. M.; Castrogiovanni,
+A.; García-Durán, A.; Zipoli, F.; Roch, L. M.; Laino, T. Combining
+Bayesian Optimization and Automation to Simultaneously Optimize
+Reaction Conditions and Routes. Chem, Sci. 2024, 15 (20), 7732−
+7741.
+(47) Greenhill, S.; Rana, S.; Gupta, S.; Vellanki, P.; Venkatesh, S.
+Bayesian Optimization for Adaptive Experimental Design: A Review.
+IEEE Access 2020, 8, 13937−13948.
+
+(48) Hutter, F.; Hoos, H. H.; Leyton-Brown, K. Sequential Model-
+Based Optimization for General Algorithm Configuration. In Learning
+and Intelligent Optimization; Coello, C. A. C., Ed.; Springer Berlin
+Heidelberg: Berlin, Heidelberg, 2011; 507−523.
+
+(49) Candelieri, A. A Gentle Introduction to Bayesian Optimization.
+In 2021 Winter Simulation Conference (WSC); IEEE: Phoenix, AZ,
+USA, 2021; 1−16.
+
+(50) Häse, F.; Roch, L. M.; Kreisbeck, C.; Aspuru-Guzik, A.
+Phoenics: A Bayesian Optimizer for Chemistry. ACS Cent. Sci. 2018, 4
+(9), 1134−1145.
+
+(51) Wang, X.; Jin, Y.; Schmitt, S.; Olhofer, M. Recent Advances in
+Bayesian Optimization. ACM Comput. Surv. 2023, 55 (13s), 1−36.
+
+(52) Dai, C.; Glotzer, S. C. Efficient Phase Diagram Sampling by
+Active Learning. J. Phys. Chem. B 2020, 124 (7), 1275−1284.
+
+(53) Fong, A. Y.; Pellouchoud, L.; Davidson, M.; Walroth, R. C.;
+Church, C.; Tcareva, E.; Wu, L.; Peterson, K.; Meredig, B.; Tassone,
+C. J. Utilization of Machine Learning to Accelerate Colloidal
+Synthesis and Discovery. J. Chem. Phys. 2021, 154 (22), 224201.
+
+(54) Chitturi, S. R.; Ramdas, A.; Wu, Y.; Rohr, B.; Ermon, S.;
+Dionne, J.; da Jornada, F. H.; Dunne, M.; Tassone, C.; Neiswanger,
+W.; Ratner, D. Targeted Materials Discovery Using Bayesian
+Algorithm Execution. npj Comput. Mater. 2024, 10 (1), 156.
+
+Journal of Chemical Information and Modeling
+pubs.acs.org/jcim
+Article
+
+https://doi.org/10.1021/acs.jcim.5c00446
+J. Chem. Inf. Model. 2025, 65, 6027−6037
+6037
+
+Downloaded from pubs.​acs.​org/​jcisd8/​article-pdf/​65/​12/​6027/​41161763/​ci5c00446.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

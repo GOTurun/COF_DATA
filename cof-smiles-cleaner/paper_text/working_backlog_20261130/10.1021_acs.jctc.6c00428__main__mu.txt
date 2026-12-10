@@ -1,0 +1,1424 @@
+Multiple-Kernel Ridge Regression for Learning the Structure-
+Electronic Property Relationships of Pyranoazacoronene COFs
+
+Alathea E. Davies,* Oreoluwa O. Adesina, Isabella M. Valdez, and Laura de Sousa Oliveira
+
+Cite This: J. Chem. Theory Comput. 2026, 22, 9076−9086
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Covalent organic frameworks (COFs) are highly
+ordered, porous organic materials whose reticular construction
+from tailored nodes and linkers enables atomic-level control over
+structure and function. The design space of COFs is vast with
+virtually unlimited combinations of nodes, linkers, and functional
+groups. Interpretable machine learning (ML) offers a pathway to
+navigate this complexity by identifying the structural features that
+govern materials performance, yet interpretability often comes at
+the cost of predictive accuracy. In this work, we introduce a novel
+multiple-kernel learning framework that achieves both accuracy and
+mechanistic insight. A multiple-kernel ridge regression (MKRR)
+model was trained on band gaps predicted from GFN1-xTB level
+theory for a data set of 232 theoretical pyranoazacoronene (PAC)
+COFs produced from eight different conjugated linkers and 29 functional groups. Modifying these building units alone produced a
+range of band gaps between 0.4−2 eV. Manual analysis of the theoretical band gaps versus the linker indicates that breaking the
+conjugation pathway by altering the bond angle or by introducing a σ-bond increases the band gap while increasing the length of the
+linker decreases the band gap. All functional groups appear to reduce the band gap with three specific electron withdrawing groups
+reducing the band gap near 0.4 eV. For the ML, the building units were represented with three independent kernels that encoded the
+local environments of each node, linker, and functional group calculated from the Smooth Overlap of Atomic Positions (SOAP).
+After decomposing each kernel's contribution to the model's global predictions, we found that the MKRR model successfully
+captures the underlying structure−property relationships that influence the band gap. These results demonstrate that MKRR is an
+effective and interpretable framework for understanding and designing functional COFs.
+■INTRODUCTION
+Since their original publication,1 covalent organic frameworks
+(COFs) have been the focus of numerous experimental and
+theoretical studies on gas storage and separations,2−4 other
+membrane applications5−10 and catalysis.11 The high-surface
+area and high porosity of these materials, as well as their
+modular design, makes them ideal candidates for these
+particular applications. In recent years, there has been growing
+interest in exploring the electronic properties of two-dimensional (2D) hexagonal COFs, in part due to distinctive flat
+bands occurring near the Fermi level, which are sometimes
+accompanied by Dirac cones arising from the lattice
+symmetry.12−16 These unique band characteristics, which
+have been predominantly studied in twisted bilayer graphene,17,18 can produce highly correlated electronic states19
+
+that can manifest exotic phenomena such as ferromagnetism,20,21 superconductivity,22,23 and quantum Hall effects.24
+
+Recent advances in single-crystal synthesis have ignited interest
+in achieving similar electronic properties in 2D COFs.25−28
+
+In addition to synthesizing highly crystalline materials, an
+additional challenge with COFs is the virtually limitless
+number of distinct moieties that can be assembled through
+
+covalent bonding to build these extended frameworks, which
+makes exhaustive exploration infeasible.29,30 Computational
+modeling offers a platform for strategically discovering the
+fundamental relationships between the molecular precursors
+and their subsequent electronic properties, thereby advancing
+our scientific knowledge and offering insight into our ability to
+tune these properties. In 2019, Thomas et al. demonstrated via
+density functional theory (DFT) and tight-binding analyses
+that highly symmetric lattices will produce dispersive bands
+with high charge carrier mobilities in one-dimensional
+polymers, but will produce flat bands with vanishing charge
+mobilities near the Fermi level in 2D π-conjugated polymers.12
+
+These flat bands specifically arise from 3-fold symmetric cores
+which produce hexagonal pores as opposed to 2-fold cores
+
+Received:
+March 6, 2026
+Revised:
+August 12, 2026
+Accepted:
+August 13, 2026
+Published: August 18, 2026
+
+Article
+pubs.acs.org/JCTC
+
+© 2026 American Chemical Society
+
+9076
+https://doi.org/10.1021/acs.jctc.6c00428
+J. Chem. Theory Comput. 2026, 22, 9076−9086
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​22/​17/​9076/​66854073/​acs.​jctc.​6c00428.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+which produce square pores and dispersive bands. Jiang et al.
+corroborated this finding in their thorough review on the
+theoretical band structures and exotic quantum states that arise
+from specific lattice symmetries in COFs and metal−organic
+frameworks (MOFs).13 The same year, Ni et al. used tightbinding analyses to investigate how the frontier molecular
+orbital symmetry of the core and linker precursors informs the
+shape and position of the flat bands and Dirac cones of four
+representative 2D hexagonal COFs.14 Their predominant
+finding was that the flat valence or conduction bands derive
+from cores with doubly degenerate highest occupied molecular
+orbitals (HOMO) or lowest unoccupied molecular orbitals
+(LUMO) while the Dirac cone arises from nondegenerate
+molecular orbitals in the core. Regarding tunability, they found
+that the frontier molecular orbitals of the linkers shift the
+position of the flat bands.
+
+In 2024, researchers from the University of Wyoming
+published a series of novel π-conjugated semiconducting COFs
+synthesized from a pyranoazacoronene (PAC) node.31 This
+PAC node has the same 3-fold symmetry and doubly
+degenerate HOMO−LUMO levels investigated by Ni et al.
+and likewise shows flat bands coupled with Dirac-like cones as
+a result of the underlying honeycomb-Kagome lattice
+symmetry. Moreover, the six synthesized COFs were formed
+from three different functional groups on the nodes and two
+different conjugated linkers, producing experimental band gaps
+ranging between 1 and 1.9 eV and demonstrating the synthetic
+versatility of these PAC COFs. Between the unique electronic
+states and the feasible synthesizability, PAC COFs provide a
+unique “scaffold” upon which the structure-electronic property
+relationships of 2D hexagonal COFs can be explored. In this
+work, we investigate 232 theoretical PAC COFs produced
+from eight different linkers varying in length and conjugation
+and 29 functional groups of different electron-withdrawing and
+electron-donating behavior, thereby modulating the band gap
+around the values observed in the initial PACs publication.31
+
+The band gap of these theoretical COFs was calculated with
+the density functional tight-binding (DFTB) model, GFN1xTB. In directly analyzing the structure-band gap trends, we
+confirm that various means of breaking the conjugation
+pathway of the linker increases the band gap. In contrast,
+lengthening the linker and maintaining conjugation reduces the
+band gap. All functional groups, regardless of electronwithdrawing or electron-donating behavior, reduced the band
+gap.
+
+Qualitative structure−property relationships (QSPRs) such
+as the ones outlined above can be determined by strategically
+investigating a small but representative set of frameworks, as is
+done in the first part of this publication, or they can be
+interpreted from high-throughput machine learning
+(ML).32−35 The benefit of such an approach is that it can
+discover generalized trends that appear across a large sample of
+materials, as well as trends that are not overtly evident.
+However, there is often a trade-off between the complexity of
+the ML algorithmand thus its predictive powerand its
+interpretability. Most ML models are “black boxes”, meaning
+that samples are input, predictions are output, and it is difficult
+to untangle what correlations are influencing the models'
+predictions. In this quasi-high-throughput study, we leverage a
+multiple-kernel ridge regression36 (MKRR) model that learns
+from the Smooth Overlap of Atomic Positions (SOAP)37,38 of
+each building unit (node, linker, and functional group) across
+the aforementioned data set of theoretical 2D PAC COFs.
+Three similarity kernels representing each building unit are
+independently optimized and interpreted to determine the
+structure−property trends relating to the theoretical band gap.
+The structure−property relationships identified in the manual
+analysis were reinforced by the MKRR model by decomposing
+the contribution of each kernel (in other words, the
+contribution of each building unit) to the ML predicted
+band gap. This work presents a novel ML approach for
+predicting the properties of reticular materials that is both
+accurate and interpretable.
+■COMPUTATIONAL DETAILS
+
+The 232 theoretical structures studied in this work were built
+with the Python package pyCOFBuilder.39 Eight carbon-based
+linkers were chosen to study the effect of conjugation pathway
+and molecular length on the electronic properties. Figure S2
+displays the molecular precursors with -Q indicating where the
+linker connects to the PAC node (Figure S1). Twenty-nine
+functional groups were selected from the pyCOFBuilder library
+covering a range of electron-withdrawing groups (EWG) and
+electron-donating groups (EDG). The structures of these
+precursors are also presented in the Supporting Information
+(SI) (Figure S3) with -R indicating where the group bonds to
+the PAC node. All but the phenanthrene structures were built
+with the hcb-a net.40−42 Due to the unique symmetry of the
+phenanthrene linker, the hcb net was used to assemble the
+backbone of the phenanthrene PAC COFs. The.cif files for all
+
+Figure 1. All extended COFs with -H functionalized PACs nodes and (a) benzene, (b) bent naphthalene, (c) linear naphthalene, (d) bent
+anthracene, (e) linear anthracene, (f) phenanthrene, (g) biphenyl, and (h) terphenyl linkers.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.6c00428
+J. Chem. Theory Comput. 2026, 22, 9076−9086
+9077
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​22/​17/​9076/​66854073/​acs.​jctc.​6c00428.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+232 structures and the pyCOFBuilder.cjson files are openly
+available through Zenodo. The DOI is given in the Data
+Availability statement. Figure 1 demonstrates the extended
+structures of all eight linkers with -H functionalized nodes. The
+structures in Figure 1 were generated with OVITO.43
+
+The GFN1-xTB model44 implemented with DFTB+45 was
+utilized for minimization and electronic structure calculations.
+This model was chosen by comparing its band gaps with those
+obtained from conventional DFT46−48 employing the PBE
+functional49 with D3 dispersion corrections;50 from third-order
+DFTB using the 3ob-3−1 parameter set51−54 with dispersion
+corrections; and from experimental two-point band gap
+measurements.31 The GFN1-xTB model reproduced the
+trends observed with DFT while providing a faster alternative
+for handling such a large number of calculations. To expedite
+producing the data set, the band gaps were calculated for
+monolayers instead of stacked structures. A brief justification
+for this decision is included in the SI section titled “Monolayer
+Versus AA-Slipped”. The specifics for each calculation method
+are detailed in the SI. Tabulated band gaps are provided in
+Figure S4 and Table S1. All band structures were calculated
+along the path of high-symmetry corresponding to the P6/
+mmm space-group (Γ-K-M-Γ). All of the GFN1-xTB predicted
+band gaps are included in a.csv file available through Zenodo.
+
+The data set was split 70% for training and 30% for testing.
+The training data was sampled to include 70%−75% of the low
+band gap structures in order to account for outliers in the data
+while also balancing the fit of the model. Tables demonstrating
+the performance of each model incorporating difference
+percentages of the low band gap data in the training are
+included in the SI (see Table S5). The performance and
+analysis of each model was averaged over five randomly
+generated seeds. Four separate models were trained, including
+the MKRR, to test feature sets and to benchmark against
+known architectures: a random forest (RF) and a kernel ridge
+regression (KRR) model, both trained on the stoichiometric
+feature set, a KRR model trained on the material-averaged
+SOAPs, and the MKRR model trained on building unitaveraged SOAPs. The RF and KRR models were written with
+scikit-learn,55 and the MKRR models were written with
+himalaya.56 The code for the stoichiometric KRR and average
+SOAP KRR was adapted from Rosen et al.33 Stoichiometric
+features were calculated similarly to the methods of He et al.57
+
+with atomic values tabulated from the NIST database.58 For
+the stoichiometric models, the 13 element properties used
+were atomic number, group number, period number, electronegativity, electron affinity, melting temperature, boiling
+temperature, density, first ionization energy, number of valence
+electrons in the p-orbital, the van der Waals radius, the
+covalent radius, and polarizability. The arithmetic mean and
+standard deviation were calculated for each structure based on
+the fraction of each element present in that unit cell. As the
+COFs in this work have very similar elemental compositions,
+the minimum and maximum were excluded as descriptors since
+there would be little to no variance. This resulted in 26
+descriptors for the RF and KRR stoichiometric models.
+
+Stoichiometry feature sets are among the simplest physicsinformed descriptors, and can produce reliable predictions
+depending on the data set.57,59,60 However, they lack
+information about local connectivity, which is particularly
+important for predicting electronic properties. Descriptors
+such as SOAP are well suited for such properties, since they
+encode local atomic environments by expanding Gaussian
+
+smoothed atomic positions in terms of spherical harmonics
+and radial basis functions. For more detailed explanations of
+SOAP, we direct the reader toward the original publications.37,38 This descriptor has been highly successful in
+predicting various electronic structure properties and electron
+densities.33,61−63 Lange et al. trained a LASSO regression
+model on the average SOAP for each atomic species to
+decompose the impact of each atomic environment on the
+solubility of a lipid molecule.64 Since COFs and other modular
+frameworks can be decomposed into their secondary building
+units, we were inspired by Lange et al. to average the SOAP
+over atoms in each building unit, rather than averaged over
+atomic species. This established the mathematics for
+calculating the individual kernels in the MKRR model, and is
+an unique approach to applying ML on reticular materials. The
+dscribe65 package was used to calculate the SOAP features.37,38
+
+The similarity kernel for the SOAP KRR was built by averaging
+the SOAP vector over all atoms in the unit cell, as was done by
+Rosen et al.33 The MKRR utilizes three individual similarity
+kernels that compare the nodes, linkers, and functional groups
+between pairs of materials. Atoms were categorized into their
+respective building units by their ID number in the structure
+file, and then the SOAP vector was averaged over these atoms.
+Additional methodology specifics and hyperparameters are
+detailed in the SI. All scripts used for and produced by this
+work are openly available on GitHub. The link to the
+repository is given in the Data Availability statement.
+■RESULTS AND DISCUSSION
+
+Establishing the QSPRs
+
+While the primary intent of this manuscript is to introduce the
+MKRR framework as it is applied to COFs, this section serves
+to establish the known QSPRs arising from these structural
+modifications, against which the interpretable ML results will
+be validated. Band gap trends are plotted in Figure 2. The
+trends corresponding to linkers are plotted in Figure 2a with all
+three trend lines originating from the benzene linker. The
+plotted band gaps correspond to the -H functionalized PACs
+COFs, as an example, since these trends are generally
+maintained across all functional groups. This can be seen in
+Figure 2b, where all band gap values are plotted according to
+functional group in the x-axis and color coordinated
+corresponding to the linker as indicated by the legend.
+EWGs have been sorted to the left and EDGs have been sorted
+to the right of the dashed red lines.
+
+The first QSPR discussed is the relationship between the
+linker and the band gap. The primary modulating characteristic
+is the effective length of the conjugation pathway over the
+linkers. The first trend (first panel in Figure 2a) corresponds to
+linkers with an optimal, unperturbed conjugation pathway
+between nodes with increasing length. In this instance, the
+band gap decreases as the length of the linker increases. This
+can be attributed to increased splitting of the energy levels as
+additional benzene rings are added.66,67 On the other hand,
+disruption to the conjugation pathway will generally widen the
+band gap. This is demonstrated through two case studies:
+changing the bond angles of the linker (second panel in Figure
+2a), and changing the bonds between rings in the linker from
+aromatic to single bonds (third panel in Figure 2a). If only the
+bond angle between the linker and the node is changed
+(second panel in Figure 2a), the band gap will initially increase
+from benzene to bent naphthalenebecause of the disrupted
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.6c00428
+J. Chem. Theory Comput. 2026, 22, 9076−9086
+9078
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​22/​17/​9076/​66854073/​acs.​jctc.​6c00428.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+conjugation pathwaybut will decrease from bent naphthalene to bent anthracene. This is because, while the conjugation
+is initially disrupted at the node, the longer and linear shape of
+the linker provides more orbital overlap than seen in
+naphthalene. Therefore, the band gap decreases again.
+However, if the bond angles within the linker are also changed,
+in the case of anthracene to phenanthrene, then the band gap
+will continue to increase. In summary, the opening of the band
+gap is attributed to increased bending in the linker which
+corresponds to reduced orbital overlap and a disrupted
+conjugation pathway.68 Similarly, in the second case study
+where the aromatic bonds between rings are replaced with σbonds (third panel in Figure 2a), the band gap increases along
+with the number of rings.69 Particularly in the terphenyl linker,
+the free rotation of the central ring significantly reduces the
+orbital overlap, resulting in the most band gap opening for
+nearly all functional groups.
+
+The observable trends between the characteristics of the
+functional group and the band gap are more subtle. If the -H
+functionalized PAC COF is taken as the reference nonfunctionalized COF, then almost all other functional groups
+reduce the band gap. This result has been discussed by other
+authors.70,71 Both of these publications demonstrate that, in
+
+order to characterize the effect of EWGs/EDGs on the band
+structure, the vacuum level for each structure must be
+subtracted from the band energies. They conclude that while
+both types of groups reduce the overall band gap, EWGs lower
+the conduction band minimum more than they lower the
+valence band maximum and vice versa for EDGs.70,71
+
+Calculating the vacuum levels for all 232 structures was
+beyond the scope of this work. However, it does appear that in
+Figure 2b, the EDGs in this work generally reduce the band
+gap more than the EWGs, which was similarly noted by Zhang
+et al.71
+
+There are three notable EWGs that are the exceptions to
+this: −NO, −DMPE, and −CHS, all of which lower the band
+gap to between 0.4−0.9 eV. The commonality between these
+three functional groups is the relatively small HOMO−LUMO
+gaps of the functionalized node molecular precursors. We
+believe that this small gap is mismatched with the HOMO−
+LUMO gap of the linker precursors, resulting in degenerate
+nonbonding orbitals with very localized electrons. Table S12
+shows the HOMO−LUMO values for a subset of functionalized PAC precursors, for comparison, and all of the linker
+precursors. The −DMPE, −CHS, and −NO functionalized
+nodes have notably smaller HOMO−LUMO gaps than any of
+the linker precursors, indicating a mismatch in the energy
+levels when forming the extended COF structure. Semiconductors with these narrow band gaps are frequently utilized
+in optoelectronic devices operating in the near-infrared
+region.72,73 Organic semiconductors in particular are a
+promising alternative to commercial inorganic materials
+based on their band gap tunability, reduced production costs,
+and mechanical flexibility.73−75 Furthermore, these particular
+functional groups produce flat bands directly near the Fermi
+level in addition to those present from the 3-fold symmetry of
+the PAC node, making these electronic states more accessible
+to strongly correlated electron interactions.76 Figures S18 and
+S19 show the band structures and projected density of states
+over each building unit for the benzene and phenanthrene
+COFs with −DMPE, −CHS, and −NO. In each case, the
+primary contributor to the flat bands at the valence edge are
+the functional groups, indicating the presence of strongly
+localized electrons in these functional groups.
+
+ML Predictions and Analysis
+
+The average predictions and performance metrics of the four
+ML models are displayed in Figure 3. We will note here that all
+four models have greater uncertainty in predicting the low
+band gap structures (−DMPE, −CHS, and −NO) than the
+higher band gap structures. A discussion on this result,
+specifically with respect to the MKRR model, is included at the
+end of this section. The lowest performing model is the
+stoichiometric RF model (Figure 3a). While this model
+performs reasonably for the higher band gaps, it does not
+capture the low band gaps nearly as well. The stoichiometric
+KRR model performs slightly better in this low band gap
+region (Figure 3b). It is likely that the KRR model
+outperforms the RF here because of the structural similarities
+among COFs within this relatively small data set. Since the
+node remains the same across all 232 structures, structural
+variations are only due to the linker and functional group. As
+KRR works by comparing the similarity of data points, it makes
+sense that on this particular data set, the KRR model would
+perform better than the RF. It is also interesting to note that
+while the RF required all 26 features to achieve the best
+
+Figure 2. (a) Band gap trends corresponding to linker structures,
+which are shown in each panel next to the corresponding band gap
+value and labeled in the x-axis. (b) Band gap trends corresponding to
+functional groups, as plotted in the x-axis. Each color corresponds to a
+linker as indicated by the legend. Electron withdrawing groups are
+plotted to the left and electron-donating groups are plotted to the
+right of the red dashed lines. Hydrogen is placed in the middle of
+these dashed lines as the reference functional group. The labels in the
+x-axis correspond to the pyCOFBuilder codes, which can be found in
+Figure S3.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.6c00428
+J. Chem. Theory Comput. 2026, 22, 9076−9086
+9079
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​22/​17/​9076/​66854073/​acs.​jctc.​6c00428.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+performance, the KRR only required 16 features and was more
+accurate. Figures with the mean feature importance calculated
+from permutation importance and Shapley (SHAP) values for
+the RF and KRR models are included in the SI. These figures
+indicate which 16 features were used for the KRR model.
+Across the five seeds, the RF seems to be learning primarily
+from the average and standard deviation of the electron affinity
+and the average ionization energy over atoms in the unit cell.
+Since there is a chemical association between the conduction
+band minimum (valence band maximum) and electron affinity
+(ionization potential),70 it is possible that the RF model is
+learning to distinguish between chemically meaningful features.
+The KRR model, however, primarily learns from the average
+electron affinity, the standard deviation of polarizability and
+the standard deviation of melting temperature. Since the KRR
+architecture learns by comparing similarities between data
+points, correlations between features may assist in distinguishing small compositional differences between structures,
+although these features may not be truly and chemically
+correlated. For instance, while electron affinity and polarizability are not physically correlated properties, their
+respective average and standard deviation in this data set
+appear to be inversely correlated (see Figure S17 left).
+Individual plots of the pairwise correlations between the
+average electron affinity and other important features for the
+KRR model are included in Figures S16 and S17. Across the
+entire feature set, there does appear to be many other linear
+and monotonic relationships as demonstrated by the Pearson
+and Spearman rank heatmaps, respectively, plotted in Figure
+S15.
+
+The SOAP KRR (Figure 3c) has a significantly improved
+MAE and R2 relative to the stoichiometric models. This
+demonstrates that for this data set, local connectivity is a
+greater predictor of the band gap than composition. Despite
+the improved predictive capability and in contrast to the
+interpretability of the stoichiometric features, since the SOAP
+calculation transforms the atomic coordinates into a higherorder representation, it is not possible to interpret which
+specific structural features are the most influential to model
+learning through approaches like permutation importance or
+SHAP values. This is where the MKRR model offers an
+advantage. A small but notable improvement in accuracy is
+achieved with the MKRR model over the KRR model (Figure
+3d). As was mentioned in the computational details, the
+MKRR model learns from three kernels each representing the
+similarity of nodes, linkers, and functional groups between
+pairs of materials. When the SOAP vector is averaged over all
+atoms in the unit cell, some of the acute details and structural
+information may be lost. Thus, in comparison to the KRR
+model, the MKRR model is able to learn from these finer
+details embedded in the individual similarity kernels, thus
+producing a slightly more accurate prediction. This also has the
+added benefit of interpretability. Since the three kernels have
+been independently optimized, the contributions of each
+building unit to the global band gap prediction can be
+decomposed, giving insight into how the model ranks
+individual building units toward the band gap prediction. For
+MKRR, the global predicted property can be calculated by eq
+1.
+
+Figure 3. Average prediction and performance of the four band gap ML models. In each figure, the x-axis is the ML predicted band gap and the yaxis is the GFN1-xTB theoretical band gap. (a) The RF model with stoichiometric descriptors. (b) The KRR with stoichiometric descriptors. (c)
+The KRR model with SOAP descriptors averaged per material. (d) The MKRR model with average SOAP descriptors for each building block.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.6c00428
+J. Chem. Theory Comput. 2026, 22, 9076−9086
+9080
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​22/​17/​9076/​66854073/​acs.​jctc.​6c00428.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+=
+[
+×
++
+×
++
+×
+]
+y
+w K
+K
+K
+exp(
+)
+exp(
+)
+exp(
+)
+i
+i
+N
+N
+L
+L
+R
+R
+
+(1)
+
+In eq 1, wi is the optimized weight coefficient for the training
+sample, i. KN, KL, and KR are the node, linker, and functional
+group similarity kernels, respectively. The values exp(δN),
+exp(δL), and exp(δR) are the optimized kernel weights. The
+contribution of each building unit to the predicted band gap of
+the training sample can then be calculated by multiplying the
+training sample weight by the desired building unit kernel and
+associated kernel weight. For each seed, the contribution of
+each building unit was calculated for all of the training samples.
+These values were then grouped together by either their linker
+or functional group, normalized by the difference between the
+minimum and maximum values within each seed, and then
+averaged across the five seeds.
+
+Beginning with the predicted trends over linkers, the
+normalized MKRR contributions, including errors across
+seeds, are plotted in ascending order in Figure 4a. From linear
+anthracene to terphenyl, the order of these normalized
+contributions indicates that the model has learned that a
+more disrupted conjugation pathway contributes to a larger
+band gap, and vice versa. It is again reiterated here that these
+
+normalized contributions do not correlate to higher or lower
+global band gaps, but rather raising or lowering the MKRR
+prediction as a result of the linker. Starting with the first and
+lowest group, the three linear linkers (linear anthracene, linear
+naphthalene, and benzene) disrupt the conjugation pathway
+the least, resulting in the lowest contributions to the band gaps
+(i.e., correlating to the smallest band gaps). Then, in the next
+group (bent anthracene and bent naphthalene), the bent bond
+angle between the linker and the node disrupts the conjugation
+pathway and increases the band gap. With phenanthrene, the
+zigzag bond angles between the fused rings further disrupts the
+conjugation pathway, producing a band gap that is higher than
+bent naphthalene but lower than biphenyl, where the σ-bond
+disrupts the conjugation pathway even more. Finally, terphenyl
+has the largest contribution to the band gap because of the
+second σ-bond and free rotation of the central ring, supporting
+our claim that the MKRR has successfully learned the integral
+relationship between the linker and band gap.
+
+The ranks over functional groups, as plotted in the x-axis,
+also trend with an increasing contribution to the band gap
+toward -H, indicating that the model has learned patterns that
+generally reproduce the band gap trends. Note that the x-axis
+labels again correspond to the pyCOFBuilder codes used for
+the precursors. The highest contribution to the band gap is
+seen with -H and then decreases toward −CHS, -DMPE, and
+-NO, regardless of EWG or EDG behavior. If H is taken as the
+baseline, Figure 4b can equivalently be interpreted to show
+that the functional groups on the left contribute most to
+reducing the band gap. Across all of the functional groups,
+most of the EDGs have slightly lower contributions to the
+band gap prediction while most of the EWGs have slightly
+higher contributions. Again, this corresponds to the QSPRs
+detailed in the previous section, further supporting the
+interpretability of the MKRR model.
+
+The relative importance of each building unit to the model
+can also be determined by comparing the performance of
+individual KRR models trained on only one building unit
+kernel and MKRR models trained on two of the three kernels.
+Table 1 lists the accuracy of these models. The individual
+
+kernel models perform equally poorly, which underpins the
+necessity of either using KRR with a SOAP averaged over all
+atoms or at least two kernels representing different building
+units. It is noted that the Linker + R-Group model likely
+performs well on this test because the node is the same across
+all of the theoretical structures, therefore only information on
+the linker and functional group are strictly necessary to
+correlate trends between the band gap and the structure in this
+data set. However, a marginal improvement is still seen after
+including the node. This is likely because some (if little, see
+
+Figure 4. Normalized average contribution of linkers (a) and r-groups
+(b) to the MKRR predicted band gap. In both figures, the x-axis is
+plotted in order of ascending contribution to the predicted band gap.
+These trends mirror the QSPRs plotted in Figure 2. The x-axis labels
+in (b) correspond to the pyCOFBuilder codes.
+
+Table 1. MAE and R2 Averaged over Five Seeds from Six
+Different KRR/MKRR Band Gap Models Trained Either on
+Singular Building Unit Kernels or a Combination of Two
+Kernels
+
+Model
+MAE (eV)
+R2
+
+Node-only
+0.1
+0.854
+Linker-only
+0.172
+0.431
+R-Group-only
+0.138
+0.775
+Node + Linker
+0.088
+0.855
+Node + R-Group
+0.081
+0.915
+Linker + R-Group
+0.052
+0.943
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.6c00428
+J. Chem. Theory Comput. 2026, 22, 9076−9086
+9081
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​22/​17/​9076/​66854073/​acs.​jctc.​6c00428.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Figure S6) structural information about the attached functional
+groups and linkers are included in the SOAP for the node. In
+other data sets where the node composition and structure
+varies, the contribution of this building unit is expected to
+significantly inform the predicted properties, and thus should
+be included for analysis. For the sake of completeness, it is
+included in our final MKRR model presented here.
+
+The generalizability of the MKRR architecture was tested by
+withholding each linker and functional group from the training
+data, in order to elucidate how the model performed on unseen
+structures. Trends in the resultant test performance were
+analyzed alongside the respective SOAP kernels (e.g., if a linker
+was withheld, the values of the linker SOAP kernel were
+analyzed). The R2 values of these tests are included in Tables
+S7 and S8 for linkers and functional groups, respectively.
+Across all 37 tests (29 functional groups and 8 linkers), with a
+few exceptions, the model generalized better to unseen linkers
+than unseen functional groups.
+
+We will first present the analysis of the linker tests. In order
+of highest to lowest R2, the model generalizes best to benzene,
+biphenyl, bent naphthalene, linear naphthalene, terphenyl, bent
+anthracene, linear anthracene, and phenanthrene. This trend
+appears to group the linkers according to the number of
+aromatic carbon rings present; first benzene, then two ring
+linkers (naphthalenes and biphenyl), and finally, three ring
+linkers (anthracenes, phenanthrene, and terphenyl). This trend
+in performance seems reasonable given that all 8 linkers
+contain at least one aromatic ring, meaning that the model
+should be able to interpolate well for benzene. Similarly, all but
+1 linker has two aromatic rings, so the interpolation is largely
+successful. We begin to see performance decrease with three
+aromatic rings, since only 3 of the 7 training structures contain
+three rings. This interpretation is supported by the linker
+kernel heatmaps in Figure S7, which displays the Frobenius
+normalized kernel on the left (the input to the MKRR model)
+and the cosine similarity kernel on the right. Since the linker
+kernel is only computed for atoms in the linkers, the choice of
+functional group has little-to-no effect on the relative values
+between linkers. Because an 8 × 8 kernel is much easier to
+visualize than a 232 × 232 kernel, the -H functionalized values
+were selected for simplicity. As this kernel is normalized by the
+Frobenius norm of the training set, the diagonal values indicate
+the relative magnitude of the similarity overlap between the
+linker and the total training data. However, low values can arise
+either because the linker is essentially dissimilar to the training
+set (no meaningful overlap) or because it shares only a modest
+portion of its structure with patterns present in the training
+data, and vice versa for bright spots (high similarity or a large
+section of the structure is highly similar). Hence, the cosine
+similarity kernel is included to distinguish between structures
+that are completely dissimilar to the training set and those that
+only share a modest degree of similarity. In other words, the
+Frobenius−normalized kernel gives a notion of magnitude, and
+the cosine kernel helps separate “zero” from “small but
+nonzero” similarity.
+
+In the Frobenius normalized kernel, benzene has the
+brightest spot in the heatmap, indicating that the benzene
+linker is the most similar to the training structures. This
+supports the conclusion that the model generalizes best to
+benzene because it shares the highest degree of similarity with
+the training data (one aromatic ring). The values begin to
+darken as the diagonal moves from bent naphthalene to linear
+anthracene, indicating decreased similarity with the training
+
+set, which correlates to a decrease in test performance.
+Biphenyl, as one of the top performing groups, has a dark value
+in the Frobenius kernel. If biphenyl was truly dissimilar to the
+training data, then we would expect the cosine similarity kernel
+to contain an almost entirely dark row. However, the cosine
+similarity row for biphenyl contains midrange values, indicating
+that biphenyl has some similarity to the training data.
+Therefore, the interpretation of the Frobenius kernel is not
+that biphenyl is dissimilar, but that it has a small portion of its
+structure (i.e., a single aromatic ring) that is similar to the
+training data. In contrast, terphenyl contains a dark Frobenius
+value and a midrange to dark row in the cosine similarity
+kernel, indicating that the decreased test performance is likely
+due to a small similarity with the training data. One of the
+outliers in this analysis is phenanthrene. Its Frobenius diagonal
+indicates a higher degree of similarity, and its cosine row
+similarly shows high similarity with the a majority of the other
+linkers. However, the model performs the worst on
+phenanthrene when it is removed for testing. Notably, the
+model also underpredicts most of the phenanthrene values
+(Figure S7 left). In analyzing the boxplots of all band gaps
+categorized by their linker (Figure S7 right), benzene through
+bent anthracene have similar ranges of band gaps while
+phenanthrene has a higher similar range to biphenyl and
+terphenyl. Therefore, since the kernel indicates that phenanthrene is similar to the other fused linkers, the model is likely
+to underpredict its band gaps and fail to generalize.
+
+The MKRR scheme successfully generalizes when linkers are
+removed from the training data because of the large similarity
+between linkers in this data set: they're all carbon-based,
+aromatic chains. The functional groups, however, are much
+more chemically and structurally diverse. Therefore, it is of
+little surprise that the MKRR model largely fails to predict on
+most structures when they are removed according to their
+functional group (see Table S8). The notable exceptions are
+-H, -F, -Cl, -Br, and -I. Based on the dark off-diagonal values of
+these functional groups in the Frobenius kernel (Figure S10),
+they do not appear to have a high similarity with one another,
+relative to the magnitude of the entire data set. However, when
+each row is isolated, many of the other single-atom groups
+appear in the top 5 highest similar structures (see Table S11),
+meaning that these single-atom groups are likely influencing
+the model predictions. One exception is -H, which does not list
+the other single-atom groups as highly similar due to the fact
+that there are other functional groups containing hydrogen
+atoms. There exists a clear correlation between the raw SOAP
+vectors of these atoms and their PAC COF band gaps, as
+demonstrated in Figure S9 left and right, respectively. The
+position of the highest peak in the SOAP vector is inversely
+related to its average band gap (e.g., -H has its highest peak at a
+low range but has the highest average band gap), thus the
+model is able to extrapolate the band gap given the trend
+between these single-atom groups.
+
+As mentioned at the start of this section, all of the models,
+including the MKRR model, have greater uncertainties
+predicting the low band gaps than the separated higher band
+gaps. By analyzing how the model performs when these
+structures (-DMPE, −CHS, and -NO) are included or
+removed from the training data, we demonstrate that this
+uncertainty is a limitation of both the structure-only informed
+descriptor and sampling size. The MKRR scheme has some of
+the highest errors predicting for these three functional groups
+when they are removed for testing (Table S8). Their Frobenius
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.6c00428
+J. Chem. Theory Comput. 2026, 22, 9076−9086
+9082
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​22/​17/​9076/​66854073/​acs.​jctc.​6c00428.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+diagonal values range from reasonably high (-DMPE) to
+midrange (−CHS) and very low (-NO), therefore, there is no
+consistent dissimilar-or-similar correlation. In analyzing each
+respective row, however, it becomes evident that the three low
+band gap groups are not seen as structurally similar to one
+another (see Table S10). Since kernel regression makes
+predictions by comparing the similarity of descriptors, there is
+no data indicating to the model that these three structures
+share similar properties, therefore, this decreased performance
+is an indicator of descriptor failure. The presence of these three
+structures, however, also acts as strong outliers, rather than a
+true bimodal distribution, which skews the model predictions.
+When comparing the performances in Table S8 to the
+Frobenius kernel (Figure S10) of cyclic-containing or primarily
+carbon functional groups (-DMPE, -PHEN, -EEPO, -MEPO,
+-EMEPO, -EPO, -OEEPO, -tBu and −CH3), the model sees
+these structures as similar to one another and the training data,
+but fails to generalize well. As -DMPE is included among the
+cyclic-containing groups, we suspected that its structural
+similarity was skewing the predictions. Upon removing
+-DMPE, −CHS, and -NO from the training data and then
+testing performance again (Table S9), the performance for
+each of these groups notably improves, indicating that these
+low band gap structures act more as heavily weighted outliers
+rather than isolated regions of different structure−property
+relationships. While this stems in part from the inability of the
+SOAP descriptor to represent the other chemical and energetic
+aspects of these functional groups, it is also a sampling
+limitation. Despite the structural dissimilarities between these
+functional groups, including more structures with lower band
+gaps in the data set leads to a modest performance
+improvement in this region. With additional data, it may be
+possible to identify relationships that distinguish the two band
+gap groups and help clarify, rather than distort, the predictions.
+■CONCLUSIONS
+It is well established that DFTB methods are much faster than
+traditional DFT calculations77 with only a marginal loss in
+accuracy, as demonstrated by the results of our model
+benchmarking in the SI. The aim of this work was to
+investigate how modifications to linkers and functional groups
+affect the electronic band gap of PAC COFs and to identify the
+underlying QSPRs, so that we could assess the interpretability
+of the MKRR model using data for which the linker and
+functional−group chemistry was explicitly known. A key
+computational advantage of this model is its interpretability.
+Consequently, it should be broadly useful in scenarios where
+DFTB is unavailable or cannot reliably capture the target
+property. Although the time and computational savings from
+using DFTB to model geometries are not dramatic relative to
+the model training time (as shown in Table 2), they would be
+more substantial for more computationally expensive methods.
+Additionally, the model appears to perform reasonably well
+even with limited data, which is another clear benefit. We also
+anticipate this model architecture to be applicable in instances
+where researchers have a large data set of reticular structures
+with known band gaps (e.g., from databases like QMOF33,78 or
+EC-MOFs79) or when the researchers have initial parameters
+that they would like to maintain while optimizing the structure
+for a target property, as is the case in this study. This work
+initially began as an investigation into how to modulate the
+band gap of PAC COFs to inform our experimental
+collaborators of optimal building unit combinations. Along
+
+the way, we designed this model architecture as a means of
+expediting the interpretation of the structure−property
+relationships with respect to the varying building units. Table
+2 shows that for the 232 structures considered herein, the total
+time to relax the atomic structures and calculate the electronic
+properties with the GFN1-xTB model was nearly 1,450 h, or
+roughly 60 days, with the majority of this time spent relaxing
+the structures. In contrast, the collective time for preparing the
+MKRR model, including computing the SOAP kernel from the
+atomic structures and hyperparameterizing the kernel weights,
+took less than 1 min. In future studies where we are interested
+in diversifying the node and linker structures, we can quickly
+generate the training data by coupling a shallow structural
+relaxation with a high-fidelity k-point mesh, producing a
+sufficiently relaxed electron density to generate a reliable band
+gap estimate. The structures and affiliated band gaps can then
+be used to train a new, or fine-tune an existing, MKRR model
+to accelerate interpretation of the guiding design principles.
+Furthermore, while we have utilized this model for predicting
+band gaps, with a sufficient descriptor set and knowledge of the
+atoms located in each building unit, we believe this model can
+be applied to many other property predictions (e.g., binding
+affinity, electrical conductivity, formation energy).
+
+The modular nature of COFs and MOFs is uniquely suited
+for multiple-kernel learning where each kernel can be built
+from synthetically meaningful building blocks. While materials
+chemists are able to modify the bulk structure of reticular
+materials by changing these building units at the atomic scale,
+most machine learning models are not “aware” that these
+moieties are unique, independent, and modifiable. To address
+this, we have specifically designed the MKRR model to
+interpret the combination of specific building units, and their
+differences, to inform the prediction of a global property. In
+contrast to other accurate but complex models, this allows for
+an interpretable understanding of which building blocks are
+influencing the global property and how. In this work, we have
+deployed it to predict the theoretical band gap of 232
+theoretical pyranoazacoronene COFs. In analyzing the
+independently learned coefficients of each of the three kernels
+associated with the three types of building units used herein,
+we were able to determine that the model successfully learned
+the relationship between the length of the linker and the band
+gap. Longer uninterrupted conjugation pathways narrow the
+band gap while disruptions to the conjugation pathway, of
+varying degrees, widen the band gap. The model was also able
+
+Table 2. A Comparison of the Timing for Running All 232
+GFN1-xTB Calculations to Produce the Relaxed Electronic
+Structures, Computing the SOAP Kernel, and
+Hyperparameterizing the MKRR Modela
+
+Calculation
+Timing
+
+GFN1-xTB Relaxation
+1444.4 h
+GFN1-xTB Electronic Structure
+1.7 h
+Total GFN1-xTB
+1446.04 h
+SOAP Calculation
+16.5 s
+MKRR Hyperparameterization
+40 s
+Total MKRR Training
+56.5 s
+MKRR Inference
+0.142 s
+aOnce the optimized kernel weights were determined, the five test/
+train seeds were run through the model for inference. For ease of
+comparison, all of these calculations were done using 8 cores on a
+CPU compute node.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.6c00428
+J. Chem. Theory Comput. 2026, 22, 9076−9086
+9083
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​22/​17/​9076/​66854073/​acs.​jctc.​6c00428.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+to successfully learn that both EWGs and EDGs lower the
+COF band gap. Furthermore, in this theoretical data set, we
+found three unique functional groups that produced narrowgap semiconducting COFs with band gaps between 0.4 and 0.9
+eV. The combined narrow band gaps with flat bands could
+make these materials promising candidates for further study in
+strongly correlated electronic applications.
+
+The structures designed in this work were narrowly focused
+on carbon-only linkers and organic functional groups placed
+only on the PAC node. Other publications have found that
+functionalizing the linker, rather than the node, can enhance
+charge carrier mobility.15,71,80 This functionalization strategy is
+a promising approach to enhance the hopping transport
+between PAC nodes while still maintaining the flat bands that
+arise from 3-fold symmetry of the node, and warrants further
+investigation. A more exhaustive study could also incorporate
+linkers of different compositions beyond carbon; functional
+groups that include metal ions; and topologies beyond the twodimensional hexagonal structures.
+■ASSOCIATED CONTENT
+
+Data Availability Statement
+All of the pyCOFBuilder files; a.csv file with the GFN1-xTB
+band gaps, Fermi level, conduction band minimum, and
+valence band maximum;.csv files with the feature data,
+including kernels; and.zip files including.xyz structure files
+and band gap figures for all 232 structures are available freely
+through Zenodo at the permanent DOI: 10.5281/zenodo.
+21079537. All of the Python scripts, including the machine
+learning models and analysis, can be found in the following
+GitHub repository: https://github.com/ADavies2/cofs-mkrr.
+git.
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.jctc.6c00428.
+
+Additional descriptions of modeling approaches and
+hyperparameters; chemical structure of the pyranoazacoronene (PAC) node utilized with pyCOFBuilder to
+assemble the theoretical structures; chemical structures
+of all linking molecules utilized with pyCOFBuilder to
+assemble the theoretical structures; a heatmap of the
+node kernel computed from the SOAP vectors of the
+node atoms in each of the labeled structures; training
+and testing mean absolute error (MAE) for different
+splits containing the specified percentage of low band
+gap data points in the training data; different kernels for
+the stoichiometric KRR model were tested and the
+results were averaged over five seeds generated for the
+70-75% low band gap split; mean permutation
+importance for each feature in every training seed of
+the stoichiometric RF model; and HOMO−LUMO
+values calculated from GFN1-xTB for molecular
+precursors (PDF)
+■AUTHOR INFORMATION
+
+Corresponding Author
+
+Alathea E. Davies −School of Computing, University of
+
+Wyoming, Laramie, Wyoming 82071, United States;
+
+orcid.org/0009-0009-4190-5555; Email: adavies2@
+uwyo.edu
+
+Authors
+
+Oreoluwa O. Adesina −Department of Chemistry, University
+
+of Wyoming, Laramie, Wyoming 82071, United States
+Isabella M. Valdez −Department of Chemistry, University of
+
+Wyoming, Laramie, Wyoming 82071, United States
+Laura de Sousa Oliveira −Department of Chemistry,
+
+University of Wyoming, Laramie, Wyoming 82071, United
+States
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.jctc.6c00428
+
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+The authors thank the following individuals for their influential
+feedback and discussions throughout the course of this work:
+Dr. John Hoberg, Dr. Michael Wenzel, Dr. Bhausaheb
+Dhokale, Felix Gboyero, Dr. Dane Taylor, and Dr. Guga
+Mikaberidze. All simulations and calculations were performed
+on the Advanced Research Computing Center, Medicine Bow
+Computing Environment at the University of Wyoming. A.D.'s
+contributions were partially supported by the National Science
+Foundation Award NSF DMREF-2118592 and the University
+of Wyoming School of Computing Graduate Scholars program,
+both of which supported her as a graduate student when she
+began this work. O.A.'s contributions were fully supported by
+the Department of Energy Award DE-SC0024156. O.A.
+trained and hyperparameterized the RF and KRR stoichiometry models; assisted in analysis of the KRR SOAP model;
+performed the monolayer and stacking comparison calculations; and assisted in data visualization, writing, and editing of
+the final manuscript and SI.
+■REFERENCES
+
+(1) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, crystalline, covalent organic frameworks.
+Science 2005, 310, 1166−1170.
+
+(2) Han, S. S.; Furukawa, H.; Yaghi, O. M.; Goddard Iii, W. A.
+Covalent organic frameworks as exceptional hydrogen storage
+materials. J. Am. Chem. Soc. 2008, 130, 11580−11581.
+
+(3) Furukawa, H.; Yaghi, O. M. Storage of hydrogen, methane, and
+carbon dioxide in highly porous covalent organic frameworks for clean
+energy applications. J. Am. Chem. Soc. 2009, 131, 8875−8883.
+
+(4) Spaulding, V.; Zosel, K.; Duong, P. H.; Li-Oakey, K. D.;
+Parkinson, B. A.; Gomez-Gualdron, D. A.; Hoberg, J. O. A selfassembling, biporous, metal-binding covalent organic framework and
+its application for gas separation. Mater. Advan. 2021, 2, 3362−3369.
+
+(5) Duong, P. H.; Kuehl, V. A.; Mastorovich, B.; Hoberg, J. O.;
+Parkinson, B. A.; Li-Oakey, K. D. Carboxyl-functionalized covalent
+organic framework as a two-dimensional nanofiller for mixed-matrix
+ultrafiltration membranes. J. Membr. Sci. 2019, 574, 338−348.
+
+(6) Nguyen, H. L.; Hanikel, N.; Lyle, S. J.; Zhu, C.; Proserpio, D.
+M.; Yaghi, O. M. A porous covalent organic framework with voided
+square grid topology for atmospheric water harvesting. J. Am. Chem.
+Soc. 2020, 142, 2218−2221.
+
+(7) Duong, P. H. H.; Shin, Y. K.; Kuehl, V. A.; Afroz, M. M.;
+Hoberg, J. O.; Parkinson, B.; Van Duin, A. C.; Li-Oakey, K. D.
+Molecular interactions and layer stacking dictate covalent organic
+framework effective pore size. ACS Appl. Mater. Interfaces 2021, 13,
+42164−42175.
+(8) Kuehl, V. A.; Duong, P. H.; Sadrieva, D.; Amin, S. A.; She, Y.; Li-
+Oakey, K. D.; Yarger, J. L.; Parkinson, B. A.; Hoberg, J. O. Synthesis,
+postsynthetic modifications, and applications of the first quinoxaline-
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.6c00428
+J. Chem. Theory Comput. 2026, 22, 9076−9086
+9084
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​22/​17/​9076/​66854073/​acs.​jctc.​6c00428.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+based covalent organic framework. ACS Appl. Mater. Interfaces 2021,
+13, 37494−37499.
+(9) Wang, M.; Zhang, P.; Liang, X.; Zhao, J.; Liu, Y.; Cao, Y.; Wang,
+H.; Chen, Y.; Zhang, Z.; Pan, F.; et al. Ultrafast seawater desalination
+with covalent organic framework membranes. Nat. Sustainability
+2022, 5, 518−526.
+(10) Duong, P. H.; Shin, Y. K.; Kuehl, V. A.; Afroz, M. M.; Hoberg,
+J. O.; Parkinson, B.; van Duin, A. C.; Li-Oakey, K. D. Mechanistic
+study of pH effect on organic solvent nanofiltration using
+carboxylated covalent organic framework as a modeling and
+experimental platform. Sep. Purif. Technol. 2022, 282, No. 120028.
+
+(11) Rogge, S. M. J.; Bavykina, A.; Hajek, J.; Garcia, H.; Olivos-
+Suarez, A. I.; Sepúlveda-Escribano, A.; Vimont, A.; Clet, G.; Bazin, P.;
+Kapteijn, F.; et al. Metal-organic and covalent organic frameworks as
+single-site catalysts. Chem. Soc. Rev. 2017, 46, 3134−3184.
+
+(12) Thomas, S.; Li, H.; Zhong, C.; Matsumoto, M.; Dichtel, W. R.;
+Bredas, J.-L. Electronic structure of two-dimensional π-conjugated
+covalent organic frameworks. Chem. Mater. 2019, 31, 3051−3065.
+
+(13) Jiang, W.; Ni, X.; Liu, F. Exotic topological bands and quantum
+states in metal-organic and covalent-organic frameworks. Acc. Chem.
+Res. 2021, 54, 416−426.
+
+(14) Ni, X.; Li, H.; Liu, F.; Brédas, J.-L. Engineering of flat bands
+and Dirac bands in two-dimensional covalent organic frameworks
+(COFs): relationships among molecular orbital symmetry, lattice
+symmetry, and electronic-structure characteristics. Mater. Horiz. 2022,
+9, 88−98.
+(15) Merkel, K.; Greiner, J.; Ortmann, F. Understanding the
+electronic pi-system of 2D covalent organic frameworks with Wannier
+functions. Sci. Rep. 2023, 13, No. 1685.
+
+(16) Dong, J.; Yang, L.; Gao, Q.; Zhai, X.; Cheng, Z.; Li, D.; Liu, D.;
+Cui, B. Enantiomorphic kagome bands sandwiched Dirac cones in
+two-dimensional covalent organic framework. Phys. B 2025, 712,
+No. 417300.
+
+(17) Bistritzer, R.; MacDonald, A. H. Moiré bands in twisted
+double-layer graphene. Proc. Natl. Acad. Sci. U.S.A. 2011, 108, 12233−
+12237.
+(18) Lisi, S.; Lu, X.; Benschop, T.; de Jong, T. A.; Stepanov, P.;
+Duran, J. R.; Margot, F.; Cucchi, I.; Cappelli, E.; Hunter, A.; et al.
+Observation of flat bands in twisted bilayer graphene. Nat. Phys. 2021,
+17, 189−193.
+(19) Cao, Y.; Rodan-Legrain, D.; Rubies-Bigorda, O.; Park, J. M.;
+Watanabe, K.; Taniguchi, T.; Jarillo-Herrero, P. Tunable correlated
+states and spin-polarized phases in twisted bilayer-bilayer graphene.
+Nature 2020, 583, 215−220.
+
+(20) Mielke, A. Exact ground states for the Hubbard model on the
+Kagome lattice. J. Phys. A: Math. Gen. 1992, 25, 4335−4345.
+
+(21) Mielke, A. Ferromagnetism in single-band Hubbard models
+with a partially flat band. Phys. Rev. Lett. 1999, 82, No. 4312.
+
+(22) Balents, L.; Dean, C. R.; Efetov, D. K.; Young, A. F.
+Superconductivity and strong correlations in moiré flat bands. Nat.
+Phys. 2020, 16, 725−733.
+
+(23) Volovik, G. E. Graphite, graphene, and the flat band
+superconductivity. JETP Lett. 2018, 107, 516−517.
+
+(24) Kane, C. L.; Mele, E. J. Quantum spin Hall effect in graphene.
+Phys. Rev. Lett. 2005, 95, No. 226801.
+
+(25) Sasmal, H. S.; Aiyappa, H. B.; Bhange, S. N.; Karak, S.; Halder,
+A.; Kurungot, S.; Banerjee, R. Superprotonic conductivity in flexible
+porous covalent organic framework membranes. Angew. Chem. 2018,
+130, 11060−11064.
+(26) Galeotti, G.; De Marchi, F.; Hamzehpoor, E.; MacLean, O.;
+Rajeswara Rao, M.; Chen, Y.; Besteiro, L. V.; Dettmann, D.; Ferrari,
+L.; Frezza, F.; et al. Synthesis of mesoscale ordered two-dimensional
+π-conjugated polymers with semiconducting properties. Nat. Mater.
+2020, 19, 874−880.
+(27) Evans, A. M.; Giri, A.; Sangwan, V. K.; Xun, S.; Bartnof, M.;
+Torres-Castanedo, C. G.; Balch, H. B.; Rahn, M. S.; Bradshaw, N. P.;
+Vitaku, E.; et al. Thermally conductive ultra-low-k dielectric layers
+based on two-dimensional covalent organic frameworks. Nat. Mater.
+2021, 20, 1142−1148.
+
+(28) Moisanu, C. M.; Eckvahl, H. J.; Stern, C. L.; Wasielewski, M.
+R.; Dichtel, W. R. A paired-ion framework composed of vanadyl
+porphyrin molecular qubits extends spin coherence times. J. Am.
+Chem. Soc. 2024, 146, 28088−28094.
+
+(29) Geng, K.; He, T.; Liu, R.; Dalapati, S.; Tan, K. T.; Li, Z.; Tao,
+S.; Gong, Y.; Jiang, Q.; Jiang, D. Covalent organic frameworks: design,
+synthesis, and functions. Chem. Rev. 2020, 120, 8814−8933.
+
+(30) Ji, C.; Shao, H.; Pu, Y.; Zhang, H.; Li, H.; Li, W.-H.; Zhu, N.;
+Zhao, W.; Jiang, D.; Zhao, D. 2D Open Framework Materials:
+Chemistry, Materials, and Applications. Adv. Mater. 2025, 37,
+No. e13499.
+
+(31) Coe-Sessions, K.; Davies, A. E.; Dhokale, B.; Wenzel, M. J.;
+Mahmoudi Gahrouei, M.; Vlastos, N.; Klaassen, J.; Parkinson, B. A.;
+Oliveira, L. d. S.; Hoberg, J. O. Functionalized Graphene via a One-
+Pot Reaction Enabling Exact Pore Sizes, Modifiable Pore Functionalization, and Precision Doping. J. Am. Chem. Soc. 2024, 146, 33056−
+33063.
+(32) Jablonka, K. M.; Ongari, D.; Moosavi, S. M.; Smit, B. Big-data
+science in porous materials: materials genomics and machine learning.
+Chem. Rev. 2020, 120, 8066−8129.
+
+(33) Rosen, A. S.; Iyer, S. M.; Ray, D.; Yao, Z.; Aspuru-Guzik, A.;
+Gagliardi, L.; Notestein, J. M.; Snurr, R. Q. Machine learning the
+quantum-chemical properties of metal-organic frameworks for
+accelerated materials discovery. Matter 2021, 4, 1578−1597.
+
+(34) De Vos, J. S.; Ravichandran, S.; Borgmans, S.; Vanduyfhuys, L.;
+Van Der Voort, P.; Rogge, S. M.; Van Speybroeck, V. Highthroughput screening of covalent organic frameworks for carbon
+capture using machine learning. Chem. Mater. 2024, 36, 4315−4330.
+
+(35) Wei, Q.; Qiu, J.; Wang, R.; Sun, Z.; Xie, Y.; Chen, Y.; Wan, Y.
+Accelerating Band Gap Prediction and High-Throughput Screening of
+Covalent Organic Frameworks Based on Transfer Learning. J. Phys.
+Chem. C 2025, 129, 7126−7133.
+
+(36) Bach, F. R.; Lanckriet, G. R.; Jordan, M. I. In Multiple kernel
+learning, conic duality, and the SMO algorithm; ACM Digital Library,
+2004; p 6.
+(37) Bartók, A. P.; Kondor, R.; Csányi, G. On representing chemical
+environments. Phys. Rev. B 2013, 87, No. 184115.
+
+(38) De, S.; Bartók, A. P.; Csányi, G.; Ceriotti, M. Comparing
+molecules and solids across structural and alchemical space. Phys.
+Chem. Chem. Phys. 2016, 18, 13754−13769.
+
+(39) Oliveira, F. L.; Esteves, P. M. pyCOFBuilder: A python package
+for automated creation of Covalent Organic Framework models based
+on the reticular approach. J. Chem. Inf. Model. 2024, 64, 3278−3289.
+
+(40) Yaghi, O. M.; O'Keeffe, M.; Ockwig, N. W.; Chae, H. K.;
+Eddaoudi, M.; Kim, J. Reticular synthesis and the design of new
+materials. Nature 2003, 423, 705−714.
+
+(41) Delgado-Friedrichs, O.; O'Keeffe, M. Crystal nets as graphs:
+Terminology and definitions. J. Solid State Chem. 2005, 178, 2480−
+2485.
+(42) Ockwig, N. W.; Delgado-Friedrichs, O.; O'Keeffe, M.; Yaghi, O.
+M. Reticular chemistry: occurrence and taxonomy of nets and
+grammar for the design of frameworks. Acc. Chem. Res. 2005, 38,
+176−182.
+(43) Stukowski, A. Visualization and analysis of atomistic simulation
+data with OVITO-the Open Visualization Tool. Modell. Simul. Mater.
+Sci. Eng. 2010, 18, No. 015012.
+
+(44) Grimme, S.; Bannwarth, C.; Shushkov, P. A robust and accurate
+tight-binding quantum chemical method for structures, vibrational
+frequencies, and noncovalent interactions of large molecular systems
+parametrized for all spd-block elements (Z= 1−86). J. Chem. Theory
+Comput. 2017, 13, 1989−2009.
+
+(45) Hourahine, B.; Aradi, B.; Blum, V.; Bonafe, F.; Buccheri, A.;
+Camacho, C.; Cevallos, C.; Deshaye, M.; Dumitricǎ, T.; Dominguez,
+A.; et al. DFTB+, a software package for efficient approximate density
+functional theory based atomistic simulations. J. Chem. Phys. 2020,
+152, No. 124101, DOI: 10.1063/1.5143190.
+(46) Kresse, G.; Hafner, J. Ab initio molecular dynamics for liquid
+metals. Phys. Rev. B 1993, 47, No. 558.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.6c00428
+J. Chem. Theory Comput. 2026, 22, 9076−9086
+9085
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​22/​17/​9076/​66854073/​acs.​jctc.​6c00428.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(47) Kresse, G.; Furthmüller, J. Efficiency of ab-initio total energy
+calculations for metals and semiconductors using a plane-wave basis
+set. Comput. Mater. Sci. 1996, 6, 15−50.
+
+(48) Kresse, G.; Furthmüller, J. Efficient iterative schemes for ab
+initio total-energy calculations using a plane-wave basis set. Phys. Rev.
+B 1996, 54, No. 11169.
+
+(49) Perdew, J. P.; Burke, K.; Ernzerhof, M. Generalized gradient
+approximation made simple. Phys. Rev. Lett. 1996, 77, No. 3865.
+
+(50) Grimme, S.; Antony, J.; Ehrlich, S.; Krieg, H. A consistent and
+accurate ab initio parametrization of density functional dispersion
+correction (DFT-D) for the 94 elements H-Pu. J. Chem. Phys. 2010,
+132, No. 154104, DOI: 10.1063/1.3382344.
+(51) Gaus, M.; Cui, Q.; Elstner, M. DFTB3: Extension of the selfconsistent-charge density-functional tight-binding method (SCC-
+DFTB). J. Chem. Theory Comput. 2011, 7, 931−948.
+
+(52) Gaus, M.; Goez, A.; Elstner, M. Parametrization and
+benchmark of DFTB3 for organic molecules. J. Chem. Theory Comput.
+2013, 9, 338−354.
+(53) Gaus, M.; Lu, X.; Elstner, M.; Cui, Q. Parameterization of
+DFTB3/3OB for sulfur and phosphorus for chemical and biological
+applications. J. Chem. Theory Comput. 2014, 10, 1518−1537.
+
+(54) Kubillus, M.; Kubar, T.; Gaus, M.; Rezac, J.; Elstner, M.
+Parameterization of the DFTB3 method for Br, Ca, Cl, F, I, K, and Na
+in organic and biological systems. J. Chem. Theory Comput. 2015, 11,
+332−342.
+(55) Pedregosa, F.; Varoquaux, G.; Gramfort, A.; et al. Scikit-learn:
+Machine Learning in Python. J. Mach. Learn. Res. 2011, 12, 2825−
+2830.
+(56) la Tour, T. D.; Eickenberg, M.; Nunez-Elizalde, A. O.; Gallant,
+J. L. Feature-space selection with banded ridge regression. NeuroImage
+2022, 264, No. 119728.
+(57) He, Y.; Cubuk, E. D.; Allendorf, M. D.; Reed, E. J. Metallic
+metal-organic frameworks predicted by the combination of machine
+learning methods and ab initio calculations. J. Phys. Chem. Lett. 2018,
+9, 4562−4569.
+(58) Coursey, J. S.; Schwab, J. D.; Tsai, J. J.; Dragoset, R. A. Atomic
+Weights and Isotopic Compositions with Relative Atomic Masses
+2015, https://www.nist.gov/pml/atomic-weights-and-isotopiccompositions-relative-atomic-masses.
+
+(59) Zhuo, Y.; Mansouri Tehrani, A.; Brgoch, J. Predicting the band
+gaps of inorganic solids by machine learning. J. Phys. Chem. Lett. 2018,
+9, 1668−1673.
+(60) Gladkikh, V.; Kim, D. Y.; Hajibabaei, A.; Jana, A.; Myung, C.
+W.; Kim, K. S. Machine learning for predicting the band gaps of ABX3
+perovskites from elemental properties. J. Phys. Chem. C 2020, 124,
+8905−8918.
+(61) Musil, F.; De, S.; Yang, J.; Campbell, J. E.; Day, G. M.; Ceriotti,
+M. Machine learning for the structure-energy-property landscapes of
+molecular crystals. Chem. Sci. 2018, 9, 1289−1300.
+
+(62) Grisafi, A.; Lewis, A. M.; Rossi, M.; Ceriotti, M. Electronicstructure properties from atom-centered predictions of the electron
+density. J. Chem. Theory Comput. 2023, 19, 4451−4460.
+
+(63) Achar, S. K.; Bernasconi, L.; Johnson, J. K. Machine learning
+electron density prediction using weighted smooth overlap of atomic
+positions. Nanomaterials 2023, 13, No. 1853.
+
+(64) Lange, J. J.; Anelli, A.; Alsenz, J.; Kuentz, M.; O'Dwyer, P. J.;
+Saal, W.; Wyttenbach, N.; Griffin, B. T. Comparative analysis of
+chemical descriptors by machine learning reveals atomistic insights
+into solute-lipid interactions. Mol. Pharmaceutics 2024, 21, 3343−
+3355.
+(65) Laakso, J.; Himanen, L.; Homm, H.; Morooka, E. V.; Jäger, M.
+O.; Todorović, M.; Rinke, P. Updates to the DScribe library: New
+descriptors and derivatives. J. Chem. Phys. 2023, 158, No. 234802,
+DOI: 10.1063/5.0151031.
+
+(66) Zhu, P.; Meunier, V. Electronic properties of two-dimensional
+covalent organic frameworks. J. Chem. Phys. 2012, 137, No. 244703,
+DOI: 10.1063/1.4772535.
+
+(67) Raptakis, A.; Croy, A.; Dianat, A.; Gutierrez, R.; Cuniberti, G.
+Exploring the similarity of single-layer covalent organic frameworks
+
+using electronic structure calculations. RSC Adv. 2022, 12, 12283−
+12291.
+(68) Gámez-Valenzuela, S.; Echeverri, M.; Gómez-Lor, B.; Martínez,
+J. I.; Delgado, M. C. R. In silico design of 2D polymers containing
+truxene-based platforms: insights into their structural and electronic
+properties. J. Mater. Chem. C 2020, 8, 15416−15425.
+
+(69) Rahman, M. A.; Thakur, S.; Hopkins, P. E.; Giri, A. Engineering
+the electronic and thermal properties of two-dimensional covalent
+organic frameworks. J. Phys. Chem. C 2023, 127, 11157−11166.
+
+(70) Chen, W.; Li, H.; Liang, X.; Tang, Y.; Liu, Z.; He, Y.;
+Schwingenschlogl, U. Interfacial energy level modulation by tuning
+the electronic character of covalent organic frameworks: a linker
+functionalization strategy. J. Phys. Chem. C 2022, 126, 21496−21506.
+
+(71) Zhang, H.; Zhang, L.; Dong, S.; Duan, X.; Zhu, D.; Ni, B.-J.;
+Lyu, C. Regulating energy band structures of triazine covalent organic
+frameworks with electron-donating/withdrawing substituents for
+visible-light-responsive photocatalytic tetracycline degradation and
+Cr (VI) reduction. J. Hazard. Mater. 2023, 446, No. 130756.
+
+(72) Scharber, M. C.; Sariciftci, N. S. Low Band Gap Conjugated
+Semiconducting Polymers. Adv. Mater. Technol. 2021, 6,
+No. 2000857.
+
+(73) Hu, Y.; Li, S.; Shi, M.; Chen, H. Bandgap Narrowing: From
+Molecular Design to Versatile Applications in Organic Solar Cells.
+ACS Energy Lett. 2026, 11, 68−78.
+
+(74) Yang, N.; Cui, Y.; Fu, W.; Ma, X.; Zhang, T.; Wang, W.; Xiao,
+Y.; Chen, Z.; Kang, Q.; Zuo, G.; Hou, J. Low-cost Narrow-Bandgap
+Organic Semiconductor for Efficient Photovoltaic and Photodetection
+Applications. ACS Energy Lett. 2025, 10, 2468−2476.
+
+(75) Hu, Z.; Fu, M.; Chen, J.; et al. Fine-Tuning of Alkyl Side
+Chains in Ultra-Low Bandgap Polymers To Effectively Suppress the
+Dark Current for Short-Wavelength Infrared Organic Photodetectors.
+ACS Appl. Mater. Interfaces 2025, 17, 28447−28458.
+
+(76) Geng, S.; Wang, X.; Guo, R.; et al. Experimental realization of
+dice-lattice flat band at the Fermi level in layered electride YCl. Nat.
+Commun. 2026, 17, No. 2213.
+
+(77) Gahrouei, M. M.; Vlastos, N.; D'Souza, R.; Odogwu, E. C.; de
+Sousa Oliveira, L. Benchmark Investigation of SCC-DFTB against
+Standard and Hybrid DFT to Model Electronic Properties in Two-
+Dimensional MOFs for Thermoelectric Applications. J. Chem. Theory
+Comput. 2024, 20, 3976−3992.
+
+(78) Rosen, A. S.; Fung, V.; Huck, P.; O'Donnell, C. T.; Horton, M.
+K.; Truhlar, D. G.; Persson, K. A.; Notestein, J. M.; Snurr, R. Q. Highthroughput predictions of metal-organic framework electronic properties: theoretical challenges, graph neural networks, and data
+exploration. npj Comput. Mater. 2022, 8, No. 112.
+
+(79) Zhang, Z.; Valente, D. S.; Shi, Y.; Limbu, D. K.; Momeni, M.
+R.; Shakib, F. A. In Silico High-Throughput Design and Prediction of
+Structural and Electronic Properties of Low-Dimensional Metal-
+Organic Frameworks. ACS Appl. Mater. Interfaces 2023, 15, 9494−
+9507.
+(80) Sheng, J.-L.; Dong, H.; Meng, X.-B.; Tang, H.-L.; Yao, Y.-H.;
+Liu, D.-Q.; Bai, L.-L.; Zhang, F.-M.; Wei, J.-Z.; Sun, X.-J. Effect of
+different functional groups on photocatalytic hydrogen evolution in
+covalent-organic frameworks. ChemCatChem 2019, 11, 2313−2319.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.6c00428
+J. Chem. Theory Comput. 2026, 22, 9076−9086
+9086
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​22/​17/​9076/​66854073/​acs.​jctc.​6c00428.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

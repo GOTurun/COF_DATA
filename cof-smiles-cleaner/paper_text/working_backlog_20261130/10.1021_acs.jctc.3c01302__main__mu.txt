@@ -1,0 +1,1212 @@
+Intuitive and Efficient Approach to Determine the Band Structure of
+Covalent Organic Frameworks from Their Chemical Constituents
+
+Changchun Ding,*,# Xiaoyu Xie,# Linjiang Chen, and Alessandro Troisi*
+
+Cite This: J. Chem. Theory Comput. 2024, 20, 1252−1262
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: The optical, electronic, and (photo) catalytic
+properties of covalent organic frameworks (COFs) are largely
+determined by their electronic structure and, specifically, by their
+Frontier conduction and valence bands (VBs). In this work, we
+establish a transparent relationship between the periodic electronic
+structure of the COFs and the orbital characteristics of their
+individual molecular building units, a relationship that is
+challenging to unravel through conventional solid-state calculations. As a demonstration, we applied our method to five COFs
+with distinct framework topologies. Our approach successfully
+predicts their first-principles conduction and VBs by expressing
+them as a linear combination of the Frontier molecular orbitals
+localized on the COF fragments. We demonstrate that our method
+allows for the rapid exploration of the impact of chemical modifications on the band structures of COFs, making it highly suitable for
+further application in the quest to discover new functional materials.
+
+1. INTRODUCTION
+Covalent organic frameworks (COFs) have become one of the
+most investigated topics in materials chemistry since the first
+synthesis of COF-1 and COF-5 carried out by Yaghi and coworkers.1−4 COFs are constructed from organic molecular
+building blocks stitched together through dynamic covalent
+bonds, yielding two- or three-dimensional (two- or threedimensional) crystalline structures. COFs can be designed in a
+bottom-up manner from molecular building blocks using
+reticular chemistry principles.5 COF structures can be
+purposefully targeted by a judicious choice of building blocks,
+allowing them to be rationally designed and fine-tuned by
+synthesis to enhance their functionality.6−9 For a number of
+possible applicationssuch as catalysis and electric conductionenvisioned for COFs, their functional properties
+are crucially affected by their electronic-structure properties.
+For example, a narrow band gap of COFs can increase their
+visible light absorption and may afford an efficient photocatalyst.10,11 The development of COF materials for electrochemical energy storage is influenced by the COFs' ability to
+transport electronic charges, which is determined by their band
+structures.7 The electronic structure and, by extension, many
+optoelectronic properties of COFs derive from their
+topological structures and constituent building blocks, denoted
+as “cores” and “linkers”.12 However, this modular nature of
+COFs is lost in the commonly adopted approaches to
+computing COFs' electronic structures of COFs based on
+periodic density functional theory (DFT) calculations. Nevertheless, periodic DFT calculations have been routinely
+
+employed to study the electronic structures of COFs for
+functional properties such as charge transport13−16 and
+photocatalysis.17,18 However, the high computational costs
+associated with periodic DFT calculations render them
+unsuitable for large-scale computational screening of COFs
+for the desired functions. Moreover, it is complicated to
+investigate any molecular level factors that impact a COF's
+electronic structure and properties within the periodic DFT
+picture.
+
+A natural step forward in the rationalization of the COF
+electronic structure is to exploit the modular nature of COFs
+and connect the electronic properties of a COF's molecular
+constituents with the band structure of the framework. Such an
+intuitive approach will establish a direct connection between
+the synthetic design approach (based on fragments, connectivity, and topology) and electronic structure calculations
+(based on the same three elements). The objective of this work
+is, therefore, to construct a model that computes the band
+structure of a COF by using the molecular orbitals localized on
+its constituents and the interactions between them. In essence,
+the modular approach to COF synthesis will be paired with a
+
+Received:
+November 28, 2023
+Revised:
+January 19, 2024
+Accepted:
+January 22, 2024
+Published: February 2, 2024
+
+Article
+pubs.acs.org/JCTC
+
+© 2024 The Authors. Published by
+
+American Chemical Society
+
+1252
+https://doi.org/10.1021/acs.jctc.3c01302
+J. Chem. Theory Comput. 2024, 20, 1252−1262
+
+This article is licensed under CC-BY 4.0
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​20/​3/​1252/​1670928/​ct3c01302.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+modular approach to the interpretation of their electronic
+properties. Moreover, this modular approach to the computation of COF band structures is computationally efficient, as
+only DFT calculations of COF fragments are performed.
+
+We first present our methodology and then its application to
+five prototypical COFs with different framework topologies:
+sql, hcb, kg m, dia, and pts, with the first three being 2D
+topologies and the last two being 3D topologies.19−26 We use
+DFT calculations to extract the parameters of the constituents
+and their interactions, exploring different partitioning of the
+COF into fragments. We then express the electronic
+Hamiltonian in k-space and reconstruct the band structure
+from molecular orbitals on the fragments, which are compared
+with standard periodic DFT results. Finally, we illustrate how
+the model derived in this way can be interrogated to explore
+the effects of chemical modifications to a COF on its electronic
+structure.
+
+2. METHODOLOGY
+
+2.1. Band Structure from Fragment Molecular
+Orbitals. We wish to evaluate valence (conduction) bands
+of the COF by using occupied (unoccupied) Frontier orbitals
+χa localized on fragments (cores and linkers) of the COF as a
+basis. The Bloch function ϕa (k) of occupied (or unoccupied)
+local orbitals χa is used as the basis function in k-space
+
+T
+k
+N
+e
+( )
+1
+( )
+
+T
+
+k T
+a
+a
+
+i
+=
+·
+
+(1)
+
+where T is the lattice vector with respect to a reference unit
+cell and χa(T) is the local orbital χa in the unit cell T.
+
+By neglecting the interaction between occupied and
+unoccupied orbitals, the valence (or conduction) bands ψi
+(k) of the COF can be expressed as a linear combination of
+these occupied (or unoccupied) basis functions
+
+k
+k
+k
+c
+( )
+( ) ( )
+i
+
+i
+
+ai
+a
+=
+
+(2)
+
+Here, cai(k) is the linear combination coefficient in k-space and
+can be calculated by solving the general eigenproblem
+
+H k C k
+S k C k
+k
+( ) ( )
+( ) ( ) ( )
+=
+(3)
+
+where [C(k)]ai = cai(k). H(k) and S(k) is the effective
+Hamiltonian and overlap matrix in the subspace spanned by
+the basis function set {ϕa (k)}, which can be constructed using
+real-space Hamiltonian matrices H(r) and overlap matrices S(r)
+
+H k
+k
+k
+
+T
+
+H
+T
+
+H
+
+H
+e
+
+e
+
+0
+
+( )
+( )
+( )
+
+( )
+( )
+
+( )
+
+T
+
+k T
+
+T
+
+k T
+
+ab
+a
+b
+
+a
+b
+
+i
+
+r
+
+ab
+
+i
+( )
+
+[
+]
+=
+| |
+
+=
+| |
+
+=
+[
+]
+
+·
+
+·
+
+(4.1)
+
+and
+
+S k
+T
+S
+T
+e
+e
+0
+( )
+( )
+( )
+( )
+
+T
+
+k T
+
+T
+
+k T
+ab
+a
+b
+
+i
+r
+
+ab
+
+i
+( )
+[
+]
+=
+|
+=
+[
+]
+·
+·
+
+(4.2)
+
+H(r) (T) (S(r) (T)) is the real-space Hamiltonian (overlap)
+matrix, whose row and column basis is the local orbital set χa in
+the reference unit cell and unit cell T, respectively. The band
+structure of the COF is built from the eigenenergy ε(k)
+obtained from the reduced model Hamiltonian in eq 3.
+
+In practice, the COF is separated into core and linker
+fragments, and index a can be rewritten as {a,A} with A being
+the index for the fragment (c for cores and l for linkers, as
+shown in Figure 1). Several MO orbitals on these fragments
+(saturated with −H) are defined as the local orbital set {χa,A}.
+Then, the matrix elements [H(r)(T)]a,A;b,B and [S(r)(T)]a,A;b,B in
+eqs 4.1 and 4.2 can be obtained using one of three options
+below,
+
+A. T = 0, A = B, and a = b (orbital energy of the local
+
+orbital χa,A): [H(r)(T)]a,A;a,A = εa,A and [S(r)(0)]a,A;a,A = 1
+with εa,A being the DFT orbital energy of χa,A.
+
+Figure 1. Illustration of the COF model (2D TP-COF as an example). (a) Unit cells of TP-COF and real-space coupling terms between linked
+core-linker, which are considered in our calculation. The gray area represents the reference unit cell. (b) Chemical structure of core and linker for
+TP-COF.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.3c01302
+J. Chem. Theory Comput. 2024, 20, 1252−1262
+1253
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​20/​3/​1252/​1670928/​ct3c01302.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+B. T = 0, A = B, and a ≠b (orbital coupling between local
+
+orbital on the same fragment): [H(r)(T)]a,A;b,B = 0,
+[S(r)(T)]a,A;b,B = 0.
+C. Others (coupling terms among different fragments):
+
+Only nearest neighbor interactions among fragments are
+considered. Therefore, if fragment A in the reference
+unit and B in unit cell T are not in contact by chemical
+bonding or π−π stacking, [H(r)(T)]a,A;b,B = 0 and
+[S(r)(T)]a,A;b,B = 0.
+For these interacting terms, the dimer system of these two
+fragments is built (adding H atoms if there are bond breaking),
+and the Fock matrix F̂ of the dimer is computed using DFT.
+Notably, in all cases considered here, the relevant fragment
+orbitals have no weight on the saturating C−H bond, an
+expected occurrence for pi-conjugated cores and linkers of
+interest here (a failure of this approach can be easily detected
+
+from orbital inspection). Then, the approach to deal with the
+orbital orthonormalization issue is Löwdin orthogonalization,27
+
+which is applied to the subset χ: {χa,A (0), χb,B (T)} in the
+dimer system
+
+H
+T
+T
+F
+0
+( )
+( )
+( )
+r
+
+a A b B
+a A
+b B
+( )
+
+, ; ,
+,
+,
+[
+]
+=
+| |
+(5)
+
+with
+
+S 1/2
+=
+(6)
+
+Here, S is the overlap matrix of set χ. Then [S(r)(T)]a,A;b,B =
+0.
+In essence, the band calculation requires the computation of
+isolated fragments and the dimer of interacting fragments in all
+possible orientations. These calculations require just a few
+hours on a single CPU. The results are somewhat dependent
+
+Figure 2. Results of TP-COF (hcb). (a) Topological structure with the partitioning core and linker. (b) Parameter set for CBs (orbital energy
+terms in black, core-linker coupling terms in blue, and π−π coupling terms on c direction in red). (c) CBs and VBs band structure results. The color
+in the right computed band diagram (the reduced model) encodes the fractional contribution of the core orbital on the corresponding band. In
+Section 3.3, we explored the effect of shifting the energy of the linker's LUMO by a quantity ΔE.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.3c01302
+J. Chem. Theory Comput. 2024, 20, 1252−1262
+1254
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​20/​3/​1252/​1670928/​ct3c01302.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+on the choice of the orbitals to include, but as discussed below,
+it is possible to establish a protocol that yields good results
+most of the time.
+
+2.2. Computational Details. In order to assess the
+reliability of the above parametrized theory model, electronic
+band structures of five different COFs with the sql, hcb, kg m,
+dia, or pts topology were determined by both the model
+proposed here and the standard periodic DFT. The five COFs
+are COF-366-Zn,20 COF-701,21 TpPa-1,22 TP-COF,23 dualpore COF,24 COF-300,25 and 3D-py-COF.26 All geometry
+optimizations and band structure calculations of the periodic
+structures of the COFs were performed at the DFT level with
+the projector-augmented wave method using the Vienna ab
+initio simulation package (VASP).28,29 The exchange and
+correlation potentials were treated with the generalized
+gradient approximation (GGA) functional of the Perdew,
+Burke, and Ernzerhof (PBE) functional (dispersion interactions were taken into account using DFT-D3). Geometry
+optimizations and electronic band structures were calculated at
+the same level of theory. A kinetic-energy cutoff of 450 eV was
+used to define the plane-wave basis set. Tolerances of 1 × 10−5
+
+eV and 0.01 eV/AÅ were applied during the optimization of
+
+the Kohn−Sham wave functions and the geometry optimizations, respectively.
+
+For fragment calculations of carved-out cores and linkers,
+the B3LYP functional and the 6-31g(d) basis set were used to
+obtain the information on local FMOs of fragments using the
+Gaussian 16 package.30 To construct the band structures of a
+COF, the Frontier molecular orbitals and their immediate next
+orbitals on the core/linker were used. For instance, the
+HOMO and HOMO −1 of the cores and the HOMO of the
+linkers in the reference unit cell were used for valence band
+(VB) structure calculation. In addition, by adding more FMOs
+per core or linker, the lowest numbers of FMOs Norb (per
+core/linker), core-linker couplings (Ncl), and π−π couplings
+(Nπ) were eventually obtained from the fragment numbers (Nc
+for core and Nl for linker) in the unit cell. The parameter set
+(Norb, Ncl, Nπ, Nc, and Nl) can be readily used to construct
+band structures for other COFs with the same framework
+topology.
+
+3. RESULTS AND DISCUSSION
+
+3.1. Electronic Structure of the Topological Structure
+of hcb Net. As shown in Figure 2a, the hcb net of COFs
+
+Figure 3. Results of the COF-366-Zn (sql). (a) Topological structure with the partitioning core and linker. (b) CBs and VBs band structure results
+via DFT and reduced model with C2L1. The color in the band diagram has the same meaning as Figure 2.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.3c01302
+J. Chem. Theory Comput. 2024, 20, 1252−1262
+1255
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​20/​3/​1252/​1670928/​ct3c01302.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+contains a triangle vertex figure, and hence, all of the angles are
+120°, depicted by one core connecting with three linkers.
+Therefore, the least number of cores and linkers that supply
+the molecular orbitals in the above methodology should be 2
+and 3 in one unit cell. It is important to confirm the minimal
+orbital set and corresponding minimal parameter set of hcb
+COF (i.e., orbital energies of cores and linkers, couplings
+between linked core-linker orbitals, and π−π stacking core−
+core/linker−linker orbitals) to construct a reasonably accurate
+reduced model. However, despite the same hcb net, there are
+still various COFs reported by previous works, showing unique
+structure properties or different compositions,21−23 such as
+TpPa-1 and TP-COF, differing by the linkers p-phenylenediamine and 4,4-diamino-p-terphenyl, respectively. As shown in
+Figure 2b, two nearly degenerated FMOs of TP-COF (also see
+the Frontier orbital energies in Table S1 in the Supporting
+
+Information) can be found from the core, which are HOMO
+and HOMO −1 for VBs or LUMO + 1 and LUMO + 2 for
+conduction bands (CBs). Therefore, three FMOs from the
+core (HOMO, HOMO −1, and HOMO −2 for VBs or
+LUMO, LUMO + 1, and LUMO + 2 for CBs) and 1 FMO
+from the linker (HOMO for VBs or LUMO for CBs) are
+needed to reproduce the Frontier band structure, and the
+parameter set is denoted as C3L1. Correspondingly, 6 core
+orbital energy terms, 3 linker orbital energy terms, 18 linked
+core-linker coupling terms, 18 core−core π−π coupling terms,
+and 3 linker−linker π−π coupling terms are considered to
+construct the minimal parameter set and calculate the Frontier
+band structure. The Frontier band structures of CBs and VBs
+are illustrated and compared to VASP results in Figure 2c. The
+general band structure results, including the bandwidth of
+conduction and VBs of C3L1, are comparable to the VASP
+
+Figure 4. Results of dual-pore COF (kg m). (a) Topological structure with the partitioning core and linker. (b) The CBs and VBs band structure
+results via DFT and reduced model with C2L1.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.3c01302
+J. Chem. Theory Comput. 2024, 20, 1252−1262
+1256
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​20/​3/​1252/​1670928/​ct3c01302.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+results, suggesting that the approximate methodology is
+promising. Note that VASP calculations set the zero of the
+energy to the Fermi level and that the band gap is smaller for
+VASP because of the choice of the GGA functional. The bands
+computed for the C3L1 model are also projected on the
+component basis set and color-coded in Figure 2c according to
+the weight of the orbital in the core. The core and linker
+dominate VBs and CBs, respectively, with the states near the
+band gap edge comparatively more mixed. A model computed
+with a reduced number of orbitals (C2L1), reported in Figure
+S1a,b, displays a poorer agreement with the full calculation,
+highlighting the importance of the additional orbital on the
+core for the description of the relevant states. For comparison,
+the Frontier band structures of CBs and VBs based on the
+nonhybrid functional (PBE) are calculated and shown in
+Figure S1e,f, proving the significant exchange in the orbital
+localization for the present approach, which is likely to impact
+the interfragment coupling.31−34
+
+Similar results are obtained for the topologically analogue
+TpPa-1 (hcb), which has the same core but the short linker
+with TP-COF, where good quality CB and VB band can be
+
+obtained from a reduced model of similar size (C3L1) (see
+Figure S2). Thus, the simplest set of hcb COFs should be 2/1
+orbital per core/link with eight parameters: three orbital
+energies, two bond coupling terms, and two/one π−π coupling
+terms for core/linker. The two cases hcb COFs considered
+here display small band gap and large band dispersion (small
+effective masses for both holes and electrons13), suggesting
+that they are suitable for applications requiring good charge
+transport. Indeed, some other COFs like Py-COF35 and PTM-
+CORF36 belonging to hcb net have been widely studied
+because of their electronic structure favorable to charge
+transport. As discussed by Rico Gutzler,37 the strong
+hybridization between adjacent monomers leads to strong
+orbital splitting, which is manifested by the strong mix of
+Frontier orbitals from core and linkers (marked in green in
+Figure 2c) and the separated energy lines with large energy
+dispersion. It should be noted that alternative partitions
+between “core” and “linkers” are possibly leading to somewhat
+different results, which will be discussed at the end of Section
+3.2 for all of the different topological COFs.
+
+Figure 5. Results of COF-300 (dia). (a) Topological structure with the partitioning fragment core and linker. (b) CBs and VBs band structure
+results via DFT and reduced model with C2L1.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.3c01302
+J. Chem. Theory Comput. 2024, 20, 1252−1262
+1257
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​20/​3/​1252/​1670928/​ct3c01302.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+3.2. Example Results of the Other Four COF Topologies. From Figure 3a, COFs with an sql topological
+structure usually exhibit square arrangements with a 90° angle
+between linkers.38 One core (cross symbol in blue) connects
+with four linkers (line symbol in red), which makes sql COFs
+2D layered crystalline. Therefore, the parameters (orbital
+energies and the couplings) are derived from one core and two
+linkers in the primitive cell. A classic example of sql COF is
+COF-366-Zn, which is prepared by 5, 10, 15, 20-tetrakis(4aminophenyl)-zincporphinato [Zn(TAP)] with 1,4-benzenedicarboxaldehyde, as shown in Figure 3a.20 The quasidegeneracy of LUMO + 1 and LUMO, as well as HOMO−1
+and HOMO in the core fragment (shown in Figure 3a and
+Tables S2) means that it requires at least two orbitals for either
+conduction or VB. The minimal model C2L1 produces CB and
+VB in COF-366-Zn (sql) in good agreement with VASP
+calculations, as seen in Figure 3b. On the other hand, if more
+FMOs like HOMO −2 from the core and HOMO −1 from
+the linker are added to the model, a large number of
+parameters needs to be evaluated, while there is no distinct
+improvement in the top VBs and the bottom CBs, those
+determining the key electronic properties of the materials.39
+
+From this additional example, it seems the inclusion of the
+smallest number of (quasi) degenerate orbitals from the core
+and linker is sufficient to produce useful reduced models.
+Considering that COF-366-Zn is a prototype of sql COF with
+porphyrin core and linear links, we may argue that the minimal
+model for in sql COFs would include five parameters, two
+orbital energies from C2L1, one bond coupling term, and one/
+one π−π coupling terms for core/linker.
+
+The kg m COFs display some similarities with sql materials,
+they are 2D layered materials and the core is connected to four
+linkers but is the angle between the linkers is 60 and 120° for
+kg m, as shown in Figure 4a, unlike sql where it is 90°.
+Therefore, a minimum parameter set was set to calculate the
+electronic band structure derived from three cores and six
+linkers in the primitive cell and couplings from the topological
+properties of kg m. Here, we take dual-pore COF as an
+example, which consists of 4,4′,4″,4‴-(ethene-1,1,2,2-tetrayl)tetraaniline and terephthalaldehyde.24 Based on the partition in
+Figure 4a, the orbital energies of FMOs are found in Table S3,
+and hence, two and one FMOs from the core (red) and linker
+(blue) are considered here. As illustrated in Figure 4b, the
+present partitioning with parameter C2L1 is adequate to
+
+Figure 6. Results of the 3D-Py-COF (pts). (a) Topological structure with the partitioning fragment core and linker. (b) CBs and VBs structure
+results via DFT and reduced model with C2L1.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.3c01302
+J. Chem. Theory Comput. 2024, 20, 1252−1262
+1258
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​20/​3/​1252/​1670928/​ct3c01302.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+reproduce the CB and VB from VASP. Similar to the above
+COFs discussed earlier (sql and hcb), the results are not
+improved by including additional orbitals to the models, as
+shown in Figures S4a,b.
+
+Unlike the other nets seen so far, the covalent framework in
+dia extends in 3D, and the core-linker connection is similar to
+that of diamond, where the cores play the role of tetrahedrally
+coordinated C atoms, while the linkers act as the bonds. In
+Figure 5, the core and linker numbers are 4 and 8 in the
+primitive cell, respectively. As an example of this class, we
+considered COF-300 synthesized by the condensation of
+tetrahedral building block tetra-(4-anilyl) methane and linear
+linker unit terephthaldehyde,25 and we illustrated our
+partitioning (core in red and linker in blue) in Figure 5a.
+Determined from Table S4, parameter C2L1 is adopted to
+calculate the Frontier bands (CB and VB), which are well fitted
+with that from VASP results in Figure 5b. Also in this case, the
+addition of extra orbitals like HOMO −2 or LUMO + 1 does
+not modify the bottom and top of CB and VB but it can
+modify the shape of other bands (see Figure S5a,b). It should
+be noted that while the band shape is similar when computed
+from the minimal model or VASP, the minimal model displays
+a larger dispersion, although both models agree on the very
+large electron and hole effective mass (flat bands). If one
+wishes to generalize the approach to other dia COFs, the
+minimal model would include three orbital energies from C2L1
+and two bond coupling terms.
+
+According to the previous examples of COF-366-Zn, TpPa-
+1, TP-COF, dual-pore COF, and COF-300, all the obtained
+band structures show relatively broad bands. When it comes to
+3D-Py-COF, the property of the band structures is changed. As
+shown in Figure 6a, 3D-Py-COF as a typical pts net shows a 2fold interpenetrated network with square or tetrahedron vertex
+figure in Figure 6a,26 and the obtained CBs and VBs from both
+VASP and the present approach are almost flat lines in Figure
+6b, meaning the large effective mass of electron and hole
+denotes the low conductivity and higher transparency of
+COFs. The origin of this feature can be ascribed to the orbital
+energies (shown in Table S5) since the large energy difference
+between orbitals in the covalently connected fragment is very
+large, causing poor mixing and negligible dispersion.
+
+The reduced model correctly reproduces the flat bands, but
+it is difficult to draw a direct comparison with the results of
+VASP in this situation [the results are similar if more orbitals
+are included in the reduced model (Figure S6)]. It should be
+noted that in the presence of dispersionless band in a very large
+unit cell, we expect the charge carrier to become localized by
+the effect of electron−phonon coupling40 and the details of the
+band becomes irrelevant. In this sense, the reduced model
+retains its usefulness as it is able to identify these cases
+correctly, while a more quantitative agreement is found for
+bands with large dispersion. From this point of view, the
+chemical composition is very important to the properties of
+band structures of COFs, and it can modify the conductivity
+effectively. This is also the reason why COF-701 has the same
+topological structure (hcb) of TpPa-1 and TP-COF, but the
+VBs from the reduced model (see Figure S7) are flatter than
+that of the other two, also in this case because of the large
+mismatch between orbital energies of the fragments (see Table
+S6).
+
+From all the examples above, the partitioning core and
+linkers from different topological COFs all reproduce the
+Frontier bands (CBs and VBs) from the VASP calculation. It is
+
+clearly possible to devise alternative partitions between core
+and linker, which often lead to poorer results. For example, the
+band structure of TP-COF (hcb), COF-366-Zn (sql), dualpore COF (kg m), 3D-py-COF (dia), and COF-300 (pts) by
+the alternative partitioning are shown in Figures S1c,d and S3−
+S6c,d. However, as discussed more extensively in the
+Supporting Information, it is possible to devise a general
+approach to identify the most effective partitioning between
+core and linker entirely based on dimer calculations and not
+requiring expensive VASP calculations. The best partitioning is
+the one for which one observe the best localization of HOMO
+and LUMO of the dimer in the respective fragment and this is
+illustrated for all systems considered in Figures S8−S13 and
+Table S7.
+
+In essence, the practicability and accuracy of the theoretical
+model have been effectively proved for a sample of COFs of
+the sql, hcb, kg m, dia, and pts families. When considering the
+computational costs of the full electronic structure calculation
+(shown in Table S8), we observe that the present approach can
+provide the most valuable bands (Frontier CBs and VBs)
+about 2 orders of magnitude more rapidly using the simplest
+parameters (Table 1). Here, Norb (m/n) are the numbers of
+
+selected Frontier orbitals (such as HOMO, HOMO −1, etc.,
+and LUMO, LUMO + 1, etc.) per core/linker, which represent
+the least numbers of FMOs needed to calculate the band
+structures of different topological COFs. As we discussed for
+sql, hcb, and kgb (with data shown in the Supporting
+Information), there is no change in the band structure when
+more orbitals can be included. It is worth noticing that there is
+no need of the VASP reference to establish a convergence of
+the band structure as the number of considered orbitals are
+increases. However, it seems that including a single Frontier
+orbital (two if degenerate) for each linker and core is sufficient
+for most cases. When comparing the COF-300 and 3D-Py-
+COF, the same core with different linkers can form distinct
+topological structures like dia and pts; hence, their band
+structures are entirely different. By contrast, TpPa-1 and TP-
+COF also have the same core but belong to the same
+topological net hcb, exhibiting a similar band structure.
+Therefore, the band is determined mostly by the topology
+(similar topology tends to give a similar band structure) and
+not so much by the constituents (one can have similar
+constituents and obtain a different band structure). The
+proposed method provides a very clear framework to
+rationalize these patterns.
+
+A possible advantage of the localized representation of band
+orbital for COF is the possibility to consider multiple transport
+mechanisms once a charge carrier (hole or electron) is added
+to the material41,42 The additional parameter to consider is the
+
+Table 1. Topological Structures, Fragment Numbers (Nc for
+Core and Nl for Linker) in Unit Cells, FMO Numbers Norb
+(per Core/Linker), Core-Linker Couplings (Ncl), and π−π
+Couplings (Nπ) for Different COF Samples
+
+topology
+Nc
+Nl
+Norb
+Ncl
+Nπ
+example
+
+hcb
+2D
+2
+3
+3/1
+18
+21
+TpPa-1, TP-COF
+4
+6
+2/1
+24
+22
+COF-701
+sql
+1
+2
+2/1
+4
+4
+COF-366-Zn
+kg m
+3
+6
+2/1
+36
+18
+dual-pore COF
+dia
+3D
+4
+8
+2/1
+64
+0
+COF-300
+pts
+2
+2
+2/1
+8
+0
+3D-Py-COF
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.3c01302
+J. Chem. Theory Comput. 2024, 20, 1252−1262
+1259
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​20/​3/​1252/​1670928/​ct3c01302.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+local electron−phonon coupling or charge reorganization
+energy, which measures the stabilization of the additional
+charge caused by the relaxation of the nuclei. This quantity,
+typically in the range between 0.1 and 0.3 eV for fragments of
+this size, can be readily computed for the individual
+fragments.43 If the reorganization energy is larger than the
+electronic bandwidth, the carrier will become localized and the
+transport will take place as a series of hopping events between
+these states. In the opposite limit of much larger bandwidth a
+common assumption is that the transport is “band-like”, i.e.,
+characterized by delocalized carriers scattered by impurities.44
+
+Our results already indicate that both limits can be
+encountered in different COFs. An additional complication is
+that COFs are relatively “soft” materials, and even when they
+satisfy the criteria for band transport, they can display the
+characteristics of transient localization, where the dynamics of
+the COF at room temperature localizes the carrier and limits
+the transport.42,44 Further work is required to fully characterize
+these regimes, but in all cases, they require a reduced model of
+the electronic structure as a starting point.
+
+3.3. Effect of Changing Individual Parameters. As
+shown in Table 1, VBs (CBs) can be described by only several
+occupied (unoccupied) Frontier orbitals of local core and
+linker fragments. For a fixed topology, the band depends only
+on a limited number of parameters (orbital energies and
+coupling), which can be controlled to a certain extent via
+chemical modifications (sufficiently small not to change the
+topology). Building a minimal model based on the smallest set
+of parameters provides an intuitive and predictive model of
+how certain modifications change the electronic band and can
+be used to optimize the COF for certain properties, e.g., larger
+band gap (for transparency) or larger band dispersion (for
+higher mobility).
+
+To explore this possibility in some detail, we considered hcb
+COFs, where, as we have seen, in practice, one orbital of the
+linker is enough, while more orbitals of the core are required
+because at least three orbitals of the core are needed. Despite
+this, the symmetry-protected degenerate orbitals can be
+regarded as one orbital by introducing a phase factor [see
+Figure S14, where cos θ/sin θ are orbital coefficients (not
+normalized) based on the Hückel theory] and the number of
+parameters of the model can be further reduced. Taking TP-
+COF as an example, only three energy (or two energy
+differences if we only focus on the band dispersion), two
+intralayer core-linker couplings, and three interlayer π−π
+couplings are needed to reproduce the band structure, as
+shown in Figure 2. A reduced model like the one depicted in
+Figure 2b can be used to evaluate the hypothetical effect on the
+band structure of altering some of the parameters by chemical
+modification. The easiest modification that can leave the COF
+structure largely unchanged is the addition of chemical
+substituents that shift the orbital energy levels in a controllable
+way. To exemplify how the current model can be used in
+practice, we have recomputed the CB of TP-COF, dominated
+by the linker, by shifting the energy of the LUMO on the linker
+by ΔE (as shown in Figure 7a). Going from negative to
+positive ΔE, the band edge moves to higher energy, and the
+composition of the orbital evolves from being completely
+localized on the linker to being fairly delocalized between
+linkers and core. Furthermore, the relation between these
+parameters and the effective mass for interlayer and intralayer
+electron transport can also be computed and is reported in
+Figure 7b. The Supporting Information explores further the
+effect of changing the coupling terms, which modulate the
+bandwidth, and the corresponding effect on the effective mass
+(Figures S15−S17).
+
+Figure 7. (a) Projected band structure results for CBs of TP-COF using the model with the energy shift of the linker LUMO energy. Color
+presents the contribution of core orbitals in bands. (b) Effective mass for interlayer (left, A[0.0, 0.0, 1/2] →Γ[0.0, 0.0, 0.0] k path) and intralayer
+(right, A[0.0, 0.0, 1/2] →H[1/3, 1/3, 1/2] k path) electronic transport with energy shift of the linker LUMO energy (original: −1.36 eV in Figure
+2b).
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.3c01302
+J. Chem. Theory Comput. 2024, 20, 1252−1262
+1260
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​20/​3/​1252/​1670928/​ct3c01302.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+A reduced model of this type can therefore become a
+powerful tool for the design of new COFs with fine-tuned
+electronic properties. For this, the primary application of the
+method as we envisaged is to help the user build a reduced
+model for a given topology and then ask the question of what
+would happen to a range of modifications of the structure
+(shifting energy levels via chemical substituents, strengthening
+coupling between cores by planarizing linkers, etc.). If the
+model is validated for a reference structure, it is possible to
+assume that the model will be able to predict the effect of
+certain modifications, which is a valuable tool for the design of
+the new COFs.
+
+4. CONCLUSIONS
+
+The present approach based on a reduced model Hamiltonian
+calculation has proven efficient in identifying a transparent and
+intuitive relation between the orbital properties of the cores/
+linkers and the electronic structure of COFs. The model has
+been applied to examples from five common topological COFs
+(sql, hcb, kg m, dia, and pts) and it has been shown that a
+minimal model based on very few parameters can describe the
+top valence and bottom CBs. The parameters of the model,
+including the selection of the orbitals to include and the best
+partitioning of the COF into core and linker fragments, can be
+determined from simple calculations of fragments and dimers.
+The method has the advantage of being very rapid and
+potentially suitable for new functional materials discovering
+and supplying the basic role for the future virtual screening of
+COFs. The main advantage, however, is the ability to provide
+an intuitive relation between the COF components which can
+be tailored by synthesis (energy levels and strength of the
+coupling), providing a simple approach to explore the effect of
+chemical modifications on the electronic properties. In this
+way, the modular approach to COF synthesis will be paired
+with a modular approach to the interpretation of the electronic
+properties.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.jctc.3c01302.
+
+Molecular orbitals information on the partitioning
+fragments for the studied COFs; comparison of the
+present partition with the alternative one; consumption
+of cup-time (hour) of the whole and Frontier bands
+from VASP and optimal parametrized theory model;
+comparison of CBs and VBs for different orbitals
+involved and partitioning; geometrical structure and
+orbitals properties of dimer of connected fragments;
+orbitals illustration of four-member ring and threemember ring systems; and projected band structure
+results for CBs of TP-COF by parameters shift (PDF)
+■AUTHOR INFORMATION
+
+Corresponding Authors
+
+Changchun Ding −School of Science, Xihua University,
+
+Chengdu 610039, China; Department of Chemistry,
+University of Liverpool, Liverpool L69 3BX, U.K.;
+
+orcid.org/0000-0002-4748-6138; Email: dingcc@
+liverpool.ac.uk
+
+Alessandro Troisi −Department of Chemistry, University of
+
+Liverpool, Liverpool L69 3BX, U.K.;
+orcid.org/0000-
+0002-5447-5648; Email: A.Troisi@liverpool.ac.uk
+
+Authors
+
+Xiaoyu Xie −Department of Chemistry, University of
+
+Liverpool, Liverpool L69 3BX, U.K.;
+orcid.org/0000-
+0002-0644-5460
+Linjiang Chen −School of Chemistry and School of Computer
+
+Science, University of Birmingham, Birmingham B15 2TT,
+U.K.;
+orcid.org/0000-0002-0382-5863
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.jctc.3c01302
+
+Author Contributions
+#C.D. and X.X. contributed equally to this work.
+
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+
+We acknowledge the financial support from the China
+Scholarship Council (CSC). We are grateful for the financial
+support from the European Union (European Innovation
+Council, Project no. 101057564), China Postdoctoral Science
+Foundation (2020M683277), and Natural Science Fund of
+Sichuan Province (2022NSFSC1947).
+■REFERENCES
+
+(1) Chen, Z.; Wang, J.; Hao, M.; Xie, Y.; Liu, X.; Yang, H.;
+Waterhouse, G. I. N.; Wang, X.; Ma, S. Tuning excited state electronic
+structure and charge transport in covalent organic frameworks for
+enhanced photocatalytic performance. Nat. Commun. 2023, 14 (1),
+1106.
+(2) Geng, K.; He, T.; Liu, R.; Dalapati, S.; Tan, K. T.; Li, Z.; Tao, S.;
+Gong, Y.; Jiang, Q.; Jiang, D. Covalent organic frameworks: design,
+synthesis, and functions. Chem. Rev. 2020, 120 (16), 8814−8933.
+
+(3) Zhao, X.; Pachfule, P.; Thomas, A. Covalent organic frameworks
+(COFs) for electrochemical applications. Chem. Soc. Rev. 2021, 50,
+6871−6913.
+(4) Lohse, M. S.; Bein, T. Covalent organic frameworks: structures,
+synthesis, and applications. Adv. Funct. Mater. 2018, 28 (33),
+1705553.
+(5) Gropp, C.; Canossa, S.; Wuttke, S.; Gándara, F.; Li, Q.;
+Gagliardi, L.; Yaghi, O. M. Standard Practices of Reticular Chemistry.
+ACS Cent. Sci. 2020, 6 (8), 1255−1273.
+
+(6) Sharma, R. K.; Yadav, P.; Yadav, M.; Gupta, R.; Rana, P.;
+Srivastava, A.; Zbořil, R.; Varma, R. S.; Antonietti, M.; Gawande, M.
+B. Recent development of covalent organic frameworks (COFs),
+synthesis and catalytic (organic-electro-photo) applications. Mater.
+Horiz. 2020, 7 (2), 411−454.
+
+(7) Zhang, H.; Geng, Y.; Huang, J.; Wang, Z.; Du, K.; Li, H. Charge
+and mass transport mechanisms in two-dimensional covalent organic
+frameworks (2D COFs) for electrochemical energy storage devices.
+Energy Environ. Sci. 2023, 16 (3), 889−951.
+
+(8) Merkel, K.; Greiner, J.; Ortmann, F. Understanding the
+electronic pi-system of 2D covalent organic frameworks with Wannier
+functions. Sci. Rep. 2023, 13 (1), 1685.
+
+(9) Wang, D. G.; Qiu, T.; Guo, W.; Liang, Z.; Tabassum, H.; Xia, D.;
+Zou, R. Covalent organic framework-based materials for energy
+applications. Energy Environ. Sci. 2021, 14 (2), 688−728.
+
+(10) Jin, E.; Lan, Z.; Jiang, Q.; Geng, K.; Li, G.; Wang, X.; Jiang, D.
+2D sp2 carbon-conjugated covalent organic frameworks for photocatalytic hydrogen production from water. Chem. 2019, 5 (6), 1632−
+1647.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.3c01302
+J. Chem. Theory Comput. 2024, 20, 1252−1262
+1261
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​20/​3/​1252/​1670928/​ct3c01302.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(11) Mourino, B.; Jablonka, K. M.; Ortega-Guerrero, A.; Smit, B. In
+Search of Covalent Organic Framework Photocatalysts: A DFT-Based
+Screening Approach. Adv. Funct. Mater. 2023, 33, 2301594.
+
+(12) Joshi, T.; Chen, C.; Li, H.; Diercks, C. S.; Wang, G.; Waller, P.
+J.; Li, H.; Bredas, J. L.; Yaghi, O. M.; Crommie, M. F. Local Electronic
+Structure of Molecular Heterojunctions in a Single-Layer 2D
+Covalent Organic Framework. Adv. Mater. 2019, 31 (3), 1805941.
+
+(13) Thomas, S.; Li, H.; Dasari, R. R.; Evans, A. M.; Castano, I.;
+Allen, T. G.; Reid, O. G.; Rumbles, G.; Dichtel, W. R.; Gianneschi, N.
+C.; Marder, S. R.; Coropceanu, V.; Brédas, J. L. Design and synthesis
+of two-dimensional covalent organic frameworks with four-arm cores:
+prediction of remarkable ambipolar charge-transport properties.
+Mater. Horiz. 2019, 6 (9), 1868−1876.
+
+(14) Ball, B.; Chakravarty, C.; Mandal, B.; Sarkar, P. Computational
+Investigation on the Electronic Structure and Functionalities of a
+Thiophene-Based Covalent Triazine Framework. ACS Omega 2019, 4
+(2), 3556−3564.
+
+(15) Li, L.; Zhu, Y.; Gong, N.; Zhang, W.; Peng, W.; Li, Y.; Zhang,
+F.; Fan, X. Bandgap engineering of layered covalent organic
+frameworks via controllable exfoliation for enhanced visible-lightdriven hydrogen evolution. Int. J. Hydrogen Energy 2020, 45 (4),
+2689−2698.
+(16) Pham, H. Q.; Le, D. Q.; Pham-Tran, N. N.; Kawazoe, Y.;
+Nguyen-Manh, D. Electron Delocalization in Single-Layer Phthalocyanine-Based Covalent Organic Frameworks: A First Principle Study.
+RSC Adv. 2019, 9 (50), 29440−29447.
+
+(17) Li, Z.; Deng, T.; Ma, S.; Zhang, Z.; Wu, G.; Wang, J.; Li, Q. z.;
+Xia, H.; Yang, S. W.; Liu, X. Three-component donor π−acceptor
+covalent−organic frameworks for boosting photocatalytic hydrogen
+evolution. J. Am. Chem. Soc. 2023, 145 (15), 8364−8374.
+
+(18) Yang, Q.; Luo, M.; Liu, K.; Cao, H.; Yan, H. Covalent organic
+frameworks for photocatalytic applications. Appl. Catal., B 2020, 276,
+119174.
+(19) Bonneau, C.; Delgado-Friedrichs, O.; O'Keeffe, M.; Yaghi, O.
+M. Three-periodic nets and tilings: minimal nets. Acta Crystallogr.,
+Sect. A: Found. Crystallogr. 2004, 60 (6), 517−520.
+
+(20) Lin, S.; Diercks, C. S.; Zhang, Y. B.; Kornienko, N.; Nichols, E.
+M.; Zhao, Y.; Paris, A. R.; Kim, D.; Yang, P.; Yaghi, O. M.; Chang, C.
+J. Covalent organic frameworks comprising cobalt porphyrins for
+catalytic CO2 reduction in water. Science 2015, 349 (6253), 1208−
+1213.
+(21) Lyu, H.; Diercks, C. S.; Zhu, C.; Yaghi, O. M. Porous crystalline
+olefin-linked covalent organic frameworks. J. Am. Chem. Soc. 2019,
+141 (17), 6848−6852.
+(22) Kandambeth, S.; Mallick, A.; Lukose, B.; Mane, M. V.; Heine,
+T.; Banerjee, R. Construction of crystalline 2D covalent organic
+frameworks with remarkable chemical (acid/base) stability via a
+combined reversible and irreversible route. J. Am. Chem. Soc. 2012,
+134 (48), 19524−19527.
+(23) Wang, X.; Chen, L.; Chong, S. Y.; Little, M. A.; Wu, Yo.; Zhu,
+W. H.; Clowes, R.; Yan, Y.; Zwijnenburg, M. A.; Sprick, R. S.; Cooper,
+A. I. Sulfone-containing covalent organic frameworks for photocatalytic hydrogen evolution from water. Nat. Chem. 2018, 10 (12),
+1180−1189.
+(24) Zhou, T. Y.; Xu, S. Q.; Wen, Q.; Pang, Z. F.; Zhao, X. One-step
+construction of two different kinds of pores in a 2D covalent organic
+framework. J. Am. Chem. Soc. 2014, 136 (45), 15885−15888.
+
+(25) Uribe-Romo, F. J.; Hunt, J. R.; Furukawa, H.; Klöck, C.;
+O'Keeffe, M.; Yaghi, O. M. A Crystalline Imine-Linked 3-D Porous
+Covalent Organic Framework. J. Am. Chem. Soc. 2009, 131 (13),
+4570−4571.
+(26) Lin, G.; Ding, H.; Yuan, D.; Wang, B.; Wang, C. A pyrenebased, fluorescent three-dimensional covalent organic framework. J.
+Am. Chem. Soc. 2016, 138 (10), 3302−3305.
+
+(27) Löwdin, P. O. On the Nonorthogonality Problem. Adv.
+Quantum Chem. 1970, 5, 185−199.
+
+(28) Kresse, G.; Joubert, D. Fromultraso pseudopotentials to the
+projector augmented-wave method. Phys. Rev. B: Condens. Matter
+Mater. Phys. 1999, 59 (3), 17581775.
+
+(29) Rosen, A. S.; Iyer, S. M.; Ray, D.; Yao, Z.; Aspuru-Guzik, A.;
+Gagliardi, L.; Notestein, J. M.; Snurr, R. Q. Machine learning the
+quantum-chemical properties of metal−organic frameworks for
+accelerated materials discovery. Matter 2021, 4 (5), 1578−1597.
+
+(30) Frisch, M. J.; Trucks, G. W.; Schlegel, H. B.; Scuseria, G. E.;
+Robb, M. A.; Cheeseman, J. R.; Scalmani, G.; Barone, V.; Petersson,
+G. A.; Nakatsuji, H.; Li, X.; Caricato, M.; Marenich, A. V.; Bloino, J.;
+Janesko, B. G.; Gomperts, R.; Mennucci, B.; Hratchian, H. P.; Ortiz, J.
+V.; Izmaylov, A. F.; Sonnenberg, J. L.; Williams-Young, D.; Ding, F.;
+Lipparini, F.; Egidi, F.; Goings, J.; Peng, B.; Petrone, A.; Henderson,
+T.; Ranasinghe, D.; Zakrzewski, V. G.; Gao, J.; Rega, N.; Zheng, G.;
+Liang, W.; Hada, M.; Ehara, M.; Toyota, K.; Fukuda, R.; Hasegawa, J.;
+Ishida, M.; Nakajima, T.; Honda, Y.; Kitao, O.; Nakai, H.; Vreven, T.;
+Throssell, K.; Montgomery, J. A.; Peralta, J. E.; Ogliaro, F.; Bearpark,
+M. J.; Heyd, J. J.; Brothers, E. N.; Kudin, K. N.; Staroverov, V. N.;
+Keith, T. A.; Kobayashi, R.; Normand, J.; Raghavachari, K.; Rendell,
+A. P.; Burant, J. C.; Iyengar, S. S.; Tomasi, J.; Cossi, M.; Millam, J. M.;
+Klene, M.; Adamo, C.; Cammi, R.; Ochterski, J. W.; Martin, R. L.;
+Morokuma, K.; Farkas, O.; Foresman, J. B.; Fox, D. J. Gaussian 16.
+Revision B.01; Gaussian, Inc.: Wallingford, CT, 2016.
+
+(31) Huang, J. S.; Kertesz, M. Validation of intermolecular transfer
+integral and bandwidth calculations for organic molecular materials. J.
+Chem. Phys. 2005, 122, 234707.
+
+(32) Baumeier, B.; Kirkpatrick, J.; Andrienko, D. Density-functional
+based determination of intermolecular charge transfer properties for
+large-scale morphologies. Phys. Chem. Chem. Phys. 2010, 12, 11103−
+11113.
+(33) Sutton, C.; Sears, J.; Coropceanu, V.; Brédas, J. L. Understanding the density functional dependence of DFT-calculated
+electronic couplings in organic semiconductors. J. Phys. Chem. Lett.
+2013, 4 (6), 919−924.
+(34) Mikołajczyk, M.; Zaleśny, R.; Czyżnikowska, Ż.; Toman, P.;
+Leszczynski, J.; Bartkowiak, W. Long-range corrected DFT calculations of charge-transfer integrals in model metal-free phthalocyanine
+complexes. J. Mol. Model. 2011, 17 (9), 2143−2149.
+
+(35) Wan, S.; Guo, J.; Kim, J.; Ihee, H.; Jiang, D. A Belt-Shaped,
+Blue Luminescent, and Semiconducting Covalent Organic Framework. Angew. Chem., Int. Ed. 2008, 47 (46), 8958−8962.
+
+(36) Wu, S.; Li, M.; Phan, H.; Wang, D.; Herng, T. S.; Ding, J.; Lu,
+Z.; Wu, J. Toward Two-Dimensional π-Conjugated Covalent Organic
+Radical Frameworks. Angew. Chem., Int. Ed. 2018, 57 (27), 8007−
+8011.
+(37) Gutzler, R. Band-structure engineering in conjugated 2D
+polymers. Phys. Chem. Chem. Phys. 2016, 18 (42), 29092−29100.
+
+(38) Ding, X.; Guo, J.; Feng, X.; Honsho, Y.; Guo, J.; Seki, S.;
+Maitarad, P.; Saeki, A.; Nagase, S.; Jiang, D. Synthesis of
+metallophthalocyanine covalent organic frameworks that exhibit
+high carrier mobility and photoconductivity. Angew. Chem., Int. Ed.
+2011, 50 (6), 1289−1293.
+(39) Grosso, G.; Parravicini, G. P. Solid State Physics, 2nd ed. ;
+Grosso, G., Parravicini, G. P., Eds.; Academic Press: Amsterdam,
+2014; pp 577−608.
+(40) Holstein, T. Studies of polaron motion: Part II. The “small”
+polaron. Ann. Phys. 1959, 8 (3), 343−389.
+
+(41) Oberhofer, H.; Reuter, K.; Blumberger, J. Charge Transport in
+Molecular Materials: An Assessment of Computational Methods.
+Chem. Rev. 2017, 117, 10319−10357.
+
+(42) Nematiaram, T.; Troisi, A. Modeling charge transport in highmobility molecular semiconductors: Balancing electronic structure
+and quantum dynamics methods with the help of experiments. J.
+Chem. Phys. 2020, 152, 190902.
+
+(43) Malagoli, M.; Coropceanu, V.; da Silva Filho, D. A.; Brédas, J.
+L. A multimode analysis of the gas-phase photoelectron spectra in
+oligoacenes. J. Chem. Phys. 2004, 120, 7490−7496.
+
+(44) Fratini, S.; Mayou, D.; Ciuchi, S. The Transient Localization
+Scenario for Charge Transport in Crystalline Organic Materials. Adv.
+Funct. Mater. 2016, 26 (14), 2292−2315.
+
+Journal of Chemical Theory and Computation
+pubs.acs.org/JCTC
+Article
+
+https://doi.org/10.1021/acs.jctc.3c01302
+J. Chem. Theory Comput. 2024, 20, 1252−1262
+1262
+
+Downloaded from pubs.​acs.​org/​jctcce/​article-pdf/​20/​3/​1252/​1670928/​ct3c01302.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

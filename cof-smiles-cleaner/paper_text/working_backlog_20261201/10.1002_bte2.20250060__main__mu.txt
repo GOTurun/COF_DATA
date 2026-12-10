@@ -1,0 +1,1231 @@
+Battery Energy
+
+RESEARCH ARTICLE
+
+The Influence of the Electrolyte on Lithium Transport
+Through the DAAQ‐TFP‐COF Structure: A Molecular
+Dynamics Study
+
+Jon Otegi1
+| Javier Carrasco2,3 | Hegoi Manzano1
+
+1Department of Physics, University of the Basque Country (UPV/EHU), Leioa, Spain | 2Centre for Cooperative Research on Alternative Energies (CIC
+Energigune), Basque Research and Technology Alliance (BRTA), Vitoria‐Gasteiz, Spain | 3IKERBASQUE, Basque Foundation for Science, Bilbao, Spain
+
+Correspondence: Jon Otegi (jon.otegi@ehu.eus) | Hegoi Manzano (hegoi.manzano@ehu.eus)
+
+Received: 14 July 2025 | Revised: 28 August 2025 | Accepted: 20 October 2025
+
+Funding: This study was supported by Hezkuntza, Hizkuntza Politika Eta Kultura Saila, Eusko Jaurlaritza Grant No. IT1358‐22; Eusko Jaurlaritza Grant Nos.
+KK‐2024/00062, PRE_2022_1_0034; Agencia Estatal de Investigación Grant No. MCIN/AEI/10.13039/501100011033; European Regional Development Fund.
+
+Keywords: covalent organic framework (COF) | electrolyte | ion transport | lithium‐ion | molecular dynamics (MD)
+
+ABSTRACT
+Covalent organic frameworks (COFs) have emerged as promising electrode materials for lithium‐ion batteries (LIBs) due to
+their tunable redox‐active properties and environmental benefits. However, the influence of electrolytes on COF‐based battery
+performance remains poorly understood at the molecular level. In this study, we employ molecular dynamics simulations to
+investigate the interaction between terephthalaldehyde and 1,3,5‐tris(4‐aminophenyl)benzene COF (DAAQ‐TFP‐COF) and two
+organic electrolytes: lithium bis(trifluoromethanesulfonyl)imide (LiTFSI) in tetraethylene glycol dimethyl ether (TEGDME) and
+LiPF6 in a mixture of ethylene carbonate and diethyl carbonate (EC/DEC). Our simulations reveal different lithium coordination environments: while LiTFSI in TEGDME shows better salt dissociation, LiPF6 in EC/DEC exhibits higher lithium self‐
+diffusion coefficients, despite greater coordination to the COF structure. We identify that lithium transport is primarily
+mediated by the organic solvent, with COF coordination sites hindering mobility. These findings highlight the importance of
+electrolyte selection in optimizing COF‐based electrodes for LIBs and provide novel insights into the interplay between
+structural properties and ionic dynamics in porous frameworks.
+
+1
+|
+Introduction
+
+Lithium‐ion batteries (LIBs) play a key role as electrochemical
+energy storage devices in the development of electric vehicles
+and the incorporation of renewable energy sources into grid‐
+scale systems [1]. However, LIBs still face many challenges towards improvement, specifically regarding the materials used
+for their components [2, 3]. This includes supply risks of critical
+
+elements including cobalt, lithium, and nickel, as well as environmental and socioeconomic concerns, which highlight the
+need to explore sustainable alternatives to advance battery
+technology [4, 5]. In this context, electroactive organic materials, and in particular covalent organic frameworks (COFs), have
+gained considerable attention due to the abundance and environmental friendliness of their elements compared to their
+inorganic counterparts [6]. Chemical design strategies further
+
+This is an open access article under the terms of the Creative Commons Attribution License, which permits use, distribution and reproduction in any medium, provided the original work is properly
+
+cited.
+
+© 2025 The Author(s). Battery Energy published by Xijing University and John Wiley & Sons Australia, Ltd.
+
+Abbreviations: CN, coordination number; COF, covalent‐organic framework; DAAQ‐TFP‐COF, terephthalaldehyde and 1,3,5‐tris(4‐aminophenyl)benzene COF; DEC, diethyl carbonate; EC,
+ethylene carbonate; LIB, lithium‐ion battery; MD, molecular dynamics; MSD, mean squared displacement; OPLS‐AA, all‐atom optimized potentials for liquid simulations; p3M, particle‐particle
+particle‐mesh; RDF, radial distribution function; TAPB‐PDA‐COF, terephthalaldehyde and 1,3,5‐tris(4‐aminophenyl)benzene COF; TEGDME, tetraethylene glycol dimethyl ether; TFSI, bis
+(trifluoromethanesulfonyl)imide.
+
+1 of 10
+Battery Energy, 2026; 5:e70061
+https://doi.org/10.1002/bte2.20250060
+
+enable the functionalization of these materials and modulation
+of their electrochemical behavior in terms, for example, of
+theoretical capacities [7] or cycling stability [8, 9].
+
+COFs are based on organic blocks, covalently bonded to each other,
+that build up crystalline porous polymers. These materials exhibit
+high chemical and structural versatility, with tuneable porosity
+achieved through precise selection of the building blocks and their
+functional groups [10]. The applications of COFs are abundant and
+include gas storage and separation [11, 12], optoelectronics [13, 14],
+catalysis [15, 16], drug delivery [17], and energy storage [18-20]. In
+the latter field, electroactive COFs have recently been developed as
+electrode materials [6], as they show redox‐active centers that can
+be introduced in a controlled way. However, various challenges still
+have to be addressed, such as low electronic conductivities or
+hindered ion diffusion in bulk COFs and the resulting low ionic
+diffusivity,
+which
+translates
+into poor battery performance.
+Although many efforts have been made to enhance the electronic
+conductivity and the number of redox‐active sites of COFs (see,
+e.g., studies on the addition of graphene [21] or conductive
+polymers [22]), little has been studied on the influence of the
+electrolyte. Lužanin et al. [23] reported a comprehensive study on
+COF‐based batteries, evaluating their performance with various
+electrolytes and binders. They selected 2,6‐diaminoanthraquinone
+and 1,3,5‐triformylresorcinol COF (DAAQ‐TFP‐COF), a two‐
+dimensional redox‐active anthraquinone‐based COF, as the electrode material, testing it with four different organic liquid electrolytes combined with lithium salts and two types of binders.
+Nevertheless, the atomic‐ and molecular‐level effects of material
+selections on battery performance remain unclear--particularly
+regarding ion diffusion mechanisms, which are not thoroughly
+described. Gaining these insights would be invaluable for future
+LIB designers, providing guidance on optimizing component
+materials.
+
+Atomistic and molecular simulations are powerful tools for understanding the physical and chemical phenomena underlying
+LIB operation [24-26], as it offers information often inaccessible
+through stand‐alone experimental techniques. In particular,
+molecular dynamics (MD) simulations based on classical force
+fields enables the generation of trajectories spanning hundreds of
+nanoseconds for systems containing tens of thousands of atoms.
+These simulations have been proved to be essential in describing
+structural and dynamical properties of battery components as
+well as elucidating lithium cation transport mechanisms within
+battery components [27], especially through solid [28-32] or
+liquid [33-36] bulk electrolytes of various chemistries, but also
+interfaces [37-39] and electrolytes confined in electrodes [40]. By
+analyzing such trajectories, we can also study structural properties and their correlation with the dynamic behavior of its
+compounds. In the context of 2D COFs, MD simulations have
+yielded valuable insights into their mechanical properties, interfacial behavior, and growth mechanisms [41-43]. However,
+studies specifically addressing their electrochemical applications
+remain limited. Notably, Zhang and Li [44] examined lithium‐ion
+distribution and motion through terephthalaldehyde and 1,3,5‐
+tris(4‐aminophenyl)benzene COF (TAPB‐PDA‐COF) channels.
+They concluded that LiClO4 tends to form clusters coordinated
+to the COF pores, hindering ionic mobility, which could be improved by adding propylene carbonate molecules. Another work
+by Wang et al. [45] analyzed the confinement of ionic liquid‐
+
+based electrolytes inside 2D COFs, concluding that smaller pore
+size of COFs reduce the ionic conductivity of electrolytes. Despite
+these efforts, the computational study of 2D COFs as battery
+electrodes, specifically through MD simulations, remains a relatively unexplored field.
+
+Building upon the insights gained from previous studies, we
+investigate the interaction of DAAQ‐TFP‐COF with two distinct
+electrolyte systems: lithium bis(trifluoromethanesulfonyl)imide
+(LiTFSI) in tetraethylene glycol dimethyl ether (TEGDME) and
+
+LiPF6 in a mixture of ethylene carbonate (EC) and diethyl
+carbonate (DEC). The trajectories obtained with MD calculations span up to 200 ns, which allows us to examine the
+dynamical properties and motion mechanisms of ions. Beyond
+conventional analyses, we introduce novel methodologies that
+integrate ionic dynamics with coordination environment data-an approach that, to our knowledge, has not been previously
+applied in this context. These advanced techniques provide
+deeper insights into the intricate relationship between structural properties and ionic dynamics through COF channels. By
+elucidating the fundamental interactions between DAAQ‐TFP‐
+COF and organic electrolytes, we aim to lay the groundwork for
+the rational design of next‐generation COF‐based electrodes
+for LIBs.
+
+2
+|
+Computational Details
+
+2.1
+|
+Description of the Simulation Cell
+
+We conducted MD simulations on two systems, each consisting
+of the DAAQ‐TFP‐COF combined with a different electrolyte.
+The electrolytes studied were: (a) LiTFSI salt dissolved in
+TEGDME and (b) LiPF6 salt in a 1/1 EC/DEC solvent mixture.
+Hereafter, we refer to these systems as COF‐TEGDME‐LiTFSI
+and COF‐EC/DEC‐LiPF6, respectively.
+
+We constructed our models starting from the experimentally
+resolved hexagonal unit cell of DAAQ‐TFP‐COF [46], with
+lattice parameters a
+b
+=
+= 29.8330 Å and c = 3.6214 Å. To
+facilitate MD simulations, we transformed the unit cell into an
+orthogonal configuration and replicated it to generate a
+2 × 2 × 15 supercell. The final COF structure had dimensions
+X = 59.318Å, Y = 50.987 Å, and Z = 50.694 Å, comprising 180
+DAAQ units and 120 TFP units, totaling 6480 atoms (Figure 1).
+The resulting supercell features four hexagonal channels
+aligned along the z‐axis, each with a diameter of 22.26 Å, as
+determined using the Zeo++ software [47] with a probe radius
+of 1.32 Å. These channels serve as conduits for ion transport,
+making their structural properties particularly relevant to the
+electrolyte interactions explored in this study.
+
+To realistically model the electrolyte‐filled COF channels and
+replicate the experimental salt concentration of 1 M [23], we
+inserted 13 ion pairs per channel for both LiTFSI and LiPF6.
+Additionally, to ensure the solvent densities matched their experimental values [48-50], we introduced 48 TEGDME molecules
+per channel for the COF‐TEGDME‐LiTFSI system and 70 EC/
+DEC pairs per channel for the COF‐EC/DEC‐LiPF6 system. The
+placement of ion pairs and solvent molecules within the COF
+channels was performed using the PACKMOL package [51],
+
+2 of 10
+Battery Energy, 2026
+
+27681696, 2026, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/bte2.20250060, Wiley Online Library on [30/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+ensuring a randomized yet physically meaningful distribution.
+This configuration provides a realistic representation of the confined electrolyte environment, allowing us to investigate ion
+dynamics and interactions within the COF framework, with a
+total of 14,416 (14,736) atoms within the COF‐TEGDME‐LiTFSI
+(COF‐EC/DEC‐LiPF6) model system.
+
+2.2
+|
+MD Simulations
+
+Following the work of Zhang and Li [44], we employed the all‐
+atom optimized potentials for liquid simulations (OPLS‐AA)
+[52] force field. The force field parameters were obtained from
+the LigParGen web server [53], which assigns bonded and van
+der Waals coefficients based on the atom types defined in the
+2015 version of OPLS‐AA [54]. For atomic charges, we selected
+the 1.14*CM1A‐LBCC [55] model, which derives charges from
+the Mulliken population analysis of electron density calculated
+using the AM1 method [56]. Since the LigParGen server applies
+a scaling factor of 1.14 only to neutral molecules, we rescaled
+these
+charges
+to
+ensure
+consistency
+with
+the
+charged
+Li , TFSI
++
+−, and PF 6
+
+−species. Meanwhile, the atomic charges
+for these ions were further scaled to account for polarization
+effects, enabling the use of a non‐polarizable force field without
+increasing computational cost [57]. We applied a scaling factor
+of 0.7, consistent with Zhang and Li's approach [44] and similar
+to other studies on systems relevant to LIBs, such as polymer
+electrolytes [58, 59]. All the parameters used in this study are
+provided in the Supporting Information S1.
+
+We performed all MD simulations using the LAMMPS package
+[60]. The van der Waals interactions were modeled using a
+Lennard‐Jones potential with a cutoff of 10 Å, while electrostatic calculations were computed via the particle‐particle
+particle‐mesh (P 3M) solver [61], applying a real‐space cutoff
+of 10 Å and ensuring an accuracy of 0.01% relative error in the
+computed forces. Before the production phase, we implemented
+a multi‐stage equilibration protocol to ensure a well‐relaxed
+system. First, an energy minimization step was performed using
+a conjugate gradient algorithm, with a maximum of 10,000
+iterations, to correct any unphysical geometries in the initial
+configuration. This was followed by an NPT structural compression step, at 10 K and 100 atm for 5 ps. The system was then
+
+gradually heated to 400 K and decompressed to 1 atm for 5 ps,
+followed by an additional NPT equilibration at these conditions
+for 5 ps. This high‐temperature treatment helped prevent the
+formation of metastable configurations. Subsequently, the system was cooled over 5 ps to the target production phase temperature (e.g., 343 K or 70°C) subjected to a final NPT
+equilibration for 2 ns. To further stabilize the system, we performed an additional NVT equilibration for 2 ns at the simulation temperature before proceeding to the production phase.
+The trajectory production itself was carried out in the NVT
+ensemble for 200 ns to ensure the system reached a fully diffusive regime, allowing for reliable diffusion coefficient calculations. Notably, the NPT ensemble was deliberately avoided in
+the final simulation stages, as barostat‐induced rescaling of
+atomic coordinates can interfere with system dynamics. However, diffusion coefficient estimates obtained with a system
+under a Nosé‐Hoover thermostat in the NVT ensemble are
+statistically indistinguishable from those obtained in an NVE
+ensemble [62]. Throughout all stages, thermostat and barostat
+damping parameters were set to 1 ps, and the simulation
+timestep was 1 fs.
+
+2.3
+|
+Trajectory Analysis
+
+During the production phase, atomic coordinates were recorded
+every 0.2 ns, yielding 1000 independent configurations to analyze the structure and the estimation of dynamical properties.
+To process and analyze these configurations, we used the
+MDAnalysis package [63] in Python.
+
+To quantify the diffusive behavior of the systems, we computed
+the self‐diffusion coefficient D based on the mean squared
+displacement (MSD) using the Einstein‐Smoluchowski relation
+[64]. In three dimensions, this relation is given by:
+
+→
+→
+
+→∞
+
+
+D
+t
+r t
+t
+r t
+= lim 1
+
+6
+( +
+) −
+( )
+,
+t
+
+i
+i
+i t
+0
+0
+2
+, 0
+(1)
+
+where →r t( )
+i
+is the position of particle i at time t, and the
+brackets ⋅i t, 0 denote averaging over all particles and reference
+times. The infinite‐time limit ensures that the system has
+reached a fully diffusive regime, where this equation holds.
+
+FIGURE 1
+|
+(a) Top, (b) front, and (c) perspective views of the final DAAQ‐TFP‐COF configuration containing 15 slabs, following the experimentally resolved structure. Color coding followed by the atoms: carbon (gray), oxygen (red), nitrogen (blue), and hydrogen (white).
+
+3 of 10
+Battery Energy, 2026
+
+27681696, 2026, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/bte2.20250060, Wiley Online Library on [30/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+We also examined the one‐dimensional self‐diffusion coefficient
+along the z‐axis, parallel to the COF channels:
+
+→∞
+
+
+D
+t
+z t
+t
+z t
+= lim 1
+
+2
+( +
+) −
+( )
+,
+z
+
+t
+
+i
+i
+i t
+0
+0
+2
+, 0
+(2)
+
+where zi denotes the z coordinate of particle i. This allowed us to
+analyze directional diffusion along the confined structure. Since
+our simulations are finite in length, D was estimated by fitting the
+MSD slope over a selected time interval. We excluded short times
+due to the ballistic regime, while excessively long times were
+discarded as increased noise reduced statistical reliability. The
+optimal time window for linear regression was chosen between 60
+and 120 ns, ensuring robust fitting with R > 0.99
+2
+in all cases.
+
+Additionally, we calculated the apparent transference number
+of the system, which characterizes the cation transport relative
+to the total ionic transport. For 1:1 binary electrolytes, this
+number is defined as [29, 65]
+
+t
+D
+D
+D
+=
++
+,
++
+
++
+
++
+−
+
+(3)
+
+where D+ and D−are the cation and anion self‐diffusion coefficients, respectively.
+
+3
+|
+Results and Discussion
+
+3.1
+|
+Structural Analysis
+
+Before analyzing the structural properties of each system, we first
+defined the coordination shell of lithium cations. To do this, we
+
+identified the atoms most likely to interact with Li+. These interacting particles, which we will refer to as observed atoms, were
+categorized into three groups: (1) COF coordination--oxygen
+atoms from both DAAQ and TFP units; (2) solvent coordination-the oxygen atoms from TEGDME molecules in one system, and
+oxygen atoms from EC and DEC molecules in the other; and (3)
+salt coordination--oxygen atoms from TFSI −anions and fluorine
+atoms from PF 6
+
+−anions. To determine the coordination shell, we
+calculated the radial distribution functions (RDFs) between Li+
+
+cations and each observed atoms (see Supporting Information S1:
+Figure S5). The first peak of each RDF corresponds to the first
+coordination shell of Li+. Therefore, we defined the coordination
+radius as 3.35 Å, with a coordination number (CN) of 5.69
+for
+the
+COF‐TEGDME‐LiTFSI
+system.
+Similarly,
+for
+the
+COF‐EC/DEC‐LiPF6 system, the coordination radius was 3.08 Å,
+with a CN of 5.27. From this point forward, all reported CN values
+will correspond to those calculated at these respective coordination distances.
+
+Having established the coordination radii and CN values, we
+now examine the lithium coordination environment in more
+detail. Figure 2a,b show the partial RDFs and CNs between Li+
+
+and different molecules in both systems studied. At first glance,
+distinct differences emerge in the Li+ cations coordination environment. In the COF‐TEGDME‐LiTFSI system, the Li+ cations preferentially coordinate with the oxygen atoms of
+TEGDME molecules, with a CN of 5.33, while their interaction
+with the TFSI −counterion is minimal (CN = 0.24), indicating
+almost complete dissociation from the anion. Coordination with
+the COF structure is nearly negligible, with a total CN of 0.33
+(distributed as 0.17 for TFP oxygens and 0.16 for DAAQ oxygens). Conversely, in the COF‐EC/DEC‐LiPF6 system, Li+
+
+coordination is more distributed among different species: the
+CN for the solvent molecules only make up to 4.11 (2.57 from
+
+(a)
+(b)
+
+(c)
+
+(d)
+
+FIGURE 2
+|
+Structural characterization of Li + coordination in both systems studied. (a, b) Show the RDFs and CNs of lithium cations with
+different observed atoms in the COF‐TEGDME‐LiTFSI and COF‐EC/DEC‐LiPF6 systems, respectively; note the difference in the vertical axis of the
+RDF peaks. The vertical gray dashed lines represent the coordination radius for each system. (c) Presents the distribution of the number of neighbors
+per lithium cation, while (d) illustrates the coordination environment type for each lithium atom in both systems.
+
+4 of 10
+Battery Energy, 2026
+
+27681696, 2026, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/bte2.20250060, Wiley Online Library on [30/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+EC and 1.54 from DEC), while Li+ exhibits significantly
+stronger coordination with the PF 6
+
+−anion (CN = 1.91) and a
+slightly higher interaction with the COF framework (CN = 0.66,
+with 0.54 from TFP and 0.12 from DAAQ). In addition, lithium
+cations show a clear preference for coordinating with the doubly bonded oxygen atoms in the carbonate groups of EC and
+DEC (see Supporting Information S1: Figure S6). The second
+peaks in the EC and DEC RDFs in Figure 2b correspond to
+contributions from the singly bonded oxygen atoms, further
+confirming this preferential interaction.
+
+After examining the CN, we shift our attention to the coordination
+distances between Li+ and their neighbors. In this regard, we
+define the coordination distance between the Li+ atoms and their
+neighbors as the distance corresponding to the position of the
+maximum of the first peak in each RDF curve. Specifically, the
+coordination distances between Li+ cations and anions are identical in both systems (2.18 Å), as well as those with TFP oxygens
+(2.06 Å). In contrast, we observe a slight difference in DAAQ
+oxygens, where the coordination distance decreases from 2.22 Å in
+COF‐TEGDME‐LiTFSI to 2.14 Å in COF‐EC/DEC‐LiPF6. Coordination distances with solvent molecules are 2.06 Å (TEGDME),
+2.14 Å (EC), and 2.10 Å (DEC). Beyond these coordination distances, we analyzed the distance distributions between the Li+
+
+and their neighboring observed atoms (see Supporting Information S1: Figure S7), revealing more noticeable differences between
+the two systems. These distributions complement the CN values
+obtained from RDFs by providing insight into the variability in the
+number of neighboring atoms at different distances. In the COF‐
+TEGDME‐LiTFSI system, Li+ ions predominantly coordinate with
+6 neighbors in the first coordination shell, although some exhibit
+coordination with 5 or up to 7 neighbors. Conversely, in the
+
+COF‐EC/DEC‐LiPF6
+system,
+lithium
+coordination
+is
+more
+diverse, with most cations having 5 or 6 neighbors, but some
+exhibiting as few as 4 or as many as 7 or 8. The exact proportions
+can be seen in Figure 2c. Additionally, the distance distribution
+peaks within the first coordination shell are wider in the
+
+COF‐EC/DEC‐LiPF6 system compared to COF‐TEGDME‐LiTFSI,
+reflecting the greater variability in Li+ coordination environments.
+Furthermore, in COF‐TEGDME‐LiTFSI, lithium's second‐shell
+neighbors appear at a greater distance, suggesting more heterogeneity in the coordination shells.
+
+To gain deeper insight into the lithium coordination environment, we analyzed the proportion of each coordination type
+present throughout the simulations, as depicted in Figure 2d.
+We categorized five distinct coordination environments based
+on the types of observed atoms within lithium's first coordination shell: solvent, solvent‐salt, COF‐solvent, COF‐salt, and
+COF‐solvent‐salt. Notably, we did not observe purely COF or
+purely salt environments in significant amounts. In COF‐
+TEGDME‐LiTFSI Li+ predominantly reside in a purely solvent
+environment, followed by COF‐solvent coordination. In contrast, the COF‐EC/DEC‐LiPF6 system exhibits a more varied
+and complex landscape, with a significant presence of COF‐
+solvent‐salt coordination, which is negligible in the COF‐
+TEGDME‐LiTFSI
+system.
+Furthermore,
+Li+
+cations
+in
+COF‐EC/DEC‐LiPF6 coordinate more frequently with the COF
+structure, with 55% of Li+ interacting with COF oxygen
+atoms (23% corresponding to COF‐salt environments and 32%
+to COF‐solvent‐salt), compared to less than 30% in the
+
+COF‐TEGDME‐LiTFSI
+system.
+Salt
+dissociation
+also
+differs
+significantly:
+in
+COF‐TEGDME‐LiTFSI,
+less
+than
+16% of Li+ coordinate with TFSI −anions, whereas in the
+COF‐EC/DEC‐LiPF6, over 60% of Li+ interacts with PF 6
+
+−. These
+results indicate that LiTFSI is better dissociated in TEGDME
+than LiPF 6 is in the EC/DEC solvent, leading to greater Li+
+
+coordination with the COF structure in the latter system.
+
+Additionally, we analyzed three‐body features of lithium coordination to describe its environment in greater detail. Supporting
+Information S1: Figures S8 and S9 show the angular distribution
+functions (ADFs) of the lithium cations with their neighboring
+atoms for the COF‐TEGDME‐LiTFSI and COF‐EC/DEC‐LiPF6
+systems, respectively. Within each system, the ADFs corresponding to different types of triplets exhibit broadly similar
+features. The disparities can be attributed to statistical fluctuations: for example, the COF‐Li‐Salt ADF in the COF‐TEGDME‐
+LiTFSI system deviates from the others because of the absence of
+a COF‐salt coordination environment in the system, as discussed
+earlier. In contrast, a clear difference emerges between the two
+systems: lithium environments in the COF‐TEGDME‐LiTFSI
+system show wider angles, with ADF peaks around
+∘
+∘
+70 , 100 , and
+∘
+140 , whereas the COF‐EC/DEC‐PF6 system show narrower
+angles, with ADF peaks located around
+∘
+50 and
+∘
+90 .
+
+3.2
+|
+Lithium Dynamics
+
+Figure 3a shows the lithium cation self‐diffusion coefficients
+for both COF‐TEGDME‐LiTFSI and COF‐EC/DEC‐LiPF6 systems over a temperature range of
+∘
+10 C to
+∘
+85 C. The diffusion
+coefficients fall within the range of 10−8 and 10−7 cm2/s, with
+values generally higher in the COF‐EC/DEC‐LiPF6 system,
+although within error margins. We believe that the deviations
+from
+an
+Arrhenius‐like
+behavior
+(particularly
+in
+the
+COF‐EC/DEC‐LiPF6
+system) are statistical in nature. MD
+simulations of bulk electrolyte showed the same trends (see
+Supporting Information S1: Figure S10), where we obtained
+greater
+values
+for
+lithium‐ion
+diffusion
+coefficients
+in
+EC/DEC‐LiPF6 than in TEGDME‐LiTFSI. We also calculated
+the diffusion coefficients along the Z direction, parallel to COF
+channels. At
+∘
+25 C, these values are 1.67 × 10−8 cm2/s for COF‐
+TEGDME‐LiTFSI and 7.71 × 10−8 cm2/s for COF‐EC/DEC‐
+LiPF6 (see Supporting Information S1: Figure S11), which are of
+the same order of magnitude as those reported by Zhang and Li
+[44]. However, in the case of COF‐EC/DEC‐LiPF6, our values
+overestimate the experimental data from Vitaku et al. [66], who
+report
+a
+significantly
+lower
+self‐diffusion
+coefficient
+of
+1. 6 × 10−10 cm2/s. Several factors can be accounted for this
+discrepancy of orders of magnitude, such as the presence of
+conductive carbon and binder in the cathodes of experimental
+cells, or the lack of electrolyte insertion in the COF channels.
+We want to stress that, because of the complexity of the system,
+the objective of this study is not to accurately or realistically
+model a real cathode, but to better understand the transport
+mechanism of lithium cations and the correlation to their
+coordination environment.
+
+Figure 3b shows the calculated lithium transference numbers.
+For COF‐TEGDME‐LiTFSI these numbers lay between 0.39 and
+0.55, while in COF‐EC/DEC‐LiPF6, they are slightly lower,
+
+5 of 10
+Battery Energy, 2026
+
+27681696, 2026, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/bte2.20250060, Wiley Online Library on [30/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+ranging from 0.22 to 0.50. This suggests that anion diffusivity
+plays a larger role in the latter system, which is consistent with
+the fact that PF 6
+
+−has a lower molecular mass than TFSI −,
+leading to increased mobility. For a direct comparison of anion
+mobility, Supporting Information S1: Figure S12 shows the self‐
+diffusion coefficients of the anions in both systems, which are of
+the same range of order of magnitude as those of lithium cations.
+
+Uncertainties
+for
+both
+the
+self‐diffusion
+coefficients
+and
+lithium‐ion transference numbers were calculated from five
+independent simulations for system, using different initial
+conditions at
+∘
+70 C. The relative errors obtained at this temperature (defined as the ratio of the standard deviation to the
+average value) were assumed to be consistent across the entire
+temperature range. For the self‐diffusion coefficients, the relative errors were 21% for the COF‐TEGDME‐LiTFSI system and
+17% for the COF‐EC/DEC‐LiPF6 system. For the transference
+numbers, the corresponding uncertainties were 19% and 10%,
+respectively. The errors bars displayed in Figure 3 show a
+confidence interval of 95%.
+
+As previously discussed, lithium self‐diffusion coefficients are
+higher in the COF‐EC/DEC‐LiPF6 system compared to the
+COF‐TEGDME‐LiTFSI system. At first glance, this may seem
+counterintuitive, as stronger coordination to the COF framework would typically suggest slower lithium dynamics. Two
+possible factors could explain this apparent contradiction: either
+(a) lithium cations in the COF‐EC/DEC‐LiPF6 system stay coordinated to the COF structure for shorter times as compared to
+the COF‐TEGDME‐LiTFSI system, or (b) the lithium cations
+diffuse faster through the EC/DEC solvent than through
+TEGDME, compensating for those that remain coordinated to
+the COF structure.
+
+To test the first hypothesis (a), we calculated the COF site visiting time for each lithium cation, which we define as follows.
+For each Li+, we first determined the total number of unique
+COF sites visited over the entire simulation, where a site is
+defined as any COF oxygen atom found within its first coordination shell. Then, we calculated the total time each lithium
+cation remained coordinated with any COF site throughout the
+simulation. The distributions of these two magnitudes for both
+systems are shown in Figure 4a,b, respectively. Finally, to
+
+obtain the average COF site visiting time, we divide the total
+COF‐coordinated time by the number of visited COF sites for
+each lithium ion, as shown in Figure 4c. This approach ensures
+that brief interruptions in coordination--where a lithium cation
+temporarily leaves a COF site only to return shortly after--are
+not mistakenly counted as transitions between different sites
+and transient coordination breakages are merged into a single
+site visit. As expected from the structural analysis, lithium
+cations in the COF‐EC/DEC‐LiPF6 system visited a greater
+number of COF sites and had a longer total COF‐coordinated
+time compared to those in the COF‐TEGDME‐LiTFSI system.
+However, the COF site visiting time distributions were similar
+
+(a)
+(b)
+
+FIGURE 3
+|
+Lithium self‐diffusion coefficients (a) and lithium apparent transference numbers (b) at different temperatures for both COF‐
+TEGDME‐LiTFSI and COF‐EC/DEC‐LiPF6 systems. Error bars indicate a confidence interval of 95%.
+
+FIGURE 4
+|
+Analysis of Li + interactions with COF sites in both
+COF‐TEGDME‐LiTFSI and COF‐EC/DEC‐LiPF6 systems, as described
+in the main text. (a) Distribution of the number of unique COF sites
+visited by each lithium cation, (b) total simulation time spent coordinated to COF sites, and (c) average duration of a single COF site
+visit.
+
+6 of 10
+Battery Energy, 2026
+
+27681696, 2026, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/bte2.20250060, Wiley Online Library on [30/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+for both systems, with a slightly longer average residence time
+in the COF‐EC/DEC‐LiPF6 system (4.76 ns), compared to the
+2.72 ns
+in
+COF‐TEGDME‐LiTFSI.
+This
+result
+contradicts
+hypothesis (a)--rather than spending less time at COF sites,
+lithium cations in the COF‐EC/DEC‐LiPF6 system actually
+remain coordinated for longer times. Therefore, we must look to
+other factors, such as solvent‐mediated diffusion, to explain
+the higher lithium self‐diffusion coefficients observed in this
+system.
+
+To evaluate hypothesis (b), we analyzed the coordination
+dynamics of lithium, examining how its displacement varies
+depending on its coordination environment. Figure 5 illustrates
+this behavior for three selected representative lithium cations in
+both the COF‐TEGDME‐LiTFSI and the COF‐EC/DEC‐LiPF6
+systems: (i) one that remains coordinated to the COF for most
+of the simulation, the most COF‐coordinated case; (ii) one that
+is primarily solvent‐coordinated, the least COF‐coordinated
+case; and (iii) an intermediate case that transitions between
+different coordination environments. Each point in the plot
+
+represents the distance from the initial position, color‐coded
+according to the instantaneous coordination environment. The
+cumulative displacement is also displayed for each cation.
+A clear pattern emerges from visual inspection: (i) when a
+lithium cation is coordinated to the COF, its displacement is
+almost negligible, indicating that it remains confined to a specific site; (ii) conversely, when lithium is not coordinated to the
+COF, its displacements are significantly larger, suggesting
+greater mobility. This trend is also reflected in the cumulative
+displacement, where the slope decreases when lithium is COF‐
+coordinated and increases when the COF is absent from the
+coordination shell. Transitions between coordination states are
+marked by changes in the slope of the cumulative displacement.
+Furthermore, lithium cations that spend less time coordinated
+to the COF contribute more to the average MSD, and, consequently, to the self‐diffusion coefficient (see Supporting Information
+S1:
+Figure
+S13).
+Supporting
+Information
+S1:
+Sections S3.1 and S3.2 contain the plots for all the lithium
+cations in both systems under study, where similar trends are
+observed. In summary, we identify two distinct transport
+
+FIGURE 5
+|
+Distance from the initial position (colored according to the instantaneous coordination environment) and the cumulative displacement (gray dashed line) for three selected lithium cations in both the COF‐TEGDME‐LiTFSI (top) and COF‐EC/DEC‐LiPF6 (bottom) systems at
+
+∘
+70 C. The selected cations represent the most COF‐coordinated case (left), an intermediate coordination case (middle), and the least COF‐
+coordinated case (right). Note the difference in the vertical axis between both systems.
+
+7 of 10
+Battery Energy, 2026
+
+27681696, 2026, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/bte2.20250060, Wiley Online Library on [30/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+mechanisms in these systems: (1) fast diffusion mediated by
+coordination with organic solvent molecules, and (2) diffusion
+hindrance when lithium is coordinated to COF oxygen sites.
+
+To quantitatively compare lithium transport properties in both
+systems, we analyzed the correlation between cumulative displacement of Li+ and the fraction of the trajectory spent coordinated to the COF. The results are shown in Figure 6. A clear
+distinction between the two systems emerges: for any given COF‐
+coordination fraction, lithium cations in COF‐EC/DEC‐LiPF6
+exhibit greater cumulative displacement than those in COF‐
+TEGDME‐LiTFSI. This indicates that lithium diffuses more
+efficiently through the EC/DEC solvent than through TEGDME
+despite the lower degree of salt dissociation in the former system.
+The same behavior is observed after analyzing the displacements
+in the z‐axis (see Supporting Information S1: Figure S14), suggesting the transport is directed by the COF channels. Therefore,
+these findings suggest that solvent‐mediated transport plays a
+dominant role in lithium mobility through the COF channels.
+The faster lithium transport in EC/DEC appears to compensate
+for its stronger coordination with the COF, ultimately leading to
+higher diffusion coefficients in COF‐EC/DEC‐LiPF6.
+
+4
+|
+Conclusions
+
+We studied the interaction between DAAQ‐TFP‐COF and two
+electrolytes using MD simulations. The insertion of LiTFSI with
+TEGDME and LiPF 6 with EC/DEC into the COF channels
+allowed us to examine the relationship between system structure and lithium cation dynamics, as well as the influence of
+different organic solvents.
+
+Structural analysis revealed that lithium cations in the COF‐
+TEGDME‐LiTFSI are more effectively dissociated from their
+counteranions than in the COF‐EC/DEC‐LiPF6 system. Additionally, lithium coordination to COF channels is more prevalent in the latter, potentially hindering lithium mobility.
+Dynamical analysis yielded lithium self‐diffusion coefficients
+on the order of 10−8 to 10−7 cm2/s and transference numbers
+between 0.20 and 0.55 across temperatures ranging from
+∘
+10 C to
+∘
+85 C. While the COF‐EC/DEC‐LiPF6 system exhibited higher
+self‐diffusion coefficients, it had lower transference numbers.
+
+The apparent contradiction between stronger COF coordination and higher lithium self‐diffusion coefficients could not be
+explained by longer COF site residence times alone. Instead, a
+detailed
+examination
+of
+lithium
+coordination
+dynamics
+revealed that transport diffusion within COF channels is primarily mediated by the organic solvent. The oxygen atoms in
+the COF structure impede lithium mobility, as cations with the
+strongest COF coordination exhibit the least cumulative displacement. Since this trend holds for both systems, we conclude that the dominant factor in lithium transport efficiency
+is the diffusivity through the organic solvent pathways. Furthermore, we expect wider COF pores to enhance cation diffusion by increasing the contribution of bulk electrolyte
+transport.
+
+Our
+findings
+enhance
+the
+understanding
+of
+organic
+electrolyte‐COF interactions and highlight the critical role of
+electrolyte composition--both the lithium salt and organic
+solvent in optimizing ionic conductivity through the COF
+channels. We want to stress that this study is limited to
+the use of classical, non‐polarizable force fields; further
+improvements, such as employing polarizable force fields,
+would be valuable to better capture electronic effects and
+charge redistribution. We view this approach as a promising
+direction for future large‐scale simulations. Additionally,
+future research could explore the impact of additional COF
+functionalization, such as the presence of sulfonates or
+fluorinated groups, or extend the study to alternative battery
+chemistries, including other alkali‐metal ions or multivalent
+ions. Finally, we hope the analytical methods presented
+here will aid future investigations into charge transport in
+COF‐like systems.
+
+Author Contributions
+
+The manuscript includes computational experiments performed by Jon
+Otegi. The manuscript was primarily written by Jon Otegi. Conceptualization and super‐vision of the work was provided by Hegoi
+Manzano and Javier Carrasco. Reviewing and editing was performed by
+all the authors.
+
+Acknowledgments
+
+The authors would like to gratefully thank Prof. Manuel Souto Salom
+from the University of Santiago de Compostela for fruitful discussions
+that motivated this study. The authors also acknowledge the technical
+and human support provided by the DIPC Supercomputing Center. The
+authors acknowledge funding from ‘Departamento de Educación, Política Lingüística y Cultura del Gobierno Vasco' (Grant No. IT1358‐22)
+and the Basque Government (Grant No. PRE_2022_1_0034). This study
+was supported by ELKARTEK (Grant No. KK‐2024/00062) and IKUR
+Programmes funded by the Basque Government, as well as being part of
+the
+R&D
+project
+PID2022‐143003OB‐I00
+funded
+by
+MCIN/AEI/
+10.13039/501100011033 and by EDRF A way of making Europe.
+
+Conflicts of Interest
+
+The authors declare no conflicts of interest.
+
+Data Availability Statement
+
+The data that support the findings of this study are available from the
+corresponding author upon reasonable request.
+
+FIGURE 6
+|
+Final cumulative displacement for each lithium cation
+as a function of the fraction of its trajectory spent coordinated to COF
+sites, for both COF‐TEGDME‐LiTFSI and COF‐EC/DEC‐LiPF6 systems.
+
+8 of 10
+Battery Energy, 2026
+
+27681696, 2026, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/bte2.20250060, Wiley Online Library on [30/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+References
+
+1. D. DiLecce, R. Verrelli, and J. Hassoun, “Lithium‐Ion Batteries for
+Sustainable Energy Storage: Recent Advances Towards New Cell Configurations,” Green Chemistry 19, no. 15 (2017): 3442-3467.
+
+2. C. P. Grey and D. S. Hall, “Prospects for Lithium‐Ion Batteries and
+Beyond-A 2030 Vision,” Nature Communications 11, no. 1 (2020): 1-4.
+
+3. N. Nasajpour‐Esfahani, H. Garmestani, M. Bagheritabar, et al.,
+“Comprehensive Review of Lithium‐Ion Battery Materials and Development Challenges,” Renewable and Sustainable Energy Reviews 203
+(2024): 114783.
+
+4. B. E. Murdock, K. E. Toghill, and N. Tapia‐Ruiz, “A Perspective on
+the Sustainability of Cathode Materials Used in Lithium‐Ion Batteries,”
+Advanced Energy Materials 11, no. 39 (2021): 2102028.
+
+5. B. Ramasubramanian, J. Ling, R. Jose, and S. Ramakrishna, “Ten
+Major Challenges for Sustainable Lithium‐Ion Batteries,” Cell Reports
+Physical Science 5, no. 6 (2024): 102032.
+
+6. R. Dantas, C. Ribeiro, and M. Souto, “Organic Electrodes Based on
+Redox‐Active Covalent Organic Frameworks for Lithium Batteries,”
+Chemical Communications 60, no. 2 (2024): 138-149.
+
+7. H. Gao, A. R. Neale, Q. Zhu, et al., “A Pyrene‐4, 5, 9, 10‐Tetraone‐
+Based Covalent Organic Framework Delivers High Specific Capacity as
+a Li‐Ion Positive Electrode,” Journal of the American Chemical Society
+144, no. 21 (2022): 9434-9442.
+
+8. S. Wang, Q. Wang, P. Shao, et al., “Exfoliation of Covalent Organic
+Frameworks Into Few‐Layer Redox‐Active Nanosheets as Cathode
+Materials for Lithium‐Ion Batteries,” Journal of the American Chemical
+Society 139, no. 12 (2017): 4258-4261.
+
+9. R. Zhou, Y. Huang, Z. Li, S. Kang, X. Wang, and S. Liu, “Piperazine‐Based
+Two‐Dimensional Covalent Organic Framework for High Performance
+Anodic Lithium Storage,” Energy Storage Materials 40 (2021): 124-138.
+
+10. K. Geng, T. He, R. Liu, et al., “Covalent Organic Frameworks:
+Design, Synthesis, and Functions,” Chemical Reviews 120, no. 16 (2020):
+8814-8933.
+
+11. Z. Wang, S. Zhang, Y. Chen, Z. Zhang, and S. Ma, “Covalent Organic
+Frameworks for Separation Applications,” Chemical Society Reviews 49,
+no. 3 (2020): 708-735.
+
+12. B. Chen, H. Xie, L. Shen, et al., “Covalent Organic Frameworks: The
+Rising‐Star Platforms for the Design of CO2 Separation Membranes,”
+Small 19, no. 17 (2023): 2207313.
+
+13. J. Zhu, W. Wen, Z. Tian, X. Zhang, and S. Wang, “Covalent Organic
+Framework: A State‐of‐the‐Art Review of Electrochemical Sensing
+Applications,” Talanta 260 (2023): 124613.
+
+14. L. Zhang, L. Yi, Z. J. Sun, and H. Deng, “Covalent Organic Frameworks for Optical Applications,” Aggregate 2, no. 3 (2021): e24.
+
+15. K. Prakash, R. Deka, and S. M. Mobin, “A Review on Covalent
+Organic Frameworks: Exploration of Their Growing Potential as Porous
+Materials in Photocatalytic Applications,” Inorganic Chemistry Frontiers
+(2024): 6711-6752.
+
+16. C. I. Yeo, Y. S. Tan, H. T. A. Awan, et al., “A Review on the Advancements in Covalent Organic Frameworks for Photocatalytic Reduction
+of Carbon Dioxide,” Coordination Chemistry Reviews 521 (2024): 216167.
+
+17. R. Younas, F. Jubeen, N. Bano, S. Andreescu, H. Zhang, and
+A. Hayat, “Covalent Organic Frameworks (COFs) as Carrier for Improved Drug Delivery and Biosensing Applications,” Biotechnology and
+Bioengineering 121, no. 7 (2024): 2017-2049.
+
+18. M. Chafiq, A. Chaouiki, and Y. G. Ko, “Advances in COFs for Energy Storage Devices: Harnessing the Potential of Covalent Organic
+Framework Materials,” Energy Storage Materials 63 (2023): 103014.
+
+19. P. Dubey, V. Shrivastav, T. Boruah, et al., “Unveiling the Potential of
+Covalent Organic Frameworks for Energy Storage: Developments,
+
+Challenges, and Future Prospects,” Advanced Energy Materials 14,
+no. 24 (2024): 2400521.
+
+20. H. Shanavaz, N. Kannanugu, D. Kasai, et al., “Covalent Organic
+Frameworks as Promising Materials: Review on Synthetic Strategies,
+Topology and Application Towards Supercapacitors,” Journal of Energy
+Storage 71 (2023): 108006.
+
+21. Z. Wang, Y. Li, P. Liu, et al., “Few Layer Covalent Organic Frameworks With Graphene Sheets as Cathode Materials for Lithium‐Ion
+Batteries,” Nanoscale 11, no. 12 (2019): 5330-5335.
+
+22. E. Vitaku, C. N. Gannett, K. L. Carpenter, L. Shen, H. D. Abruña,
+and W. R. Dichtel, “Phenazine‐Based Covalent Organic Framework
+Cathode Materials With High Energy and Power Densities,” Journal of
+the American Chemical Society 142, no. 1 (2019): 16-20.
+
+23. O. Lužanin, R. Dantas, R. Dominko, J. Bitenc, and M. Souto,
+“Tuning
+the
+Electrochemical
+Performance
+of
+Covalent
+Organic
+Framework Cathodes for Li‐ and Mg‐Based Batteries: The Influence of
+Electrolyte and Binder,” Journal of Materials Chemistry A 11, no. 40
+(2023): 21553-21560.
+
+24. A. Van der Ven, Z. Deng, S. Banerjee, and S. P. Ong, “Rechargeable
+Alkali‐Ion Battery Materials: Theory and Computation,” Chemical
+Reviews 120, no. 14 (2020): 6977-7019.
+
+25. L. M. Morgan, M. P. Mercer, A. Bhandari, et al., “Pushing the
+Boundaries of Lithium Battery Research With Atomistic Modelling on
+Different Scales,” Progress in Energy 4, no. 1 (2021): 012002.
+
+26. X. Tan, M. Chen, J. Zhang, et al., “Decoding Electrochemical Processes of Lithium‐Ion Batteries by Classical Molecular Dynamics Simulations,” Advanced Energy Materials 14, no. 22 (2024): 2400564.
+
+27. Y. Sun, T. Yang, H. Ji, et al., “Boosting the Optimization of Lithium
+Metal Batteries by Molecular Dynamics Simulations: A Perspective,”
+Advanced Energy Materials 10, no. 41 (2020): 2002373.
+
+28. O. Borodin and G. D. Smith, “Mechanism of Ion Transport in
+Amorphous Poly (Ethylene Oxide)/LiTFSI From Molecular Dynamics
+Simulations,” Macromolecules 39, no. 4 (2006): 1620-1629.
+
+29. Y. Shao, H. Gudla, J. Mindemark, D. Brandell, and C. Zhang, “Ion
+Transport in Polymer Electrolytes: Building New Bridges Between Experiment and Molecular Simulation,” Accounts of Chemical Research 57,
+no. 8 (2024): 1123-1134.
+
+30. M. Kozdra, D. Brandell, C. M. Araujo, and A. Mace, “The Sensitive
+Aspects of Modelling Polymer‐Ceramic Composite Solid‐State Electrolytes Using Molecular Dynamics Simulations,” Physical Chemistry
+Chemical Physics 26, no. 7 (2024): 6216-6227.
+
+31. L. Qiao, S. Rodriguez Pena, M. Martínez‐Ibañez, et al., “Anion π ‐π
+Stacking for Improved Lithium Transport in Polymer Electrolytes,”
+Journal of the American Chemical Society 144, no. 22 (2022): 9806-9816.
+
+32. H. Zhang, F. Chen, and J. Carrasco, “Nanoscale Modelling of Polymer
+Electrolytes for Rechargeable Batteries,” Energy Storage Materials 36
+(2021): 77-90.
+
+33. A. Karatrantos, M. S. Khan, C. Yan, et al., “Ion Transport in Organic
+Electrolyte Solutions for Lithium‐Ion Batteries and Beyond,” Journal of
+Energy and Power Technology 3, no. 3 (2021): 1.
+
+34. N. Yao, X. Chen, Z. H. Fu, and Q. Zhang, “Applying Classical, Ab
+Initio, and Machine‐Learning Molecular Dynamics Simulations to the
+Liquid Electrolyte for Rechargeable Batteries,” Chemical Reviews 122,
+no. 12 (2022): 10970-11021.
+
+35. Z. Li, O. Borodin, G. D. Smith, and D. Bedrov, “Effect of Organic
+Solvents on Li+ Ion Solvation and Transport in Ionic Liquid Electrolytes: A Molecular Dynamics Simulation Study,” Journal of Physical
+Chemistry B 119, no. 7 (2015): 3085-3096.
+
+36. P. Judeinstein, M. Zeghal, D. Constantin, C. Iojoiu, and B. Coasne,
+“Interplay
+of
+Structure
+and
+Dynamics
+in
+Lithium/Ionic
+Liquid
+
+9 of 10
+Battery Energy, 2026
+
+27681696, 2026, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/bte2.20250060, Wiley Online Library on [30/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+Electrolytes:
+Experiment
+and
+Molecular
+Simulation,”
+Journal
+of
+Physical Chemistry B 125, no. 6 (2021): 1618-1631.
+
+37. A. Muralidharan, M. I. Chaudhari, L. R. Pratt, and S. B. Rempe,
+“Molecular Dynamics of Lithium Ion Transport in a Model Solid
+Electrolyte Interphase,” Scientific Reports 8, no. 1 (2018): 10736.
+
+38. M. Ebadi, L. T. Costa, C. M. Araujo, and D. Brandell, “Modelling the
+Polymer Electrolyte/Li‐Metal Interface by Molecular Dynamics Simulations,” Electrochimica Acta 234 (2017): 43-51.
+
+39. J. Carrasco, “A Theoretical Perspective on Solid‐State Ionic Interfaces,” Philosophical Transactions A 382, no. 2281 (2024): 20230313.
+
+40. M. Elabyouki, D. Bahamon, M. Khaleel, and L. F. Vega, “Insights
+Into the Transport Properties of Electrolyte Solutions in a Hierarchical
+Carbon Electrode by Molecular Dynamics Simulations,” The Journal of
+Physical Chemistry C 123, no. 45 (2019): 27273-27285.
+
+41. H. Li and J. L. Bredas, “Impact of Structural Defects on the Elastic
+Properties of Two‐Dimensional Covalent Organic Frameworks (2D
+COFs) Under Tensile Stress,” Chemistry of Materials 33, no. 12 (2021):
+4529-4540.
+
+42. A. Ortega‐Guerrero, H. Sahabudeen, A. Croy, et al., “Multiscale
+Modeling Strategy of 2d Covalent Organic Frameworks Confined at an
+Air‐Water Interface,” ACS Applied Materials & Interfaces 13, no. 22
+(2021): 26411-26420.
+
+43. W. Hao, C. Sui, G. Cheng, et al., “Dynamic Insights Into the Growth
+Mechanisms of 2D Covalent Organic Frameworks on Graphene Surfaces,” ACS nano 18, no. 15 (2024): 10485-10494.
+
+44. H. Zhang and H. Li, “Lithium‐Ion Distribution and Motion in Two‐
+Dimensional Covalent Organic Frameworks: The Example of TAPB‐PDA
+COF,” Journal of Materials Chemistry C 10, no. 37 (2022): 13834-13843.
+
+45. Z. Wang, W. Zheng, B. Li, W. Sun, L. Zhao, and W. Yuan, “Confined
+Ionic Liquids in Covalent Organic Frameworks Toward the Rational
+Design of High‐Safety Lithium Metal Battery,” Chemical Engineering
+Journal 433 (2022): 133749.
+
+46. C. R. DeBlase, K. E. Silberstein, T. T. Truong, H. D. Abruña, and
+W. R. Dichtel, “β‐Ketoenamine‐Linked Covalent Organic Frameworks
+Capable of Pseudocapacitive Energy Storage,” Journal of the American
+Chemical Society 135, no. 45 (2013): 16821-16824.
+
+47. T. F. Willems, C. H. Rycroft, M. Kazi, J. C. Meza, and M. Haranczyk,
+“Algorithms and Tools for High‐Throughput Geometry‐Based Analysis
+of Crystalline Porous Materials,” Microporous and Mesoporous Materials
+149, no. 1 (2012): 134-141.
+
+48. PubChem Compound Summary for CID 8925. Tetraglyme. Retrieved
+October 30, 2023, https://pubchem.ncbi.nlm.nih.gov/compound/
+Tetraglyme.
+
+49. PubChem Compound Summary for CID 7303. Ethylene Carbonate.
+Retrieved November 2, 2023, https://pubchem.ncbi.nlm.nih.gov/
+compound/Ethylene-carbonate.
+
+50. PubChem Compound Summary for CID 7766. Diethyl Carbonate.
+Retrieved November 2, 2023, https://pubchem.ncbi.nlm.nih.gov/
+compound/Diethyl-Carbonate.
+
+51. L. Martínez, R. Andrade, E. G. Birgin, and J. M. Martínez,
+“PACKMOL: A Package for Building Initial Configurations for Molecular Dynamics Simulations,” Journal of Computational Chemistry 30,
+no. 13 (2009): 2157-2164.
+
+52. W. L. Jorgensen, D. S. Maxwell, and J. Tirado‐Rives, “Development
+and Testing of the OPLs All‐Atom Force Field on Conformational Energetics and Properties of Organic Liquids,” Journal of the American
+Chemical Society 118, no. 45 (1996): 11225-11236.
+
+53. L. S. Dodda, I. Cabeza de Vaca, J. Tirado‐Rives, and W. L. Jorgensen,
+“LigParGen Web Server: An Automatic OPLS‐A Parameter Generator
+for Organic Ligands,” Nucleic Acids Research 45, no. W1 (2017):
+W331-W336.
+
+54. M. J. Robertson, J. Tirado‐Rives, and W. L. Jorgensen, “Improved
+Peptide and Protein Torsional Energetics With the OPLS‐AA Force
+Field,” Journal of Chemical Theory and Computation 11, no. 7 (2015):
+3499-3509.
+
+55. L. S. Dodda, J. Z. Vilseck, J. Tirado‐Rives, and W. L. Jorgensen,
+“1.14* CM1A‐LBCC: Localized Bond‐Charge Corrected CM1A Charges
+for Condensed‐Phase Simulations,” Journal of Physical Chemistry B 121,
+no. 15 (2017): 3864-3870.
+
+56. J. W. Storer, D. J. Giesen, C. J. Cramer, and D. G. Truhlar, “Class IV
+Charge Models: A New Semiempirical Approach in Quantum Chemistry,” Journal of Computer‐Aided Molecular Design 9 (1995): 87-110.
+
+57. I. V. Leontyev and A. Stuchebrukhov, “Electronic Continuum Model
+for Molecular Dynamics Simulations of Biological Molecules,” Journal
+of Chemical Theory and Computation 6, no. 5 (2010): 1498-1508.
+
+58. H. Gudla, C. Zhang, and D. Brandell, “Effects of Solvent Polarity on
+Li‐Ion Diffusion in Polymer Electrolytes: An All‐Atom Molecular
+Dynamics Study With Charge Scaling,” Journal of Physical Chemistry B
+124, no. 37 (2020): 8124-8131.
+
+59. B. A. Fortuin, J. Otegi, J. M. L. DelAmo, et al., “Synergistic Theoretical
+and
+Experimental
+Study
+on
+the
+Ion
+Dynamics
+of
+Bis
+(Trifluoromethanesulfonyl) Imide‐Based Alkali Metal Salts for Solid
+Polymer Electrolytes,” Physical Chemistry Chemical Physics 25, no. 36
+(2023): 25038-25054.
+
+60. A. P. Thompson, H. M. Aktulga, R. Berger, et al., “LAMMPs‐A Flexible
+Simulation Tool for Particle‐Based Materials Modelling at the Atomic,
+Meso, and Continuum Scales,” Computer Physics Communications 271
+(2022): 108171.
+
+61. R. W. Hockney and J. W. Eastwood, Computer Simulation Using
+Particles (crc Press, 2021).
+
+62. J. E. Basconi and M. R. Shirts, “Effects of Temperature Control
+Algorithms
+on
+Transport
+Properties
+and
+Kinetics
+in
+Molecular
+Dynamics Simulations,” Journal of Chemical Theory and Computation
+9, no. 7 (2013): 2887-2899.
+
+63. N. Michaud‐Agrawal, E. J. Denning, T. B. Woolf, and O. Beckstein,
+“MDAnalysis: A Toolkit for the Analysis of Molecular Dynamics Simulations,” Journal of Computational Chemistry 32, no. 10 (2011):
+2319-2327.
+
+64. H. Mehrer, Diffusion in Solids: Fundamentals, Methods, Materials,
+Diffusion‐Controlled Processes (Springer Science & Business Media,
+2007). 155.
+
+65. N. M. Vargas‐Barbosa and B. Roling, “Dynamic Ion Correlations in
+Solid and Liquid Electrolytes: How Do They Affect Charge and Mass
+Transport?,” ChemElectroChem 7, no. 2 (2020): 367-385.
+
+66. E. Vitaku, C. N. Gannett, K. L. Carpenter, L. Shen, H. D. Abruña,
+and W. R. Dichtel, “Phenazine‐Based Covalent Organic Framework
+Cathode Materials With High Energy and Power Densities,” Journal of
+the American Chemical Society 142, no. 1 (2019): 16-20.
+
+Supporting Information
+
+Additional supporting information can be found online in the
+Supporting Information section.
+Supplementary Information
+
+10 of 10
+Battery Energy, 2026
+
+27681696, 2026, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/bte2.20250060, Wiley Online Library on [30/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

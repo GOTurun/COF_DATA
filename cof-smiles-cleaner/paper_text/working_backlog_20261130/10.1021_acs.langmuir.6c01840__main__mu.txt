@@ -1,0 +1,1092 @@
+Machine Learning Unlocks the HOMO Energy Level as the Master
+Regulator of Micropollutant Decontamination in Covalent Organic
+Frameworks-Based Photocatalysis
+
+Ke Li,† Zhiyan Feng,† Chencheng Qin, Wenyan Zhou, Limei Shi, Keru Yang, and Hou Wang*
+
+Cite This: Langmuir 2026, 42, 17594−17604
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Accurately predicting micropollutant degradation kinetics during water
+purification via heterogeneous photocatalysis remains a major challenge. Here, the highest
+occupied molecular orbital energy (EHOMO) of typical micropollutant is established as the
+dominant descriptor in the TpBpy-COF system governing photocatalytic oxidation rates, using a
+versatile and robust TpBpy-COF (β-ketoenamine covalent organic frameworks) platform that
+achieves efficient phenol removal (100% within 15 min, 85.4% mineralization) with excellent
+environmental adaptability. Employing this model system and 15 structurally diverse pollutants
+(10 phenolic and 5 nonphenolic compounds), it is demonstrated that while the catalyst
+generates identical reactive species (•O2
+
+−and h+), their utilization efficiency is dictated
+exclusively by EHOMO via a dual-pathway mechanism: surface-confined hole oxidation governed
+by micropollutant adsorption affinity, and electron donation to superoxide radical that triggers
+cascade hydroxyl radical generation. Integration of 12 descriptors and machine learning-derived
+quantitative structure−activity relationships (QSAR) model, reveals that EHOMO and ionization
+potential (IP) are highly correlated with the degradation rate constant (R2 > 0.86). Further, the Extremely Randomized Trees (ET)
+algorithm performs best and SHapley Additive exPlanations (SHAP) analysis identify EHOMO as the overwhelmingly dominant
+predictive feature. This work establishes a predictive framework linking micropollutant electronic structure to degradation kinetics,
+shifting the paradigm from a catalyst-centric to a catalyst−pollutant electronic coupling view.
+■INTRODUCTION
+
+As typical persistent pollutants in aquatic environments,
+phenolic compounds pose a continuous threat to ecological
+safety and human health.1−3 Advanced oxidation processes
+(AOPs), particularly semiconductor-based photocatalytic
+technologies, provide effective means for achieving their deep
+mineralization.4,5 However, the degradation rates of different
+pollutants within the same photocatalytic system often vary
+significantly. The underlying mechanismwhether it is
+governed by the intrinsic properties of the catalyst or
+determined by the electronic structure of the pollutant
+moleculesremains unclear. Current research paradigms
+primarily focus on band engineering and morphological
+control of catalysts, attempting to enhance activity by
+optimizing the materials themselves.6−8 Although this
+“catalyst-centric” approach has achieved significant progress,
+it largely overlooks the essence of photocatalytic oxidation: an
+intermolecular interaction highly dependent on interfacial
+electron transfer. To date, there remains a gap in the field of
+photocatalysis regarding systematic, quantitative structure−
+activity relationships (QSAR) between the intrinsic electronic
+structures of pollutant molecules and their oxidation kinetics.
+This knowledge gap not only hampers the rational design of
+AOPs but also limits the ability to predict the environmental
+fate of emerging pollutants.
+
+Covalent organic frameworks (COFs) have emerged as an
+ideal model platform for studying photocatalytic mechanisms
+due to their structural tunability and well-defined electronic
+band structures.9 Although research on the application of
+COFs in photocatalytic degradation has flourished in recent
+years, the vast majority of studies have continued to follow the
+traditional approach of “catalyst optimization,” enhancing
+performance through methods such as heterostructure
+construction or doping.10,11 However, the intrinsic electronic
+structure of the pollutant moleculeanother direct participant
+in electron transfer eventshas long been marginalized in
+terms of its influence on reaction kinetics. This neglect of the
+“catalyst-pollutant electronic coupling” dimension has made it
+difficult to precisely elucidate the origins of reaction activity at
+the molecular level. Based on this, this study moves beyond the
+traditional framework,12,13 and poses a core scientific question:
+Is there an intrinsic descriptoror a set of descriptors
+
+Received:
+March 30, 2026
+Revised:
+May 31, 2026
+Accepted:
+June 1, 2026
+Published: June 10, 2026
+
+Article
+pubs.acs.org/Langmuir
+
+© 2026 American Chemical Society
+
+17594
+https://doi.org/10.1021/acs.langmuir.6c01840
+
+Langmuir 2026, 42, 17594−17604
+
+Downloaded from pubs.​acs.​org/​langd5/​article-pdf/​42/​24/​17594/​65192209/​acs.​langmuir.​6c01840.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+originating from the pollutants themselves that determines
+their photocatalytic oxidation rates?
+
+To this end, we constructed a simplified model system,
+selecting a β-ketoenamine COF (TpBpy-COF) with welldefined electron-deficient properties as the model photocatalyst, to systematically investigate the visible-light degradation behavior of 15 structurally related organic pollutants. Our
+core hypothesis is that the highest occupied molecular orbital
+(HOMO) energy level of a pollutant, as a direct measure of its
+electron-donating ability, will govern the efficiency of
+interfacial charge transfer and, consequently, determine its
+degradation kinetics. The results not only confirmed the
+aforementioned hypothesis but also revealed a dual-pathway
+oxidation mechanism regulated by EHOMO: phenols with high
+HOMO energy levels tend to undergo direct radical oxidation,
+whereas pollutants with low HOMO energy levels rely more
+heavily on the indirect reactive oxygen species pathway. A
+QSAR model constructed using DFT calculations and machine
+learning (Extreme Random Tree model) showed a strong
+correlation (R2 > 0.86) with the degradation rate constant, and
+SHAP analysis confirmed that EHOMO is the overwhelmingly
+critical feature. This study achieves a paradigm shift from
+“phenomenological description” to “mechanistic elucidation”
+and ultimately to “precise prediction,” providing a solid
+theoretical foundation for the rational design of AOPs based
+on interfacial electronic regulation and for predicting the
+environmental behavior of emerging pollutants in complex
+aquatic systems.
+
+While previous studies have recognized that HOMO energy
+correlates with oxidation susceptibility in some photocatalytic
+systems14 and electrochemical advanced oxidation processes,15
+
+those reports primarily relied on conventional linear regression
+models and focused on either pathway selectivity or specific
+compound classes. Moreover, those systems often involve
+heterogeneous ROS generation or variable catalyst surfaces,
+making it difficult to isolate intrinsic pollutant electronic
+effects. The unique advantages of our study are 3-fold. First,
+the well-defined TpBpy-COF platform generates an identical
+and stable set of reactive species for all pollutants, enabling the
+isolation of pollutant-controlled kinetics. Second, we employ
+machine learning (Extremely Randomized Trees) combined
+with SHAP analysis, which not only achieves a good
+correlation (R2 > 0.86) but also provides interpretability
+explicitly identifying EHOMO as the overwhelmingly dominant
+descriptor. Third, beyond qualitative pathway descriptions, we
+provide a quantitative partitioning of the contributions of each
+pathway (h+: 33%, •O2
+
+−: 36.6%, 1O2: 20.0%, •OH: 10.7%) and
+reveal that EHOMO simultaneously orchestrates both direct hole
+oxidation and superoxide-mediated cascade mineralization.
+■MATERIALS AND METHODS
+
+Preparation of TpBpy-COF Catalyst
+
+Chemicals and reagents are listed in Supporting Information S1.
+Disperse 1,3,5-triformylphloroglucinol (TP, 42.03 mg, 0.2 mmol) and
+2,2′-bipyridine-5,5′-diamine (BPY, 55.86 mg, 0.3 mmol) in a mixed
+solvent containing 2 mL of 1,4-dioxane, 1 mL of trimethylbenzene,
+and 0.3 mL of 6 M acetic acid, and sonicate to homogenize. After
+cooling in liquid nitrogen and degassing via three cycles of freeze−
+pump−thaw, the mixture was sealed and reacted at 120 °C for 72 h.
+The product was filtered, washed with THF and DMF, and dried
+under vacuum at 80 °C to yield an orange-red powder (95% yield).
+Detailed methods for characterizing the catalyst are provided in
+Supporting Information S2.
+
+Experimental Procedures of Typical Micropollutant
+Removal
+
+To investigate the influence of pollutant molecular structure on
+degradation selectivity, 10 phenolic compounds (PCs) and 5
+nonphenolic compounds (NPCs) were selected as target substrates,
+including: phenol (PE), p-hydroxybenzoic acid (pBA), p-hydroxyacetophenone (HAP), p-hydroxybenzaldehyde (HBA), p-hydroxybenzyl ether (MOP), methyl p-hydroxybenzoate (MeP), pmethylphenol (MP), bisphenol F (BPF), bisphenol A (BPA), benzoic
+acid (BA), acetophenone (AP), benzaldehyde (BZ), benzyl ether
+(AN), and dimethyl phthalate (DMP).
+
+The photocatalytic degradation experiments were conducted at
+room temperature (25 ± 1 °C). The specific procedure was as
+follows: 5 mg of TpBpy-COF catalyst was dispersed in 50 mL of
+contaminant solution (initial concentration 10 mg/L, prepared with
+ultrapure water, pH 6.5). The mixture was stirred (400 rpm) in the
+dark for 30 min to achieve adsorption−desorption equilibrium.
+Subsequently, visible light irradiation was performed using a xenon
+lamp (CEL-HXF300, Beijing Zhongjiao Jinyuan) equipped with a 420
+nm cutoff filter. Samples of 1 mL were collected at preset time
+intervals (0−20 min), filtered through a 0.22 μm filter membrane to
+remove catalyst particles, and the filtrate was prepared for analysis. In
+addition, the effects of different pH levels, temperatures, and aqueous
+matrices on degradation activity were investigated. Detailed analytical
+methods are provided in Supporting Information S3 and Table S1.
+
+Molecular Descriptors
+
+All quantum chemical calculations were performed at the B3LYP/6-
+311G + (d,p) theoretical level. Given that the reaction system is in an
+aqueous environment, the solvation effects were simulated using the
+SMD implicit solvent model. Since the target pollutants primarily exist
+in molecular form during the reaction (Table S2), the energies of the
+frontier molecular orbitals were calculated based on the neutral
+molecular structure, including the energy of the highest occupied
+molecular orbital (EHOMO), the energy of the lowest unoccupied
+molecular orbital (ELUMO), and their energy gap (Egap = ELUMO −
+EHOMO). Based on this, the following electronic descriptors were
+further derived: ionization potential (IP), electron affinity (EA),
+electronegativity (χ), nucleophilicity index (N), and electrophilicity
+index (ω). The specific definitions and calculation formulas for the
+above descriptors are detailed in Text S4. Additionally, to
+comprehensively describe the physicochemical properties of the
+pollutants, the following experimental or semiempirical descriptors
+were incorporated: the partition coefficient of the pollutant on the
+catalyst surface (kd), the octanol−water partition coefficient (XlogP),
+the molecular polarizability (α), and the bond length of characteristic
+functional groups (d). The XlogP and α values were obtained from
+the PubChem database, kd was determined through adsorption
+experiments, and d was derived from optimized molecular geometries.
+The calculation results for all descriptors are summarized in Table S3.
+
+QSAR Model Development and Evaluation
+
+To establish a statistical relationship between the molecular properties
+of pollutants and their degradation rate constants (kobs), this study
+used the logarithmically transformed rate constant (lnkobs) as the
+response variable to mitigate heteroscedasticity and narrow the
+numerical range.16,17 First, simple linear regression (SLR) was used to
+assess the correlation between each individual descriptor and lnkobs,
+and to analyze multicollinearity among the descriptors.18 Based on
+this, four machine learning algorithms were employed to construct
+multivariate QSAR models, including decision trees (DT), random
+forests (RF), eXtreme Gradient Boosting (XGBoost), and extreme
+random trees (ET). The descriptions of each model and their core
+parameter settings are provided in Supporting Information S5 and
+Table S4. Model performance was comprehensively evaluated using
+the following statistical metrics: coefficient of determination (R2),
+adjusted coefficient of determination (Radj2), residual sum of squares
+(RSS), F-statistic (F), and its significance (Prob > F). Specifically, a
+value of R2 closer to 1, a smaller Prob > F and RSS, and larger Radj2
+
+and F values (typically >15) indicate higher model fit. To further
+
+Langmuir
+pubs.acs.org/Langmuir
+Article
+
+https://doi.org/10.1021/acs.langmuir.6c01840
+
+Langmuir 2026, 42, 17594−17604
+17595
+
+Downloaded from pubs.​acs.​org/​langd5/​article-pdf/​42/​24/​17594/​65192209/​acs.​langmuir.​6c01840.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+analyze the contribution of each feature to the prediction results, the
+SHAP (SHapley Additive exPlanations) method was used to perform
+interpretability analysis on the optimal model. The primary objective
+of employing machine learning in this study is to identify the most
+critical descriptor among multiple correlated quantum chemical
+parameters, rather than to develop a universally predictive model. To
+mitigate overfitting given the limited data set (15 pollutants), 5-fold
+cross-validation was used, and integer hyperparameters were rounded
+to the nearest integer before training.
+■RESULTS AND DISCUSSION
+
+A Well-Defined TpBpy-COF Platform for Mechanism
+Investigation
+
+To establish a robust platform for interrogating micropollutant-specific factors, TpBpy-COF was synthesized via a
+solvothermal method (Figure S1). Powder X-ray diffraction
+(PXRD) confirmed its high crystallinity and long-range order
+with characteristic peaks at 3.49°, 5.9°, and 26.9°, consistent
+with the AA stacking model (Rwp = 3.81%, Rp = 2.63%) (Figure
+1a).19 Fourier-transform infrared (FT-IR) spectroscopy and Xray photoelectron spectroscopy (XPS) verified the successful
+formation of the β-ketoenamine framework (Figures 1b and
+S2).20,21 The TpBpy-COF exhibits a nanofibrous and porous
+structure with an hexagonal arrangement and one-dimensional
+open channels (Figures S3 and S4, 1c). The specific surface
+area and pore diameter is 1168 m2 g−1 and ∼3.9 nm,
+respectively (Figure S5). Moreover, it also has favorable visible
+light absorption properties with an optical bandgap of 2.18 eV
+and suitable band edge positions (the value of conduction
+band and valence band is −0.42 eV and +1.76 eV vs RHE,
+respectively) (Figure 1d−e). Together with efficient charge
+separation and transport (Figure S6) (a photocurrent value of
+∼1.2 μA cm−2), these properties satisfy the thermodynamic
+and kinetic requirements for visible-light-driven redox
+reactions. Collectively, the well-defined structure, high surface
+area, and suitable electronic properties establish TpBpy-COF
+as an ideal model platform, allowing us to focus on the
+
+relationship between pollutant molecular structure and
+degradation behavior under visible light irradiation.
+
+A Versatile and Robust TpBpy-COF for Efficient Phenol
+Removal
+
+To validate TpBpy-COF as a model platform for mechanistic
+studies, its photocatalytic performance was systematically
+evaluated using phenol (PE) as the target compound. Dark
+adsorption experiments ruled out the “strong adsorption−
+direct oxidation” pathway, with only 2.3% of PE adsorbed onto
+the catalyst surface at equilibrium (Figure S7), confirming that
+the reaction primarily occurs in the bulk solution or at the
+solid−liquid interface rather than being confined to surface
+sites.22 Under standard conditions (298.15 K, pH 6.5, [PE]0 =
+10 mg L−1,[COF]0 = 100 mg L−1), visible-light irradiation led
+to complete PE removal within 15 min, with a total organic
+carbon (TOC) removal of 85.4%, confirming efficient
+mineralization rather than mere transformation (Figure 2a).
+Control experiments (without catalyst or light) showed
+negligible PE depletion, confirming that the reaction is driven
+by photogenerated charge carriers.
+
+The system exhibits remarkable environmental robustness.
+Over a temperature range of 278−318 K, the PE removal rate
+remained consistently at 100% within 20 min (Figure 2b),
+indicating low activation energy and excellent adaptability to
+ambient conditions. For initial pollutant concentrations
+ranging from 2.5 to 40 mg L−1, complete degradation was
+achievable by extending reaction time (Figure S8), suggesting a
+sufficient reservoir of active sites in TpBpy-COF. pHdependent experiments revealed that TpBpy-COF maintained
+its highest activity across pH 3−7, achieving 100% removal
+within 20 min; even at pH 9 and 11, removal efficiencies
+remained at 93.5% and 91.9%, respectively (Figure 2c).
+Combined with zeta potential analysis (Figure 2d), the slight
+decline under alkaline conditions can be attributed to
+electrostatic repulsion between deprotonated PE and the
+negatively charged COF surface,23 which hinders the diffusion
+of the substrate into the pore channels.
+
+Figure 1. (a) Experimental, refined, and simulated PXRD patterns of TpBpy-COF; (b) FT-IR spectra of TpBpy-COF, Bpy and Tp; (c) TEM
+images of TpBpy-COF with scale bars of 50 nm; (d) UV−vis DRS and (e) Kubelka−Munk-transformed reflectance spectra of TpBpy-COF (inset:
+relationship between band edge position and redox potential).
+
+Langmuir
+pubs.acs.org/Langmuir
+Article
+
+https://doi.org/10.1021/acs.langmuir.6c01840
+
+Langmuir 2026, 42, 17594−17604
+17596
+
+Downloaded from pubs.​acs.​org/​langd5/​article-pdf/​42/​24/​17594/​65192209/​acs.​langmuir.​6c01840.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+The catalytic system also demonstrates high tolerance to
+coexisting substances. Common anions and cations (Cl−,
+SO4
+
+2−, NO3
+−, Na+, K+, Ca2+, Mg2+) caused only marginal
+performance loss, with CO3
+
+2−exhibiting the most significant
+inhibitory effect due to pH elevation and surface shielding that
+weakens π−π interactions (Figure S9).24 The presence of
+natural organic matter (HA) and background electrolyte
+(NaCl) led to a modest efficiency decrease, but further
+concentration increases did not exacerbate this effect (Figure
+2e,f). When tested in real water matrices (tap water, lake water,
+river water, and pharmaceutical wastewater) (Table S5), the
+reaction rate was retarded compared to ultrapure water due to
+soluble organic carbon, inorganic ions, and turbidity (Figure
+S10).25,26 Nonetheless, extending the reaction time to 90 min
+achieved more than 90% PE removal across all samples,
+confirming that the catalytic process is resilient to complex
+environmental conditions.
+
+Reusability was evaluated over four consecutive cycles. The
+catalyst was recovered by simple filtration, water washing, and
+vacuum drying without additional regeneration, and activity
+remained stable throughout (Figure 2g). Postreaction FT-IR
+spectra retained characteristic peaks (CO at 1610 cm−1, C
+C at 1572 cm−1, C−N at 1263 cm−1), indicating the integrity
+
+of the β-ketoenamine framework; a slight decrease in PXRD
+peak intensity suggests partial crystallinity loss due to strong
+oxidizing species (Figure S11).27
+
+Ecological safety of the PE degradation pathway was
+evaluated using a wheat seed germination assay.28 In the
+pure PE group, shoot and root development was significantly
+inhibited, whereas wheat seedlings cultured in degradation
+supernatants showed progressively reduced growth inhibition
+with prolonged photocatalytic treatment (Figure 2i). Chlorophyll content in the PE-20 group was significantly higher than
+in the PE group (Figure S12), confirming that the degradation
+products not only exhibit lower toxicity but also no longer
+interfere with plant photosynthetic pigment synthesis.
+Collectively, these results demonstrate that TpBpy-COF
+combines high catalytic activity, broad environmental adaptability, operational stability, and ecological safety.
+
+Mechanistic Insights into the Photocatalytic Oxidation of
+Phenol
+
+Quenching experiments were first conducted to identify the
+key reactive species in TpBpy−COF−mediated PE degradation (Figure 3a). Addition of p-benzoquinone (BQ,·O2
+
+−
+scavenger) nearly completely suppressed the reaction, while
+triethanolamine (TEA, photoinduced holes scavenger) sig-
+
+Figure 2. System performance of TpBpy-COF in the visible-light-catalyzed degradation of phenol (PE): (a) control experiments: control group
+(TpBpy-COF + light), catalyst-free group (light only), and no-light group (TpBpy-COF only); (b) effect of reaction temperature; (c) effect of
+reaction pH conditions; (d) Zeta potential of TpBpy-COF at different pH values; (e) effect of inorganic salt and (f) humic acid concentrations; (g)
+stability after four cycles; (h) changes in wheat root length/shoot length and (i) chlorophyll content over degradation time. Reaction conditions:
+[catalyst]0 = 100 mg L−1, [PE]0 = 10 mg L−1, T = 298.15 K, pH0 = 6.5.
+
+Langmuir
+pubs.acs.org/Langmuir
+Article
+
+https://doi.org/10.1021/acs.langmuir.6c01840
+
+Langmuir 2026, 42, 17594−17604
+17597
+
+Downloaded from pubs.​acs.​org/​langd5/​article-pdf/​42/​24/​17594/​65192209/​acs.​langmuir.​6c01840.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+nificantly reduced the degradation rate. In contrast, isopropanol (IPA, •OH scavenger) and furfuryl alcohol (FA, 1O2
+scavenger) caused only minor delays (Figure 3a). According to
+the supplementary method,29 quantitative analysis revealed
+relative contributions of 36.6% (•O2
+
+−), 32.7% (holes, h+),
+20.0% (1O2), and 10.7% (•OH), establishing a “superoxide−
+hole synergistic dominance” with singlet oxygen assistance and
+a marginal hydroxyl radical role. Electron paramagnetic
+resonance (EPR) provided direct spectroscopic evidence,
+capturing characteristic signals for all four species under visible
+light irradiation (Figure 3b−e). Moreover, the system's strict
+oxygen dependency was confirmed by argon-flushing experiments (Figure 3a)PE degradation was completely inhibited
+under anoxic conditions, highlighting the central role of O2 as a
+key reactant.30
+
+Having identified the key reactive species and their
+generation, the underlying mechanism that enables their
+efficient generation was next investigated. Upon photoexcitation, electron−hole pairs undergo spatial separation,
+with HOMO localized on the Bpy unit and LUMO on the Tp
+unit (Figure 3f,g), facilitating efficient charge separation and
+suppressing recombination. Then, the π electron cloud of the
+Tp-centered benzene ring as the preferred O2 adsorption site
+
+(Figure 3h), primarily attributed to strong dispersion effect
+provided by delocalized π electrons and weak n(O2) →π*
+donor−acceptor interactions.31 The electrostatic potential
+surface (Figure 3g) reveals distinct electron-rich (π-adsorption) and electron-deficient (h+ oxidation) regions, providing a
+structural basis for the high-flux generation of •O2
+
+−and h+.
+With the generation pathways of these reactive species
+established, we then elucidated the cascade that leads to deep
+mineralization. Band structure analysis (Figure 1e) shows that
+the valence band potential (+1.76 V vs RHE) is insufficient to
+directly oxidize H2O/OH−to
+•OH. Instead, rapid H2O2
+accumulation (250 μmol L−1 within 20 min, Figure S13)
+points to an alternative pathway: photogenerated electrons first
+reduce adsorbed O2 to
+•O2
+−; subsequently, subsequent
+disproportionation (2·O2
+
+−+ 2H+ →H2O2 + O2) produces
+H2O2, which is then reduced by another electron to generate·
+OH (H2O2 + e−→•OH + OH−).32 Therefore, the “•O2
+
+−→
+H2O2 →e−→•OH” cascade constitutes the primary route for
+•OH generation, driving the deep oxidation and even complete
+mineralization. Furthermore, the pyridine nitrogen in the
+TpBpy-COF framework effectively facilitates intersystem
+crossing, allowing efficient 1O2 generation via energy transfer
+from the lowest excited triplet state (T1) to ground-state O2.20
+
+Figure 3. (a) Effect of different scavengers and argon degassing on the visible-light-driven degradation of PE by TpBpy-COF; (b−e) in situ EPR
+spectra of DMPO-•OH, DMPO-•O2
+
+−, TEMPO-h+, and TEMP-1O2 under visible light; (f) HOMO and LUMO distribution maps of TpBpy-COF;
+(g) excited-state electron−hole distribution of the COF fragment (isovalue = 0.0004 eV·p−3; green: electrons; blue: holes) and electrostatic potentia
+(ESP) surface of the COF fragment; (h) Comparison of O2 adsorption energies at four representative sites: carbonyl oxygen, imine nitrogen, Bpypyridinic nitrogen, and the Tp-center π system.
+
+Langmuir
+pubs.acs.org/Langmuir
+Article
+
+https://doi.org/10.1021/acs.langmuir.6c01840
+
+Langmuir 2026, 42, 17594−17604
+17598
+
+Downloaded from pubs.​acs.​org/​langd5/​article-pdf/​42/​24/​17594/​65192209/​acs.​langmuir.​6c01840.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+As an electrophile,33
+1O2 selectively attacks electron-rich
+regions of PE to generate more readily oxidizable intermediates, while h+ directly oxidizes adsorbed or interfacial
+molecules. Based on the intermediate products identified by
+LC−MS (Figure S14), a photocatalytic degradation pathway
+for PE in the TpBpy-COF system is proposed (Figures 1d and
+S15). The degradation of phenol is initiated by the attack of
+photogenerated holes (h+) on the aromatic ring, preferentially
+at the ortho- or para-positions relative to the hydroxyl group,
+forming dihydroxybenzene intermediates such as hydroquinone and catechol. These intermediates are further oxidized
+to benzoquinones, which undergo ring-opening via C−C bond
+cleavage to yield short-chain organic acids (e.g., maleic, oxalic,
+and formic acids). Ultimately, these intermediates are
+completely mineralized to CO2 and H2O through the
+synergistic action of superoxide radicals (•O2
+
+−) and hydroxyl
+radicals (•OH).
+
+The mechanistic insights above establish that TpBpy-COF
+generates an identical set of reactive species (•O2
+
+−, h+, 1O2,
+and •OH) under visible-light irradiation. A natural question
+then arises: can these species effectively degrade other
+pollutants beyond phenol? If so, what patterns govern their
+degradation efficiencies, and what factors ultimately dictate the
+observed kinetics? Answering these questions requires a
+systematic investigation into the relationship between pollutant
+molecular structure and degradation behavior.
+
+Linking Pollutant Electronic Structure to Degradation
+Kinetics
+
+To address these questions, we selected 15 structurally
+comparable para-substituted model pollutants, including 10
+phenolic compounds (PCs) and 5 nonphenolic compounds
+(NPCs) (Figure 4a). Dark-state adsorption experiments
+revealed only minor differences in equilibrium adsorption
+capacities across all pollutants. The adsorption capacities for
+PCs ranged from 2.2% to 11.5%, while those for anethole
+(AN) and benzaldehyde (BZ) among the NPCs were slightly
+higher but did not exceed 50% (Figure S16). Notably, AN
+exhibited a relatively high Kd value of 9.22 L g−1, attributable to
+its high hydrophobicity (XLogP = 2.1) and low aqueous
+solubility, favoring partition into the hydrophobic pore
+environment of TpBpy-COF. However, a cross-correlation
+analysis between adsorption capacity and kobs yielded a
+correlation coefficient (R2) of only 0.05 (Figure S17),
+confirming that mass transfer or surface enrichment is not
+rate-limiting. In stark contrast, under visible-light irradiation,
+the degradation rates varied dramatically (Figures 4b,c and
+S18): all PCs exhibited significantly higher removal rates than
+NPCs within 20 min, with pseudo-first-order rate constants
+(kobs) spanning an order of magnitude (MOP > BPF > MP >
+ACE > BPA > PE > pBA > HAP > MeP > HBA > AN > AP >
+BZ > BA > DMP). This rate order remained consistent in
+mixed-system degradation experiments (Figure S19), further
+ruling out adsorption competition effects. These results
+strongly suggest that the intrinsic electronic properties of
+
+Figure 4. (a) Structural formulas of all organic pollutants, along with their HOMO values and electrophilic/nucleophilic properties; (b)
+comparison of removal efficiencies for PCs and NPCs under visible light irradiation for 20 min; (c) degradation experiments of TpBpy-COF on 15
+pollutants.
+
+Langmuir
+pubs.acs.org/Langmuir
+Article
+
+https://doi.org/10.1021/acs.langmuir.6c01840
+
+Langmuir 2026, 42, 17594−17604
+17599
+
+Downloaded from pubs.​acs.​org/​langd5/​article-pdf/​42/​24/​17594/​65192209/​acs.​langmuir.​6c01840.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+pollutants, rather than mass transfer processes, govern their
+oxidation kinetics. To uncover the molecular descriptors that
+dictate this behavior, we turned to density functional theory
+(DFT) calculations combined with machine learning for
+quantitative structure−activity relationship (QSAR) analysis.
+
+Identifying EHOMO as the Key Descriptor through Machine
+Learning
+
+Building on this premise, we systematically computed 12
+quantum chemical and physicochemical descriptors for the 15
+
+pollutants and performed univariate correlation analysis to
+identify the key electronic parameters governing degradation
+rates. Among these, the highest occupied molecular orbital
+energy (EHOMO) and ionization potential (IP) exhibit the
+strongest correlation with lnkobs (R2 = 0.864−0.871, Figure
+5a,b), indicating that pollutants with stronger electrondonating ability (higher EHOMO, lower IP) undergo faster
+oxidation. This trend is highly consistent with the experimental
+observation that PCs generally degrade more readily than
+
+Figure 5. Univariate Pearson correlation plot of (a) EHOMO, (b) IP, and lnkobs; (c) correlation matrix among the six feature descriptors; (d) scatter
+plot comparing the performance of the four models on the test set; (e) SHAP values for each descriptor; (f) partial dependence plot (PDP) of
+HOMO; (g) two-dimensional partial dependence plot of HOMO and Egap.
+
+Langmuir
+pubs.acs.org/Langmuir
+Article
+
+https://doi.org/10.1021/acs.langmuir.6c01840
+
+Langmuir 2026, 42, 17594−17604
+17600
+
+Downloaded from pubs.​acs.​org/​langd5/​article-pdf/​42/​24/​17594/​65192209/​acs.​langmuir.​6c01840.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+NPCs. Electronegativity (χ), nucleophilicity index (N), and
+electrophilicity index (ω) also exhibited moderate correlations
+(R2 = 0.661−0.797), whereas descriptors related to hydrophobicity (XLogP, Kd), bond length (d), and polarizability (α)
+yielded coefficients below 0.50 (Figures S20 and S21),
+confirming that factors such as hydrophobic adsorption and
+preorganization of bond cleavage are not rate-limiting steps.
+These univariate results suggest that single-electron transfer
+(SET) likely constitutes the rate-determining step, with the
+pollutant's electron-donating capacity serving as the key factor
+governing oxidation susceptibility. To evaluate descriptor
+stability, we compared univariate correlations using only the
+10 phenolic compounds versus the full data set (Figures S22
+and S23). For the phenolic subset, multiple descriptors
+(EHOMO, IP, χ, ELUMO, EA, N, ω) exhibited high R2 values
+(0.70−0.85), indicating strong intercorrelation within this
+structurally similar family. Upon inclusion of the five
+nonphenolic compounds, EHOMO and IP maintained high
+correlations (R2 = 0.864−0.871), whereas ELUMO, EA, N, and
+ω decreased markedly (R2 ≈0.66).
+
+However, heterogeneous photocatalysis on COF surfaces is
+inherently a multivariate coupled system, where linear
+correlations based on single descriptors struggle to capture
+the full complexity. To transcend the linear framework and
+identify potential synergistic effects, we turned to machine
+learning. After assessing data distributions and applying
+standardization (Figure S24) to ensure comparability across
+features of different scales, we eliminated multicollinearity
+through feature selection (Figures 5c and S25), retaining six
+independent descriptors: EHOMO, Egap, Kd, XLogP, d, and α.
+The data set was randomly split into training and testing sets
+(8:2), and 5-fold cross-validation combined with Bayesian
+optimization was employed to train four algorithms (DT, RF,
+ET, XGBoost). The results indicate that the Extreme Random
+Tree (ET) model exhibited good performance, achieving an R2
+> 0.86 on the testing set (Figure 5d), and capturing the
+complex mapping between pollutant structure and degradation
+rate.
+
+To interpret the ET model and move beyond black-box
+prediction, the SHAP (SHapley Additive exPlanations)
+analysis was employed to quantify the marginal contribution
+of each feature to the prediction (Figure 5e). It clearly
+identified EHOMO as the overwhelmingly dominant descriptor,
+with a contribution far exceeding all other features. This
+finding strongly corroborates the proposed oxidative degradation mechanism: pollutant removal initiates with electron
+transfer to reactive oxygen species or photogenerated holes on
+the COF surface; a higher EHOMO implies looser electron
+binding and higher energy, thereby significantly promoting
+interfacial electron transfer and accelerating the oxidation
+reaction. Feature importance rankings were compared across
+all four algorithms (DT, RF, ET, XGBoost). In every model,
+EHOMO consistently ranked as the most influential descriptor,
+with its contribution substantially exceeding that of any other
+feature. This cross-algorithm agreement supports the robustness of EHOMO as the key descriptor.
+
+With the dominant descriptor identified, we next elucidated
+its quantitative relationship with degradation kinetics. The onedimensional partial dependence plot (PDP) for EHOMO (Figure
+5f) reveals a clear monotonic increasing trend. As the EHOMO
+increases, the predicted degradation rate constant (k) rises
+significantly. This positive correlation provides computational
+validation of the thermodynamic sensitivity of the pollutant to
+
+oxidative attack. Notably, the curve exhibits a steeper upward
+trajectory in the high-energy region, suggesting a threshold
+effect where degradation rates undergo a step-like increase
+once EHOMO exceeds a specific level.
+
+Given the statistical independence between EHOMO and Egap
+established by correlation analysis (Figure 5c), we further
+explored their combined interactive effects using a twodimensional partial dependence plot (2D PDP, Figure 5g).
+In the contour plot, the predicted degradation rate is visualized
+as a function of EHOMO (Y-axis) and Egap (X-axis), with color
+gradient representing the magnitude of kobs. The resulting
+horizontal layering pattern is striking: regions with high EHOMO
+consistently correspond to the highest degradation rates,
+regardless of the Egap value, reaffirming the dominant role of
+EHOMO. The slight curvature of the contour lines, however,
+indicates that Egap exerts a subtle modulatory effectat a fixed
+EHOMO, narrower energy gaps (i.e., softer molecules) tend to
+slightly enhance reaction activity. The ET model was tested on
+an additional pollutant (hydroquinone) not included in the
+training set. The predicted rate constant deviated from the
+experimental value by approximately 22%, reflecting the
+limited chemical space covered by the training data set. This
+deviation confirms that the model's predictive accuracy is
+limited by the small training set; thus, our emphasis remains on
+feature ranking rather than absolute prediction. Future work
+with expanded pollutant data sets will be required to establish
+more generalizable QSAR models.
+
+It is instructive to compare our findings with two recent
+QSAR studies. Tomić et al.34 studied TiO2/UVA photocatalysis and identified molecular size and C−O/C−Cl bonds
+as key descriptors for a K coefficient (ratio of •OH to •O2
+
+−
+degradation). That work addressed pathway selectivity,
+whereas our study focuses on absolute degradation kinetics
+under fixed reactive oxygen species generation. The different
+descriptor sets reflect distinct scientific questions and do not
+contradict our conclusion that, within our well-defined system,
+EHOMO is the dominant descriptor for degradation rates. More
+recently, Šuligoj et al.35 investigated the photocatalytic
+degradation of five bisphenols using immobilized TiO2 and
+reported that TMBPF (highest EHOMO) degraded fastest, while
+BPS (lowest EHOMO) was most persistent, consistent with the
+HSAB principle. Although their catalyst and pollutant set differ
+from ours, the consistent emergence of EHOMO as a key factor
+across two independent systems (TpBpy-COF vs TiO2) and
+pollutant families supports the predictive value of EHOMO under
+the respective studied conditions. Importantly, the dominance
+of EHOMO observed here is conditional on the TpBpy-COF
+catalyst, which generates a consistent and identical set of
+reactive species for all pollutants. In other photocatalytic
+systems where the ROS composition varies or band edge
+positions alter the driving force for electron transfer, the
+relative importance of EHOMO may change. Therefore, our
+conclusions are drawn strictly within the boundaries of this
+model system.
+
+Combining these computational findings with the mechanistic evidence, we propose that EHOMO regulates a dualpathway mechanism: (i) direct hole oxidation −higher EHOMO
+lowers the electron-transfer barrier to surface-bound h+,
+accelerating initial transformation (h+ contribution ∼33%);
+(ii) indirect mineralization −higher EHOMO enhances electron
+donation to •O2
+
+−, promoting the cascade •O2
+
+−→H2O2 →
+•OH that drives deep mineralization (TOC removal 85.4%).
+Thus, EHOMO simultaneously governs both the initial attack
+
+Langmuir
+pubs.acs.org/Langmuir
+Article
+
+https://doi.org/10.1021/acs.langmuir.6c01840
+
+Langmuir 2026, 42, 17594−17604
+17601
+
+Downloaded from pubs.​acs.​org/​langd5/​article-pdf/​42/​24/​17594/​65192209/​acs.​langmuir.​6c01840.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+efficiency and the final degree of mineralizationa dual
+regulation that has not been quantitatively established before.
+
+We acknowledge that the dual-pathway concept (direct hole
+oxidation and
+•OH-mediated mineralization) has been
+conceptually proposed in some earlier studies on phenol
+photocatalysis. However, those reports largely described the
+pathways qualitatively and did not link them to pollutant
+molecular structure. The novel contribution of our work is the
+quantitative linkage between EHOMO and the contribution of
+each pathway. By combining quenching experiments (h+: ∼
+33%, •O2
+−: ∼36.6%, 1O2: ∼20.0%, •OH: ∼10.7%) with MLdriven QSAR modeling, we demonstrate that a higher EHOMO
+enhances not only the direct hole oxidation (faster transformation) but also the cascade generation of •OH via •O2
+
+−→
+H2O2 →•OH (deeper mineralization). This dual regulation by
+a single molecular descriptor has not been quantitatively
+established previously, thus providing a more predictive and
+mechanistic framework.
+■CONCLUSION
+This study establishes the pollutant's highest occupied
+molecular orbital (HOMO) energy level as the dominant
+descriptor in the TpBpy-COF system governing photocatalytic
+oxidation kinetics. Using an electron-deficient TpBpy-COF as
+a model catalyst and 15 structurally diverse pollutants, we
+demonstrate that while the system generates an identical set of
+reactive species (•O2
+
+−, h+,
+1O2,
+•OH), their utilization
+efficiency is dictated exclusively by EHOMO via a dual-pathway
+mechanism: (i) higher EHOMO facilitates direct interfacial
+electron transfer to surface-localized h+; (ii) enhanced electron
+donation to •O2
+
+−promotes H2O2 generation and subsequent·
+OH production through the cascade “•O2
+
+−→H2O2 →e−→
+•OH”, driving deep mineralization. Integrating various
+descriptors with machine learning (Extremely Randomized
+Trees) yields a QSAR model with good correlation (R2 >
+0.86). SHAP analysis unequivocally identifies EHOMO as the
+overwhelmingly dominant feature, and two-dimensional partial
+dependence plots reveal that increasing EHOMO leads to
+exponential rate enhancement, confirming electron-donating
+ability as the core determinant of oxidation susceptibility. This
+finding shifts the conventional “catalyst-centric” perspective to
+a “catalyst−pollutant electronic coupling” paradigm. More
+broadly, this work underscores a system-specific principle in
+assessing the environmental fate of emerging contaminants and
+a rational framework for designing efficient interfacial catalytic
+systems.
+
+The conclusion that EHOMO dominates the degradation
+kinetics is derived from experiments using a single COF
+catalyst (TpBpy-COF) with fixed band edge positions (CB −
+0.42 V, VB + 1.76 V vs RHE) and an invariant reactive species
+profile (•O2
+
+−, h+, 1O2, •OH all present with consistent relative
+contributions). For photocatalytic systems with different band
+structures (e.g., a valence band too negative to generate •OH,
+or a conduction band too positive to reduce O2 to •O2
+
+−), the
+rate-determining step could shift, and other molecular
+descriptors might become comparably or more important.
+Therefore, the present findings should be considered systemspecific; extrapolation to other catalysts requires additional
+validation. Nevertheless, the methodological framework
+combining a well-defined COF platform, DFT calculations,
+machine learning QSAR, and SHAP interpretabilitycan be
+readily applied to other systems to test the generality of EHOMO
+or to identify alternative descriptors. Additionally, the machine
+
+learning analysis is based on a data set of only 15 pollutants.
+While cross-validation and feature screening mitigate overfitting to some extent, the model's predictive power beyond the
+studied compounds remains limited. Therefore, our machine
+learning conclusions are primarily drawn from cross-model
+consistency (EHOMO ranked first across four algorithms) and
+the agreement with experimental quenching data, rather than
+from absolute prediction accuracy. Expanding the data set to
+include a broader range of pollutant structures will be essential
+for developing a truly generalizable QSAR model.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.langmuir.6c01840.
+
+Additional details on the experimental materials, analysis
+methods, and experimental data (PDF)
+■AUTHOR INFORMATION
+Corresponding Author
+
+Hou Wang −College of Environmental Science and
+
+Engineering and Key Laboratory of Environmental Biology
+and Pollution Control, Hunan University, Changsha 410082,
+P. R. China;
+orcid.org/0009-0003-2245-4222;
+Email: wangh@hnu.edu.cn
+
+Authors
+
+Ke Li −College of Environmental Science and Engineering and
+
+Key Laboratory of Environmental Biology and Pollution
+Control, Hunan University, Changsha 410082, P. R. China
+Zhiyan Feng −College of Environmental Science and
+
+Engineering and Key Laboratory of Environmental Biology
+and Pollution Control, Hunan University, Changsha 410082,
+P. R. China
+Chencheng Qin −College of Environmental Science and
+
+Engineering and Key Laboratory of Environmental Biology
+and Pollution Control, Hunan University, Changsha
+410082, P. R. China
+Wenyan Zhou −College of Environmental Science and
+
+Engineering and Key Laboratory of Environmental Biology
+and Pollution Control, Hunan University, Changsha
+410082, P. R. China
+Limei Shi −College of Environmental Science and Engineering
+
+and Key Laboratory of Environmental Biology and Pollution
+Control, Hunan University, Changsha 410082, P. R. China
+Keru Yang −College of Environmental Science and
+
+Engineering and Key Laboratory of Environmental Biology
+and Pollution Control, Hunan University, Changsha
+410082, P. R. China
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.langmuir.6c01840
+
+Author Contributions
+†K.L. and Z.F. contributed equally to this work.
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+The authors gratefully acknowledge the financial support
+provided by the National Natural Science Foundation of China
+
+Langmuir
+pubs.acs.org/Langmuir
+Article
+
+https://doi.org/10.1021/acs.langmuir.6c01840
+
+Langmuir 2026, 42, 17594−17604
+17602
+
+Downloaded from pubs.​acs.​org/​langd5/​article-pdf/​42/​24/​17594/​65192209/​acs.​langmuir.​6c01840.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(No. 22578110), and the Fundamental Research Funds for the
+Central Universities (No. 53111801067).
+■REFERENCES
+
+(1) Xu, L.; Wong, P. K.; Jiang, Z.; Yu, J. C. Iodide-Mediated
+Selective Photocatalytic Treatment of Phenolic Pollutants. Appl.
+Catal., B 2023, 338, 123080.
+
+(2) Wang, J.; Zhang, L.; He, Y.; Ji, R. Biodegradation of Phenolic
+Pollutants and Bioaugmentation Strategies: A Review of Current
+Knowledge and Future Perspectives. J. Hazard. Mater. 2024, 469,
+133906.
+(3) Zhang, S.; Wei, J.; Liu, B.; Wang, W.; Wang, Z.; Wang, C.; Wang,
+L.; Zhang, W.; Andersen, H. R.; Qu, R. Enhanced Permanganate
+Oxidation of Phenolic Pollutants by Alumina and Potential Industrial
+Application. Water Res. 2024, 251, 121170.
+
+(4) Sheng, Y.; Liu, Y.; Kong, C.; Fan, Z.; Liu, F.; Wang, P.; Ren, Z.
+Research Progress and Future Prospects of Electrocatalytic Degradation of Phenolic Pollutants in Water. Chem. Eng. J. 2025, 525, 169660.
+
+(5) Tang, W.; Chen, J.; Yin, Z.; Sheng, W.; Lin, F.; Xu, H.; Cao, S.
+Complete Removal of Phenolic Contaminants from Bismuth-
+Modified TiO2 Single-Crystal Photocatalysts. Chin. J. Catal. 2021,
+42, 347−355.
+(6) Liu, X.; Qin, H.; Xing, S.; Liu, Y.; Chu, C.; Yang, D.; Duan, X.;
+Mao, S. Selective Removal of Organic Pollutants in Groundwater and
+Surface Water by Persulfate-Assisted Advanced Oxidation: The Role
+of Electron-Donating Capacity. Environ. Sci. Technol. 2023, 57,
+13710−13720.
+(7) Wang, Z.; Chen, J.; Hong, H. Developing QSAR Models with
+Defined Applicability Domains on Pparγ Binding Affinity Using Large
+Data Sets and Machine Learning Algorithms. Environ. Sci. Technol.
+2021, 55, 6857−6866.
+(8) Zhang, D.-X.; Zhang, T.-Y.; Luo, Z.-N.; Peng, Z.; Zheng, Z.-X.;
+Zeng, Y.-Q.; Fu, Q.; Hu, L.; Geng, B.; Tong, C.-Y.; et al. QSAR-
+Enhanced Machine Learning for Mechanistic Insights and Real-Time
+Prediction of DBPs in Drinking Water Distribution Systems. Water
+Res. 2026, 292, 125241.
+
+(9) Zhong, Y.; Wang, H.; Lin, H.; Fan, Y.; Xie, Z.; Lou, Y.; Chen, X.;
+Sun, W.; Zhang, Z.; Xia, X.; et al. Dual-Channel Electron Modulation
+Via Cu-N2 Sites and Π-Conjugated Framework in Cof for Enhanced
+Photocatalytic Degradation of Fluorinated Pharmaceuticals. Small
+2025, 21, No. e08775.
+(10) Chu, F.; Hai, G.; Zhao, D.; Liu, S.; Hu, Y.; Zhao, G.; Peng, B.;
+Wang, G.; Huang, X. Regulating Keto−Enol Tautomerism of β-
+Ketoenamine Covalent−Organic Frameworks for Photocatalytic
+Oxidative Coupling of Amines. ACS Catal. 2023, 13, 13167−13180.
+
+(11) Muratov, E. N.; Bajorath, J.; Sheridan, R. P.; Tetko, I. V.;
+Filimonov, D.; Poroikov, V.; Oprea, T. I.; Baskin, I. I.; Varnek, A.;
+Roitberg, A.; et al. QSAR without Borders. Chem. Soc. Rev. 2020, 49,
+3525−3564.
+(12) Qin, C.; Wu, X.; Zhou, W.; Yang, K.; Li, M.; Li, Z.; Shangguan,
+Z.; Shu, Z.; Guo, X.; Yuan, X.; et al. Symmetry Basis Engineered
+Covalent Organic Frameworks for Water Purification under Ultralow
+Light Intensity. Adv. Mater. 2025, 37, 2505164.
+
+(13) Wang, H.; Qian, C.; Liu, J.; Zeng, Y.; Wang, D.; Zhou, W.; Gu,
+L.; Wu, H.; Liu, G.; Zhao, Y. Integrating Suitable Linkage of Covalent
+Organic Frameworks into Covalently Bridged Inorganic/Organic
+Hybrids toward Efficient Photocatalysis. J. Am. Chem. Soc. 2020, 142,
+4862−4871.
+(14) Huang, X.; Feng, Y.; Hu, C.; Xiao, X.; Yu, D.; Zou, X.
+Mechanistic QSAR Models for Interpreting Degradation Rates of
+Sulfonamides in UV-Photocatalysis Systems. Chemosphere 2015, 138,
+183−189.
+(15) Pu, Z.; Wu, C.; Ren, Y.; Zheng, W.; Nanayakkara, N.; Wang, Y.;
+Liu, M.; Liu, Y. Pollutant Electronic Properties Modulate Oxidation
+Pathway Selection in 3D Electrochemical System: Mechanistic
+Insights in Adaptable Water Remediation. Appl. Catal., B 2025,
+378, 125537.
+(16) Tropsha, A.; Gramatica, P.; Gombar, V. K. The Importance of
+Being Earnest: Validation Is the Absolute Essential for Successful
+
+Application and Interpretation of QSPR Models. QSAR Comb. Sci.
+2003, 22, 69−77.
+(17) Ma, Y.; Zhang, Y.; Zhu, X.; Lu, N.; Li, C.; Yuan, X.; Qu, J.
+Photocatalytic Degradation and Rate Constant Prediction of
+Chlorophenols and Bisphenols by H3PW12O40/GR/TiO2 Composite
+Membrane. Environ. Res. 2020, 188, 109786.
+
+(18) Garcia, H. C.; Villalobos, J. R.; Pan, R.; Runger, G. C. A Novel
+Feature Selection Methodology for Automated Inspection Systems.
+IEEE Trans. Pattern Anal. Mach. Intell. 2009, 31, 1338−1344.
+
+(19) Yang, X.-K.; Zhang, F.-L.; Wu, W.-T.; Tang, Y.; Yan, J.; Liu, Y.-
+L.; Amatore, C.; Huang, W.-H. Quantitative Nano-Amperometric
+Measurement of Intravesicular Glutamate Content and Its Sub-
+Quantal Release by Living Neurons. Angew. Chem., Int. Ed. 2021, 60,
+15803−15808.
+(20) Huang, T.; Kou, J.; Yuan, H.; Guo, H.; Yuan, K.; Li, H.; Wang,
+F.; Dong, Z. Linker Modulation of Covalent Organic Frameworks at
+Atomic Level for Enhanced and Selective Photocatalytic Oxidation of
+Thioether. Adv. Funct. Mater. 2025, 35, 2413943.
+
+(21) Zhao, Y.; Xu, C.; Qi, Q.; Qiu, J.; Li, Z.; Wang, H.; Wang, J.
+Tailoring Delicate Pore Environment of 2D Covalent Organic
+Frameworks for Selective Palladium Recovery. Chem. Eng. J. 2022,
+446, 136823.
+(22) Kiani, D.; Wachs, I. E. Practical Considerations for Understanding Surface Reaction Mechanisms Involved in Heterogeneous
+Catalysis. ACS Catal. 2024, 14, 16770−16784.
+
+(23) You, L.; Xu, K.; Ding, G.; Shi, X.; Li, J.; Wang, S.; Wang, J.
+Facile Synthesis of Fe3O4@CoF Covalent Organic Frameworks for
+the Adsorption of Bisphenols from Aqueous Solution. J. Mol. Liq.
+2020, 320, 114456.
+(24) Zhang, G.; He, X.; Nadagouda, M. N.; E. O'Shea, K.;
+Dionysiou, D. D. The Effect of Basic pH and Carbonate Ion on the
+Mechanism of Photocatalytic Destruction of Cylindrospermopsin.
+Water Res. 2015, 73, 353−361.
+
+(25) Redman, Z. C.; Begley, J. L.; Hillestad, I.; DiMento, B. P.;
+Stanton, R. S.; Aguaa, A. R.; Pirrung, M. C.; Tomco, P. L. Reactive
+Oxygen Species and Chromophoric Dissolved Organic Matter Drive
+the Aquatic Photochemical Pathways and Photoproducts of 6PPD-
+Quinone under Simulated High-Latitude Conditions. Environ. Sci.
+Technol. 2023, 57, 20813−20821.
+
+(26) Rioja, N.; Zorita, S.; Peñas, F. J. Effect of Water Matrix on
+Photocatalytic Degradation and General Kinetic Modeling. Appl.
+Catal., B 2016, 180, 330−335.
+
+(27) Qin, C.; Wu, X.; Zhou, W.; Li, M.; Bi, S.; Tang, L.; Huang, H.;
+Tu, W.; Yuan, X.; Ang, E. H.; et al. Urea/Thiourea Imine Linkages
+Provide Accessible Holes in Flexible Covalent Organic Frameworks
+and Dominates Self-Adaptivity and Exciton Dissociation. Angew.
+Chem., Int. Ed. 2025, 64, No. e202418830.
+
+(28) Silva, T. E. M.; Moreira, A. J.; Nobrega, E. T. D.; Alencar, R. G.;
+Rabello, P. T.; Blaskievicz, S. F.; Marques, G. N.; Mascaro, L. H.;
+Paris, E. C.; Lemos, S. G.; et al. Hierarchical Structure of 3D ZnO
+Experimentally Designed to Achieve High Performance in the
+Sertraline Photocatalysis in Natural Waters. Chem. Eng. J. 2023,
+475, 146235.
+(29) Hou, Y.; Liu, F.; Zhang, B.; Tong, M. Thiadiazole-Based
+Covalent Organic Frameworks with a Donor−Acceptor Structure:
+Modulating Intermolecular Charge Transfer for Efficient Photocatalytic Degradation of Typical Emerging Contaminants. Environ. Sci.
+Technol. 2022, 56, 16303−16314.
+
+(30) Pu, Y.-C.; Chou, H.-Y.; Kuo, W.-S.; Wei, K.-H.; Hsu, Y.-J.
+Interfacial Charge Carrier Dynamics of Cuprous Oxide-Reduced
+Graphene Oxide (Cu2O-rGo) Nanoheterostructures and Their
+Related Visible-Light-Driven Photocatalysis. Appl. Catal., B 2017,
+204, 21−32.
+(31) Cho, Y.; Cho, W. J.; Youn, I. S.; Lee, G.; Singh, N. J.; Kim, K. S.
+Density Functional Theory Based Study of Molecular Interactions,
+Recognition, Engineering, and Quantum Transport in Π Molecular
+Systems. Acc. Chem. Res. 2014, 47, 3321−3330.
+
+Langmuir
+pubs.acs.org/Langmuir
+Article
+
+https://doi.org/10.1021/acs.langmuir.6c01840
+
+Langmuir 2026, 42, 17594−17604
+17603
+
+Downloaded from pubs.​acs.​org/​langd5/​article-pdf/​42/​24/​17594/​65192209/​acs.​langmuir.​6c01840.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(32) Nosaka, Y.; Nosaka, A. Understanding Hydroxyl Radical
+(•OH) Generation Processes in Photocatalysis. ACS Energy Lett.
+2016, 1, 356−359.
+(33) Kuk, S. K.; Ji, S. M.; Kang, S.; Yang, D. S.; Kwon, H. J.; Koo, M.
+S.; Oh, S.; Lee, H. C. Singlet-Oxygen-Driven Photocatalytic
+Degradation of Gaseous Formaldehyde and Its Mechanistic Study.
+Appl. Catal., B 2023, 328, 122463.
+
+(34) Tomic, A.; Kovacic, M.; Kusic, H.; Karamanis, P.; Rasulev, B.;
+Loncaric Bozic, A. Structural Features Promoting Photocatalytic
+Degradation of Contaminants of Emerging Concern: Insights into
+Degradation Mechanism Employing QSA/PR Modeling. Molecules
+2023, 28, 2443.
+(35) Šuligoj, A.; Zupanc, M.; Gostiša, J.; Hrovat, P.; Heath, E.;
+Novak Tušar, N.; Lavrenčič Štangar, U. Enhanced Removal of
+Bisphenols Using Immobilized TiO2 in Photocatalytically Assisted
+Hydrodynamic Cavitation. Ultrason. Sonochem. 2026, 129, 107830.
+
+Langmuir
+pubs.acs.org/Langmuir
+Article
+
+https://doi.org/10.1021/acs.langmuir.6c01840
+
+Langmuir 2026, 42, 17594−17604
+17604
+
+Downloaded from pubs.​acs.​org/​langd5/​article-pdf/​42/​24/​17594/​65192209/​acs.​langmuir.​6c01840.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

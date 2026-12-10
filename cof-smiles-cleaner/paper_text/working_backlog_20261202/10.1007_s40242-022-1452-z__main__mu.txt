@@ -1,0 +1,1009 @@
+421            Chem. Res. Chinese Universities, 2022, 38(2), 421―427 
+https://doi.org/10.1007/s40242-022-1452-z
+
+Article 
+Predicting of Covalent Organic Frameworks for Membranebased Isobutene/1,3-Butadiene Separation: Combining 
+Molecular Simulation and Machine Learning
+
+CAO Xiaohao1,2, HE Yanjing1,3, ZHANG Zhengqing1,4, SUN Yuxiu1,4,  
+HAN Qi1,4, GUO Yandong5 and ZHONG Chongli1,4
+
+fficient separation of C4 olefins is of critical importance and a 
+challenging task in petrochemical industry. Covalent organic 
+frameworks(COFs) could be used as promising candidates for 
+membrane-based isobutene/1,3-butadiene(i-C4H8/C4H6) separation. 
+Owing to large amounts of COFs appearing, however, the rapid 
+prediction of optimal COFs is imperative before experimental efforts. 
+In this work, we combine molecular simulation and machine 
+learning to study COF membranes for efficient isolation of i-C4H8 
+over C4H6. Using molecular simulation, four potential COF 
+membranes, which possess both high membrane performance score 
+(MPS) value and moderate membrane selectivity were screened out 
+and the mechanism of membrane separation further revealed is an 
+adsorption dominated process. Further, random forest(RF) model 
+with high prediction accuracy(R2>0.84) was obtained and used for 
+elucidating key factors in controlling the membrane selectivity and 
+i-C4H8 permeability. Ultimately, the optimal COF features were 
+obtained through structure-performance relationship study. Our 
+results may trigger experimental efforts to accelerate the design of 
+novel COFs with better i-C4H8/C4H6 separation performance.
+
+Keywords Covalent organic framework; Isobutene/1,3-butadiene 
+separation; Molecular simulation; Machine learning
+
+1 Introduction
+
+With the development and upgrading of chemical industry,
+
+the market requirement and size of high purity C4 olefins have
+
+a dramatic increase, especially for isobutene(i-C4H8) and
+
+1,3-butadiene(C4H6), owing to various potential applications of
+
+their pure forms. For example, pure i-C4H8 and C4H6 are the
+
+essential precursors for producing butyl rubber and butadiene
+
+rubber, respectively[1--3]. Despite the amount benefits of C4
+
+olefins, their separation is difficult and challenging because of
+
+their similar physical properties[3,4]. Currently, separating C4
+
+olefins via distillation is not only energy-intensive but also
+
+environmentally friendless[3]. Membrane-based separation
+
+technology as potential viable alternative can be utilized for
+
+mitigating above problems[5,6], but the development of high
+
+performance membrane materials is a great challenge.
+
+Covalent organic frameworks(COFs), consisting of light
+
+elements(such as, C, O, N, B, etc.) linked by covalent bonds,
+
+are attractive and promising candidates for membrane-based
+
+separation of mixture gas due to their low skeleton density,
+
+large surface area and controllable pore size as well as long-
+
+range regular structure[7]. For instance, Oh et al.[8] utilized the
+
+modified COF membrane to achieve high efficiency separation
+
+of hydrogen isotope at 22 K. Fan et al.[9] demonstrated that
+
+COF-COF composite membrane exhibits high membrane
+
+selectivity of 24.2 for H2/CO2, 84.0 for H2/N2, and 100.2 for
+
+H2/CH4, respectively. and the overall performance surpasses
+
+the 2008 Robeson upper bounds. Recently, Ying et al.[10]
+
+fabricated an ultrathin COF membrane(155 nm in thick), which
+
+displays both high H2 permeability and high H2/CO2 selectivity.
+
+To facilitate the discovery of COF membrane with high
+
+performance 
+for 
+CO2/CH4 
+separation, 
+large-scale
+
+computational screening was performed by our group[11].
+
+However, with the increased number of COFs, the fast
+
+identifying of COF structure using high throughout
+
+computational 
+screening 
+still 
+requires 
+amounts 
+of
+
+computational resources, especially for membrane materials[12].
+
+In light of this, machine learning aided computational
+
+screening could be a more efficient way for discovering
+
+optimum 
+COF 
+materials 
+because 
+of 
+the 
+remarkable
+
+achievements having been made in the field of adsorbent
+
+materials. Such as, Smit's group[13] synthesized water-stable
+
+MOFs with helping of data mining technology for CO2 capture
+
+under humidity condition. The adsorption performance of the
+
+two MOFs outperforms those of some commercial materials.
+
+Lin's group[14] incorporated a random forest model with
+
+structural and chemical features as inputs to efficient screen
+
+E
+
+ ZHANG Zhengqing 
+   zhangzhengqing@tiangong.edu.cn 
+ ZHONG Chongli
+
+zhongchongli@tiangong.edu.cn  
+1. State Key Laboratory of Separation Membranes and Membrane   
+Processes, Tiangong University, Tianjin 300387, P. R. China; 
+2. School of Material Science and Engineering, Tiangong University, Tianjin 
+300387, P. R. China; 
+3. School of Textile Science and Engineering, Tiangong University, Tianjin 
+300387, P. R. China; 
+4. School of Chemical Engineering and Technology, Tiangong University, 
+Tianjin 300387, P. R. China; 
+5. College of Mathematics Science, Bohai University, Jinzhou 121013, P. R. 
+China
+
+Received November 9, 2021 
+Accepted November 26, 2021 
+© Jilin University, The Editorial Department of Chemical Research in Chinese 
+Universities and Springer-Verlag GmbH
+
+Chem. Res. Chinese Universities, 2022, 38(2), 421―427          422 
+https://doi.org/10.1007/s40242-022-1452-z
+
+Article 
+optimum MOFs for sour gas sweetening. Yang et. al.[15]
+
+analyzed acetylene adsorption of metal-organic frameworks
+
+based on machine learning and the gradient boosting decision
+
+tree(GBDT) model displays the highest accuracy.
+
+To the best of our knowledge, the majority of previous
+
+researches have focused on C4H6[16,17] or n-butene(n-C4H8)[16,18]
+
+purification. The membrane separation of C4 olefins,
+
+especially for i-C4H8/C4H6, is still unexplored. In this work, we
+
+hybrided molecular simulation and machine learning(ML) to
+
+study COF membranes for separating i-C4H8 over C4H6 since
+
+ML demonstrates enormous potential in terms of efficient
+
+predicting and screening material. We first identified the best
+
+COFs and found that the mechanism of membrane separation
+
+is an adsorption dominated process via molecular simulation.
+
+Thus, we utilized the ML technique to uncover the important
+
+influencing factors of membrane selectivity and i-C4H8
+
+permeability. Ultimately, the optimal structural parameters of
+
+COFs were obtained through a structure-performance
+
+relationship study, which may provide a guideline for
+
+synthesizing new COFs with high i-C4H8/C4H6 separation
+
+performance.
+
+2 Computational Details
+
+2.1 COF Database
+
+The recent computation-ready, experimental COFs(CoRE
+
+COFs) dataset[19,20] consisting of 601 COFs was used to predict
+
+high performance COF membranes for i-C4H8/C4H6 separation.
+
+The COF dataset only covers the materials with nonzero
+
+accessible 
+gravimetric 
+and 
+volumetric 
+surface 
+area
+
+[gravimetric accessible surface area(gASA) and volumetric
+
+accessible surface area(vASA)] and pore limiting diameter
+
+(PLD) larger than the i-C4H8 kinetic diameter(0.484 nm) so that
+
+i-C4H8 molecules can pass through the COFs[3,21]. COFs that
+
+meet the evaluation criteria(PLD≥0.484 nm, gASA>0 m2/g and
+
+vASA>0 m2/cm3) were selected for further molecular
+
+simulation and machine learning study. All parameters of
+
+structural properties, including PLD, void fraction(φ),
+
+density(ρ), global cavity diameter(GCD), the largest cavity
+
+diameter(LCD), gASA, vASA, accessible volume (AV) and free
+
+volume(Vfree) were calculated using the Zeo++ software[22]. The
+
+half of kinetic diameter of N2(0.368 nm) as a probe radius was
+
+used for calculating gASA and vASA. All structure properties
+
+of reduced COFs datasets(540 COFs)  calculated lie between
+
+0.46--0.95 for φ, 0.103--1.132 g/cm-3 for ρ, 0.451--5.625 nm for
+
+PLD, 0.491--5.640 nm for GCD, 0.486--5.639 nm for LCD,
+
+0.42--9.22 cm3/g for AV, 0.56762--107.516 nm3 for Vfree,
+
+414.85--8538.84 m2/g for gASA, and 444.40--3457.31 m2/cm3
+
+for vASA, respectively.
+
+2.2 Molecular Simulations
+
+Grand canonical Monte Carlo(GCMC) simulations were
+
+performed to calculate the adsorption properties of 540 CoRE
+
+COFs at 298 K and under 1.0 bar(1 bar=1×105 Pa). The molar
+
+ratio of i-C4H8 to C4H6 in the bulk mixture was set to 50:50 to
+
+mimic 
+i-C4H8/C4H6 
+mixture 
+produced 
+through 
+steam
+
+cracking[4]. During the GCMC simulation, trial moves(such as
+
+translation, rotation and exchange molecular identity, etc.)
+
+were considered[11]. The configurational-bias Monte Carlo
+
+(CBMC) method was used for efficiently inserting the longer
+
+and flexible i-C4H8 and C4H6 molecules into COF. Each
+
+simulation was initially equilibrated via running 1×107 MC
+
+steps and then followed 2×107 steps for taking ensemble
+
+average to compute thermodynamic properties. The average
+
+number of i-C4H8 and C4H6 molecules loaded in COFs were
+
+also obtained and used for diffusivity calculation. To further
+
+obtain self-diffusivities of gas molecules in COFs, we carried
+
+out molecular dynamics(MD) simulation at NVT ensemble
+
+(298 K) using Nosé-Hoover thermostat with a step size of 1.0
+
+fs. The equation of motion was propagated using the velocity
+
+Verlet algorithm. A 5.0 ns MD simulation was run and the first
+
+2.0 ns was discarded for equilibration. The last 3.0 ns was used
+
+for calculating the diffusivity of i-C4H8 and C4H6 using the
+
+Einstein diffusion equation[11].
+
+All 
+molecular 
+simulations(GCMC 
+and 
+MD) 
+were
+
+performed via our in-house code HT-CADSS[23]. During
+
+simulation, all atoms in COFs were frozen and Dreiding force
+
+field[24] was used for describing the potential parameters of
+
+COFs since it can better reproduce experimental results in our
+
+previous work[11]. The guest(i-C4H8 and C4H6) molecules were
+
+modeled using TraPPE force field[25]. The Lorentz-Berthelot
+
+combination mixing rules were used to describe all of the
+
+Lennard-Jones(LJ) 
+cross 
+potential 
+parameters. 
+Periodic
+
+boundary conditions were implemented in x, y, z directions. A
+
+cutoff was set to 1.4 nm. To avoid boundary effect, the
+
+perpendicular cell width of simulation box in each direction
+
+was set as twice cutoff value(2.8 nm). All formulas of
+
+separation performances to identify the most promising COF
+
+membranes are listed in Table 1[11,26].
+
+2.3 Machine Learning
+
+The decision tree(DT), random forest(RF), support vector
+
+machine(SVM) and artificial neural network(ANN) algorithms
+
+were carried out using machine learning(ML) package scikit-
+
+learn[27] coded with Python language. Nine COF features
+
+including ρ, φ, LCD, PLD, GCD, gASA, vASA, AV and Vfree
+
+were selected as inputs for training and testing four different
+
+423            Chem. Res. Chinese Universities, 2022, 38(2), 421―427 
+https://doi.org/10.1007/s40242-022-1452-z
+
+Article
+
+Table 1 Performance evaluation metrics of COF membrane*
+
+Index 
+Metric 
+Equation
+
+1 
+Mixture adsorption
+
+selectivity
+
+𝑆ୟୢୱ,௜-େరୌఴ/େరୌల
+
+୫୧୶
+=
+
+ே౗ౚ౩,೔-ిరౄఴ
+
+ே౗ౚ౩,ిరౄల/
+
+௬೔-ిరౄఴ
+
+௬ిరౄల
+
+2 
+Mixture 
+permeability 
+𝑃௝=
+
+𝐷ୱ,௝
+
+୫୧୶× 𝑐௝
+
+𝑓௝
+
+3 
+Mixture diffusion
+
+selectivity 
+𝑆ୢ୧୤୤,௜-େరୌఴ/େరୌల
+
+୫୧୶
+=
+
+𝐷ୱ,௜-େరୌఴ
+
+୫୧୶
+
+𝐷ୱ,େరୌల
+
+୫୧୶
+
+4 
+Mixture 
+membrane selectivity
+
+𝑆
+
+୫ୣ୫,௜-େరୌఴ
+
+େరୌల
+
+୫୧୶
+=
+
+𝑆ୟୢୱ,௜-େరୌఴ/େరୌల
+
+୫୧୶
+× 𝑆ୢ୧୤୤,௜-େరୌఴ/େరୌల
+
+୫୧୶
+
+5 
+Membrane 
+performance score
+
+MPS = 𝑆୫ୣ୫,௜-େరୌఴ/େరୌల
+
+୫୧୶
+× 𝑃௝
+
+*𝑁ୟୢୱ,௝: gas uptake under adsorption conditions(cm3·g-1); 𝑦௝: bulk composition of
+
+the gas mixture; 𝐷ୱ: self-diffusivity of gas species in the mixture(m2·s-1); 𝑐௝: molar
+
+concentration of adsorbed gas species(mol·m-3); 𝑓௝ : partial pressure of gas
+
+species in the mixture(Pa); 𝑗: gas species.
+
+models. The L1 regularization was used for eliminating model
+
+prediction inaccurate since the strong correlation occurs
+
+between PLD, LCD and GCD(Fig.S1, see the Electronic
+
+Supplementary Material of this paper). The CoRE COFs in the
+
+database were randomly divided into training(90%) sets and
+
+test sets(10%). The optimal model was used for ranking the
+
+relative importance of COF features. The accuracy of machine
+
+learning model was evaluated by the coefficient of
+
+determination(R2). The formula is as follows:
+
+𝑅ଶ= 1 −∑
+(𝑋௜−𝑌௜)ଶ
+௡
+௜ୀଵ
+∑
+(𝑋௜−𝑋ത)ଶ
+௡
+௜ୀଵ
+
+where Xi and Yi represent the true value(calculated via
+
+molecular simulation) and predicted value, and 𝑋ത stands for
+
+the mean values of Xi. n is the total number of COF structures.
+
+3 Results and Discussion
+
+3.1 Computational Screening of High Performance 
+COF Membranes
+
+High throughput computational screening for the membrane
+
+materials with high performance is generally carried out at
+
+infinite dilution or single component, which significantly
+
+reduces the simulation time[26,28]. However, to ensure the
+
+accuracy of simulation results, we calculated all properties
+
+under binary mixture condition in the present study. The
+
+adsorption, diffusion and membrane selectivities were
+
+calculated and plotted to evaluate the individual influence of
+
+gas adsorption and diffusion on the membrane properties of
+
+COFs. Fig.1 shows Smem,௜-େరୌఴ/େరୌల  appears to increase
+
+monotonically with 𝑆ୟୢୱ,௜-େరୌఴ/େరୌల  and almost all COF
+
+membrane selectivities are larger than the unity(marked with
+
+red dash line) favored for i-C4H8/C4H6 separation. Five optimal
+
+COF membranes(3D-TPB-COF-H, 4PE-1P-oxi, BFBAEB-COF,
+
+T-COF and DBC-2P, detailed information was listed in Table
+
+S1 of the Electronic Supplementary Material of this paper)
+
+Fig.1 Relation between adsorption(𝑺𝐚𝐝𝐬,𝒊-𝐂𝟒𝐇𝟖/𝐂𝟒𝐇𝟔) and diffusion
+
+(𝑺𝐝𝐢𝐟𝐟,𝒊-𝐂𝟒𝐇𝟖/𝐂𝟒𝐇𝟔 ) or membrane(Smem,𝒊-𝐂𝟒𝐇𝟖/𝐂𝟒𝐇𝟔 ) selectivities of
+
+540 COFs for membrane-based i-C4H8/C4H6(50:50) binary 
+mixture separation under 1.0 bar and at 298.0 K  
+Data points were colored on i-C4H8/C4H6 diffusion selectivity. Red dash line 
+represents Smem,௜-େరୌఴ/େరୌల=1. 
+ 
+were identified and their selectivities exceed 20.0. Such a high
+
+membrane selectivity is mainly dominated by the high
+
+i-C4H8/C4H6 adsorption selectivity, indicating that membrane
+
+separation is an adsorption dominated process(Fig.1).
+
+Similarly, adsorption selectivity of all COFs(𝑆ୟୢୱ,௜-େరୌఴ/େరୌల) is
+
+larger than 1.0, signifying that i-C4H8 molecule has a stronger
+
+affinity with COF than C4H6 and is favored for adsorption-
+
+based i-C4H8/C4H6 separation. Moreover, we found that HPB-
+
+COF displays the highest adsorption selectivity(ca. 17.0),
+
+which is almost seven times larger than the current reported
+
+value(ca. 2.5)[29]. It could be considered as a promising
+
+candidate for adsorption-based i-C4H8/C4H6 separation.
+
+Furthermore, the strong adsorption interaction with i-C4H8
+
+molecules leads to their slow diffusivity and only 139 out of
+
+540 COF's diffusion selectivity(marked as green and red data
+
+points) favored i-C4H8 molecules( 𝑆ୢ୧୤୤,௜-େరୌఴ/େరୌల >1.0) pass
+
+through the pores rather than C4H6.
+
+Fig.2 
+represents 
+the 
+COF 
+membrane 
+selectivity
+
+(Smem,௜-େరୌఴ/େరୌల) as a function of i-C4H8 permeability(Pi-C4H8)
+
+for 
+i-C4H8/C4H6 
+separation. 
+Obviously, 
+a 
+trade-off
+
+phenomenon exists between membrane selectivity and
+
+permeability. 3D-TPB-COF-H shows the highest selectivity
+
+(ca. 41.44), but its i-C4H8 permeability is much lower
+
+(ca. 1.64×105 Barrer) compared with other COFs. Similarly,
+
+PI-COF-4 exhibits the highest Pi-C4H8 (ca. 33.25×105 Barrer),
+
+whereas the membrane selectivity(ca. 11.60) is almost four
+
+times lower than that of 3D-TPB-COF-H. The trade-off effect
+
+was also found in the previous report for membrane-based
+
+mixture gas separation[30]. For further evaluating overall
+
+membrane performance and identifying promising COF
+
+structures, we therefore define the membrane performance
+
+score(MPS) as new evaluation metric, similar to the adsorbent
+
+performance score[31]. The MPS formula was listed in Table 1.
+
+According to the magnitude of MPS values, COF dots were
+
+marked with different colors to provide the intuitive reference
+
+for discovering promising COFs. As shown in Fig.2, the COF
+
+Chem. Res. Chinese Universities, 2022, 38(2), 421―427          424 
+https://doi.org/10.1007/s40242-022-1452-z
+
+Article
+
+Fig.2 Relationship between i-C4H8 permeability and selectivity 
+of 540 COF membranes for i-C4H8/C4H6(50:50) separation  
+MPS represents the membrane performance score and the high and low values 
+of MPS were represented with red and blue colors. 
+ 
+membranes(such as PI-COF-4, PI-COF-5-2P, COF-66, DBC-2P
+
+with detailed information shown in Table S2 of the Electronic
+
+Supplementary Material of this paper) with both the highest
+
+MPS value(≥31.57×105 Barrer) and the mediocre membrane
+
+selectivity(≥9.8) can be considered as the promising
+
+candidates for i-C4H8/C4H6 separation.
+
+3.2 Machine Learning for Revealing Relative 
+Importance of COF Structural Features on 
+Permeability and Selectivity
+
+It is well known that COF's structural features can directly
+
+affect the gas separation performance. Thus, we utilize the ML
+
+techniques to disclose the key factors governing membrane
+
+selectivity and i-C4H8 permeability. The four ML models
+
+including ANN, RF, DT and SVM[32] were trained and tested
+
+and the optimal ML model was used for predicting the relative
+
+importance of COF features. As shown in Fig.3(A)--(D), the
+
+distribution trends of all data points are straight lines inclined
+
+upward and most of the dots are concentrated on the diagonal.
+
+Among the four ML algorithms, RF shows the highest R2 value
+
+(0.859), indicating that predicted Smem,௜-େరୌఴ/େరୌల values are
+
+more agreed with the calculated results obtained from
+
+molecular simulations. In the meantime, RF model displays a
+
+stronger model learning ability than others. To further verify
+
+the stability of the RF model, we carried out five repeated
+
+predictions and all the results do not vary significantly,
+
+confirming that the RF algorithm is a suitable model for
+
+predicting the membrane selectivity of COFs(Table S3, see the
+
+Electronic Supplementary Material of this paper). Moreover,
+
+we use the RF algorithm to reveal the relative importance of
+
+COF structural features. As shown in Fig.4, φ is a key
+
+influencing factor on membrane selectivity(35.5%) among
+
+seven COF structural descriptors. The ranking of the relative
+
+importance of other descriptors is ρ(23.8%)>AV(16.2%)>
+
+PLD(12.2%) > GCD(6.24%) > LCD(4.55%) > gASA(1.27%). The
+
+ranking of structural features could pave the way for designing
+
+the novel COF membranes with a high i-C4H8/C4H6 selectivity.
+
+In addition, we utilize simulated results to train and test
+
+the RF model and the R-squared value is 0.836, signifying that
+
+RF algorithm also has high accuracy for predicting i-C4H8
+
+permeability[Fig.5(A)]. Moreover, RF algorithm is used for
+
+ranking the relative importance of COF structural features on
+
+i-C4H8 permeability. The results in Fig.5(B) show PLD(32.2%)
+
+plays a key role in controlling i-C4H8 permeability among all
+
+the COF structural descriptors. The ranking of the relative
+
+importance of other descriptors is GCD(24.4%) > LCD(17%) >
+
+Fig.3 Predicted i-C4H8/C4H6 selectivity of COF membranes via four different ML models of RF(A), SVM(B), ANN(C), and DT(D) 
+against calculated results obtained from molecular simulations  
+R-squared stands for prediction accuracy of model shown in each panel.
+
+425            Chem. Res. Chinese Universities, 2022, 38(2), 421―427 
+https://doi.org/10.1007/s40242-022-1452-z
+
+Article
+
+Fig.4 Relative importance of 7 descriptors considered in this 
+study predicted via RF algorithm for selectivity of COF 
+membranes  
+The relative importance of COF descriptors(<1.27%) was ignored.
+
+Fig.5 Predicted permeability of COF membranes against 
+simulated results for isobutene(A) and relative importance of 
+COF descriptors for isobutene permeability(B) predicted via 
+RF algorithm
+
+vASA(8.05%)>Vfree(6.52%)>φ(4.53%)>gASA(4.13%)>AV(1.95%)>
+
+ρ(1.18%), in which the features can be considered as an
+
+indicator in designing the novel COF membranes for obtaining
+
+high i-C4H8 permeability.
+
+3.3 Structure-performance Relations
+
+Understanding the structure-performance relationships is
+
+very useful not only to easily choose the promising material
+
+among amounts of candidates, but also efficiently guide the
+
+design and synthesis of novel COF for target gas separation.
+
+Thus, the membrane selectivity versus the four most important
+
+structural parameters predicted by ML techniques is plotted in
+
+Fig.6. Although there is not a strong correlation between
+
+Smem,௜-େరୌఴ/େరୌల and φ(ρ), some useful information can be still
+
+obtained in Fig.6(A) and (B). The optimal φ(ρ) values are in the
+
+range of 0.46--0.53(0.89--1.13 g/cm3) for Smem,௜-େరୌఴ/େరୌల
+
+larger than 20.0. The membrane selectivity as a function of AV
+
+and PLD was plotted in Fig.6(C) and Fig.6(D). With increasing
+
+AV and PLD, the Smem,௜-େరୌఴ/େరୌల values downward rapidly,
+
+and level off at Smem,௜-େరୌఴ/େరୌల =10.36. The materials with
+
+higher AV and PLD are not promising candidates for the i-
+
+C4H8/C4H6 separation due to the large cavity being unfavorable
+
+to distinguish the interactions between the gas molecules and
+
+COFs. The higher selectivity(≥20.0) was only observed when
+
+the range of 0.42--1.43 cm3/g for AV, 0.441--0.578 nm for PLD,
+
+respectively.
+
+In order to get more insights into how COF structures
+
+influence on permeability, we further plotted i-C4H8
+
+permeability as a function of four key factors(PLD, GCD, LCD
+
+and vASA) in Fig.7. We found that the 𝑃௜-େరୌఴ commonly tends
+
+to increase with increasing the PLD, GCD or LCD in
+
+Fig.7(A)--(C). However, the highest i-C4H8 permeability
+
+Fig.6 Structure-performance relationships of COF membranes for i-C4H8/C4H6 separation  
+Plotted curves are membrane selectivity of isobutene over 1,3-butadiene as a function of φ(A), ρ(B), AV(C) and PLD(D).
+
+Chem. Res. Chinese Universities, 2022, 38(2), 421―427          426 
+https://doi.org/10.1007/s40242-022-1452-z
+
+Article
+
+Fig.7 Permeability of i-C4H8 in the i-C4H8/C4H6 binary mixture as a function of PLD(A), GCD(B), LCD(C) and vASA(D)
+
+(𝑃௜-େరୌఴ≥24.54×105 Barrer) occurs in a small pore diameter
+
+rather than a larger one and the optimal range of permeability
+
+is 0.922--1.337 nm for PLD, 1.153--1.707 nm for GCD and
+
+1.051--1.698 nm for LCD, respectively, which only 2--3 times
+
+the kinetic diameter(0.484 nm) of i-C4H8 molecule. Moreover,
+
+the similar ranges of PLD, GCD and LCD imply that COF
+
+seems to be one dimensional straight channel. Therefore, we
+
+conclude that the i-C4H8 permeability enhances apparently at
+
+small pore diameter owing to the pore confinement effect[33,34].
+
+Meanwhile, we found that the COFs have high permeability in
+
+the vASA range of 1434--2411 m2/cm3 in Fig.7(D).
+
+4 Conclusions
+
+In present work, we combine molecular simulation method
+
+and machine learning technique to study COF membrane in
+
+CoRE COFs database for separating the i-C4H8 over C4H6.
+
+Using molecular simulation, the PI-COF-4, PI-COF-5-2P, COF-
+
+66 and DBC-2P possessing both high MPS and moderate
+
+membrane selectivity could be considered as promising COF
+
+for separating i-C4H8/C4H6 binary mixture. The mechanism of
+
+membrane separation was elucidated for COF with a high
+
+membrane selectivity. Utilizing the simulated results, we train
+
+and test ML models and the RF model(R2>0.84) shows high
+
+accuracy for predicting membrane selectivity and i-C4H8
+
+permeability. We also disclose the φ and PLD are key factors
+
+in 
+controlling 
+the 
+membrane 
+selectivity 
+and 
+i-C4H8
+
+permeability, respectively, among all the COF structural
+
+features. The ranking of the relative importance of other
+
+descriptors is ρ>AV>PLD>GCD>LCD>gASA for membrane
+
+selectivity and GCD>LCD>vASA>Vfree>φ>gASA>AV>ρ for
+
+i-C4H8 
+permeability. 
+Structure-performance 
+relationship
+
+revealed that COFs with optimal φ(0.46--0.53), ρ(0.89--1.13
+
+g/cm3), AV(0.42--1.43 cm3/g) and PLD(0.441--0.578 nm) result
+
+in a large membrane selectivity and optimal PLD(0.922--1.337
+
+nm), GCD(1.153--1.707 nm), LCD(1.0514--1.698 nm) and
+
+vASA(1434--2411 m2/cm3) lead to high i-C4H8 permeability.
+
+This study provides theoretical guidance for the designing and
+
+synthesizing the high-performance COFs that effectively
+
+separate i-C4H8 from C4H6 and i-C4H8 binary mixture and
+
+signify that ML technique can accelerate research and
+
+development of new membrane materials. 
+ 
+ 
+Electronic Supplementary Material
+
+Supplementary material is available in the online version of this article at 
+http://dx.doi.org/10.1007/s40242-022-1452-z. 
+ 
+Acknowledgements
+
+This work was supported by the National Natural Science Foundation of China 
+(Nos.22038010, 21878229, 22108202，22008179, 21978212, 22078024) and the 
+Science and Technology Plans of Tianjin, China(Nos.19PTSYJC00020, 
+20ZYJDJC00110, 21ZYJDJC00040). 
+ 
+Conflicts of Interest
+
+The authors declare no conflicts of interest. 
+ 
+References
+
+[1] Qi L., Zhang Y., Conrad M. A., Russell C. K., Miller J., Bell A. T., J. Am. Chem.
+
+Soc., 2020, 142, 14674 
+[2] Liao P.-Q., Huang N.-Y., Zhang W.-X., Zhang J.-P., Chen X.-M., Science,
+
+2017, 356, 1193 
+[3] Gehre M., Guo Z., Rothenberg G., Tanase S., ChemSusChem, 2017, 10,
+
+3947 
+[4] Yang L., Qian S., Wang X., Cui X., Chen B., Xing H., Chem. Soc. Rev., 2020,
+
+49, 5359 
+[5] Sholl D. S., Lively R. P., Nature, 2016, 532, 435 
+[6] Hosseini Monjezi B., Kutonova K., Tsotsalas M., Henke S., Knebel A., Angew.
+
+Chem. Int. Ed., 2021, 60, 15153 
+[7] Yuan S., Li X., Zhu J., Zhang G., van Puyvelde P., van Der Bruggen B., Chem.
+
+Soc. Rev., 2019, 48, 2665 
+[8] Oh H., Kalidindi S. B., Um Y., Bureekaew S., Schmid R., Fischer R. A.,
+
+427            Chem. Res. Chinese Universities, 2022, 38(2), 421―427 
+https://doi.org/10.1007/s40242-022-1452-z
+
+Article 
+Hirscher M., Angew. Chem. Int. Ed., 2013, 52, 13219 
+[9] Fan H., Mundstock A., Feldhoff A., Knebel A., Gu J., Meng H., Caro J., J. Am.
+
+Chem. Soc., 2018, 140, 10094 
+[10] Ying Y., Peh S. B., Yang H., Yang Z., Zhao D., Adv. Mater., 2021, 2104946 
+[11] Yan T., Lan Y., Tong M., Zhong C., ACS Sustainable Chem. Eng., 2019, 7,
+
+1220 
+[12] Altundal O. F., Altintas C., Keskin S., J. Mater. Chem. A, 2020, 8, 14609 
+[13] Boyd P. G., Chidambaram A., García-Díez E., Ireland C. P., Daff T. D.,
+
+Bounds R., Gładysiak A., Schouwink P., Moosavi S. M., Maroto-Valer M. M., 
+Reimer J. A., Navarro J. A. R., Woo T. K., Garcia S., Stylianou K. C., Smit B., 
+Nature, 2019, 576, 253 
+[14] Cho E. H., Deng X., Zou C., Lin L.-C., J. Phys. Chem. C, 2020, 124, 27580 
+[15] Yang P., Lu G., Yang Q., Liu L., Lai X., Yu D., Green Energy Environ., 2021,
+
+DOI: 10.1016/j.gee.2021.01.006 
+[16] Zhang Z., Yang Q., Cui X., Yang L., Bao Z., Ren Q., Xing H., Angew. Chem.
+
+Int. Ed., 2017, 56, 16282 
+[17] Cui J., Zhang Z., Hu J., Yang L., Li Y., Chen L., Cui X., Xing H., Chem. Eng.
+
+J., 2021, 425, 130580 
+[18] Cui J., Zhang Z., Tan B., Zhang Y., Wang P., Cui X., Xing H., Chem. Asian
+
+J., 2019, 14, 3572 
+[19] Tong M., Lan Y., Qin Z., Zhong C., J. Phys. Chem. C, 2018, 122, 13009 
+[20] Ongari D., Yakutovich A. V., Talirz L., Smit B., ACS Cent. Sci., 2019, 5, 1663 
+[21] Yang L., Qian S., Wang X., Cui X., Chen B., Xing H., Chem. Soc. Rev., 2020,
+
+49, 5359 
+[22] Willems T. F., Rycroft C. H., Kazi M., Meza J. C., Haranczyk M., Micropor.
+
+Mesopor. Mater., 2012, 149, 134 
+[23] Yang Q., Liu D., Zhong C., Li J.-R., Chem. Rev., 2013, 113, 8261 
+[24] Mayo S. L., Olafson B. D., Goddard W. A., J. Phys. Chem., 1990, 94, 8897 
+[25] Keasler S. J., Charan S. M., Wick C. D., Economou I. G., Siepmann J. I., J.
+
+Phys. Chem. B, 2012, 116, 11234 
+[26] Daglar H., Erucar I., Keskin S., J. Membr. Sci., 2021, 618, 118555 
+[27] Pedregosa F., Varoquaux G., Gramfort A., Michel V., Thirion B., Grisel O.,
+
+Blondel M., Prettenhofer P., Weiss R., Dubourg V., J. Mach. Learn. Res., 
+2011, 12, 2825 
+[28] Qiao Z., Peng C., Zhou J., Jiang J., J. Mater. Chem. A, 2016, 4, 15904 
+[29] Chen W., Li M., Peng W.-L., Huang L., Zhao C., Acharya D., Liu W., Zheng
+
+A., Green Energy Environ., 2020, DOI: 10.1016/j.gee.2020.09.016 
+[30] Park H. B., Kamcev J., Robeson L. M., Elimelech M., Freeman B. D., Science,
+
+2017, 356, 1137 
+[31] Liu L., Wang L., Liu D., Yang Q., Zhong C., Green Energy Environ., 2020, 5,
+
+333 
+[32] Yang W., Liang H., Peng F., Liu Z., Liu J., Qiao Z., Nanomaterials, 2019, 9,
+
+467 
+[33] Sun Z., Shi J., Wu K., Li X., Ind. Eng. Chem. Res., 2018, 57, 3430 
+[34] Chai D., Yang G., Fan Z., Li X., Chem. Eng. J., 2019, 370, 1534

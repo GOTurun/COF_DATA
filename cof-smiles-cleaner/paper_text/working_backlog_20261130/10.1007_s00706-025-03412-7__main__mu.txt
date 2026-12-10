@@ -1,0 +1,1066 @@
+Vol.:(0123456789)
+
+Monatshefte für Chemie - Chemical Monthly (2026) 157:401-414 
+https://doi.org/10.1007/s00706-025-03412-7
+
+ORIGINAL PAPER
+
+The dynamics of stacking in layered covalent organic frameworks
+
+Robbin Steentjes1   · Egbert Zojer1
+
+Received: 9 September 2025 / Accepted: 24 November 2025 / Published online: 9 December 2025 
+© The Author(s) 2025
+
+Abstract
+Polymeric porous materials have a variety of applications ranging from gas storage and catalysis to sensing. A particularly 
+interesting class comprises covalent organic frameworks (COFs), which are often realized as materials consisting of 2D 
+extended, covalently bonded layers stacked on top of each other. The stacking order in layered COFs (LCOFs) is typically not 
+well defined, but impacts virtually all of their properties. In fact, recent studies suggest that stacking does not occur in a 
+strictly periodic fashion. When modeling such disordered COF stacks, the focus so far has been on the static situation, as 
+simulations of the layer-stacking dynamics have either been too expensive (using ab initio methods) or too inaccurate (using 
+generic force fields). This situation has changed with the advent of system-specific, machine-learned potentials (MLPs). In 
+the present contribution, it is described for the prototypical material COF-1, how to parametrize a machine-learned force 
+field that is capable of accurately reproducing the key features of the DFT-calculated potential energy surface. This is possible, even though the energy differences between the local minima are only on the order of a few ten meV per unit cell. 
+The obtained MLP is then used to demonstrate that in molecular dynamics simulations large enough supercells need to be 
+chosen to avoid a massive overestimation of the tendency of layers to slip dynamically. Moreover, the dynamic stability of 
+local minimum structures is tested and the highly anisotropic thermal expansion coefficients of COF-1 are predicted. The 
+present study outlines a strategy that serves as a basis for future computational investigations of dynamical properties of 
+layered materials.
+
+Graphical Abstract
+
+Keywords  Molecular dynamics · Materials science · Computational chemistry · LCOFs · Machine-learned force fields · 
+Active learning
+
+Extended author information available on the last page of the article
+
+402
+	
+R. Steentjes, E. Zojer
+
+Introduction
+
+Layered covalent organic frameworks (LCOFs) are an 
+emerging class of porous, crystalline materials that combine the structural robustness of covalent bonding with 
+the versatility of two-dimensional architectures [1]. Their 
+applications range from gas storage and separation [2-7] 
+to catalysis [1, 8, 9] and (opto-)electronics [10-12], where 
+stability and tunability of structural properties are essential. The atoms within layers are covalently bonded, making the materials two-dimensional polymers. The individual layers in turn are held together by comparably weak 
+van der Waals forces. This highly anisotropic bonding situation gives rise to unique structural dynamics and thermal 
+properties. Most importantly, in the van der Waals bonding 
+direction, a plethora of stacking motifs are conceivable.
+
+Ever since the discovery of COF-1 in 2005 [13], there 
+has been research on the true structure of LCOFs, with a 
+strong focus on the stacking behavior. In addition to the 
+initial proposal of idealized, crystalline stacking modes 
+[13-15], there have also been efforts to model stacking disorder [16-18]. Mostly, these studies are based on 
+experiments, where time averages are unavoidable, or 
+they rely on density functional theory (DFT) simulations, 
+which at best are able to provide a static description of 
+possible scenarios.
+
+Due to the emergence of system-specific, machinelearned potentials (MLPs), we are now able to look at 
+the structural dynamics of large systems with near-DFT 
+accuracy, while maintaining computational efficiency [19]. 
+This opens up a plethora of new possibilities. Thus, in 
+the current manuscript, we present the first steps toward 
+understanding the dynamics of differently stacked systems. 
+In particular, we will propose a strategy for accurately 
+modeling the dynamics of LCOF stacking. Additionally, 
+related effects like the thermal expansion of COF-1 will be 
+addressed. A particular challenge for systems like LCOFs 
+is that subtle energy differences between different stacking conformations play a decisive role in determining the 
+structural stability and finite temperature behavior. These 
+energy differences are often on the order of only a few ten 
+meV per unit cell, which poses a sizable challenge for any 
+force field-based methods. Here, we will explore whether 
+system-specific MLPs can live up to this challenge.
+
+To do this, we construct and validate an MLP for COF-1 
+(Fig. 1), which can be regarded as the prototypical LCOF. 
+The MLP is trained on DFT data using an on-the-fly active 
+learning approach, as implemented in the Vienna Ab initio Simulation Package (VASP) [20-22]. To efficiently 
+sample the configuration space, the active learning relies 
+on molecular dynamics (MD) simulations (performed 
+employing a linear temperature ramp). During these MD
+
+runs, structures and forces are calculated by DFT only, 
+when the so far trained MLP is predicted to be too inaccurate for the current structure. All DFT calculated conformations then serve as reference structures for an on-thefly improvement of the MLP. With an accurate potential 
+at hand, we first use it to investigate the influence of the 
+lateral supercell size on the dynamic stacking behavior. 
+This is done to avoid computational artifacts, which turn 
+out to be significant when too small supercells are chosen. 
+Second, we test the stability of local minimum configurations during MD runs at room temperature and then analyze to what extent the situation changes depending on the 
+number of stacked layers considered in the simulations. 
+Finally, we perform MD runs as a function of temperature 
+to quantify the anisotropic thermal expansion of COF-1. 
+Together, these results provide significant insights into the 
+dynamics of LCOFs at finite temperatures.
+
+Results and discussion
+
+Training the force field
+
+To perform fast, yet accurate MD runs on large systems, it is 
+necessary to train a force field on DFT data. This force field 
+needs to fulfill two important criteria: it needs to be stable 
+(no unphysical bond-breaking during MD runs), and it needs 
+to yield physically accurate results. A first criterion for the 
+latter is that it needs to be able to reasonably reproduce the 
+DFT-derived potential energy surface, even though the latter 
+is only a representation of the static, effectively 0 K case. 
+To better illustrate the situation, prior to describing the force 
+field parametrization, the following paragraph shall briefly 
+summarize the common approaches to describe the stacking 
+in LCOFs.
+
+In the past, especially in most experimental studies 
+of LCOFs, highly symmetric packing motifs have been 
+assumed [13-15]. These idealized motifs comprise, for 
+example, eclipsed stacking with the nodes of the COF layers 
+strictly stacked on top of each other, even if this is energetically unfavorable, as it maximizes Pauli repulsion [23-25]. 
+An alternative stacking motif would be a staggered stacking with nodes of specific layers located above the centers of the pores of neighboring layers. Such a structure is, 
+however, typically also unfavorable, as it minimizes the van 
+der Waals contact area of neighboring layers [23]. In fact, 
+several studies confirm that such stacking motifs are not stable [15, 16], at least when they are not enforced by steric 
+effects, triggered, e.g., by non-planar layers [26]. Indeed, it 
+has been shown that consecutive layers are slipped, but that 
+this slip is much smaller than what would be necessary for a 
+staggered stacking [16-18]. The corresponding studies typically rely on DFT simulations employing periodic boundary
+
+403
+The dynamics of stacking in layered covalent organic frameworks﻿
+
+conditions, which, due to the system size, are restricted to 
+relatively small unit cells. For COF-1, they typically contain one or at most two COF layers. As a consequence, with 
+ab initio methods, one can study two types of unit cells: 
+inclined cells, in which the third (out-of-plane) unit cell vector is inclined relative to the normal to the COF plane, such 
+that consecutive layers are shifted always by the same vector. 
+An alternative are so-called serrated cells with a perpendicular third unit cell vector. The cells then contain two layers 
+which can be displaced relative to each other such that an 
+alternatingly slipped stacking motif is realized. Based on 
+these model system calculations, it is then also possible to 
+generate disordered (albeit always static) structures [17, 18].
+
+The slip of consecutive layers discussed in the previous 
+paragraph is the single most important structural parameter determining the structural, electronic, and optical 
+properties of the LCOFs as well as their effective porosity. Thus, we calculated static potential energy surfaces 
+representing the total energy as a function of the interlayer
+
+slip for both the inclined and the serrated configurations. 
+Technically, this was done for both inclined and serrated 
+structures fixing a specific magnitude and angle of the slip 
+and optimizing the interlayer distances as well as atomic 
+positions using FHI aims [18, 27-30]. In total, 55 different 
+slips were considered for each stacking motif. The different slips were chosen as follows: 25 random slip directions and magnitudes were selected as starting conformations. From the results of the optimizations, a PES was 
+obtained employing Gaussian process regression (GPR) 
+[31, 32]. GPR allows not only the interpolation between 
+training points on the basis of Bayesian predictions, but 
+also yields a Bayesian error. This error was exploited, 
+by selecting 25 additional slips at which the error was 
+highest, thus, most efficiently reducing the uncertainty in 
+the energy landscape. Lastly, five additional slips were 
+added at the predicted minimum configurations to allow 
+for accurate energy predictions near the most important 
+structures. The details of these simulations and the drawn
+
+Fig. 1   Chemical structure of a single layer of COF-1. The red rhombus displays the primitive (1 × 1) lateral unit cell and the blue rhombus a 
+2 × 2 supercell (blue). Larger supercells are generated in an analogous fashion (color figure online)
+
+404
+	
+R. Steentjes, E. Zojer
+
+conclusions are described in [18]. In the present context, 
+the relevance of this study is that after recalculating the in 
+total 110 configurations with VASP (see Methods section), 
+the obtained configurations were used (i) as inputs for the 
+first training of the kernel-based force field implemented in 
+VASP that builds on the Gaussian approximation potential 
+(GAP) formalism. Additionally, (ii) the potential energy 
+surface with the total energy as a function of slip direction 
+based on the DFT data was used to benchmark the finally 
+obtained MLP.
+
+As a second step, an active learning run in an NpT-ensemble at zero pressure was performed on a structure that contained five initially planar layers with relative slips between 
+consecutive layers in the starting structure defined by the 
+local minima A, -B, C, -D, and E (see Fig. 2). This was 
+done to sample the energies and forces around several of 
+the predicted minima, while at the same time mimicking the 
+disordered nature of the system. To mitigate Pulay stress, as 
+recommended by the VASP documentation, the active learning took place in three steps, from 200 to 400 K, from 400 to 
+600 K, and from 600 to 800 K [33-35]. The resulting MLP 
+already displayed a reasonable performance in reproducing 
+the DFT-calculated PES (see Supplementary Fig. S2). In 
+this context, it should be mentioned that a perfect match is 
+not to be expected, as, due to the different stacking motifs, 
+the next-nearest neighbor interactions are different in the 
+original DFT calculations and in the DFT calculations during the active learning. Moreover, the MLP is trained on 
+significantly more distorted structures reflecting snapshots 
+of the thermally excited situation. A serious shortcoming 
+of the MLP after the second training step was, however, 
+that it was not stable, i.e., especially for large supercells the 
+systems disintegrated during the MD runs. Therefore, additional training data were produced that more closely mimic 
+the MD runs that were eventually performed. This was done 
+to reduce the need of the MLP to extrapolate to entirely 
+unknown conformations (bearing in mind that MLPs usually 
+excel at inter- rather than at extrapolation tasks).
+
+The third learning step consisted of six parallel active 
+learning runs (all started with the same MLP from step 
+2). Now, as geometries for these active learning runs, unit 
+cells comprising two COF layers in either serrated or in 
+inclined configurations were designed. For the respective 
+starting geometries, the slips were chosen according to one 
+of the determined minima (A, B, and E). This resulted in 
+a total of six starting structures. In the inclined case, the 
+slips were identical between adjacent layers and for serrated 
+structures they occurred in opposite directions. The training runs on these geometries were again split up into the 
+same temperature ranges as in step 2. All generated reference structures were then added to the training set, which 
+eventually contained 2707 configurations (for more details 
+see Methods section). This resulted in a stable MLP, which
+
+also excellently reproduced the DFT calculated potential 
+energy surface.
+
+The latter is shown in Fig. 2, where the PES based on 
+VASP DFT calculations (a, b) as well as on the VASP MLP 
+simulations (c, d) are compared for both inclined (blue, (a, 
+c)) and serrated (red, (b, d)) stacking conformations. Overall, the force field excellently reproduces the qualitative and 
+quantitative structure of the PES, especially considering the 
+comparably small changes in energy encountered here. The 
+energetically favorable slip distances are the same in both 
+approaches and also the slip angles at which minima occur 
+correspond fairly well to the DFT data. Minor differences 
+include a reduced angular distance of the B and B' minima 
+in the MLP calculated inclined structure and additional 
+minima A' and C' for the serrated case. Also, the relative 
+energetics of the minima are sufficiently close in the two 
+approaches. In fact, being able to accurately reproduce the 
+subtle differences between the different minima (tens of 
+meV per unit cell per layer) is highly satisfactory, bearing 
+in mind the large temperature range over which the active 
+learning has been performed. The latter is, however, necessary, as for the following calculations the force field had to 
+be accurate and stable for structural fluctuations also at high 
+temperatures (here up to 600 K). Notably, the energies of 
+the strongly distorted configurations in the high-temperature 
+MD and active learning runs turn out to be up to half an eV 
+per layer per unit cell higher than that of the global minimum 
+structure.
+
+Lateral supercell size convergence
+
+With an accurately working MLP at hand, it is possible 
+to consider thermally induced motions within as well as 
+between the layers of LCOFs. The associated molecular 
+dynamics simulations again need to be performed using 
+periodic boundary conditions and choosing suitable unit 
+cells. These are typically supercells of the primitive unit 
+cell of COF-1. The way lateral supercells are defined is 
+indicated in Fig. 1. Preliminary tests varying the number 
+of LCOF layers, but considering a primitive unit cell in 
+the in-plane direction showed that the results were not 
+fundamentally changed by the number of layers contained 
+in the unit cell. Thus, in the following, we will primarily 
+consider cells containing two layers in analogy to the third 
+set of active learning runs. In this way, each layer has two 
+neighbors for which the two slips can be independent: this 
+is obvious for the slip between the two layers contained 
+within the unit cell. The slip relative to the first layer in the 
+next unit cell is then determined by the length and direction of the third lattice vector (see above). Such a setup is 
+also insofar sensible, as the cutoff radius for the angular 
+descriptor of the MLP is left at the default value of 5 Å 
+[36]. This limits the degree to which the MLP is able to
+
+405
+The dynamics of stacking in layered covalent organic frameworks﻿
+
+account for next-nearest layer interactions. In passing, we 
+note that the cutoff radius for the radial descriptor of the 
+MLP is set to its default value of 8 Å, such that next-nearest neighbor interactions are not completely eliminated.
+
+Thus, we will later also perform selected tests on unit cells 
+containing four independent layers.
+
+Prior to that, it needs to be clarified whether the choice 
+of the lateral supercell size has an (artificial) influence on
+
+Fig. 2   Total electronic energy as a function of the inter-layer slip for 
+inclined structures (blue, (a, c)) and serrated structures (red, (b, d)). 
+The data are interpolated between 55 DFT (a, b) and MLP (c, d) calculated data points using Gaussian process regression [31, 32]. Local
+
+minima are indicated by black and white dots. Energies are given relative to the energy of the global minimum conformation (color figure 
+online)
+
+406
+	
+R. Steentjes, E. Zojer
+
+the dynamic behavior of COF-1. To answer this question, 
+we constructed lateral supercells of sizes 1 × 1 to 6 × 6. In 
+the out-of-plane direction, the simulation was started from 
+a cell in a two-layer, global minimum serrated conformation (minimum B in Fig. 2b). The slip between the centers 
+of equivalent boroxine rings in two consecutive layers was 
+then tracked during a 1 ns MD run at 300 K and zero pressure. With a 1 fs time interval between steps, this resulted 
+in a total of 1 million time steps. Every 100th geometry 
+was recorded. The corresponding trajectories of the slips 
+are superimposed on the MLP calculated PES in Fig. 3. The 
+color of the datapoints is purple or green for the two slips 
+in the system and continuously changes from dark (initial 
+geometry) to light (final geometry). The impression of similar shadings in certain regions arise from the fact that the 
+structure remains around a configuration for a while and then 
+moves on to another conformation, where previous datapoints potentially get covered. Thus, to more quantitatively 
+follow the structural evolution, Fig. 4 shows histograms of 
+the slip distance r, and the slip angle φ of all recorded 10000 
+configurations per system.
+
+From these figures, it is immediately clear that systems 
+with smaller lateral (super)cells behave dramatically different from systems with larger cells. Especially for the primitive lateral unit cell (the 1 × 1 cell containing only 42 atoms 
+per layer), interlayer slips within 1 ns vary over a wide range 
+such that essentially all local minima at least for slip distances up to ~ 5 Å are visited. This is manifested in a very 
+broad slip distance histogram (Fig. 4), where one can see 
+the minima at r = 3.7 Å (minimum B), as well as the minima 
+somewhat above r = 1.7 Å being occupied. Also slips in basically every direction occur. This suggests that consecutive 
+layers are extremely mobile relative to each other and that 
+even over a time as short as 1 ns the layers can easily move 
+between adjacent minima. However, a comparison to the 
+results for the larger supercells clearly shows that such an 
+assessment arises from a computational artifact: already for 
+the lateral 2 × 2 supercell the relative motion of the layers in 
+the MD simulations is sharply reduced. This trend continues 
+for even larger cells and with the 4 × 4 cell, the FWHM of 
+the distance and angle histograms is essentially converged. 
+We attribute the artificially increased mobility of adjacent 
+layers relative to each other for the lateral 1 × 1 cell to the 
+fact that here neighboring repeat units (consisting of only 
+two nodes and three linkers) have to move strictly in phase, 
+i.e., when the pair of nodes contained in the crystallographic 
+basis perform a specific motion, all other pairs of nodes have 
+to follow suit and cannot, by chance, move in a different 
+direction. The latter can, however, happen in larger supercells. This leads to strains within the layers, which due to 
+the covalent bonds are energetically particularly costly. As a 
+consequence, pronounced lateral motions of the constituents 
+of the COF layers are suppressed, which makes particularly
+
+large slips very unlikely. The effect saturates for intermediate 
+supercell sizes, as for increasing distances between building blocks the said strain can be distributed over a large 
+number of bonds, such that the associated energy costs are 
+diminished. As a consequence, the relative displacements of 
+atoms more than four unit cells away do not have a noticeable impact on the motion of individual atoms.
+
+An interesting observation is that when the simulation 
+is started with a slip that would be the global minimum of 
+the static PES at 13° (minimum B), the system very quickly 
+moves to a nearby conformation with an azimuthal slip 
+of ± 30° and then remains there (c.f., 3 × 3, 4 × 4, 5 × 5, and 
+6 × 6 cells). The exact origin of this behavior is not yet fully 
+understood, but we attribute it to two aspects: first, the MLP 
+displays a local minimum at 30° (A', albeit at a radial distance of 3.1 Å), which would be smaller than the position 
+of the center of the distance histogram (at 3.6 Å). Secondly, 
+one should not forget that in MD at 300 K one is dealing 
+with a modified unit cell size (due to thermal expansion), 
+which in particular causes an expansion of the unit cell in the 
+direction of interlayer stacking (see below). Concomitantly, 
+the actually probed “dynamic” PES includes dynamic displacements of all atoms within the supercell. Thus, it does 
+not necessarily match the “static” PES for an essentially 0 K 
+unit cell displayed in Fig. 2. Moreover, at finite temperatures, 
+also entropic contributions play a role and especially the 
+vibrational entropy can vary between different minima.
+
+Stability of local minimum configurations
+
+The next question to be addressed is: how stable configurations corresponding to local minimum structures can be, at 
+least for short timescales. This cannot be straightforwardly 
+assessed based on the relative energetics of different conformations, as one is not dealing with individual molecules 
+moving along a well-defined PES. Instead, the material 
+comprises quasi-infinitely extended layers, such that it is 
+not a priori clear for how many repeat units the energy differences would need to be calculated and then would need 
+to be inserted, for example, into a Boltzmann distribution 
+(see discussions in [18, 37]). Thus, we tested the stability 
+of different conformations (at least within the timescales 
+accessible by MD simulations) with various local minimum 
+configurations as starting points. Here, we again focus on 
+serrated starting configurations, with two layers in the crystallographic cell. Thus, again the slips of a layer relative to 
+its top and bottom neighbors can be different, even though 
+there are only two independent slips that determine the layer 
+stacking. In accordance with the previous section, converged 
+4 × 4 lateral supercells were employed. The considered minima contain the serrated minima A, B, and E, as defined in 
+Fig. 2b. Other numerically detected minima are so shallow 
+that they would in practice merely function as saddle points.
+
+407
+The dynamics of stacking in layered covalent organic frameworks﻿
+
+Fig. 3   MD calculated trajectories of stacked COF-1 
+layers displaying the slip 
+of the centers of equivalent 
+boroxine rings of consecutive 
+layers started from two-layer 
+serrated unit cells for different 
+lateral unit-cell sizes. Purple 
+and green dots are used for the 
+two slips present in the system 
+(for details see main text). The 
+shade of the points marking the 
+trajectories varies from dark 
+(initial position) to light (final 
+position). In the background, 
+the red color map shows the 
+(sixfold rotationally degenerate) 
+serrated PES calculated with the 
+MLP. This PES is equivalent to 
+that of Fig. 1d. Panels (a) to (f) 
+display the trajectories for MD 
+runs with lateral supercells of 
+1 × 1 to 6 × 6, respectively (color 
+figure online)
+
+408
+	
+R. Steentjes, E. Zojer
+
+For each starting conformation, five independent runs with 
+different random velocity initializations were performed.
+
+Supplementary Fig. S3-S8 show the trajectories and distance, r, and angle, φ, histograms for all 15 simulations, 
+while Supplementary Table S1 summarizes, for each starting configuration, which final conformation it leads to. Figure 5 focusses on the most representative results. Panel (a) 
+shows the typical trajectory for a start in serrated minimum 
+A, panel (b) that for minimum E, and (c) and (d) show two 
+possible scenarios for a start in minimum B. The trajectory 
+in Fig. 3d from the unit cell convergence test is analogous to 
+that in Fig. 5d, but has been obtained in a different simulation. Thus, it can be considered as a sixth test for minimum 
+B as starting configuration.
+
+Interestingly, only minimum E turns out to be dynamically stable over 500 ps with identical results for all five 
+runs and the system remaining in a serrated stacking with 
+the third unit-cell vector remaining orthogonal to the plane 
+spanned by the two other ones (Fig. 5b, Supplementary 
+Fig. S7, S8). In all simulations started from minimum E, 
+the slips never “leave” the original energy valley and the 
+slip radius keeps its high value around r = 8.7 Å. Although 
+this configuration is energetically clearly less favorable than 
+other minima, the barrier to the global minimum is apparently large enough not to be overcome at room temperature 
+(at least at the very short timescales considered here). This 
+supports earlier statements about the occupation of this socalled staggered stacking mode [16].
+
+Consistent final results are also obtained when starting 
+the simulations in minimum A, although the dynamics of 
+the runs differ and a serrated stacking with simultaneous
+
+slips in A and -A direction does not prevail (Fig. 5a, Supplementary Fig. S3, S4): in all five independent MD runs, the 
+structure ends up in a conformation in which one of the two 
+interlayer slips corresponds to A (or -A), while the other one 
+corresponds to -N (or N). Here, slip N is centered around (r, 
+φ) = (4.6 Å, 30°), which corresponds to a valley, but not to a 
+minimum of the 0 K static PES (both in the DFT and in the 
+MLP simulations). The fact that all simulations when starting from A (and some when starting from B, see below) end 
+with one of the slips in this conformation emphasizes the 
+need for a finite temperature, dynamic modeling of LCOFs.
+
+Another interesting aspect is how the A/-N type stacking 
+in the five considered MD runs is reached (Fig. S4): in two 
+cases the second slip (defined as the one plotted in green) 
+remains at -A, while the first (defined as the one plotted in 
+purple) moves to N; in two cases the first slip remains at A, 
+while the second slip moves to -N; and in the fifth considered case, first an A/-N conformation is explored for a few 
+hundred ps, which via an intermediate B/-B conformation 
+switches to a final -A/N geometry.
+
+Starting in the global minimum B even results in two 
+possible final scenarios with each occurring three times 
+(Fig. 3d, Fig. 5c, d, and Supplementary Fig. S5, S6). In half 
+of the cases, a configuration analogous to that in Fig. 5a is 
+reached (with A/-N or -N/A slips). In the remaining independent runs, two B-equivalent minima are occupied. These 
+are, however, not directly opposing each other (B and -B). 
+This becomes apparent, for example, from Figs. 3d and 5d. 
+As a consequence, the serrated stacking never prevails in 
+any of these conformations. In fact, the third unit cell vector 
+does not remain orthogonal to the COF planes for any of the
+
+Fig. 4   Histograms of the two 
+slips (purple and green) as a 
+function of (a) slip distance r 
+and (b) slip angle φ for several 
+lateral supercell sizes. Slips 
+were sampled every 100 steps 
+in a 1 ns MD run at 300 K with 
+1 fs time steps. The global 
+serrated minimum was used as 
+starting structure. The values in 
+the top-right panel have been 
+multiplied by a factor of five 
+(color figure online)
+
+409
+The dynamics of stacking in layered covalent organic frameworks﻿
+
+low-energy conformations explored when starting from the 
+A and B minima.
+
+Supplementary Fig. S9 shows the time-dependent fluctuations of the total electronic energies of the six structures 
+started from the B serrated conformation. Although the energies are very noisy and fluctuate over several eV, averaging the energy over the last 200 ps reveals that the A/-N 
+configurations are indeed consistently lower in energy than 
+the B/B* configurations. The absolute differences are in the 
+range of a few ten to 150 meV with the exact numbers varying as a consequence of the statistical fluctuations in the MD 
+runs. These differences are comparably small, considering
+
+that they describe the situation for the entire 4 × 4 supercell 
+containing two layers and, thus, 1344 atoms.
+
+The above simulations suggest that (at least for the chosen lateral setup of the unit cells), at room temperature only 
+stacking mode E maintains the serrated conformation it was 
+started from. When choosing other minima as starting conformation, the structure moves into a non-serrated minimum, 
+of which an A/-N type conformation turns out to be most 
+stable.
+
+A crucial question in that context is whether the above 
+findings prevail, when considering unit cells containing 
+more layers. This is studied here for four independent layers
+
+Fig. 5   Typical MD calculated 
+trajectories of stacked COF-1 
+layers displaying the slip of the 
+centers of equivalent boroxine 
+rings of consecutive layers. The 
+simulations have been started 
+from two-layer and four-layer 
+4 × 4 super-cells with different 
+initial slips. The trajectories of 
+the slips are plotted in purple 
+(layer 1-2), green (layer 2-3), 
+blue (layer 3-4), and gray (layer 
+4-1). Panels (a-d) describe 
+two-layer systems. Panels (e) 
+and (f) together describe one 
+four-layer system. The shade of 
+the dots varies from dark (initial 
+position) to light (final position). In the background, the red 
+color map shows the (sixfold 
+rotationally degenerate) serrated 
+MLP PES equivalent to that of 
+Fig. 1d. a Typical scenario for a 
+start in minimum A. b Typical 
+scenario for a start in minimum E. c and d Two possible 
+scenarios for a start in minimum 
+B. e and f Scenario 1 for the 
+four-layer system as described 
+in Table 1 (color figure online)
+
+410
+	
+R. Steentjes, E. Zojer
+
+(instead of two) stacked on top of each other. This corresponds to a situation, in which in the simulations four slips 
+can adopt different lengths and directions. For these significantly larger systems, we tested five starting configurations 
+(see Table 1). In three of these configurations, the first two 
+slips in the starting structures occurred in the directions of 
+symmetry-equivalent B minima and the other two slips in 
+the direction of symmetry-equivalent A minima (runs 1-3). 
+The other two simulations (runs 4 and 5) were started from 
+structures with slips in the A and N directions (see Table 1). 
+Again, MD runs of 0.5 ns were performed. Regarding the 
+observed trajectories, Fig. 5e and f show run 1 as a representative example. The other trajectories are shown in Supplementary Fig. S10. The majority of the simulations end 
+with slips in consecutive layers alternatingly pointing in the 
+A and N directions typically rotated by 60°, 120°, or 180° 
+relative to each other. This is fully consistent with the observations for the two-layer simulations. Like in the two-layer
+
+case, there are also final conformations with slips exclusively in symmetry-equivalent B directions. They appear to 
+be more frequent for the four-layer structures compared to 
+the two-layer cases, but this assessment could also be a consequence of the limited statistics available.
+
+Thermal expansion of COF‑1
+
+As a last step, the machine-learned force field is used to perform MD runs at fixed temperatures between 100 and 600 K, 
+adopting the settings described in the Methods section for 
+two-layer unit cells. During these MD runs, we extracted the 
+lattice parameters a and b, as well as the stacking distance 
+dz, projected onto a unit vector normal to the ab-plane. The 
+results are displayed in Fig. 6.
+
+The calculated thermal expansions in a and b directions are very similar (− 1.1 × ­10-5 and − 1.4 × ­10-5 ­K−1, 
+respectively). As a consequence, both values for the in-plane
+
+Table 1   Initial and final slips 
+as denoted by their minima for 
+five independent runs of fourlayer systems. “1-2” denotes 
+the slip between layers 1 and 2. 
+One star, two stars, or a minus 
+sign denote a rotation of the 
+slip coordinate by 60°, 120°, or 
+180°, respectively
+
+Run
+Initial slips
+Final slips
+
+1-2
+2-3
+3-4
+4-1
+1-2
+2-3
+3-4
+4-1
+
+1
+B
+−B
+A
+−A
+A
+N**
+A
+−N
+2
+B
+−B
+A*
+−A*
+B*
+−B
+B*
+−B**
+3
+B
+−B
+A**
+−A**
+−B**
+−B
+B*
+−B**
+4
+A
+−N
+A
+−N
+A
+−N
+A
+−N
+5
+A
+−N
+A*
+−N*
+A
+−N
+A
+−N*
+
+Fig. 6   MD-calculated lattice parameters, |a|, (panel a) and |b|, (panel 
+b) and the stacking distance, dz, (panel c) as a function of temperature. The black line is a linear fit through the data points. The data
+
+points are averages over 100  ps, with the error bars indicating the 
+standard deviation. The full data are shown in Supplementary Fig. 
+S11 (color figure online)
+
+411
+The dynamics of stacking in layered covalent organic frameworks﻿
+
+thermal expansions fit the data in panels a and b within the 
+estimated error margins. This is consistent with the symmetry of the monolayers and the fact that the symmetry 
+breaking due to interlayer slips is not expected to have 
+a major impact on the thermal expansion in the in-plane 
+directions. Moreover, the corresponding thermal expansion 
+coefficients are negative, which is not an uncommon situation for highly porous materials like COFs and especially 
+MOFs (metal-organic frameworks) [38-40]. It is typically 
+caused by temperature-induced dynamic deformations of 
+the linkers, which shorten the in-plane distances between 
+nodes. In contrast, the stacking distance, dz, increases with 
+temperature with the overall effect being much larger. The 
+corresponding positive thermal expansion coefficient is 
+1.85 × ­10-4 ­K−1, where it should be mentioned that in actual 
+COF-1 samples (minor) deviations cannot be excluded 
+due to the prevalence of disordered stacking [16-18]. The 
+hugely anisotropic thermal expansion is consistent with the 
+anisotropic structural nature of LCOFs. We attribute the pronounced (positive) thermal expansion in stacking direction 
+to the prevalence of van der Waals bonds between the layers. In fact, we have recently also experimentally observed 
+a particularly large thermal expansion in the van der Waals 
+bonding direction for a highly anisotropic MOF [41] and a 
+large thermal expansion for van der Waals bonded materials 
+is, for example, also found in molecular crystals [42].
+
+Conclusion
+
+We generated a system-specific machine-learned potential for the prototypical LCOF COF-1, which quantitatively reproduces the delicate topology of the interlayer 
+slip potential-energy surface. This is insofar amazing, as 
+it occurs despite energy differences between local minima 
+being only on the order of a few 10 meV per unit cell. Using 
+this MLP in finite temperature MD simulations enables us 
+to investigate stacking dynamics and thermal expansion at 
+near-DFT accuracy for system sizes and timescales that are 
+inaccessible to ab initio methods.
+
+Using the above MLP, we show that the lateral supercell size has a decisive impact on the apparent interlayer 
+mobility: primitive (1 × 1) cells enable artificially large interlayer mobilities, whereas 4 × 4 and larger lateral supercells 
+strongly suppress such artifacts and yield much narrower, 
+converged slip distributions.
+
+Based on these results, the stability of local minima predicted by the PES at 0 K is tested. This is done employing 
+MD runs at room temperature. Among serrated conformations, only the staggered configuration remains dynamically 
+trapped (at least at the (sub-)nanosecond timescale). In contrast, when starting in other serrated local or global minima, 
+the structure quickly moves into non-serrated minima. In the
+
+energetically most favorable conformation, we consistently 
+observe a situation in which the slips relative to the two closest layers are different. One slip corresponds to minimum A, 
+a conformation identified as local minimum also in static 
+DFT calculations. In contrast, the second slip always ends up 
+in a valley of the PES (termed N) that does not correspond 
+to a minimum in the static simulation. The deviations compared to the purely static analysis based on the shape of the 
+PES could be related to entropy contributions, to variations 
+in the next-nearest layer interactions in the considered model 
+structures, and to the neglect of thermal expansion in the 
+static picture. This highlights the need for finite temperature, 
+dynamic calculations when assessing (structural) properties 
+of LCOFs. Notably, the above assessment is primarily based 
+on the analysis of 16 trajectories for 4 × 4 supercells containing two LCOF layers. Consistent results are, however, also 
+obtained for supercells comprising four layers.
+
+Finally, the strongly anisotropic thermal expansion of 
+COF-1 is quantified, revealing modest negative in-plane 
+thermal expansion coefficients and a pronounced positive 
+thermal expansion along the stacking direction. The latter 
+is consistent with weak, van der Waals-dominated interlayer 
+bonding.
+
+The presented results establish MLPs obtained via an 
+adapted active learning strategy as a highly useful tool for 
+investigating the stacking dynamics of layered framework 
+materials, for identifying stable stacking motifs, and for predicting their thermal expansion coefficients.
+
+Methods
+
+DFT settings
+
+For all DFT calculations, the Vienna Ab initio Simulation Package (VASP) version 6.4.3 was used [43-45]. We 
+employed the Perdew-Burke-Ernzerhof (PBE) functional 
+(as implemented in VASP's potpaw.52 dataset) [46-48], 
+in combination with the D3 dispersion correction with 
+Becke-Johnson damping [49, 50]. The plane-wave energy 
+cutoff and k-point grid size are the result of convergence 
+tests (Supplementary Fig. S12), such that the total electronic energy is converged to below 0.5 meV per atom, and 
+the maximum force error on atoms to below 2 meV/Å. An 
+energy cutoff of 800 eV and a k-point grid of 2 × 2 × 2 points 
+were used unless stated otherwise. For the self-consistency 
+cycles, the energy convergence threshold was set to ­10-7 eV.
+
+(Active) learning procedure
+
+The force field was obtained from training in three consecutive steps. Step 1 is training on single point calculations. In a previous study, we performed constrained DFT
+
+412
+	
+R. Steentjes, E. Zojer
+
+geometry optimizations on the same system with FHI aims 
+[18, 27-30]. In this work, we recalculated the energies, 
+forces, and strains for the final geometries to use the results 
+in the first stage of the MLP parametrization and to generate 
+a reference PES [20-22]. This yielded initial (step 1) MLPs 
+based on 110 reference configurations.
+
+Step 2 was an active learning run in an NpT-ensemble at 
+zero pressure. It was performed on a structure with a 1 × 1 
+lateral unit cell that contained five planar layers with starting 
+slips of A, -B, C, -D, and E, as defined in Fig. 2b. This was 
+done to sample the energies and forces around the predicted 
+minima, while doing justice to the disordered nature of the 
+system. As mentioned above, active learning took place in 
+three steps, from 200 to 400 K, from 400 to 600 K, and from 
+600 to 800 K. Each step consisted of 2000 time steps of 1 fs, 
+corresponding to heating at a heating rate of 0.1 K per femtosecond. Temperatures were controlled using a Langevin 
+thermostat [51-53]. After step 2, there were 630 reference 
+configurations. The resulting force field was, however, not 
+stable during test MD runs, which is why we added more 
+training data in a last step.
+
+This third step consisted of six parallel active learning 
+runs to preferentially sample slips that would occur in the 
+actual MD runs. The setup of the geometries is described 
+in the main paper. The three steps yielded in total 2707 
+reference configurations. These training data were combined following the recommended VASP workflow: with 
+ML_MODE = select, a force field was trained, which was 
+refitted using ‘refit'. This is done to speed up the calculation 
+at the cost of losing the ability to perform Bayesian error 
+estimations. At intermediate training steps, this was done 
+also, but only to obtain a fast MLP for the calculations used 
+to validate the PES and to test the stability.
+
+Molecular dynamics
+
+The supercell convergence was based on a serrated primitive unit cell (containing two planar layers) with a layer slip 
+corresponding to the serrated global energy minimum (slip 
+B). From this unit cell, lateral supercells (1 × 1, 2 × 2, 3 × 3, 
+4 × 4, 5 × 5, 6 × 6) were created. They served as starting 
+structures in a 1 ns MD run performed in an NpT-ensemble 
+at zero pressure and 300 K and using the MLP obtained 
+with the procedure described above. In all performed MD 
+runs (including active learning MD), the unit cell parameters were unconstrained, and unit cell volume and shape 
+were changing in the course of the simulations. In the course 
+of the MD run, the slip was sampled as the distance vector between the average coordinates of atoms in equivalent 
+boroxine rings, projected onto the ab-plane. The slip distance is then defined as the length of that projected slip vector and the slip angle corresponds to the angle between the 
+projected slip vector and unit cell vector a.
+
+For testing the stability of different minima, MD runs of 
+0.5 ns were performed in the NpT-ensemble at zero pressure 
+and 300 K. 4 × 4 lateral supercells were used. Serrated geometries were constructed with two layers in the unit cell, with 
+opposing slips S and -S. For some four-layer systems, different minima were present within the initial configuration. For 
+details on those, we refer to Table 1. The above timescales 
+might appear short compared to the timescales on which certain transitions between (local) minimum structures occur. 
+Still, we are confident that the performed simulations appropriately screen the potential energy surface identifying the 
+actual minimum structures. The reasons for that are: (i) for 
+the static case, the local minimum conformations are well 
+known from our previous study [18]. As a consequence, the 
+multitude of simulations described here have been started 
+from the various local minima of the PES identified in these 
+simulations. Apart from the cases in which the E conformation defined the starting structure, the vast majority of 
+the simulations (often after visiting other local minima) 
+converged into equivalent (sets of) minimum structures. (ii) 
+Considering that a multitude of different simulations yielded 
+essentially equivalent results, it is highly plausible that, for 
+example, the observed A/-N conformation for the two-layer 
+system corresponds to a minimum structure. (iii) Especially 
+when using the 1 × 1 cell and the 2 × 2 lateral supercell, large 
+sections of the plausible configuration space are screened 
+(see top-right panels of Fig. 4). Still, this does not result 
+in any minimum structures representing viable alternatives 
+to those discussed in the manuscript.
+
+For the thermal expansion calculations, (converged) 4 × 4 
+supercells were used. They contained two layers and the 
+starting structures corresponded to serrated global energy 
+minima for the static case (i.e., slips corresponding to minimum B). For a number of fixed temperatures, 150 ps MD 
+runs were performed, from which the average lattice vector 
+lengths and the stacking distances were obtained by averaging over the last 100 ps. This allows for a 50 ps thermalization period.
+
+Supplementary Information  The online version contains supplementary material available at https://​doi.​org/​10.​1007/​s00706-​025-​03412-7.
+
+Acknowledgements  The authors thank Oliver Hofmann and Christoph Heil for stimulating discussions. This work was supported by the 
+LEAD Project ‘Porous Materials @ Work for Sustainability' (LP-03) 
+by Graz University of Technology. The computational results have been 
+achieved using the Austrian Scientific Computing (ASC) infrastructure.
+
+Funding  Open access funding provided by Graz University of 
+Technology.
+
+Data availability  DFT and MD computation files, structural geometry 
+files, and prototypical animations of MD trajectories are available via 
+the TU Graz Repository via https://​doi.​org/​10.​3217/​e3627-​8bt54.
+
+413
+The dynamics of stacking in layered covalent organic frameworks﻿
+
+Declarations
+
+Conflict of interest  The authors have no relevant financial or non-financial interests to disclose.
+
+Open Access  This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long 
+as you give appropriate credit to the original author(s) and the source, 
+provide a link to the Creative Commons licence, and indicate if changes 
+were made. The images or other third party material in this article are 
+included in the article's Creative Commons licence, unless indicated 
+otherwise in a credit line to the material. If material is not included in 
+the article's Creative Commons licence and your intended use is not 
+permitted by statutory regulation or exceeds the permitted use, you will 
+need to obtain permission directly from the copyright holder. To view a 
+copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+
+References
+
+1.	 Waller PJ, Gándara F, Yaghi OM (2015) Acc Chem Res 48:3053.
+
+https://​doi.​org/​10.​1021/​acs.​accou​nts.​5b003​69
+	 2.	 Wu M-X, Yang Y-W (2017) Chin Chem Lett 28:1135. https://​doi.​
+
+org/​10.​1016/j.​cclet.​2017.​03.​026
+	 3.	 Zhu L, Zhang Y-B (2017) Molecules 22:1149. https://​doi.​org/​10.​
+
+3390/​molec​ules2​20711​49
+	 4.	 Sharma A, Malani A, Medhekar NV, Babarao R (2017) CrystEng-
+
+Comm 19:6950. https://​doi.​org/​10.​1039/​C7CE0​1647F
+	 5.	 Lohse MS, Bein T (2018) Adv Funct Materials 28:1705553. https://​
+
+doi.​org/​10.​1002/​adfm.​20170​5553
+	 6.	 Huang N, Chen X, Krishna R, Jiang D (2015) Angew Chem Int Ed
+
+54:2986. https://​doi.​org/​10.​1002/​anie.​20141​1262
+	 7.	 Tylianakis E, Klontzas E, Froudakis GE (2011) Nanoscale 3:856.
+
+https://​doi.​org/​10.​1039/​c0nr0​0505c
+	 8.	 Liu J, Wang N, Ma L (2020) Chem Asian J 15:338. https://​doi.​org/​
+
+10.​1002/​asia.​20190​1527
+	 9.	 Romero-Muñiz I, Mavrandonakis A, Albacete P, Vega A, Briois V,
+
+Zamora F, Platero-Prats AE (2020) Angew Chem Int Ed 59:13013. 
+https://​doi.​org/​10.​1002/​anie.​20200​4197
+	10.	 Liu Q, Li Q, Li Y, Su T, Hou B, Zhao Y, Xu Y (2025) Angew Chem
+
+Int Ed 64:e202502536. https://​doi.​org/​10.​1002/​anie.​20250​2536
+	11.	 Bian G, Yin J, Zhu J (2021) Small 17:2006043. https://​doi.​org/​10.​
+
+1002/​smll.​20200​6043
+	12.	 Babu HV, Bai MGM, Rajeswara Rao M (2019) ACS Appl Mater
+
+Interfaces 11:11029. https://​doi.​org/​10.​1021/​acsami.​8b190​87
+	13.	 Côté AP, Benin AI, Ockwig NW, O'Keeffe M, Matzger AJ, Yaghi
+
+OM (2005) Sci 310:1166. https://​doi.​org/​10.​1126/​scien​ce.​11204​11
+	14.	 Spitler EL, Dichtel WR (2010) Nature Chem 2:672. https://​doi.​org/​
+
+10.​1038/​nchem.​695
+	15.	 Lukose B, Kuc A, Heine T (2011) Chem Eur J 17:2388. https://​doi.​
+
+org/​10.​1002/​chem.​20100​1290
+	16.	 Pütz AM, Terban MW, Bette S, Haase F, Dinnebier RE, Lotsch BV
+
+(2020) Chem Sci 11:12647. https://​doi.​org/​10.​1039/​D0SC0​3048A
+	17.	 Zhang Y, Položij M, Heine T (2022) Chem Mater 34:2376. https://​
+
+doi.​org/​10.​1021/​acs.​chemm​ater.​1c043​65
+	18.	 Steentjes R, Zojer E (2025) Int J Mol Sci 26:9222. https://​doi.​org/​
+
+10.​3390/​ijms2​61892​22
+	19.	 Wieser S, Zojer E (2024) npj Comput Mater 10:18. https://​doi.​org/​
+
+10.​1038/​s41524-​024-​01205-w
+	20.	 Jinnouchi R, Lahnsteiner J, Karsai F, Kresse G, Bokdam M (2019)
+
+Phys Rev Lett 122:225701. https://​doi.​org/​10.​1103/​PhysR​evLett.​
+122.​225701
+	21.	 Jinnouchi R, Karsai F, Kresse G (2019) Phys Rev B 100:014105.
+
+https://​doi.​org/​10.​1103/​PhysR​evB.​100.​014105
+
+22.	 Jinnouchi R, Karsai F, Verdi C, Asahi R, Kresse G (2020) J Chem
+
+Phys 152:234102. https://​doi.​org/​10.​1063/5.​00094​91
+	23.	 Winkler C, Kamencek T, Zojer E (2021) Nanoscale 13:9339. https://​
+
+doi.​org/​10.​1039/​D1NR0​1047F
+	24.	 Winkler C, Jeindl A, Mayer F, Hofmann OT, Tonner R, Zojer E
+
+(2019) Chem Mater 31:7054. https://​doi.​org/​10.​1021/​acs.​chemm​
+ater.​9b018​07
+	25.	 Sherrill CD (2013) Acc Chem Res 46:1020. https://​doi.​org/​10.​1021/​
+
+ar300​1124
+	26.	 Haldar S, Wang M, Bhauriyal P, Hazra A, Khan AH, Bon V, Isaacs
+
+MA, De A, Shupletsov L, Boenke T, Grothe J, Heine T, Brunner E, 
+Feng X, Dong R, Schneemann A, Kaskel S (2022) J Am Chem Soc 
+144:9101. https://​doi.​org/​10.​1021/​jacs.​2c023​46
+	27.	 Blum V, Gehrke R, Hanke F, Havu P, Havu V, Ren X, Reuter K,
+
+Scheffler M (2009) Comput Phys Commun 180:2175. https://​doi.​
+org/​10.​1016/j.​cpc.​2009.​06.​022
+	28.	 Knuth F, Carbogno C, Atalla V, Blum V, Scheffler M (2015) Comput
+
+Phys Commun 190:33. https://​doi.​org/​10.​1016/j.​cpc.​2015.​01.​003
+	29.	 Havu V, Blum V, Havu P, Scheffler M (2009) J Comput Phys
+
+228:8367. https://​doi.​org/​10.​1016/j.​jcp.​2009.​08.​008
+	30.	 Yu VW, Corsetti F, García A, Huhn WP, Jacquelin M, Jia W, Lange
+
+B, Lin L, Lu J, Mi W, Seifitokaldani A, Vázquez-Mayagoitia Á, 
+Yang C, Yang H, Blum V (2018) Comput Phys Commun 222:267. 
+https://​doi.​org/​10.​1016/j.​cpc.​2017.​09.​007
+	31.	 Deringer VL, Bartók AP, Bernstein N, Wilkins DM, Ceriotti M,
+
+Csányi G (2021) Chem Rev 121:10073. https://​doi.​org/​10.​1021/​acs.​
+chemr​ev.​1c000​22
+	32.	 Rasmussen CE, Williams CKI (2006) Gaussian processes for
+
+machine learning. MIT Press, Cambridge, Mass
+	33.	 VASP (2025) Best practices for machine-learned force fields. In:
+
+VASP Wiki. https://​www.​vasp.​at/​wiki/​index.​php/​Best_​pract​ices_​
+for_​machi​ne-​learn​ed_​force_​fields. Accessed 13 Nov 2025
+	34.	 Francis GP, Payne MC (1990) J Phys-Condens Matter 2:4395.
+
+https://​doi.​org/​10.​1088/​0953-​8984/2/​19/​007
+	35.	 Dacosta PG, Nielsen OH, Kunc K (1986) J Phys C: Solid State Phys
+
+19:3163. https://​doi.​org/​10.​1088/​0022-​3719/​19/​17/​012
+	36.	 VASP (2023) ML_RCUT2. In: VASP Wiki. https://​www.​vasp.​at/​
+
+wiki/​ML_​RCUT2. Accessed 14 Nov 2025
+	37.	 Heenen HH, Reuter K (2025) J Chem Phys 163:114107. https://​doi.​
+
+org/​10.​1063/5.​02857​52
+	38.	 Zhao L, Zhong C (2009) J Phys Chem C 113:16860. https://​doi.​org/​
+
+10.​1021/​jp906​806k
+	39.	 Lock N, Wu Y, Christensen M, Cameron LJ, Peterson VK, Bridge-
+
+man AJ, Kepert CJ, Iversen BB (2010) J Phys Chem C 114:16181. 
+https://​doi.​org/​10.​1021/​jp103​212z
+	40.	 Wu Y, Kobayashi A, Halder GJ, Peterson VK, Chapman KW, Lock
+
+N, Southon PD, Kepert CJ (2008) Angew Chem Int Ed 47:8929. 
+https://​doi.​org/​10.​1002/​anie.​20080​3925
+	41.	 Strasser N, Schrode B, Torvisco A, John S, Kunert B, Bitschnau B,
+
+Lindner FP, Slugovc C, Zojer E, Resel R (2025) J Mater Chem C 
+13:17353. https://​doi.​org/​10.​1039/​D5TC0​1746G
+	42.	 Bond AD (2021) Acta Crystallogr B Struct Sci Cryst Eng Mater
+
+77:357. https://​doi.​org/​10.​1107/​S2052​52062​10033​09
+	43.	 Kresse G, Hafner J (1993) Phys Rev B 47:558. https://​doi.​org/​10.​
+
+1103/​PhysR​evB.​47.​558
+	44.	 Kresse G, Furthmüller J (1996) Comput Mater Sci 6:15. https://​doi.​
+
+org/​10.​1016/​0927-​0256(96)​00008-0
+	45.	 Kresse G, Furthmüller J (1996) Phys Rev B 54:11169. https://​doi.​
+
+org/​10.​1103/​PhysR​evB.​54.​11169
+	46.	 Perdew JP, Burke K, Ernzerhof M (1996) Phys Rev Lett 77:3865.
+
+https://​doi.​org/​10.​1103/​physr​evlett.​77.​3865
+	47.	 Kresse G, Joubert D (1999) Phys Rev B 59:1758. https://​doi.​org/​10.​
+
+1103/​PhysR​evB.​59.​1758
+	48.	 Kresse G, Hafner J (1994) J Phys-Condens Matter 6:8245. https://​
+
+doi.​org/​10.​1088/​0953-​8984/6/​40/​015
+
+414
+	
+R. Steentjes, E. Zojer
+
+Authors and Affiliations
+
+Robbin Steentjes1   · Egbert Zojer1
+
+*	 Egbert Zojer 
+	
+egbert.zojer@tugraz.at
+
+1	
+Institute of Solid State Physics, NAWI Graz, Graz University 
+of Technology, Petersgasse 16, 8010 Graz, Austria
+
+49.	 Grimme S, Antony J, Ehrlich S, Krieg H (2010) J Chem Phys
+
+132:154104. https://​doi.​org/​10.​1063/1.​33823​44
+	50.	 Grimme S, Ehrlich S, Goerigk L (2011) J Comput Chem 32:1456.
+
+https://​doi.​org/​10.​1002/​jcc.​21759
+	51.	 Allen MP, Tildesley DJ (2017) Computer simulation of liquids, 2nd
+
+edn. Oxford University Press, Oxford, United Kingdom
+	52.	 Hoover WG, Ladd AJC, Moran B (1982) Phys Rev Lett 48:1818.
+
+https://​doi.​org/​10.​1103/​PhysR​evLett.​48.​1818
+
+53.	 Evans DJ (1983) J Chem Phys 78:3297. https://​doi.​org/​10.​1063/1.​
+
+445195
+
+Publisher's Note  Springer Nature remains neutral with regard to 
+jurisdictional claims in published maps and institutional affiliations.

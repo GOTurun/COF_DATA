@@ -1,0 +1,1717 @@
+Machine Learning-Assisted High-Throughput Screening of Covalent
+Organic Frameworks for Propane/Propylene Adsorption-Separation
+
+Huan Li, Junjie Leng, Cailong Zhou, Hao Wu, Lichun Dong,* and Zemin Feng*
+
+Cite This: Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: A high-throughput computational screening (HTCS) approach for identifying
+covalent organic frameworks (COFs) for C3H8/C3H6 adsorption-separation was developed by
+combining machine learning (ML) and grand canonical Monte Carlo (GCMC) simulation.
+COFs from two experimental data sets were first evaluated using GCMC simulation to measure
+the performance metrics of C3H8 adsorption capacity and C3H8/C3H6 selectivity and to extract
+28 geometric and chemical feature descriptors. The obtained values for the feature descriptors
+and performance metrics were used to train various ML models. The best-performing
+interpretable ML model was determined by using the AutoML method. This selected ML model
+was used to screen potential COF candidates from a hypothetical data set. The most promising
+COFs were then validated and analyzed using GCMC simulation, revealing that gravimetric
+surface area and void fraction (ϕ) are the two primary factors affecting the C3H8/C3H6
+adsorption-separation performance of COFs, and that the extra trees regressor model exhibits
+the highest accuracy in predicting COF performance. By using the developed HTCS approach,
+20 top-performing COFs with strong adsorption-separation efficiency and regenerability were identified, and most of them are 3D
+COFs with qdl, clh, and qzl topologies. Finally, 4 of the top-performing COFs were experimentally synthesized, with the best
+achieving a C3H8 uptake of 60.5 mL g−1 and a separation factor of 3.67. This study demonstrates that the ML-assisted HTCS
+approach can enable the efficient identification of high-performance COFs for C3H8/C3H6 separation and establish a generalizable
+framework for high-throughput screening of functional materials.
+
+1. INTRODUCTION
+
+Propylene (C3H6) is a key monomer material for manufacturing polypropylene and ethylene propylene rubber, as well as a
+raw chemical material for synthesizing chemicals such as
+acrylonitrile, propylene oxide, and acetone.1,2 The primary
+industrial route for producing C3H6 is the catalytic
+dehydrogenation of C3H8, resulting in a C3H8/C3H6 mixture
+containing 3−10 wt % of unreacted C3H8.3 Currently, the
+separation of C3H8 from C3H6 relies on the energy-intensive
+cryogenic distillation process;4 therefore, an efficient and
+energy-saving method for C3H8/C3H6 separation is urgently
+required. Selective adsorption has increasingly been recognized
+as an economically viable technology for separating gaseous
+mixtures with the advantages of low energy consumption and
+simple operation.5 The well-developed adsorption materials
+include zeolites, activated carbon, metal−organic frameworks
+(MOFs), and covalent organic frameworks (COFs); among
+these, COFs, an emerging class of nanoporous crystalline
+materials comprising lightweight elements (H, B, C, N, O, and
+Si) linked via covalent bonds, have recently received the most
+attention due to their designable structures, large pore volume,
+tunable pore size, and high specific surface area.6,7 In
+comparison with MOFs, COFs are more chemically and
+thermally stable and have lower backbone density and higher
+porosity. Furthermore, the high degree of structure tunability
+
+of COFs makes them particularly promising for the precise and
+efficient separation of specific gas species.8,9
+
+Consequently, the design and synthesis of COFs for gas
+separation applications have been extensively explored in the
+literature.10−14 Jiang et al.12 designed metalated COFs (SCOF-
+Ag) with confined facilitated transport nanochannels, incorporating them into composite membranes (CMs) for selective
+C3H8/C3H6 separation.14 These CMs demonstrated high
+propylene permeability (75.16 barrer) and good C3H6/C3H8
+selectivity (35.45), surpassing most polymer-based membranes. Cheng et al.13 demonstrated that mixed matrix
+membranes incorporating the DpyNhBt COF-Cu can combine
+the advantageous attributes of both COFs and polymers,
+exhibiting excellent performance with a C3H6 permeability of
+44.7 barrer and C3H6/C3H8 selectivity of 28.1. Yan et al.15
+
+screened 298 COFs in the experimental CoRE data set for
+effective membrane-based separation of CO2/CH4 at 10 bar
+and 298 K, indicating that the inclusion of fluorine and
+
+Received:
+June 19, 2025
+Revised:
+August 24, 2025
+Accepted:
+August 25, 2025
+Published: September 2, 2025
+
+Article
+pubs.acs.org/IECR
+
+© 2025 American Chemical Society
+
+18412
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+chlorine groups can significantly enhance the CO2/CH4
+selectivity of the COF-based membrane. Tong et al.16
+
+evaluated 187 CoRE COFs to explore structure−property
+relationships in the adsorption separations of Kr/Ar, Xe/Kr,
+and Rn/Xe noble-gas mixtures using vacuum (VSA) and
+pressure swing adsorption (PSA).
+
+Although approximately 2000 COFs have been experimentally synthesized to date, over 500,000 hypothetical COF
+structures have been computationally predicted,16−20 it is not
+practical to determine the suitable COF materials for gaseous
+separation solely by experiments. Therefore, significant efforts
+have turned to the high-throughput computational screening
+(HTCS) approach by using grand canonical Monte Carlo
+(GCMC) simulations.
+
+GCMC simulation, a statistical technique based on the
+Monte Carlo method, assumes gas molecule movement
+through pore structures according to statistical probabilities.
+This approach enables the efficient evaluation and comparison
+of the adsorption performance of various materials in gas
+adsorption processes, helping the discovery of advanced
+functional materials,21,22 Leveraging GCMC-based HTCS.
+Altundal et al.23 investigated the flue gas separation (CO2/
+N2) performance of 295 COFs for both adsorption and
+membrane applications.23 Similarly, Wang et al.24 performed
+GCMC simulations on 382 COFs, identifying the topperforming material (SiCOF-Li) for separating H2S and CO2
+from dry biogas (H2S/CO2/CH4).24 Despite the clear success
+of this GCMC-based HTCS strategy, the rapidly growing
+number of COFs presents an increasingly daunting computational challenge.
+
+In response to this challenge, machine learning (ML) has
+emerged as a powerful tool to assist in the HTCS of substantial
+volumes of samples and establish the structure and property
+relationships of materials, along with their performance across
+various applications.25,26 Tang and Jiang27 developed an active
+learning approach by integrating parallel acquisition with
+molecular simulation to screen COFs for ultrahigh CH4
+storage among 530,000+ COFs. Cao et al.28 reported the
+prediction and screening of 10 hypothetical COFs with the
+best selectivity for C2H6/C2H4 separation by using the
+Random Forest (RF) algorithm. Wang et al.29 discovered a
+MOF (JNU-90) with high C3H8/C3H6 selectivity through the
+ML-assisted molecular simulation. Furthermore, since the
+selection of ML models and the tuning of the hyperparameters
+is a cumbersome process, the employment of the Automated
+Machine Learning (AutoML) method has been demonstrated
+to be an effective approach to facilitate the process by covering
+the entire procedure from raw data sets to deployable ML
+models,30,31 representing an AI-driven solution designed to
+tackle the burgeoning challenges in ML applications.
+
+This study develops an HTCS approach of potential COFs
+for effective adsorption-separation of C3H8/C3H6 by integrating ML and GCMC simulation. The C3H8/C3H6 adsorptionseparation performance of COFs from three data sets,
+including two experimental ones (CoRE and curated) and a
+hypothetical one (Berkeley), was first simulated by using the
+GCMC approach, and then, various ML models were trained
+via the AutoML approach by using the experimental databases
+with the consideration of 28 geometric and chemical features.
+The selected ML model was then used to screen potential
+COF candidates from the hypothetical data set, and the most
+promising COFs were validated and analyzed via the GCMC
+simulations. The contributions of this study lie in three
+
+aspects: (1) an ML-assisted HTCS framework was developed
+for selecting top-performing COFs for the adsorptionseparation of C3H8/C3H6 by combining ML and GCMC
+simulations; (2) the use of the AutoML approach in the MLassisted HTCS approach significantly facilitates the process for
+selecting the best-performing ML model and tuning model
+hyperparameters; (3) the relationship between the geometric
+and chemical features and separation performance of the COFs
+can be more easily revealed through the selected interpretable
+ML models, which are able to provide efficient guidance for
+the design and synthesis of COFs in the applications of C3H8/
+C3H6 separation.
+
+2. METHODOLOGY
+The ML-assisted HTCS methodology in this study, outlined in
+Figure 1, involves four key stages: (1) data collection and
+
+preprocessing: the COFs data from three data sets (CoRE,
+curated, and Berkeley) were collected and preprocessed. (2)
+Identification of feature descriptors and molecular simulation:
+the COFs were characterized by using the geometric and
+chemical feature descriptors (9 geometric descriptors and 19
+chemical descriptors), and the adsorption-separation performance of the COFs was calculated by using GCMC simulations.
+The above data were respectively used as the input and output
+items for training the ML models. (3) ML training and
+selecting by AutoML: the experimental COF databases of
+curated and CoRE were used to train and validate the ML
+models, and AutoML was employed to compare different ML
+models and tune model hyperparameters, yielding the bestperforming interpretable model. (4) TopCOFs prediction: the
+developed ML models were employed to predict and screen
+the potential COFs candidates in the hypothetical data set of
+Berkeley, and the top-performing COFs (TopCOFs) for the
+adsorption-separation of C3H8/C3H6 were validated and
+analyzed via the GCMC simulations.
+
+2.1. Data Collection and Preprocessing. 2.1.1. Data
+Collection. The data of various COFs were collected from
+three widely referenced databases, including two experimental
+ones of curated and CoRE,16,19,20 along with a hypothetical
+one of Berkeley,17 which all encompass a diverse array of
+
+Figure 1. Methodology for ML-assisted HTCS of COFs for C3H8/
+C3H6 separation.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18413
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+COFs, including both 2D and 3D structures. As shown in
+Table 1, the curated database comprises 871 experimentally
+synthesized COFs (678 2D and 133 3D COFs), while the
+CoRE database contains 1242 COFs (1099 2D and 143 3D
+COFs). In the Berkeley database, there are 69,840 computerassembled COFs (hypoCOFs), including 8641 2D COFs and
+61,199 3D COFs. The curated and CoRE databases were
+merged in this work to facilitate the training process of ML
+models.
+
+2.1.2. Data Preprocessing. To facilitate subsequent GCMC
+simulation and ML training, we performed an initial screening
+of COFs in the experimental databases to exclude lowperforming materials and those with disordered atomic
+arrangements. Previous studies12,13 have demonstrated that
+open metal sites (OMS) in COFs can form π-complexes with
+C3H6 via its CC bond;32 consequently, the presence of
+OMS in COFs can reduce both C3H8 adsorption and C3H8/
+C3H6 selectivity. Moreover, none of the COFs in the
+hypothetical database of Berkeley (HypoCOFs) has OMS;
+therefore, chemical analysis was performed by using a
+detection algorithm to identify and exclude COFs containing
+OMS.33 Furthermore, considering that small pores could pose
+challenges for molecule accessibility of C3H6 and C3H8, whose
+kinetic diameters are 5.1 Å and 5.7 Å,34,35 respectively, only
+COFs with a pore limiting diameter (PLD) > 3.8 Å (the
+kinetic diameter of CH4) were retained. This standard can
+ensure the possible entry of C3H6 and C3H8 molecules into the
+COF framework while also preventing the exclusion of COFs
+that may potentially exhibit strong performance attributes.
+After the preprocessing, a total of 1839 experimental COFs
+(Table 2) were retained and utilized in training the ML
+models.
+
+2.2. Identification of Feature Descriptors and Molecular Simulation. 2.2.1. Identification of Feature Descriptors. As shown in Table 3, 28 feature descriptors of the COFs
+in the experimental data sets were identified for the following
+ML, including 9 geometric and 19 chemical ones. Then, the
+data corresponding to geometric features are calculated by
+using the software package of Zeo++,36 in which a molecular
+probe with a diameter of 3.64 Å (N2) was employed to
+compute the physical features, including volumetric surface
+area (VSA) and gravimetric surface area (GSA), by using 2000
+Monte Carlo samples, while a molecular probe with a diameter
+of 2.64 Å (He) was used to compute the physical features,
+including the probe accessible porosity (ϕ_PO) and pore
+
+volume (Vp), by using 100,000 Monte Carlo samples. The
+atomic species occupancy and the total unsaturation of the
+molecules of each sample were calculated as chemical features
+by programming in Python;37 the adsorption heat (Q) in cases
+of infinite dilution of the mixed system and Henry's
+coefficients (KC
+d3H
+d8 and KC
+d3H
+d6) for C3H8 and C3H6 as chemical
+features were calculated by using RASPA software. In addition,
+Pearson correlation analysis was performed to analyze the
+correlation between each feature.
+
+The adsorption-separation performance of the COFs is
+assessed by using two metrics of Adsorbent Performance Score
+(APS) and the regenerability (R %), defined in Table 4. APS is
+a metric that integrates the adsorption capacity of C3H8
+(ΔNC
+d3H
+d8, mol kg−1) and the selectivity of C3H8/C3H6
+(SC
+d3H
+d8/C
+d3H
+d6),38 serving as the single objective for the following
+ML model training.
+
+2.2.2. GCMC Simulation. GCMC simulation was conducted
+on the retained 1839 COFs to evaluate their adsorptionseparation performance. The composition of the C3H8/C3H6
+mixture is set at 0.15/0.85, corresponding to the crude product
+obtained by the catalytic hydrogenation of C3H8 under typical
+industrial settings. The adsorption simulation was conducted at
+298 K under pressure-swing adsorption (PSA) operating
+conditions, and the adsorption and desorption pressures were
+adjusted at 10 bar and 1 bar. Four types of molecular shifts
+were explored (translation 20%, rotation 20%, reinsertion 20%,
+and identity exchange of gas molecules 40%), and the fugacity
+was calculated by utilizing the Peng−Robinson equation of
+state. Both C3H8 and C3H6 are represented using the TraPPEunited atom force field,39 and the corresponding Lennard−
+Jones (LJ) parameters are shown in Table 5.
+
+The nonmetallic elements in the COFs are described by the
+Dreiding force field, while a few of the metallic elements (Ag,
+Cu, Pd, etc.) are complemented by the UFF force field,40,41 in
+which the Lennard−Jones (LJ) cross-potential parameters are
+determined by using the Lorentz−Berthelot mixing rule (the
+details are given in Table S1). The cutoff value is set to 12.0 Å,
+and the length of each COF structure is expanded to at least 24
+Å along three dimensions with periodic boundary conditions.
+All GCMC simulations were run for 104 cycles (5000 cycles for
+equilibration and the remaining 5000 cycles for ensemble
+average), and all of the above simulations are performed by
+using the RASPA package.42 Notably, the adsorption isotherms
+of pure C3H8 and C3H6 on ZIF-4 and DpyNhBt COFs were
+simulated, and the simulation results are compared with the
+experimental data13,43 in Figures 2 and 3. It can be observed
+that the simulation results agree well with the experimental
+data, indicated by the small mega-absolute error (MAE) and
+root-mean-square error (RMSE) values, validating the GCMC
+simulation.
+
+2.3. Machine Learning Training and Selecting by
+AutoML. In ML, 28 feature descriptors were used as inputs,
+
+Table 1. COF Databases Used in This Study
+
+source
+database
+number of structures
+dimensionality
+counts
+purpose
+
+experimental
+curated
+811
+2D
+678
+to train ML models
+3D
+133
+CoRE
+1242
+2D
+1099
+3D
+143
+hypothetical
+Berkeley
+69,840
+2D
+8641
+to screen
+3D
+61,199
+TopCOFs
+
+Table 2. Results of Data Pre-Processing
+
+database
+
+number of
+
+structures
+disordered
+
+with
+OMS
+PLD < 3.8
+retain
+total
+
+curated
+811
+6
+58
+23
+724
+1839
+CoRE
+1242
+8
+81
+38
+1115
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18414
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+and APS metrics, obtained from GCMC simulation, served as
+outputs to train the ML models. For accelerating the training
+process, the importance of the 28 feature descriptors was
+analyzed, and the most representative 13 feature descriptors
+
+were finally selected by using the LightGBM algorithm
+illustrated in Figure 4, which is based on the gradient boosting
+framework and considers both feature correlation and
+importance.
+
+Furthermore, in the process, the model selection and
+parameter tuning process were implemented via the AutoML
+approach by using the PyCaret package,44 which is an opensource python-based tool for ML with simple codes. The
+algorithm flow of the AutoML approach in PyCaret is shown
+in Figure 5. In PyCaret, various ML libraries and frameworks,
+e.g., scikit-learn, XGBoost, LightGBM, and CatBoost, are
+integrated for facilitating the comprehensive comparisons of
+the different ML models45 to obtain the optimal data
+regression.
+
+The retained 1839 experimental COFs after the preprocessing were randomly divided into a training set (80%) and a test
+set (20%). In the training process, a 10-fold cross-validation
+approach was used to avoid the overfitting of the ML models,
+and the turbo acceleration mode in pycaret was used in the
+model comparison process. The four models with the best
+performance were selected for further hyperparameter
+optimization. The overall accuracy of the model was evaluated
+by the metrics of the coefficient of determination (R2), MAE,
+and RMSE, defined in Table 6. Furthermore, the ML models
+were specifically interpreted by using Shapley's additive
+interpretation (SHAP)46 to analyze the predictions of ML
+models, explaining the contribution of each feature to the
+predictions of the models.
+
+All ML models involved in the comparison can be found in
+Table S2, in which the ensemble learning models show
+advantages in the prediction of C3H8/C3H6 separation for
+
+Table 3. Geometric and Chemical Feature Descriptors
+
+category
+descriptors
+unit
+
+geometric descriptors
+least cavity diameter (LCD)
+Å
+pore limiting diameter (PLD)
+Å
+density (ρ)
+g cm−3
+
+volumetric surface area (VSA)
+m2 cm−3
+
+GSA
+m2 g−1
+
+pore volume (Vp)
+cm3 g−1
+
+void fraction (ϕ)
+probe occupiable pore volume (Vp_PO)
+cm3 g−1
+
+probe occupiable void fraction (ϕ_PO)
+chemical descriptors
+Henry coefficient of propane (KC
+d3H
+d8)
+mol kg−1 Pa−1
+
+Henry coefficient of propylene (KC
+d3H
+d6)
+mol kg−1 Pa−1
+
+heat of adsorption (Q)
+kJ mol−1
+
+hydrogen (H %)
+[number of hydrogen atoms per unit cell]/[total number of atoms]
+carbon (C %)
+[number of carbon atoms per unit cell]/[total number of atoms]
+nitrogen (N %)
+[number of nitrogen atoms per unit cell]/[total number of atoms]
+oxygen (O %)
+[number of oxygen atoms per unit cell]/[total number of atoms]
+fluorine (F %)
+[number of fluorine atoms per unit cell]/[total number of atoms]
+chlorine (Cl %)
+[number of chlorine atoms per unit cell]/[total number of atoms]
+bromine (Br %)
+[number of bromine atoms per unit cell]/[total number of atoms]
+silicon (Si %)
+[number of silicon atoms per unit cell]/[total number of atoms]
+sulfur (S %)
+[number of sulfur atoms per unit cell]/[total number of atoms]
+boron (B %)
+[number of boron atoms per unit cell]/[total number of atoms]
+total degree of unsaturation (TDU)
+[(number of carbon atoms per unit cell × 2) + 2-number of hydrogen atoms per unit cell]/2
+metallic percentage (MP)
+[number of metal atoms per unit cell/number of carbon atoms per unit cell] × 100
+oxygen to metal ratio (OMR)
+[number of oxygen atoms per unit cell]/[number of metal atoms per unit cell]
+electronegative-to-total ratio (ETR)
+[number of electronegative atoms per unit cell]/[number of atoms per unit cell]
+weighted electronegativity per atom (WEPA)
+[number of weighted electronegative atoms per unit cell]/[number of atoms per unit cell]
+nitrogen to oxygen ratio (NOR)
+[number of nitrogen atoms per unit cell]/[number of oxygen atoms per unit cell]
+
+Table 4. Performance Evaluation Metrics of COFsa
+
+performance metrics
+formula
+
+adsorption capacity of C3H8
+=
+N
+N
+N
+C H
+C H
+
+ads
+
+C H
+
+des
+3 8
+3 8
+3 8
+
+adsorption selectivity
+=
+S
+
+N
+N
+
+f
+f
+
+/
+
+/
+C H /C H
+
+C H
+
+ads
+
+C H
+
+ads
+
+C H
+C H
+3 8
+3
+6
+3 8
+3
+6
+
+3 8
+3
+6
+
+regenerability
+=
+×
+R
+
+N
+
+N
+%
+100
+C H
+
+C H
+
+ads
+
+3 8
+
+3 8
+
+APS
+=
+×
+N
+S
+APS
+C H
+C H /C H
+3 8
+3 8
+3
+6
+aNC
+d3H
+d8
+ads : C3H8 uptake at the adsorption condition (mol kg−1); NC
+d3H
+d8
+des :
+C3H8 uptake at the desorption condition (mol kg−1); NC
+d3H
+d6
+ads : C3H6
+uptake at the adsorption condition (mol kg−1); f C
+d3H
+d8: partial fugacity
+of C3H8 in the mixture (Pa); f C
+d3H
+d6: partial fugacity of C3H6 in the
+mixture (Pa). Operating pressure: 10−1 bar for PSA.
+
+Table 5. Lennard-Jones Parameters σ and ε for C3H8 and
+C3H6 Molecules From TraPPE
+
+adsorbate
+parameter
+CH3_sp3
+CH2_sp3
+CH2_sp2
+CH_sp2
+
+propane
+ε
+98.0
+46.0
+σ
+3.75
+3.95
+propylene
+ε
+98.0
+85.0
+47.0
+σ
+3.75
+3.675
+3.73
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18415
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+COFs, especially the Extra Trees Regressor and CatBoost
+Regressor models in this work. The ensemble learning method
+combines the prediction results of multiple weak learners to
+construct a strong learner, effectively improving the generalization ability and prediction performance of the model. The
+schematic diagram of ensemble learning is shown in Figure 6.
+The performance is better than Random Forest (RF), Support
+Vector Machine (SVM), Decision Tree (DT) and other
+common ML models.
+
+2.4. Performance Prediction and Verification. After the
+training of ML models, the C3H8/C3H6 adsorption-separation
+performance of the hypothetical COFs in the Berkeley
+database was predicted using the best-performing models. As
+a result, a total of 1100 COFs with relatively high APS values
+were obtained; then, GCMC simulations were performed to
+validate their performance, and the feature-performance
+relationships of these COFs were analyzed in various aspects.
+
+Figure 2. Comparison between the simulated and experimental adsorption isotherms of C3H8 and C3H6 in ZIF-4 at 293 K.
+
+Figure 3. Comparison between the simulated and experimental adsorption isotherms of C3H6 and C3H8 in DpyNhBt COF at 298 K.
+
+Figure 4. Schematic diagram of the LightGBM algorithm.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18416
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+2.5. Experimental Synthesis and Verification of
+TopCOFs. After the ML-assisted HTCS approach of potential
+COFs, the screened TopCOFs are comprehensively analyzed
+and evaluated, and four COFs are selected for experimental
+synthesis to verify their C3H8/C3H6 adsorption-separation
+performance, which include COF1 (linker99_N_linker19_CH_qdl_relaxed),
+COF8
+(linker92_N_linker96_CH_clh_relaxed),
+COF9
+(linker99_N_linker30_CH_qdl_relaxed), and COF14 (t-COF). The synthesis
+procedures of the COFs are shown in Supporting Information.
+The C3H8/C3H6 adsorption-separation performance of the
+four COFs was evaluated by column breakthrough experiments.
+
+3. RESULTS AND DISCUSSION
+In this section, insightful relationships between the features
+and performance of COFs are examined. The as-obtained best
+ML model is evaluated, its interpretability is analyzed, and the
+
+predicted TopCOFs are verified by both GCMC simulations
+and experiments.
+
+3.1. Feature-Performance Relationships. The correlation heat map between the features in Figure 7, obtained by
+
+the Pearson correlation analysis, demonstrated that significant
+correlations exist between a number of features; e.g., the
+correlation coefficient between LCD and PLD is larger than
+0.9. Then, the importance of all the 28 features was evaluated
+by using the select-from-model-feature-selection approach,45
+
+whose basic principle is the LightGBM algorithm.
+
+The importance-ranking results of the features for the PSA
+operations, in terms of APS, are presented in Figure 8,
+demonstrating that the GSA and pore volume (Vp) in the
+geometric features and the adsorption heat (Q) and Henry
+coefficient (KC
+d3H
+d6 and KC
+d3H
+d8) in the chemical features are
+notably important, while the features, e.g., the molecular
+proportion of silicon (Si %) and bromine (Br %), are less
+important. Then, the accuracy of the best model obtained by
+AutoML was evaluated by retaining different numbers of
+features; the results in Figure 9a demonstrate that when the
+number of the retained features exceeds 13, the model
+
+Figure 5. Algorithm flow of the AutoML approach.
+
+Table 6. Evaluation Criteria of Models
+
+evaluation criterion
+formula
+
+determination coefficient
+=
+=
+
+=
+R
+
+y
+y
+
+y
+y
+1
+(
+)
+
+(
+)
+
+i
+m
+
+i
+i
+
+i
+m
+
+i
+i
+
+2
+1
+2
+
+1
+2
+
+mean absolute error
+=
+|
+|
+
+=
+m
+y
+y
+MAE
+1
+
+i
+
+m
+
+i
+i
+1
+
+root mean square error
+=
+
+=
+m
+y
+y
+RMSE
+1
+(
+)
+
+i
+
+m
+
+i
+i
+1
+
+2
+
+Figure 6. Schematic diagram of the ensemble learning models.
+
+Figure 7. Heat maps of feature correlation.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18417
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+accuracy, indicated by the determination coefficient (R2),
+would not significantly increase with a further increase in the
+number of the retained features; therefore, training of ML
+models can be employed with 13 feature descriptors instead of
+28, which would not affect the accuracy of the training process.
+The 13 features retained for the ML training and their
+importance ranking under the PSA operating conditions are
+illustrated in Figure 9b. It can be seen that the retained feature
+combinations contain both geometric and chemical features;
+among them, the GSA and the void fraction (ϕ) are of the
+highest importance. Compared with the model with 28 feature
+descriptors, the resulting model still performs very well and
+stably on both the validation set and test set when 13 features
+are retained.
+
+3.2. Structure−Property Relationships. The scatter
+plots in Figure 10a depict the relationship between the key
+geometric features and the target value of APS in the training
+set, revealing that the optimal LCD value is around 20 Å, while
+the optimal ϕ is approximately at 0.9. Moreover, COFs with
+
+high APS values typically have high GSA with lower ρ values
+since these COFs can provide more binding sites, accommodating more gas molecules. The scatter plots in Figure 10b
+show the correlation between the key chemical features and
+APS, showing that all of the COFs with high APS values
+exhibit low adsorption heat (Q) and content of N element (N
+%), while their Henry coefficients for both C3H8 and C3H6
+(KC
+d3H
+d8 and KC
+d3H
+d6) are both low. The low adsorption heat of the
+good-performing COFs indicates that physical adsorption plays
+an important role in the adsorption process of C3H8 and C3H6,
+while the smaller Henry coefficients confirmed their stronger
+affinity for the target gases. The C3H8/C3H6 selectivity and
+regenerability of the COFs in the experimental data sets,
+obtained by the GCMC simulation, are analyzed in Figure 11.
+Figure 11a reveals that it is rare for COFs to simultaneously
+have good C3H8/C3H6 selectivity and larger APS values; only
+several COFs with an APS greater than 9 exhibit selectivity
+higher than 1.2. On the opposite, Figure 11b shows that most
+of the COFs with high APS values also possess good
+regenerability, and a significant amount of COFs with APS
+values higher than 9.0 can achieve regenerability above 90%.
+Therefore, in this work, only APS was selected as the screening
+criterion, and supplementary calculations were made to ensure
+that the regenerability of COFs exceeded 90%.
+
+3.3. Comparison of Different Machine Learning
+Models. Among the ML models studied in this study
+(Table S2), the ensemble learning models, especially the
+Extra Trees Regressor and CatBoost Regressor models, show
+obvious advantages. The best-performing models for various
+operating conditions and prediction objectives are detailed in
+Table 7, and the hyperparameters of the models can be seen in
+Tables S3 and S4.
+
+Figure 12 compares the performance of COFs predicted by
+the ML models to that by the GCMC simulations. The results
+in Figure 12a show that, for PSA operations, the APS values
+predicted by using the Extra Trees Regressor model agree well
+with the simulated results. The R2, MAE, and RMSE values for
+the validation and test sets are 0.96, 0.17, and 0.29 and 0.96,
+0.16, and 0.26, respectively, demonstrating the good accuracy
+of the ML model. Figure 12b compares the R % results
+predicted by the ML model with those calculated by GCMC,
+the corresponding MAE and RMSE values for the validation
+
+Figure 8. Importance ranking of the features.
+
+Figure 9. Feature preservation process. (a) Coefficient of determinationthe number of retained features; (b) final combination and feature
+importance.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18418
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Figure 10. Scatterplot of the distribution of 13 features. (a) Geometric features and (b) chemical features.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18419
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+and test sets are 0.90, 5.05, and 9.07 and 0.87, 5.15, and 10.76,
+respectively. An uncertainty analysis on the model test results
+was performed by calculating the 95% confidence intervals and
+prediction intervals. The relatively narrow confidence intervals
+indicate a low overall variance in the test results, suggesting the
+high precision of the prediction results. Similarly, the narrow
+prediction intervals reflect the low uncertainty in the
+prediction.47
+
+Figure 10 shows that the LCD and ϕ values of the highperformance experimental COFs are usually near 20 Å and ϕ is
+greater than 0.88. Accordingly, the 69,840 hypoCOFs in the
+Berkeley database are divided into four subsets, as shown in
+Table 8; among them, the main subset (Class 1) includes
+14,953 hypoCOFs with 15 Å < LCD <25 Å and ϕ > 0.88.
+Then, 1100 COFs, including 500 from Class 1 and 200 from
+each of the other 3 classes, are screened for GCMC molecular
+simulation to verify the predicted results by using the ML
+
+Figure 11. Distributions of the C3H8/C3H6 selectivity (a) and regenerability (b) versus adsorption capacity of the COFs in the experimental data
+sets.
+
+Table 7. Best-Performing Models for Different Tasks
+
+validation
+test
+
+condition
+target
+model
+R2
+MAE
+RMSE
+R2
+MAE
+RMSE
+
+PSA
+APS
+Extra Trees Regressor
+0.9628
+0.1702
+0.2886
+0.9585
+0.1601
+0.2627
+R %
+CatBoost Regressor
+0.8998
+5.0478
+9.0738
+0.8684
+5.1543
+10.7647
+
+Figure 12. Comparison of the performance of the test set predicted by the ML models with that simulated by GCMC. (a) APS values for PSA; (b)
+regenerability values for PSA. The red region refers to the confidence intervals, while the pink region refers to the prediction intervals.
+
+Table 8. Subsets of the HypoCOF Database
+
+database
+class
+characteristic
+counts
+counts for verification
+
+Berkeley
+Class 1
+15 Å < LCD < 25 Å & ϕ > 0.88
+14,953
+500
+Class 2
+LCD < 15 Å
+13,939
+200
+Class 3
+LCD > 25 Å
+28,941
+200
+Class 4
+15 Å < LCD < 25 Å & ϕ < 0.88
+12,007
+200
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18420
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+model. The confidence interval of the prediction results in
+Figure 13 is relatively narrow, while the prediction interval is
+
+relatively wide. These results indicate that the overall
+prediction of the ML model is relatively accurate, but the
+prediction uncertainty for a single COF is relatively high due to
+the diversity of COFs in composition, topology, and structure.
+Moreover, Figure 13 also verified that Class 1 contributes more
+promising COFs that can be used to separate C3H8/C3H6
+mixtures under PSA operating conditions.
+
+The interpretability of the ML models is analyzed by
+employing the SHAP analysis approach, and the obtained
+beeswarm plots for the Extra Trees Regressor (predicting APS
+under PSA conditions) are illustrated in Figure 14, which can
+provide insight into not only the relative importance of each
+feature but also their actual effect on the prediction results of
+the ML models. The results indicate that ρ, GSA, and ϕ are
+relatively important features because the lateral distribution of
+
+their SHAP values is relatively dispersed, indicating that these
+features have a more significant effect on the ML model's
+prediction results. On the contrary, the C %, H %, N %, and
+TDU are relatively trivial features since the distribution of their
+SHAP values is concentrated around 0. Taking ρ as an
+example, the SHAP values for the COFs with small density are
+usually positive and vice versa, indicating that a smaller density
+would have a positive impact on the predicted APS value.
+
+By the SHAP analysis approach, one can obtain the SHAP
+force plot of each COF, highlighting the contribution of each
+feature to deviate from the predicted APS value by the ML
+model over the training data set. Specifically, a positive SHAP
+contribution value indicates that the corresponding feature
+increases the predicted APS value of the COF relative to the
+average, while a negative SHAP value indicates it decreases the
+predicted APS value relative to the average.46 Figure 15
+
+illustrates the SHAP force plot of the TFB_Me4BD-eclipsed
+COF, showing that the predicted APS of the COF is 1.72, and
+the features with positive contribution include LCD, Q, VSA,
+ρ, KC
+d3H
+d6, KC
+d3H
+d8, and TDU, while the negative features are GSA,
+ϕ_PO, ϕ, N %, C %, and H %. The most significant positive
+feature is LCD, while the most significant negative feature is
+GSA.
+
+3.4. Top Performing COFs. 3.4.1. Results of the
+Screening Strategy. By using the ML-assisted HTSC
+approach, 20 TopCOFs for the C3H8/C3H6 adsorptionseparation are determined and listed in Table 9, two of
+which are from the experimental CoRE database according to
+the GCMC simulation and 18 from the hypothetical Berkeley
+database, which were determined by the ML prediction.
+Moreover, 19 of the 20 TopCOFs have a 3D structure with six
+types of topologies, including clh (6), qzd (6), qdl (3), twt (2),
+dia(1), qtz (1), and a 2D structure with a topological type of
+hcb (1), indicating that COFs with the topology of clh, qzd,
+and qdl are more suitable for the task of C3H8/C3H6
+separation.
+
+The schematic structures of two reprehensive TopCOFs, i.e.,
+COF1 (linker99_N_linker19_CH_qdl_relaxed) from the
+hypothetical database and COF7 (3D-Sp-COF-3) from the
+experimental database, are illustrated in Figure 16. APS values
+
+Figure 13. Comparison of ML predicted and GCMC simulated APS
+values. The red region refers to the confidence intervals, while the
+pink region refers to the prediction intervals.
+
+Figure 14. SHAP beeswarm plots of Model_1, providing the relative
+importance of the features and their actual relationship to the
+predicted results.
+
+Figure 15. SHAP force plot of TFB_Me4BD-eclipsed, the features in
+red have a positive impact on APS, while the features in blue have a
+negative impact on APS.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18421
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+of the two COFs are 11.55 and 11.28, and R % values are 96.63
+and 96.88, respectively, indicating their good C3H8/C3H6
+adsorption-separation and regeneration performance.
+
+3.4.2. Experimental Synthesis and Verification. Four
+COFs from the 20 TopCOFs in Table 9 determined by the
+ML-assisted HTCS approach, including COF1 (linker99_N_linker19_CH_qdl_relaxed), COF8 (linker92_N_linker96_CH_
+clh_relaxed),
+COF9
+(linker99_N_linker30_CH_qdl_relaxed), and COF14 (t-COF) are experimentally synthesized and characterized to verify their
+performance. All four COFs are imine-linked COFs, chosen
+for their facile experimental synthesis, ensuring the feasibility of
+this study. The synthesis and characterization of COF14 from
+
+the experimental data set and COF8 from the hypothetical
+data set are demonstrated in Figures 17 and 18. The synthesis
+and characterization of the other 2 COFs can be found in
+Figures S1−S8 of the Supporting Information.
+
+According to Figure 17a, it can be seen that the PXRD
+pattern of t-COF is consistent with the standard PXRD pattern
+and also has a high degree of overlap with the PXRD pattern of
+t-COF reported by Luo et al.,48 demonstrating the successful
+synthesis of t-COF with good crystallinity and structural
+integrity. According to the N2 isothermal adsorption curves in
+Figure 17b, the specific surface area of t-COF is determined to
+be about 1808.95 m2 g−1. The total pore volume (P/P0 =
+0.990, pore diameter <195.6 nm) is 0.91 cm3 g−1, and the
+
+Table 9. TopCOFs Obtained by the ML Assisted HTSC Approach
+
+no.
+TopCOFs
+topology
+database
+APS by GCMC
+R % by GCMC
+
+1
+linker99_N_linker19_CH_qdl_relaxed
+3D-qdl
+Berkeley
+11.55
+96.63
+2
+linker94_C_linker94_C_twt_relaxed
+3D-twt
+Berkeley
+11.47
+96.33
+3
+linker95_C_linker92_C_clh_relaxed
+3D-clh
+Berkeley
+11.44
+96.07
+4
+linker95_C_linker91_C_clh_relaxed
+3D-clh
+Berkeley
+11.32
+96.23
+5
+linker99_N_linker19_CH_qzd_relaxed
+3D-qzd
+Berkeley
+11.32
+96.45
+6
+linker92_C_linker95_C_clh_relaxed
+3D-clh
+Berkeley
+11.29
+96.03
+7
+3D-Sp-COF-3
+3D-dia
+CoRE
+11.28
+96.88
+8
+linker92_N_linker96_CH_clh_relaxed
+3D-clh
+Berkeley
+11.25
+96.56
+9
+linker99_N_linker30_CH_qdl_relaxed
+3D-qdl
+Berkeley
+11.23
+96.78
+10
+linker91_C_linker95_C_clh_relaxed
+3D-clh
+Berkeley
+11.19
+96.26
+11
+linker99_N_linker30_CH_qzd_relaxed
+3D-qzd
+Berkeley
+11.15
+96.70
+12
+linker96_C_linker96_C_twt_relaxed
+3D-twt
+Berkeley
+11.13
+96.45
+13
+linker96_CH_linker92_N_clh_relaxed
+3D-clh
+Berkeley
+11.13
+96.59
+14
+t-COF
+2D-hcb
+CoRE
+10.96
+97.04
+15
+linker99_CH2_linker19_NH_qzd_relaxed
+3D-qzd
+Berkeley
+10.90
+96.73
+16
+linker99_N_linker87_CH_qtz_relaxed
+3D-qtz
+Berkeley
+10.87
+96.21
+17
+linker107_N_linker19_CH_qzd_relaxed
+3D-qzd
+Berkeley
+10.84
+96.26
+18
+linker107_N_linker19_CH_qdl_relaxed
+3D-qdl
+Berkeley
+10.80
+96.32
+19
+linker99_N_linker89_CH_qzd_relaxed
+3D-qzd
+Berkeley
+10.80
+95.78
+20
+linker105_N_linker19_CH_qzd_relaxed
+3D-qzd
+Berkeley
+10.80
+96.43
+
+Figure 16. Schematic structure of two reprehensive TopCOFs determined by the ML-assisted HTSC approach. (a) Linker99_N_linker19_CH_qdl_relaxed in the hypothetical COF databases; (b) 3D-Sp-COF-3 in the experimental COF databases; the gray balls represent oxygen
+atoms; the red balls represent nitrogen atoms.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18422
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+average pore diameter (4 V/A by BET) is 3.25 nm. According
+to the analysis of pore distribution, 57% of the pore volume
+
+and 76% of the surface area are provided by micropores (pore
+diameter 0.35 ∼2 nm).
+
+Figure 17. Synthesis and performance of COF14 (t-COF). (a) Synthesis and PXRD pattern; (b) N2 adsorption isotherm curves at 77 K; (c)
+experimental breakthrough curves (0.12 g) for C3H8/C3H6 (15/85) at a flow rate of 4.0 mL min−1, 298 K, and 0.6 MPa.
+
+Figure 18. Synthesis and performance of COF8 (linker92_N_linker96_CH_clh_relaxed). (a) Synthesis and PXRD pattern; (b) N2 adsorption
+isotherm curves at 77 K; (c) experimental breakthrough curves (0.18 g) for C3H8/C3H6 (15/85) at a flow rate of 4.0 mL min−1, 298 K, and 0.6
+MPa.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18423
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Figure 17c shows the experimental breakthrough curves of
+COF14, by which the adsorption capacity for C3H8 and C3H6
+is estimated to be 60.5 mL g−1 and 93.3 mL g−1, respectively,
+and the separation coefficient is 3.67 at 298 K and 0.6 MPa. As
+shown in Table 10, in comparison with the other porous
+
+materials, including JNU-90, PCP-IPA, and Ni (ADC)(TED),
+reported in the literature,29,49−52 COF14 demonstrates better
+performance in the separation of C3H8/C3H6.
+
+COF8, a 3D clh topology from the theoretical data set, also
+exhibits outstanding performance in C3H8/C3H6 separation. Its
+adsorption capacity for C3H8 and C3H6 is estimated to be 75.7
+mL g−1 and 63.5 mL g−1, respectively, with a separation
+coefficient of 1.34 at 298 K and 0.6 MPa. The C3H8 adsorption
+capacity is prominent, and the separation coefficient surpasses
+that of most of the COFs. Furthermore, COF8 possesses a
+high GSA approaching 8000 m2 g−1, and a porosity exceeding
+0.9. These superior structural properties provide valuable
+insights into designing more promising theoretical COFs.
+
+4. CONCLUSION
+An HTCS approach by combining the AutoML technique with
+GCMC simulation is developed for efficiently discovering
+TopCOFs for the adsorption-separation of C3H8/C3H6
+mixtures. The performance of COFs, including APS and R
+%, from two experimental data sets is calculated by using the
+GCMC simulation with the consideration of 28 geometric and
+chemical feature descriptors. The obtained values are used to
+train various ML models with APS as the single objective, and
+the best-performing interpretable ML model was determined
+via the AutoML method. Then, the potential TopCOFs are
+screened from the hypothetical data set by using the
+determined ML model and then validated and analyzed via
+the GCMC simulation. The results demonstrate that GSA and
+ϕ are the two key parameters affecting the C3H8/C3H6
+adsorption-separation performance of COFs, and the Extra
+Trees Regressor model exhibits the highest accuracy in
+predicting the performance of the COFs. Finally, 4 from the
+20 TopCOFs were experimentally synthesized, and the
+adsorption capacity of C3H8 of the best one can reach 60.5
+mL g−1, and the separation coefficient is 3.67.
+
+The HTCS approach developed in this study provides an
+effective method for selecting COFs with promising
+applications in C3H8/C3H6 adsorption-separation ability,
+which is also applicable for high-throughput screening of
+other functional materials. In the approach, the integration of
+AutoML with the conventional high-throughput screening
+approach to obtain interpretable ML models provides a
+convenient approach for selecting the best ML model and
+determining the corresponding parameters by eliminating the
+tedious process of comparisons between various ML models
+and parameter rectification.
+
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.iecr.5c02487.
+
+LJ potential parameters of COF framework atoms; all
+ML models involved in the comparison; parameter
+settings for AutoML; hyperparameter grids for Extra
+Trees Regressor and CatBoost Regressor Models;
+procedure for synthesizing the four TopCOFs; PXRD
+patterns of three COFs; TG-DTG curves of the four
+TopCOFs; BET test of three COFs; experimental
+breakthrough curves of three COFs; procedure for
+column breakthrough experiments; experimental breakthrough results of the four TopCOFs; and the column
+penetration experiment data processing method (PDF)
+■AUTHOR INFORMATION
+Corresponding Authors
+
+Lichun Dong −School of Chemistry and Chemical
+
+Engineering, Chongqing University, Chongqing 400044, PR
+China;
+orcid.org/0000-0002-9876-0133;
+Email: lcdong72@cqu.edu.cn
+Zemin Feng −College of Safety Science and Technology,
+
+Chongqing University of Science and Technology College,
+Chongqing 401331, PR China;
+orcid.org/0000-0003-
+4432-3269; Email: fzm@cqust.edu.cn
+
+Authors
+
+Huan Li −School of Chemistry and Chemical Engineering,
+
+Chongqing University, Chongqing 400044, PR China
+Junjie Leng −School of Chemistry and Chemical Engineering,
+
+Chongqing University, Chongqing 400044, PR China
+Cailong Zhou −School of Chemistry and Chemical
+
+Engineering, Chongqing University, Chongqing 400044, PR
+China;
+orcid.org/0000-0003-1980-7659
+Hao Wu −School of Chemistry and Chemical Engineering,
+
+Chongqing University, Chongqing 400044, PR China
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.iecr.5c02487
+
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+This work was supported by the Innovation and Development
+Joint Fund Project of Chongqing Natural Science Foundation,
+China (Grant No. CSTB2023NSCQ-LZX0070) and the
+Science and Technology Research Program of Chongqing
+Municipal
+Education
+Commission
+(Grant
+Nos.
+KJQN202201545 and KJQN202401502).
+■REFERENCES
+
+(1) Zeng, H.; Xie, M.; Wang, T.; Wei, R. J.; Xie, X. J.; Zhao, Y. F.;
+Lu, W. G.; Li, D. Orthogonal-Array Dynamic Molecular Sieving of
+Propylene/Propane Mixtures. Nature 2021, 595 (7868), 542−548.
+
+(2) Lee, S.; Kim, B.; Cho, H.; Lee, H.; Lee, S. Y.; Cho, E. S.; Kim, J.
+Computational Screening of Trillions of Metal-Organic Frameworks
+for High-Performance Methane Storage. ACS Appl. Mater. Interfaces
+2021, 13 (20), 23647−23654.
+(3) Todd, A. Chemistry of Petrochemical Processes. Chem. Eng. Res.
+Des. 2002, 80 (7), 810.
+
+(4) Eldridge, R. B. Olefin/Paraffin Separation Technology - A
+Review. Ind. Eng. Chem. Res. 1993, 32 (10), 2208−2212.
+
+Table 10. Performance Comparison of COF14 with Other
+High-Performance Porous Materials
+
+COFs
+
+separation
+coefficient
+COFs
+
+separation
+coefficient
+
+COF14
+3.67
+Ni(ADC)(TED)0.5
+1.6
+JNU-90
+2.7
+ZIF-8
+1.4
+PCP-IPA
+2.48
+SCOF
+1.322
+FDMOF-2
+2.18
+DpyNhBt COF
+1.1
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18424
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(5) Yang, L. F.; Qian, S. H.; Wang, X. B.; Cui, X. L.; Chen, B. L.;
+Xing, H. B. Energy-Efficient Separation Alternatives: Metal-Organic
+Frameworks and Membranes for Hydrocarbon Separation. Chem. Soc.
+Rev. 2020, 49 (15), 5359−5406.
+
+(6) Riaz, A.; Liu, L.; Xu, Z.; Liu, Q.; Younas, M.; Li, J.; Luo, C.; Ma,
+X. Nanocomposite Membranes Comprising Covalent Organic
+Framework and Polymer of Intrinsic Microporosity for Efficient
+CO2 Separation. Sep. Purif. Technol. 2024, 343, 127175.
+
+(7) Chang, Q.; Guo, H.; Shang, Z.; Zhang, C.; Zhang, Y.; Dong, G.;
+Shen, B.; Wang, J.; Zhang, Y. PIM-Based Mixed Matrix Membranes
+Containing Covalent Organic Frameworks/Ionic Liquid Composite
+Materials for Effective CO2/N2 Separation. Sep. Purif. Technol. 2024,
+330, 125518.
+(8) Yuan, S. S.; Li, X.; Zhu, J. Y.; Zhang, G.; Van Puyvelde, P.; Van
+der Bruggen, B. Covalent Organic Frameworks for Membrane
+Separation. Chem. Soc. Rev. 2019, 48 (10), 2665−2681.
+
+(9) Zhang, G.; Tsujimoto, M.; Packwood, D.; Duong, N. T.;
+Nishiyama, Y.; Kadota, K.; Kitagawa, S.; Horike, S. Construction of a
+Hierarchical Architecture of Covalent Organic Frameworks via a Post-
+Synthetic Approach. J. Am. Chem. Soc. 2018, 140 (7), 2602−2609.
+
+(10) Ma, H. P.; Ren, H.; Meng, S.; Yan, Z. J.; Zhao, H. Y.; Sun, F. X.;
+Zhu, G. S. A 3D Microporous Covalent Organic Framework with
+Exceedingly high C3H8/CH4 and C2 Hydrocarbon CH4 Selectivity.
+Chem. Commun. 2013, 49 (84), 9773−9775.
+
+(11) Wei, R.; Liu, X.; Lai, Z. MOF or COF Membranes for Olefin/
+Paraffin Separation: Current Status and Future Research Directions.
+Adv. Membr. 2022, 2, 100035.
+
+(12) Jiang, H.; Chen, Y.; Song, S.; Guo, Z.; Zhang, Z.; Zheng, C.;
+He, G.; Wang, H.; Wu, H.; Huang, T.; et al. Confined Facilitated
+Transport within Covalent Organic Frameworks for Propylene/
+Propane Membrane Separation. Chem. Eng. J. 2022, 439, 135657.
+
+(13) Cheng, Z.; Zhang, P.; Wang, Z.; Jiang, H.; Wang, W.; Liu, D.;
+Wang, L.; Zhu, G.; Zou, X. A Bipyridyl Covalent Organic Framework
+with Coordinated Cu(I) for Membrane C3H6/C3H8 Separation. Small
+2023, 19 (30), 2300438.
+(14) Guan, Q.; Zhou, L. L.; Dong, Y. B. Metalated Covalent Organic
+Frameworks: From Synthetic Strategies to Diverse Applications.
+Chem. Soc. Rev. 2022, 51 (15), 6307−6416.
+
+(15) Yan, T. A.; Lan, Y. S.; Tong, M. M.; Zhong, C. L. Screening and
+Design of Covalent Organic Framework Membranes for CO2/CH4
+Separation. ACS Sustain. Chem. Eng. 2019, 7 (1), 1220−1227.
+
+(16) Tong, M. M.; Lan, Y. S.; Yang, Q. Y.; Zhong, C. L. Exploring
+the structure-property relationships of covalent organic frameworks
+for noble gas separations. Chem. Eng. Sci. 2017, 168, 456−464.
+
+(17) Mercado, R.; Fu, R. S.; Yakutovich, A. V.; Talirz, L.; Haranczyk,
+M.; Smit, B. In Silico Design of 2D and 3D Covalent Organic
+Frameworks for Methane Storage Applications. Chem. Mater. 2018,
+30 (15), 5069−5086.
+(18) Lan, Y.; Han, X.; Tong, M.; Huang, H.; Yang, Q.; Liu, D.;
+Zhao, X.; Zhong, C. Materials Genomics Methods for High-
+Throughput Construction of COFs and Targeted Synthesis. Nat.
+Commun. 2018, 9, 5274.
+
+(19) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a
+Consistent and Reproducible Database for Adsorption Evaluation in
+Covalent-Organic Frameworks. ACS Cent. Sci. 2019, 5 (10), 1663−
+1675.
+(20) Ongari, D.; Talirz, L.; Smit, B. Too Many Materials and Too
+Many Applications: An Experimental Problem Waiting for a
+Computational Solution. ACS Cent. Sci. 2020, 6 (11), 1890−1900.
+
+(21) Colón, Y. J.; Snurr, R. Q. High-Throughput Computational
+Screening of Metal-Organic Frameworks. Chem. Soc. Rev. 2014, 43
+(16), 5735−5749.
+
+(22) Nath, K.; Ahmed, A.; Siegel, D. J.; Matzger, A. J. Computational
+Identification and Experimental Demonstration of High-Performance
+Methane Sorbents. Angew. Chem., Int. Ed. 2022, 61 (25),
+No. e202203575.
+
+(23) Altundal, O. F.; Altintas, C.; Keskin, S. Can COFs Replace
+MOFs in Flue Gas Separation? High-Throughput Computational
+
+Screening of COFs for CO2/N2 Separation. J. Mater. Chem. A 2020, 8
+(29), 14609−14623.
+
+(24) Wang, Y.; Wang, G. Y.; Liu, Y.; Zheng, B. S.; Wang, Z. X.; Yang,
+Q. Y. Identifying Promising Covalent-Organic Frameworks for
+Decarburization and Desulfurization from Biogas via Computational
+Screening. ACS Sustain. Chem. Eng. 2021, 9 (26), 8858−8867.
+
+(25) Demir, H.; Daglar, H.; Gulbalkan, H. C.; Aksu, G. O.; Keskin,
+S. Recent Advances in Computational Modeling of MOFs: From
+Molecular Simulations to Machine Learning. Coord. Chem. Rev. 2023,
+484, 215112.
+(26) Altintas, C.; Altundal, O. F.; Keskin, S.; Yildirim, R. Machine
+Learning Meets with Metal Organic Frameworks for Gas Storage and
+Separation. J. Chem. Inf. Model. 2021, 61 (5), 2131−2146.
+
+(27) Tang, H.; Jiang, J. Active Learning Boosted Computational
+Discovery of Covalent-Organic Frameworks for Ultrahigh CH4
+Storage. AIChE J. 2022, 68 (11), No. e17856.
+
+(28) Cao, X. H.; Zhang, Z. Q.; He, Y. J.; Xue, W. J.; Huang, H. L.;
+Zhong, C. L. Machine-Learning-Aided Computational Study of
+Covalent Organic Frameworks for Reversed C2H6/C2H4 Separation.
+Ind. Eng. Chem. Res. 2022, 61 (30), 11116−11123.
+
+(29) Wang, Y.; Jiang, Z. J.; Wang, D. R.; Lu, W. G.; Li, D. Machine
+Learning-Assisted Discovery of Propane-Selective Metal-Organic
+Frameworks. J. Am. Chem. Soc. 2024, 146 (10), 6955−6961.
+
+(30) Bender, J.; Ovtcharova, J. Prototyping Machine-Learning-
+Supported Lead Time Prediction Using AutoML. In Proceedings of the
+2nd International Conference on Industry 4.0 and Smart Manufacturing
+(ISM 2020); Elsevier Science Bv: Amsterdam, 2021, Vol. 180, pp
+649−655.
+(31) Guyon, I.; Bennett, K.; Cawley, G.; Escalante, H. J.; Escalera, S.;
+Ho, T. K.; Macia, N.; Ray, B.; Saeed, M.; Statnikov, A.; et al. Design
+of the 2015 ChaLeam AutoML Challenge. In 2015 International Joint
+Conference on Neural Networks (IJCNN); IEEE: New York, 2015, pp
+1−8.
+(32) Bloch, E. D.; Queen, W. L.; Krishna, R.; Zadrozny, J. M.;
+Brown, C. M.; Long, J. R. Hydrocarbon Separations in a Metal-
+Organic Framework with Open Iron(II) Coordination Sites. Science
+2012, 335 (6076), 1606−1610.
+(33) A Python Program to Analyze Collections of Metal Organic
+Frameworks (MOFs) for Open Metal Sites. 2018. https://github.
+com/emmhald/open_metal_detector (accessed March 30, 2024).
+
+(34) Li, K. H.; Olson, D. H.; Seidel, J.; Emge, T. J.; Gong, H. W.;
+Zeng, H. P.; Li, J. Zeolitic Imidazolate Frameworks for Kinetic
+Separation of Propane and Propene. J. Am. Chem. Soc. 2009, 131 (30),
+10368−10369.
+(35) Min, J. G.; Kemp, K. C.; Kencana, K. S.; Mukti, R. R.; Hong, S.
+B. Dealuminated Cs-ZK-5 Zeolite for Propylene/Propane Separation.
+Chem. Eng. J. 2021, 413, 127422.
+
+(36) Willems, T. F.; Rycroft, C.; Kazi, M.; Meza, J. C.; Haranczyk,
+M. Algorithms and Tools for High-Throughput Geometry-Based
+Analysis of Crystalline Porous Materials. Microporous Mesoporous
+Mater. 2012, 149 (1), 134−141.
+
+(37) Pardakhti, M.; Nanda, P.; Srivastava, R. Impact of Chemical
+Features on Methane Adsorption by Porous Materials at Varying
+Pressures. J. Phys. Chem. C 2020, 124 (8), 4534−4544.
+
+(38) Yeo, B. C.; Kim, D.; Kim, H.; Han, S. S. High-Throughput
+Screening to Investigate the Relationship between the Selectivity and
+Working Capacity of Porous Materials for Propylene/Propane
+Adsorptive Separation. J. Phys. Chem. C 2016, 120 (42), 24224−
+24230.
+(39) Martin, M. G.; Siepmann, J. I. Transferable Potentials for Phase
+Equilibria. 1. United-Atom Description of n-Alkanes. J. Phys. Chem. B
+1998, 102 (14), 2569−2577.
+(40) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a
+generic force field for molecular simulations. J. Phys. Chem. 1990, 94
+(26), 8897−8909.
+
+(41) Rappe, A. K.; Casewit, C. J.; Colwell, K. S.; Goddard, W. A.;
+Skiff, W. M. UFF, A Full Periodic Table Force Field for Molecular
+Mechanics and Molecular Dynamics Simulations. J. Am. Chem. Soc.
+1992, 114 (25), 10024−10035.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18425
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(42) Dubbeldam, D.; Calero, S.; Ellis, D. E.; Snurr, R. Q. RASPA:
+Molecular Simulation Software for Adsorption and Diffusion in
+Flexible Nanoporous Materials. Mol. Simul. 2016, 42 (2), 81−101.
+
+(43) Hartmann, M.; Böhme, U.; Hovestadt, M.; Paula, C. Adsorptive
+Separation of Olefin/Paraffin Mixtures with ZIF-4. Langmuir 2015, 31
+(45), 12382−12389.
+
+(44) Ali, M. PyCaret is an open-source, low-code machine learning
+library in Python that automates machine learning workflows. 2020.
+https://www.pycaret.org (accessed March 30, 2024).
+
+(45) Pedregosa, F.; Varoquaux, G.; Gramfort, A.; Michel, V.;
+Thirion, B.; Grisel, O.; Blondel, M.; Prettenhofer, P.; Weiss, R.;
+Dubourg, V.; et al. Scikit-learn: Machine Learning in Python. J. Mach.
+Learn. Res. 2011, 12, 2825−2830.
+
+(46) Lundberg, S. M.; Lee, S.-I. A Unified Approach to Interpreting
+Model Predictions. In Proceedings of the 31st International Conference
+on Neural Information Processing Systems; Curran Associates Inc.,
+2017, Vol. 30, pp 1−10.
+(47) Newcombe, R. G. Two-sided confidence intervals for the single
+proportion: comparison of seven methods. Stat. Med. 1998, 17 (8),
+857−872.
+(48) Luo, R.; Lv, H.; Liao, Q.; Wang, N.; Yang, J.; Li, Y.; Xi, K.; Wu,
+X.; Ju, H.; Lei, J. Intrareticular Charge Transfer Regulated
+Electrochemiluminescence of Donor-Acceptor Covalent Organic
+Frameworks. Nat. Commun. 2021, 12 (1), 6808.
+
+(49) Zhang, T.; Lv, J.-J.; Dang, Y.; Gao, Z.; Wang, H.; Cao, J.-W.;
+Zhang, G.-H.; Rao, H.; Pan, F.-P.; Chen, K.-J. High-Throughput
+Computational Screening-Driven Porous Material Discovery for
+Benchmark Propylene/Propane Separation. Adv. Funct. Mater. 2024,
+35 (2), 2412457.
+(50) Zhang, P.; Yang, L.; Liu, X.; Wang, J.; Suo, X.; Chen, L.; Cui,
+X.; Xing, H. Ultramicroporous Material Based Parallel and Extended
+Paraffin Nano-Trap for Benchmark Olefin Purification. Nat. Commun.
+2022, 13 (1), 4928.
+(51) Chang, M.; Ren, J.; Wei, Y.; Wang, J.-X.; Yang, Q.; Liu, D.;
+Chen, J.-F. A Robust Metal-Organic Framework with Guest
+Molecules Induced Splint-Like Pore Confinement to Construct
+Propane-Trap for Propylene Purification. Sep. Purif. Technol. 2021,
+279, 119656.
+(52) Böhme, U.; Barth, B.; Paula, C.; Kuhnt, A.; Schwieger, W.;
+Mundstock, A.; Caro, J.; Hartmann, M. ethene/Ethane and Propene/
+Propane Separation via the Olefin and Paraffin Selective Metal-
+Organic Framework Adsorbents CPO-27 and ZIF-8. Langmuir 2013,
+29 (27), 8592−8600.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.5c02487
+Ind. Eng. Chem. Res. 2025, 64, 18412−18426
+18426
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​64/​37/​18412/​41934377/​ie5c02487.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

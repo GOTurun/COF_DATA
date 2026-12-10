@@ -1,0 +1,3476 @@
+Nucleic Acids Research , 2024, 52 , 10276-10296 
+https://doi.org/10.1093/nar/gkae706 
+Advance access publication date: 21 August 2024 
+Gene regulation, Chromatin and Epigenetics
+
+Rapid profiling of transcription fact or-cofact or int er action 
+netw orks rev eals principles of epig enetic regulation
+
+Melissa M. Inge 
+1 , 2 ,† , Rebekah Miller 1 , 2 , 3 ,† , Heather Hook 1 , Da vid Br a y 1 , 3 , J essica L. K eenan 1 , 3 , 
+Rose Zhao 1 , Thomas D. Gilmore 1 and Trevor Siggers 1 , 2 , 3 , *
+
+1 Department of Biology, Boston University, Boston, MA 02215, USA 
+2 Biological Design Center, Boston University, Boston, MA 02215, USA 
+3 Bioinformatics Program, Boston University, Boston, MA 02215, USA
+
+* To whom correspondence should be addressed. Tel: +1 339 224 7124; Fax: +1 617 353 6340; Email: tsiggers@bu.edu 
+† The first two authors should be regarded as Joint First Authors.
+
+Abstract 
+Transcription f actor (TF)-cof actor (COF) interactions define dynamic, cell-specific netw orks that go v ern gene e xpression; ho w e v er, these net- 
+works are understudied due to a lack of methods for high-throughput profiling of DNA-bound TF-COF complexes. Here, we describe the Co factor 
+Rec ruitment (CoRec) method for rapid profiling of cell-specific TF-COF complexes. We define a lysine acetyltransferase (KAT)-TF network in 
+resting and stimulated T cells. We find promiscuous recruitment of KATs for many TFs and that 35% of KAT-TF interactions are condition spe- 
+cific. KAT-TF interactions identify NF- κB as a primary regulator of acutely induced histone 3 lysine 27 acetylation (H3K27ac). Finally, we find 
+that heterotypic clustering of CBP / P300-recruiting TFs is a strong predictor of total promoter H3K27ac. Our data support clustering of TF sites 
+that broadly recruit KATs as a mechanism for widespread co-occurring histone acetylation marks. CoRec can be readily applied to different cell 
+systems and provides a powerful approach to define TF-COF networks impacting chromatin state and gene regulation.
+
+Gr aphical abstr act
+
+. . .
+
+Resting
+Stimulated
+
+Condition-specific 
+TF-COF complexes
+
+Promiscious recruitment
+
+Heterotypic TF clusters predict
+
+acetylation levels
+
+P300/
+
+CBP
+
+CoRec: Rapid profiling of transcription factor
+
+(TF) - cofactor (COF) interactions
+
+TFs
+
+TF-COF interaction network
+
+Condition
+COF
+
+H3K27ac
+
+Introduction
+
+Gene expression is coordinated by transcription factor (TF) 
+binding to cis- regulatory elements (CREs) throughout the 
+genome ( 1 ,2 ). TF function is subsequently carried out by the 
+recruitment of cofactors (COFs) that are not classical DNA- 
+binding TFs ( 2 ) but are recruited to DNA by protein-protein 
+interactions (PPIs) with DNA-bound TFs to modulate tran- 
+scription. COFs perform diverse functions related to gene reg- 
+ulation, including modifying histones, remodeling chromatin 
+and interacting with the transcriptional machinery ( 1 ,3-6 ). 
+TF-COF interactions can be cell type specific ( 7 ,8 ), can change 
+in response to different signals ( 9-13 ) and can be altered in
+
+a range of diseases ( 7 , 14 , 15 ). As such, TF-COF interactions 
+define a dynamic network that governs gene regulation in 
+the cell. Nevertheless, despite their central role in coordinat- 
+ing cellular responses, there is surprisingly limited informa- 
+tion about cell-specific TF-COF networks, due primarily to 
+a lack of methods for high-throughput profiling of TF-COF 
+complexes.
+
+Multiple high-throughput methods exist for assaying PPIs; 
+however, each has features that complicate their use for rapid 
+profiling of cell-specific, DNA-bound TF-COF complexes. 
+The yeast two-hybrid assay ( 16-18 ) is widely used to profile 
+pairwise PPIs but is unable to evaluate cell-type-specific in-
+
+Received: April 16, 2024. Revised: June 14, 2024. Editorial Decision: July 20, 2024. Accepted: August 19, 2024 
+© The Author(s) 2024. Published by Oxford University Press on behalf of Nucleic Acids Research. 
+This is an Open Access article distributed under the terms of the Creative Commons Attribution License (https: // creativecommons.org / licenses / by / 4.0 / ), 
+which permits unrestricted reuse, distribution, and reproduction in any medium, provided the original work is properly cited.
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+Nucleic Acids Research , 2024, Vol. 52, No. 17 
+10277
+
+teractions as the experiments are performed in yeast. Protein- 
+affixed arrays provide an alternative approach to screen for 
+PPIs, but the need to deposit purified proteins onto a mi- 
+croarray complicates measurement of interactions that re- 
+quire cell-specific, post-translational modifications ( 19 ). Prox- 
+imity labeling ( 20 ,21 ), affinity purification followed by mass 
+spectrometry ( 22-26 ) and mammalian two-hybrid ( 27 ) ap- 
+proaches all provide the ability to profile PPIs in a cell-specific 
+context. However, these approaches all require cloning protein 
+tags or enzymes onto target proteins and expressing them uni- 
+formly in mammalian cells, which hinders their use for rapid 
+profiling of factors in different cellular contexts. A final com- 
+plication with these available approaches, with the exception 
+of proximity labeling, is that they do not assay PPIs in the 
+presence of DNA and therefore will miss TF-COF interac- 
+tions that require TFs to be in a DNA-bound conformation, 
+which can occur for regulatory complexes ( 28 ,29 ).
+
+In this work, we describe the Co factor Rec ruitment (CoRec) 
+approach for rapid profiling of cell-specific, DNA-bound TF-
+COF complexes. CoRec builds upon our recent work apply- 
+ing the protein-binding microarray (PBM) technology to study 
+TF-COF complexes present in cell nuclear extracts ( 30-32 ). 
+We use CoRec to profile cell-specific TF-COF interactions 
+for different classes of COF. In addition, we use CoRec to 
+examine lysine acetyltransferase (KAT)-TF interaction net- 
+works in resting and stimulated T cells and determine how 
+these networks relate to mechanisms of epigenetic regulation. 
+We demonstrate that profiling KAT-TF interactions can iden- 
+tify both constitutive and stimulus-dependent TF activators 
+whose DNA binding sites correlate with histone acetylation 
+levels genome-wide. We identify many KAT-TF interactions 
+that have not been previously reported, suggesting that TF 
+interactions with many COFs are understudied. Finally, we 
+identify promiscuous KAT interactions with many TF families 
+and show that heterotypic clusters of binding sites for KAT- 
+recruiting TFs predict differential promoter acetylation.
+
+Materials and methods 
+Cell culture 
+SUDHL4 (CRL-2957), Jurkat E6-1 (TIB-152) and HEK293 
+(CRL-1573) cells were obtained from ATCC. SUDHL4 and 
+Jurkat cells were grown in suspension RPMI 1640 Gluta- 
+MAX media (Thermo Fisher Scientific, catalog # 72400120) 
+with 10% heat-inactivated fetal bovine serum (FBS; Thermo 
+Fisher Scientific, catalog # 132903) and Jurkat cells' medium 
+was also supplemented with 1 mM sodium pyruvate (Thermo 
+Fisher Scientific, catalog # 16140071). Cells were grown at 
+37 ◦C with 5% CO 2 . T175 (CELLTREAT, catalog # 229530) 
+nontreated flasks were used when culturing SUDHL4 and Ju- 
+rkat cells for experiments. HEK293 cells were grown in low- 
+glucose Dulbecco's modified Eagle medium (Cytiva, catalog 
+# SH30021) supplemented with 10% FBS at 37 ◦C with 5% 
+CO 2 . HEK293 cells were grown in cell culture treated T225 
+flasks (CELLTREAT, catalog # 229371) for experiments.
+
+Jurkat cells intended to be stimulated as well as paired un- 
+treated cells were plated at 1 × 10 6 cells / ml 2 h prior to stim- 
+ulation. To stimulate selected cells, soluble anti-CD28, -CD3 
+and -CD2 (ImmunoCult™Human CD3 / CD28 / CD2 T Cell 
+Activator, catalog # 10970) were added to media at manu- 
+facturer's recommended 25 μl / ml. Cells were agitated slightly 
+and placed back in the incubator for 45 min. After 45 min,
+
+both the untreated and stimulated cells were processed for 
+either nuclear extraction or chromatin immunoprecipitation 
+followed by sequencing (ChIP-seq).
+
+Nuclear extraction 
+The nuclear extract protocols are based on the well- 
+established Dignam and Roeder procedure ( 33 ) and imple- 
+mented as previously described ( 30 ,32 ) with modifications de- 
+tailed below. Approximately 100 million cells were harvested 
+for each nuclear extraction protocol. To harvest suspension 
+cells, the cells were collected in a falcon tube and placed on 
+ice. Suspension cells were pelleted by centrifugation at 500 ×
+g for 5 min at 4 ◦C. Supernatant was collected and cell pellets 
+were resuspended in 10 ml of 1 × phosphate-buffered saline 
+(PBS) with protease inhibitor and pelleted again at 500 × g 
+for 5 min at 4 ◦C and PBS wash was aspirated leaving be- 
+hind the cell pellet. To collect HEK293 cells for nuclear ex- 
+traction, medium was aspirated from the flask and 10 ml of 
+warmed 1 × PBS was used to gently wash the cells. PBS was 
+aspirated off and 10 ml of ice-cold 1 × PBS with protease in- 
+hibitor was added to the flasks. A cell scraper was used to lift 
+the HEK293 cells from the flask and cells were collected in 
+a falcon tube and put on ice. Collected cells were pelleted at 
+500 × g for 5 min at 4 ◦C before PBS was aspirated. All re- 
+maining steps were performed the same between suspension 
+and HEK293 cells. To lyse the plasma membrane, the cells 
+were resuspended in 1.5 ml of Buffer A [10 mM HEPES, pH 
+7.9, 1.5 mM MgCl, 10 mM KCl, 0.1 mM protease inhibitor, 
+phosphatase inhibitor (Santa Cruz Biotechnology, catalog # 
+sc-45044), 0.5 mM dithiothreitol (DTT; Sigma-Aldrich, cata- 
+log # 4315)] and incubated for 10 min on ice. After the 10-min 
+incubation, Igepal detergent (final concentration of 0.1%) was 
+added to the cell and Buffer A mixture and vortexed for 10 s. 
+To separate the cytosolic fraction from the nuclei, the sample 
+was centrifuged at 500 × g for 5 min at 4 ◦C to pellet the nuclei. 
+The cytosolic fraction was collected into a separate microcen- 
+trifuge tube. The pelleted nuclei were then resuspended in 100 
+μl Buffer C [20 mM HEPES, pH 7.9, 25% glycerol, 1.5 mM 
+MgCl, 0.2 mM ethylenediaminetetraacetic acid (EDTA), 0.1 
+mM protease inhibitor, phosphatase inhibitor, 0.5 mM DTT 
+and 420 mM NaCl] and then vortexed for 30 s. To extract 
+the nuclear proteins (i.e. the nuclear extract), the nuclei were 
+incubated in Buffer C for 1 h while mixing at 4 ◦C. To sepa- 
+rate the nuclear extract from the nuclear debris, the mixture 
+was centrifuged at 21 000 × g for 20 min at 4 ◦C. The nu- 
+clear extract was collected in a separate microcentrifuge tube 
+and flash frozen using liquid nitrogen. Nuclear extracts were 
+stored at −80 ◦C.
+
+CoRec experiments 
+Microarray DNA double-stranded and PBM protocols are as 
+previously described ( 30 , 32 , 34 , 35 ). Any changes to the previ- 
+ously published protocols are detailed. Double-stranded mi- 
+croarrays were pre-wetted in HBS (20 mM HEPES, 150 mM 
+NaCl) containing 0.01% Triton X-100 for 5 min and then de- 
+wetted in an HBS bath. Next, the array was incubated with a 
+mixture of the binding reaction buffer [20 mM HEPES, pH 
+7.9, 100 mM NaCl, 1 mM DTT, 0.2 mg / ml bovine serum al- 
+bumin, 0.02% Triton X-100, 0.4 mg / ml salmon testes DNA 
+(Sigma-Aldrich, catalog # D7656)] and nuclear extract for 1 h 
+in the dark. The array was then rinsed in an HBS bath contain- 
+ing 0.05% Tween 20 and subsequently de-wetted in an HBS
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+10278 
+Nucleic Acids Research , 2024, Vol. 52, No. 17
+
+bath. After the protein incubation, the array was incubated 
+for 20 min in the dark with 20 μg / ml primary antibody for 
+the COF of interest ( Supplementary Table S1 ) diluted in 2% 
+milk in HBS. After the primary antibody incubation, the array 
+was rinsed in an HBS bath containing 0.1% Tween 20 and de- 
+wetted in an HBS bath. Microarrays were then incubated for 
+20 min with 20 μg / ml of either Alexa 488 or Alexa 647 con- 
+jugated secondary antibody ( Supplementary Table S1 ) diluted 
+in 2% milk in HBS. The array was rinsed in an HBS bath 
+containing 0.05% Tween 20 and then placed in a Coplin jar 
+containing 0.05% Tween 20 in HBS. The array was agitated 
+in solution in a Coplin jar at 125 rpm on an orbital shaker for 
+3 min and then placed in a new Coplin jar with 0.05% Tween 
+20 in HBS to repeat the washing step. It was then placed in a 
+Coplin jar containing HBS and washed for 2 min as described 
+above. After the washes, the array was de-wetted in an HBS 
+bath. Microarrays were scanned with a GenePix 4400A scan- 
+ner and fluorescence was quantified using GenePix Pro 7.2. 
+Replicate fluorescence image scans highlighting reproducibil- 
+ity are provided ( Supplementary Figure S1 ). Exported fluo- 
+rescence data were normalized with MicroArray LINEar Re- 
+gression ( 113 ). Analysis of normalized CoRec microarray data 
+was performed using the publicly available CoRec analysis 
+package ( https:// github.com/ Siggers-Lab/ CoRec ).
+
+CoRec microarray design 
+Nonredundant TF binding position weight matrix (PWM) 
+models from the JASPAR 2018 core vertebrate set were ob- 
+tained using the JASPAR 2018 R Bioconductor package. The 
+452 human models were collapsed into consensus sequences 
+and filtered for equivalence based on nucleotide identity and 
+relative sequence length (cutoff > 0.9). Sequence length filter 
+was used to ensure that composite site models for two TFs 
+(e.g. A + B) and half-site models (e.g. A or B) were both in- 
+cluded in the final design. Filtering led to a final set of 346 TF 
+models to be included in the final design. These 346 models 
+represent ∼65% of human TFs based on comparison against 
+human motifs in the CIS-BP database ( 36 ) (motif compari- 
+son P -value < 0.0005 using T omT om; MEME Suite version 
+5.3.3) ( 37-39 ). TF consensus binding sites were embedded 
+within a 34-nt DNA probe sequence attached to a 24-nt com- 
+mon primer sequence. For all 346 consensus sequences, DNA 
+probes corresponding to each possible single-nucleotide vari- 
+ant (SV) sequence were also included on the microarray. The 
+60-nt probe sequences were organized as follows: 2-nt GC 
+cap + 34-nt binding site (TF site or SV probe) + 24-nt com- 
+mon primer. Two hundred sixty-one background target DNA 
+probes were included in the design to estimate background 
+fluorescence intensities in the experiments. Background probe 
+sequences were randomly selected from the human genome 
+(hg38).
+
+CoRec motif generation and motif strength 
+Log-transformed PBM fluorescence values (median fluores- 
+cence over five replicate probes) were normalized against 
+background fluorescence levels to yield a z -score that quan- 
+tifies binding to each probe sequence:
+
+z = f −μbg
+
+σbg
+
+,
+
+where f is the log fluorescence value of the probe, μbg is 
+the mean background log fluorescence value and σ bg is the 
+standard deviation of the background log fluorescence val- 
+ues. COF binding specificity to each consensus + SV probe set 
+was modeled using a z -score binding motif that captures the 
+change in binding for every SV substitution across the consen- 
+sus binding site. z -score motifs are defined as
+
+z ik = z ik −μi ,
+
+where z ik is the z -score for nucleotide variant k at position i 
+of the motif and μi is the median z -score for all nucleotide 
+variants at position i . The z -score binding motif is akin to a 
+binding energy matrix that quantifies the impact of nucleotide 
+variants to the total binding energy. COF binding strength 
+is quantified using a motif strength score based on the me- 
+dian z -score of the 10 top-scoring probes ( ∼15% of probes) 
+contributing to the motif (i.e. for this consensus + SV probe 
+set) ( Supplementary Files S1 and S2 ). We found that quanti- 
+fying motif strength over a subset of top-scoring probes was 
+more robust than using only the top-scoring probe or the seed 
+probe.
+
+To allow for motif comparison to published PWM-type TF 
+binding models, the z -score motifs were also transformed 
+into position probability matrices (PPMs) using a Boltzmann 
+distribution formalism and the calculated motif strength (MS) 
+( Supplementary Files S3 and S4 ):
+
+P ik = 
+e βz ik 
+ 4
+
+k =1 e βz ik .
+
+β is calculated as follows for each individual CoRec motif:
+
+• β = 4, if MS ≤0. 
+• β = 4 −(0.5 × MS), if 0 < MS < 6. 
+• β = 1, if MS ≥6.
+
+The adaptive β function addresses the fact that the z -score 
+change with nucleotide variants is dependent on overall bind- 
+ing strength quantified by the motif score. To account for 
+this, β values are scaled based on the motif score. Various 
+functional forms were tried and gave comparable results.
+
+The fluorescence value for each spot (i.e. cluster of many 
+thousands of identical DNA molecules) is an aggregate mea- 
+surement of all protein complexes that recruit the target COF. 
+Given that our motifs match well to canonical TF binding mo- 
+tifs, we interpret the motifs as indicating simple TF-COF com- 
+plexes. However, we cannot rule out the possibility of higher 
+order complexes bridging across multiple DNA molecules. 
+Additionally, we cannot rule out the possibility that complexes 
+are stabilized by free DNA ends. However, we report only 
+high-affinity binding that is supported by motifs that match 
+known TF binding motifs.
+
+TF motif cluster generation 
+Motif clusters were generated using a set of 946 human TF 
+binding models from the JASPAR 2022 ( 37 ) CORE database. 
+Pairwise motif comparison was performed using T omT om 
+(MEME Suite version 5.3.3) ( 37-39 ) with default settings. The 
+distance between two motifs was defined as max(15 + log 10 ( P - 
+value), 0) using the T omT om returned P -values. Initial motif 
+clusters were created using agglomerative clustering with the 
+complete linkage method (i.e. clusters were combined based 
+on the maximal distance between two motifs from the differ- 
+ent clusters). Clusters were then manually curated to account
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+Nucleic Acids Research , 2024, Vol. 52, No. 17 
+10279
+
+for the canonical TF families represented ( Supplementary File 
+S5 ). For integration with publicly available PPI datasets, we 
+mapped individual human TFs to our TF motif clusters. To 
+do this, we mapped 6445 human TF motifs in the CIS-BP 
+database to our TF motif clusters. CIS-BP motifs were assigned 
+to their best match ( P -value < 0.0005, T omT om default set- 
+tings). At this stringency, 65% of ∼1200 human TFs can be 
+assigned to TF motif clusters ( Supplementary File S5 ).
+
+Matching COF motifs to TF binding motifs 
+To infer the identity of TFs recruiting each COF, CoRec mo- 
+tifs were matched to databases of TF binding motifs. All data 
+presented in the main section of this paper are presented at 
+the summarized level, after passing all quality, replicate and 
+condition filters. Motif quality filter : First, we filtered out low- 
+quality CoRec motifs by requiring that the motif strength be 
+above 0.4 (i.e. MS > 0.4) and the minimum average infor- 
+mation content (averaged over windows of five consecutive 
+positions) be above 1.0. Replicate filter : Second, we identified 
+reproducible motifs by combining replicate experiments. We 
+found that requiring replicate motifs match the same refer- 
+ence motif, or group of similar motifs, to be considered repli- 
+cated could overestimate differences in our data since small 
+differences in nucleotide frequencies can alter motif match- 
+ing. Therefore, we used a more direct Euclidean distance (ED) 
+metric computed between replicate PPM motifs to determine 
+whether they were consistent. To be considered replicated, 
+we required an ED < 0.4 between motifs derived from the 
+same consensus + SV probes. If more than two replicates were 
+present, motifs were considered replicated if the ED < 0.4 be- 
+tween at least two consensus + SV probes from that repli- 
+cate set. CoRec motifs meeting these thresholds were then 
+each compared to the set of 946 reference motifs using the 
+memes Bioconductor R package (version 1.2.5), an R wrapper 
+of the MEME Suite (version 5.3.3) ( 37 ). Comparisons were 
+done with the run_tomtom() function using ED and requir- 
+ing a minimum overlap of five nucleotides between the tar- 
+get and query motifs (dist = ‘ed', min_overlap = 5). Matches 
+were considered significant if the adjusted P -value was < 0.01. 
+Adjusted P -values were calculated by T omT om ( 38 ,39 ) as the 
+raw P -value multiplied by the number of motifs in the refer- 
+ence library . Critically , replicate CoRec motifs were assigned 
+to a motif cluster according to the single replicate motif with 
+the lowest T omT om adjusted P -values (i.e. based on the best 
+match). Condition filter : When comparing across cell types 
+or stimulation conditions, again we require that motifs meet 
+our replicate filtering criteria and then use an additional ED 
+metric to determine whether binding is replicated across con- 
+ditions . We then assign the motif groups (i.e. across repli- 
+cates and conditions) to single motif cluster according to a 
+best-match criterion. For across-condition or cell-type com- 
+parisons, we require that at least one replicate motif from con- 
+dition 1 (or cell type 1) matches one replicate motif from con- 
+dition 2 (or cell type 2) with ED < 0.25. If this criterion is 
+met, we annotate the motifs as conserved across the condi- 
+tions ( Supplementary Files S6 and S7 ).
+
+RNA-seq, proteomic and PPI analyses 
+RNA-seq analyses : To examine gene expression values in 
+resting Jurkat and SUDHL4 cells, RNA sequencing (RNA- 
+seq) data were obtained from the DepMap consortium 
+( 40 ). To examine induced gene expression in T-cell receptor
+
+(TCR) / CD28-activated Jurkat T cells, we used data from ( 41 ). 
+Differential expression analysis was performed using edgeR 
+package (release 3.18) ( 42 ). Preprocessed expected count pro- 
+files for each cell type were used as input, with filters for 100 
+reads required for each gene and a bcv value set to 0.2. Genes 
+with log 2 (FC) > 2 or log 2 (FC) < −2 (FC = fold change) were 
+determined to be differentially expressed ( Supplementary File 
+S8 ). Proteomic analyses : To examine protein levels across cell 
+types, normalized relative protein expression levels for resting 
+Jurkat and SUDHL4 cells were obtained from the DepMap 
+consortium and used as provided ( 43 ). Proteins with log 2 (FC) 
+> 2 or log 2 (FC) < −2 were determined to be differentially 
+expressed between the cell lines ( Supplementary File S9 ). PPI 
+analyses : To compare our CoRec-defined interactions with PPI 
+data from public databases, individual TF-COF interactions 
+in PPI databases were mapped onto TF motif cluster anno- 
+tations using 6445 human TF motifs in CIS-BP (described 
+above). Using this mapping, we could compare COF interac- 
+tions with TF motif clusters across PPI and CoRec datasets.
+
+ChIP-seq experiments 
+Jurkat cells in complete growth medium at a concentra- 
+tion of 1 × 10 6 cells / ml were collected in a conical tube. 
+For each sample, 4 × 10 7 cells were cross-linked with 1% 
+formaldehyde (final concentration) (Thermo Fisher, catalog # 
+033314.AP) for 10 min at room temperature (RT) with gentle 
+rotation. Cross-linking was stopped by adding 125 mM final 
+concentration of glycine solution in PBS and cells were rotated 
+at RT for 5 min. Fixed cells were pelleted at 1000 × g for 10 
+min at 4 ◦C and washed twice with 14 ml of ice-cold PBS and 
+pelleted at 1000 × g for 10 min at 4 ◦C each time. Washed 
+cell pellet was resuspended in 1 ml of ice-cold PBS and trans- 
+ferred to a 1.5-ml lo-bind DNA tube (Eppendorf, catalog # 
+022431005) and centrifuged at 2400 × g for 5 min at 4 ◦C 
+and flash frozen with liquid nitrogen and stored at −80 ◦C for 
+later use.
+
+Soluble chromatin was prepared as previously described 
+( 44 ) with some modifications (outlined below). Frozen cell 
+pellets were thawed and resuspended in 1.2 ml of lysis buffer 
+1 (50 mM HEPES, 140 mM NaCl, 1 mM EDTA, 10% glyc- 
+erol, 0.5% Igepal, 0.25% Triton X-100, 0.1 mM protease in- 
+hibitor), nutated for 15 min at 4 ◦C and pelleted at 10 000 ×
+g for 5 min at 4 ◦C.
+
+The same procedure was repeated with lysis buffer 2 (200 
+mM NaCl, 1 mM EDTA, 0.5 mM EGTA (ethylene gly- 
+col tetraacetic acid), 10 mM Tris-HCl, 0.1 mM protease in- 
+hibitor) at RT followed by pelleting at 10 000 × g for 5 min 
+at 4 ◦C. Pellets were washed with 400 μl of sonication buffer 
+[0.1% sodium dodecyl sulfate (SDS) in TE (Tris-EDTA)] and 
+then resuspended in 1.4 ml of sonication buffer. Resuspen- 
+sions were then split into two 1.5-ml lo-bind DNA tubes for 
+sonication (each tube with 700 μl of liquid). During sonica- 
+tion, each tube was placed in a 1.5-ml microcentrifuge tube 
+placed in Benchtop 1.5-ml Tube Cooler (Active Motif, cata- 
+log # 53076). The nuclei were sonicated using an Active Motif 
+Q120AM sonicator with a 2-mm probe (Active Motif, catalog 
+# 53056) at 40% amplitude for 40 min with 30 s ON and 30 s 
+OFF cycles (80 cycles total). Cell debris was pelleted at 21 000 
+× g for 10 min at 4 ◦C. Soluble chromatin was transferred to 
+a new 1.5-ml lo-bind DNA tube, and 300 μl of sonication 
+buffer was added along with additional reagent to create RIPA 
+buffer (150 mM NaCl, 0.1% sodium deoxycholate, 1% Triton
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+10280 
+Nucleic Acids Research , 2024, Vol. 52, No. 17
+
+X-100, 5% glycerol). Thirty microliters of the combined solu- 
+ble chromatin was saved to be checked for chromatin shearing 
+upon reverse cross-linking via 1.5% agarose gel and Bioana- 
+lyzer 2100 using the DNA High Sensitivity Kit (Agilent, cata- 
+log # 5067-4626). The rest of the soluble chromatin mixture 
+was mixed by end-over-end agitation for 10 min at 4 ◦C and 
+then flash frozen and stored at −80 ◦C.
+
+For immunoprecipitation, each chromatin sample was 
+thawed on ice 2 h prior to experiment and precleared with 
+20 μl of washed Protein A / G dynabeads via incubation for 
+1 h on a rocking platform at 4 ◦C. Precleared chromatin was 
+separated from beads via spin at 12 000 × g for 10 min at 4 ◦C 
+and supernatant was transferred to new 1.5-ml lo-bind DNA 
+tubes.
+
+DNA concentration was then measured via the Qubit ds- 
+DNA HS Assay Kit (Invitrogen, catalog # Q32851). For im- 
+munoprecipitation, 25 μg of precleared chromatin and 3 μg 
+rabbit polyclonal anti-H3K27ac antibody (Abcam, ab4729) 
+were mixed together and nutated overnight at 4 ◦C. The next 
+day 14.5 μl of washed Protein A dynabeads were added to 
+each sample and the mixture was nutated for 4 h at 4 ◦C. Af- 
+ter 4 h, samples were placed on the magnet and supernatant 
+was gently removed. Seven hundred microliters of wash buffer 
+1 (150 mM NaCl, RIPA buffer) was added to the sample and 
+nutated for 15 min before samples were placed on magnet 
+and supernatant was removed. This process was repeated for 
+wash buffer 2 (400 mM NaCl, RIPA buffer), wash buffer 3 
+(TE, 250 mM LiCl, 0.5% sodium deoxycholate, 0.5% NP-40) 
+and wash buffer 4 (TE, 0.02% Triton). After removing wash 
+buffer 4, beads were resuspended in elution buffer (TE, 250 
+mM NaCl, 0.3% SDS) supplemented with 0.8 U of Proteinase 
+K and moved to 0.2-ml polymerase chain reaction tubes. The 
+samples were then uncross-linked in the thermocycler at 42 ◦C 
+for 30 min, 65 ◦C for 5 h and 15 ◦C for 10 min. ChIP DNA was 
+then purified using the Qiagen MinElute Reaction Cleanup 
+Kit (catalog # 28204) and eluted in 12 μl of 1 × TE buffer. 
+Sample concentrations were measured via Qubit and library 
+preparation was performed using the NEBNext Ultra II DNA 
+Library Prep Kit for Illumina (NEB, catalog # E76455S) fol- 
+lowing the provider's instruction manual. Amplified libraries 
+were bioanalyzed again to check the library preparation suc- 
+cess. Samples were pooled by molarity and sequencing on No- 
+vaSeq 6000-S4 to obtain ∼35-40 million reads per sample.
+
+ChIP-seq analysis 
+Raw sequencing reads were trimmed with Trimmomatic 
+v0.36 
+(SLIDINGWINDOW:4:20 
+MINLEN:20) 
+( 45 ). 
+Trimmed reads were then aligned to the human genome 
+(GRCh38, Ensembl release 102) ( 46 ) using Bowtie2 v2.4.2 
+(-very-sensitive-local -X 2000) ( 47 ). Histone 3 lysine 27 
+acetylation (H3K27ac) peaks were identified separately 
+for resting and TCR-stimulated Jurkat cells using Gen- 
+rich v0.6 (-r -y -a 100-E human_excluded_regions.bed, 
+human_scaffolds_chrM.bed) 
+( https:// github.com/ jsh58/ 
+Genrich ). 
+The 
+human_excluded_regions.bed 
+file 
+was 
+downloaded from the ENCODE project (accession num- 
+ber ENCFF356LFX). The human_scaffolds_chrM.bed file 
+contains the coordinates of the human genome scaffolds 
+and the full mitochondrial chromosome. Reproducible peaks 
+were identified using Genrich's automatic collective peak 
+calling approach to combine replicates. Replicates were also 
+analyzed separately for downstream DiffBind analysis.
+
+To determine differential peaks' H3K27ac between the un- 
+treated and the TCR-stimulated samples, we use the R Biocon- 
+ductor package DiffBind (release 3.4.11). Replicate bam read 
+and peak files were used as inputs. Samples were normalized 
+and differential peaks were called using defaults with com- 
+parison being called between the treatment groups. DiffBind 
+calculated log(FC) and false discovery rate (FDR) values were 
+used to determine differential peaks between the two sets of 
+samples. All DiffBind H3K27ac peaks were linked to genes 
+using R package ChIPseeker (v1.30.3) ( 48 ) using GRCh38, 
+Ensembl release 102 ( 46 ) and Bioconductor org.Hs.eg.db 
+(v3.8.2) with tssRegion determined as −3000 to 3000 (default 
+setting). If a gene had multiple peaks in which some changed 
+and some did not, it was called an induced or reduced gene and 
+was filtered out of the ‘no change' group. NF- κB target gene 
+list was used from https:// www.bu.edu/ nf-kb/ gene-resources/ 
+target-genes/.
+
+Motif analysis 
+Motifs were identified in genomic regions (e.g. H3K27ac 
+peaks or gene promoters) using FIMO (-max-strand) (version 
+5.3.3) ( 37 ,38 ). Regions were scored using −log 10 ( P -value) of 
+the single best occurrence of each motif. If a sequence had 
+no occurrences of a given motif with a P -value ≤1e −5, the 
+sequence was assigned a score of 0 for that motif. To assign 
+scores to TF motif clusters (as opposed to single motifs), all 
+motifs associated with the TF cluster were evaluated and the 
+maximum motif score was used. Motif enrichment between 
+sets of genomic elements (e.g. promoters with induced acety- 
+lation relative to unchanged promoters) was quantified using 
+the two-sided Wilcoxon rank-sum test.
+
+For motif analyses of gene promoters, we defined promot- 
+ers as the region from 500 bp upstream to 100 bp downstream 
+of the transcription start site (TSS) for a protein coding gene 
+(GRCh38, Ensembl release 102). Alternative TSSs were not 
+considered. Acetylated promoters were defined as induced if 
+they overlapped DiffBind regions [log 2 (FC) ≥1.5] or as un- 
+changed if they overlapped DiffBind regions [log 2 (FC) ≤0.1]. 
+Promoter acetylation level was defined as the maximum Gen- 
+rich score [i.e. −log 10 ( P -value)] for any overlapping H3K27ac 
+ChIP-seq peak from either condition. Unacetylated promot- 
+ers were identified as promoters that overlapped an A T AC-seq 
+peak but not an H3K27ac peak. A T AC-seq peaks were defined 
+using publicly available data in resting Jurkat cells [Gene Ex- 
+pression Omnibus (GEO) accession number GSM4706085] 
+and identified using Genrich v0.6 with A T AC-seq mode en- 
+abled (-j). Promoters that were unacetylated in both condi- 
+tions were assigned an acetylation score of 0.
+
+Results 
+CoRec is an ar ray -based method to profile 
+cell-specific TF-COF interactions 
+To examine TF-COF networks in different cell types and stim- 
+ulus conditions, we have developed the CoRec method to 
+profile TF-COF complexes present in cell nuclear extracts. 
+The CoRec approach is built upon the PBM technology for 
+the high-throughput measurement of protein-DNA binding 
+( 34 , 49 , 50 ) and extends work from our lab using PBMs to 
+analyze the DNA binding of TF-COF complexes from cell 
+extracts ( 30-32 ). In CoRec, we apply nuclear extracts to a 
+DNA microarray and profile the recruitment of a target COF
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+Nucleic Acids Research , 2024, Vol. 52, No. 17 
+10281
+
+0.0
+
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+Bits
+
+COF 1
+
+COF 2
+
+COF 3
+
+COF 4
+
+DNA
+microarray
+
+nuclear
+
+extract
+
+TF consensus + SV probes
+Generate COF recruitment
+
+motifs
+
+Match COF recruitment motifs
+
+to TF database
+
+AAACCCGGAAGTG
+
+consensus DNA probe
+
+single variant (SV) probes
+CAACCCGGAAGTG
+GAACCCGGAAGTG
+
+TAACCCGGAAGTG
+
+AAACCCGGAAGTT
+
+. . .
+
+COF
+
+TF
+
+COF motif
+
+TF motif (best match)
+
+Inferred TF 
+family = ETS
+
+-3
+-2
+-1
+0
+1
+2
+3
+z-score
+Δ
+
+COF
+
+COF
+
+COF
+
+TF
+
+TF
+
+ETS
+
+Replicate 1 (Z-score)
+
+Replicate 2 (Z-score)
+
+0
+
+5
+
+10
+
+15
+
+0
+5
+10
+15
+20
+
+P300 recruitment motif
+
+E2F7 JASPAR motif
+
+0.0
+
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+Bits
+
+E2F7 probes
+
+P300 in HEK293A
+
+Replicate 2 (Z-score)
+
+Replicate 1 (Z-score)
+
+-10
+
+-5
+
+0
+
+5
+
+10
+
+15
+
+-5
+0
+5
+10
+
+ZBED1 probes
+
+BRD4 in Jurkat
+
+Replicate 2 (Z-score)
+
+Replicate 1 (Z-score)
+
+-2.5
+
+0.0
+
+2.5
+
+5.0
+
+7.5
+
+15
+0
+5
+10
+
+MAF::NFE2 probes
+
+TBL1XR1 in SUDHL4
+
+0.0
+
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+Bits
+
+0.0
+
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+Bits
+
+BRD4 recruitment motif
+
+ZBED1 JASPAR motif
+
+0.0
+
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+Bits
+
+TBL1XR1 recruitment motif
+
+0.0
+
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+Bits
+
+MAF::NFE2 JASPAR motif
+
+COF
+
+TF1
+TF2
+
+COF
+
+TF-COF 
+binding 
+affinity
+
+TF-DNA
+binding 
+affinity
+
+ETS
+
+A
+B
+D
+
+E
+F
+G
+H
+
+I
+J
+K
+
+C
+
+Figure 1. CoRec is an array-based method to profile cell-specific TF-COF interactions. Overview of the CoRec method: ( A ) Nuclear extract from cell type 
+of interest is applied to DNA microarray. ( B ) Microarray contains 346 sets of consensus DNA probes (canonical TF binding site) and all SV probes. ( C ) 
+COF recruitment to all consensus + SV probe sets is used to determine COF recruitment motifs. ( D ) COF recruitment motifs are matched to TF DNA 
+binding motifs to infer TF identities. ( E ) Schematic illustrating that multiple TFs with different COF interaction strengths may contribute to COF 
+recruitment on the microarray. ( F -H ) Comparison of replicate experiments for three COFs profiled in three cell types. COF recruitment is quantified 
+using microarray fluorescence-based z -scores. Consensus + SV probes associated with select TFs are highlighted. ( I -K ) COF recruitment motifs 
+corresponding to consensus + SV probes highlighted in each scatter plot are shown along with best-match TF motifs from the JASPAR database.
+
+to thousands of customized DNA sequences representing dif- 
+ferent TF binding sites. We infer the identity of the TFs in- 
+volved in COF recruitment based on the pattern of DNA sites 
+to which the COF is recruited. Therefore, many TF-COF com- 
+plexes can be characterized simultaneously, providing a rapid 
+and high-throughput assay to identify TF-COF complexes 
+functioning in a cell.
+
+Briefly, nuclear extracts are applied to a double-stranded 
+DNA microarray, and DNA-bound COFs are labeled using
+
+fluorescently labeled antibodies (Figure 1 A). The CoRec mi- 
+croarray contains consensus binding sites that span the DNA 
+binding site specificity of ∼65% of human TFs, allowing us 
+to profile COF recruitment by the majority of human TFs (see 
+the ‘Materials and methods' section). Critically, for each of 
+the 346 consensus binding sites we also include all SV sites 
+on the microarray, defining 346 consensus + SV probe sets on 
+the array (Figure 1 B). By profiling the differential recruitment 
+of each COF to the consensus + SV probe sets, we can define
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+10282 
+Nucleic Acids Research , 2024, Vol. 52, No. 17
+
+COF ‘recruitment motifs' that can be matched against large 
+motif databases [e.g. CIS-BP ( 36 ) and JASPAR ( 51 )] to infer 
+the identity of interacting TFs at the level of TF family ( 31 ,32 ) 
+(Figure 1 C and D). The CoRec approach is inherently multi- 
+plexed as COF recruitment to all 346 TF sites is assayed in 
+parallel. Eight individual COFs can be profiled per microar- 
+ray, allowing thousands of potential TF-COF complexes to 
+be profiled in a single experiment.
+
+COF recruitment to each motif is quantified by a motif 
+strength calculated from the PBM fluorescence intensities for 
+each consensus + SV probe set. The motif strength depends on 
+TF concentration, TF-DNA binding affinity and TF-COF in- 
+teraction affinity (Figure 1 E). As such, motif strength provides 
+an aggregate measure of COF recruitment by all TFs in the cell 
+that bind to a given DNA motif. For example, the ETS mo- 
+tif strength quantifies the aggregate ability of the ETS family 
+members present in the extract to bind that motif and recruit 
+a given COF. Consequently, the CoRec-defined motif strength 
+represents a cell-specific recruitment activity for individual TF 
+DNA binding site motifs.
+
+To evaluate the applicability and reproducibility of CoRec, 
+we performed experiments for the COFs P300 (acetyltrans- 
+ferase), BRD4 (scaffold protein) and TBL1XR1 (subunit of 
+NCOR / SMRT repressor complexes) using extracts from three 
+different cell lines: HEK293 (embryonic adrenal precursor 
+cells) ( 52 ), Jurkat (T-cell leukemia cells) and SUDHL4 (B- 
+cell lymphoma cells). Replicate experiments showed excel- 
+lent agreement in the COF recruitment to all consensus and 
+SV probes (Figure 1 F-H). The measured COF recruitment 
+strength is quantified by a z -score based on the probe flu- 
+orescence values (see the ‘Materials and methods' section). 
+To demonstrate the sensitivity of CoRec in quantifying dif- 
+ferential COF recruitment to DNA variants across a range of 
+binding strengths, we highlight COF recruitment to consen- 
+sus + SV probe sets derived from motifs for E2F7, ZBED1 and 
+MAF:NFE2 (heterodimer) (Figure 1 F-H). Despite the wide 
+range of z -scores across the indicated probe sets, the COF re- 
+cruitment motifs are in excellent agreement with published 
+TF motifs (Figure 1 I-K) and allow us to infer the identity of 
+TF-COF complexes binding with different strengths across a 
+range of DNA sites (Figure 1 E). These results demonstrate that 
+CoRec is a robust method to investigate a broad range of TF-
+COF complexes present in cell extracts.
+
+CoRec identifies cell-specific TF-COF interaction 
+networks 
+To evaluate our ability to define cell-specific TF-COF in- 
+teraction networks, we examined recruitment of the COFs 
+P300, BRD4 and TBL1XR1 to our full CoRec microarray 
+using extracts from three cell types. The TF-COF interac- 
+tion network is represented as a heatmap indicating signif- 
+icant matches of COF motifs to TF motifs (Figure 2 A; see 
+the ‘Materials and methods' section). A heatmap with in- 
+dividual replicates is provided to highlight reproducibility 
+( Supplementary Figure S2 ). As many TFs bind DNA with sim- 
+ilar sequence specificity, we collapsed TFs into 184 TF speci- 
+ficity ‘clusters' based on the similarity of their known binding 
+motifs ( Supplementary File S5 ; see the ‘Materials and meth- 
+ods' section). Many TF clusters correspond to conventional 
+TF families (e.g. NFKB_REL cluster); however, some TF fam- 
+ilies were split or combined based on motif similarity (e.g.
+
+MYBL_OVOL is a combined cluster). The intensity of each 
+cell in the heatmap corresponds to the maximum COF mo- 
+tif strength for that TF cluster and represents how strongly a 
+COF is recruited to DNA by TFs in that cluster.
+
+We identified 28 distinct TF clusters that recruit the three 
+COFs (P300, BRD4 and TBL1XR1) across the three cell types. 
+Comparing the average number of TF clusters per COF, we 
+find the most diverse recruitment for P300 (8.7 clusters), then 
+TBL1XR1 (6.3 clusters) and finally BRD4 (5.0 clusters) (Fig- 
+ure 2 B). P300 is a broad transcriptional activator with defined 
+subdomains that interact with a variety of TFs ( 53 ,54 ). It has 
+been suggested that P300 must interact with multiple TFs to 
+stabilize its own binding at chromatin, and thus interacting 
+with a large number of TFs may be necessary for P300's func- 
+tion ( 55 ). While BRD4 can directly interact with TFs, con- 
+tributing to site-specific recruitment, it also contains two bro- 
+modomains that bind acetylated histones ( 56 ,57 ). As our as- 
+say involves short (60-bp) unchromatinized DNA probes, it 
+is of note that BRD4 has the lowest average number of re- 
+cruitment clusters, consistent with a model in which BRD4 
+recruitment in vivo is mediated by interactions with both TFs 
+and chromatin.
+
+To determine whether the number of CoRec-defined TF-
+COF interactions is comparable to other approaches, we com- 
+pared our results to published PPI datasets (Figure 2 D). To 
+evaluate TF-COF interactions in a single cell type, we first ex- 
+amined data from cell-specific PPI predictions ( 58 ) and prox- 
+imity labeling approaches ( 59 ). We find comparable numbers 
+of TF interactions per COF between CoRec (average of 6.3 
+clusters per COF) and these published approaches [average 
+of 3 and 9 clusters per COF for cell-specific PPI predictions 
+( 58 ) and BioID ( 59 ), respectively]. To understand how our ap- 
+proach compared to larger datasets, we examined the number 
+of TF-COF interactions reported for each COF in public PPI 
+databases [STRING (v12.0, physical subnetwork) ( 60 ), HIP- 
+PIE (v2.3) ( 61 ), BioGrid (release 4.4.221) ( 62 ) and APID (ver- 
+sion: March 2021) ( 63 )] (Figure 2 D). These databases aggre- 
+gate PPI data measured using different approaches (e.g. yeast 
+two-hybrid, co-immunoprecipitation, etc.) and cell types. As 
+expected, the number of PPIs reported for each COF in the 
+databases is higher than the number of CoRec-detected inter- 
+actions given their broad inclusion criteria. However, it was 
+surprising that our CoRec data for TBL1XR1 in only three cell 
+types captured half of the reported interactions in the largest 
+database (14 clusters from CoRec, 28 in STRING), suggesting 
+that interactions in TBL1XR1 are undersampled in existing 
+databases. Despite the large number of PPIs currently repre- 
+sented in the public databases, 26% (12 / 46) of the COF-TF 
+cluster interactions we identified have not been previously re- 
+ported ( Supplementary Figure S3 A). Specifically, we identified 
+five unreported interactions each for TBL1XR1 and BRD4, 
+which have the fewest reported interactions in the databases, 
+and two new TF interactions for P300.
+
+Of the 28 TF clusters that recruit the three COFs, we found 
+that 68% (19 / 28) were observed in only one cell type, 14% 
+(4 / 28) were found in two cell types and 18% (5 / 28) were ob- 
+served across all three cell types (Figure 2 C). The most broadly 
+recruiting TF cluster is the ETS cluster, which recruits mul- 
+tiple COFs in all three cell types. ETS TFs comprise a large 
+family with 28 members in humans ( 64 ). ETS factors reg- 
+ulate housekeeping genes in a number of cell types ( 65 ,66 ). 
+Further, they can bind redundantly to regulate housekeeping
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+Nucleic Acids Research , 2024, Vol. 52, No. 17 
+10283
+
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+SUDHL4 (B cell)
+
+Cell Type
+
+Jurkats (T cell)
+
+HEK293A (Adrenal)
+
+Motif Strength
+
+Avg. # of TF clusters
+
+ETS
+E2F_v1
+IRF_STAT
+NFAT
+ZBTB33_ZBED1
+SP_KLF_v2
+BHLH_v1
+PAX_v1
+NR_DR5
+NR_half
+EGR
+ZNF384
+RFX
+MEF
+NFKB_REL
+FOX
+E2F_v2
+NR_DR1
+NR_DR2
+OVOL_MYBL
+AP-1
+YY1_YY2
+TCF7_LEF
+GATA
+SOX
+ATF_v1
+BCL6
+ZF_v2
+TBL1XR1
+BRD4
+P300
+
+BRD4
+
+P300
+
+TBL1XR1
+
+0
+2
+6
+4
+10
+
+5.0
+
+8.7
+
+6.3
+
+8
+
+15
+
+15
+20
+# of unique TF motif clusters
+
+One cell type
+
+Two cell types
+
+Three cell types
+
+0
+5
+10
+
+5
+4
+
+19
+
+P300 motif
+
+(Jurkat)
+
+P300 motif
+
+(SUDHL4)
+
+JASPAR
+NFATC4 motif
+
+P300 motif
+
+(Jurkat)
+
+TBL1XR1 motif
+
+(Jurkat)
+
+JASPAR
+LEF1 motif
+
+100
+
+HIPPIE database
+
+BioGrid database
+
+APID database
+
+Göös et al. - BioID
+
+(HEK293)
+
+Federico & Monti (Jurkat)
+
+Federico & Monti (HEK293)
+
+CoRec (Jurkat)
+
+CoRec (HEK293)
+
+CoRec (SUDHL4)
+
+# of unique TF cluster interactions
+
+0
+
+10
+
+20
+
+30
+
+50
+
+60
+
+70
+
+80
+
+90
+
+40
+
+STRING database
+
+High-confidence
+
+STRING database
+
+P300
+
+BRD4
+
+TBL1XR1
+
+Cofactor
+Source
+
+PPI database
+BioID experiment
+Cell-specific PPI predictions  
+CoRec experiment
+
+1
+2
+3
+4
+5
+6
+7
+8
+9 10
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+
+Cell Type
+
+A
+B
+
+C
+
+D
+
+E
+F
+
+Figure 2. CoRec identifies cell-specific TF-COF interaction networks. ( A ) Heatmap illustrating CoRec TF-COF interaction data. Columns indicate COFs 
+profiled in each experiment. Rows indicate TF motif clusters recruiting each COF. Heatmap cells indicate the maximum motif strength of COF motifs 
+matc hing eac h TF cluster. ( B ) Av erage number of TF clusters identified f or COF. ( C ) Number of unique TF clusters identified in CoR ec e xperiments f or 
+different cell types. ( D ) Number of TF clusters identified for COFs in public PPI databases, individual studies and CoRec experiments. ( E ) Comparison of 
+P300 recruitment motifs that matched the NFAT motif cluster found in Jurkat (top) and SUDHL4 (middle), and a representative NFAT motif from JASPAR. 
+( F ) Comparison of P300 (top) and TBL1XR1 (middle) recruitment motifs in Jurkat that matched the TCF7_LEF motif cluster, and a representative 
+TCF / LEF family motif from JASPAR.
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+10284 
+Nucleic Acids Research , 2024, Vol. 52, No. 17
+
+genes and genes that are constitutively expressed at high lev- 
+els ( 65 , 67 , 68 ). Examining the STRING PPI database, we find 
+that the ETS cluster has the most interactions (718 individual 
+ETS-COF interactions) of any of our reported TF clusters, 
+supporting their broad COF interaction ability. Our data sug- 
+gest that promiscuous COF recruitment across cell types is a 
+feature of the ETS cluster and that more generally this may be 
+a feature of TFs that regulate constitutively expressed genes.
+
+In contrast to the broadly acting TF clusters, cell-type- 
+specific interactions can highlight cell-specific TF functions. 
+For example, the MEF and BCL6 clusters are cell type spe- 
+cific and only recruit COFs in SUDHL4 B cells. BCL6 and 
+MEF2B (member of the MEF cluster) are both crucial reg- 
+ulators of B-cell development, and changes in their COF in- 
+teractions have been implicated in diffuse large B-cell lym- 
+phoma (DLBCL) ( 69-72 ). In our dataset, BCL6 interacts 
+strongly with TBL1XR1. Notably, the BCL6-TBL1XR1 in- 
+teraction is rarely disrupted in germinal center B-cell DL- 
+BCL, the subtype to which SUDHL4 belongs, but is often 
+disrupted in the more aggressive DLBCL subtype known as 
+activated B-cell DLBCL ( 72 ). These results support the abil- 
+ity of CoRec to identify functionally relevant TF-COF inter- 
+actions in a cell-type-specific manner. We further note that 
+because CoRec assays endogenous proteins, it provides a 
+straightforward method to profile the impact of cell-specific 
+mutations on TF-COF interactions and DNA binding, as 
+exemplified by the BCL6-TBL1XR1 interactions in DLBCL 
+subtypes.
+
+TF-COF binding motifs can differ from canonical TF 
+binding motifs 
+A central feature of CoRec is that recruitment motifs are de- 
+termined independently for each COF. Comparison of COF 
+motifs can reveal both COF- and cell-specific differences that 
+suggest additional means for achieving gene regulatory speci- 
+ficity. For example, the NFAT cluster recruits P300 in both 
+Jurkat and SUDHL4 cells, but the recruitment motifs dif- 
+fer between the cell types. In Jurkat cells, the P300 recruit- 
+ment motif reveals a strong preference for a guanine at po- 
+sition 8 (5 ′ -NNTTTCC G NN-3 ′ ), whereas in SUDHL4 cells 
+there is a strong preference for adenine at this position (5 ′ - 
+NNTTTCC A NN-3 ′ ) (Figure 2 E). NFAT family member mo- 
+tifs appear to have a relatively equal preference for A and 
+G at this position and previous studies have noted NFATC2 
+binding to both of these types of sequences, albeit with vary- 
+ing affinities ( 73 ). Strikingly, in SUDHL4 cells, BRD4 and 
+TBL1XR1 are also recruited to NFAT motifs with the same 
+preference for adenine at position 8, suggesting that it is a 
+cell-type-specific difference ( Supplementary Figure S3 B).
+
+COF-specific differences within individual cell types were 
+also observed. For example, TBL1XR1 and P300 are recruited 
+to the TCF7_LEF cluster in Jurkat cells, but the motifs for 
+each COF differ in distinct ways. For P300, position 11 of 
+the motif shows a distinct preference for cytosine, whereas for 
+TBL1XR1 there is little or no base preference at this position 
+(Figure 2 F). In contrast, the TCF_LEF cluster member mo- 
+tifs all indicate a strong-to-moderate preference for guanine at 
+this position (represented by the LEF1 motif for illustration). 
+While the weak preference shown for TBL1XR1 may result 
+from differences in motif generation, the strong cytosine pref- 
+erence for P300 suggests an altered specificity for TF-P300 
+complexes. Cell-specific COF motifs identified by CoRec pro-
+
+vide a means to identify additional mechanisms of TF-COF 
+binding specificity.
+
+Gene expression, protein levels and PPI data do not 
+predict TF-COF interactions 
+To investigate whether messenger RNA (mRNA) levels, pro- 
+tein levels and PPI data can explain our observed cell-specific 
+TF-COF interaction data, we further analyzed our CoRec 
+results from Jurkat and SUDHL4 cell lines for which we 
+have both RNA-seq and whole proteome mass spectrometry 
+data ( 40 ,43 ). The COFs themselves have similar mRNA and 
+protein levels in both cell types ( Supplementary Figure S3 C 
+and D), suggesting that cell-specific TF-COF differences are 
+not a result of COF levels. Focusing on the TFs, we identi- 
+fied 16 TF clusters that recruit COFs in only one of the two 
+cell types (Figure 3 A), which is statistically significant (2.7 
+standard deviations above mean) based on random permu- 
+tations of row labels ( Supplementary Figure S4 A). We then 
+evaluated whether at least one TF associated with each of 
+the 16 TF clusters was differentially expressed [log 2 (FC) > 
+2] on the mRNA or protein level, which could explain the 
+observed cell-specific difference in COF recruitment (Figure 
+3 A and Supplementary Files S8 and S9 ). We found that in 
+75% (12 / 16) of the cases, there was at least one TF clus- 
+ter member that had differential mRNA that might explain 
+the observed COF recruitment differences. Examining pro- 
+teomic data, we find that 63.5% (10 / 16) of the differential 
+COF recruitment could be explained by changing TF protein 
+levels. These numbers were not statistically significant based 
+on row permutation testing ( Supplementary Figure S4 B), sug- 
+gesting that interaction data are not readily explained by gene 
+and protein levels. Finally, we asked whether PPI data from 
+the STRING database would further support predictions of 
+differential recruitment. Of the cases where altered TF-COF 
+interactions were supported by differential mRNA or pro- 
+tein levels, we found that 50% (8 / 16) were also supported 
+by PPI data for the relevant COF, highlighting the difficulty 
+in predicting how TF-COF networks may change across cell 
+types.
+
+Two examples illustrate how we can leverage expression, 
+proteomic and PPI datasets to refine our CoRec measurements 
+and also highlight the importance of cell-specific measure- 
+ments. The MEF cluster recruits P300 in SUDHL4 but not in 
+Jurkat (Figure 2 A). Members of the MEF cluster are expressed 
+in both cell types, but MEF2B and MEF2C are expressed at 
+higher levels in SUDHL4 (Figure 3 B). Examining the protein 
+levels themselves, the trend is even more striking as no MEF 
+members are identified in Jurkat, while MEF2A and MEF2C 
+proteins are both detected in SUDHL4. Furthermore, inter- 
+actions between P300 and both MEF2A and MEF2C have 
+been reported ( 60 ); therefore, a plausible scenario is that dif- 
+ferences in MEF2 TF levels could explain the observed recruit- 
+ment differences we see between SUDHL4 and Jurkat. In con- 
+trast, YY1_YY2 recruits P300 in Jurkat but not in SUDHL4; 
+however, TFs in this cluster show no differences in mRNA or 
+protein levels (Figure 3 C), suggesting that P300 recruitment is 
+likely regulated by post-translational modifications or other 
+mechanisms that differ between these two cell types. These 
+examples demonstrate the difficulty in explaining (or predict- 
+ing) differential recruitment data using mRNA, proteomic and 
+existing PPI data, and highlight the need for cell-specific mea- 
+surements, as afforded by CoRec.
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+Nucleic Acids Research , 2024, Vol. 52, No. 17 
+10285
+
+TF RNA Expression Data
+TF Protein Expression Data
+
+0.0
+2.5
+5.0
+7.5
+10.0
+Relative SUDHL4 Protein (normalized)
+NA
+-4
+-2
+0
+2
+4
+6
+0.0
+
+2.5
+
+5.0
+
+7.5
+
+10.0
+
+SUDHL4 RNA (log2(TPM+1))
+
+Jurkat RNA (log2(TPM+1))
+
+MEF TF cluster
+
+MEF2C
+
+MEF2B
+
+MEF2A
+
+MEF2D
+
+-6
+
+Relative Jurkat Protein (normalized)
+
+-4
+
+-2
+
+0
+
+2
+
+4
+
+6
+
+NA
+MEF2A
+MEF2C
+
+MEF TF cluster
+
+CoRec Specificity
+
+SUDHL4 only
+
+Jurkat only
+
+Differential
+
+No differential
+
+CoRec 
+cell specificity
+
+mRNA diff.
+
+Differential TFs
+
+Protein level diff.
+
+ATF_v1
+OVOL_MYBL
+YY1_YY2
+TCF7_LEF
+GATA
+SOX
+BCL6
+ZBTB33_ZBED1
+SP_KLF_v2
+BHLH_v1
+NR_half
+PAX_v1
+EGR
+ZNF384
+MEF
+NFKB_REL
+
+BRD4
+
+P300
+
+TBL1XR1
+
+Levels of support for 
+CoRec specificity
+
+Differential & PPI supported
+
+Differential supported
+
+No CoRec Interaction
+
+SUDHL4 RNA (log2(TPM+1))
+
+Jurkat RNA (log2(TPM+1))
+
+Relative SUDHL4 Protein (normalized)
+
+Relative Jurkat Protein (normalized)
+
+YY1_YY2 TF Cluster
+YY1_YY2 TF Cluster
+
+NA
+-4
+-2
+0
+2
+4
+6
+
+-4
+
+-2
+
+0
+
+2
+
+4
+
+6
+
+NA
+
+ZNF597
+YY1
+
+0.0
+
+2.5
+
+5.0
+
+7.5
+
+10.0
+
+0.0
+2.5
+5.0
+7.5
+10.0
+
+YY1
+
+ZNF597
+
+YY2
+
+Unsupported
+
+A
+
+B
+
+C
+
+Figure 3. Gene expression, protein levels and PPI data cannot predict cell-specific TF-COF interactions. ( A ) Comparison of CoRec cell specificity to 
+cell-specific mRNA expression, protein levels and PPI data. Column 1: Cell-specific recruitment observed for different TF clusters. Columns 2 and 3: 
+Differential expression or protein levels [log 2 (FC) > 2] for at least one member within each TF cluster that is in the same sense as the cell-specific COF 
+recruitment. Columns 4-6: L e v els of support for COF cell specificity. ‘Differential' indicates support from either differential expression or protein levels. 
+‘PPI' indicates that the indicated COF can interact with at least one of the differential TFs for that cluster. ( B , C ) Comparison of mRNA expression (left) 
+and protein le v els (right) for TFs in Jurkat and SUDHL4 with members of the MEF cluster or the YY1_YY2 cluster highlighted.
+
+CoRec identifies cell state-dependent TF-COF 
+interactions 
+Cell-specific profiling of TF-COF complexes provides a means 
+to examine the TF-COF complexes driving epigenetic changes 
+as cells differentiate and respond to signals. Histone tail acety- 
+lation has been correlated with CRE activity and gene ex- 
+pression changes ( 74-76 ). Therefore, we sought to determine 
+whether profiling KAT-TF interactions could identify tran- 
+scriptional activators important for a given biological output.
+
+We profiled seven COFs from three main KAT subfamilies 
+(P300 / CBP family, GCN5 / PCAF family and MYST family) to 
+examine recruitment of KATs in resting and TCR-stimulated 
+Jurkat T cells. As transcriptional changes downstream of TCR 
+signaling have been found to occur in as little as 1 h ( 77 ), we 
+examined the early changes in KAT recruitment (45 min post- 
+stimulation) that likely initiate the gene expression response.
+
+We observed 111 TF-COF interactions across the KATs 
+and T-cell conditions, involving 43 unique TF motif clusters
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+10286 
+Nucleic Acids Research , 2024, Vol. 52, No. 17
+
+(Figure 4 A). Of the 111 interactions, 20% (22 / 111) of the in- 
+teractions are gained upon T-cell stimulation, 15% (17 / 111) 
+are lost upon stimulation and 65% are present in both con- 
+ditions, demonstrating that even at this early 45-min time 
+point, ∼35% of the TF-COF interactions have been altered. 
+All KATs, except GCN5, exhibited changes in TF interactions 
+in response to T-cell signaling at this time point (Figure 4 B). Of 
+the KATs that showed signal-induced TF cluster interactions, 
+TIP60 exhibited the largest number of clusters that recruited 
+only in the stimulated condition (eight clusters), while MOF 
+had the fewest (one cluster).
+
+Outside of simple loss or gain of interactions, we identified 
+several broad categories based on KAT recruitment, includ- 
+ing 4 TF clusters with strongly induced recruitment (all re- 
+cruited KATs have motif strength > 1.5), 2 TF clusters with 
+partially induced recruitment (multiple recruited KATs have 
+motif strength > 1.5 and constitutive recruitment of other 
+KATs), 3 TF clusters with diminished recruitment (multiple 
+recruited KATs have motif strength < −1.5 and constitu- 
+tive recruitment of other KATs) and 15 TF clusters with re- 
+cruitment specific to only one KAT (Figure 4 A). Examples 
+of motifs with different motif strengths that match the same 
+TF clusters are provided ( Supplementary Figure S5 ). Com- 
+paring the number of KAT-interacting TF clusters to those 
+from cell-specific BioID measurements (HEK293 cells), we ob- 
+served comparable numbers of interactions, i.e. an average of 
+15.9 clusters per COF for CoRec versus 11.8 per COF for 
+BioID ( Supplementary Figure S6 A). The data highlight that 
+even at relatively short stimulation times, we observe large- 
+scale changes in the KAT-TF network of T cells.
+
+Stimulus-dependent acti vator s recruit multiple 
+KATs 
+Canonical downstream activators of TCR and CD28 co- 
+receptor signaling involve three major TF pathways: NF- 
+κB, NFAT and AP-1 ( 78 ,79 ). Interactions between KATs and 
+members of these TF families have been reported to con- 
+tribute to gene activation ( 60 ,80-85 ). To determine whether 
+profiling KAT-TF interactions can identify these TF activa- 
+tors, we identified TF clusters that recruited multiple KATs 
+more strongly after T-cell stimulation (i.e. motif strengths are 
+strictly higher after activation, motif strength > 1.5) (Fig- 
+ure 4 A). Four TF clusters met this criterion--NFKB_REL , 
+NFAT , NR_half and NR_DR1 --two of which match the ex- 
+pected canonical TCR pathways (NF- κB and NFAT). The mo- 
+tifs identified for NFKB_REL and NFAT are consistent with 
+motifs of RelA and NFATC1, regulators known to be acti- 
+vated by TCR / CD28 signaling (Figure 4 A). Relaxing our ac- 
+tivator selection criteria to allow for both constitutive and 
+induced KAT recruitment, we identified two additional clus- 
+ters, AP-1 and STAT . The AP-1 cluster represents the third 
+canonical TCR pathway, and recruits PCAF and TIP60 upon 
+stimulation, but constitutively recruits CBP and P300 (Figure 
+4 A). This differential activator status for AP-1 suggests a more 
+complex KAT interaction landscape than the strict stimulus- 
+induced activators NF- κB and NFAT.
+
+Among our set of strict activators, we also identified two 
+nuclear receptor (NR) TF clusters. The NR_half cluster con- 
+tains motifs defined by a single 5 ′ -AGGTCA-3 ′ -type NR half- 
+site motif, while the NR_DR1 cluster contains motifs defined 
+by direct repeats of the half-site separated by a one nucleotide 
+spacer (DR1). The NR4A family binds the NR_half motifs,
+
+and all members of this family have been shown to be rapidly 
+induced upon TCR stimulation, including as early as 30 min 
+post-stimulation ( 86-88 ). NR4A1 has also been shown to in- 
+teract with PCAF ( 89 ), and we find an increased recruitment 
+of PCAF to the NR_half cluster upon stimulation (Figure 4 A). 
+The NR_DR1 cluster represents motifs bound by a range 
+of type II NRs ( 90 ,91 ). However, peroxisome proliferator- 
+activated receptor (PPAR) TF family binds as heterodimers 
+with retinoid X receptor α (RXR α) to NR_DR1 cluster mo- 
+tifs ( 90 ), and both the PPAR family and RXR α play a role 
+in T-cell activation, regulating cytokine expression and con- 
+tributing to T-cell survival ( 92 ,93 ). We note that the NR_half 
+and NR_DR1 clusters recruit distinct repertoires of KATs, 
+supporting the conclusion that separate NR complexes bind 
+to each motif. These results demonstrate that profiling KAT 
+interactions can provide a protein-level approach to identify 
+transcriptional activators of cell signaling events.
+
+Promiscuous KAT recruitment is a feature of 
+transcriptional acti vator s in T cells 
+KATs catalyze deposition of different repertoires of histone 
+acetylation marks ( 75 ,94 ) (Figure 5 A), many of which can fa- 
+cilitate, or are correlated with, enhanced transcription ( 95 ,96 ). 
+Genome-wide maps of H3K27ac and P300 binding are widely 
+used to predict enhancer activity ( 97-99 ); therefore, we antici- 
+pated that TF activators may interact strongly with P300 (and 
+paralog CBP) following TCR stimulation. However, the sim- 
+ple combination of H3K27ac marks and P300 binding does 
+not identify all enhancers ( 76 , 100 , 101 ), and recruitment of 
+other KATs (e.g. PCAF, GCN5, TIP60, MOZ and MOF) has 
+been observed at active regulatory elements ( 74 , 95 , 100 , 102 ). 
+These observations support a model in which many KATs are 
+recruited to active regulatory elements ( 95 ); however, it is not 
+clear whether this is by individual TFs each recruiting separate 
+KA Ts, by promiscuous KA T recruitment by TFs or by a combi- 
+nation of recruitment by TFs and other chromatin-associated 
+factors (e.g. chromatin marks or other regulatory COFs).
+
+In light of these findings, we re-examined the KAT recruit- 
+ment specificity of both stimulus-dependent and constitutive 
+activators. Focusing first on strict stimulus-induced TF acti- 
+vators ( NFKB_REL , NFAT , NR_DR1 , NR_half ), we find in- 
+duced recruitment of paralogs CBP and P300 that deposit 
+H3K27ac, as well as induced recruitment of PCAF and TIP60 
+that deposit different histone marks (Figure 5 B). When also 
+considering AP-1, the other canonical TCR signaling TF path- 
+way, we find that stimulus-enhanced PCAF recruitment was 
+the one common feature across all stimulus-induced TF ac- 
+tivators. PCAF is known to deposit H3K9ac and H3K14ac, 
+both marks that have been correlated with active regula- 
+tory elements ( 101 ). Notably, we did not find a widespread 
+stimulus-dependent increase in recruitment for MOZ, MOF 
+and GCN5 (Figure 4 A and B). These observations demon- 
+strate that stimulus-specific TF activators downstream of TCR 
+signaling interact with multiple KATs in a signal-dependent 
+fashion that would predict deposition of a number of histone 
+acetylation marks at activated regulatory elements.
+
+Studies have identified binding of multiple KATs at active 
+transcriptional regulatory elements in resting T cells ( 74 ,95 ). 
+Therefore, we next examined constitutive recruiters in our 
+dataset to assess the repertoires of KATs recruited. We iden- 
+tified five TF clusters that exhibit constitutive, promiscu- 
+ous recruitment ( > 4 KATs with motif strength > 3 in both
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+Nucleic Acids Research , 2024, Vol. 52, No. 17 
+10287
+
+Family
+
+GCN5/PCAF
+
+MYST
+
+P300/CBP
+
+Condition
+
+Stimulated
+
+Untreated
+
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+Motif Strength
+
+Condition
+
+Family
+
+CBP
+P300
+PCAF
+GCN5
+TIP60
+MOF
+MOZ
+
+NFKB_REL
+NFAT
+NR_DR1
+NR_half
+
+AP-1
+STAT
+
+TCF7_LEF
+SOX
+ZF_v2
+
+ETS
+YY1_YY2
+IRF_STAT
+RUNX
+BHLH_v1
+
+NR_DR5
+E2F_v2
+TFAP2
+ZFP57
+ZNF384
+EGR
+FOX
+OVOL_MYBL
+PRDM1
+SP_KLF_v1
+ATF_v1
+ZNF143_ZNF76
+
+MAF_NRL
+ZBTB26
+ZNF24
+
+ZBED2
+RBPJ_ZNF75
+EBF
+BHLH_v4
+PLAGL2
+HD_v3
+PLAG1
+POU_v2
+E2F_v1
+ZNF682
+HINFP
+NR_DR0
+SP_KLF_v2
+GATA
+PAX_v1
+
+Recruits only in stimulated
+
+Recruits only in untreated
+
+Recruits in both conditions
+
+Number of TF Motif Clusters
+
+30
+25
+20
+10
+15
+5
+0
+
+CBP
+P300
+PCAF
+GCN5
+MOF
+TIP60
+MOZ
+
+18
+
+16
+
+25
+
+4
+
+20
+
+14
+14
+
+Strongly induced 
+recruitment
+
+Strong consitutive 
+recruitment
+
+Weakened 
+recruitment
+
+Mixed 
+recruitment
+
+Weak consitutive 
+recruitment
+
+COF-specific 
+recruitment
+
+Partially Induced 
+recruitment
+
+A
+
+B
+
+Figure 4. KAT-TF interaction network reveals KAT and TF specificities. ( A ) Heatmap of KAT-TF interaction network. Columns indicate profiled KATs and 
+experimental conditions: untreated Jurkat T cells or 45 min post-TCR stimulation. Rows indicate TF motif clusters recruiting each COF. Heatmap cells 
+indicate the maximum motif strength of COF motifs matching each TF cluster. ( B ) Total number of TF clusters recruiting each KAT and condition 
+specificity.
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+10288 
+Nucleic Acids Research , 2024, Vol. 52, No. 17
+
+0.00
+0.25
+0.50
+0.75
+1.00
+
+NF-kB
+
+CBP
+P300
+PCAF
+TIP60
+
+NFAT
+
+NR_DR1
+
+NR_half
+
+0.00
+0.25
+0.50
+0.75
+1.00
+
+0.00
+0.25
+0.50
+0.75
+1.00
+
+0.00
+0.25
+0.50
+0.75
+1.00
+
+Condition
+
+Stimulated
+Untreated
+H3K27ac
+H3K18ac
+H2BNTac
+
+H3K9ac
+H3K14ac
+H3K18ac
+
+H2A / H2A.ZK5ac
+
+H4K5ac
+H4K8ac
+H4K12ac
+
+H2A/
+H2AZ H2B
+
+H3
+H4
+
+K5
+
+K14
+
+K9
+K12
+
+NT
+
+K5
+K8
+K16
+K18
+K23
+
+K27
+
+PCAF/GNC5
+P300/CBP
+
+MOF
+TIP60
+
+MOZ
+
+0.00
+
+0.25
+
+0.50
+
+0.75
+
+1.00
+
+BHLH_v1
+
+ETS
+
+IRF_STAT
+
+RUNX
+
+YY1_YY2
+
+0.00
+
+0.25
+
+0.50
+
+0.75
+
+1.00
+
+0.00
+
+0.25
+
+0.50
+
+0.75
+
+1.00
+
+0.00
+
+0.25
+
+0.50
+
+0.75
+
+1.00
+
+0.00
+
+0.25
+
+0.50
+
+0.75
+
+1.00
+
+CBP
+P300
+PCAF
+GCN5
+TIP60
+MOF
+MOZ
+
+H2A / H2A.ZK5ac
+
+H4K5ac
+H4K8ac
+H4K12ac
+
+H3K27ac
+H3K18ac
+H2BNTac
+
+H3K9ac
+H3K14ac
+H3K18ac
+
+H4K5ac
+H4K8ac
+H4K16ac
+
+H3K23ac
+
+H3K9ac
+
+Condition
+
+Stimulated
+Untreated
+
+P300 CoRec motif
+RELA JASPAR motif
+
+PCAF CoRec motif
+NFATC4 JASPAR motif
+
+TIP60 CoRec motif
+
+CBP CoRec motif
+PPARG::RXRA JASPAR motif
+
+NR4A1 JASPAR motif
+
+Normalized Motif Strength
+
+(fraction of COF max)
+Normalized Motif Strength
+
+(fraction of COF max)
+
+A
+
+B
+
+C
+
+Figure 5. KAT-TF interactions re v eal promiscuous KAT recruitment. ( A ) Schematic indicating histone ly sine residues acetylated b y different KATs. ( B ) COF 
+recruitment of four TF clusters with TCR stimulation-induced recruitment. COF recruitment is quantified by a normalized motif strength relative to the 
+maximum for each KAT. Histone acetylation marks catalyzed by each KAT are indicated. Representative COF motifs matching each TF cluster are shown 
+along with matching TF motifs from JASPAR. ( C ) COF recruitment of constitutively recruiting TF clusters. COF recruitment is quantified as in panel (B).
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+Nucleic Acids Research , 2024, Vol. 52, No. 17 
+10289
+
+conditions): ETS , YY1 , IRF_STAT , RUNX and bHLH (Fig- 
+ure 5 C). TFs from these families are known to regulate either 
+housekeeping genes (ETS, YY1) ( 65 , 103 , 104 ) or genes associ- 
+ated with T-cell functions (ETS, RUNX, bHLH, IRF_ST A T) 
+( 105-109 ). For example, IRF1 and IRF4 act as competing 
+pioneer factors in T cells ( 105 ), and members of ETS and 
+RUNX were found to occupy the vast majority of accessi- 
+ble chromatin regions in mouse CD4 and CD8 T cells ( 106 ). 
+These data demonstrate that broadly acting T-cell activators 
+are associated with, and can be identified by, constitutive 
+KAT recruitment. Furthermore, the observation that KATs are 
+promiscuously recruited to constitutive activators provides 
+a mechanism for the widespread co-occupancy observed for 
+KATs and multiple histone acetylation marks at regulatory el- 
+ements in T cells ( 74 ,110 ).
+
+CBP and P300 paralogs exhibit unique KAT 
+recruitment profiles 
+CBP and P300 are paralogous KATs with homologous TF- 
+interacting domains ( 111 ). Despite their sequence homology 
+and co-occupancy at many genomic loci ( 74 ), studies have 
+identified functional differences between them ( 112-114 ). 
+Strikingly, while we find a number of TFs that recruit both 
+CBP and P300, we find numerous differences in their recruit- 
+ment profiles. There are 10 TF clusters that recruit both P300 
+and CBP, 8 that uniquely recruit CBP and 6 that are unique to 
+P300 (Figure 4 A). However, even for the 10 shared TF clus- 
+ters, 6 exhibit different patterns of condition-specific recruit- 
+ment. For example, the E2F_v2 cluster recruits CBP in both 
+resting and stimulated Jurkat cells but recruits P300 only in 
+the stimulated condition. TFs in this cluster are implicated in 
+controlling the proliferation of T cells after TCR stimulation 
+and have been shown to recruit both P300 and CBP to ac- 
+tivate target genes ( 115 ). The interaction data indicate joint 
+recruitment of CBP and P300 upon stimulation, but a CBP- 
+specific role in resting T cells. Overall, our data demonstrate 
+that CBP and P300 exhibit differential recruitment profiles in 
+both resting and TCR-stimulated T cells, providing a possible 
+mechanism for their overlapping yet specific functions.
+
+KAT-TF interactions highlight ascertainment bias in 
+PPI databases 
+To evaluate potentially novel KAT-TF interactions in our 
+dataset, we compared our results to PPI data in the STRING 
+database (see the ‘Materials and methods' section) ( 60 ). This 
+database contains both direct and indirect associations be- 
+tween proteins, and includes PPIs determined from exper- 
+iments as well as computational predictions such as text 
+mining or conserved co-expression ( 60 ). Evaluating KAT-TF 
+interactions at the level of TF clusters, we find that 40% 
+(44 / 111) of our KAT-TF interactions represent previously un- 
+reported interactions (Figure 6 A). We identified at least one 
+unreported TF cluster interaction for every KAT, except for 
+P300. Strikingly, the majority of interactions with MOF and 
+MOZ were unreported (85.7% and 92.9%, respectively). This 
+was in contrast to P300 and CBP, where most TF cluster inter- 
+actions had been previously reported (Figure 6 B). To evaluate 
+whether the number of novel interactions we find might be 
+explained by the extent to which a KAT has been previously 
+studied, we compared the number of PPIs for each KAT in 
+the STRING database to the percent of known KAT-TF in- 
+teractions in our data (Figure 6 C). We identified a clear rela-
+
+tionship (logarithmic fit, adjusted R 2 = 0.92, P -value < 0.01) 
+that suggests that the number of unreported interactions iden- 
+tified for each KAT is likely a result of ascertainment bias of 
+PPIs reported in the public databases. These data indicate that 
+interactions with certain KATs are understudied, and suggest 
+that similar biases may be true for other COFs.
+
+KAT recruitment by NF- κB correlates with H3K27ac 
+levels at induced genes 
+We found that TF activators downstream of TCR signaling 
+gained interactions with KATs by 45 min post-stimulation. 
+To determine whether changes in histone acetylation are ob- 
+served at this early time point, and whether they relate to 
+changes in KAT-TF interactions, we performed ChIP-seq for 
+H3K27ac marks in resting and TCR-stimulated (45 min) Ju- 
+rkat T cells. We identified a total of 25,481 H3K27ac ChIP- 
+seq peaks across both conditions, with 150 peaks gaining 
+H3K27ac post-stimulation [FDR < 0.01, log 2 (FC) > 2] and 
+27 peaks losing acetylation [FDR < 0.01, log 2 (FC) < −2] (Fig- 
+ure 7 A). A representative locus of the known TCR-induced 
+gene RelB showed induced acetylation peaks (Figure 7 D); 
+Gene Ontology analysis of genes associated with induced 
+peaks returns terms related to stimulated T cells, including 
+‘T-cell activation' ( Supplementary Figure S7 A and B). To re- 
+late changes in acetylation with gene expression, we com- 
+pared genes that were associated with increased acetylation 
+[log 2 (FC) > 2] to genes that did not change [log 2 (FC) < 
+0.5 and log 2 (FC) > −0.5] or were reduced [log 2 (FC) < −2]. 
+Genes with induced acetylation were expressed at lower lev- 
+els prior to stimulation (Figure 7 B) and at higher levels post- 
+stimulation (Figure 7 C); these genes included many known 
+activated T-cell genes, including NR4A1 , EGR3 and IL2RA 
+(encoding CD25) (Figure 7 A).
+
+As H3K27ac marks are deposited by P300 and CBP, we 
+examined whether motifs from TF clusters with enhanced 
+CBP / P300 recruitment following stimulation were enriched 
+in the promoters that gained acetylation. We found that NF- 
+κB motifs, those associated with the strongest induced re- 
+cruitment of both CBP and P300, were the only significantly 
+enriched motifs in these promoters compared to promoters 
+that did not gain acetylation (Figure 7 E). This is consistent 
+with other studies showing that induced H3K27ac marks are 
+dependent on NF- κB under specific stimulation conditions 
+( 116 ,117 ). In contrast, motifs from the two strongest constitu- 
+tive recruiters of P300 and CBP, the IRF_STAT and ETS clus- 
+ters, were not enriched in induced genes but were enriched in 
+promoters with constitutive acetylation. Further supporting 
+the role of NF- κB in altering acetylation levels and promot- 
+ing gene activation, genes associated with induced H3K27ac 
+peaks are enriched in NF- κB target genes (Figure 7 F). For ex- 
+ample, within the cis- regulatory regions of the NF- κB target 
+gene RelB , there are several regions of increased acetylation 
+that overlap κB binding sites, and previous studies have indi- 
+cated that the RelB transcription is dependent on NF- κB RelA 
+binding (Figure 7 D) ( 118 ). To further evaluate the impact of 
+NF- κB sites on H3K27ac marks, we examined whether the 
+number of predicted κB binding sites that overlapped with the 
+H3K27ac peaks correlated with H3K27ac levels. We found a 
+statistically significant increase in H3K27ac levels with a sin- 
+gle NF- κB site, and a further increase with two sites, but no 
+further gain beyond two sites (Figure 7 G). These results sug- 
+gest that the stimulus-enhanced CBP / P300 interactions seen
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+10290 
+Nucleic Acids Research , 2024, Vol. 52, No. 17
+
+Condition
+
+Stimulated
+Untreated
+
+Family
+
+GCN5/PCAF
+MYST
+
+P300/CBP
+
+Condition
+
+Family
+
+CBP
+P300
+PCAF
+GCN5
+TIP60
+MOF
+MOZ
+
+TF cluster-COF interaction
+
+Previously documented
+Novel
+
+No interaction in CoRec
+
+Novel
+
+Previously reported
+AP-1
+ATF_v1
+BHLH_v1
+BHLH_v4
+E2F_v1
+E2F_v2
+
+EBF
+EGR
+ETS
+FOX
+GATA
+HD_v3
+HINFP
+IRF_STAT
+MAF_NRL
+NFAT
+NFKB_REL
+NR_DR0
+NR_DR1
+NR_DR5
+NR_half
+OVOL_MYBL
+PAX_v1
+PLAG1
+PLAGL2
+POU_v2
+PRDM1
+RBPJ_ZNF75
+RUNX
+
+SOX
+SP_KLF_v1
+SP_KLF_v2
+STAT
+TCF7_LEF
+TFAP2
+YY1_YY2
+ZBED2
+ZBTB26
+ZF_v2
+ZFP57
+ZNF143_ZNF76
+ZNF24
+ZNF384
+ZNF682
+
+5
+
+10
+
+0
+
+20
+
+25
+
+# of TF clusters
+
+CBP
+
+P300
+
+PCAF
+
+GCN5
+
+MOF
+
+TIP60
+
+MOZ
+
+CBP
+
+P300
+
+PCAF
+
+GCN5
+
+TIP60
+
+MOF
+MOZ
+
+0%
+
+20%
+
+40%
+
+60%
+
+80%
+
+100%
+
+% of CoRec Interactions previously reported
+
+600
+0
+100
+200
+300
+400
+500
+700
+Number of PPIs per COF
+
+R2 = 0.919
+p-value = 0.0004
+
+15
+
+A
+B
+
+C
+
+Figure 6. CoRec provides a means to profile TF recruitment of understudied KATs. ( A ) Heatmap indicating no v el KAT-TF interactions. Columns indicate 
+profiled KATs and e xperimental conditions: untreated J urkat T cells or 45 min post-TCR stimulation. R o ws indicate TF motif clusters recruiting each COF. 
+Heatmap cells indicate whether PPIs with each KAT and a member of the TF clusters ha v e been reported in a public PPI database. ( B ) Proportion of 
+KAT-TF cluster interactions that are no v el. Interactions annotated as in panel (A). ( C ) Percentage of KAT-TF interactions reported in PPI databases 
+compared to the total number of PPIs reported for that KAT.
+
+for NF- κB factors correspond to concomitant gains in histone 
+acetylation and induced gene expression.
+
+Heterotypic clusters of KAT-recruiting TF sites 
+correlate with promoter H3K27ac levels 
+We identified a number of TF clusters that constitutively re- 
+cruit KATs (Figure 4 A) and hypothesized that they likely 
+play a role in histone acetylation levels in both resting and 
+stimulated T cells. To test this hypothesis, we examined 
+whether the presence of TF motifs associated with constitutive 
+CBP / P300 recruitment correlated with constitutive genome- 
+wide H3K27ac levels at gene promoters, defined as the re- 
+gion from 500 bp upstream to 100 bp downstream of a gene's 
+TSS. We first examined whether multiple instances of the 
+CBP / P300-recruiting motifs predict higher promoter acetyla- 
+tion levels, and we found significantly higher levels of pro- 
+moter acetylation with the occurrence of up to three motifs 
+(Figure 7 H). As a control, we examined the impact of motifs 
+that do not recruit CBP / P300 but do recruit MOZ / MOF, and 
+we found no increase beyond one motif for this group. Given 
+that CBP and P300 were recruited by several TF clusters, we 
+then asked whether heterotypic motif groups--defined by mo- 
+tif matches from different TF clusters--were also predictive 
+of acetylation levels. Strikingly, we found an even stronger 
+trend in which promoters with motifs from up to five or more 
+CBP / P300-recruiting TF clusters predicted increasingly higher
+
+acetylation levels. This trend was not seen with motifs from TF 
+clusters that recruit only MOZ / MOF and not CBP / P300 (Fig- 
+ure 7 I). This trend of acetylation levels with heterotypic motif 
+clusters was also stronger than that seen for homotypic mo- 
+tif clusters ( Supplementary Figure S7 C). These results demon- 
+strate that KAT-TF networks can determine TF families that 
+are predictive of genome-wide acetylation levels, and that high 
+levels of promoter acetylation are likely a result of heterotypic 
+clusters that contain binding sites for multiple KAT-recruiting 
+TFs from distinct families.
+
+Discussion
+
+CoRec is a method for rapid profiling of cell-specific TF-COF 
+complexes and provides an alternative to other methods for 
+high-throughput analysis of PPIs that focuses on DNA-bound 
+TF-COF complexes. In CoRec, TFs that recruit target COFs 
+are inferred using DNA binding motifs. As multiple TFs can 
+often bind the same motif, our assay provides an aggregate, 
+quantitative measure of COF recruitment by TFs that may 
+bind the same DNA sites in vivo , which is quantified as the 
+motif strength (Figure 1 E). We demonstrate that CoRec can 
+be used to identify cell-specific TF-COF interactions for dif- 
+ferent classes of COFs (Figure 2 A). Profiling KAT-TF inter- 
+actions in resting and stimulated Jurkat T cells, we found 
+that 35% of the interactions occurred only in one condition,
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+Nucleic Acids Research , 2024, Vol. 52, No. 17 
+10291
+
+45,000 kb
+45,005 kb
+45,010 kb
+45,015 kb
+45,020 kb
+45,025 kb
+45,030 kb
+45,035 kb
+10
+
+0
+10
+
+0
+10
+
+0
+10
+
+0
+
+UT_H3K27ac
+Rep1
+
+UT_H3K27ac
+Rep2
+
+T_H3K27ac
+Rep1
+
+T_H3K27ac
+Rep2
+
+Predicted ΚB 
+sites
+
+RELB
+
+B
+A
+RELB
+
+KCNN1
+
+NR4A1
+
+TNFRSF18
+USP7
+NR4A3
+ABR
+
+CD7
+EGR2
+
+TSHR
+
+CLPTM1L
+
+FOSB
+
+NR4A1
+
+IL2RA
+
+0
+
+20
+
+40
+
+60
+
+0
+-2
+2
+4
+
+EGR3
+
+C
+
+ns
+ns
+
+***
+
+****
+
+**
+
+ns
+
+0.00
+
+0.05
+
+0.10
+
+0.15
+
+Motif Enrichment (AUC − 0.5)
+
+Induced vs. unchanged
+Unchanged vs. unacetylated
+
+ETS
+IRF_STAT
+NFKB_REL
+Motif Cluster
+
+H3K27ac log2(FC)
+
+-log10(FDR)
+
+Number of motif clusters in the promoter
+
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+14
+****
+
+>2 
+no change
+
+percent (%) of genes that are
+
+known NF-ΚB targets
+
+H3K27ac log2(FC)
+
+E
+
+****
+
+Unstimulated Jurkat gene
+
+expression (log2(TPM+1))
+
+*
+ns
+
+0
+
+5
+
+10
+
+15
+
+H3K27ac log2(FC)
+< -2 no change
+> 2
+
+0
+
+5
+
+10
+
+Stimulated Jurkat gene
+
+expression (log2(FC))
+
+H3K27ac log2(FC)
+< -2 
+no change
+> 2
+
+****
+
+ns
+
+****
+
+D
+
+-2
+
+0
+
+2
+
+4
+
+6
+
+0
+1
+2
+3
+4+
+Number of ΚB binding sites in peak
+
+***
+***
+ns
+
+ns
+
+H3K27ac log2(FC)
+
+F
+G
+
+H
+I
+
+****
+****
+*
+ns
+
+ns
+ns
+
+****
+
+** ns
+ns
+ns
+ns
+
+CBP/P300
+MOZ/MOF
+
+0
+
+5
+
+10
+
+15
+
+20
+
+H3K27ac ChIP−seq peak score
+
+0
+1
+2
+3
+4
+5+
+0
+1
+2
+3
+4
+5+
+Number of motif sites in the promoter
+
+****
+****
+***
+
+*
+
+ns
+
+ns
+
+****
+****
+**
+
+ns
+ns
+
+ns
+
+CBP/P300
+MOZ/MOF
+
+0
+1
+2
+3
+4
+5+
+0
+1
+2
+3
+4
+5+
+
+0
+
+5
+
+10
+
+15
+
+20
+
+H3K27ac ChIP−seq peak score
+
+Motif Sites
+Motif Clusters
+
+(e.g., 4 motif sites)
+(e.g., 3 motif clusters)
+
+Figure 7. P300 / CBP recruitment identifies TFs associated with genome-wide H3K27ac le v els. ( A ) Differential H3K27ac peaks in TCR-stimulated Jurkat T 
+cells. Log 2 (FC) of H3K27ac levels between untreated and 45 min post-TCR stimulation conditions. Select genes linked to differential acetylation peaks 
+are indicated. ( B ) Gene expression levels in unstimulated Jurkat for genes associated with TCR-stimulated decreasing [log 2 (FC) < −2], unchanging 
+[ −0.5 < log 2 (FC) < 0.5] or increasing [log 2 (FC) > 2] H3K27ac le v els at associated peaks. ( C ) TCR-stimulated gene expression changes (2 h 
+post-stimulation) for gene sets defined as in panel (B). ( D ) ChIP-seq H3K27ac tracks in untreated (UT_H3K27ac) and 45 min TCR-treated (T_H3K27ac) 
+Jurkat cells. κB binding sites predicted within the region are indicated. ( E ) Enrichment of motifs from TF clusters in loci defined by differential H3K27ac 
+le v els. ( F ) Proportion of known NF- κB target genes associated with induced H3K27ac. ( G ) Impact of κB site number on changes in H3K27ac levels at 
+ChIP-seq peaks. ( H ) Impact of the number of specific COF-recruiting motifs on promoter H3K27ac le v els (peak scores). Motifs e v aluated in gene 
+promoters ( −500 nt to +100 nt from TSS). Data shown for motifs recruiting CBP / P300 (left panel) and motifs recruiting MOZ / MOF and not CBP / P300 
+(right panel). ( I ) Impact of the number of COF-recruiting motifs from unique TF clusters (i.e. heterotypic motifs) on promoter H3K27ac le v els (peak 
+scores). Motif identity and promoter elements defined as in panel (H). Adjusted P -values are as follows: P > 0.05 (ns), * P ≤0.05, ** P ≤0.01, 
+*** P ≤0.001 and **** P ≤0.0001.
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+10292 
+Nucleic Acids Research , 2024, Vol. 52, No. 17
+
+highlighting the importance of cell context for TF-COF in- 
+teractions. These differences in interactions may be due to 
+changes at the transcriptional level, altered nuclear localiza- 
+tion or post-translational modifications that alter PPIs. We 
+show that profiling interactions with KATs provides a means 
+to identify transcriptional activators and propose that using 
+CoRec to profile interactions with other classes of COFs can 
+provide a means to characterize TF function. CoRec can be 
+readily applied to different cell systems, requiring only nuclear 
+extracts and COF antibodies for labeling. We anticipate that 
+using CoRec in different cell states and disease contexts (e.g. 
+different cancer cell types) will provide insights into how TF-
+COF networks alter chromatin state and gene regulation.
+
+Investigating regulators of histone acetylation, we find that 
+promiscuous recruitment of KATs is a prominent feature in 
+our KAT-TF network in T cells, with 66% (29 / 44) of TF 
+clusters recruiting at least two KATs and 30% (13 / 44) re- 
+cruiting at least four KATs (Figure 4 A). The recruitment of 
+multiple different KATs to the same DNA sites, whether by 
+single TFs or by paralogous TFs that bind the same DNA 
+sites, predicts co-occurrence of KATs and their cognate his- 
+tone acetylation marks at regulatory elements. Indeed, stud- 
+ies in primary T cells that examined genome-wide binding of 
+five KATs (P300, CBP , PCAF , MOF , TIP60) ( 74 ) and the occur- 
+rence of 18 acetylation marks ( 110 ) reported widespread colo- 
+calization of these KATs and histone acetylation marks. This 
+widespread co-occurrence suggests low KAT specificity for 
+many genes, which is at odds with genetic perturbation data 
+for individual KATs ( 95 ). These observations led Anamika 
+et al. ( 95 ) to propose a model in which initiation of gene ex- 
+pression is mediated by specific KATs, whereas maintenance 
+of expression requires less KAT specificity and involves the re- 
+cruitment of many KATs to the acetylated chromatin environ- 
+ment. As KAT complexes often contain bromodomains, the 
+authors proposed that KAT co-occurrence may result from 
+bromodomain-mediated interactions with acetylated histone 
+tails ( 95 ). While our data are consistent with this model, it 
+suggests that the KAT co-occurrence at regulatory elements 
+is also the result of promiscuous KAT recruitment by consti- 
+tutive TF activators. Beyond the mechanisms by which mul- 
+tiple marks are deposited at regulatory elements, it also re- 
+mains unclear what roles these multiple acetylation marks 
+play for maintenance of gene expression. One potential expla- 
+nation is that dynamic TF-COF interactions ( 119 ), in com- 
+bination with active deposition and removal of acetylation 
+marks ( 120 ), make multiple acetylation marks necessary in 
+order to maintain open chromatin and create a more constant 
+level of expression. Future studies that integrate TF-COF in- 
+teraction data with gene perturbation approaches should help 
+to clarify the roles of constitutive TF activators on promiscu- 
+ous KAT recruitment and the impact of different KATs on the 
+maintenance of basal levels of gene expression.
+
+The combinatorial action of multiple TFs is a feature of eu- 
+karyotic enhancers and promoters; however, deciphering the 
+individual roles of TFs within regulatory elements remains a 
+challenge ( 121 ). Here, we sought to understand the role of TFs 
+by examining their recruitment of COFs associated with spe- 
+cific epigenetic marks. We focused on H3K27ac marks asso- 
+ciated with the activity of promoters and enhancers. To char- 
+acterize potential activators in T cells, we profiled TFs that 
+recruit the KATs CBP and P300 that deposit H3K27ac. In 
+TCR-activated T cells, we found that the NF- κB family had 
+the strongest stimulus-induced recruitment for both CBP and
+
+P300, and that NF- κB family motifs were the most enriched 
+in loci that gained H3K27ac (Figures 5 B and 7 ). These re- 
+sults are consistent with the known role of NF- κB as a potent 
+activator downstream of T-cell signaling ( 78 , 79 , 122 , 123 ). In 
+resting T cells, we identified a number of TF clusters that re- 
+cruit either CBP or P300 (Figure 4 A). Unexpectedly, we found 
+that heterotypic clusters of these TF motifs at individual pro- 
+moters were correlated strongly with the H3K27ac levels (Fig- 
+ure 7 I), and were more predictive than the total number of 
+TF motifs (Figure 7 H) or the number of homotypic motifs 
+( Supplementary Figure S7 C). We hypothesize that heterotypic 
+motif clusters may be predictive of H3K27ac as both CBP and 
+P300 contain multiple TF-interacting subdomains ( 111 ) that 
+could facilitate synergistic CBP / P300 recruitment ( 13 ,121 ). 
+Indeed, a recent study has highlighted the individual roles of 
+these subdomains in P300 genome-wide binding ( 55 ). It is 
+unclear whether similar relationships exist for other histone 
+marks; however, similar studies performed for other classes of 
+COFs should provide insight into how heterotypic motif clus- 
+ters relate to additional features of promoters or enhancers. 
+We anticipate that a modified version of the CoRec design 
+could be used to study cooperative COF recruitment by motif 
+pairs, which might provide additional insight into the role of 
+motif clusters in COF recruitment.
+
+We highlight several limitations of our method and study. 
+The first is that our assay identifies TFs at the level of TF clus- 
+ters defined by similar DNA binding motifs, and not at the 
+level of individual TFs. Integration with other data, such as 
+gene expression data, protein abundance data or published 
+PPI data, can be used to refine observations. The second is 
+that CBP / P300 recruitment is inferred through the presence 
+of H3K27ac and not by direct measurement of their binding. 
+We tried CUT&RUN and ChIP-seq of both P300 and CBP 
+in Jurkat T cells but were unable to recover high-confidence 
+peaks. We note that others have recently commented on diffi- 
+culties for P300 ( 55 ).
+
+Data availability
+
+The PBM data are available in the article and in its online 
+supplementary material . Software used to analyze the PBM 
+data is provided freely at https:// github.com/ Siggers-Lab/ 
+CoRec and https:// doi.org/ 10.6084/ m9.figshare.26364901 . 
+Locations and sources of publicly available RNA-seq and 
+A T AC-seq that were used in this study are detailed in the 
+‘Materials and methods' section. PBM data and ChIP-seq 
+data underlying this article are available in GEO under acces- 
+sion number GSE266127 ( https:// www.ncbi.nlm.nih.gov/ geo/ 
+query/acc.cgi?acc=GSE266127 ).
+
+Supplementary data
+
+Supplementary Data are available at NAR Online.
+
+A c kno wledg ements
+
+Author contributions : M.M.I., J.L.K., T .D.G. and T .S. jointly 
+conceived of the study. R.M. and D.B. developed the soft- 
+ware to design, analyze and visualize the CoRec experiments. 
+M.M.I. and H.H. performed the experimental work. J.L.K. 
+and R.Z. performed preliminary experiments. M.M.I., R.M., 
+H.H. and T.S. analyzed and interpreted the experimental re- 
+sults. M.M.I., R.M. and T.S. wrote the manuscript.
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+Nucleic Acids Research , 2024, Vol. 52, No. 17 
+10293
+
+Funding
+
+National Institutes of Health [R01 A116829, R21 HG011289 
+and RO1 AI51051 to T.S.]; Genome Science Institute, Boston 
+University (to T.S. and T.D.G.). Funding for open access 
+charge: National Institutes of Health [RO1 AI51051].
+
+Conflict of interest statement
+
+None declared.
+
+References
+
+1. Levine, M. and Tjian, R. (2003) Transcription regulation and 
+animal diversity. Nature , 424 , 147-151.
+2. Lambert, S.A. , Jolma, A. , Campitelli, L.F. , Das, P.K. , Y in, Y. , 
+Albu, M. , Chen, X. , Taipale, J. , Hughes, T.R. and Weirauch, M.T. 
+(2018) The human transcription factors. Cell , 172 , 650-665.
+3. Roeder,R.G. (2019) 50+ years of eukaryotic transcription: an 
+expanding universe of factors and mechanisms. Nat. Struct. Mol. 
+Biol., 26 , 783-791.
+4. Medvedeva, Y.A. , Lennartsson, A. , Ehsani, R. , Kulakovskiy, I.V. , 
+Vorontsov, I.E. , Panahandeh, P. , Khimulya, G. , Kasukawa, T. and 
+F ANTOM ConsortiumF ANTOM Consortium and Drabløs,F. 
+(2015) EpiFactors: a comprehensive database of human 
+epigenetic factors and complexes. Database , 2015 , bav067.
+5. Green,M.R. (2005) Eukaryotic transcription activation: right on 
+target. Mol. Cell , 18 , 399-402.
+6. Chen, H. and Pugh, B.F. (2021) What do transcription factors 
+interact with? J. Mol. Biol., 433 , 166883.
+7. Wang, Z. , Wang, P. , Li, Y. , Peng, H. , Zhu, Y. , Mohandas, N. and Liu, J. 
+(2021) Interplay between cofactors and transcription factors in 
+hematopoiesis and hematological malignancies. Signal Transduct. 
+Target. Ther., 6 , 24.
+8. Bannister, A.J. and Kouzarides, T. (2011) Regulation of chromatin 
+by histone modifications. Cell Res. , 21 , 381-395. 
+9. Glass, C.K. and Rosenfeld, M.G. (2000) The coregulator exchange 
+in transcriptional functions of nuclear receptors. Genes Dev., 14 , 
+121-141.
+10. Dilworth, F.J. and Chambon, P. (2001) Nuclear receptors 
+coordinate the activities of chromatin remodeling complexes and 
+coactivators to facilitate initiation of transcription. Oncogene , 
+20 , 3047-3054.
+11. Métivier, R. , Stark, A. , Flouriot, G. , Hübner, M.R. , Brand, H. , 
+Penot, G. , Manu, D. , Denger, S. , Reid, G. , Koš, M. , et al. (2002) A 
+dynamic structural model for estrogen receptor- α activation by 
+ligands, emphasizing the role of interactions between distant A 
+and E domains. Mol. Cell , 10 , 1019-1032.
+12. Merika, M. and Thanos, D. (2001) Enhanceosomes. Curr. Opin. 
+Genet. Dev., 11 , 205-208.
+13. Merika, M. , Williams, A.J. , Chen, G. , Collins, T. and Thanos, D. 
+(1998) Recruitment of CBP / p300 by the IFN β enhanceosome is 
+required for synergistic activation of transcription. Mol. Cell , 1 , 
+277-287.
+14. Bauer, A.J. and Martin, K.A. (2017) Coordinating regulation of 
+gene expression in cardiovascular disease: interactions between 
+chromatin modifiers and transcription factors. Front. Cardiovasc. 
+Med., 4 , 19.
+15. Smith, E. and Shilatifard, A. (2010) The chromatin signaling 
+pathway: diverse mechanisms of recruitment of 
+histone-modifying enzymes and varied biological outcomes. Mol. 
+Cell , 40 , 689-701.
+16. Stelzl, U. , Worm, U. , Lalowski, M. , Haenig, C. , Brembeck, F.H. , 
+Goehler, H. , Stroedicke, M. , Zenkner, M. , Schoenherr, A. , 
+Koeppen, S. , et al. (2005) A human protein-protein interaction 
+network: a resource for annotating the proteome. Cell , 122 , 
+957-968.
+17. Rolland, T. , Ta ¸s an, M. , Charloteaux, B. , Pevzner, S.J. , Zhong, Q. , 
+Sahni, N. , Y i, S. , Lemmens, I. , Fontanillo, C. , Mosca, R. , et al.
+
+(2014) A proteome-scale map of the human interactome 
+network. Cell , 159 , 1212-1226.
+18. Rual, J.-F. , Venkatesan, K. , Hao, T. , Hirozane-Kishikawa, T. , 
+Dricot, A. , Li, N. , Berriz, G.F. , Gibbons, F.D. , Dreze, M. , 
+Ayivi-Guedehoussou, N. , et al. (2005) Towards a proteome-scale 
+map of the human protein-protein interaction network. Nature , 
+437 , 1173-1178.
+19. Hervouet, E. , Vallette, F.M. and Cartron, P .-F . (2009) 
+Dnmt3 / transcription factor interactions as crucial players in 
+targeted DNA methylation. Epigenetics , 4 , 487-499.
+20. Bosch, J.A. , Chen, C.-L. and Perrimon, N. (2021) 
+Proximity-dependent labeling methods for proteomic profiling in 
+living cells: an update. W ile y Interdiscip. Rev . Dev . Biol., 10 , 
+e392.
+21. Quevedo, M. , Meert, L. , Dekker, M.R. , Dekkers, D.H.W. , 
+Brandsma, J.H. , van den Berg, D.L.C. , Ozgür, Z. , van IJcken, W .F .J., 
+Demmers, J. , Fornerod, M. , et al. (2019) Mediator complex 
+interaction partners organize the transcriptional network that 
+defines neural stem cells. Nat. Commun., 10 , 2669.
+22. Hein, M.Y. , Hubner, N.C. , Poser, I. , Cox, J. , Nagaraj, N. , Toyoda, Y. , 
+Gak, I.A. , Weisswange, I. , Mansfeld, J. , Buchholz, F. , et al. (2015) A 
+human interactome in three quantitative dimensions organized 
+by stoichiometries and abundances. Cell , 163 , 712-723.
+23. Huttlin, E.L. , Bruckner, R.J. , Paulo, J.A. , Cannon, J.R. , T ing, L. , 
+Baltier, K. , Colby, G. , Gebreab, F. , Gygi, M.P. , Parzen, H. , et al. 
+(2017) Architecture of the human interactome defines protein 
+communities and disease networks. Nature , 545 , 505-509.
+24. Liu, F. , Rijkers, D.T.S. , Post, H. and Heck, A.J.R. (2015) 
+Proteome-wide profiling of protein assemblies by cross-linking 
+mass spectrometry. Nat. Methods , 12 , 1179-1184.
+25. Havugimana, P.C. , Hart, G.T. , Nepusz, T. , Yang, H. , Turinsky, A.L. , 
+Li, Z. , Wang, P.I. , Boutz, D.R. , Fong, V. , Phanse, S. , et al. (2012) A 
+census of human soluble protein complexes. Cell , 150 , 
+1068-1081.
+26. Huttlin, E.L. , Bruckner, R.J. , Navarrete-Perea, J. , Cannon, J.R. , 
+Baltier, K. , Gebreab, F. , Gygi, M.P. , Thornock, A. , Zarraga, G. , 
+Tam, S. , et al. (2021) Dual proteome-scale networks reveal 
+cell-specific remodeling of the human interactome. Cell , 184 , 
+3022-3040.
+27. Ravasi, T. , Suzuki, H. , Cannistraci, C.V. , Katayama, S. , Bajic, V.B. , 
+Tan, K. , Akalin, A. , Schmeier, S. , Kanamori-Katayama, M. , 
+Bertin, N. , et al. (2010) An atlas of combinatorial transcriptional 
+regulation in mouse and man. Cell , 140 , 744-752.
+28. Siggers, T. , Duyzend, M.H. , Reddy, J. , Khan, S. and Bulyk, M.L. 
+(2011) Non-DNA-binding cofactors enhance DNA-binding 
+specificity of a transcriptional regulatory complex. Mol. Syst. 
+Biol., 7 , 555.
+29. Babb, R. , Huang, C.C. , Aufiero, D.J. and Herr, W. (2001) DNA 
+recognition by the herpes simplex virus transactivator VP16: a 
+novel DNA-binding structure. Mol. Cell. Biol., 21 , 4700-4712.
+30. Mohaghegh, N. , Bray, D. , Keenan, J. , Penvose, A. , Andrilenas, K.K. , 
+Ramlall, V. and Siggers, T. (2019) NextPBM: a platform to study 
+cell-specific transcription factor binding and cooperativity. 
+Nucleic Acids Res., 47 , e31.
+31. Carrasco Pro, S. , Hook, H. , Bray, D. , Berenzy, D. , Moyer, D. , Y in, M. , 
+Labadorf, A.T. , Tewhey, R. , Siggers, T. and Fuxman Bass,J.I. (2023) 
+Widespread perturbation of ETS factor binding sites in cancer. 
+Nat. Commun., 14 , 913.
+32. Bray, D. , Hook, H. , Zhao, R. , Keenan, J.L. , Penvose, A. , Osayame, Y. , 
+Mohaghegh, N. , Chen, X. , Parameswaran, S. , Kottyan, L.C. , et al. 
+(2022) C ASC ADE: high-throughput characterization of 
+regulatory complex binding altered by non-coding variants. Cell 
+Genomics , 2 , 100098.
+33. Carey, M.F. , Peterson, C.L. and Smale, S.T. (2009) Dignam and 
+Roeder nuclear extract preparation. Cold Spring Harb. Protoc., 
+2009 , pdb.prot5330.
+34. Berger, M.F. and Bulyk, M.L. (2009) Universal protein-binding 
+microarrays for the comprehensive characterization of the
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+10294 
+Nucleic Acids Research , 2024, Vol. 52, No. 17
+
+DNA-binding specificities of transcription factors. Nat. Protoc., 
+4 , 393-411.
+35. Berger, M.F. , Philippakis, A.A. , Qureshi, A.M. , He, F.S. , Estep, P .W . 
+and Bulyk,M.L. (2006) Compact, universal DNA microarrays to 
+comprehensively determine transcription-factor binding site 
+specificities. Nat. Biotechnol., 24 , 1429-1435.
+36. Weirauch, M.T. , Yang, A. , Albu, M. , Cote, A. , 
+Montenegro-Montero, A. , Drewe, P. , Najafabadi, H.S. , 
+Lambert, S.A. , Mann, I. , Cook, K. , et al. (2014) Determination and 
+inference of eukaryotic transcription factor sequence specificity. 
+Cell , 158 , 1431-1443.
+37. Bailey, T.L. , Johnson, J. , Grant, C.E. and Noble, W.S. (2015) The 
+MEME Suite. Nucleic Acids Res. , 43 , W39-W49. 
+38. Grant, C.E. , Bailey, T.L. and Noble, W.S. (2011) FIMO: scanning 
+for occurrences of a given motif. Bioinformatics , 27 , 1017-1018.
+39. Tanaka, E. , Bailey, T. , Grant, C.E. , Noble, W.S. and Keich, U. (2011) 
+Improved similarity scores for comparing motifs. Bioinformatics , 
+27 , 1603-1609.
+40. Ghandi, M. , Huang, F .W . , Jané-Valbuena, J. , Kryukov, G.V. , 
+Lo, C.C. , McDonald, E.R. , Barretina, J. , Gelfand, E.T. , Bielski, C.M. , 
+Li, H. , et al. (2019) Next-generation characterization of the 
+Cancer Cell Line Encyclopedia. Nature , 569 , 503-508.
+41. Felce, S.L. , Farnie, G. , Dustin, M.L. and Felce, J.H. (2021) RNA-seq 
+analysis of early transcriptional responses to activation in the 
+leukaemic Jurkat E6.1 T cell line [version 2; peer review: 
+2 approved, 1 approved with reservations]. Wellcome Open Res., 
+5 , 42.
+42. Robinson, M.D. , McCarthy, D.J. and Smyth, G.K. (2010) edgeR: a 
+Bioconductor package for differential expression analysis of 
+digital gene expression data. Bioinformatics , 26 , 139-140.
+43. Nusinow, D.P. , Szpyt, J. , Ghandi, M. , Rose, C.M. , McDonald, E.R. , 
+Kalocsay, M. , Jané-Valbuena, J. , Gelfand, E. , Schweppe, D.K. , 
+Jedrychowski, M. , et al. (2020) Quantitative proteomics of the 
+Cancer Cell Line Encyclopedia. Cell , 180 , 387-402.
+44. Eapen, A.A. , Parameswaran, S. , Forney, C. , Edsall, L.E. , Miller, D. , 
+Donmez, O. , Dunn, K. , Lu, X. , Granitto, M. , Rowden, H. , et al. 
+(2022) Epigenetic and transcriptional dysregulation in CD4 + T 
+cells in patients with atopic dermatitis. PLoS Genet., 18 , 
+e1009973.
+45. Bolger, A.M. , Lohse, M. and Usadel, B. (2014) Trimmomatic: a 
+flexible trimmer for Illumina sequence data. Bioinformatics , 30 , 
+2114-2120.
+46. Cunningham, F. , Allen, J.E. , Allen, J. , Alvarez-Jarreta, J. , 
+Amode, M.R. , Armean, I.M. , Austine-Orimoloye, O. , Azov, A.G. , 
+Barnes, I. , Bennett, R. , et al. (2022) Ensembl 2022. Nucleic Acids 
+Res., 50 , D988-D995.
+47. Langmead, B. and Salzberg, S.L. (2012) Fast gapped-read 
+alignment with Bowtie 2. Nat. Methods , 9 , 357-359.
+48. Yu, G. , Wang, L.-G. and He, Q.-Y. (2015) ChIPseeker: an 
+R / Bioconductor package for ChIP peak annotation, comparison 
+and visualization. Bioinformatics , 31 , 2382-2383.
+49. Hook, H. , Zhao, R.W. , Bray, D. , Keenan, J.L. and Siggers, T. (2021) 
+High-throughput analysis of the cell and DNA site-specific 
+binding of native NF- κB dimers using nuclear extract 
+protein-binding microarrays (nextPBMs). Methods Mol. Biol., 
+2366 , 43-66.
+50. Philippakis, A.A. , Qureshi, A.M. , Berger, M.F. and Bulyk, M.L. 
+(2008) Design of compact, universal DNA microarrays for 
+protein binding microarray experiments. J. Comput. Biol., 15 , 
+655-665.
+51. Castro-Mondragon, J.A. , Riudavets-Puig, R. , Rauluseviciute, I. , 
+Lemma, R.B. , Turchi, L. , Blanc-Mathieu, R. , Lucas, J. , Boddie, P. , 
+Khan, A. , Manosalva Pérez, N. , et al. (2022) JASPAR 2022: the 
+9th release of the open-access database of transcription factor 
+binding profiles. Nucleic Acids Res. , 50 , D165-D173. 
+52. Lin, Y.-C. , Boone, M. , Meuris, L. , Lemmens, I. , Van Roy, N. , 
+Soete, A. , Reumers, J. , Moisse, M. , Plaisance, S. , Drmanac, R. , et al. 
+(2014) Genome dynamics of the human embryonic kidney 293
+
+lineage in response to cell biology manipulations. Nat. Commun., 
+5 , 4767.
+53. Vo, N. and Goodman, R.H. (2001) CREB-binding protein and 
+p300 in transcriptional regulation. J. Biol. Chem., 276 , 
+13505-13508.
+54. Freedman, S.J. , Sun, Z.-Y.J. , Poy, F. , Kung, A.L. , Livingston, D.M. , 
+Wagner, G. and Eck, M.J. (2002) Structural basis for recruitment 
+of CBP / p300 by hypoxia-inducible factor-1 alpha. Proc. Natl 
+Acad. Sci. U.S.A., 99 , 5367-5372.
+55. Ferrie,J .J ., Karr,J .P ., Graham,T.G.W ., Dailey,G.M., Zhang,G., 
+Tjian, R. and Darzacq, X. (2024) p300 is an obligate integrator of 
+combinatorial transcription factor inputs. Mol. Cell , 84 , 
+234-243.
+56. Shi, J. and Vakoc, C.R. (2014) The mechanisms behind the 
+therapeutic activity of BET bromodomain inhibition. Mol. Cell , 
+54 , 728-736.
+57. Behera, V. , Stonestrom, A.J. , Hamagami, N. , Hsiung, C.C. , 
+Keller, C.A. , Giardine, B. , Sidoli, S. , Yuan, Z.-F. , Bhanu, N.V. , 
+Werner, M.T. , et al. (2019) Interrogating histone acetylation and 
+BRD4 as mitotic bookmarks of transcription. Cell Rep., 27 , 
+400-415.
+58. Federico, A. and Monti, S. (2021) Contextualized protein-protein 
+interactions. Patterns , 2 , 100153.
+59. Göös, H. , Kinnunen, M. , Salokas, K. , Tan, Z. , Liu, X. , Yadav, L. , 
+Zhang, Q. , Wei, G.-H. and Varjosalo, M. (2022) Human 
+transcription factor protein interaction networks. Nat. Commun., 
+13 , 766.
+60. Szklarczyk, D. , Kirsch, R. , Koutrouli, M. , Nastou, K. , Mehryary, F. , 
+Hachilif, R. , Gable, A.L. , Fang, T. , Doncheva, N.T. , Pyysalo, S. , et al. 
+(2023) The STRING database in 2023: protein-protein 
+association networks and functional enrichment analyses for any 
+sequenced genome of interest. Nucleic Acids Res., 51 , 
+D638-D646.
+61. Alanis-Lobato, G. , Andrade-Navarro, M.A. and Schaefer, M.H. 
+(2017) HIPPIE v2.0: enhancing meaningfulness and reliability of 
+protein-protein interaction networks. Nucleic Acids Res., 45 , 
+D408-D414.
+62. Oughtred, R. , Rust, J. , Chang, C. , Breitkreutz, B. , Stark, C. , 
+Willems, A. , Boucher, L. , Leung, G. , Kolas, N. , Zhang, F. , et al. 
+(2021) The BioGRID database: a comprehensive biomedical 
+resource of curated protein, genetic, and chemical interactions. 
+Protein Sci., 30 , 187-200.
+63. Alonso-López, D. , Campos-Laborie, F.J. , Gutiérrez, M.A. , 
+Lambourne, L. , Calderwood, M.A. , V idal, M. and De Las Rivas,J. 
+(2019) APID database: redefining protein-protein interaction 
+experimental evidences and binary interactomes. Database , 2019 , 
+baz005.
+64. Wang, Y. , Huang, Z. , Sun, M. , Huang, W. and Xia, L. (2023) ETS 
+transcription factors: multifaceted players from cancer 
+progression to tumor immunity. Biochim. Biophys. Acta Rev. 
+Cancer , 1878 , 188872.
+65. Curina, A. , Termanini, A. , Barozzi, I. , Prosperini, E. , Simonatto, M. , 
+Polletti, S. , Silvola, A. , Soldi, M. , Austenaa, L. , Bonaldi, T. , et al. 
+(2017) High constitutive activity of a broad panel of 
+housekeeping and tissue-specific cis -regulatory elements depends 
+on a subset of ETS proteins. Genes Dev. , 31 , 399-412. 
+66. Hollenhorst, P.C. , Chandler, K.J. , Poulsen, R.L. , Johnson, W.E. , 
+Speck, N.A. and Graves, B.J. (2009) DNA specificity determinants 
+associate with distinct transcription factor functions. PLoS 
+Genet., 5 , e1000778.
+67. Hollenhorst, P.C. , Shah, A.A. , Hopkins, C. and Graves, B.J. (2007) 
+Genome-wide analyses reveal properties of redundant and 
+specific promoter occupancy within the ETS gene family. Genes 
+Dev., 21 , 1882-1894.
+68. Russo, M. , Natoli, G. and Ghisletti, S. (2017) Housekeeping and 
+tissue-specific cis -regulatory elements: recipes for specificity and 
+recipes for activity. Transcription , 9 , 177-181.
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+Nucleic Acids Research , 2024, Vol. 52, No. 17 
+10295
+
+69. Basso, K. and Dalla-Favera, R. (2010) BCL6: master regulator of 
+the germinal center reaction and key oncogene in B cell 
+lymphomagenesis. Adv. Immunol., 105 , 193-210.
+70. Brescia, P. , Schneider, C. , Holmes, A.B. , Shen, Q. , Hussein, S. , 
+Pasqualucci, L. , Basso, K. and Dalla-Favera, R. (2018) MEF2B 
+instructs germinal center development and acts as an oncogene in 
+B cell lymphomagenesis. Cancer Cell , 34 , 453-465.
+71. Pon, J.R. , Wong, J. , Saberi, S. , Alder, O. , Moksa, M. , Grace 
+Cheng, S.-W. , Morin, G.B. , Hoodless, P.A. , Hirst, M. and 
+Marra,M.A. (2015) MEF2B mutations in non-Hodgkin 
+lymphoma dysregulate cell migration by decreasing MEF2B 
+target gene activation. Nat. Commun., 6 , 7953.
+72. Venturutti, L. , Teater, M. , Zhai, A. , Chadburn, A. , Babiker, L. , 
+Kim, D. , Béguelin, W. , Lee, T.C. , Kim, Y. , Chin, C.R. , et al. (2020) 
+TBL1XR1 mutations drive extranodal lymphoma by inducing a 
+pro-tumorigenic memory fate. Cell , 182 , 297-316.
+73. Ray, S. , T illo, D. , Durell, S.R. , Khund-Sayeed, S. and V inson, C. 
+(2021) REL domain of NFATc2 binding to five types of DNA 
+using protein binding microarrays. ACS Omega , 6 , 4147-4154.
+74. Wang, Z. , Zang, C. , Cui, K. , Schones, D.E. , Barski, A. , Peng, W. and 
+Zhao,K. (2009) Genome-wide mapping of HATs and HDACs 
+reveals distinct functions in active and inactive genes. Cell , 138 , 
+1019-1031.
+75. Sheikh, B.N. and Akhtar, A. (2019) The many lives of 
+KATs--detectors, integrators and modulators of the cellular 
+environment. Nat. Rev. Genet., 20 , 7-23.
+76. Pradeepa,M.M. (2017) Causal role of histone acetylations in 
+enhancer function. Transcription , 8 , 40-47.
+77. Smeets, R.L. , Fleuren, W .W . , He, X. , V ink, P.M. , Wijnands, F. , 
+Gorecka, M. , Klop, H. , Bauerschmidt, S. , Garritsen, A. , 
+Koenen, H.J. , et al. (2012) Molecular pathway profiling of T 
+lymphocyte signal transduction pathways; Th1 and Th2 genomic 
+fingerprints are defined by TCR and CD28-mediated signaling. 
+BMC Immunol., 13 , 12.
+78. Shah, K. , Al-Haidari, A. , Sun, J. and Kazi, J.U. (2021) T cell 
+receptor (TCR) signaling in health and disease. Signal Transduct. 
+Target. Ther., 6 , 412.
+79. Esensten, J.H. , Helou, Y.A. , Chopra, G. , Weiss, A. and 
+Bluestone,J.A. (2016) CD28 costimulation: from mechanism to 
+therapy. Immunity , 44 , 973-988.
+80. Mukherjee, S.P. , Behar, M. , Birnbaum, H.A. , Hoffmann, A. , 
+Wright, P.E. and Ghosh, G. (2013) Analysis of the RelA:cBP / p300 
+interaction reveals its involvement in NF- κB-driven transcription. 
+PLoS Biol., 11 , e1001647.
+81. Kim, J.-W. , Jang, S.-M. , Kim, C.-H. , An, J.-H. , Kang, E.-J. and 
+Choi,K.-H. (2012) New molecular bridge between RelA / p65 and 
+NF- κB target genes via histone acetyltransferase TIP60 cofactor. 
+J. Biol. Chem., 287 , 7780-7791.
+82. Gerritsen, M.E. , Williams, A.J. , Neish, A.S. , Moore, S. , Shi, Y. and 
+Collins,T. (1997) CREB-binding protein / p300 are transcriptional 
+coactivators of p65. Proc. Natl Acad. Sci. U.S.A. , 94 , 2927-2932. 
+83. García-Rodríguez, C. and Rao, A. (1998) Nuclear factor of 
+activated T cells (NFAT)-dependent transactivation regulated by 
+the coactivators p300 / CREB-binding protein (CBP). J. Exp. 
+Med., 187 , 2031-2036.
+84. Kamei, Y. , Xu, L. , Heinzel, T. , Torchia, J. , Kurokawa, R. , Gloss, B. , 
+Lin, S.C. , Heyman, R.A. , Rose, D.W. , Glass, C.K. , et al. (1996) A 
+CBP integrator complex mediates transcriptional activation and 
+AP-1 inhibition by nuclear receptors. Cell , 85 , 403-414.
+85. Blanco, J.C. , Minucci, S. , Lu, J. , Yang, X.J. , Walker, K.K. , Chen, H. , 
+Evans, R.M. , Nakatani, Y. and Ozato, K. (1998) The histone 
+acetylase PCAF is a nuclear receptor coactivator. Genes Dev., 12 , 
+1638-1651.
+86. Winoto, A. and Littman, D.R. (2002) Nuclear hormone receptors 
+in T lymphocytes. Cell , 109 , S57-S66.
+87. Odagiu, L. , May, J. , Boulet, S. , Baldwin, T.A. and Labrecque, N. 
+(2021) Role of the orphan nuclear receptor NR4A family in 
+T-cell biology. Front. Endocrinol., 11 , 624122.
+
+88. Jennings, E. , Elliot, T.A.E. , Thawait, N. , Kanabar, S. , Yam-Puc, J.C. , 
+Ono, M. , Toellner, K.-M. , Wraith, D.C. , Anderson, G. and 
+Bending,D. (2020) Nr4a1 and Nr4a3 reporter mice are 
+differentially sensitive to T cell receptor signal strength and 
+duration. Cell Rep., 33 , 108328.
+89. Wansa, K.D.S.A. , Harris, J.M. and Muscat, G.E.O. (2002) The 
+activation function-1 domain of Nur77 / NR4A1 mediates 
+trans -activation, cell specificity, and coactivator recruitment. J. 
+Biol. Chem., 277 , 33001-33011.
+90. Penvose, A. , Keenan, J.L. , Bray, D. , Ramlall, V. and Siggers, T. (2019) 
+Comprehensive study of nuclear receptor DNA binding provides 
+a revised framework for understanding receptor specificity. Nat. 
+Commun., 10 , 2514.
+91. Claessens, F. and Gewirth, D.T. (2004) DNA recognition by 
+nuclear receptors. Essays Biochem. , 40 , 59-72. 
+92. Choi, J.-M. and Bothwell, A.L.M. (2012) The nuclear receptor 
+PPARs as important regulators of T-cell functions and 
+autoimmune diseases. Mol. Cells , 33 , 217-222.
+93. Dawson, H.D. , Collins, G. , Pyle, R. , Key, M. and Taub, D .D . (2008) 
+The retinoic acid receptor- α mediates human T-cell activation 
+and Th2 cytokine and chemokine production. BMC Immunol., 9 , 
+16.
+94. Voss, A.K. and Thomas, T. (2018) Histone lysine and genomic 
+targets of histone acetyltransferases in mammals. Bioessays , 40 , 
+e1800078.
+95. Anamika, K. , Krebs, A.R. , Thompson, J. , Poch, O. , Devys, D. and 
+Tora,L. (2010) Lessons from genome-wide studies: an integrated 
+definition of the coactivator function of histone acetyl 
+transferases. Epigenetics Chromatin , 3 , 18.
+96. Shahbazian, M.D. and Grunstein, M. (2007) Functions of 
+site-specific histone acetylation and deacetylation. Annu. Rev. 
+Biochem., 76 , 75-100.
+97. Creyghton, M.P. , Cheng, A.W. , Welstead, G.G. , Kooistra, T. , 
+Carey, B.W. , Steine, E.J. , Hanna, J. , Lodato, M.A. , Frampton, G.M. , 
+Sharp, P.A. , et al. (2010) Histone H3K27ac separates active from 
+poised enhancers and predicts developmental state. Proc. Natl 
+Acad. Sci. U.S.A., 107 , 21931-21936.
+98. Rada-Iglesias, A. , Bajpai, R. , Swigut, T. , Brugmann, S.A. , Flynn, R.A. 
+and Wysocka,J. (2011) A unique chromatin signature uncovers 
+early developmental enhancers in humans. Nature , 470 , 279-283.
+99. Heintzman, N.D. , Stuart, R.K. , Hon, G. , Fu, Y. , Ching, C.W. , 
+Hawkins, R.D. , Barrera, L.O. , Van Calcar, S. , Qu, C. , Ching, K.A. , 
+et al. (2007) Distinct and predictive chromatin signatures of 
+transcriptional promoters and enhancers in the human genome. 
+Nat. Genet., 39 , 311-318.
+100. Taylor, G.C.A. , Eskeland, R. , Hekimoglu-Balkan, B. , 
+Pradeepa, M.M. and Bickmore, W.A. (2013) H4K16 acetylation 
+marks active genes and enhancers of embryonic stem cells, but 
+does not alter chromatin compaction. Genome Res., 23 , 
+2053-2065.
+101. Karmodiya, K. , Krebs, A.R. , Oulad-Abdelghani, M. , Kimura, H. 
+and Tora,L. (2012) H3K9 and H3K14 acetylation co-occur at 
+many gene regulatory elements, while H3K14ac marks a subset 
+of inactive inducible promoters in mouse embryonic stem cells. 
+BMC Genomics , 13 , 424.
+102. Li, Z. , Yang, J. , Gao, X. , Lu, J. , Zhang, Y. , Wang, K. , Cheng, M. , 
+Wu, N. , Zhang, Y. , Wu, Z. , et al. (2007) Sequential recruitment of 
+PCAF and BRG1 contributes to myogenin activation in 
+12- O -tetradecanoylphorbol-13-acetate-induced early 
+differentiation of rhabdomyosarcoma-derived cells. J. Biol. 
+Chem., 282 , 18872-18878.
+103. Pope, S.D. and Medzhitov, R. (2018) Emerging principles of gene 
+expression programs and their regulation. Mol. Cell , 71 , 
+389-397.
+104. Gordon, S. , Akopyan, G. , Garban, H. and Bonavida, B. (2006) 
+Transcription factor YY1: structure, function, and therapeutic 
+implications in cancer biology. Oncogene , 25 , 1125-1142.
+105. Kröger,A. (2017) IRFs as competing pioneers in T-cell 
+differentiation. Cell. Mol. Immunol., 14 , 649-651.
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026
+
+10296 
+Nucleic Acids Research , 2024, Vol. 52, No. 17
+
+106. Zhong, Y. , Walker, S.K. , Pritykin, Y. , Leslie, C.S. , Rudensky, A.Y. 
+and van der Veeken,J. (2022) Hierarchical regulation of the 
+resting and activated T cell epigenome by major transcription 
+factor families. Nat. Immunol., 23 , 122-134.
+107. Barndt, R.J. , Dai, M. and Zhuang, Y. (2000) Functions of 
+E2A-HEB heterodimers in T-cell development revealed by a 
+dominant negative mutation of HEB. Mol. Cell. Biol., 20 , 
+6677-6685.
+108. Korinfskaya, S. , Parameswaran, S. , Weirauch, M.T. and Barski, A. 
+(2021) Runx transcription factors in T cells--what is beyond 
+thymic development? Front. Immunol., 12 , 701924.
+109. Muthusamy, N. , Barton, K. and Leiden, J.M. (1995) Defective 
+activation and survival of T cells lacking the Ets-1 transcription 
+factor. Nature , 377 , 639-642.
+110. Wang, Z. , Zang, C. , Rosenfeld, J.A. , Schones, D.E. , Barski, A. , 
+Cuddapah, S. , Cui, K. , Roh, T.-Y. , Peng, W. , Zhang, M.Q. , et al. 
+(2008) Combinatorial patterns of histone acetylations and 
+methylations in the human genome. Nat. Genet., 40 , 897-903.
+111. Dyson, H.J. and Wright, P.E. (2016) Role of intrinsic protein 
+disorder in the function and interactions of the transcriptional 
+coactivators CREB-binding protein (CBP) and p300. J. Biol. 
+Chem., 291 , 6714-6722.
+112. Chakraborty, R. , Ostriker, A.C. , Xie, Y. , Dave, J.M. , 
+Gamez-Mendez, A. , Chatterjee, P. , Abu, Y. , Valentine, J. , 
+Lezon-Geyda, K. , Greif, D.M. , et al. (2022) Histone 
+acetyltransferases p300 and CBP coordinate distinct chromatin 
+remodeling programs in vascular smooth muscle plasticity. 
+Circulation , 145 , 1720-1737.
+113. Ramos,Y .F .M., Hestand,M.S., Verlaan,M., Krabbendam,E., 
+Ariyurek, Y. , van Galen, M. , van Dam, H. , van Ommen, G.-J.B. , den 
+Dunnen, J.T. , Zantema, A. , et al. (2010) Genome-wide assessment 
+of differential roles for p300 and CBP in transcription regulation. 
+Nucleic Acids Res., 38 , 5396-5408.
+
+114. Martire, S. , Nguyen, J. , Sundaresan, A. and Banaszynski, L.A. 
+(2020) Differential contribution of p300 and CBP to regulatory 
+element acetylation in mESCs. BMC Mol. Cell Biol. , 21 , 55. 
+115. Zhu, J.W. , Field, S.J. , Gore, L. , Thompson, M. , Yang, H. , Fujiwara, Y. , 
+Cardiff, R.D. , Greenberg, M. , Orkin, S.H. and DeGregori, J. (2001) 
+E2F1 and E2F2 determine thresholds for antigen-induced T-cell 
+proliferation and suppress tumorigenesis. Mol. Cell. Biol., 21 , 
+8547-8564.
+116. Jurida, L. , Soelch, J. , Bartkuhn, M. , Handschick, K. , Müller, H. , 
+Newel, D. , Weber, A. , Dittrich-Breiholz, O. , Schneider, H. , Bhuju, S. , 
+et al. (2015) The activation of IL-1-induced enhancers depends 
+on TAK1 kinase activity and NF- κB p65. Cell Rep. , 10 , 726-739. 
+117. Borghini, L. , Hibberd, M. and Davila, S. (2018) Changes in 
+H3K27ac following lipopolysaccharide stimulation of 
+nasopharyngeal epithelial cells. BMC Genomics , 19 , 969.
+118. Bren, G.D. , Solan, N.J. , Miyoshi, H. , Pennington, K.N. , Pobst, L.J. 
+and Paya,C.V. (2001) Transcription of the RelB gene is regulated 
+by NF- κB. Oncogene , 20 , 7722-7733.
+119. Kim, S. and Wysocka, J. (2023) Deciphering the multi-scale, 
+quantitative cis- regulatory code. Mol. Cell , 83 , 373-392.
+120. Katan-Khaykovich, Y. and Struhl, K. (2002) Dynamics of global 
+histone acetylation and deacetylation in vivo : rapid restoration of 
+normal histone acetylation status upon removal of activators and 
+repressors. Genes Dev., 16 , 743-752.
+121. Spitz, F. and Furlong, E.E.M. (2012) Transcription factors: from 
+enhancer binding to developmental control. Nat. Rev. Genet., 13 , 
+613-626.
+122. Huang, W. , Lin, W. , Chen, B. , Zhang, J. , Gao, P. , Fan, Y. , Lin, Y. and 
+W ei,P. (2023) NFA T and NF- κB dynamically co-regulate TCR 
+and CAR signaling responses in human T cells. Cell Rep., 42 , 
+112663.
+123. Oh, H. and Ghosh, S. (2013) NF- κB: roles and regulation in 
+different CD4 + T cell subsets. Immunol. Rev., 252 , 41-51.
+
+Received: April 16, 2024. Revised: June 14, 2024. Editorial Decision: July 20, 2024. Accepted: August 19, 2024 
+© The Author(s) 2024. Published by Oxford University Press on behalf of Nucleic Acids Research. 
+This is an Open Access article distributed under the terms of the Creative Commons Attribution License (https: // creativecommons.org / licenses / by / 4.0 / ), which permits unrestricted reuse, 
+distribution, and reproduction in any medium, provided the original work is properly cited.
+
+Downloaded from academic.oup.com/nar/article/52/17/10276/7738002 by The Hong Kong Polytechnic University user on 07 September 2026

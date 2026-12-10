@@ -1,0 +1,1475 @@
+Selectivity and Desorption Free Energies for Methane−Ethane
+Mixtures in Covalent Organic Frameworks
+
+K. Gopalsamy, Caroline Desgranges,
+and Jerome Delhommelle*
+
+Department of Chemistry, University of North Dakota, Grand Forks, North Dakota 58202, United States
+
+ABSTRACT: We show how expanded Wang−Landau
+simulations can be used to study the adsorption of
+methane−ethane mixtures in COF-102, COF-105, and COF-
+108. This approach has several advantages. First, a single
+simulation run is performed to determine key thermodynamic
+properties such as the adsorption isotherms and selectivity.
+Second, the combination of the expanded method with the
+Wang−Landau sampling in the grand-canonical ensemble
+provides direct access to the grand potential Ω = −kBT
+ln[Θ(μ1,μ2,V,T)] via a numerical evaluation of the grandcanonical partition function. From there, we calculate several
+thermodynamic quantities of adsorption, including the Gibbs
+free energy, enthalpy, and entropy, which give important insights into the mechanism of adsorption for the methane−ethane
+mixtures in covalent organic frameworks (COFs). In particular, using a solution thermodynamics approach, we identify a direct
+correlation between the separation efficiency (selectivity) of a given COF and its energetic efficiency (through desorption free
+energy calculations) for the methane/ethane mixture, which in turn, allows us to rank the different COFs on the basis of their
+methane/ethane separation performance.
+■INTRODUCTION
+Methane and ethane are low carbon number hydrocarbons and
+have many applications in the chemical and petroleum
+industry.1,2 Methane is highly abundant in nature, has high
+energy density, and is favored as one of the leading candidates
+to replace current gasoline fuel-based transportation. In many
+chemical reactions, these gaseous hydrocarbons serve as
+primary units in the synthesis of materials.3 Current separation
+methods, like cryogenic distillation techniques, are very
+expensive. This has prompted the search for alternative ways
+to separate these hydrocarbons through adsorption in porous
+structures.4,5 Among these, nanoporous materials6−18 have
+become the focus of intense research in recent years due to
+their unique properties for the adsorption and separation of
+organic molecules. Such materials include, e.g., metal organic
+frameworks (MOFs)19,20 and covalent organic frameworks
+(COFs),21−26 which combine the advantage of being extremely
+tailorable through the choice of linkers and metals and
+therefore of great efficiency for the adsorption of specific
+organic compounds.27−42 In particular, COFs are especially
+promising for gas storage applications since they have a very
+low molecular weight which is key for energy storage
+applications, and are very robust as a result of their rigid
+structures. Moreover, they have low densities, as they are made
+of light elements like B, C, O, H, and Si. 3D COFs have
+fascinating properties. For instance, COF-105 has an exceptionally large surface area of 6450 m2/g, while COF-108 has a
+very low crystal density21,22 of 0.17 g/cm3. This has led to the
+report of very high efficiencies for the storage of hydrogen,
+methane, and other light gases37,43−50 and of their potential use
+
+in separation applications as shown on the adsorption of CH4−
+H2, CH4−N2, and CH4−CO2 mixtures.51−54 While these
+studies have shed light on the ability of COFs to adsorb
+selectively molecular compounds, a full picture of the
+thermodynamics of adsorption, including the determination
+of the desorption free energy that corresponds to the cost of
+regenerating the adsorbent, still remains elusive for mixtures of
+alkanes.
+
+The aim of this work is to provide an assessment of the
+performance of a series of COFs toward the selective
+adsorption of alkanes and to calculate, via molecular simulation,
+the thermodynamic properties of adsorption and desorption for
+methane−ethane mixtures in COF-102, COF-105, and COF-
+108. For this purpose, we use expanded Wang−Landau
+simulations55−59 to determine the grand-canonical partition
+function of the adsorbed mixtures, which in turn, gives access to
+all thermodynamic properties, including the entropy and free
+energy of the adsorbates through the formalism of statistical
+mechanics. Then, we extend the approach previously applied in
+our group on the adsorption of single-component systems15,43,56 to obtain the excess properties of adsorption and
+desorption. Specifically, we analyze adsorption as a two-step
+process, involving the compression of the adsorbate and the
+immersion of the adsorbent in the mixture, as defined and
+initially proposed by Myers and Monson60 for confined fluids.
+This allows us to calculate the thermodynamic properties for
+
+Received:
+September 10, 2017
+Revised:
+October 15, 2017
+Published: October 23, 2017
+
+Article
+
+pubs.acs.org/JPCC
+
+© 2017 American Chemical Society
+24692
+DOI: 10.1021/acs.jpcc.7b09003
+J. Phys. Chem. C 2017, 121, 24692−24700
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​121/​44/​24692/​7678829/​jp7b09003.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+the immersion process and, thus, to obtain the free energy of
+desorption. This is a key quantity to rank the performance of
+various nanoporous materials since the free energy of
+desorption is directly related to the cost of regenerating the
+adsorbent.
+
+The paper is organized as follows. In the next section, we
+present the expanded Wang−Landau simulation method, based
+on a flat-histogram sampling scheme, and show how it allows us
+to determine the isotherms of adsorption for the CH4−C2H6
+mixtures and the molecular selectivity of the process. We also
+present the thermodynamic formalism along which we analyze
+the adsorption process in terms of the immersion and
+compression steps, before introducing the force fields used in
+our simulations to model the adsorbate and the COFs
+considered in this work. We then discuss the results obtained
+for the thermodynamic quantities of adsorption, focusing on
+the impact of a specific choice of operating conditions (pressure
+and type of COFs used) on the selectivity. We then carry out
+the analysis of the adsorption process and identify the
+thermodynamic properties associated with the immersion step
+to obtain a ranking of the various COFs based on the calculated
+free energy of desorption. We finally draw the main conclusions
+of this work in the last section.
+■ADSORPTION THEORY AND EXPANDED
+
+WANG−LANDAU SIMULATIONS
+Solution Thermodynamics Approach. Adsorption is an
+important process, central to many applications in chemistry,
+physics, engineering, and material sciences, including, e.g.,
+pollutant capture, energy storage, and mixture separations. In
+order to better understand and control the phenomena
+occurring during adsorption, several theories have been devised,
+evolving with the emergence of promising new materials over
+the years.61−63 For instance, in the case of mixtures, the
+Langmuir multicomponent theory has the advantage of
+simplicity, but it is based on ideal assumptions that do not
+account for the pore geometry and the different adsorption
+sites of new nanoporous materials. The ideal adsorbed solution
+theory (IAST) introduced by Myers and Prausnitz64−70 is
+widely used and only requires data for single-component
+adsorption to predict multicomponent isotherms. This theory is
+based on an approach initially introduced by Hill,71 Bering et
+al.,72 and Ruthven,73 which treats the adsorbed phase as an
+ideal solution, i.e., with the partial pressure of a given
+component in the adsorbed phase calculated as the product
+of its mole fraction by the pressure exerted as a pure adsorbed
+component.64 In recent years, Myers and Monson74 extended
+this approach to the determination of the immersion and
+desorption properties in a rigid porous material.
+
+In this work, we propose to use the Expanded Wang−Landau
+(EWL) method to simulate directly the adsorption process of a
+gas mixture in COFs. This method has two advantages. First, it
+only requires a single simulation run to obtain the adsorption
+isotherm for all mixture compositions. The EWL simulations
+sample all possible values for the number of molecules
+adsorbed and, thus, lead to the thermodynamic properties of
+adsorption for all values of the chemical potential, unlike grandcanonical Monte Carlo (GCMC) simulations that require
+running a simulation for each value of the chemical potential.
+Second, the use of the EWL gives access to the grand potential
+Ω. As shown by Myers and Monson, this is a key
+thermodynamic variable, and it can be directly obtained from
+EWL simulations through
+
+μ
+μ
+Ω = −
+Θ
+k T
+V T
+ln
+(
+,
+,
+,
+)
+B
+1
+2
+(1)
+
+We now focus on explaining how EWL simulations can be
+used to determine the thermodynamic functions of immersion
+and desorption. Adsorption is interpreted as a two-step
+process,60 involving an isothermal compression of the gas
+from its reference state to the equilibrium pressure P, followed
+by an isothermal−isobaric immersion of the clean COF in the
+compressed gas. The compression Gibbs free energy is
+obtained from
+
+μ
+μ
+Δ
+=
+−
+G
+N (
+)
+comp
+e
+
+0
+(2)
+
+where Ne is the excess number of molecules adsorbed, μ the
+chemical potential of the adsorbate, and μ0 the chemical
+potential for the reference state.
+
+The immersion step is a function of the physical properties of
+the adsorbent and is calculated as
+
+μ
+μ
+Δ
+= Δ
+−Δ
+= Δ
+−
+−
+G
+G
+G
+G
+N (
+)
+imm
+e
+comp
+e
+e
+
+0
+(3)
+
+where ΔGe is the differential Gibbs free energy.
+
+The desorption Gibbs free energy is obtained as |Ωe| =
+−ΔGimm. It measures the minimum isothermal work required
+to regenerate the adsorbent (i.e., the operating cost of the
+separation process) and is particularly useful in comparing the
+performance of different adsorbents.
+
+Expanded Wang−Landau Method and Simulation
+Details. We use the EWL simulation method55−59 to
+determine a highly accurate estimate of the partition function
+for the adsorbed fluid and thus of the grand potential of the
+adsorbate. This method combines the advantages of a flathistogram sampling method, known as the Wang−Landau
+sampling scheme, with the expanded ensemble method. The
+Wang−Landau sampling allows for an even sampling of all
+numbers for each type of molecule, ensuring that low density
+phases as well as high density phases are extensively sampled.
+The expanded ensemble approach splits the insertion, as well as
+the deletion, of molecules into several substeps and allows for a
+high acceptance rate for such moves. This leads to highly
+accurate results for the partition function. This approach was
+successfully applied to the determination of the thermodynamic
+properties of confined fluids in MOFs15,56 and COFs.43
+
+We now briefly explain how the properties of the adsorbed
+mixture can be obtained from the output given by the EWL
+simulations. For each system considered, we run a single
+simulation run for the confined mixture in the selected COF.
+This provides the adsorption isotherms for all values taken by
+the set of chemical potentials (μ1,μ2). Then, to plot the
+adsorption isotherm as a function of P, we need to determine
+the pressure−(μ1,μ2) relation. In this work, instead of using an
+equation of state, we carry out another EWL simulation on the
+bulk to determine how P varies as a function of (μ1,μ2). This is
+used later on to evaluate the excess properties for the adsorbed
+fluid. The second EWL simulation we run is for the adsorbed
+mixture in the COF. In this case, the EWL simulation gives the
+partition function Θ(μ1,μ2,V,T) for the confined fluid
+
+∑∑
+μ
+μ
+λ
+λ
+Θ
+=
+
+=
+
+∞
+
+=
+
+∞
+V T
+Q N N
+V T
+(
+,
+,
+,
+)
+(
+,
+,
+,
+)
+
+N
+N
+
+N
+N
+1
+2
+0
+0
+1
+2
+1
+2
+
+1
+2
+
+1
+2
+
+(4)
+through the dynamical evaluation of the Q(N1,N2,V,T)
+function. From there, we can calculate the number distribution
+p(N1,N2) as
+
+The Journal of Physical Chemistry C
+Article
+
+DOI: 10.1021/acs.jpcc.7b09003
+J. Phys. Chem. C 2017, 121, 24692−24700
+24693
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​121/​44/​24692/​7678829/​jp7b09003.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+λ
+λ
+
+λ
+λ
+=
+
+∑
+∑
+p N N
+Q N N
+V T
+
+Q N N
+V T
+(
+,
+)
+(
+,
+,
+,
+)
+
+(
+,
+,
+,
+)
+
+N
+N
+
+N
+N
+
+N
+N
+1
+2
+1
+2
+1
+2
+
+1
+2
+1
+2
+
+1
+2
+
+1
+2
+
+1
+2
+(5)
+
+which in turn gives the average number of molecules adsorbed
+⟨⟩= ∑
+∑
+×
+N
+N
+p N N
+(
+,
+)
+i
+N
+N
+i
+1
+2
+1
+2
+.
+
+We then obtain the other properties of the confined fluid
+through
+
+∑∑
+
+μ
+μ
+= Ω +
+⟨
+⟩+
+⟨
+⟩
+
+=
++
+
+=
++
++
+
+=
++
+
+=
+−
+
+⎜
+⎟
+⎛
+⎝
+
+⎞
+⎠
+
+A
+N
+N
+
+G
+A
+P V
+
+U
+E
+N N
+
+n
+
+N k T
+
+n
+
+N k T p N N
+
+H
+U
+P V
+
+S
+A
+U
+T
+
+(
+,
+)
+2
+2
+(
+,
+)
+
+N
+N
+
+f
+f
+
+1
+1
+2
+2
+
+g
+
+pot
+1
+2
+,1
+
+1 B
+,2
+
+2 B
+1
+2
+
+g
+
+1
+2
+
+(6)
+
+where nf,i (i = 1,2) is the number of degrees of freedom for
+
+particle i, resulting in an ideal gas contribution of
+k T
+5
+2 B
+for a
+
+rigid linear molecule, e.g., here C2H6. In eq 6, we use the
+external pressure in the gas phase Pg, calculated during the
+EWL simulations of the gas phase at μ1, μ2, and T.
+
+We finally evaluate the excess properties of adsorption as
+follows. For any thermodynamic property M, the excess
+property Me is given by
+
+ρ
+=
+−̅
+M
+M
+V
+M
+e
+void
+g
+g
+(7)
+
+in which Vvoid is the void volume of the porous material60 and
+ρg and M̅g are the molar density and the molar property M,
+respectively, of the gas phase in equilibrium with the adsorbed
+fluid. Both ρg and M̅g can be determined directly from the
+grand-canonical partition function for the gas-phase Θg(μ,Vg,T)
+as shown in prior work.55,56
+
+From a practical standpoint, we model the COF, CH4, and
+C2H6 using the Dreiding force field75 which has been shown to
+be a reliable force field for the prediction of adsorption
+isotherms in MOFs and COFs.47,54,76 We use the TRAPPE
+force field for the adsorbates77 and calculate the interactions
+between unlike sites via the Lorentz−Berthelot combining
+rules. The Monte Carlo (MC) steps78 used in an EWL
+simulation consist of either a translation (37.5% of the MC
+steps) or a rotation of a single molecule (37.5% of the MC
+steps) or a change in the number of molecules (25% of the MC
+steps). EWL simulations are based on an iterative process to
+dynamically update Q(N1,N2,V,T). As discussed in previous
+work,56 a total of about 2 × 109 MC steps are carried out to
+obtain all adsorption isotherms and thermodynamic properties
+of adsorption, which is comparable to the cost of carrying out
+
+Table 1. Unit Cell Data and Structures of the 3 COFs Studied in This Work
+
+Figure 1. Grand potential for the adsorbate at 300 K in COF-102, COF-105, and COF-108: (a) CH4 and (b) C2H6.
+
+The Journal of Physical Chemistry C
+Article
+
+DOI: 10.1021/acs.jpcc.7b09003
+J. Phys. Chem. C 2017, 121, 24692−24700
+24694
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​121/​44/​24692/​7678829/​jp7b09003.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+GCMC simulations over 20−30 different loadings.79,80 More
+details can be found in our prior work.55−57
+■RESULTS AND DISCUSSIONS
+
+Adsorption of Single-Component Gases in COFs. We
+start by comparing the adsorption process for pure methane
+and ethane in a series of 3D COFs (COF-102, COF-105, and
+COF-108 (Table 1)). For each compound, we carry out an
+EWL simulation at 300 K and determine the partition function
+of the adsorbed fluid and thus the grand potential for the
+adsorbate in each COF. We plot the grand potential obtained
+for each system in Figure 1(a) for CH4 and in Figure 1(b) for
+C2H6. For all systems, an increase in the grand potential occurs
+for a large enough value of the chemical potential, indicating
+that the loading in the COF increases as a result, in line with
+the behavior observed for the grand-canonical partition
+function during the vapor →liquid transition. The behavior
+of the partition function also provides further insight into the
+relative abilities of the COFs to capture and store a given type
+of molecule. For instance, in the case of CH4 in Figure 1(a), we
+observe that the grand potential in COF-105 and COF-102
+starts to increase for similar values of the chemical potential,
+with the grand potential in COF-108 increasing last. On the
+other hand, in Figure 1(b), the grand potential increases first
+for COF-102, before COF-105 and COF-108, indicating that
+COF-102 has a high affinity for C2H6. To refine these results,
+we determine the amounts adsorbed in each type of COF.
+Calculating the average number of molecules adsorbed from
+the number distribution of eq 5, we obtain the absolute and
+excess numbers of molecules adsorbed for a given chemical
+potential. To graph the adsorption isotherm, we also need to
+identify how pressure varies with the chemical potential for the
+gas phase in equilibrium with the adsorbed fluid. For this
+purpose, we also perform an EWL simulation for the bulk of
+each compound and obtain the pressure−chemical potential
+relation at 300 K for CH4 and C2H6.
+
+We report in Figure 2(a) the adsorption isotherms for
+methane at 300 K. This plot shows the different excess loading
+that can be achieved with the three COFs. The adsorption
+isotherms closely follow the behavior observed for the grand
+potential in Figure 1(a). Considering a pressure of 100 bar, the
+greater loading is obtained for the larger COF-105, with Ne =
+285 CH4 molecules per unit cell, followed by COF-102 with Ne
+
+= 102 CH4, and finally by COF-108 with Ne = 63 CH4. The
+greater excess number adsorbed in COF-105 can be accounted
+for by its significantly bigger unit cell, with a(COF-105) =
+44.886 Å, than the other 2 COFs, for which we have a(COF-
+102) = 27.177 Å and a(COF-108) = 28.401 Å. Despite the
+similar dimensions of the unit cells for COF-102 and COF-108,
+there are two notable differences between the adsorption
+isotherms obtained for the 2 COFs. First, COF-102 adsorbs
+significantly more CH4 than COF-108 (by more than 60% at
+100 bar, considering the results for COF-108 as the baseline).
+Second, the excess number reaches a maximum a little before
+100 bar for COF-102, while it keeps increasing in the case of
+COF-108. This difference in behavior can be qualitatively
+interpreted by taking into account the properties of the two
+adsorbents. While the two unit cells for COF-102 and COF-
+108 have comparable volume, their masses differ significantly,
+with the unit cell mass of COF-102 being more than twice that
+of COF-108. This means that there is a much greater density of
+attractive interactions that take place in COF-102, as many
+more sites are available for the adsorption of CH4, and that a
+maximum in Ne for CH4 is reached for a lower pressure in the
+case of COF-102. These points will be further analyzed below
+through the comparison of the desorption free energies. We
+finally compare our results to those previously obtained in the
+literature. We plot in Figure 2 the results obtained using grandcanonical Monte Carlo (GCMC) simulations by Garberoglio47
+
+for methane adsorption in COF-102, COF-105, and COF-108.
+Figure 2 shows that the EWL results are in good agreement
+with the results of Garberoglio.47 Furthermore, as shown in
+Figure 2, the ranking obtained for the 3 COFs, in terms of
+amount of CH4 adsorbed, as well as the ratio of the amounts
+adsorbed in different COFs are consistent with prior GCMC
+simulation work,47 and in agreement with the findings of prior
+work using a combined experimental and GCMC approach.44,46 These sets of results confirm the accuracy of the
+EWL approach presented here for the adsorption of alkanes in
+COFs.
+
+We now turn to the case of C2H6 adsorbed in COFs. All
+three excess adsorption isotherms exhibit a bell-shaped curve
+and a maximum number of ethane molecules adsorbed in the
+COFs. This finding is consistent with the experimental results
+on the excess adsorption isotherm of supercritical fluids in
+nanoporous materials.81,82 In previous work, Myers and
+
+Figure 2. Excess loading at 300 K (in number of molecules adsorbed per unit cell) in COF-102, COF-105, and COF-108 as a function of P (plotted
+on a log scale): (a) CH4 and (b) C2H6. Open symbols are EWL results obtained in this work, while filled squares are GCMC results obtained by
+Garberoglio.47
+
+The Journal of Physical Chemistry C
+Article
+
+DOI: 10.1021/acs.jpcc.7b09003
+J. Phys. Chem. C 2017, 121, 24692−24700
+24695
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​121/​44/​24692/​7678829/​jp7b09003.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Monson60 showed that this behavior was correctly captured by
+the solution thermodynamics approach on which the EWL
+simulations are based. This shows that, under the strong
+confinement imposed by the COFs, nanoconfined ethane has
+already become supercritical at 300 K (its bulk critical
+temperature is 305.5 K, very close to the 300 K used here).
+Moreover, in line with the increases in the grand potential in
+Figure 1(b), we find that the amount of ethane adsorbed in the
+COF, shown in Figure 2(b), increases first for COF-102, then
+for COF-105, and finally for COF-108, thereby confirming the
+strong affinity of COF-102 toward ethane. Figure 2(b) also
+shows that COF-102 exhibits a rather large pressure window,
+ranging from about 2 to 55 bar, where the excess adsorption
+isotherm exhibits a flat top and the excess number of C2H6
+remains close to its maximum. A different behavior is indeed
+observed for the other two COFs, for which the maximum
+excess amount is reached only over a narrow pressure window,
+around 25 bar for COF-105 and around 35 bar for COF-108.
+This highlights the versatility of COF-102 for practical
+applications and its performance for ethane capture at low
+pressure.
+
+Looking at the excess thermodynamic properties of
+adsorption, we show the results obtained for the Gibbs free
+energy, entropy, and enthalpy for pure methane and ethane on
+the example of COF-108 (results for the other 2 COFs are
+qualitatively similar). First, we examine the case of CH4 in
+
+Figure 3(a). The excess Gibbs free energy (Ge) is found to
+increase with pressure and Ne. Most notably, the partitioning of
+Ge between the enthalpic (He) and entropic contributions
+(TSe) emphasizes the significance of the role played by the
+excess entropy of adsorption, which accounts for more than
+80% of Ge at 100 bar. In the case of ethane (Figure 3(b)), we
+find that Ge exhibits a different behavior, with a bell-shaped
+curve similar to that observed for the plot of Ne as a function of
+pressure. As for CH4, the excess Gibbs free energy of ethane in
+COF-108 is dominated by the entropic contribution, which
+accounts for about 83% of Ge, when it reaches its maximum (P
+= 37 bar). However, as P increases, the absolute number of
+ethane molecules adsorbed, and thus the density of the
+adsorbed fluid increases. As a result, the entropic contribution
+decreases sharply and becomes roughly equal to the enthalpic
+contribution at 100 bar. On the other hand, as P increases, the
+excess enthalpy remains close to its maximum, as the main
+contribution to the He comes from the ethane−COF
+interactions at the adsorption sites of the structures, and the
+adsorption of extra ethane molecules in the center of the pores
+has a moderate impact on He.
+
+We then use the excess Gibbs free energy to calculate the
+Gibbs free energy of immersion ΔGimm from eq 3, by
+subtracting the contribution from the compression work (i.e.,
+compressing the gas from the ideal gas reference state up to a
+given pressure P). The desorption free energy, plotted in Figure
+
+Figure 3. Excess Gibbs free energy (Ge), enthalpy (He), and product of temperature by excess entropy (TSe) at 300 K for CH4 adsorbed in COF-108
+(a) and C2H6 adsorbed in COF-108 (b).
+
+Figure 4. Desorption free energy (|Ωe|) at 300 K for COF-102, COF-105, and COF-108. Results are shown for CH4 in (a) and for C2H6 in (b).
+
+The Journal of Physical Chemistry C
+Article
+
+DOI: 10.1021/acs.jpcc.7b09003
+J. Phys. Chem. C 2017, 121, 24692−24700
+24696
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​121/​44/​24692/​7678829/​jp7b09003.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+4(a) and (b), is then calculated as −ΔGimm. This provides a
+direct measure of the energetic cost to clean the adsorbent by
+removing all adsorbed molecules and is one of the key
+parameters for the use of a nanoporous material for practical
+applications. In the case of methane, the desorption free energy
+(|Ωe|) is greater for COF-102 by about 30% at P = 100 bar than
+for the other 2 COFs, with both COF-105 and COF-108
+yielding the same value for the desorption free energy per unit
+mass of COF. This result indicates that CH4 binds more
+strongly to COF-102, while comparable strengths of interaction
+for the COF−methane adsorption are obtained for COF-105
+and COF-108. In the case of ethane (Figure 4(b)), we observe
+larger desorption free energies, close to twice that obtained for
+methane, confirming the strong interaction between the two
+methyl groups of C2H6 and the COFs. We also find a
+significantly different behavior, with a crossover between the
+desorption free energy curves for COF-102 and the other 2
+COFs. Specifically, |Ωe| increases very rapidly for COF-102,
+indicating the strong binding of C2H6 to COF-102 for pressures
+over the 1−50 bar range. At this point, |Ωe| is much greater for
+COF-102 (e.g., around 95 kJ/kg at P = 10 bar) than for COF-
+108 (39 kJ/kg) and for COF-105 (34 kJ/kg). Then, as P further
+increases, the desorption free energy curve for COF-102
+reaches a plateau and crosses the |Ωe| curve for COF-108 and
+then for COF-105. This confirms the conclusion drawn from
+the adsorption isotherm for pure ethane, shown in Figure 2(b),
+that revealed the strong affinity of COF-102 for C2H6 for
+intermediate pressures. The results obtained from the
+adsorption isotherms and |Ωe| plot strongly suggest that
+COF-102 should allow for the selective adsorption of ethane
+at intermediate pressures, a point that we address in the next
+section.
+
+Binary Mixture Adsorption in COFs. As for singlecomponent systems, we use the EWL approach to calculate the
+grand-canonical partition function for the methane−ethane
+mixture in the COFs at 300 K and then the grand potential for
+Ω(μE,μM,V,T), which is now a 2D surface instead of the lines
+obtained in the case of single-component systems shown in
+Figures 1(a) and (b). Since the EWL method performs an
+extensive sampling of all possible values for the number of
+molecules adsorbed, only a single EWL run is necessary to
+obtain the adsorption isotherms for all possible mole fractions
+in the vapor phase, that is, in equilibrium with the adsorbate. In
+line with the approach followed for single-component systems,
+we use the number distributions p(N1,N2) to calculate the
+average number of molecules of each type adsorbed in the COF
+and, from there, the excess numbers plotted in Figure 5 for the
+three COFs. We see that the trends observed for the adsorption
+of single components, with a greater excess amount adsorbed in
+the larger COF-105 and a greater hydrocarbon affinity for
+COF-102 relative to COF-108, have a comparable unit cell
+volume. Overall, we see that ethane is preferentially adsorbed in
+the COFs, as larger excess numbers NE are obtained for ethane
+than for methane across the entire pressure range. We also find
+the excess adsorption isotherms to all display a bell-shaped
+curve and a maximum, which confirms the supercritical nature
+of the adsorbed mixture. Varying the mole fraction in CH4 in
+the vapor phase, yM, from 0.4 to 0.6, we observe the expected
+decrease in the maximum for NE, as well as the increase in the
+maximum for NM.
+
+We now examine the ability of the COFs to separate the
+methane−ethane mixture and define the selectivity toward
+ethane as follows
+
+=
+S
+x
+x
+y
+y
+(
+/
+)/( /
+)
+E
+E
+M
+E
+M
+(8)
+
+in which xE and xM denote the mole fractions in ethane and
+methane, respectively, calculated from the excess number of
+molecules of each type in the adsorbed phase, while yE and yM
+are the mole fractions in the gas phase. The ethane selectivity
+plots obtained for yM = 0.5 are shown in Figure 6 for the three
+
+COFs. We observe that the maximum ethane selectivity is
+greater for COF-102 than for the other COFs. This in line with
+the plots for NE and NM shown in Figure 5(a). We add that the
+maximum for NE is reached before that for NM, which leads to
+this nonmonotonic behavior for the selectivity of the
+adsorption process toward one of the components, e.g., ethane,
+in the COF. This shows that there is a small pressure window
+that can lead to the highest possible value for SE. It also
+provides a direct insight into the optimal conditions for
+achieving the highest selectivity toward methane−ethane
+separation.
+
+Turning to the results for the thermodynamic properties of
+adsorption, we show in Figure 6 the excess properties for yM =
+0.5. The plots for the excess Gibbs free energy confirm the
+predominance of the entropic contribution to Ge, as observed
+for the single-component systems. We also find that Ge displays
+
+Figure 5. Adsorption of CH4−C2H6 mixtures in COF-102 (left),
+COF-105 (middle), and COF-108 (right) at 300 K: excess number of
+molecules adsorbed (M refers to CH4, while E refers to C2H6) for
+different compositions of the vapor phase.
+
+Figure 6. Selectivity toward C2H6 adsorption in COF-102, COF-105,
+and COF-108 (yM = 0.5).
+
+The Journal of Physical Chemistry C
+Article
+
+DOI: 10.1021/acs.jpcc.7b09003
+J. Phys. Chem. C 2017, 121, 24692−24700
+24697
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​121/​44/​24692/​7678829/​jp7b09003.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+a nonmonotonic behavior that mirrors the excess adsorption
+isotherms shown in Figure 5, with a maximum value that
+decreases as yM increases. This is directly correlated with the
+decrease in the excess amount of ethane adsorbed, i.e., the
+component that most strongly binds to the COF. Comparing
+now the desorption free energies calculated for the different
+COFs, we find that COF-102 is associated with the largest |Ωe|
+of the three COFs studied here, roughly twice that of COF-105
+under the same conditions. On the other hand, COF-108
+exhibits slightly greater |Ωe| than COF-105 over the 1−20 bar
+pressure range, consistent with the results obtained for the
+single-component systems in Figure 4, which showed that
+COF-108 led to slightly greater |Ωe| for both pure CH4 and
+C2H6.
+
+We also report in Table 2 the selectivities obtained for the
+three COFs. The data reported confirm the general trends
+
+found for COF-108 (Figure 7), as nonmonotonic behaviors are
+also observed for the other COFs. For instance, in the case of
+COF-102 and yM = 0.4, we find the selectivity to reach a
+maximum value of 9.0 for P = 10 bar. In terms of ranking the
+different COFs toward the selective adsorption of ethane, the
+results clearly show the superior performance of COF-102,
+when compared to COF-105 and COF-108, with ethane
+selectivities more than twice those obtained for the other two
+COFs. We now discuss and compare the separation efficiency,
+measured through the selectivity, and the energetic efficiency,
+estimated through |Ωe|, exhibited by each COF. COF-102
+shows a superior performance in terms of selectivity, and this is
+
+tied to a larger desorption free energy. Both quantities correlate
+well, with the 2-fold increase in separation efficiency when
+compared to the other COFs occurring concomitantly with a 2fold increase in desorption free energy, i.e., in the energetic cost
+to regenerate the adsorbent. This also allows us to identify
+COF-108 as ranking a close third among the three COFs since
+it involves a slightly greater energetic cost than COF-105,
+ranked second, for a comparable ethane selectivity.
+■CONCLUSIONS
+In this work, we present a new approach to determine
+adsorption isotherms for mixtures using expanded Wang−
+Landau simulations. We take advantage of the Wang−Landau
+scheme combined with the expanded ensemble to generate a
+highly accurate estimate for the grand-canonical partition
+function for the adsorbed mixtures in COFs. We are then
+able to extract the grand potential Ω = −kBT ln[Θ(μ1,μ2,V,T)]
+and to apply the approach developed by Myers and Monson,
+based on a thermodynamics solution theory for rigid porous
+materials. Using the statistical mechanics formalism, we
+calculate key thermodynamic properties of adsorption, such
+as the Gibbs free energy, enthalpy, and entropy but also the
+immersion and desorption properties which allow us to get a
+full thermodynamic picture of the adsorption process of
+methane/ethane mixtures in COF-102, COF-105, and COF-
+108. In particular, we are able to rank the different COFs with
+respect to their selectivity and their desorption free energy,
+corresponding to the minimum isothermal work required to
+regenerate the adsorbent. We find that COF-102 is the best
+candidate for CH4/C2H6 separation mixture at T = 300 K. In
+particular, we identify a direct correlation between separation
+efficiency, measured through the selectivity, and energetic
+efficiency, estimated through |Ωe|, with the 2-fold increase in
+separation efficiency observed for COF-102 being linked to a 2fold increase in desorption free energy.
+■AUTHOR INFORMATION
+Corresponding Author
+*Phone: 701-777-2495. E-mail: jerome.delhommelle@und.edu.
+ORCID
+Caroline Desgranges: 0000-0003-4171-5750
+
+Table 2. Adsorption of CH4−C2H6 Mixtures in COFs: CH4
+Mole Fraction (yM), Excess Numbers of Molecules Adsorbed
+Per Unit Cell, Pressure, Ethane Selectivity, and Free Energy
+of Desorption (|Ωe|)
+
+yM
+NE
+
+e
+NM
+
+e
+P (bar)
+SE
+
+e
+|Ωe| (kJ/kg)
+
+COF-102
+0.4
+81.2
+6.5
+5.0
+8.4
+39.6
+0.4
+100.8
+7.5
+10.0
+9.0
+71.6
+0.4
+108.1
+8.6
+20.0
+8.3
+105.3
+0.5
+72.7
+8.8
+5.0
+8.2
+33.9
+0.5
+94.4
+10.6
+10.0
+8.9
+64.3
+0.5
+103.8
+11.9
+20.0
+8.8
+97.4
+0.6
+59.3
+11.4
+5.0
+7.7
+27.5
+0.6
+84.9
+14.8
+10.0
+8.5
+55.6
+0.6
+97.1
+16.4
+20.0
+8.7
+88.9
+COF-105
+0.4
+38.4
+8.6
+5.0
+3.0
+10.8
+0.4
+88.4
+18.1
+10.0
+3.3
+22.8
+0.4
+244.3
+40.6
+20.0
+4.0
+50.9
+0.5
+31.7
+10.6
+5.0
+3.0
+9.8
+0.5
+71.4
+22.2
+10.0
+3.2
+20.5
+0.5
+183.5
+48.6
+20.0
+3.8
+44.0
+0.6
+25.2
+12.5
+5.0
+3.0
+8.7
+0.6
+54.9
+25.9
+10.0
+3.2
+17.9
+0.6
+135.9
+55.6
+20.0
+3.6
+38.2
+COF-108
+0.4
+11.1
+2.1
+5.0
+3.5
+12.7
+0.4
+24.1
+4.3
+10.0
+3.7
+26.6
+0.4
+52.0
+8.4
+20.0
+4.1
+54.3
+0.5
+9.1
+2.7
+5.0
+3.4
+11.5
+0.5
+19.9
+5.4
+10.0
+3.7
+23.7
+0.5
+42.2
+10.5
+20.0
+4.0
+47.8
+0.6
+7.0
+3.2
+5.0
+3.3
+10.1
+0.6
+15.5
+6.4
+10.0
+3.6
+20.6
+0.6
+32.5
+12.4
+20.0
+3.8
+42.0
+
+Figure 7. Thermodynamic of adsorption for CH4−C2H6 mixtures in
+COF-108 at 300 K: (left panel) excess Gibbs free energy, enthalpy,
+and product temperature−entropy for yM = 0.4 (top), yM = 0.5
+(middle), and yM = 0.6 (bottom) and (right panel) desorption free
+energy for yM = 0.4 (top), yM = 0.5 (middle), and yM = 0.6 (bottom).
+
+The Journal of Physical Chemistry C
+Article
+
+DOI: 10.1021/acs.jpcc.7b09003
+J. Phys. Chem. C 2017, 121, 24692−24700
+24698
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​121/​44/​24692/​7678829/​jp7b09003.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Jerome Delhommelle: 0000-0002-6498-6927
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+Acknowledgement is made to the Donors of the Petroleum
+Research Fund at the American Chemical Society for partial
+funding of this research through grant 54802-ND10.
+■REFERENCES
+
+(1) He, Y.; Zhou, W.; Krishna, R.; Chen, B. Microporous metal−
+organic frameworks for storage and separation of small hydrocarbons.
+Chem. Commun. 2012, 48, 11813−11831.
+
+(2) Getman, R. B.; Bae, Y.-S.; Wilmer, C. E.; Snurr, R. Q. Review and
+analysis of molecular simulations of methane, hydrogen, and acetylene
+storage in metal−organic frameworks. Chem. Rev. 2012, 112, 703−723.
+
+(3) Caballero, A.; Pérez, P. J. Methane as raw material in synthetic
+chemistry: The final frontier. Chem. Soc. Rev. 2013, 42, 8809−8820.
+
+(4) Geier, S. J.; Mason, J. A.; Bloch, E. D.; Queen, W. L.; Hudson, M.
+R.; Brown, C. M.; Long, J. R. Selective adsorption of ethylene over
+ethane and propylene over propane in the metal−organic frameworks
+M 2 (dobdc)(M= Mg, Mn, Fe, Co, Ni, Zn). Chem. Sci. 2013, 4, 2054−
+2061.
+(5) Rahimi, M.; Singh, J. K.; Müller-Plathe, F. Adsorption and
+separation of binary and ternary mixtures of SO 2, CO 2 and N 2 by
+ordered carbon nanotube arrays: grand-canonical Monte Carlo
+simulations. Phys. Chem. Chem. Phys. 2016, 18, 4112−4120.
+
+(6) Li, J.-R.; Sculley, J.; Zhou, H.-C. Metal−organic frameworks for
+separations. Chem. Rev. 2011, 112, 869−932.
+
+(7) Ackley, M. W.; Giese, R.; Yang, R. T. Clinoptilolite: Untapped
+potential for kinetics gas separations. Zeolites 1992, 12, 780−788.
+
+(8) Cavenati, S.; Grande, C. A.; Rodrigues, A. E. Separation of
+methane and nitrogen by adsorption on carbon molecular sieve. Sep.
+Sci. Technol. 2005, 40, 2721−2743.
+
+(9) Watson, G.; May, E.; Graham, B.; Trebble, M.; Trengove, R.;
+Chan, K. Equilibrium adsorption measurements of pure nitrogen,
+carbon dioxide, and methane on a carbon molecular sieve at cryogenic
+temperatures and high pressures. J. Chem. Eng. Data 2009, 54, 2701−
+2707.
+(10) Sha, H.; Faller, R. Molecular simulation of adsorption and
+separation of pure noble gases and noble gas mixtures on single wall
+carbon nanotubes. Comput. Mater. Sci. 2016, 114, 160−166.
+
+(11) Gadipelli, S.; Guo, Z. X. Graphene-based materials: synthesis
+and gas sorption, storage and separation. Prog. Mater. Sci. 2015, 69, 1−
+60.
+(12) Khakpay, A.; Rahmani, F.; Nouranian, S.; Scovazzo, P.
+Molecular Insights on the CH4/CO2 Separation in Nanoporous
+Graphene and Graphene Oxide Separation Platforms: Adsorbents
+Versus Membranes. J. Phys. Chem. C 2017, 121, 12308.
+
+(13) Park, K. S.; Ni, Z.; Côté, A. P.; Choi, J. Y.; Huang, R.; Uribe-
+Romo, F. J.; Chae, H. K.; OÕKeeffe, M.; Yaghi, O. M. Exceptional
+chemical and thermal stability of zeolitic imidazolate frameworks. Proc.
+Natl. Acad. Sci. U. S. A. 2006, 103, 10186−10191.
+
+(14) Díaz, U.; Corma, A. Ordered covalent organic frameworks,
+COFs and PAFs. From preparation to application. Coord. Chem. Rev.
+2016, 311, 85−124.
+(15) Hicks, J. M.; Desgranges, C.; Delhommelle, J. Characterization
+and Comparison of the Performance of IRMOF-1, IRMOF-8, and
+IRMOF-10 for CO2 Adsorption in the Subcritical and Supercritical
+Regimes. J. Phys. Chem. C 2012, 116, 22938−22946.
+
+(16) Hicks, E. A.; Desgranges, C.; Delhommelle, J. Adsorption and
+Diffusion of the Antiparkinsonian Drug Amantadine in Carbon
+Nanotubes. Mol. Simul. 2014, 40, 656−663.
+
+(17) Keskin, S.; Sholl, D. S. Assessment of a metal- organic
+framework membrane for gas separations using atomically detailed
+calculations: CO2, CH4, N2, H2 mixtures in MOF-5. Ind. Eng. Chem.
+Res. 2008, 48, 914−922.
+
+(18) Liu, J.; Johnson, J. K. Prediction of CH 4/H 2 Mixture
+Selectivity in Zn (tbip) from Computer Simulations. J. Low Temp.
+Phys. 2009, 157, 268−276.
+
+(19) Li, H.; Eddaoudi, M.; O'Keeffe, M.; Yaghi, O. M. Design and
+synthesis of an exceptionally stable and highly porous metal-organic
+framework. Nature 1999, 402, 276.
+
+(20) Yaghi, O. M.; O'Keeffe, M.; Ockwig, N. W.; Chae, H. K.; et al.
+Reticular synthesis and the design of new materials. Nature 2003, 423,
+705.
+(21) Waller, P. J.; Gandara, F.; Yaghi, O. M. Chemistry of covalent
+organic frameworks. Acc. Chem. Res. 2015, 48, 3053−3063.
+
+(22) El-Kaderi, H. M.; Hunt, J. R.; Mendoza-Cortés, J. L.; Côté, A. P.;
+Taylor, R. E.; O'Keeffe, M.; Yaghi, O. M. Designed synthesis of 3D
+covalent organic frameworks. Science 2007, 316, 268−272.
+
+(23) Xiang, Z.; Cao, D. Porous covalent−organic materials: synthesis,
+clean energy application and design. J. Mater. Chem. A 2013, 1, 2691−
+2718.
+(24) Ding, S.-Y.; Wang, W. Covalent organic frameworks (COFs):
+from design to applications. Chem. Soc. Rev. 2013, 42, 548−568.
+
+(25) Feng, X.; Ding, X.; Jiang, D. Covalent organic frameworks.
+Chem. Soc. Rev. 2012, 41, 6010−6022.
+
+(26) Bae, Y.-S.; Snurr, R. Q. Development and evaluation of porous
+materials for carbon dioxide separation and capture. Angew. Chem., Int.
+Ed. 2011, 50, 11586−11596.
+
+(27) Barman, S.; Khutia, A.; Koitz, R.; Blacque, O.; Furukawa, H.;
+Iannuzzi, M.; Yaghi, O. M.; Janiak, C.; Hutter, J.; Berke, H. Synthesis
+and hydrogen adsorption properties of internally polarized 2, 6azulenedicarboxylate based metal−organic frameworks. J. Mater. Chem.
+A 2014, 2, 18823−18830.
+
+(28) Karra, J. R.; Walton, K. S. Molecular simulations and
+experimental studies of CO2, CO, and N2 adsorption in metalorganic frameworks. J. Phys. Chem. C 2010, 114, 15735−15740.
+
+(29) Sumida, K.; Rogow, D. L.; Mason, J. A.; McDonald, T. M.;
+Bloch, E. D.; Herm, Z. R.; Bae, T.-H.; Long, J. R. Carbon dioxide
+capture in metal−organic frameworks. Chem. Rev. 2012, 112, 724−
+781.
+(30) Borfecchia, E.; Maurelli, S.; Gianolio, D.; Groppo, E.; Chiesa,
+M.; Bonino, F.; Lamberti, C. Insights into adsorption of NH3 on
+HKUST-1 metal−organic framework: a multitechnique approach. J.
+Phys. Chem. C 2012, 116, 19839−19850.
+
+(31) Bichoutskaia, E.; Suyetin, M.; Bound, M.; Yan, Y.; Schroeder, M.
+Methane Adsorption in Metal−Organic Frameworks Containing
+Nanographene Linkers: A Computational Study. J. Phys. Chem. C
+2014, 118, 15573−15580.
+(32) Herm, Z. R.; Bloch, E. D.; Long, J. R. Hydrocarbon separations
+in metal−organic frameworks. Chem. Mater. 2013, 26, 323−338.
+
+(33) Konstas, K.; Osl, T.; Yang, Y.; Batten, M.; Burke, N.; Hill, A. J.;
+Hill, M. R. Methane storage in metal organic frameworks. J. Mater.
+Chem. 2012, 22, 16698−16708.
+
+(34) He, Y.; Zhou, W.; Yildirim, T.; Chen, B. A series of metal−
+organic frameworks with high methane uptake and an empirical
+equation for predicting methane storage capacity. Energy Environ. Sci.
+2013, 6, 2735−2744.
+(35) He, Y.; Zhou, W.; Qian, G.; Chen, B. Methane storage in
+metal−organic frameworks. Chem. Soc. Rev. 2014, 43, 5657−5678.
+
+(36) Lan, J.; Cao, D.; Wang, W. High uptakes of methane in Lidoped 3D covalent organic frameworks. Langmuir 2009, 26, 220−226.
+
+(37) Furukawa, H.; Yaghi, O. M. Storage of hydrogen, methane, and
+carbon dioxide in highly porous covalent organic frameworks for clean
+energy applications. J. Am. Chem. Soc. 2009, 131, 8875−8883.
+
+(38) Makal, T. A.; Li, J.-R.; Lu, W.; Zhou, H.-C. Methane storage in
+advanced porous materials. Chem. Soc. Rev. 2012, 41, 7761−7779.
+
+(39) Liu, B.; Smit, B. Comparative molecular simulation study of
+CO2/N2 and CH4/N2 separation in zeolites and metal- organic
+frameworks. Langmuir 2009, 25, 5918−5926.
+
+(40) Zhu, Y.; Long, H.; Zhang, W. Imine-linked porous polymer
+frameworks with high small gas (H2, CO2, CH4, C2H2) uptake and
+CO2/N2 selectivity. Chem. Mater. 2013, 25, 1630−1635.
+
+The Journal of Physical Chemistry C
+Article
+
+DOI: 10.1021/acs.jpcc.7b09003
+J. Phys. Chem. C 2017, 121, 24692−24700
+24699
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​121/​44/​24692/​7678829/​jp7b09003.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(41) Babarao, R.; Jiang, J. Unprecedentedly high selective adsorption
+of gas mixtures in rho zeolite-like metal- organic framework: a
+molecular simulation study. J. Am. Chem. Soc. 2009, 131, 11417−
+11425.
+(42) Li, J.-R.; Ma, Y.; McCarthy, M. C.; Sculley, J.; Yu, J.; Jeong, H.-
+K.; Balbuena, P. B.; Zhou, H.-C. Carbon dioxide capture-related gas
+adsorption and separation in metal-organic frameworks. Coord. Chem.
+Rev. 2011, 255, 1791−1823.
+
+(43) Koenig, A. R. V.; Desgranges, C.; Delhommelle, J. Adsorption of
+Hydrogen in Covalent Organic Frameworks using Expanded Wang−
+Landau Simulations. Mol. Simul. 2014, 40, 71−79.
+
+(44) Mendoza-Cortés, J. L.; Han, S. S.; Furukawa, H.; Yaghi, O. M.;
+Goddard, W. A., III Adsorption mechanism and uptake of methane in
+covalent organic frameworks: theory and experiment. J. Phys. Chem. A
+2010, 114, 10824−10833.
+(45) Hu, J.; Zhao, J.; Yan, T. Methane uptakes in covalent organic
+frameworks with double halogen substitution. J. Phys. Chem. C 2015,
+119, 2010−2014.
+(46) Mendoza-Cortes, J. L.; Pascal, T. A.; Goddard, W. A., III Design
+of covalent organic frameworks for methane storage. J. Phys. Chem. A
+2011, 115, 13852−13857.
+(47) Garberoglio, G. Computer simulation of the adsorption of light
+gases in covalent organic frameworks. Langmuir 2007, 23, 12154−
+12158.
+(48) Yang, Z.; Cao, D. Effect of Li doping on diffusion and separation
+of hydrogen and methane in covalent organic frameworks. J. Phys.
+Chem. C 2012, 116, 12591−12598.
+
+(49) Han, S. S.; Mendoza-Cortés, J. L.; Goddard, W. A., III Recent
+advances on simulation and theory of hydrogen storage in metal−
+organic frameworks and covalent organic frameworks. Chem. Soc. Rev.
+2009, 38, 1460−1476.
+(50) Zhao, J.; Yan, T. Effects of substituent groups on methane
+adsorption in covalent organic frameworks. RSC Adv. 2014, 4, 15542−
+15551.
+(51) Keskin, S. Adsorption, diffusion, and separation of CH4/H2
+mixtures in covalent organic frameworks: molecular simulations and
+theoretical predictions. J. Phys. Chem. C 2012, 116, 1772−1779.
+
+(52) Vicent-Luna, J.; Luna-Triguero, A.; Calero, S. Storage and
+Separation of Carbon Dioxide and Methane in Hydrated Covalent
+Organic Frameworks. J. Phys. Chem. C 2016, 120, 23756.
+
+(53) Chen, Y.; Qiao, Z.; Lv, D.; Wu, H.; Shi, R.; Xia, Q.; Wang, H.;
+Zhou, J.; Li, Z. Selective Adsorption of Light Alkanes on a Highly
+Robust Indium Based Metal−Organic Framework. Ind. Eng. Chem. Res.
+2017, 56, 4488−4495.
+(54) Liu, Y.; Liu, D.; Yang, Q.; Zhong, C.; Mi, J. Comparative study
+of separation performance of COFs and MOFs for CH4/CO2/H2
+mixtures. Ind. Eng. Chem. Res. 2010, 49, 2902−2906.
+
+(55) Desgranges, C.; Delhommelle, J. Evaluation of the Grand-
+Canonical Partition Function using Expanded Wang-Landau Simulations. I. Thermodynamic Properties in the Bulk and at the Liquid-
+Vapor Phase Boundary. J. Chem. Phys. 2012, 136, 184107.
+
+(56) Desgranges, C.; Delhommelle, J. Evaluation of the Grand-
+Canonical Partition Function using Expanded Wang-Landau Simulations. II. Adsorption of Atomic and Molecular Fluids in a Porous
+Material. J. Chem. Phys. 2012, 136, 184108.
+
+(57) Desgranges, C.; Delhommelle, J. Evaluation of the Grand-
+Canonical Partition Function using Expanded Wang-Landau Simulations. III. Adsorption of Atomic and Molecular Fluids in a Porous
+Material. J. Chem. Phys. 2012, 136, 184108.
+
+(58) Desgranges, C.; Delhommelle, J. Evaluation of the grandcanonical partition function using expanded Wang-Landau simulations. IV. Performance of many-body force fields and tight-binding
+schemes for the fluid phases of silicon. J. Chem. Phys. 2016, 144,
+124510.
+(59) Desgranges, C.; Delhommelle, J. Evaluation of the grandcanonical partition function using expanded Wang-Landau simulations. V. Impact of an electric field on the thermodynamic properties
+and ideality contours of water. J. Chem. Phys. 2016, 145, 184504.
+
+(60) Myers, A. L.; Monson, P. A. Adsorption in porous materials at
+high pressure: theory and experiment. Langmuir 2002, 18, 10261−
+10273.
+(61) Walton, K. S.; Sholl, D. S. Predicting multicomponent
+adsorption: 50 years of the ideal adsorbed solution theory. AIChE J.
+2015, 61, 2757−2762.
+(62) Puibasset, J.; Kierlik, E.; Tarjus, G. Influence of system size on
+the properties of a fluid adsorbed in a nanopore: Physical
+manifestations and methodological consequences. J. Chem. Phys.
+2014, 141, 044716.
+(63) Do, D. D. Adsorption Analysis: Equilibria and Kinetics:(With
+CD Containing Computer Matlab Programs); World Scientific, 1998;
+Vol. 2.
+
+(64) Myers, A.; Prausnitz, J. M. Thermodynamics of mixed-gas
+adsorption. AIChE J. 1965, 11, 121−127.
+
+(65) O'Brien, J. A.; Myers, A. L. Rapid calculations of multicomponent adsorption equilibria from pure isotherm data. Ind. Eng.
+Chem. Process Des. Dev. 1985, 24, 1188−1191.
+
+(66) Talu, O.; Zwiebel, I. Multicomponent adsorption equilibria of
+nonideal mixtures. AIChE J. 1986, 32, 1263−1276.
+
+(67) Furmaniak, S.; Koter, S.; Terzyk, A. P.; Gauden, P. A.;
+Kowalczyk, P.; Rychlicki, G. New insights into the ideal adsorbed
+solution theory. Phys. Chem. Chem. Phys. 2015, 17, 7232−7247.
+
+(68) Mangano, E.; Friedrich, D.; Brandani, S. Robust algorithms for
+the solution of the ideal adsorbed solution theory equations. AIChE J.
+2015, 61, 981−991.
+(69) Chen, J.; Loo, L. S.; Wang, K. An ideal absorbed solution theory
+(IAST) study of adsorption equilibria of binary mixtures of methane
+and ethane on a templated carbon. J. Chem. Eng. Data 2011, 56, 1209−
+1212.
+(70) Sircar, S. Influence of adsorbate size and adsorbent
+heterogeneity of IAST. AIChE J. 1995, 41, 1135−1145.
+
+(71) Hill, T. L. Statistical mechanics of adsorption. IX. Adsorption
+thermodynamics and solution thermodynamics. J. Chem. Phys. 1950,
+18, 246−256.
+(72) Bering, B.; Myers, A.; Serpinskii, V. The Inertness of
+Adsorbents. Dokl. Akad. Nauk USSR. (Section Phys. Chem.) 1970,
+193, 494−497.
+(73) Ruthven, D. M. Principles of adsorption and adsorption processes;
+John Wiley & Sons, 1984.
+
+(74) Myers, A.; Monson, P. Adsorption in porous materials at high
+pressure: theory and experiment. Langmuir 2002, 18, 10261−10273.
+
+(75) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a
+generic force field for molecular simulations. J. Phys. Chem. 1990, 94,
+8897−8909.
+(76) Garberoglio, G.; Skoulidas, A. I.; Johnson, J. K. Adsorption of
+gases in metal organic materials: comparison of simulations and
+experiments. J. Phys. Chem. B 2005, 109, 13094−13103.
+
+(77) Martin, M. G.; Siepmann, J. I. Transferable potentials for phase
+equilibria. 1. United-atom description of n-alkanes. J. Phys. Chem. B
+1998, 102, 2569−2577.
+(78) Allen, M. P.; Tildesley, D. J. Computer Simulation of Liquids;
+Clarendon Press: Oxford, 1987.
+
+(79) Skoulidas, A. I.; Sholl, D. S. Self-diffusion and transport diffusion
+of light gases in metal-organic framework materials assessed using
+molecular dynamics simulations. J. Phys. Chem. B 2005, 109, 15760−
+15768.
+(80) De Toni, M.; Pullumbi, P.; Coudert, F.-X.; Fuchs, A. H.
+Understanding the effect of confinement on the liquid- gas transition:
+A study of adsorption isotherms in a family of metal- organic
+frameworks. J. Phys. Chem. C 2010, 114, 21631−21637.
+
+(81) Dunne, J.; Mariwala, R.; Rao, M.; Sircar, S.; Gorte, R.; Myers, A.
+Calorimetric heats of adsorption and adsorption isotherms. 1. O2, N2,
+Ar, CO2, CH4, C2H6, and SF6 on silicalite. Langmuir 1996, 12,
+5888−5895.
+(82) Golden, T.; Sircar, S. Gas adsorption on silicalite. J. Colloid
+Interface Sci. 1994, 162, 182−188.
+
+The Journal of Physical Chemistry C
+Article
+
+DOI: 10.1021/acs.jpcc.7b09003
+J. Phys. Chem. C 2017, 121, 24692−24700
+24700
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​121/​44/​24692/​7678829/​jp7b09003.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

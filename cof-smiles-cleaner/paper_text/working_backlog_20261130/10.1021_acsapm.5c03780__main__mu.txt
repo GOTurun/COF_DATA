@@ -1,0 +1,894 @@
+Prediction of COF Synthesis Reaction Conditions Based on Data
+Mining and Machine Learning
+
+Jinjin Zhao,§ Mengwen Yan,§ Zeyu Shi, Chao Zhao, Lei Qi, Qing Hao,* and Hong Liu
+
+Cite This: ACS Appl. Polym. Mater. 2025, 7, 16973−16981
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Covalent organic frameworks (COFs) have demonstrated
+superior physical/chemical properties and application potential, while the use
+of machine learning (ML) methods to predict COF synthesis parameters has
+not been fully explored. This work developed an ML prediction network
+model for predicting COF synthesis conditions using monomers as input,
+which guided the synthesis of real COF materials and their application in
+NIR-II photothermal antibacterial applications. First, we accurately extracted
+COF synthesis conditions from 609 references using the large language model
+Deepseek-R1 and established a COF synthesis database SYN-COF.
+Subsequently, the XGBoost-based ML model was trained and optimized
+using the COF synthesis database, achieving R2 values of 0.88 for the
+synthesis temperature and 0.47 for the synthesis time, and demonstrated
+higher accuracy in competition with 7 human experts. With the assistance of
+the ML prediction network model, we successfully synthesized previously unreported COF materials, leading to a good NIR-II
+photothermal antibacterial performance after iodine doping.
+KEYWORDS: covalent organic framework (COF), machine learning (ML), large language model, synthesis conditions,
+solvothermal synthesis
+■INTRODUCTION
+
+Covalent organic framework (COF) materials are a class of
+long-ordered crystalline organic porous materials that emerged
+in the past decade.1 Their low density, large surface area, high
+stability, and designable permanent pore structures have
+sparked widespread research interest globally.1 To date,
+COFs have demonstrated exceptional application potential in
+gas storage and separation, catalysis science, energy science,
+and biomedical science.2−11 Clearly, high-quality COF synthesis is foundational for achieving high-quality applications.
+Since the first COF sample was successfully synthesized by
+Yaghi and co-workers in 2005,12 hundreds of COF structures
+have been successfully synthesized. In fact, the number of
+COFs that could potentially be created using reticular
+synthesis principles is virtually limitless. For example, the
+ReDD-COFFEE database13 identifies 268,687 hypothetical
+COF structures. However, even with numerous successful
+examples, no ″synthetic formula″ has been universally
+applicable to all systems. Presently, the synthesis of novel
+COF systems largely relies on an empirical trial-and-error
+approach. Researchers spend considerable time indexing and
+reviewing the relevant literature, combining information
+gleaned from these studies with their chemical expertise and
+intuition to estimate synthesis parameters. This process of
+testing different reaction conditions is resource-intensive,
+consuming significant amounts of time and reagents while
+
+heavily depending on the researcher's ″synthetic sensitivity″.
+Therefore, developing a universally applicable predictive
+strategy to assist in the COF synthesis conditions and
+overcoming this challenge would significantly accelerate the
+discovery of new COF systems and advance the exploration
+and development of COF materials.
+
+Machine learning (ML), a widely popular method for
+prediction and decision-making, enables computers to
+autonomously learn high-dimensional hidden features from
+data and map them to outcomes, thereby constructing specific
+complex logic that relates input data to results. This logic can
+then be applied to solve similar problems. Successful
+applications of ML in the chemical synthesis of small
+molecules, 2d materials, and metal−organic framework
+(MOF) materials have demonstrated their unique advantages
+and tremendous potential in predicting product properties and
+retrosynthetic reaction conditions.14−26 Meanwhile, ML has
+been successfully applied to the prediction of COF material
+properties, demonstrating significant research value and
+
+Received:
+October 9, 2025
+Revised:
+November 21, 2025
+Accepted:
+December 4, 2025
+Published: December 10, 2025
+
+Article
+pubs.acs.org/acsapm
+
+© 2025 American Chemical Society
+
+16973
+https://doi.org/10.1021/acsapm.5c03780
+ACS Appl. Polym. Mater. 2025, 7, 16973−16981
+
+Downloaded from pubs.​acs.​org/​aapmcd/​article-pdf/​7/​24/​16973/​41011626/​ap5c03780.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+application potential.27−31 However, these investigations
+predominantly focused on ML studies targeting specific
+functionalities of COFs,32−34 while ML models dedicated to
+predicting the general synthesis conditions of COF materials
+are still rare. Given the complexity and diversity of data related
+to COF synthesis as well as the inherent potential relationships
+within those data, leveraging ML to guide and accelerate the
+discovery of COFs represents a highly meaningful and practical
+challenge, offering the potential to significantly advance this
+research field.
+
+Here, we aim to develop a ″synthetic guidance expert″, a
+comprehensive ML-based framework for predicting COF
+synthesis reaction conditions, based on data mining and ML
+(Scheme 1). Specifically, the framework accepts simplified
+
+molecular input line entry system (SMILES) representations of
+the desired monomers as input, which must be chemically
+viable and conform to bonding principles. Based on the
+principles of solvothermal synthesis, the most widely used
+method for COF synthesis, the model would provide
+recommendations for potential synthesis conditions, including
+the reaction time, temperature, and solvent, to guide the
+synthesis of new COF systems. Finally, we attempt to
+experimentally synthesize functional COF systems under the
+guidance of a predictive network.
+
+As a result, the prediction ML framework model based on
+the XGBoost algorithm achieved R2 values of 0.88 for
+temperature prediction and 0.47 for time predictions, which
+significantly exceed the performance of current practitioners in
+
+Scheme 1. Schematic Illustration of the Overall Development Workflow for the ML Prediction Network Model
+
+Figure 1. (a) Synthetic information extraction process: Locate synthesis paragraphs from the literature, input the synthesis paragraphs into a large
+language model, and automatically extract information on reactants, temperature, time, and solvents. (b) Carefully designed query statements and
+responses from the large language model. (c) Accuracy of synthetic information extraction by the Deepseek-R1 and BERT-CRF.36 (d) Comparison
+of efficiency between the large language model and manual extraction of synthetic information.
+
+ACS Applied Polymer Materials
+pubs.acs.org/acsapm
+Article
+
+https://doi.org/10.1021/acsapm.5c03780
+ACS Appl. Polym. Mater. 2025, 7, 16973−16981
+16974
+
+Downloaded from pubs.​acs.​org/​aapmcd/​article-pdf/​7/​24/​16973/​41011626/​ap5c03780.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+COF synthesis. In synthetic condition prediction competitions
+against human experts, the ML prediction network model
+surpassed all human experts in temperature, time, and solvent
+prediction aspects, demonstrating the model's usability and
+robustness.
+Furthermore,
+a
+previously
+unreported
+COFBPQD‑TPDA was successfully synthesized based on the
+synthesis conditions provided by the ML prediction network
+model. The COFBPQD‑TPDA was further applied in antibioticfree photothermal antibacterial applications, strongly validating
+the reliability of the ML prediction network model.
+■RESULTS AND DISCUSSION
+
+Data Mining and SYN-COF Database Construction.
+To develop the ML prediction network model for practical
+COF synthesis condition forecasting, the workflow of this
+study included the following components: (1) Retrieving COF
+synthesis-related literature and extracting key synthesis paragraphs. (2) Utilizing an LLM, Deepseek-R1, to extract critical
+synthesis information from the literature and construct a
+database, SYN-COF. (3) Generating molecular fingerprints for
+the monomers and building, training, and optimizing an ML
+model. (4) Comparing the model's predictions with expert
+insights and applying the results to guide the synthesis of novel
+COFs (Scheme 1).
+
+First, we focused on constructing an ML prediction network
+model that inputs monomer molecular structures to predict
+synthesis conditions. As a data-driven mathematical model, the
+performance of ML models is significantly influenced by the
+quantity and quality of the data used for training. Therefore,
+the first step in this study was to collect a diverse range of
+COFs and construct a data set containing synthesis parameters
+and monomer information. Unlike more established materials,
+COFs lack a comprehensive database with detailed synthesis
+information. As a source of key information, the CORE-COFv6.0 database was chosen for establishing the ML network,35
+
+which documented 613 COF materials, including their
+physical and chemical structures and literature references.
+The database encompasses 545 2D and 68 3D COFs with 16
+topologies, such as sql, hcb, and dia, covering a broad spectrum
+of chemical and structural diversity. This extensive information
+serves as a valuable resource, offering researchers preliminary
+insights into COF synthesis.
+
+The accurate extraction and matching of monomers and
+synthesis information for COFs are prerequisites for the
+correct training of the ML models. Using the literature
+references provided in the selected data set, we employed webscraping tools to retrieve the corresponding synthesis articles
+by journal. Figure 1a shows the complete process of synthetic
+information extraction. A decision tree with string-matching
+techniques was applied to identify the synthesis-related
+sections of each article (Figure S1). However, due to variations
+in how synthesis procedures are described in different papers,
+compounded by the inclusion of postsynthesis steps, the
+corpus was highly complex. Simple text extraction plugins or
+regular expressions were insufficient to efficiently identify the
+key reaction conditions. Developing a deep-learning-based text
+extraction model would require manual annotation of a large
+corpus, which is both time-intensive and labor-intensive.
+
+To address these challenges, we utilized the advanced text
+comprehension capabilities of the large language model
+Deepseek-R1 (Figure 1a), which significantly reduced the
+manual effort required for data extraction while greatly
+improving efficiency.37,38 By designing a carefully structured
+
+prompt, we were able to rapidly extract synthesis information
+for all COFs.39,40 Based on prompt engineering, the dedicated
+prompts for data extraction were designed (Figure 1b) (see
+Supporting Information). Using web-scraping and synthesis
+paragraph extraction techniques, 609 valid synthesis paragraphs were obtained and input into the large language model
+(LLM) with carefully designed prompts. As shown in Figure
+1c, Deepseek-R1 performed exceptionally well in extracting
+synthesis information. In a sample of 200 randomly selected
+synthesis paragraphs, the extraction accuracy reached 97.19%.
+This represents a 14% improvement over comparable synthesis
+information extraction networks that require manually labeled
+data for training. Remarkably, this high level of accuracy was
+achieved without any need for data labeling, network
+construction, or training, making the results both impressive
+and practical for subsequent tasks. We also compared the
+efficiency of information extraction between manual annotation and the LLM. Using 50 papers as a reference, Deepseek-
+R1 was over 20 times more efficient than human annotators
+(Figure 1d). This efficiency gap becomes even more
+pronounced as the volume of literature increases, given that
+humans experience fatigue while the model does not. This
+approach demonstrated the utility of Deepseek-R1 in streamlining data extraction and reducing the labor associated with
+corpus preparation.
+
+From the extracted data, we compiled and standardized
+them to ensure consistency and suitability for ML network
+input features. We focused on the solvothermal synthesis of
+COFs with dual monomers and complete synthesis information to construct the SYN-COF database. This database
+includes 587 entries, recording details such as the COF name,
+literature source, synthesis monomers, synthesis temperature,
+time, and solvents. Within the data set, 303 distinct monomers,
+31 temperatures, 24 time intervals, and over 20 solvents were
+collected. Figures S2 and S3 illustrate the frequency
+distribution of the top 8 most common synthesis temperatures
+and times. The most frequently used monomers were 1,3,5triformylphloroglucinol and 1,3,5-tris(4-aminophenyl)benzene,
+while the most prevalent synthesis condition was 119 °C for 72
+h, accounting for 50% of the data set combinations. Notably,
+mixed solvents were used more frequently than single solvents
+in the COF synthesis. Consequently, during database
+construction, a range of mixed solvent combinations were
+primarily employed. Among the mixed solvents, the two most
+common groups were mesitylene*dioxane and n-butanol (n-
+BuOH)*o-dichlorobenzene (o-DCB) (Figure S4). This
+curated data set not only provides a valuable resource for
+further COF research but also serves as a robust foundation for
+training ML models aimed at predicting synthesis parameters.
+
+ML Model Training and Prediction Work Execution.
+To investigate the continuous parameters of the synthesis time
+and temperature, we first constructed predictive models.
+SMILES representations of COF monomers were utilized to
+generate corresponding molecular access system (MACCS)
+molecular fingerprints, which were subsequently employed as
+input features for the models. Compared to using 3D
+framework structure files as input,22 employing the SMILES
+number of monomers as input could better align with the
+chemical intuition of the synthesis process and significantly
+lower the barrier to entry for practical implementation. The
+molecular structural information on COF monomers was all
+transformed into binary-encoded feature vectors as input for
+ML prediction network models (Figure S5). Six classical ML
+
+ACS Applied Polymer Materials
+pubs.acs.org/acsapm
+Article
+
+https://doi.org/10.1021/acsapm.5c03780
+ACS Appl. Polym. Mater. 2025, 7, 16973−16981
+16975
+
+Downloaded from pubs.​acs.​org/​aapmcd/​article-pdf/​7/​24/​16973/​41011626/​ap5c03780.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+algorithms were employed in this study, including linear
+regression (LR),41 support vector regression (SVR),42 Naïve
+Bayes (NB),43 random forest,44 XGBoost,45 and artificial
+neural networks (ANN)46 with the same workflow (Figure
+S6). The data set was randomly divided into training and test
+sets in a ratio of 4:1. Two evaluation indices, R2 value and
+RMSE, were used to evaluate the prediction effect of the
+network models.
+
+As shown in Figure 2, the results indicate that most ML
+models can establish statistically significant predictive relationships between the molecular structure of the COF monomers
+and the required synthesis temperature and time. Among these
+models, the XGBoost algorithm exhibited the best performance, achieving the highest R2 values and the lowest RMSE.
+Comparing the predicted synthesis time and temperature from
+the training and test sets with the initial data extracted from the
+literature revealed a clear convergence, which was more
+pronounced in the temperature predictions (Figures S7 and
+S8). These findings suggest that the models successfully
+captured relevant features from the molecular structures and
+mapped them to the target outputs.
+
+In the synthesis condition data for COFs, we observed that
+some COFs may have multiple combinations of synthesis time
+and temperature. These varying synthesis conditions can
+influence the training process and impact the final results of the
+predictive models. Additionally, the COF synthesis often
+involves diverse reaction conditions that enable the crystallization of reactants, whereas regression models typically yield
+a single mapping result. To better accommodate these
+variations, we further categorized the synthesis time and
+temperature into multiple discrete intervals and trained
+multiple binary classification models (Figures S9 and S10).
+The synergistic integration of these classification models with
+the predictive regression models allows for correction of the
+prediction results.
+
+For solvent selection, constrained by sample volume
+limitations, we identified the five most frequently used solvent
+
+combinations in the database and constructed five binary
+classification models. Among them, the classification confusion
+matrices for the two most common solvent combinations
+(mesitylene*1,4-dioxane and DCB*BuOH) are shown (Figures S11 and S12). These models were used to rank the
+possibility of successful synthesis for each solvent combination,
+providing a more intuitive synthesis recommendation.
+
+Based on the above works, we exhibit that predicting the
+COF synthesis conditions is an exceedingly complex task
+characterized by inherent uncertainty and the absence of a
+single definitive answer. For COF synthesis, it is impossible to
+provide a so-called ″uniquely correct″ answer. Furthermore,
+the parameter ranges close to optimal conditions can vary
+substantially across different COF materials. As a result,
+compared to other applications of ML, even models trained on
+extensive and highly accurate data sets are unlikely to achieve
+an R2 value of 1. Therefore, to more objectively evaluate the
+predictive performance of the ML models, we compared their
+results with those of seven COF synthesis human experts.
+Nineteen COFs were selected from the constructed database,
+ensuring that their synthesis times, temperatures, and solvent
+distributions spanned the data range of the database. To
+highlight the sensitivity to unconventional synthesis conditions, we avoided highly common COFs. Human experts
+were provided with the morphology and chemical properties of
+COF monomers and were asked to estimate the synthesis
+conditions (temperature, time, and solvent) without consulting
+any literature or external resources. Simultaneously, the trained
+ML prediction network models (tested on these 19 unseen
+data points) were used to predict the same synthesis
+conditions. In addition, the posthoc interpretation via SHAP
+values was performed on the XGBoost model using temperature prediction as a representative case to evaluate the
+chemical relationship (Figure S14). The results reveal that the
+model successfully learned chemically intuitive mapping
+between substructural motifs and temperature requirements:
+rigid, highly reactive fragments were associated with elevated
+
+Figure 2. Performance of different ML models in predicting the (a) synthesis temperature and (b) synthesis time. R2 values for predicting the (c)
+synthesis temperature and (d) time using the XGBoost Model.
+
+ACS Applied Polymer Materials
+pubs.acs.org/acsapm
+Article
+
+https://doi.org/10.1021/acsapm.5c03780
+ACS Appl. Polym. Mater. 2025, 7, 16973−16981
+16976
+
+Downloaded from pubs.​acs.​org/​aapmcd/​article-pdf/​7/​24/​16973/​41011626/​ap5c03780.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+temperatures, whereas those bearing labile leaving groups and
+undergoing facile bond formation corresponded to reduced
+temperatures.
+
+Scatter plots comparing actual versus predicted values for
+synthesis temperature and time parameters were constructed
+to enable a clearer quantitative evaluation of data fitting
+performance (Figure 3). Given the complexity of solvent
+prediction, a predictive scoring system was developed, with the
+final scores of model-based and expert-predicted solvents
+presented in a bar chart (Figure S13). As illustrated in the
+results, the human experts, despite their extensive synthesis
+experience, were unable to accurately predict conditions for
+unfamiliar systems. Regression analysis of synthesis parameters
+revealed significant dispersion in expert predictions, with
+substantial deviations from reference values. For temperature
+prediction, median and mean R2 values of 0.32 and 0.24 were
+observed, respectively. More critically, time prediction
+demonstrated median/mean R2 values of −0.01/−0.05, with
+57% of experts exhibiting negative R2 values. This systematic
+deviation was hypothesized to originate from heuristic
+judgment patterns inherent to experience-based decisionmaking: under atypical synthesis conditions, such as extreme
+
+temperatures or unconventional reaction times, human experts
+preferentially adopted conservative estimation strategies,
+resulting in prediction convergence toward conventional
+parameter ranges. In contrast, XGBoost network models
+demonstrated superior data adaptability, achieving R2 values
+exceeding 0.7 for both temperature and temporal predictions.
+Meanwhile, in the solvent prediction evaluation, the ML
+prediction network model secured the first position with a total
+score of 29 points, surpassing the best individual score from
+the expert group (25 points) by 16%. Remarkably, even with
+some data imbalance, the ML prediction network model could
+leverage subtle correlations to extract features beneficial for
+predicting synthesis conditions, and the “synthesis sensitivity”
+of the ML prediction network model significantly outperformed that of the experts. This finding demonstrates that
+the trained ML model can capture structural features from the
+SYN-COF database that surpass the intuition of human
+experts. This suggests that the ML prediction network model
+can serve as a valuable reference for guiding preliminary
+reaction conditions in the synthesis of novel COF systems in
+the laboratory.
+
+Figure 3. Comparison between expert predictions and XGBoost model predictions for the COF (a) synthesis temperature and (b) synthesis time.
+
+Figure 4. (a) The synthesis condition of COFBPQD‑TPDA predicted by the ML prediction network model. (b) PXRD analysis of COFBPQD‑TPDA with
+the experimental data (blue), refined profile (orange), calculated PXRD pattern (green), and difference plot (yellow). (c) SEM image of
+COFBPQD‑TPDA powders.
+
+ACS Applied Polymer Materials
+pubs.acs.org/acsapm
+Article
+
+https://doi.org/10.1021/acsapm.5c03780
+ACS Appl. Polym. Mater. 2025, 7, 16973−16981
+16977
+
+Downloaded from pubs.​acs.​org/​aapmcd/​article-pdf/​7/​24/​16973/​41011626/​ap5c03780.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Practical Synthesis of COF and Photothermal
+Sterilization. To evaluate the usability of the ML prediction
+network model, we carried out the actual synthesis of
+unreported imine- or polyimide-linked COF systems. The
+structures of the two monomers, 4″,5″-bis(4′-formyl-[1,1′biphenyl]-4-yl)-[1,1′:4′,1″:2″,1‴:4‴,1‴′-quinquephenyl]-
+4,4‴′-dicarbaldehyde (BPQD) and N,N,N′,N′-tetrakis(4-aminophenyl)-1,4-phenylenediamine (TPDA), were first converted into molecular fingerprint data and then inputted into
+the ML prediction network model. The predictions indicated a
+recommended reaction temperature and time of 119 °C and
+90 h, respectively (Figures 4a and S15). Meanwhile, the most
+recommended reaction solvent was o-DCB*n-BuOH. Based
+on the predicted synthesis conditions, the tailored Wurstertype COFBPQD‑TPDA system, as well as pyrene-based
+COFTAPy‑PMDA were successfully synthesized for the first
+time, demonstrating the potential usability of the ML
+prediction network model (Figures S16 and S17).
+
+A series of characterization experiments was carried out to
+evaluate the successful synthesis of COFBPQD‑TPDA powders.
+First, the powder X-ray diffraction (PXRD) pattern of
+COFBPQD‑TPDA powders showed several strong reflection
+peaks at 3.68, 4.89, 7.50, 8.12, 9.94, and 21.64°, which could
+be attributed to (010), (110), (020), (210), (220), and (001)
+plane reflections, respectively. After Pawley refinement, the
+P2/m symmetric structure model of COFBPQD‑TPDA matched
+the experimental results well (Figure S18). The calculated cell
+parameters were a = 2.87 nm, b = 2.39 nm, c = 0.43 nm, α = β
+= 90°, and γ = 73° (Figure 4b). Meanwhile, scanning electron
+microscopy (SEM) revealed that the COF powder has a
+stacked structure of nanosheets (Figure 4c). Moreover, in the
+Fourier transform infrared (FTIR) spectrum, the peak at
+around 1630 cm−1 revealed the stretching vibration mode of
+the imine bond (−CN), while the weakening of the peaks
+
+around 1690 cm−1 (characteristic peak of the −CHO group)
+and around 3200 cm−1 (characteristic peak of the Ph-NH2
+group) further confirmed the occurrence of the Schiff base
+reaction (Figure S19). Besides, the Brunauer−Emmett−Teller
+(BET) data indicated that the nitrogen adsorption isotherm of
+COFBPQD‑TPDA displayed a typical Type I isotherm (Figure
+S20). The profile showed a sharp step at P/P0 < 0.01,
+supporting the microporous structure of COFBPQD‑TPDA. Based
+on nonlocal density functional theory, the obtained pore size
+distribution (PSD) curve showed a narrow pore size
+distribution, with a maximum of around 1.7 nm. These results
+indicate that the COFBPQD‑TPDA powders were successfully
+prepared.
+
+The choice to synthesize the COFBPQD‑TPDA system
+containing the triphenylamine (TPA) structure is due to the
+rich photonic and electronic activities of TPA structures, which
+facilitate biomedical applications. The pristine COFBPQD‑TPDA
+exhibits no absorption in the near-infrared (NIR) region.
+However, after iodine doping to the TPA structures within the
+whole frameworks, the iodine-doped COFBPQD‑TPDA exhibits
+significant absorption in both the NIR-I and NIR-II regions
+(Figure 5b), along with the NIR-II light-induced photothermal
+response (Figure 5a). Meanwhile, electron-paramagnetic
+resonance (EPR) experiments confirm that this change in
+NIR absorption is due to the generation of free radicals and
+strong charge delocalization resulting from the oxidative
+doping of the COFBPQD‑TPDA system by iodine (Figure S21).
+After irradiation with the 1064 nm laser, the temperature of the
+iodine-doped COFBPQD‑TPDA aqueous dispersion, with a
+concentration of 0.5 mg mL−1, rapidly increased, rising by
+about 35 °C within 12 min (Figures 5c and S22). Under 1064
+nm laser irradiation, the temperature increase of the iodinedoped COFBPQD‑TPDA aqueous dispersions exhibited both
+concentration-dependent and power-density-dependent photo-
+
+Figure 5. (a) Schematic diagram of the NIR-II photothermal effect of iodine-doped COFBPQD‑TPDA. (b) UV−vis−NIR reflection spectra of
+COFBPQD‑TPDA before and after iodine doping. (c) Infrared thermal images of aqueous dispersions of iodine-doped COFBPQD‑TPDA of different
+concentrations. (d) Antibacterial activity of iodine-doped COFBPQD‑TPDA (0.5 mg mL−1) without and with 1064 nm laser irradiation (1.5 W cm−2),
+and their corresponding digital images of Luria-Bertani (LB) agar inoculated with S. aureus and E. coli, and SEM images of bacteria treated with
+iodine-doped COFBPQD‑TPDA.
+
+ACS Applied Polymer Materials
+pubs.acs.org/acsapm
+Article
+
+https://doi.org/10.1021/acsapm.5c03780
+ACS Appl. Polym. Mater. 2025, 7, 16973−16981
+16978
+
+Downloaded from pubs.​acs.​org/​aapmcd/​article-pdf/​7/​24/​16973/​41011626/​ap5c03780.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+thermal effects (Figures S23 and S24). Overall, the superior
+photothermal performance showed significant potential for
+biomedical applications.
+
+Due to the outstanding NIR-II photothermal conversion
+performance, the antibiotic-free photothermal antibacterial
+application of iodine-doped COFBPQD‑TPDA was further explored (Figures 5d, S25, and S26). The antibacterial activity of
+iodine-doped COFBPQD‑TPDA against Staphylococcus aureus (S.
+aureus) and Escherichia coli (E. coli) was assessed by the relative
+amount of colony-forming units (CFU) on agar plates. A
+solution of 0.5 mg mL−1 of iodine-doped COFBPQD‑TPDA was
+incubated with E. coli and S. aureus in the dark for 15 min
+before exposure to a 1.5 W cm−2 1064 nm laser for 15 min. As
+expected, significant antibacterial behavior was observed. After
+photothermal sterilization, the relative survival rates for S.
+aureus and E. coli decreased to 20 and 5%, respectively,
+indicating effective photothermal sterilization by iodine-doped
+COFBPQD‑TPDA, and these results showed significant differences. In contrast, no inhibitory effect was observed without
+NIR-II irradiation. To further demonstrate the antibacterial
+behavior, SEM was used to observe the bacteria's morphology
+after treatment. As shown in Figure 5d, both S. aureus and E.
+coli treated solely with iodine-doped COFBPQD‑TPDA or
+irradiated appeared intact with clear edges. However, as
+anticipated, those treated with iodine-doped COFBPQD‑TPDA
+with NIR-II radiation (1064 nm, 1.5 W cm−2, 15 min) became
+rough and exhibited more severe damage, confirming the
+strong antibacterial capability of the photothermal treatment
+using iodine-doped COFBPQD‑TPDA.
+■CONCLUSIONS
+In summary, an ML prediction network model was developed
+for the COF synthesis conditions, which successfully facilitated
+the synthesis of COF materials for NIR-II photothermal
+antibacterial applications. We use data mining technology and
+invoke the large language model to realize a synthetic literature
+index and synthetic information extraction and obtain 587
+pieces of COF synthetic information. Based on these data, we
+built an XGBoost model that can predict the time, temperature, and solvent of the synthesis of the two reactant
+monomers based on the SMILES number input. Even with the
+amount and distribution of data, the prediction accuracy of our
+trained network model still exceeds that of experienced
+composers. At the same time, with the help of this network,
+we have successfully synthesized a previously unreported
+COFBPQD‑TPDA, which proves that this digital prediction tool
+can provide a novel reference and idea for the synthesis of new
+COF systems. After iodine doping, this COFBPQD‑TPDA
+exhibited significant NIR-II photothermal antibacterial effects,
+further validating the value of the ML prediction network
+model. However, it should be noted that due to the limited
+number of reported cases, the current model is primarily
+applicable to predicting synthesis conditions for COFs with
+normal linkages that have sufficient samples, while there is
+limited predictive capability for COFs containing novel linkage
+types without adequate existing literature. Although the limited
+data of COF samples present some unavoidable challenges for
+the ML prediction network model, as a preliminary attempt,
+this study proves the potential of ML in the field of COF
+synthesis. With the increase of COF types and the improvement of synthesis methods, more data will be obtained to
+realize more accurate guidance of COF synthesis using an ML
+prediction network model.
+
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acsapm.5c03780.
+
+Additional experimental details, including materials and
+characterization instruments; details of the construction
+of the database and ML networks; synthesis and
+antibacterial tests of COFTPDA‑BPQD; and corresponding
+supporting figures (Figures S1−S26). The COF ML
+network is available free of charge at Figshare: 10.6084/
+m9.figshare.30315421 (PDF)
+■AUTHOR INFORMATION
+Corresponding Author
+
+Qing Hao −State Key Laboratory of Digital Medical
+
+Engineering, School of Biological Science and Medical
+Engineering, Southeast University, Nanjing 210096, China;
+
+orcid.org/0000-0003-1863-9155; Email: haoq@
+seu.edu.cn
+
+Authors
+
+Jinjin Zhao −State Key Laboratory of Digital Medical
+
+Engineering, School of Biological Science and Medical
+Engineering, Southeast University, Nanjing 210096, China
+Mengwen Yan −State Key Laboratory of Digital Medical
+
+Engineering, School of Biological Science and Medical
+Engineering, Southeast University, Nanjing 210096, China
+Zeyu Shi −The School of Computer Science and Engineering,
+
+Southeast University, and Key Laboratory of New Generation
+Artificial Intelligence Technology and Its Interdisciplinary
+Applications, Southeast University, Ministry of Education,
+Nanjing 211189, China
+Chao Zhao −State Key Laboratory of Digital Medical
+
+Engineering, School of Biological Science and Medical
+Engineering, Southeast University, Nanjing 210096, China;
+
+orcid.org/0000-0002-4482-2589
+Lei Qi −The School of Computer Science and Engineering,
+
+Southeast University, and Key Laboratory of New Generation
+Artificial Intelligence Technology and Its Interdisciplinary
+Applications, Southeast University, Ministry of Education,
+Nanjing 211189, China
+Hong Liu −State Key Laboratory of Digital Medical
+
+Engineering, School of Biological Science and Medical
+Engineering, Southeast University, Nanjing 210096, China;
+
+orcid.org/0000-0002-9841-1603
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acsapm.5c03780
+
+Author Contributions
+§J.Z. and M.Y. contributed equally to this work. The
+manuscript was written through the contributions of all
+authors. All authors have approved the final version of the
+manuscript.
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+We are grateful for financial support from the National Natural
+Science Foundation of China (2237504), the Young Elite
+Scientists Sponsorship Program by CAST (2023QNRC001),
+Southeast University Interdisci-plinary Research Program for
+Young Scholars (2024FGC1007), the Fundamental Research
+
+ACS Applied Polymer Materials
+pubs.acs.org/acsapm
+Article
+
+https://doi.org/10.1021/acsapm.5c03780
+ACS Appl. Polym. Mater. 2025, 7, 16973−16981
+16979
+
+Downloaded from pubs.​acs.​org/​aapmcd/​article-pdf/​7/​24/​16973/​41011626/​ap5c03780.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Funds for the Central Universities (2242022R10127,
+2242025F10007), the National Key Research and Development Program of China (2023ZD0512200), and the Open
+Research Fund of State Key Laboratory of Analytical
+Chemistry for Life Science, Nanjing University.
+■REFERENCES
+
+(1) Diercks, C. S.; Yaghi, O. M. The Atom, the Molecule, and the
+Covalent Organic Framework. Science 2017, 355, No. eaal1585.
+
+(2) Huang, N.; Wang, P.; Jiang, D. Covalent Organic Frameworks: A
+Materials Platform for Structural and Functional Designs. Nat. Rev.
+Mater. 2016, 1, No. 16068.
+
+(3) Li, C.; Cao, S.; Lutzki, J.; Yang, J.; Konegger, T.; Kleitz, F.;
+Thomas, A. A Covalent Organic Framework/Graphene Dual-Region
+Hydrogel for Enhanced Solar-Driven Water Generation. J. Am. Chem.
+Soc. 2022, 144, 3083−3090.
+
+(4) Wang, H.; Yang, C.; Chen, F.; Zheng, G.; Han, Q. A Crystalline
+Partially Fluorinated Triazine Covalent Organic Framework for
+Efficient Photosynthesis of Hydrogen Peroxide. Angew. Chem., Int.
+Ed. 2022, 61, No. e202202328.
+
+(5) Lu, M.; Zhang, M.; Liu, J.; Chen, Y.; Liao, J.; Yang, M.; Cai, Y.;
+Li, S.; Lan, Y. Covalent Organic Framework Based Functional
+Materials: Important Catalysts for Efficient CO2 Utilization. Angew.
+Chem., Int. Ed. 2022, 61, No. e202200003.
+
+(6) Zhang, Q.; Dong, S.; Shao, P.; Zhu, Y.; Mu, Z.; Sheng, D.;
+Zhang, T.; Jiang, X.; Shao, R.; Ren, Z.; Xie, J.; Feng, X.; Wang, B.
+Covalent Organic Framework−Based Porous Ionomers for High-
+Performance Fuel Cells. Science 2022, 378, 181−186.
+
+(7) Lyu, H.; Li, H.; Hanikel, N.; Wang, K.; Yaghi, O. M. Covalent
+Organic Frameworks for Carbon Dioxide Capture from Air. J. Am.
+Chem. Soc. 2022, 144, 12989−12995.
+
+(8) Shi, Y.; Yang, J.; Gao, F.; Zhang, Q. Covalent Organic
+Frameworks: Recent Progress in Biomedical Applications. ACS
+Nano 2023, 17, 1879−1905.
+
+(9) Wang, Y.; Hao, W.; Liu, H.; Chen, R.; Pan, Q.; Li, Z.; Zhao, Y.
+Facile Construction of Fully Sp2-Carbon Conjugated Two-Dimensional Covalent Organic Frameworks Containing Benzobisthiazole
+Units. Nat. Commun. 2022, 13, No. 100.
+
+(10) Yang, X.; Gong, L.; Liu, X.; Zhang, P.; Li, B.; Qi, D.; Wang, K.;
+He, F.; Jiang, J. Mesoporous Polyimide-Linked Covalent Organic
+Framework with Multiple Redox-Active Sites for High-Performance
+Cathodic Li Storage. Angew. Chem., Int. Ed. 2022, 61,
+No. e202207043.
+
+(11) Chen, Z.; Wang, J.; Hao, M.; Xie, Y.; Liu, X.; Yang, H.;
+Waterhouse, G. I. N.; Wang, X.; Ma, S. Tuning Excited State
+Electronic Structure and Charge Transport in Covalent Organic
+Frameworks for Enhanced Photocatalytic Performance. Nat. Commun.
+2023, 14, No. 1106.
+(12) Yin, Y.; Zhang, Y.; Zhou, X.; Gui, B.; Wang, W.; Jiang, W.;
+Zhang, Y.-B.; Sun, J.; Wang, C. Ultrahigh−Surface Area Covalent
+Organic Frameworks for Methane Adsorption. Science 2024, 386,
+693−696.
+(13) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, Crystalline, Covalent Organic Frameworks.
+Science 2005, 310, 1166−1170.
+
+(14) De Vos, J. S.; Borgmans, S.; Voort, P. V. D.; Rogge, S. M. J.;
+Speybroeck, V. V. ReDD-COFFEE: A Ready-to-Use Database of
+Covalent Organic Framework Structures and Accurate Force Fields to
+Enable High-Throughput Screenings. J. Mater. Chem. A 2023, 11,
+7468−7487.
+(15) Karpovich, C.; Pan, E.; Jensen, Z.; Olivetti, E. Interpretable
+Machine Learning Enabled Inorganic Reaction Classification and
+Synthesis Condition Prediction. Chem. Mater. 2023, 35, 1062−1079.
+
+(16) Dai, Y.; Zhang, Z.; Wang, D.; Li, T.; Ren, Y.; Chen, J.; Feng, L.
+Machine-Learning-Driven G-Quartet-Based Circularly Polarized
+Luminescence Materials. Adv. Mater. 2024, 36, No. 2310455.
+
+(17) Li, H.; Yan, Q.; Li, J.; Qiu, J.; Zhang, H. Porous Carbon
+Materials: From Traditional Synthesis, Machine Learning-Assisted
+
+Design, to Their Applications in Advanced Energy Storage and
+Conversion. Adv. Funct. Mater. 2025, 35, No. 2504272.
+
+(18) Mishra, P.; Zhang, M.; Kar, M.; Hellgren, M.; Casula, M.; Lenz,
+B.; Chen, A. P.; Recatala-Gomez, J.; Padhy, S. P.; Cagnon Trouche,
+M.; Amara, M.-R.; Cheong, I.; Xing, Z.; Diederichs, C.; Sum, T. C.;
+Duchamp, M.; Lam, Y. M.; Hippalgaonkar, K. Synthesis of Machine
+Learning-Predicted Cs2 PbSnI6 Double Perovskite Nanocrystals. ACS
+Nano 2025, 19 (6), 6107−6119.
+
+(19) Chen, J.; Luo, J. B.; Hu, M. Y.; Zhou, J.; Huang, C. Z.; Liu, H.
+Controlled Synthesis of Multicolor Carbon Dots Assisted by Machine
+Learning. Adv. Funct. Mater. 2023, 33 (2), No. 2210095.
+
+(20) Batra, R.; Song, L.; Ramprasad, R. Emerging Materials
+Intelligence Ecosystems Propelled by Machine Learning. Nat. Rev.
+Mater. 2021, 6, 655−678.
+
+(21) Fan, D.; Chen, X.; Wang, S.; Zhan, J.; Chen, Y.; Zhou, H.; Li,
+D.; Tang, H.; He, Q.; Chen, T. Machine Learning-Assisted Prediction
+of Photothermal Metal-Phenolic Networks. Angew. Chem., Int. Ed.
+2025, 64, No. e202423799.
+(22) Luo, Y.; Bag, S.; Zaremba, O.; Cierpka, A.; Andreo, J.; Wuttke,
+S.; Friederich, P.; Tsotsalas, M. MOF Synthesis Prediction Enabled by
+Automatic Data Mining and Machine Learning**. Angew. Chem., Int.
+Ed. 2022, 61, No. e202200242.
+
+(23) Frey, N. C.; Wang, J.; Vega Bellido, G. I.; Anasori, B.; Gogotsi,
+Y.; Shenoy, V. B. Prediction of Synthesis of 2D Metal Carbides and
+Nitrides (MXenes) and Their Precursors with Positive and Unlabeled
+Machine Learning. ACS Nano 2019, 13, 3031−3041.
+
+(24) Lampe, C.; Kouroudis, I.; Harth, M.; Martin, S.; Gagliardi, A.;
+Urban, A. S. Rapid Data-Efficient Optimization of Perovskite
+Nanocrystal Syntheses through Machine Learning Algorithm Fusion.
+Adv. Mater. 2023, 35, No. 2208772.
+
+(25) Isobe, H.; Xiao, X.; Fukunaga, T. M.; Ikemoto, K. Revealing
+Kinetic Features of a Macrocyclization Reaction Using Machine-
+Learning-Augmented Data. Angew. Chem., Int. Ed. 2025, 64,
+No. e202501365.
+
+(26) Ryu, B.; Wang, L.; Pu, H.; Chan, M. K. Y.; Chen, J.
+Understanding, Discovery, and Synthesis of 2D Materials Enabled by
+Machine Learning. Chem. Soc. Rev. 2022, 51, 1899−1925.
+
+(27) Orsi, M.; Shing Loh, B.; Weng, C.; Ang, W. H.; Frei, A. Using
+Machine Learning to Predict the Antibacterial Activity of Ruthenium
+Complexes**. Angew. Chem., Int. Ed. 2024, 63, No. e202317901.
+
+(28) Moosavi, S. M.; Novotny, B. Á.; Ongari, D.; Moubarak, E.;
+Asgari, M.; Kadioglu, Ö.; Charalambous, C.; Ortega-Guerrero, A.;
+Farmahini, A. H.; Sarkisov, L.; Garcia, S.; Noé, F.; Smit, B. A Data-
+Science Approach to Predict the Heat Capacity of Nanoporous
+Materials. Nat. Mater. 2022, 21, 1419−1425.
+
+(29) Tang, H.; Jiang, J. Active Learning Boosted Computational
+Discovery of Covalent−Organic Frameworks for Ultrahigh CH4
+Storage. AIChE J. 2022, 68, No. e17856.
+
+(30) Minami, S.; Kin, M.; Takahashi, K.; Sato, T.; Jinnouchi, R.
+Impact of Local Water Uptake on Proton Conduction in Covalent
+Organic Framework Revealed by Machine-Learning Potentials. Chem.
+Mater. 2024, 36, 9535−9546.
+
+(31) Wang, H.; Li, Y.; Xuan, X.; Wang, K.; Yao, Y.; Pan, L. Machine
+Learning Accelerated Discovery of Covalent Organic Frameworks for
+Environmental and Energy Applications. Environ. Sci. Technol. 2025,
+59, 6361−6378.
+(32) Tian, J.; Treaster, K. A.; Xiong, L.; Wang, Z.; Evans, A. M.; Li,
+H. Taming Two-Dimensional Polymerization by a Machine-Learning
+Discovered Crystallization Model. Angew. Chem., Int. Ed. 2024, 63,
+No. e202408937.
+
+(33) Li, W.; Cai, Z.; Li, S.; Wu, W. Multitask Transfer Learning
+Framework for Predicting Hydrogen Storage Performance of Metal/
+Covalent-Organic Frameworks across Diverse Operating Conditions.
+Sep. Purif. Technol. 2025, 378, No. 134533.
+
+(34) Shi, Y.; Tian, J.; Li, H. MlCOFSyn: A Machine Learning
+Framework To Facilitate the Synthesis of 2D Covalent Organic
+Frameworks. J. Chem. Inf. Model. 2025, 65 (12), 6027−6037.
+
+(35) Guan, J.; Dai, Z.; Zhou, H.; Huang, Z.; Wang, X.; Zhang, W.;
+Guan, X.; Liu, M.; Lv, H.; Zhong, S. Design, Synthesis, and Screening
+
+ACS Applied Polymer Materials
+pubs.acs.org/acsapm
+Article
+
+https://doi.org/10.1021/acsapm.5c03780
+ACS Appl. Polym. Mater. 2025, 7, 16973−16981
+16980
+
+Downloaded from pubs.​acs.​org/​aapmcd/​article-pdf/​7/​24/​16973/​41011626/​ap5c03780.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+of COFs for CO2 Adsorption by Gaussian Process. ACS Appl. Mater.
+Interfaces 2025, 17 (42), 58628−58638.
+
+(36) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the
+Structure-Property Relationships of Covalent Organic Frameworks for
+Noble Gas Separations. Chem. Eng. Sci. 2017, 168, 456−464.
+
+(37) Zhao, M.; Wu, E.; Li, D.; Luo, J.; Zhang, X.; Wang, Z.; Huang,
+Q.; Du, S.; Zhang, Y. Development of a Baseline Model for MAX/
+MXene Synthesis Recipes Extraction via Pre-Trained Model with
+Domain Knowledge. J. Mater. Res. Technol. 2023, 22, 2262−2274.
+
+(38) Zheng, Z.; Zhang, O.; Borgs, C.; Chayes, J. T.; Yaghi, O. M.
+ChatGPT Chemistry Assistant for Text Mining and the Prediction of
+MOF Synthesis. J. Am. Chem. Soc. 2023, 145 (32), 18048−18062.
+
+(39) Zhang, W.; Wang, Q.; Kong, X.; Xiong, J.; Ni, S.; Cao, D.; Niu,
+B.; Chen, M.; Li, Y.; Zhang, R.; Wang, Y.; Zhang, L.; Li, X.; Xiong, Z.;
+Shi, Q.; Huang, Z.; Fu, Z.; Zheng, M. Fine-Tuning Large Language
+Models for Chemical Text Mining. Chem. Sci. 2024, 15, 10600−
+10611.
+(40) Dagdelen, J.; Dunn, A.; Lee, S.; Walker, N.; Rosen, A. S.; Ceder,
+G.; Persson, K. A.; Jain, A. Structured Information Extraction from
+Scientific Text with Large Language Models. Nat. Commun. 2024, 15,
+No. 1418.
+
+(41) Polak, M. P.; Morgan, D. Extracting Accurate Materials Data
+from Research Papers with Conversational Language Models and
+Prompt Engineering. Nat. Commun. 2024, 15, No. 1569. Su, X.; Yan,
+X.; Tsai, C.-L. Linear Regression. WIREs Comput. Stat. 2012, 4, 275−
+294.
+(42) Smola, A. J.; Schölkopf, B. A Tutorial on Support Vector
+Regression. Stat. Comput. 2004, 14, 199−222.
+
+(43) Frank, E.; Trigg, L.; Holmes, G.; Witten, I. H. Technical Note:
+Naive Bayes for Regression. Mach. Learn. 2000, 41, 5−25.
+
+(44) Breiman, L. Random Forests. Mach. Learn. 2001, 45, 5−32.
+(45) Chen, T.; Guestrin, C. XGBoost: A Scalable Tree Boosting
+System. In Proceedings of the 22nd ACM SIGKDD International
+Conference on Knowledge Discovery and Data Mining; KDD '16;
+Association for Computing Machinery: New York, NY, USA, 2016;
+pp 785−794.
+
+(46) Wu, Y.-c.; Feng, J. Development and Application of Artificial
+Neural Network. Wireless Pers. Commun. 2018, 102, 1645−1656.
+
+ACS Applied Polymer Materials
+pubs.acs.org/acsapm
+Article
+
+https://doi.org/10.1021/acsapm.5c03780
+ACS Appl. Polym. Mater. 2025, 7, 16973−16981
+16981
+
+Downloaded from pubs.​acs.​org/​aapmcd/​article-pdf/​7/​24/​16973/​41011626/​ap5c03780.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

@@ -1,0 +1,2118 @@
+High-Throughput Screening of Covalent Organic Frameworks for
+Carbon Capture Using Machine Learning
+
+Juul S. De Vos, Siddharth Ravichandran, Sander Borgmans, Louis Vanduyfhuys, Pascal Van Der Voort,
+Sven M. J. Rogge,* and Veronique Van Speybroeck*
+
+Cite This: Chem. Mater. 2024, 36, 4315−4330
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Postcombustion carbon capture provides a highpotential pathway to reduce anthropogenic CO2 emissions in the
+short term. In this respect, nanoporous materials, such as covalent
+organic frameworks (COFs), offer a promising platform as
+adsorbent beds. However, due to the modular nature of COFs,
+an almost unlimited number of structures can possibly be
+synthesized. To efficiently identify promising materials and reveal
+performance trends within the COF material space, we present a
+computational high-throughput screening of 268,687 COFs for
+their ability to efficiently and selectively separate CO2 from the flue
+gas of power plants using a pressure swing adsorption process.
+Furthermore, we demonstrate that our screening can be
+significantly accelerated using machine learning to identify a set
+of promising materials. These are subsequently characterized with high accuracy, taking into account the effects of competitive
+adsorption and coadsorption. Our screening reveals that imide, (keto)enamine, and (acyl)hydrazone COFs are particularly
+interesting for carbon capture. Additionally, the best-performing materials are 3D COFs possessing strong CO2 adsorption sites
+between aromatic rings at opposite sides of pores with a diameter of 1.0 nm. In 2D COFs, a significant influence of the framework
+chemistry, such as imide linkages or fluoro groups, is observed. Our design rules can guide experimental researchers to construct
+high-performing COFs for CO2 capture.
+
+1. INTRODUCTION
+
+Reducing anthropogenic greenhouse gas emissions, of which
+CO2 is the most prominent, is one of the biggest challenges of
+today's society.1 A promising path to significantly reduce these
+emissions is the capture of CO2 from point sources, e.g., the
+flue gases of industrial power plants.2,3 In this respect, covalent
+organic frameworks (COFs) hold great potential as adsorbents
+because of their large internal surface and high stability.4,5 In
+addition, by virtue of their modular nature, an almost
+unlimited number of COFs can be envisioned.6,7 However,
+this vast design space also renders the quest to find the ideal
+COF adsorbent cumbersome, if not impossible, when relying
+only on experimental synthesis and performance testing. It is
+precisely in this area that computational modeling may
+enormously facilitate the identification of the most promising
+materials in a fraction of the time and resources needed for
+their experimental synthesis. To accelerate the quest for
+nanoporous materials with excellent carbon capture performance, we screen the diverse ReDD-COFFEE database of
+268,687 COFs for their ability to efficiently capture CO2
+molecules from the flue gas of industrial power plants.8 Besides
+identifying the most promising COFs for this purpose in the
+database, our high-throughput screening also provides atomic
+
+insight into the driving force of favorable adsorption and
+selectivity behavior in these COFs. To guide experimental
+efforts in this topical research field, we establish several design
+strategies based on these insights to construct high-performing
+COFs for CO2 capture.
+
+The past decade has seen a sharp increase in natural
+disasters, such as extreme temperatures, heavy precipitation
+and pluvial floods, river floods, droughts, and storms.9 These
+provide a severe warning that the rising amount of greenhouse
+gases in our atmosphere has unprecedented implications.
+Among the different greenhouse gases, CO2 has the most
+significant long-term impact on the Earth's radiative balance
+due to its abundance and long lifespan.1 Carbon capture and
+sequestration (CCS)2,10,11 or utilization (CCU)12,13 is one of
+the most viable approaches to reduce these anthropogenic CO2
+emissions in the short term. Among the different technologies
+
+Received:
+December 18, 2023
+Revised:
+March 28, 2024
+Accepted:
+April 9, 2024
+Published: April 25, 2024
+
+Article
+pubs.acs.org/cm
+
+© 2024 The Authors. Published by
+
+American Chemical Society
+
+4315
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+
+This article is licensed under CC-BY-NC-ND 4.0
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+being investigated to efficiently isolate the CO2 molecules,
+postcombustion carbon capture of flue gases of industrial
+power plants has the largest potential. These flue gases mainly
+consist of a mixture of N2 and CO2 with a small amount of
+H2O and other trace gases, such as O2, SOx, NOx, and CO.
+The high interest in this technology originates from three key
+aspects, i.e., the relatively high concentration of CO2 molecules
+in flue gases, the stationary point sources, and the easy
+installation on existing infrastructures.3 The resulting outlet
+gas, consisting of a high-purity stream of CO2 molecules
+extracted from the flue gas, can either be stored in empty oil
+reservoirs or other carbon sinks, or reused in industrial
+processes, thereby closing the carbon loop.2,12 Key to this
+technology is the design of processes that selectively extract
+CO2 from the other molecules present in the flue gases in an
+energetically efficient way, driving the need to design new
+separation materials. Current carbon capture technologies rely
+on amine scrubbing.14 However, this process has several
+drawbacks, such as the high regeneration energy, fast
+equipment corrosion, and solvent decomposition, causing
+this process to be only applied for highly specialized
+purposes.15
+
+An alternative approach is to divert the flue gas through fixed
+beds of nanoporous materials. These materials can separate the
+components of a mixture gas based on three principles, i.e.,
+molecular sieving, kinetic separation, or equilibrium separation.16 When the size and shape of the pores prevent one
+component from entering the material, molecular sieving is
+achieved. However, for the separation of CO2 and N2, the main
+components of flue gases, this sieving process is not very
+effective since both molecules have very similar sizes and
+shapes. Kinetic and equilibrium separations originate from a
+different diffusion rate and host−guest interaction strengths for
+the various gas components, respectively. In the context of
+postcombustion carbon capture, equilibrium separation is the
+most dominant and will, therefore, be investigated in this
+work.17 Since the CO2 molecules are only physisorbed to the
+pore walls rather than chemisorbed as in conventional amine
+scrubbing processes, their regeneration requires far less energy,
+which reduces the additional cost for carbon capture
+tremendously.18 However, to adopt these materials efficiently
+in carbon capture, design rules must be established to
+synthesize them with targeted adsorption properties. It is
+exactly in this area that computational high-throughput
+screenings offer an efficient approach to rapidly determine
+such design rules, enabling researchers to significantly
+accelerate the quest for the ideal carbon capture adsorbent.
+
+Examples of nanoporous materials that are proposed for
+carbon capture are activated carbon, zeolites, metal−organic
+frameworks (MOFs), and COFs.5,19−23 Several challenges,
+such as reduced CO2 selectivity or strong performance
+deterioration in the presence of water, limit the usage of
+activated carbons, MOFs, and zeolites in humid industrial
+environments, such as flue gases.5,21 Therefore, the recent
+development of COFs, a new class of nanoporous materials, is
+of particular interest.4,24,25 They are built from light organic
+building blocks held together by strong covalent bonds,
+resulting in materials with a very low mass density and high
+mechanical, thermal, and chemical stability. Together with
+their large internal surface, this makes these materials of
+particular interest for industrial carbon capture applications.5,26−28 Furthermore, COFs are built up from so-called
+secondary building units (SBUs). Following the principle of
+
+reticular chemistry, these can be adopted to design an
+enormous amount of new, possibly hypothetical, materials.6,7
+
+While this is advantageous for their design possibilities, it
+makes pinpointing the most promising materials from this vast
+space cumbersome. To overcome this drawback, we present in
+this work a multistage computational screening to identify such
+materials efficiently and derive design rules to develop new
+materials.
+
+Several attempts to collect all experimentally synthesized
+MOFs and COFs have resulted in a large material database,29−34 and also the number of huge databases of
+hypothetical materials continues to increase rapidly.8,35−40
+
+With the upcoming availability of large computational
+resources, computational high-throughput screenings have
+emerged as a fast and efficient way to screen these material
+spaces and guide experimental researchers to highly interesting
+subclasses or promising candidates for further investigation.41,42 The three main advantages of high-throughput
+screenings are their ability to quickly identify high-potential
+materials, establish trends between microscopic and macroscopic properties, and determine performance limits.41 While
+this is true both for experimental and hypothetical databases,
+the latter can boast a broad and well-balanced representation
+of material space.8,43 Furthermore, high-potential hypothetical
+materials identified from these high-throughput screenings also
+form an impetus to synthesize them experimentally, as
+demonstrated by Lan et al.40 They managed to synthesize
+four new COFs following from an in silico design algorithm,
+among which two materials in a not-yet-observed 3D
+topology.40
+
+Most high-throughput screenings have focused on exploring
+nanoporous materials for gas storage and separation
+processes.44 Popular targets are the uptake of CH4, which is
+the main component of natural gas,8,29,35,36,38,39,45−47 or H2
+molecules36,48−52 in MOFs and COFs due to their high
+potential as energy vectors to replace traditional fossil fuels.
+Examples of gas separation processes include natural gas
+purification53−61 and pre-57,62−64 and postcombustion33,53,55,56,65−74 carbon capture. Recently, high-throughput
+screenings have also examined more complex properties, such
+as mechanical stability,45,75 thermal conductivity,76 catalytic
+activity,77 and the electronic band gap.32,78,79 Most of these
+high-throughput screenings adopt brute-force screening of an
+existing database. However, the number of available materials
+is quickly growing, such that brute-force screenings are not
+feasible anymore, even with the currently available computational resources.40,80 Recently, several studies started adopting
+machine learning (ML) algorithms to speed up these highthroughput screenings.81,82 Within the field of gas storage and
+separation in MOFs and COFs, ML has been applied to
+predict the uptake of H2,83−86 CH4,80,87−90 CO2,91,92 and N2,93
+
+as well as the separation of CO2/H2,92,94,95 CO2/N2,92,96,97
+
+CO2/CH4,97,98 CH4/H2,99 and noble gases.100−102103 Other
+applications can be found in predicting ideal synthesis
+conditions,104 mechanical stability,75 and electronic properties.32,78,79 Since most ML algorithms are adopted to predict
+material properties and reproduce performance trends, the
+question remains whether they can be leveraged to find the
+most promising materials for a given application.
+
+In this work, we make a leap forward on this path by
+screening our recently developed hypothetical ReDD-COFFEE
+database for postcombustion carbon capture. This allows us to
+establish performance trends and identify subclasses with
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4316
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+promising behavior. Furthermore, the atomic insights obtained
+from the screening are adopted to determine a set of design
+rules to guide experimental researchers toward high-performing COFs for carbon capture from the flue gases of industrial
+power plants. As illustrated in Figure 1, our screening
+
+procedure adopts a three-step process to discover materials
+within the diverse ReDD-COFFEE database with high CO2/
+N2 separation performance. Since a full characterization of all
+268,687 COFs in this database would require a huge amount
+of computational resources, we adopt an ML approach to
+speed up the screening. Our ML models are trained on a
+diverse subset of the database and extract a set of promising
+COFs with excellent adsorption properties. These highpotential materials are subsequently characterized more
+accurately by taking into account the effects of competitive
+adsorption and coadsorption. Finally, the top-performing
+materials are analyzed to gain atomic insight into the driving
+forces of their improved performance for postcombustion
+carbon capture.
+
+2. METHODOLOGY
+2.1. Screening Procedure. Throughout our screening
+procedure, COFs are investigated for their applicability in
+postcombustion carbon capture using a pressure swing
+adsorption (PSA) process between 0.1 and 10 bar. Similar to
+
+previous studies, the temperature is fixed at 298 K.55,62,74 Two
+key properties of interest characterize such a process: the CO2
+working capacity, ΔNCO
+d2, and the CO2/N2 selectivity, S. As
+defined in eq 1, the working capacity is the difference between
+the single-component uptake of CO2 molecules at adsorption
+conditions (here, 10 bar at 298 K), NCO
+
+ads
+
+2, and desorption
+
+conditions (here, 0.1 bar at 298 K), NCO
+
+des
+
+2:
+
+N
+N
+N
+CO
+CO
+
+ads
+
+CO
+
+des
+
+2
+2
+2
+=
+(1)
+
+This metric indicates how many CO2 molecules can be
+adsorbed and desorbed in each cycle per unit of material and
+thus how much COF material is required to separate a given
+amount of gas.
+
+Furthermore, the CO2/N2 selectivity is the ratio of CO2
+molecules, NCO
+
+ads
+
+2, to N2 molecules, NN
+ads
+
+2 , adsorbed by the
+material at adsorption conditions, and thus determines the
+purity of the outlet gas. A selectivity above one indicates that
+the material favors CO2 over N2. Two methods to calculate
+this selectivity will be adopted in this work. To determine the
+ideal selectivity, Sideal, the CO2 and N2 uptakes have to be
+calculated separately using single-component grand canonical
+Monte Carlo (GCMC) simulations, according to eq 2.
+
+S
+
+N
+
+N
+
+(single component GCMC)
+ideal
+
+CO
+
+ads
+
+N
+
+ads
+
+2
+
+2
+=
+
+(2)
+
+However, these calculations do not consider the interactions
+between the gas components. To describe competitive
+adsorption and coadsorption, the mixture selectivity, Smix, is
+calculated from a mixture GCMC calculation, mimicking the
+experimental conditions of the flue gas with a binary inlet gas,
+as defined in eq 3.
+
+S
+
+N
+y
+
+N
+y
+
+/
+
+/
+
+(mixture GCMC)
+mix
+
+CO
+
+ads
+
+CO
+
+N
+
+ads
+
+N
+
+2
+2
+
+2
+2
+=
+
+(3)
+
+In these simulations, the mole fractions of both components of
+the inlet mixture, yCO
+d2 and yN
+d2, are provided as input
+parameters.
+
+Usually, there is a trade-off between a material's working
+capacity and its selectivity.56 Whereas the working capacity
+favors materials with large pores to maximize the number of
+gas molecules stored under adsorption conditions, the
+selectivity prefers smaller pores to maximize the interaction
+with the pore walls. Therefore, finding the best-performing
+COF is a trade-off. The adsorbent performance score (APS),
+defined in eq 4, combines the two key characteristics into a
+single parameter that allows ranking materials by their carbon
+capture potential.
+
+N
+S
+APSx
+x
+CO2
+=
+(4)
+
+The subscript x can be “ideal” or “mix”, depending on the
+adopted method to calculate the CO2/N2 selectivity. This
+metric results in a robust and effective ranking of the top
+candidates since the product of both adsorption characteristics
+exponentially increases for the best-performing structures.
+Therefore, it is less sensitive to small deviations in the
+predicted properties as compared to other metrics, such as the
+product of the working capacity with the logarithm of the
+selectivity.105
+
+Figure 1. Visualization of the high-throughput screening procedure
+followed in this work. Starting from the ReDD-COFFEE database, the
+top-performing COFs for carbon capture in terms of the adsorbent
+performance score (APS) are identified in a three-step process. After
+an initial screening of a diverse subset using idealized singlecomponent grand-canonical Monte Carlo (GCMC) calculations, all
+structures in the database are characterized using a machine learning
+(ML) model. The most promising COFs are tested more accurately
+with a mixture GCMC, from which overarching design rules are
+formulated.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4317
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Conventional adsorbents, such as activated carbon, zeolites,
+and MOFs, have been investigated for their CO2/N2 selectivity
+and the CO2 working capacity. Mg-MOF-74, a widely studied
+MOF in the field of carbon capture, demonstrates an APSmix of
+600 mol/kg (ΔNCO
+d2 = 3 mol/kg, Smix = 200) under vacuum
+swing adsorption conditions between 0.1 and 1 bar at 300
+K.106 Activated carbon has an APSideal of 22.86 mol/kg (ΔNCO
+d2
+= 2.58 mol/kg, Sideal = 8.86) in the same pressure range and at
+293 K.107 The adsorption properties of zeolites 13X and 5A
+were experimentally characterized at 298 K and between 0.1
+and 1 bar. They possess an APSideal of 40.14 mol/kg (ΔNCO
+d2 =
+2.3 mol/kg, Sideal = 17.45) and 194.37 mol/kg (ΔNCO
+d2 = 4.18
+mol/kg, Sideal = 46.5), respectively.108,109 Using pressure swing
+adsorption between 1 and 10 bar, zeolites NaX and NaY
+demonstrate a very high APSmix of 3600 mol/kg (ΔNCO
+d2 = 1.2
+mol/kg, Smix = 3000) and 1300 mol/kg (ΔNCO
+d2 = 2.6 mol/kg,
+Sideal = 500), respectively.110 COFs can achieve an exceptionally high CO2 storage capacity,111−114 with COF-105 and
+COF-108 reaching 82 and 96 mol/kg at 30 bar and 300 K,115
+
+which exceeds the 33 mol/kg of the well-reported MOF-
+177.116 At this point, however, the possible limits of COFs for
+CO2 adsorption remain unknown, and it is unclear which of
+the COFs are best suited for this application.
+
+To answer these questions, we follow the three-step
+approach in Figure 1 to establish performance trends and
+identify promising candidates within the COF material class.
+Our screening study starts from our recently developed ReDD-
+COFFEE database, containing a diverse set of 268,687 COFs.8
+
+These hypothetical materials cover a broad range of material
+space and sample each region equally. Whereas experimental
+databases, such as the CoRE and CURATED COF databases,33,34 are biased toward linkages that are abundantly
+present in the literature, the hypothetical databases of Martin
+et al.38 and Mercado et al.39 only contain a limited number of
+linkages since they focused on a large set of linkers. All
+structures in this database were optimized with respect to an
+ab-initio-derived force field. The starting geometry of the 2D
+COFs contained two layers in an eclipsed AA stacking, which
+mostly optimized to a configuration with a small nonzero offset
+between the layers. This approach is justified by the fact that
+most COFs have a slightly inclined stacking, although there are
+exceptions with AB stacking.117,118 Each material is labeled
+with top_SBU1_SBU2_···_SBUN, where “top” specifies the
+material's topology and SBUi is the building block placed on
+the ith set of equivalent nodes. The secondary building units
+(SBUs) are denoted with three numbers, the first one
+indicating the linker core and the last one the formed linkage
+with other SBUs. For example, the building block 02−03−07
+corresponds to core02 and can be adopted to form an imide
+linkage (link07). As explained in ref 8, the middle number is
+introduced for technical reasons to discriminate between
+different parts of the linkage. The relevant linkages discussed in
+this work are visualized in Figure S15 of the SI.
+
+In the first step of our screening approach, as depicted in
+Figure 1, we calculate the CO2 working capacity, ΔNCO
+d2, and
+the ideal CO2/N2 selectivity, Sideal, for a representative subset
+of 15,000 COFs of the ReDD-COFFEE database to limit the
+enormous amount of computational power that would be
+needed to screen the whole database. Similar to our earlier
+work and as explained in Section S3 of the SI, the 15,000
+COFs in the subset are selected iteratively in which, in each
+
+iteration, the structure that has the largest minimal distance to
+the already selected structures is added to the subset.8,43 This
+distance is measured in the space described by the ML features
+defined below. As demonstrated in Figure S14 of the SI, the
+subset fully covers the material space described by the full
+database and maintains its high diversity. Therefore, the ML
+models trained on this subset are expected to generalize well to
+all COFs in the database, as is done in the next step of our
+high-throughput screening.
+
+In the second step, an ML model is trained on the subset,
+which is split into a training set of 10,000 COFs and a test set
+of 5000 COFs, to predict five adsorption targets, i.e., the CO2
+uptake at adsorption conditions, NCO
+
+ads
+
+2, the CO2 uptake at
+
+desorption conditions, NCO
+
+des
+
+2, the N2 uptake at adsorption
+
+conditions, NN
+
+ads
+
+2 , the CO2 working capacity, ΔNCO
+d2, and the
+ideal CO2/N2 selectivity, Sideal. To characterize the pore
+geometry of each material, 12 textural features are adopted, i.e.,
+the largest pore diameter, the largest free pore diameter, the
+pore limiting diameter, the mass density, the gravimetric and
+volumetric accessible surface area, the gravimetric and
+volumetric accessible pore volume, and their nonaccessible
+counterparts. Furthermore, 101 revised autocorrelation
+functions (RACs) describe the chemical environments of the
+linkers, linkages, and functional groups.119 These features,
+which have proven to be useful in numerous applications,
+determine relations of heuristic atomic properties, such as size,
+connectivity,
+and electronegativity, on
+the
+crystal
+graph.8,43,119−122 A formal definition of all ML features is
+provided in Section S4.1 of the SI, together with an analysis of
+the influence of reducing the number of features. Since training
+the ML models with all 113 features was sufficiently fast, all
+features are included in the development of the final models.
+Together, these features are capable of providing a physical
+intuition for the design rules identifying good carbon capture
+materials, as explained in Section S4.4 of the SI. Once all ML
+models are trained, those that predict the working capacity and
+ideal selectivity most accurately are adopted to determine the
+adsorption characteristics of all 268,687 COFs in the database.
+
+Neglecting the effects of competitive adsorption and
+coadsorption in the first two steps can drastically underestimate the absolute value of the selectivity.60 However, as
+demonstrated in Section S2.3 of the SI, the performance of a
+set of materials can still be accurately ranked qualitatively when
+characterized under ideal circumstances. This motivates our
+choice to perform these first two steps based on computationally less expensive ideal selectivities and use their
+qualitative ranking to select a large set of promising materials,
+exhibiting APSideal > 70 mol/kg, in the third and last step of our
+high-throughput screening. This APS threshold is chosen
+sufficiently small to include all materials likely to result in a
+significant change in selectivity when switching from ideal to
+mixture conditions and to focus on COFs that can challenge
+conventional adsorbents. The mixture selectivities of these
+3305 materials are calculated with GCMC simulations of a
+binary flue-gas-like mixture with a CO2:N2 ratio of 15:85 to
+incorporate the effects of competitive adsorption and
+coadsorption. Once these characteristics are computed, the
+resulting APSmix values provide an effective ranking to identify
+the top-performing COF materials for postcombustion carbon
+capture.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4318
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+2.2. Selection of Appropriate Force Fields. Several
+GCMC calculations are performed throughout our highthroughput screening. Whereas such simulations can accurately
+calculate adsorption isotherms, it has been shown that the
+resulting isotherms are very sensitive to the adopted force field
+parameters.123 Therefore, the interatomic interactions must be
+accurately described. The partial charges that define the
+electrostatic interactions are directly adopted from the systemspecific force fields provided in the ReDD-COFFEE database
+since they are fitted to ab initio reference data. For the van der
+Waals interactions, several candidates are proposed for the
+host−guest and guest−guest interactions. Whereas host−guest
+and guest−guest interactions can be described by the generic
+MM3,124 UFF,125 or DREIDING126 force fields, the guest−
+guest interactions for CO2 and N2 can also be determined
+using the TraPPE127 force field. Furthermore, the interactions
+between CO2 molecules can be described with the EPM2 force
+field.128 A thorough benchmark study is performed in Section
+S1 of the SI to select the most appropriate combination of van
+der Waals interactions.
+
+A first set of validation data is obtained by reproducing the
+CO2 and N2 isotherms in COF-1, COF-5, COF-102, and
+COF-103 as measured by Furukawa and Yaghi.129 Whereas for
+N2 only low-pressure isotherms at 77 K were reported, highpressure isotherms of CO2 at 273 and 298 K and low-pressure
+isotherms at 273 K were measured. Each of these isotherms is
+also calculated with a total of 12 or 15 different force fields for
+N2 and CO2, respectively, which all differ in the description of
+the van der Waals interactions. All resulting isotherms are
+reported in Section S1.3 of the SI. Changing the host−guest
+interactions results in the most significant deviations between
+the different isotherms. Generally, the predicted CO2 or N2
+uptakes are the highest when the host−guest interactions are
+described with the UFF parameters, whereas the lowest
+uptakes are obtained with MM3. Although the influence of the
+guest−guest interactions is more modest, it can be observed
+that more CO2 molecules are adsorbed at a given pressure
+when a DREIDING description is adopted for this interaction
+type. The lowest CO2 uptake is observed when applying the
+TraPPE or EPM2 force fields. Whereas the trends are less
+pronounced for the low-pressure N2 isotherms, an MM3
+description of the guest−guest interactions always results in
+the lowest uptakes, followed by UFF.
+
+Besides comparison with the experimental isotherms, we
+have also calculated the Henry coefficient at an ab initio level.
+Typically, the Henry coefficient is calculated with Widom
+insertion.130 However, since this approach requires a vast
+number of energy evaluations, only a computationally cheap
+level of theory, such as force fields, can be adopted. To obtain a
+highly accurate, ab initio reference of the Henry coefficient, the
+importance sampling scheme devised by Vandenbrande et
+al.131 is adopted. In our benchmark study, the ab initio Henry
+coefficients of CO2 and N2 in COF-1 and COF-5 are
+calculated and compared with the force field-derived Henry
+coefficients computed by using the regular Widom insertion
+method. All Henry coefficients can be found in Section S1.2 of
+the SI. Again, it can be observed that adopting UFF for the
+host−guest interactions results in the highest uptakes for both
+CO2 and N2, followed by the DREIDING force field and the
+MM3 force field, respectively. Comparable values for the
+Henry coefficient are obtained when describing the guest−
+guest interactions with UFF, DREIDING, and MM3.
+However, since the TraPPE and EPM2 force fields specify
+
+their own partial charges, switching to these for the guest−
+guest interactions has a significant impact. Whereas the Henry
+coefficient of CO2 drastically lowers with these force fields,
+adopting the TraPPE force field for the guest−guest
+interactions of N2 results in a slightly higher Henry coefficient.
+
+Overall, describing the host−guest interactions with the
+MM3 force field combined with representing the guest−guest
+interactions by the UFF force field reproduces both the CO2
+and N2 isotherms most accurately, while providing a
+reasonable guess for the Henry coefficient. We will, therefore,
+use this combination throughout this work.
+
+3. COMPUTATIONAL DETAILS
+All GCMC calculations in this work are performed with
+RASPA.132 The optimized geometries, as well as the partial
+charges and the host−guest van der Waals interactions, are
+adopted from the ReDD-COFFEE database and the ab initio
+derived force fields contained within. These partial charges are
+derived using the MBIS scheme,133 whereas the van der Waals
+interactions are described with a Buckingham potential using
+the MM3 parameters.124 A similar approach is followed to
+derive the partial charges and MM3 parameters for the CO2
+and N2 guests. The UFF parameters that describe the guest−
+guest van der Waals interactions are assigned by using our inhouse force field generator software. A cutoff radius of 14 Å is
+applied for all interactions, and tail corrections are introduced.
+As explained in detail in Section S2.2 of the SI, we expect that
+framework flexibility will have a limited influence on the APS
+of the best-performing materials. Therefore, to reduce the
+required computational resources, both the framework and
+guests are considered rigid. The probe-occupiable pore volume
+that is not accessible to the guest molecules was found to be
+negligible, as demonstrated in Section S2.1 of the SI, and hence
+was not explicitly discarded in our GCMC simulations. Each
+simulation cell is defined as at least twice the cutoff distance in
+each direction. Each simulation at elevated pressure runs for a
+total of 20,000 cycles, from which the first 10,000 are discarded
+for equilibration. As demonstrated in Section S1.3 of the SI,
+the simulations performed during the benchmark study
+illustrate that this is sufficient to obtain converged results.
+For the six best 2D and 3D COFs, an additional simulation is
+performed with 100,000 cycles to create a smooth CO2
+distribution for Figures 7 and S23−S34 of the SI. Also here,
+the first 10,000 steps are discarded. The Widom insertion
+calculations determining the Henry coefficients of CO2 and N2
+at infinite dilution with different force fields adopt a total of 105
+steps.
+
+In the first step of our high-throughput screening, singlecomponent GCMC calculations are performed for 15,000
+COFs under three different conditions, i.e., for CO2 and N2 at
+adsorption conditions (10 bar, 298 K) and CO2 at desorption
+conditions (0.1 bar, 298 K). A total of 20, 11, and 13 structures
+are discarded for the three different conditions, respectively,
+due to prohibitively large pores that prevented the calculation
+of the interaction between the guests and the framework within
+a reasonable time frame. Since some materials are present in
+more than one set of rejected structures, there are 30 COFs for
+which not all adsorption characteristics could be calculated. In
+the last step of the high-throughput screening, adsorption
+properties are calculated for a set of 3305 promising
+candidates, selected from the full ReDD-COFFEE database
+based on the ML predicted adsorption characteristics. 617
+among them are already present in the subset examined during
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4319
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+the first step of the screening. Three additional singlecomponent GCMC calculations are performed to obtain the
+ideal selectivity and working capacity for each of the remaining
+materials. Equivalent to the first step, a total of 103, 107, and
+93 structures are discarded for the adsorption of CO2 and N2
+and desorption of CO2, respectively. For all 3305 COFs, a
+mixture GCMC is performed with a 15:85 ratio of CO2 and N2
+at adsorption conditions, mimicking the composition of the
+flue gas of industrial power plants.3 12 COFs are discarded for
+this type of calculation since they require a prohibitively long
+computation time. For a total of 3180 materials, all singlecomponent and mixture GCMC calculations were finished
+within a reasonable time.
+
+All ML calculations are performed using the scikit-learn
+package.134 As explained in Section 2.1, each COF is featurized
+with 12 textural parameters, calculated with Zeo++,135 and 101
+RACs to describe the chemical environment of the linkers,
+linkages, and functional groups (see Section S4.1 of the SI). To
+prevent bias due to the range of each feature, they are
+normalized to have zero mean and a standard deviation of one.
+The five adopted ML algorithms are kernel ridge regression,
+support vector regression, multilayer perceptron regression,
+random forest regression, and gradient boosting regression.
+While training all algorithms, except the multilayer perceptron,
+a heavier weight is given to materials with a high target value,
+since we are primarily interested in accurately predicting COFs
+with good adsorption characteristics. The hyperparameters of
+each algorithm are selected using shuffled 10-fold cross-
+
+validation on a diverse training set of 9973 COFs to avoid
+overfitting. The ones that provided the lowest mean absolute
+error (MAE) averaged over the ten cross-validation runs are
+adopted to predict the targets of the test set, which contains a
+total of 4997 COFs. The grid of benchmarked hyperparameters and the finally adopted ones are reported in
+Section S4.2 of the SI.
+
+4. RESULTS
+
+4.1. Step 1: Screening of the Diverse Subset. A first
+indication of the carbon capture performance of COFs is
+obtained by calculating the CO2 working capacity, ΔNCO
+d2, and
+the ideal CO2/N2 selectivity, Sideal, on a subset of 14,970
+COFs. The results of this first step of our high-throughput
+screening are summarized in Figure 2. In Figure 2a, the
+working capacity is visualized as a function of the ideal
+selectivity, with the largest pore diameter of each structure
+indicated. The influence of switching from ideal to mixture
+selectivity is visualized in Figure S13 of the SI.
+
+Figure 2a demonstrates that, in principle, the CO2 working
+capacity of COFs can become very large, up to 123.3 mol/kg.
+However, these materials contain pores with very large
+diameters (>10 nm). Hence, their selectivity will be low
+since there is only limited interaction between the guests and
+the framework. In contrast, for very-small-pore COFs, with
+pores between 0.35 and 0.4 nm, the interactions with the pore
+walls are maximized, and the selectivity increases up to 53.5.
+
+Figure 2. Analysis of screening the diverse subset of 14,970 COFs in step 1. (a) Relationship between the ideal selectivity and the working capacity.
+The color code, indicating the largest pore diameter, is piecewise linear between 0 and 1.5 nm and between 1.5 and 34.3 nm, i.e., the highest value
+of the largest pore diameter. Three thresholds for APSideal are indicated. (b) Difference of the heat of adsorption at operando conditions (see
+Section S3.2 of the SI) between CO2 and N2 uptakes as a function of the ideal selectivity and the largest pore diameter. (c) Histograms of APSideal
+for each class of linkage type in the database. (d) Evolution of the linkage share of different subsets with increasing threshold of APSideal. Panels a
+and b, as well as panels c and d, share the same color code.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4320
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Pores with this size are able to fit CO2 molecules, which have a
+kinetic diameter of 0.330 nm, perfectly, whereas they cannot
+accommodate N2 guests, which have a larger kinetic diameter
+of 0.364 nm.136 Other studies have demonstrated that the
+materials with the highest ideal selectivity also exhibit a
+significant difference between the heat of adsorption of CO2
+and N2 at infinite dilution.55,71,72 Similar to the observations
+made by Altintas et al.,56 Figure 2b illustrates that these trends
+remain valid at adsorption conditions (10 bar, 298 K), for
+which the heat of adsorption is defined in eq S3.2 of the SI. In
+these structures, the CO2 molecules will bind more tightly to
+the adsorption sites than do the N2 guests. These large
+selectivities come at the cost of having a very low working
+capacity, as seen in Figure 2a. Whereas the largest working
+capacities and selectivities are observed for COFs with a very
+high and very low pore diameter, respectively, both properties
+can also achieve relatively high values in a regime of pore
+diameters in between these two extremes. As displayed in
+Figures 2a and S16 of the SI, these structures have a pore
+diameter of around 1.0 nm. Since these materials are endowed
+with both a large working capacity and selectivity, their APSideal
+is maximized. With a working capacity of 35.9 mol/kg and an
+ideal selectivity of 14.7, the highest APSideal amounts to 527.8
+mol/kg and is observed for the (acyl)hydrazone COF named
+twt-b_11−04−05_11−02−05_None_None. Its selectivity is
+comparable to the ideal selectivity of other conventional
+adsorbents, such as zeolites 13X and 5A, but it has a much
+higher working capacity. Its structure is visualized in Figure
+S17 of the SI, together with the materials that achieve the
+highest working capacity and selectivity.
+
+To better understand the influence of the different linkage
+types observed in COFs on the adsorption properties, we
+partitioned the screened subset into different classes. When
+two COFs are in the same class, the same linkage type holds
+their building blocks together. The APSideal distribution for
+each of these classes is given in Figure 2c. The (acyl)hydrazone, imide, and (keto)enamine COFs (green in Figure
+2c,d) typically exhibit higher APSideal values, with medians of
+33.1, 31.8, and 30.6 mol/kg, respectively. This also follows
+from Figure 2d, where we visualize the fraction of each class in
+
+a varying subset. Each subset is obtained by retaining only the
+structures with an APSideal above the threshold indicated on the
+x-axis. When no threshold is imposed, or if it equals the
+minimal APSideal value of 0 mol/kg, all 14,970 COFs are
+selected. Among the structures present in this initial screening
+set, the borazine, borosilicate, triazine, and boroxine linkages
+(blue in Figure 2c,d) possess only a collective linkage share of
+3.7%. This is because the requirement of three-connected
+vertices in these materials strongly limits the available
+topologies and, therefore, also limits the number of these
+structures in the ReDD-COFFEE database. When increasing
+the APSideal threshold, the retained subset is biased toward the
+best-performing COFs. Although these four linkage types are
+observed less frequently in the initial screening set, their
+linkage share increases to 22.4% when the threshold achieves
+an intermediate value of 120 mol/kg. This can also be
+observed in Figure 2c, as the distributions of these linkage
+classes have a longer tail at these intermediate APSideal values
+compared to those of the other classes. The structures with a
+high APSideal are dominated by imide-linked COFs. Among the
+materials with an APSideal exceeding 200 mol/kg, 69.4%
+contain this linkage. Other frequently observed linkage types
+are (acyl)hydrazone and (keto)enamine, representing linkage
+shares of 16.7 and 5.6% for this APSideal threshold, respectively.
+From Figure 2c,d, we can conclude that structures possessing
+one of these linkages afford the highest APSideal values.
+
+Since this initial screening is carried out on a diverse subset
+of 14,970 materials, we are confident that a screening of the
+entire COF database would provide the same trends in the
+carbon capture performance. In Section 4.2, the adsorption
+characteristics of all materials in our database are predicted by
+a machine learning model fitted to the results obtained in this
+screening.
+
+4.2. Step 2: Machine Learning Prediction of the
+Working Capacity and Selectivity. In the next step of our
+high-throughput screening, it is our intention to identify the
+top-performing COFs for carbon capture from all 268,687
+structures in the ReDD-COFFEE database. However, since the
+adsorption properties were calculated explicitly for only a
+subset of the database in Section 4.1, the CO2 working
+
+Figure 3. Mean absolute test error of all models for the five targets. Each of five ML algorithms, i.e., kernel ridge regression (KRR), support vector
+regression (SVR), multilayer perceptron regression (MLP), random forest regression (RF), and gradient boosting regression (GB), is trained on a
+set of 9973 COFs. For the working capacity and the ideal selectivity, the derived model is also reported, which is indirectly predicted from the ML
+predictions of the individual uptakes. The algorithm resulting in the lowest MAE is hatched.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4321
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+capacity, ΔNCO
+d2, and the ideal CO2/N2 selectivity, Sideal, should
+still be determined for most structures. These uptake
+characteristics are predicted using ML models to speed up
+the screening procedure and avoid unnecessary GCMC
+calculations.
+
+To predict the working capacity and selectivity, two
+approaches are adopted. On the one hand, they are directly
+predicted using two different ML models: one for the working
+capacity and one for the selectivity. On the other hand, they
+are also predicted indirectly by first training three ML models
+to predict the individual uptakes of CO2 at adsorption and
+desorption conditions and N2 at adsorption conditions,
+subsequently deriving the two aforementioned adsorption
+properties. For each of these five targets, a total of five different
+ML algorithms are trained, i.e., kernel ridge regression, support
+vector regression, multilayer perceptron regression, random
+forest regression, and gradient boosting regression. These
+models have been proven to predict adsorption properties in
+nanoporous materials accurately.43,87,137 This results in 25 ML
+models, each trained on 9973 COFs out of the 14,970
+structures characterized in Section 4.1, whereas the test set is
+formed by the remaining 4997 materials.
+
+Whereas a full overview of error metrics and statistics for the
+training and test sets is provided in Tables S7 and S8 of the SI,
+respectively, the mean absolute errors (MAEs) of all models
+achieved on the test set are summarized in Figure 3. The ML
+models that predict the adsorption and desorption CO2
+uptakes and adsorption N2 uptake most accurately are support
+vector regression, gradient boosting regression, and kernel
+ridge regression, respectively. As indicated in Figure 4, which
+visualizes the predictions of the ML models, these achieve
+coefficients of determination of 0.997, 0.833, and 1.000,
+
+respectively. Together with the Pearson and Spearman rank
+correlation coefficients, these statistics demonstrate that the
+ML models can predict the uptakes at adsorption conditions
+better than the one at desorption conditions since the amount
+of guests that can be adsorbed at the elevated pressure of 10
+bar is highly correlated with the geometric properties that form
+part of the ML features. At 0.1 bar, the chemistry of the
+framework is more important, which is more difficult to
+describe, even with the specialized RACs.90 This is also the
+case for the adsorption of the CO2 molecules since these
+interact more strongly with the framework than the N2 guests
+due to their increased quadrupolar moment. Therefore, the
+prediction of the CO2 uptake is less accurate at adsorption
+conditions than that of the N2 uptake.
+
+As the CO2 uptake at adsorption conditions is two orders of
+magnitude larger than at desorption conditions, this is the
+most dominant factor of the CO2 working capacity. Therefore,
+the ML models trained directly on the working capacity
+primarily learn the CO2 uptake at adsorption conditions and
+have more difficulty grasping the small corrections formed by
+the CO2 uptake at desorption conditions. The resemblance
+between the ML models trained on the CO2 uptake at
+adsorption conditions and the working capacity can be
+observed by the similarity in the resulting MAEs in Figure 3.
+A specialized ML model can learn the small deviations of CO2
+uptake at desorption conditions more accurately. This explains
+why the working capacity can be predicted slightly better by an
+indirect model derived from the individual uptakes at
+adsorption and desorption conditions, which attains an MAE
+of 0.351 mol/kg.
+
+For the prediction of the selectivity, the interplay between
+the CO2 and N2 uptakes is more critical. This quantity is very
+
+Figure 4. 2D histograms of the predictions on the test set of 4997 COFs for the best-performing model for each of five targets. These targets are
+the adsorption of CO2 and N2 at 293 K and 10 bar, the desorption of CO2 at 293 K and 0.1 bar, the CO2 working capacity, and the ideal CO2/N2
+selectivity. The dashed line indicates an exact prediction. The coefficient of determination (R2), Pearson correlation coefficient (PCC), and
+Spearman rank correlation coefficient (SRCC) of all predictions are reported in the insets. A zoomed-in view of these histograms is provided in
+Figure S19 of the SI.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4322
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+sensitive to small fluctuations in the N2 uptake and depends
+strongly on the description of the chemical environment.102
+
+This results in a large range of selectivity values, including
+some outliers with much higher selectivity compared with the
+majority of the materials. Whereas a quantitative prediction of
+these values is challenging using our single-component GCMC
+simulations as input, they are still ranked correctly, which is the
+most important for our goal to identify promising COFs for
+further screening. Moreover, as discussed in Section 4.1, the
+materials with the highest APSideal demonstrate both a
+relatively high working capacity and selectivity but do not
+have exceptionally high values for one of these properties. The
+results of Figure 3 show that the gradient-boosting regression
+model reaches the lowest MAE of 0.103 for the selectivity. The
+absolute values of this ideal selectivity are more challenging to
+predict than the ones of the working capacity, as indicated in
+Figure 4 by the lower coefficient of determination and Pearson
+correlation coefficients of 0.960 and 0.982, respectively.
+However, more importantly, the model still manages to
+predict the order of the selectivities accurately, as proven by
+a high Spearman rank correlation coefficient of 0.995.
+
+To gain insight into the importance of each feature for a
+good prediction of the adsorption targets, a SHAP (SHapley
+Additive exPlanations) analysis is performed in Section S4.4 of
+the SI.138 Whereas some features, such as the gravimetric
+accessible volume and the mass density, consistently contribute
+significantly to the predicted result, the trends in the relative
+importance of the different domains in COF chemistry depend
+strongly on the adopted ML model. The adsorption properties
+cannot be attributed to one of these domains specifically but
+rather emerge as a combined effect. To investigate these
+collective characteristics that result in outstanding COFs for
+carbon capture and to establish design rules interpretable by
+experimental scientists, a thorough investigation of the bestperforming materials should be performed, as done in Section
+4.4.
+After this analysis of the ML models, the CO2 working
+capacity and CO2/N2 selectivity can be predicted for all
+268,687 materials in the ReDD-COFFEE database. As
+explained above, the working capacity is derived from the
+individual CO2 uptakes at adsorption and desorption
+conditions, predicted by support vector regression and gradient
+boosting regression, respectively. In contrast, the selectivity is
+directly obtained by another gradient-boosting regression
+model. A density plot of the ML-predicted working capacities
+and ideal selectivities for all 268,687 structures in the database
+is provided in Figure 5. This strongly resembles Figure 2a on
+the subset of 14,970 COFs, proving the anticipated generalizability of our ML approach. To identify the most promising
+candidates, a threshold of 70 mol/kg for APSideal is introduced.
+All 3305 materials for which the APSideal exceeds this threshold
+are retained for further screening in step 3 below.
+
+4.3. Step 3: Mixture Selectivity of the Most Promising
+COFs. Whereas the ideal selectivity calculated in the previous
+steps already provides initial insight into the separation
+performance of COFs, it does not include the effects of
+competitive adsorption or coadsorption. Since the ideal
+selectivity is determined based on single-component GCMC
+calculations, the adsorption sites of the framework are available
+for both gas components. However, in reality, only one
+molecule can be adsorbed at each location. The preferred
+species depends on the nature of the adsorption site.
+Adsorbing other guest species can furthermore alter the nature
+
+of the adsorption sites or even create additional sites. These
+effects can result in an increase or decrease of guest uptake
+and, therefore, also influence selectivity. In the final step of our
+high-throughput screening, the mixture selectivity is calculated
+for the set of 3305 promising COF candidates obtained in the
+previous section for a 15:85 mix of CO2:N2. This allows us to
+determine the adsorption characteristics with increased
+accuracy and investigate the effects of competitive adsorption
+and coadsorption on the selectivity.
+
+In Figure 6a, the ideal and mixture selectivities are compared
+with one another for the 3180 promising candidates for which
+all adsorption properties are successfully determined. For the
+large-pore structures, which combine a huge working capacity
+with a low selectivity, the influence of changing the inlet gas
+from a pure component to a mixture gas is negligible. Since
+there are only small interactions with the framework in these
+structures, both the ideal and mixture selectivities approach
+one. For the materials with a higher ideal selectivity, more
+significant corrections are observed. In case the ideal selectivity
+is higher than the mixture selectivity, the deviations are very
+small. However, the mixture selectivity can be multiple orders
+of magnitude higher than the ideal one. Therefore, the ideal
+selectivity acts as an approximate lower bound for the mixture
+selectivity. As such, the highest observed APS values are likely
+to increase even more when accounting for competitive
+adsorption and coadsorption. Most 3D COFs have a slightly
+lower mixture selectivity than ideal selectivity, and the majority
+of the 2D COFs have a higher mixture than ideal selectivity.
+These results show that the ideal selectivity is an acceptable
+initial guess for the separation performance of COFs, but
+changing the inlet gas to a mixture gas that mimics the
+experimental conditions significantly influences the precise
+adsorption characteristics.
+
+Figure 6b visualizes the CO2 working capacity and the CO2/
+N2 mixture selectivity. The regions with low working capacities
+and low selectivities are absent since these low-APSideal
+materials were filtered out in step 2. Similarly to Figure 6a,
+Figure 6b demonstrates that 2D COFs have, on average, a
+higher mixture selectivity but a lower spread. On the contrary,
+the mean mixture selectivity of 3D COFs might be lower, but
+due to the higher spread, the largest obtained mixture
+
+Figure 5. ML predicted CO2 working capacity and ideal CO2/N2
+selectivity for 268,678 COFs in the ReDD-COFFEE database. The
+threshold on the APSideal to retain structures for further screening is
+indicated in gray.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4323
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+selectivities are found in 3D COFs. The discrepancy in
+adsorption behavior between 2D and 3D COFs can be
+explained by the typically lower gravimetric accessible surface
+area in 2D COFs compared to 3D COFs, as visualized in the
+inset of Figure S14b of the SI. Hence, the interaction with the
+pore walls has a larger influence on the equilibrium separation
+performance of 3D COFs, resulting in a larger spread of the
+selectivity. The absence of the materials with a low APSideal
+value in Figure 6b highlights the two regimes that were
+
+discussed in Section 4.1. On the one hand are the structures
+with a very large pore diameter (>10 nm) that combine a high
+working capacity with a low selectivity around unity. Since the
+interactions of the guest molecules with the pore walls are very
+limited, these materials have only a negligible separation
+performance. The mixture selectivity of these materials is
+comparable to their ideal selectivity and therefore, also their
+APS does not change significantly. On the other hand, the
+mixture selectivity of the COFs that already had a large ideal
+
+Figure 6. Analysis of screening the 3180 top-performing COFs in step 3. (a) Relationship between the ideal and the mixture selectivities. The
+dashed line indicates identical characteristics. (b) Relationship between the CO2 working capacity and the mixture CO2/N2 selectivity. Several
+values of APSmix are indicated in gray. In both plots, a distinction is made between the 2D (orange) and 3D (green) COFs.
+
+Figure 7. Overview of the best-performing COFs and candidates for experimental synthesis. (a) 2D and 3D COF with the highest APSmix values,
+together with a detail of the distribution of CO2 molecules at 10 bar. (b) Three materials of particular interest for experimental synthesis due to
+their experimentally observed topology. (c) Set of promising SBUs that constitute the materials in (a) and (b). Color code: hydrogen (white),
+carbon (gray), nitrogen (blue), oxygen (red), and fluorine (green). The CO2 densities are visualized with blue isosurfaces using VMD140
+
+(isosurface values: 0.0108788 and 0.027197 for the best 3D COF and 0.0097033 and 0.02425825 for the best 2D COF).
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4324
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+selectivity can either decrease slightly or increase drastically. As
+such, the highest observed APSmix values are much larger than
+the earlier observed APSideal values. The largest APSmix
+amounts to 2835.1 mol/kg for the 3D imide COF twtb_12−03−07_17−09−07_None_None, visualized in Figure
+7a, which has a working capacity of 13.2 mol/kg and a mixture
+selectivity of 215.3. Whereas some COFs have a higher
+working capacity or selectivity, this material is unique because
+it achieves high values for both properties simultaneously. The
+best-performing 2D COF is the imide COF hne_17−09−
+07_17−09−07_17−09−07_02−03−07_02−03−07_02−03−
+07_02−03−07_02−03−07, again visualized in Figure 7a. This
+COF has an APSmix of 730.4 mol/kg, resulting from a working
+capacity of 5.7 mol/kg and a mixture selectivity of 127.1. As
+can be observed in Tables S10 and S11 of the SI, both the bestperforming 3D and 2D COFs suffered from much lower ideal
+selectivities of 7.8 and 9.0, respectively, demonstrating the
+need for mixture GCMC calculations to rank the bestperforming COFs for carbon capture.
+
+4.4. Design Strategies for Top-Performing COFs. The
+20 structures with the highest APSmix among the 2D and 3D
+COFs are specified in Section S5.1 of the SI. For these
+materials, additional evaluation metrics, such as purity and
+regeneration, are determined in Section S5.3 of the SI, further
+demonstrating their excellent performance. Among the 3D
+COFs, 15 out of the top-20 structures possess an imide linkage,
+confirming our hypothesis in Section 4.1 that materials
+containing this linkage type can reach high APS values. The
+most frequently observed building block is a phenyl ring
+connected to three other SBUs, as exemplified by SBUs 11−
+03−07 and 17−09−07 in Figure 7c, which are present in 4 and
+14 of the top-20 materials, respectively. These promising
+building blocks are also disproportionally abundant in the top-
+20 2D and 3D COFs compared with the whole ReDD-
+COFFEE database, as demonstrated in Table S12.
+
+When examining the distribution of CO2 molecules within
+the best-performing 3D COFs, the adsorption sites with the
+highest CO2 density are located between aromatic rings that
+are approximately parallel and have a separation of around 1.0
+nm. This is illustrated in Figure 7a for the COF with the
+highest APSmix, and in Figures S23−S34 of the SI for the other
+top-6 materials. The main driving force for the selectivity of
+this adsorption site is the favorable interaction between the
+delocalized aromatic system and the quadrupolar moment of
+CO2.139 The presence of these high-density pockets also
+explains why COFs with a pore diameter of around 1.0 nm
+have the highest APS, as already observed in Figure 1a. A
+similar conclusion was drawn by Boyd et al. in their highthroughput screening of metal−organic frameworks for carbon
+capture. They observed that the strongest CO2 adsorption sites
+were formed by parallel aromatic rings separated by 0.7 nm.65
+
+Due to their layered nature, these strong adsorption sites are
+usually absent in 2D COFs. The aromatic rings in these
+materials are mainly oriented parallel to the layers, which have
+an interlayer distance of around 0.3−0.4 nm, much smaller
+than 1.0 nm. This explains why the APSmix values of 2D COFs
+are smaller than those of 3D COFs. The top-20 bestperforming 2D COFs are all held together by an imide
+linkage. Furthermore, two SBUs, visualized in Figure 7c,
+appear frequently. The imide-terminated and fluoro-functionalized phenyl rings 17−09−07 and 02−03−07 are observed in
+11 and 10 of the top-20 2D COFs, respectively. Moreover, the
+five best 2D COFs are built solely from these building blocks.
+
+Clearly, the chemistry of the framework environment becomes
+more critical in the 2D COFs. This can also be observed in the
+CO2 distribution of the 2D COF with the highest APSmix value
+in Figure 7a, which is mainly concentrated close to the pore
+walls. Although the effect of the fluoro group can only be
+compared with the limited number of other functional groups
+present in the ReDD-COFFEE database, such as methyl, tertbutyl, and hydroxyl, its increased CO2 affinity has already been
+demonstrated in triazine-linked COFs.111,141,142
+
+Whereas high-throughput screenings of hypothetical databases are very useful in predicting general trends and finding
+performance limits of material classes, the best-performing
+material might be very difficult or even impossible to
+synthesize. Even though the materials with a low synthetic
+likelihood are filtered out of the ReDD-COFFEE database by
+construction,8 it might still be unfeasible to synthesize most of
+its materials. Interestingly, there are three materials within the
+top-20 of 2D and 3D COFs of which the topologies are
+experimentally observed in COFs, i.e., the ctn, bor, and hcb
+topologies,4,24 shown in Figure 7b. Also, their building blocks
+have already been experimentally adopted to synthesize
+COFs.143−145 Whereas these COFs are not yet synthesized,
+we hope that they can follow the example of the hypothetical
+COFs synthesized by Lan et al.40 They form the prime
+candidates for experimental synthesis and validation since
+potential synthesis routes are readily available and can be
+found in Figure S36 of the SI.
+
+5. CONCLUSIONS
+In this work, the diverse ReDD-COFFEE database is screened
+for adopting COFs as adsorbents in postcombustion carbon
+capture using a pressure swing adsorption process. After an
+initial screening of a diverse subset of 14,970 materials, an ML
+algorithm is trained to accurately predict the CO2 working
+capacity and the ideal CO2/N2 selectivity of the 268,687
+materials from the ReDD-COFFEE database. This approach
+enables a drastic speed-up of the screening procedure,
+requiring only a fraction of the computational resources that
+would be needed to characterize the full database with GCMC.
+From these results, a set of 3305 promising COFs are retained
+for which the influence of competitive adsorption and
+coadsorption is investigated with mixture GCMC calculations.
+This reveals that the ideal selectivity provides a reliable
+prediction of the mixture selectivity for low selectivities.
+However, for high values, the mixture selectivity can be 2
+orders of magnitude larger than the ideal one. The 20 bestperforming 2D and 3D COFs are identified to specify design
+rules.
+
+The initial screening demonstrates that both a high working
+capacity and a high ideal selectivity can be obtained for COFs
+with pore diameters of around 1.0 nm. This is explained by
+strong CO2 adsorption sites in between approximately parallel
+aromatic rings separated by 1.0 nm, which are frequently
+observed in the best-performing 3D COFs. Due to the layered
+nature of 2D COFs, these strong adsorption sites are mostly
+absent in these materials. In 2D COFs, the framework
+chemistry, such as linkage type and functionalization, plays a
+dominant role. Among the studied functional groups, fluoro
+substituents are frequently present among the top-performing
+2D COFs. For both 2D and 3D materials, the CO2 affinity of
+structures possessing an imide, (acyl)hydrazone, or (keto)enamine linkage is high. Whereas ReDD-COFFEE is a
+database of hypothetical COFs, three materials within the 20
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4325
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+best-performing 2D and 3D materials assemble in an
+experimentally observed topology. These are prime candidates
+for experimental validation due to the availability of a synthetic
+route.
+
+Our best-performing ML algorithm accurately predicted the
+individual guest uptakes, the CO2 working capacity, and the
+ideal CO2/N2 selectivity using only a fraction of the required
+computational resources compared to explicitly performing all
+GCMC calculations. Since the chemical environment of the
+framework is more difficult to describe in terms of discrete
+features as compared to the pore geometry, the uptake of N2
+molecules can be predicted more accurately than that of CO2
+molecules, which interact more strongly with the pore walls.
+Furthermore, the CO2 uptake is characterized more precisely
+at adsorption than at desorption conditions due to the
+increased importance of the framework chemistry in this
+low-pressure regime. Whereas a single ML algorithm, namely,
+gradient boosting regression, most accurately describes the
+ideal selectivity, the model with the lowest MAE for the
+working capacity is derived from individual ML algorithms that
+predict the uptake of CO2 at adsorption and desorption
+conditions. Especially the small desorption uptake, which
+forms only a minor correction on the working capacity, is
+described more accurately by an ML model explicitly trained
+for this purpose.
+
+With this high-throughput screening, we have identified
+trends in the COF material space and determined design rules
+to guide experimental researchers in finding high-performing
+materials for the application of postcombustion carbon
+capture. We hope that the atomic insights into the adsorption
+behavior of COFs learned from this work may accelerate the
+adoption of COFs as CO2 adsorbents in the flue gases of
+industrial power plants, which would accomplish a significant
+step forward to drastically reduce our anthropogenic CO2
+emissions.
+■ASSOCIATED CONTENT
+
+Data Availability Statement
+The relevant input files and computational data which
+generated the results of this work are available at 10.5281/
+zenodo.10701114.
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.chemmater.3c03230.
+
+Selection of the appropriate force fields, justification of
+the computational methodology, additional analysis of
+the diverse subset and its screening, detailed workflow of
+the machine learning algorithm to predict the working
+capacity and ideal selectivity, and analysis of the topperforming COFs (PDF)
+■AUTHOR INFORMATION
+
+Corresponding Authors
+
+Sven M. J. Rogge −Center for Molecular Modeling (CMM),
+
+Ghent University, Zwijnaarde 9052, Belgium;
+orcid.org/
+0000-0003-4493-5708; Email: Sven.Rogge@UGent.be
+Veronique Van Speybroeck −Center for Molecular Modeling
+
+(CMM), Ghent University, Zwijnaarde 9052, Belgium;
+
+orcid.org/0000-0003-2206-178X;
+Email: Veronique.VanSpeybroeck@UGent.be
+
+Authors
+
+Juul S. De Vos −Center for Molecular Modeling (CMM),
+
+Ghent University, Zwijnaarde 9052, Belgium;
+orcid.org/
+0000-0002-2733-5762
+Siddharth Ravichandran −Center for Molecular Modeling
+
+(CMM), Ghent University, Zwijnaarde 9052, Belgium;
+
+orcid.org/0000-0001-8069-1099
+Sander Borgmans −Center for Molecular Modeling (CMM),
+
+Ghent University, Zwijnaarde 9052, Belgium;
+orcid.org/
+0000-0002-9187-4293
+Louis Vanduyfhuys −Center for Molecular Modeling
+
+(CMM), Ghent University, Zwijnaarde 9052, Belgium;
+
+orcid.org/0000-0001-6747-3388
+Pascal Van Der Voort −Centre for Ordered Materials,
+
+Organometallics and Catalysis (COMOC), Ghent University,
+Ghent 9000, Belgium;
+orcid.org/0000-0002-1248-479X
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.chemmater.3c03230
+
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+This work is supported by the Research Board of Ghent
+University (BOF) through a Concerted Research Action
+(GOA010-17). J.S.D.V. and S.M.J.R. acknowledge the
+Research Foundation Flanders (FWO) for a strategic basic
+(SB) research fellowship (grant no. 1S94521N) and a senior
+postdoctoral fellowship (grant no. 12T3522N), respectively.
+S.R. acknowledges the financial support from the Flemish
+Government and Flanders Innovation and Entrepreneurship
+(VLAIO) through the Moonshot project MOONRISE (grant
+no. HBC.2020.2612). L.V., S.M.J.R., and V.V.S. acknowledge
+the Research Board of Ghent University (BOF). The
+computational resources (Stevin Supercomputer Infrastructure) and services used in this work were provided by VSC
+(Flemish Supercomputer Center), funded by Ghent University, FWO, and the Flemish Governmentdepartment EWI.
+■REFERENCES
+
+(1) Canadell, J.; Monteiro, P.; Costa, M.; Cotrim da Cunha, L.; Cox,
+P.; Eliseev, A.; Henson, S.; Ishii, M.; Jaccard, S.; Koven, C.; Lohila, A.;
+Patra, P.; Piao, S.; Rogelj, J.; Syampungani, S.; Zaehle, S.; Zickfeld, K.
+Climate change 2021: the physical science basis. In Contribution of
+working group I to the sixth assessment report of the Intergovernmental
+Panel on Climate Change; Masson-Delmotte, V., Zhai, P., Pirani, A.,
+Connors, S., Péan, C., Berger, S., Caud, N., Chen, Y., Goldfarb, L.,
+Gomis, M., Huang, M., Leitzell, K., Lonnoy, E., Matthews, J.,
+Maycock, T., Waterfield, T., Yelekçi, O., Yu, R., Zhou, B., Eds.;
+Cambridge University Press: Cambridge, United Kingdom and New
+York, NY, USA, 2021; pp. 673−816.
+
+(2) Haszeldine, R. S. Carbon capture and storage: how green can
+black be? Science 2009, 325, 1647−1652.
+
+(3) D'Alessandro, D. M.; Smit, B.; Long, J. R. Carbon dioxide
+capture: prospects for new materials. Angew. Chem., Int. Ed. 2010, 49,
+6058−6082.
+(4) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, crystalline, covalent organic frameworks.
+Science 2005, 310, 1166−1170.
+
+(5) Zeng, Y.; Zou, R.; Zhao, Y. Covalent organic frameworks for
+CO2 capture. Adv. Mater. 2016, 28, 2855−2873.
+
+(6) Yaghi, O. M.; O'Keeffe, M.; Ockwig, N. W.; Chae, H. K.;
+Eddaoudi, M.; Kim, J. Reticular synthesis and the design of new
+materials. Nature 2003, 423, 705−714.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4326
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(7) Eddaoudi, M.; Moler, D. B.; Li, H.; Chen, B.; Reineke, T. M.;
+O'Keeffe, M.; Yaghi, O. M. Modular chemistry: secondary building
+units as a basis for the design of highly porous and robust metal−
+organic carboxylate frameworks. Acc. Chem. Res. 2001, 34, 319−330.
+
+(8) De Vos, J. S.; Borgmans, S.; Van Der Voort, P.; Rogge, S. M. J.;
+Van Speybroeck, V. ReDD-COFFEE: a ready-to-use database of
+covalent organic framework structures and accurate force fields to
+enable high-throughput screenings. J. Mater. Chem. A 2023, 11,
+7468−7487.
+(9) Seneviratne, S.; Zhang, X.; Adnan, M.; Badi, W.; Dereczynski, C.;
+Di Luca, A.; Ghosh, S.; Iskandar, I.; Kossin, J.; Lewis, S.; Otto, F.;
+Pinto, I.; Satoh, M.; Vicente-Serrano, S.; Wehner, M.; Zhou, B.
+Climate change 2021: the physical science basis. In Contribution of
+working group I to the sixth assessment report of the Intergovernmental
+Panel on Climate Change; Masson-Delmotte, V., Zhai, P., Pirani, A.,
+Connors, S., Péan, C., Berger, S., Caud, N., Chen, Y., Goldfarb, L.,
+Gomis, M., Huang, M., Leitzell, K., Lonnoy, E., Matthews, J.,
+Maycock, T., Waterfield, T., Yelekçi, O., Yu, R., Zhou, B., Eds.;
+Cambridge University Press: Cambridge, United Kingdom and New
+York, NY, USA, 2021; pp. 673−816.
+
+(10) Yang, H.; Xu, Z.; Fan, M.; Gupta, R.; Slimane, R. B.; Bland, A.
+E.; Wright, I. Progress in carbon dioxide separation and capture: a
+review. J. Environ. Sci. 2008, 20, 14−27.
+
+(11) Smit, B.; Reimer, J. A.; Oldenburg, C. M.; Bourg, I. C.
+Introduction to carbon capture and sequestration; Imperial College
+Press, 2014; Vol. 1.
+
+(12) Markewitz, P.; Kuckshinrichs, W.; Leitner, W.; Linssen, J.;
+Zapp, P.; Bongartz, R.; Schreiber, A.; Müller, T. E. Worldwide
+innovations in the development of carbon capture technologies and
+the utilization of CO2. Energy Environ. Sci. 2012, 5, 7281−7305.
+
+(13) Joos, L.; Huck, J. M.; Van Speybroeck, V.; Smit, B. Cutting the
+cost of carbon capture: a case for carbon capture and utilization.
+Faraday Discuss. 2016, 192, 391−414.
+
+(14) Weiland, R. H.; Dingman, J. C.; Cronin, D. B. Heat capacity of
+aqueous monoethanolamine, diethanolamine, N-methyldiethanolamine, and N-methyldiethanolamine-based blends with carbon
+dioxide. J. Chem. Eng. Data 1997, 42, 1004−1006.
+
+(15) Rochelle, G. T. Amine scrubbing for CO2 capture. Science 2009,
+325, 1652−1654.
+(16) Li, J.-R.; Kuppler, R. J.; Zhou, H.-C. Selective gas adsorption
+and separation in metal-organic frameworks. Chem. Soc. Rev. 2009, 38,
+1477−1504.
+(17) Farmahini, A. H.; Krishnamurthy, S.; Friedrich, D.; Brandani,
+S.; Sarkisov, L. Performance-based screening of porous materials for
+carbon capture. Chem. Rev. 2021, 121, 10666−10741.
+
+(18) Ben-Mansour, R.; Habib, M.; Bamidele, O.; Basha, M.; Qasem,
+N.; Peedikakkal, A.; Laoui, T.; Ali, M. Carbon capture by physical
+adsorption: materials, experimental investigations and numerical
+modeling and simulations −a review. Appl. Energy 2016, 161,
+225−255.
+(19) Lu, X.; Jin, D.; Wei, S.; Wang, Z.; An, C.; Guo, W. Strategies to
+enhance CO2 capture and separation based on engineering absorbent
+materials. J. Mater. Chem. A 2015, 3, 12118−12132.
+
+(20) Férey, G.; Serre, C.; Devic, T.; Maurin, G.; Jobic, H.; Llewellyn,
+P. L.; De Weireld, G.; Vimont, A.; Daturi, M.; Chang, J.-S. Why
+hybrid porous solids capture greenhouse gases? Chem. Soc. Rev. 2011,
+40, 550−562.
+(21) Choi, S.; Drese, J. H.; Jones, C. W. Adsorbent materials for
+carbon dioxide capture from large anthropogenic point sources.
+ChemSusChem 2009, 2, 796−854.
+
+(22) Bae, T.-H.; Hudson, M. R.; Mason, J. A.; Queen, W. L.; Dutton,
+J. J.; Sumida, K.; Micklash, K. J.; Kaye, S. S.; Brown, C. M.; Long, J. R.
+Evaluation of cation-exchanged zeolite adsorbents for post-combustion carbon dioxide capture. Energy Environ. Sci. 2013, 6, 128−138.
+
+(23) Sumida, K.; Rogow, D. L.; Mason, J. A.; McDonald, T. M.;
+Bloch, E. D.; Herm, Z. R.; Bae, T.-H.; Long, J. R. Carbon dioxide
+capture in metal−organic frameworks. Chem. Rev. 2012, 112, 724−
+781.
+
+(24) El-Kaderi, H. M.; Hunt, J. R.; Mendoza-Cortés, J. L.; Côté, A.
+P.; Taylor, R. E.; O'Keeffe, M.; Yaghi, O. M. Designed synthesis of 3D
+covalent organic frameworks. Science 2007, 316, 268−272.
+
+(25) Diercks, C. S.; Yaghi, O. M. The atom, the molecule, and the
+covalent organic framework. Science 2017, 355, No. eaal1585.
+
+(26) Choi, Y. J.; Choi, J. H.; Choi, K. M.; Kang, J. K. Covalent
+organic frameworks for extremely high reversible CO2 uptake
+capacity: a theoretical approach. J. Mater. Chem. 2011, 21, 1073−
+1078.
+(27) Olajire, A. A. Recent advances in the synthesis of covalent
+organic frameworks for CO2 capture. J. CO2 Util. 2017, 17, 137−161.
+
+(28) Wang, Y.; Kang, C.; Zhang, Z.; Usadi, A. K.; Calabro, D. C.;
+Baugh, L. S.; Yuan, Y. D.; Zhao, D. Evaluation of schiff-base covalent
+organic frameworks for CO2 capture: structure−performance relationships, stability, and performance under wet conditions. ACS
+Sustainable Chem. Eng. 2022, 10, 332−341.
+
+(29) Chung, Y. G.; Camp, J.; Haranczyk, M.; Sikora, B. J.; Bury, W.;
+Krungleviciute, V.; Yildirim, T.; Farha, O. K.; Sholl, D. S.; Snurr, R. Q.
+Computation-ready, experimental metal−organic frameworks: a tool
+to enable high-throughput screening of nanoporous crystals. Chem.
+Mater. 2014, 26, 6185−6192.
+
+(30) Chung, Y. G.; Haldoupis, E.; Bucior, B. J.; Haranczyk, M.; Lee,
+S.; Zhang, H.; Vogiatzis, K. D.; Milisavljevic, M.; Ling, S.; Camp, J. S.;
+Slater, B.; Siepmann, J. I.; Sholl, D. S.; Snurr, R. Q. Advances, updates,
+and analytics for the computation-ready, experimental metal−organic
+framework database: CoRE MOF 2019. J. Chem. Eng. Data 2019, 64,
+5985−5998.
+(31) Moghadam, P. Z.; Li, A.; Wiggin, S. B.; Tao, A.; Maloney, A. G.
+P.; Wood, P. A.; Ward, S. C.; Fairen-Jimenez, D. Development of a
+Cambridge structural database subset: a collection of metal−organic
+frameworks for past, present, and future. Chem. Mater. 2017, 29,
+2618−2625.
+(32) Rosen, A. S.; Iyer, S. M.; Ray, D.; Yao, Z.; Aspuru-Guzik, A.;
+Gagliardi, L.; Notestein, J. M.; Snurr, R. Q. Machine learning the
+quantum-chemical properties of metal-organic frameworks for
+accelerated materials discovery. Matter 2021, 4, 1578−1597.
+
+(33) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a
+consistent and reproducible database for adsorption evaluation in
+covalent−organic frameworks. ACS Cent. Sci. 2019, 5, 1663−1675.
+
+(34) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the structureproperty relationships of covalent organic frameworks for noble gas
+separations. Chem. Eng. Sci. 2017, 168, 456−464.
+
+(35) Wilmer, C. E.; Leaf, M.; Lee, C. Y.; Farha, O. K.; Hauser, B. G.;
+Hupp, J. T.; Snurr, R. Q. Large-scale screening of hypothetical metal−
+organic frameworks. Nat. Chem. 2012, 4, 83−89.
+
+(36) Colón, Y. J.; Gómez-Gualdrón, D. A.; Snurr, R. Q.
+Topologically guided, automated construction of metal−organic
+frameworks and their evaluation for energy-related applications.
+Cryst. Growth Des. 2017, 17, 5801−5810.
+
+(37) Boyd, P. G.; Woo, T. K. A generalized method for constructing
+hypothetical nanoporous materials of any net topology from graph
+theory. CrystEngComm 2016, 18, 3777−3792.
+
+(38) Martin, R. L.; Simon, C. M.; Medasani, B.; Britt, D. K.; Smit, B.;
+Haranczyk, M. In silico design of three-dimensional porous covalent
+organic frameworks via known synthesis routes and commercially
+available species. J. Phys. Chem. C 2014, 118, 23790−23802.
+
+(39) Mercado, R.; Fu, R.-S.; Yakutovich, A. V.; Talirz, L.; Haranczyk,
+M.; Smit, B. In silico design of 2D and 3D covalent organic
+frameworks for methane storage applications. Chem. Mater. 2018, 30,
+5069−5086.
+(40) Lan, Y.; Han, X.; Tong, M.; Huang, H.; Yang, Q.; Liu, D.;
+Zhao, X.; Zhong, C. Materials genomics methods for high-throughput
+construction of COFs and targeted synthesis. Nat. Commun. 2018, 9,
+No. 5274.
+
+(41) Colón, Y. J.; Snurr, R. Q. High-throughput computational
+screening of metal−organic frameworks. Chem. Soc. Rev. 2014, 43,
+5735−5749.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4327
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(42) Ongari, D.; Talirz, L.; Smit, B. Too many materials and too
+many applications: an experimental problem waiting for a computational solution. ACS Cent. Sci. 2020, 6, 1890−1900.
+
+(43) Moosavi, S. M.; Nandy, A.; Jablonka, K. M.; Ongari, D.; Janet,
+J. P.; Boyd, P. G.; Lee, Y.; Smit, B.; Kulik, H. J. Understanding the
+diversity of the metal-organic framework ecosystem. Nat. Commun.
+2020, 11, No. 4068.
+(44) Daglar, H.; Keskin, S. Recent advances, opportunities, and
+challenges in high-throughput computational screening of MOFs for
+gas separations. Coord. Chem. Rev. 2020, 422, No. 213470.
+
+(45) Anderson, R.; Gómez-Gualdrón, D. A. Increasing topological
+diversity during computational “synthesis” of porous crystals: how and
+why. CrystEngComm 2019, 21, 1653−1665.
+
+(46) Simon, C. M.; Kim, J.; Gomez-Gualdron, D. A.; Camp, J. S.;
+Chung, Y. G.; Martin, R. L.; Mercado, R.; Deem, M. W.; Gunter, D.;
+Haranczyk, M.; Sholl, D. S.; Snurr, R. Q.; Smit, B. The materials
+genome in action: identifying the performance limits for methane
+storage. Energy Environ. Sci. 2015, 8, 1190−1199.
+
+(47) Tong, M.; Lan, Y.; Qin, Z.; Zhong, C. Computation-ready,
+experimental covalent organic framework for methane delivery:
+screening and material design. J. Phys. Chem. C 2018, 122, 13009−
+13016.
+(48) Colón, Y. J.; Fairen-Jimenez, D.; Wilmer, C. E.; Snurr, R. Q.
+High-throughput screening of porous crystalline materials for
+hydrogen storage capacity near room temperature. J. Phys. Chem. C
+2014, 118, 5383−5389.
+(49) Goldsmith, J.; Wong-Foy, A. G.; Cafarella, M. J.; Siegel, D. J.
+Theoretical limits of hydrogen storage in metal−organic frameworks:
+opportunities and trade-offs. Chem. Mater. 2013, 25, 3373−3382.
+
+(50) Gómez-Gualdrón, D. A.; Colón, Y. J.; Zhang, X.; Wang, T. C.;
+Chen, Y.-S.; Hupp, J. T.; Yildirim, T.; Farha, O. K.; Zhang, J.; Snurr,
+R. Q. Evaluating topologically diverse metal−organic frameworks for
+cryo-adsorbed hydrogen storage. Energy Environ. Sci. 2016, 9, 3279−
+3289.
+(51) Bobbitt, N. S.; Chen, J.; Snurr, R. Q. High-throughput
+screening of metal−organic frameworks for hydrogen storage at
+cryogenic temperature. J. Phys. Chem. C 2016, 120, 27328−27341.
+
+(52) Tong, M.; Zhu, W.; Li, J.; Long, Z.; Zhao, S.; Chen, G.; Lan, Y.
+An easy way to identify high performing covalent organic frameworks
+for hydrogen storage. Chem. Commun. 2020, 56, 6376−6379.
+
+(53) Wilmer, C. E.; Farha, O. K.; Bae, Y.-S.; Hupp, J. T.; Snurr, R. Q.
+Structure−property relationships of porous materials for carbon
+dioxide separation and capture. Energy Environ. Sci. 2012, 5, 9849−
+9856.
+(54) Qiao, Z.; Peng, C.; Zhou, J.; Jiang, J. High-throughput
+computational screening of 137953 metal−organic frameworks for
+membrane separation of a CO2/N2/CH4 mixture. J. Mater. Chem. A
+2016, 4, 15904−15912.
+(55) Qiao, Z.; Zhang, K.; Jiang, J. In silico screening of 4764
+computation-ready, experimental metal−organic frameworks for CO2
+separation. J. Mater. Chem. A 2016, 4, 2105−2114.
+
+(56) Altintas, C.; Avci, G.; Daglar, H.; Nemati Vesali Azar, A.;
+Velioglu, S.; Erucar, I.; Keskin, S. Database for CO2 separation
+performances of MOFs based on computational materials screening.
+ACS Appl. Mater. Interfaces 2018, 10, 17257−17268.
+
+(57) Tong, M.; Yang, Q.; Zhong, C. Computational screening of
+covalent organic frameworks for CH4/H2, CO2/H2 and CO2/CH4
+separations. Microporous Mesoporous Mater. 2015, 210, 142−148.
+
+(58) Yan, T.; Lan, Y.; Tong, M.; Zhong, C. Screening and design of
+covalent organic framework membranes for CO2/CH4 separation.
+ACS Sustainable Chem. Eng. 2019, 7, 1220−1227.
+
+(59) Altundal, O. F.; Haslak, Z. P.; Keskin, S. Combined GCMC,
+MD, and DFT approach for unlocking the performances of COFs for
+methane purification. Ind. Eng. Chem. Res. 2021, 60, 12999−13012.
+
+(60) Altintas, C.; Erucar, I.; Keskin, S. High-throughput computational screening of the metal organic framework database for CH4/H2
+separations. ACS Appl. Mater. Interfaces 2018, 10, 3668−3679.
+
+(61) Basdogan, Y.; Sezginel, K. B.; Keskin, S. Identifying highly
+selective metal organic frameworks for CH4/H2 separations using
+computational tools. Ind. Eng. Chem. Res. 2015, 54, 8479−8491.
+
+(62) Avci, G.; Velioglu, S.; Keskin, S. High-throughput screening of
+MOF adsorbents and membranes for H2 purification and CO2
+capture. ACS Appl. Mater. Interfaces 2018, 10, 33693−33706.
+
+(63) Aksu, G. O.; Daglar, H.; Altintas, C.; Keskin, S. Computational
+selection of high-performing covalent organic frameworks for
+adsorption and membrane-based CO2/H2 separation. J. Phys. Chem.
+C 2020, 124, 22577−22590.
+
+(64) Aksu, G. O.; Erucar, I.; Haslak, Z. P.; Keskin, S. Accelerating
+discovery of COFs for CO2 capture and H2 purification using
+structurally guided computational screening. Chem. Eng. J. 2022, 427,
+No. 131574.
+
+(65) Boyd, P. G.; Chidambaram, A.; García-Díez, E.; Ireland, C. P.;
+Daff, T. D.; Bounds, R.; Gładysiak, A.; Schouwink, P.; Moosavi, S. M.;
+Maroto-Valer, M. M.; Reimer, J. A.; Navarro, J. A. R.; Woo, T. K.;
+Garcia, S.; Stylianou, K. C.; Smit, B. Data-driven design of metal−
+organic frameworks for wet flue gas CO2 capture. Nature 2019, 576,
+253−256.
+(66) Li, S.; Chung, Y. G.; Snurr, R. Q. High-throughput screening of
+metal−organic frameworks for CO2 capture in the presence of water.
+Langmuir 2016, 32, 10368−10376.
+
+(67) Lin, L.-C.; Berger, A. H.; Martin, R. L.; Kim, J.; Swisher, J. A.;
+Jariwala, K.; Rycroft, C. H.; Bhown, A. S.; Deem, M. W.; Haranczyk,
+M.; Smit, B. In silico screening of carbon-capture materials. Nat.
+Mater. 2012, 11, 633−641.
+
+(68) Haldoupis, E.; Nair, S.; Sholl, D. S. Finding MOFs for highly
+selective CO2/N2 adsorption using materials screening based on
+efficient assignment of atomic point charges. J. Am. Chem. Soc. 2012,
+134, 4313−4323.
+(69) Watanabe, T.; Sholl, D. S. Accelerating applications of metal−
+organic frameworks for gas adsorption and separation by computational screening of materials. Langmuir 2012, 28, 14114−14128.
+
+(70) Daglar, H.; Keskin, S. Computational screening of metal−
+organic frameworks for membrane-based CO2/N2/H2O separations:
+best materials for flue gas separation. J. Phys. Chem. C 2018, 122,
+17347−17357.
+(71) Wu, D.; Yang, Q.; Zhong, C.; Liu, D.; Huang, H.; Zhang, W.;
+Maurin, G. Revealing the structure−property relationships of metal−
+organic frameworks for CO2 capture from flue gas. Langmuir 2012,
+28, 12094−12099.
+(72) Tong, M.; Yang, Q.; Xiao, Y.; Zhong, C. Revealing the
+structure−property relationship of covalent organic frameworks for
+CO2 capture from postcombustion gas: a multi-scale computational
+study. Phys. Chem. Chem. Phys. 2014, 16, 15189−15198.
+
+(73) Deeg, K. S.; Damasceno Borges, D.; Ongari, D.; Rampal, N.;
+Talirz, L.; Yakutovich, A. V.; Huck, J. M.; Smit, B. In silico discovery
+of covalent organic frameworks for carbon capture. ACS Appl. Mater.
+Interfaces 2020, 12, 21559−21568.
+
+(74) Altundal, O. F.; Altintas, C.; Keskin, S. Can COFs replace
+MOFs in flue gas separation? High-throughput computational
+screening of COFs for CO2/N2 separation. J. Mater. Chem. A 2020,
+8, 14609−14623.
+(75) Moghadam, P. Z.; Rogge, S. M. J.; Li, A.; Chow, C.-M.; Wieme,
+J.; Moharrami, N.; Aragones-Anglada, M.; Conduit, G.; Gomez-
+Gualdron, D. A.; Van Speybroeck, V.; Fairen-Jimenez, D. Structuremechanical stability relations of metal-organic frameworks via
+machine learning. Matter 2019, 1, 219−234.
+
+(76) Islamov, M.; Babaei, H.; Anderson, R.; Sezginel, K. B.; Long, J.
+R.; McGaughey, A. J. H.; Gomez-Gualdron, D. A.; Wilmer, C. E.
+High-throughput screening of hypothetical metal−organic frameworks for thermal conductivity. npj Comput. Mater. 2023, 9, No. 11.
+
+(77) Rosen, A. S.; Notestein, J. M.; Snurr, R. Q. Identifying
+promising metal−organic frameworks for heterogeneous catalysis via
+high-throughput periodic density functional theory. J. Comput. Chem.
+2019, 40, 1305−1318.
+(78) Rosen, A. S.; Fung, V.; Huck, P.; O'Donnell, C. T.; Horton, M.
+K.; Truhlar, D. G.; Persson, K. A.; Notestein, J. M.; Snurr, R. Q. High-
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4328
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+throughput predictions of metal−organic framework electronic
+properties: theoretical challenges, graph neural networks, and data
+exploration. npj Comput. Mater. 2022, 8, No. 112.
+
+(79) He, Y.; Cubuk, E. D.; Allendorf, M. D.; Reed, E. J. Metallic
+metal−organic frameworks predicted by the combination of machine
+learning methods and ab initio calculations. J. Phys. Chem. Lett. 2018,
+9, 4562−4569.
+(80) Lee, S.; Kim, B.; Cho, H.; Lee, H.; Lee, S. Y.; Cho, E. S.; Kim, J.
+Computational screening of trillions of metal−organic frameworks for
+high-performance methane storage. ACS Appl. Mater. Interfaces 2021,
+13, 23647−23654.
+(81) Jablonka, K. M.; Ongari, D.; Moosavi, S. M.; Smit, B. Big-data
+science in porous materials: materials genomics and machine learning.
+Chem. Rev. 2020, 120, 8066−8129.
+
+(82) Demir, H.; Daglar, H.; Gulbalkan, H. C.; Aksu, G. O.; Keskin,
+S. Recent advances in computational modeling of MOFs: From
+molecular simulations to machine learning. Coord. Chem. Rev. 2023,
+484, No. 215112.
+(83) Bobbitt, N. S.; Snurr, R. Q. Molecular modelling and machine
+learning for high-throughput screening of metal−organic frameworks
+for hydrogen storage. Mol. Simul. 2019, 45, 1069−1081.
+
+(84) Bucior, B. J.; Bobbitt, N. S.; Islamoglu, T.; Goswami, S.;
+Gopalan, A.; Yildirim, T.; Farha, O. K.; Bagheri, N.; Snurr, R. Q.
+Energy-based descriptors to rapidly predict hydrogen storage in
+metal−organic frameworks. Mol. Syst. Des. Eng. 2019, 4, 162−174.
+
+(85) Anderson, G.; Schweitzer, B.; Anderson, R.; Gómez-Gualdrón,
+D. A. Attainable volumetric targets for adsorption-based hydrogen
+storage in porous crystals: molecular simulation and machine learning.
+J. Phys. Chem. C 2019, 123, 120−130.
+
+(86) Thornton, A. W.; Simon, C. M.; Kim, J.; Kwon, O.; Deeg, K. S.;
+Konstas, K.; Pas, S. J.; Hill, M. R.; Winkler, D. A.; Haranczyk, M.;
+Smit, B. Materials genome in action: identifying the performance
+limits of physical hydrogen storage. Chem. Mater. 2017, 29, 2844−
+2854.
+(87) Fernandez, M.; Woo, T. K.; Wilmer, C. E.; Snurr, R. Q. Largescale quantitative structure−property relationship (QSPR) analysis of
+methane storage in metal−organic frameworks. J. Phys. Chem. C 2013,
+117, 7681−7689.
+(88) Pardakhti, M.; Moharreri, E.; Wanik, D.; Suib, S. L.; Srivastava,
+R. Machine learning using combined structural and chemical
+descriptors for prediction of methane adsorption performance of
+metal organic frameworks (MOFs). ACS Comb. Sci. 2017, 19, 640−
+645.
+(89) Fanourgakis, G. S.; Gkagkas, K.; Tylianakis, E.; Froudakis, G.
+Fast screening of large databases for top performing nanomaterials
+using a self-consistent, machine learning based approach. J. Phys.
+Chem. C 2020, 124, 19639−19648.
+
+(90) Pardakhti, M.; Nanda, P.; Srivastava, R. Impact of chemical
+features on methane adsorption by porous materials at varying
+pressures. J. Phys. Chem. C 2020, 124, 4534−4544.
+
+(91) Fernandez, M.; Boyd, P. G.; Daff, T. D.; Aghaji, M. Z.; Woo, T.
+K. Rapid and accurate machine learning recognition of high
+performing metal organic frameworks for CO2 capture. J. Phys.
+Chem. Lett. 2014, 5, 3056−3060.
+
+(92) Anderson, R.; Rodgers, J.; Argueta, E.; Biong, A.; Gómez-
+Gualdrón, D. A. Role of pore chemistry and topology in the CO2
+capture capabilities of MOFs: from molecular simulation to machine
+learning. Chem. Mater. 2018, 30, 6325−6337.
+
+(93) Fernandez, M.; Trefiak, N. R.; Woo, T. K. Atomic property
+weighted radial distribution functions descriptors of metal−organic
+frameworks for the prediction of gas uptake capacity. J. Phys. Chem. C
+2013, 117, 14095−14105.
+(94) Dureckova, H.; Krykunov, M.; Aghaji, M. Z.; Woo, T. K.
+Robust machine learning models for predicting high CO2 working
+capacity and CO2/H2 selectivity of gas adsorption in metal organic
+frameworks for precombustion carbon capture. J. Phys. Chem. C 2019,
+123, 4133−4139.
+(95) Chung, Y. G.; Gómez-Gualdrón, D. A.; Li, P.; Leperi, K. T.;
+Deria, P.; Zhang, H.; Vermeulen, N. A.; Stoddart, J. F.; You, F.; Hupp,
+
+J. T.; Farha, O. K.; Snurr, R. Q. In silico discovery of metal−organic
+frameworks for precombustion CO2 capture using a genetic algorithm.
+Sci. Adv. 2016, 2, No. e1600909.
+
+(96) Fernandez, M.; Barnard, A. S. Geometrical properties can
+predict CO2 and N2 adsorption performance of metal−organic
+frameworks (MOFs) at low pressure. ACS Comb. Sci. 2016, 18, 243−
+252.
+(97) Yao, Z.; Sánchez-Lengeling, B.; Bobbitt, N. S.; Bucior, B. J.;
+Kumar, S. G. H.; Collins, S. P.; Burns, T.; Woo, T. K.; Farha, O. K.;
+Snurr, R. Q.; Aspuru-Guzik, A. Inverse design of nanoporous
+crystalline reticular materials with deep generative models. Nat.
+Mach. Intell. 2021, 3, 76−86.
+
+(98) Aghaji, M. Z.; Fernandez, M.; Boyd, P. G.; Daff, T. D.; Woo, T.
+K. Quantitative structure-property relationship models for recognizing
+metal organic frameworks (MOFs) with high CO2 working capacity
+and CO2/CH4 selectivity for methane purification. Eur. J. Inorg. Chem.
+2016, 2016, 4505−4511.
+(99) Aksu, G. O.; Keskin, S. Advancing CH4/H2 separation with
+covalent organic frameworks by combining molecular simulations and
+machine learning. J. Mater. Chem. A 2023, 11, 14788−14799.
+
+(100) Lim, Y.; Park, J.; Lee, S.; Kim, J. Finely tuned inverse design of
+metal−organic frameworks with user-desired Xe/Kr selectivity. J.
+Mater. Chem. A 2021, 9, 21175−21183.
+
+(101) Simon, C. M.; Mercado, R.; Schnell, S. K.; Smit, B.;
+Haranczyk, M. What are the best materials to separate a xenon/
+krypton mixture? Chem. Mater. 2015, 27, 4459−4475.
+
+(102) Ren, E.; Coudert, F.-X. Enhancing gas separation selectivity
+prediction through geometrical and chemical Descriptors. Chem.
+Mater. 2023, 35, 6771−6781.
+
+(103) Altintas, C.; Altundal, O. F.; Keskin, S.; Yildirim, R. Machine
+learning meets with metal organic frameworks for gas storage and
+separation. J. Chem. Inf. Model. 2021, 61, 2131−2146.
+
+(104) Moosavi, S. M.; Chidambaram, A.; Talirz, L.; Haranczyk, M.;
+Stylianou, K. C.; Smit, B. Capturing chemical intuition in synthesis of
+metal-organic frameworks. Nat. Commun. 2019, 10, No. 539.
+
+(105) Bai, P.; Jeon, M. Y.; Ren, L.; Knight, C.; Deem, M. W.;
+Tsapatsis, M.; Siepmann, J. I. Discovery of optimal zeolites for
+challenging separations and chemical transformations using predictive
+materials modeling. Nat. Commun. 2015, 6, 5912.
+
+(106) Krishna, R.; van Baten, J. M. A comparison of the CO2 capture
+characteristics of zeolites and metal−organic frameworks. Sep. Purif.
+Technol. 2012, 87, 120−126.
+
+(107) Xu, D.; Zhang, J.; Li, G.; Xiao, P.; Webley, P.; Zhai, Y.-C.
+Effect of water vapor from power station flue gas on CO2 capture by
+vacuum swing adsorption with activated carbon. J. Fuel Chem. Technol.
+2011, 39, 169−174.
+(108) Cavenati, S.; Grande, C. A.; Rodrigues, A. E. Adsorption
+equilibrium of methane, carbon dioxide, and nitrogen on zeolite 13X
+at high pressures. J. Chem. Eng. Data 2004, 49, 1095−1101.
+
+(109) Saha, D.; Bao, Z.; Jia, F.; Deng, S. Adsorption of CO2, CH4,
+N2O, and N2 on MOF-5, MOF-177, and zeolite 5A. Environ. Sci.
+Technol. 2010, 44, 1820−1826.
+
+(110) Krishna, R.; van Baten, J. M. In silico screening of metal−
+organic frameworks in separation applications. Phys. Chem. Chem.
+Phys. 2011, 13, 10593−10616.
+
+(111) Zhao, Y.; Yao, K. X.; Teng, B.; Zhang, T.; Han, Y. A
+perfluorinated covalent triazine-based framework for highly selective
+and water−tolerant CO2 capture. Energy Environ. Sci. 2013, 6, 3684−
+3692.
+(112) Wang, G.; Leus, K.; Zhao, S.; Van Der Voort, P. Newly
+designed covalent triazine framework based on novel N-heteroaromatic building blocks for efficient CO2 and H2 capture and storage.
+ACS Appl. Mater. Interfaces 2018, 10, 1244−1249.
+
+(113) Jena, H. S.; Krishnaraj, C.; Wang, G.; Leus, K.; Schmidt, J.;
+Chaoui, N.; Van Der Voort, P. Acetylacetone covalent triazine
+framework: an efficient carbon capture and storage material and a
+highly stable heterogeneous catalyst. Chem. Mater. 2018, 30, 4102−
+4111.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4329
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(114) Wang, G.; Tahir, N.; Onyshchenko, I.; De Geyter, N.; Morent,
+R.; Leus, K.; Van Der Voort, P. Novel hexaazatrinaphthalene-based
+covalent triazine frameworks as high-performance platforms for
+efficient carbon capture and storage. Microporous Mesoporous Mater.
+2019, 290, No. 109650.
+(115) Babarao, R.; Jiang, J. Exceptionally high CO2 storage in
+covalent-organic frameworks: atomistic simulation study. Energy
+Environ. Sci. 2008, 1, 139−143.
+
+(116) Millward, A. R.; Yaghi, O. M. Metal-organic frameworks with
+exceptionally high capacity for storage of carbon dioxide at room
+temperature. J. Am. Chem. Soc. 2005, 127, 17998−17999.
+
+(117) Rawat, K. S.; Borgmans, S.; Braeckevelt, T.; Stevens, C. V.;
+Van Der Voort, P.; Van Speybroeck, V. How the layer alignment in
+two-dimensional nanoporous covalent organic frameworks impacts its
+electronic properties. ACS Appl. Nano Mater. 2022, 5, 14377−14387.
+
+(118) Borgmans, S.; Rogge, S. M. J.; Vanduyfhuys, L.; Van
+Speybroeck, V. OGRe: optimal grid refinement protocol for accurate
+free energy surfaces and its application in proton hopping in zeolites
+and 2D COF stacking. J. Chem. Theory Comput. 2023, 19, 9032−
+9048.
+(119) Janet, J. P.; Kulik, H. J. Resolving transition metal chemical
+space: feature selection for machine learning and structure−property
+relationships. J. Phys. Chem. A 2017, 121, 8939−8954.
+
+(120) Nandy, A.; Duan, C.; Janet, J. P.; Gugler, S.; Kulik, H. J.
+Strategies and software for machine learning accelerated discovery in
+transition metal chemistry. Ind. Eng. Chem. Res. 2018, 57, 13973−
+13986.
+(121) Janet, J. P.; Liu, F.; Nandy, A.; Duan, C.; Yang, T.; Lin, S.;
+Kulik, H. J. Designing in the face of uncertainty: exploiting electronic
+structure and machine learning models for discovery in inorganic
+chemistry. Inorg. Chem. 2019, 58, 10592−10606.
+
+(122) Nandy, A.; Zhu, J.; Janet, J. P.; Duan, C.; Getman, R. B.;
+Kulik, H. J. Machine learning accelerates the discovery of design rules
+and exceptions in stable metal−oxo intermediate formation. ACS
+Catal. 2019, 9, 8243−8255.
+
+(123) Vandenbrande, S.; Verstraelen, T.; Gutiérrez-Sevillano, J. J.;
+Waroquier, M.; Van Speybroeck, V. Methane adsorption in Zr-based
+MOFs: comparison and critical evaluation of force fields. J. Phys.
+Chem. C 2017, 121, 25309−25322.
+
+(124) Allinger, N. L.; Yuh, Y. H.; Lii, J. H. Molecular mechanics. The
+MM3 force field for hydrocarbons. 1. J. Am. Chem. Soc. 1989, 111,
+8551−8566.
+(125) Rappe, A. K.; Casewit, C. J.; Colwell, K. S.; Goddard, W. A.;
+Skiff, W. M. UFF, a full periodic table force field for molecular
+mechanics and molecular dynamics simulations. J. Am. Chem. Soc.
+1992, 114, 10024−10035.
+(126) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a
+generic force field for molecular simulations. J. Phys. Chem. 1990, 94,
+8897−8909.
+(127) Potoff, J. J.; Siepmann, J. I. Vapor−liquid equilibria of
+mixtures containing alkanes, carbon dioxide, and nitrogen. AIChE J.
+2001, 47, 1676−1682.
+(128) Harris, J. G.; Yung, K. H. Carbon dioxide's liquid-vapor
+coexistence curve and critical properties as predicted by a simple
+molecular model. J. Phys. Chem. 1995, 99, 12021−12024.
+
+(129) Furukawa, H.; Yaghi, O. M. Storage of hydrogen, methane,
+and carbon dioxide in highly porous covalent organic frameworks for
+clean energy applications. J. Am. Chem. Soc. 2009, 131, 8875−8883.
+
+(130) Widom, B. Some topics in the theory of fluids. J. Chem. Phys.
+1963, 39, 2808−2812.
+(131) Vandenbrande, S.; Waroquier, M.; Van Speybroeck, V.;
+Verstraelen, T. Ab initio evaluation of Henry coefficients using
+importance sampling. J. Chem. Theory Comput. 2018, 14, 6359−6369.
+
+(132) Dubbeldam, D.; Calero, S.; Ellis, D. E.; Snurr, R. Q. RASPA:
+molecular simulation software for adsorption and diffusion in flexible
+nanoporous materials. Mol. Simul. 2016, 42, 81−101.
+
+(133) Verstraelen, T.; Vandenbrande, S.; Heidar-Zadeh, F.;
+Vanduyfhuys, L.; Van Speybroeck, V.; Waroquier, M.; Ayers, P. W.
+
+Minimal basis iterative stockholder: atoms in molecules for force-field
+development. J. Chem. Theory Comput. 2016, 12, 3894−3912.
+
+(134) Pedregosa, F.; Varoquaux, G.; Gramfort, A.; Michel, V.;
+Thirion, B.; Grisel, O.; Blondel, M.; Prettenhofer, P.; Weiss, R.;
+Dubourg, V.; Vanderplas, J.; Passos, A.; Cournapeau, D.; Brucher, M.;
+Perrot, M.; Duchesnay, E. Scikit-learn: machine learning in Python. J.
+Mach. Learn. Res. 2011, 12, 2825−2830.
+
+(135) Willems, T. F.; Rycroft, C. H.; Kazi, M.; Meza, J. C.;
+Haranczyk, M. Algorithms and tools for high-throughput geometrybased analysis of crystalline porous materials. Microporous Mesoporous
+Mater. 2012, 149, 134−141.
+
+(136) Ismail, A. F.; Khulbe, K. C.; Matsuura, T. Gas separation
+membranes: polymeric and inorganic; Springer International Publishing:
+Cham, 2015; pp. 11−35.
+
+(137) Yıldız, Z.; Uzun, H. Prediction of gas storage capacities in
+metal organic frameworks using artificial neural network. Microporous
+Mesoporous Mater. 2015, 208, 50−54.
+
+(138) Lundberg, S.; Lee, S.-I. A Unified Approach to Interpreting
+Model Predictions. arXiv 2017.
+
+(139) Plonka, A. M.; Banerjee, D.; Woerner, W. R.; Zhang, Z.;
+Nijem, N.; Chabal, Y. J.; Li, J.; Parise, J. B. Mechanism of carbon
+dioxide adsorption in a highly selective coordination network
+supported by direct structural evidence. Angew. Chem., Int. Ed.
+2013, 52, 1692−1695.
+(140) Humphrey, W.; Dalke, A.; Schulten, K. VMD Visual molecular
+dynamics. J. Mol. Graph. 1996, 14, 33−38.
+
+(141) Wang, G.; Leus, K.; Jena, H. S.; Krishnaraj, C.; Zhao, S.;
+Depauw, H.; Tahir, N.; Liu, Y.-Y.; Van Der Voort, P. A fluorinecontaining hydrophobic covalent triazine framework with excellent
+selective CO2 capture performance. J. Mater. Chem. A 2018, 6, 6370−
+6375.
+(142) Wang, G.; Onyshchenko, Y.; De Geyter, N.; Morent, R.; Leus,
+K.; Van Der Voort, P. Straightforward preparation of fluorinated
+covalent triazine frameworks with significantly enhanced carbon
+dioxide and hydrogen adsorption capacities. Dalton Trans. 2019, 48,
+17612−17619.
+(143) Veldhuizen, H.; Vasileiadis, A.; Wagemaker, M.; Mahon, T.;
+Mainali, D. P.; Zong, L.; van der Zwaag, S.; Nagai, A. Synthesis,
+characterization, and CO2 uptake of mellitic triimide-based covalent
+organic frameworks. J. Polym. Sci. Part A. Polym. Chem. 2019, 57,
+2373−2377.
+(144) Fang, Q.; Wang, J.; Gu, S.; Kaspar, R. B.; Zhuang, Z.; Zheng,
+J.; Guo, H.; Qiu, S.; Yan, Y. 3D porous crystalline polyimide covalent
+organic frameworks for drug delivery. J. Am. Chem. Soc. 2015, 137,
+8352−8355.
+(145) Lee, J.; Lim, H.; Park, J.; Kim, M.-S.; Jung, J.-W.; Kim, J.; Kim,
+I.-D. Fluorine-rich covalent organic framework to boost electrochemical kinetics and storages of K+ ions for potassium-ion battery.
+Adv. Energy Mater. 2023, 13, No. 2300442.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.3c03230
+
+Chem. Mater. 2024, 36, 4315−4330
+4330
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​36/​9/​4315/​1535011/​cm3c03230.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

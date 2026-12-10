@@ -1,0 +1,1600 @@
+Data-Driven Evaluation for Multicriteria Selection of Covalent
+Organic Frameworks for Membrane-Based Hydrogen Separation
+
+Kris Helten, Nicholaus Prasetya,* and Bradley Paul Ladewig*
+
+Cite This: ACS Omega 2026, 11, 18814−18824
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Hydrogen is considered the fuel of the future for the decarbonizing industry and the transport sector. A membrane
+containing porous materials can be used to extract hydrogen from various gas mixtures. The diversity of porous materials makes it
+difficult to select a specific material for hydrogen separation. Covalent organic frameworks (COFs) are becoming increasingly
+popular for gas separation processes, especially for high-temperature applications. The properties of a COF depend on the
+configuration of various building blocks. A data-driven evaluation was performed to select the most promising COF features and
+topologies from the CoRE COF database of 1242 reported COFs based on quantification using a scoring approach. The results of
+the property-based evaluation model show that 3D COFs have a higher potential on average than 2D COFs. Four different
+normalized evaluations describe the design with the highest potential. The interdisciplinary quantification approach of the preferred
+properties enables the selection of a specific topology from 2D or 3D covalent organic frameworks and serves as an indication of
+further advantageous features for a selective hydrogen separation material.
+
+1. INTRODUCTION
+
+The consequences of climate change highlight the urgent need
+to accelerate the transition from a fossil-fuel-based economy to
+a sustainable one. In this context, using hydrogen as a
+sustainable energy carrier becomes crucial. There are several
+ways to produce hydrogen. One common method is the steam
+reforming of methane.1 Even though this method still mainly
+relies on natural gas as a nonrenewable source, it can be
+combined with carbon capture utilization and storage (CCUS)
+to reduce its climate impact. Another option is producing
+hydrogen from biomass pyrolysis, a process that could also be
+coupled with the production of other functional materials.2
+
+Regardless of the chosen production method, hydrogen must
+usually be purified or separated from other gases after the
+reaction occurs before it can be further used as an energy
+carrier. In this case, the role of an effective and efficient
+hydrogen separation process becomes crucial.
+
+This essentiality of a hydrogen separation process can also
+be seen in the transport of hydrogen.3 For instance, using
+natural gas pipelines is considered one of the most promising
+alternatives for hydrogen distribution. However, hydrogen
+must be separated from natural gas before the end user can use
+purified hydrogen.4 Another example can also be seen when
+
+hydrogen is transported in the form of ammonia or methanol.
+Such an approach is particularly attractive and promising from
+the points of view of safety and sustainability. In addition, this
+approach might also be very suitable for transporting hydrogen
+between hydrogen valleys.5,6 As in the previous case, however,
+this approach also requires the cracking of hydrogen at the end
+point, thus requiring the separation process of hydrogen from
+other gases.7
+
+Conventionally, the hydrogen separation process can be
+carried out by cryogenic distillation and pressure swing
+adsorption. Despite their proven efficacy, the main drawback
+of these conventional technologies is their high energy
+consumption. Therefore, an alternative separation technology
+is needed to accelerate the utilization of hydrogen as a
+sustainable energy carrier. In this respect, membrane
+technology could be a promising alternative to replace
+
+Received:
+September 30, 2025
+Revised:
+February 6, 2026
+Accepted:
+February 11, 2026
+Published: March 19, 2026
+
+Article
+http://pubs.acs.org/journal/acsodf
+
+© 2026 The Authors. Published by
+
+American Chemical Society
+
+18814
+https://doi.org/10.1021/acsomega.5c10086
+
+ACS Omega 2026, 11, 18814−18824
+
+This article is licensed under CC-BY-NC-ND 4.0
+
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​12/​18814/​63270700/​ao5c10086.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+conventional separation technologies because of various
+advantages such as high separation performance, low carbon
+footprint, and low energy consumption.8
+
+Membrane-based hydrogen separation has been significantly
+advanced in the past decade, particularly with the advent of
+various advanced materials. Among other advanced materials
+that have been investigated for these purposes, such as carbonbased materials, zeolite, and metal organic frameworks
+(MOFs),9−11 a relatively new class of porous materials called
+covalent organic frameworks (COFs) may be one of the most
+promising advanced materials because of their excellent
+framework stability built by covalent bonding that can be
+utilized for multiple gas separation processes.12,13 There are
+two main ways to use COFs as membrane-based materials for
+hydrogen separation. The first approach is to use them as fillers
+to form mixed matrix membranes (MMM). A mixed matrix
+membrane (MMM) is a membrane composed of at least two
+different materials: polymers and fillers. The former acts as a
+continuous phase, while the latter acts as a discrete phase. The
+incorporation of fillers into the polymer matrix is then
+expected to increase the separation performance of polymer
+membranes and thus exceed the upper limit.14−16 The second
+possibility is to use COFs as the separation layer by fabricating
+them as pure COF membranes. In this case, they are usually
+grown on a porous support such as a polycrystalline COF
+membrane.
+
+However, with a relatively large number of COFs that have
+been reported in the past decade,17 rationally selecting COFs
+that can be effectively used for membrane-based hydrogen
+separation could be challenging, particularly when using a trial
+and error approach. Therefore, this study aims to provide a
+data-driven approach as a preliminary evaluation tool to
+rationally select COFs that can be used to develop COF-based
+membranes with high hydrogen separation performance.
+
+In this study, the data-driven evaluation process will be
+carried out by using a simple scoring method rather than
+employing machine learning as the most recently used
+approach. Even though the efficacy of machine learning has
+been used in various studies in other fields of advanced
+materials, such as to select MOFs, ligands for drug design, or
+photocatalysts for a specific application,18−20 its utilization
+requires a large number of datasets and involves a complex,
+multicriteria evaluation process to establish a reliable
+prediction.21 In addition, the implementation of machine
+learning could also come with the price of explainability for the
+sake of high accuracy. This could hinder the further usability of
+the prediction, for example, to generate new hypotheses or to
+understand various hidden causal relationships.22
+
+In contrast, a scoring method with a simple ranking process
+does not need as many datasets (>10,000 data points) as
+required in the case of machine learning since it can identify
+
+trends in small datasets for training as long as the weighting
+and number of parameters are kept at a low level of complexity.
+In addition, another advantage of this method also lies in its
+transparency since the contribution of each criterion is
+explicitly visible and thus also enhances its accessibility.21
+
+The efficacy of a simple scoring model can then be seen, for
+example, in MolScore, where normalized scoring with values
+between 0 and 1 enables the comparison of multiple
+parameters in material science.23 However, in our case, we
+apply this approach to select promising COFs for hydrogen
+separation instead of drugs.
+
+This study will implement the simplicity of the scoring
+method in selecting COFs for use in membrane-based
+hydrogen separation by using three main properties as the
+main evaluation criteria: the gravimetric surface area, the pore
+size, and the density of each COF. Our focus is on materials
+that have been reported in experiments due to physical
+realization as the following step toward a hydrogen separation
+membrane. The three properties are chosen because they can
+represent different influences on the gas separation performance, such as adsorption and interaction ability, geometric
+separation ability, and increasing free volume.24,25 The unitless
+scores of these parameters quantify the COFs based on
+grouped properties such as topology to evaluate the hypothetical hydrogen separation performance, which can be used
+as a guideline to evaluate their suitability as membrane
+materials for hydrogen separation. Scoring is commonly used
+for management decisions to evaluate unrelated characteristics
+as a supporting tool to find the most promising option. This
+study shows that this interdisciplinary, but simple, method can
+also be established in engineering or materials science.
+
+2. MATERIALS AND METHODS
+The data used in this study were obtained from the CoRE COF
+database. The dataset includes all experimentally reported COFs with
+their name, topology, type, reference, simulated or measured surface
+area, pore limiting diameter (PLD), largest cavity diameter (LCD),
+density, void fraction, and functional volume of each material.26
+
+As illustrated in Figure 1, this study uses three different parameters
+of the COF as the input variables, namely, the gravimetric surface
+area, the density, and the pore size. The gravimetric surface area can
+be correlated with the gas adsorption performance of the COF since,
+in general, higher surface area leads to higher gas adsorption capacity
+and interaction between gas molecules and the framework. Meanwhile, the density parameter can be associated with the porosity that
+gives an indication of the unoccupied space inside the material.27 This
+could then be related to the permeability improvement of polymeric
+membranes when such COFs are used as membrane materials, either
+as fillers or as separation layers. Finally, the pore size parameter is
+related to the ability of the COF to perform molecular sieving for
+hydrogen separation, which could improve the hydrogen selectivity of
+the resulting membranes. In addition, it should be noted that the
+input variables used in this study do not consider the functional
+
+Figure 1. Schematic approach of combining three different properties of covalent organic frameworks into scores to rationally select suitable
+structures for hydrogen separation.
+
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+
+https://doi.org/10.1021/acsomega.5c10086
+
+ACS Omega 2026, 11, 18814−18824
+18815
+
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​12/​18814/​63270700/​ao5c10086.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+groups that can be incorporated within the COF since the main idea
+behind this approach is to first identify the basic physical framework.
+The three selected main characteristics (surface area, density, and
+pore size) are already sufficient to provide a preliminary evaluation of
+the COF for hydrogen separation performance (Figure 1).
+
+First, we analyze the output score based on the combination of the
+gravimetric surface area and the density of the COF. The gravimetric
+surface area represents the interaction of the material with the gas
+molecules as well as the adsorbtion performance. The density
+represents the porosity that gives an indication of unoccupied space or
+free volume inside the material.27 The result of this combination
+represents a material with a high free volume and high interaction
+between gas molecules and the framework. This value is normalized
+using the min−max normalization against the ideal condition, where
+the maximum reported value of surface area is combined with the
+lowest reported value of density.28 The output score for this
+combination analysis is given as the density score (DS), which is
+the result of the multiplication of the normalized SBet, representing the
+gravimetric surface area, with the normalized inverse of the density,
+representing the unoccupied space.
+
+A multiplication with 10 results in values between 0 and 10, where
+0 represents a nonporous material and 10 an ideal material for both
+features. The higher the value, the closer the combination comes to
+the ideal. Equation 1 shows the calculation of DS, where x (surface
+area) and the complement of y (density) are normalized to the
+maximum of the series:
+
+µ
+µ
+=
+
+{
+}
+
+×
+
+{
+}
+
+×
+
+x
+
+x
+n
+
+y
+
+y
+n
+
+density score (DS)
+
+(surface area)
+
+max
+,
+,
+
+1
+(density)
+
+max
+,
+,
+
+10
+
+k
+
+m
+
+g
+
+1
+m
+
+g
+
+k
+
+g
+
+cm
+
+1
+g
+
+cm
+
+2
+
+2
+
+3
+
+3
+
+Ä
+
+Ç
+
+ÅÅÅÅÅÅÅ
+
+É
+
+Ö
+
+ÑÑÑÑÑÑÑ
+Ä
+
+Ç
+
+ÅÅÅÅÅÅÅ
+
+É
+
+Ö
+
+ÑÑÑÑÑÑÑ
+
+i
+
+k
+
+jjjjjjjjjj
+
+Ä
+
+Ç
+ÅÅÅÅÅÅ
+
+É
+
+Ö
+ÑÑÑÑÑÑ
+Ä
+
+Ç
+ÅÅÅÅÅÅ
+
+É
+
+Ö
+ÑÑÑÑÑÑ
+
+y
+
+{
+
+zzzzzzzzzz
+
+(1)
+
+The second analysis is carried out by combining the surface area
+parameter and pore size. Assuming that a large diameter can form
+channels where the gas molecules can penetrate through in a straight
+way, smaller channels and micropores are advantageous.29 The
+combination of both parameters represents a material with a highly
+accessible surface area in the form of small pores. The equation to
+calculate the TS is then given in eq 2, where x (surface area) and the
+complement of z (pore size) are normalized to the maximum of the
+series:
+
+µ
+µ
+=
+
+[
+]
+
+{
+}
+
+×
+[
+]
+{
+}[
+]
+×
+x
+
+x
+n
+
+z
+
+z
+n
+
+topology score (TS)
+
+(surface area)
+
+max
+,
+,
+
+1
+(pore size) nm
+max
+,
+,
+nm
+10
+k
+
+m
+
+g
+
+1
+m
+
+g
+
+k
+
+1
+
+2
+
+2
+Ä
+
+Ç
+
+ÅÅÅÅÅÅÅ
+
+É
+
+Ö
+
+ÑÑÑÑÑÑÑ
+
+i
+
+k
+
+jjjjj
+
+y
+
+{
+
+zzzzz
+
+(2)
+
+The third combination analyzes the combination of density and
+pore size. This score describes the distribution of a small pore size
+with respect to the porosity of the material. Previous research on
+MOFs has shown that pore sizes of 0.5−0.6 nm are promising for
+membrane-based gas separation, especially for hydrogen.30 Based on
+the database, the pore size of the COFs varies in the range from 0.6 to
+more than 3 nm. Therefore, our analysis must be focused on the
+smallest possible pore size. Since the scoring approach considers the
+complementarity of pore size (1−x), the basic requirement is to
+design pores that are as small as possible. For this reason, the LCD is
+included in the calculation instead of the PLD, so that channels with
+deviating larger diameters, where larger gas molecules can diffuse
+through can be avoided. A high score is representative of a light
+atomic structure that forms small pores. For efficient use in a
+membrane, the aim is to divide the free volume into the smallest
+possible pores. Equation 3 shows the formula to calculate the DPS
+
+score, where the complement of y (density) and z (pore size) are
+normalized to the maximum of the series:
+
+µ
+µ
+=
+
+[
+]
+
+{
+}
+
+×
+[
+]
+{
+}[
+]
+
+×
+
+y
+
+y
+n
+
+z
+
+z
+n
+
+density pore score (DPS)
+
+1
+(density)
+
+max
+,
+,
+
+1
+(pore size) nm
+max
+,
+,
+nm
+
+10
+
+k
+
+g
+
+cm
+
+1
+g
+
+cm
+
+k
+
+1
+
+3
+
+3
+
+i
+
+k
+
+jjjjjjjjjj
+
+Ä
+
+Ç
+ÅÅÅÅÅÅ
+
+É
+
+Ö
+ÑÑÑÑÑÑ
+
+y
+
+{
+
+zzzzzzzzzz
+
+i
+
+k
+
+jjjjj
+
+y
+
+{
+
+zzzzz
+
+(3)
+The final formula, as given in eq 4, encompasses all three
+characteristics. In addition, the normalized characteristics are
+weighed, thereby considering the influence of each property on the
+hydrogen separation performance. The influence of the surface area
+represents the interaction between gas molecules and the framework.
+Therefore, the gravimetric surface area influences the SC by 50%. The
+pore size accounts for 30%, as it also represents the Knudsen effect31
+
+and takes into account the small kinetic diameter of hydrogen. The
+material density accounts for the remaining 20% and represents the
+unoccupied volume, which enables a high permeation rate and a free
+volume for diffusion. Previous simulations have shown that high
+surface area and porosity are important for achieving high gas
+permeability in a hydrogen separation membrane containing COFs.13
+
+For this reason, we placed more emphasis on surface area and reduced
+the importance of density to balance the influence of the chosen
+parameters.
+
+=
+×
+
+[
+]
+
+{
+···
+}
+
++
+×
+[
+]
+{
+···
+}[
+]
+
++
+×
+
+[
+]
+
+{
+···
+}
+
+×
+
+x
+
+x
+n
+
+z
+
+z
+n
+
+y
+
+y
+n
+
+score combi (SC)
+(0.5
+
+(surface area)
+
+max
+,
+,
+
+0.3
+1
+(pore size) nm
+max
+,
+,
+nm
+
+0.2
+1
+(density)
+
+max
+,
+,
+
+)
+10
+
+k
+
+m
+
+g
+
+1
+m
+
+g
+
+k
+
+1
+
+k
+
+g
+
+cm
+
+1
+g
+
+cm
+
+2
+
+2
+
+3
+
+3
+
+Ä
+
+Ç
+
+ÅÅÅÅÅÅÅ
+
+É
+
+Ö
+
+ÑÑÑÑÑÑÑ
+i
+
+k
+
+jjjjj
+
+y
+
+{
+
+zzzzz
+
+i
+
+k
+
+jjjjjjjjjj
+
+Ä
+
+Ç
+ÅÅÅÅÅÅ
+
+É
+
+Ö
+ÑÑÑÑÑÑ
+
+y
+
+{
+
+zzzzzzzzzz
+
+(4)
+All scores are equivalent to rankings where 0 is the lowest and 10 is
+the highest score. The quantification allows one to rank the COFs
+based on different combinations of features. Furthermore, comparison
+between different structural features such as stacking 2D COFs or
+interpenetrated 3D frameworks can be quantified. Some of the
+reported 2D COFs contain information about the orientation of layers
+based on AA or AB stacking. This information was manually taken
+from the name of the COFs, and a new column was added to the
+database.
+
+3. RESULTS AND DISCUSSIONS
+
+3.1. Comparison of Density, Topology, and Density-Pore
+Score
+First, based on the maximum values of materials in the COF
+database, the maximum boundary values for the surface area,
+the density, and the pore size are defined as 10.000 m2/g, 2 g/
+cm3, and 10 nm, respectively. In this study, COFs with higher
+surface area, low density, and small pore size are preferable.
+COFs with high surface area might be beneficial to increase the
+gas interaction to the framework, resulting in higher
+selectivity.32 Meanwhile, a COF with a low density property
+is preferable since it is directly related to the material porosity
+and represents both the void fraction and the functional
+volume.33 As in the case of the gravimetric surface area, a COF
+with lower density is preferable since it correlates with its high
+porosity and thus could contribute to increasing the membrane
+permeability. Meanwhile, with respect to the pore size, a small
+pore of around 0.289 nm is preferable due to the kinetic size of
+
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+
+https://doi.org/10.1021/acsomega.5c10086
+
+ACS Omega 2026, 11, 18814−18824
+18816
+
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​12/​18814/​63270700/​ao5c10086.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+hydrogen.34 In this case, choosing a COF with a small pore size
+might contribute to enhancing the hydrogen gas selectivity of
+the resulting membranes.
+
+We analyze the correlation among the DS, TS, and DPS,
+representing the favorable properties based on the distribution
+in Figure 2. In the three figures, we split the result based on the
+COF main morphology, namely, 2D and 3D, which are colored
+in blue or yellow, respectively, to gain a deeper understanding
+of the impact of different COF morphologies on each score.
+Figure 2A shows the correlation between DS and TS.
+
+The relation between the two scores, DS and TS, tends to
+show a linear correlation with an increasing variance as either
+the DS or TS gets higher. However, the nonstraight linearity,
+for example, at a DS of 6, shows that the scores do not directly
+correlate to each other influenced by the pore size affecting the
+TS. Only 27 COFs reach scores above 6 in both scores. After
+splitting the dataset based on the dimension into 2D and 3D
+materials, the first trend indicates that 3D COFs in general
+show higher potential based on the 20 materials in the targeted
+area representing 13% of the 3D data points, even though there
+exist seven 2D-frameworks with equally high scores that are in
+the same area of Figure 2A. The seven data points representing
+only 0.6% of the 2D data are closer to each other and trend to
+show a linear correlation. The R2 value of 0.88 indicates a
+strong linear relation between the TS and DS. The deviation of
+the 20 3D COFs expresses more flexibility when it comes to
+designing a favorable structure. In general, the 3D COFs show
+potential to reach higher scores, but the researcher must
+differentiate in the selection due to the higher variance.
+
+We then analyze the correlation in Figure 2B,C, between the
+DS and DPS as well as the TS and DPS, respectively. In
+comparison to the relation of the two other scores, the DPS
+shows a nonlinear trend. The DPS values increase exponentially at DS and TS scores between 0 and 1.5. COFs with a DS
+or TS score between one and two show a high DPS but a low
+DS and TS. The highest value with a high point occures at DS
+and TS around 1.5 followed by decreasing DS and TS with
+increasing DPS. Due to the opposite ratio, the course of the
+curve shows that the database does not include materials with
+high DPS as well as high DS or TS. Therefore, it looks like
+COFs with high values for all three scores cannot be
+manufactured. In Figure 2B,C, the target area can be defined
+by a line between the maximum scores of 10, which depicts the
+border of possible and physically impossible materials. The
+area with no reported materials in both figures points out that
+the individual desired targets are contradictory. In conclusion,
+a high DS or TS results in a low DPS, if the density or topology
+score is above 1.5. Therefore, we have split the dataset to
+analyze the relation for high-scoring porous materials; if the
+COFs with DS and TS rank higher than 1.5, they follow a
+linear relation. The high R2 values of 0.87 (B) and 0.89 (C),
+respectively, confirm the linear relation. Because of the relation
+between DPS and the two other scores, an ideal material that
+meets all desired requirements has not been reported yet and
+may not exist. Yang's automated machine learning approach
+based on simulated COFs has proven that multiple COF
+characteristics correlate differently (positive, negative, or
+neutral) to each other.35 For the selection of one specific
+material respecting a combination of the three favorable
+
+Figure 2. Comparison of density and topology score (A), density and dense pore score (B), and topology and dense pore score (C).
+
+Figure 3. Box plot of the COF database indicating the distribution of each score depending on the type of dimension (A: 2D COFs, B: 3D COFs).
+
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+
+https://doi.org/10.1021/acsomega.5c10086
+
+ACS Omega 2026, 11, 18814−18824
+18817
+
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​12/​18814/​63270700/​ao5c10086.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+properties, the score combi (SC) is introduced. Both COF
+types are evaluated individually in terms of dimension based on
+the SC.
+
+The box plot shown in Figure 3 indicates that the average
+and median of the reported porous materials have mostly the
+same score, indicating only a little skewness. Furthermore, the
+small boxes with a difference of less than 1 scoring step of 2D
+COFs represent a narrow distribution around the mean value.
+The boxes of different scores for 3D COFs are much taller
+than the ones for 2D, showing a broad distribution because of
+high dispersion. The high dispersion indicates that the scores
+vary a lot depending on physical properties. To get a deeper
+understanding of the dispersion, we analyze the materials based
+on the different topologies.
+3.2. 2D Covalent Organic Framework
+After analyzing the general trend of TS, DS, and DPS, we
+further analyze the results based on the COF morphology,
+which will be initialized by discussing the 2D COF in this
+section. The analysis is carried out based on the variety of
+different topologies of the 2D COF, which describes the
+possible configurations of a different geometric building unit.36
+
+The analysis for the 2D COF is then presented in Table 2,
+whose color intensity is given in Table 1. As can be seen,
+
+theintensity of the red color in Table 2 indicates that TS and
+DS are below average. The DPS is an exception, with an
+intense blue indicating a value above average. The more
+intense the color, the further the score deviates from the
+average.
+
+First, as presented in Table 2, around 88% of all reported 2D
+COFs are in hcb topology, which represents the formation of
+hexagonal pore channels formed by a triangular and straight
+building unit (BU). Even though it constitutes the majority of
+2D COF, it seems that the COF with this topology is not the
+best option to be used for hydrogen separation. This can be
+reflected through its SC, which could be considered as average
+in comparison to other 2D COF topologies. The intensity of
+the green color in Tables 2 and 3 represents a high value in the
+score combi column. For example, the 2D COF with sql
+topology with a square geometry exhibits higher average scores
+compared to those of the 2D COF with hcb topology. The sql
+2D COF is synthesized by combining a planar cross monomer
+containing four functional groups with a linear unit containing
+two functional groups. Among the various examples of the 2D
+COF with an hcb topology, both TAPP-BDP and CCOF-2
+exhibit the highest potential. The former, which is reported to
+be used for photocatalysis,37 reaches the SC score of more than
+7. Meanwhile, the latter reaches an SC score above 8, which is
+the highest individual score out of the 2D COFs. Another case
+can also be seen in the 2D COF with fxt topology, where a
+double wall forms the main pores. For the formation of the
+pores, a double number of atoms stabilize the mesopores. The
+mesopores enable a high void fraction. However, pores with >2
+nm in combination with a low density are not suitable for the
+targeted application.
+
+Table 1. Color Legend for Tables 2 and 3
+
+Table 2. Average TS, DS, DPS, and SC of 2D COFs Based on Their Topologies
+
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+
+https://doi.org/10.1021/acsomega.5c10086
+
+ACS Omega 2026, 11, 18814−18824
+18818
+
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​12/​18814/​63270700/​ao5c10086.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+In addition to the evaluation of the 2D COF topology, we
+analyzed the results based on the different stacking
+configurations existing in the 2D COF. In general, the stacking
+in the 2D COF can be classified either as AA or AB stacking.
+AA stacking means that the layers of the 2D COF sheets are
+directly aligned on top of each other with atoms or molecules
+in each layer positioned exactly above those in the layer below.
+AB stacking refers to layers arranged that the atoms or
+molecules of the second layer fit into the gaps of the first layer,
+resulting in an offset stacking.38 Depending on the symmetry
+of the building units, the effect of stacking can influence the
+
+properties of the material differently.39 The result of the
+analysis based on 2D COF stacking is depicted in Figure 4. As
+can be expected, shifted AB-stacked materials reach slightly
+higher density, topology scores, and a higher score
+combination compared to the AA alternative. The slight shift
+of one layer enables the surface area to increase. The stability
+of the structure increases too.40 In contrast, a high dense pore
+score prefers AA-stacked COFs. The space between the layers
+decreases in AB stacking. This formation reaches higher
+packed density, resulting in a worse DPS while the maximum
+pore size stays the same. The data are supplemented by
+
+Table 3. Average TS, DS, DPS, and SC of 3D COFs Based on Their Topologies
+
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+
+https://doi.org/10.1021/acsomega.5c10086
+
+ACS Omega 2026, 11, 18814−18824
+18819
+
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​12/​18814/​63270700/​ao5c10086.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+another column in which the form of stacking is manually
+entered. Only COFs with reported entries of AA and AB of the
+same material are considered.
+3.3. 3D Covalent Organic Framework
+After analyzing the 2D COF, we continued the analysis on the
+3D COF with the same approach. As in the case of the 2D
+COF, the scores in the 3D COF are also grouped based on the
+COF topologies and building units, and the representatives
+and full results are presented in Table 3, respectively. As
+previously mentioned, COFs with a 3D morphology generally
+achieve higher scores than their 2D counterparts due to the
+formation of interconnections within the 3D frameworks that
+enable the use of the third dimension as void fraction. This
+improves the scores compared to 2D COFs, as reflected in
+higher DS and TS values. The increasing number of ways in
+which different building units can be connected does not show
+a specific trend and varies depending on the topology of the
+3D COF. However, compared with the positive impact, a high
+DPS results in a low combined score, as seen in 2D stacked
+COFs. Therefore, DPS negatively influences the combined
+score (SC).
+
+The most common three-dimensional organic configuration
+is the diamond. As can be seen in Table 3, 55% of the 3D COF
+data are reported in dia topology, characterized by tetrahedral
+linkage connected in a diamond-like arrangement. Table 3 also
+shows that the dia-group averages in the lower half of the
+topologies and the variance of DS, TS, and DPS of dia group is
+more balance around values of 3−4 than in topologies with
+higher SC. Other topologies with a high TS like cut, fjh, and pts
+have in common that they contain a planar cross building unit.
+For the design of the desired properties, this building unit,
+which also contains four functional groups, shows more
+potential. However, from Table 3, it can also be seen that from
+each of the top three topologies (cut, lvt, hea), only one or two
+COFs are reported resulting in weak evidence for a general
+trend. The group with the highest SC and more than three
+reported materials is the fjh topology. In the past decade,
+multiple COFs based on the same morphology of the
+combination of two similar building units have successfully
+been reported, like COF-790. These groups of COFs are
+formed by linking trigonal-planar and square-planar building
+units. The dihedral angles below 90° result in a crystalline
+structure with significant porosity and surface area.41
+
+In addition to the COF topology, we also discuss the result
+in the 3D COF based on the interpenetrated structure of the
+framework whose result is presented in the Figure 5.
+Interpenetration in the COF framework refers to a structure
+
+where multiple independent networks are interwoven within a
+single material. In the context of COFs, this means that two or
+more distinct frameworks are intertwined, creating a more
+complex and stable structure.42 The numbers in Figure 5 show
+the level of interpenetration, 1 stands for nonfold interpenetrated. This interpenetration can enhance the mechanical
+strength, stability, and functional properties of the material.43
+
+In general, two- or three-interpenetrated 3D COFs show
+higher scores to non- or higher-fold-interpenetrated options of
+the same type of material. Figure 5 shows that 3-fold
+interpenetrated materials are the most promising COFs on
+average. The material with the highest individual SC above 8.5
+belongs to the dia topology, a 2-fold interpenetrated 3D-Sp
+COF containing a hindered rotation tetrahedral monomer.44
+
+Lastly, we also analyze the result of the 3D COF based on
+the number of the functional groups of the building blocks, and
+the result is presented in Figure 6 to evaluate the influence of
+cross-linking on the SC. Compared to planar 2D COFs, the
+third dimension offers more options for combination. The
+increasing number of functional groups of the building units
+allows more options of connections to form differently shaped
+frameworks. In Figure 6, the color represents the sum of the
+functional groups and forms the number of monomer
+combination. For example, in the case of well-researched dia
+topology, represented by [4 + 2], a monomer with four
+functional groups reacts with the partner monomer containing
+two functional groups. Since multiple configuration options are
+possible in 3D space, the sum of the functional groups
+contained of both monomer building units forming the
+framework increases up to 12 in the case of [8 + 4]combination. The trend shows that as the number of
+functional groups increases, the SC tends also to increase.
+Exceptions like for the scu topology refute this. This means that
+selected highly interconnected frameworks show a high
+potential for hydrogen separation. The most well-known
+synthesis for 3D COFs is the Schiff-based reaction, where a
+primary amine reacts with a primary aldehyde to generate a
+covalent −C=N−bonding and water. With every imine
+connection, there is a chance of a cis or trans configuration. A
+favorable trans-imine generates a linear connection, resulting in
+higher crystallinity. With every interconnection the chance of
+forming cis-imine products increases affecting the crystallinity
+of the final material.45 Therefore, the number of monomer
+combinations can also be seen as the degree of complexity for
+the crystallization process. A high value indicates high
+complexity for the synthesis. The lowest number of reacting
+
+Figure 4. Influence of AA and AB stacking on all four scores.
+Figure 5. Effect of fold interpenetration in 3D COFs on all four
+scores.
+
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+
+https://doi.org/10.1021/acsomega.5c10086
+
+ACS Omega 2026, 11, 18814−18824
+18820
+
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​12/​18814/​63270700/​ao5c10086.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+functional groups is 5. A value of 4 would represent a polymer
+chain. The number represents the difficulty of manufacturing a
+high crystalline COF. A high number represents a high
+interconnection inside the framework.
+
+Figure 6 indicates that a higher number of reacting
+functional groups of the monomers tends to reach a higher
+score. Like in Table 3, the topologies of 3D COFs are ranked
+based on the SC. The colors representing high cross-linkage on
+the higher-ranked left side of the figure appear more vibrant
+than the brighter, lower-ranked right side. There are some
+exceptions, such as the scu topology, that do not follow this
+trend. However, the number of reported materials containing a
+monomer combination higher than nine reacting functional
+groups by polycondensation reaction is limited to 25 reported
+COFs that are meanly only simulated ones. Especially box
+shaped building units containing eight functional groups lead
+to promising porous materials with micropores and high
+interconnection. One idea to achieve higher interconnection is
+to add one functional group to the monomer building unit.
+This effect can also be described as “cantellation” reported on
+Metal Organic Frameworks in 202046 and can also be
+considered for COF synthesis. Instead of a para-functional
+group that is aligned straight, the meta- or ortho-monomer can
+be used to increase the score. The change also doubles the
+number of functional groups for one monomer building unit.
+Although a valid number of highly interconnected COFs built
+from units with multiple functional groups has not yet been
+successfully reported, research in this area could lead to the
+development of interesting novel materials with large surface
+areas and micropores.
+
+■DISCUSSION
+
+For validation purposes, the scores of four different reported
+COFs used in hydrogen separation membranes are compared
+in Table 4. The selected COFs have been studied for hydrogen
+separation. It should be noted that all the physical properties of
+these COFs are obtained from the CORE COF database since
+not all the studies report the physical properties of the
+synthesized COFs.
+
+The results show that the scores of the selected COFs rank
+around the average of the data-driven evaluation and can be
+found between the lower quartile and the median in Figure 3.
+This then clearly validates our approach to rationally select
+COFs for hydrogen separation based on the scoring method.
+In these cases, all three important physical properties of the
+COFs as hypothesized in this study play a crucial role. For
+example, in the case of NUS-2 or NPN-1,2,3, the exceptional
+selectivity comes from the small pore size, which is preferred
+for purification.47,49 Meanwhile, in the case of COF-300, the
+combination with high surface area also leads to membranes
+with higher permeability with satisfactory selectivity.48
+
+Therefore, it could be safely inferred that if materials are
+selected based on desired criteria before the membrane is
+fabricated, this new area of material engineering has great
+potential to be implemented in the energy transition and
+hydrogen economy. The membrane fabrication, the used
+concentration of the porous filler for the membrane, and the
+crystallinity and porosity of the manufactured COF affect the
+overall membrane performance. The data-driven evaluation
+based on different physical properties aims to guide researchers
+to select more promising COFs for future hydrogen separation
+membranes.
+
+Figure 6. Ranking of score combi and sum of functional groups in 3D COFs.
+
+Table 4. Comparison of Reported H2-Separation Membranes and Selected COFs
+
+COF
+NUS-247
+COF-30048
+NPN-149
+NPN-249
+NPN-349
+TpPa-150
+
+Type
+2D
+3D
+3D
+3D
+3D
+2D
+Topology
+hcb
+dia
+dia
+dia
+dia
+hcb
+SBET (m2/g)a
+1008
+3301
+958
+1125
+941
+1626
+Pore size (nm)a
+0.85
+0.94
+0.53
+0.53
+0.61
+1.50
+Density (g/cm3)a
+1.09
+0.545
+1.049
+0.978
+1.051
+0.724
+Topology score
+0.92
+2.99
+0.91
+1.07
+0.88
+1.38
+Density score
+0.46
+2.40
+0.46
+0.57
+0.45
+1.04
+Density-pore score
+4.10
+4.87
+4.30
+4.53
+4.30
+5.34
+Score combi
+4.16
+5.82
+4.27
+4.43
+4.23
+4.64
+aPhysical properties are obtained from CORE COF database since some of the data are not reported in the experimental part.
+
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+
+https://doi.org/10.1021/acsomega.5c10086
+
+ACS Omega 2026, 11, 18814−18824
+18821
+
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​12/​18814/​63270700/​ao5c10086.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Although this simple approach is remarkably effective, its
+effectiveness is highly dependent on the input data. The CoRE
+COF database needs to be updated regularly to obtain
+continuously improving results. Unfortunately, the dataset
+does not contain COFs reported in the last five years, and
+several 3D topologies are represented by only one material in
+the available dataset, so the trends shown by only one data
+point must be evaluated critically. Nevertheless, we have
+successfully demonstrated in this study that the scoring-based
+data-driven evaluation can be effectively used as a preliminary
+tool for the rational selection of the COF for a hydrogen
+separation application.
+
+5. CONCLUSIONS
+This study has shown that the scoring model method can be
+used as a simple effective tool for the preliminary evaluation of
+the COF for membrane-based hydrogen separation. In this
+case, the scoring model allows us to find the trends of COFs
+based on the important parameters for gas separation
+processes, namely, surface area, density, and pore size. Our
+evaluation study shows that, in general, the 3D COF could be
+more promising for membrane-based hydrogen separation
+than their 2D counterparts. This is because their interconnection enables the formation of frameworks with higher surface
+area, lower density, and smaller pore size. In particular, the 3D
+COFs built with planar cross building unit, high interconnectivity, and with interpenetrated framework are desirable to be
+used as materials for membrane-based hydrogen separation.
+This can be exemplified as in the case of the 3D COF with cut
+or fjh topology. In 2020, Yaghi's research group reported
+COF-790, which shows promising characteristics.41 This does
+not exclude the fact that some of the 2D COF may also be
+promising for use in membrane-based hydrogen separation.
+For example, the evaluation results of the 2D COF shows that
+the COF with sql topology such as COF-320 can be beneficial
+for membrane-based hydrogen separation that planar crosslinked monomers as in sql topology have a high potential in the
+form of AB stacking, like TAPP-BDP-AB,37 which can be
+beneficial to increase the hydrogen selectivity due to the
+reduction of the pore aperture of the COF.
+■ASSOCIATED CONTENT
+
+Data Availability Statement
+The database used in this study is available as supplementary
+information.
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acsomega.5c10086.
+
+Database of 1242 COFs including scores (PDF)
+■AUTHOR INFORMATION
+
+Corresponding Authors
+
+Nicholaus Prasetya −Paul Wurth Chair, Department of
+
+Engineering, Faculty of Science, Technology and Medicine,
+University of Luxembourg, Esch-sur-Alzette L-4365,
+Luxembourg;
+orcid.org/0000-0003-3794-0613;
+Email: nicholaus.prasetya@uni.lu
+Bradley Paul Ladewig −Paul Wurth Chair, Department of
+
+Engineering, Faculty of Science, Technology and Medicine,
+University of Luxembourg, Esch-sur-Alzette L-4365,
+
+Luxembourg;
+orcid.org/0000-0002-2135-1913;
+Email: bradley.ladewig@uni.lu
+
+Author
+
+Kris Helten −Paul Wurth Chair, Department of Engineering,
+
+Faculty of Science, Technology and Medicine, University of
+Luxembourg, Esch-sur-Alzette L-4365, Luxembourg
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acsomega.5c10086
+
+Author Contributions
+
+K.H.: conceptualization, methodology, software, formal analysis, investigation, writingoriginal draft, visualization; N.P.:
+validation, writingoriginal draft, writingreview and editing,
+visualization, supervision, project administration; B.P.L.:
+resources, writingreview and editing, supervision, project
+administration, funding acquisition.
+
+Notes
+
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+
+The authors acknowledge financial support from the
+Luxembourg National Research Fund (FNR) through the
+AFR Bilateral programme, grant number 17112420.
+■REFERENCES
+
+(1) Szablowski, L.; Wojcik, M.; Dybinski, O. Review of Steam
+Methane Reforming as a Method of Hydrogen Production. Energy
+2025, 316, No. 134540.
+(2) Obiora, N. K.; Ujah, C. O.; Asadu, C. O.; Kolawole, F. O.;
+Ekwueme, B. N. Production of Hydrogen Energy from Biomass:
+Prospects and Challenges. Green Technol. Sustain. 2024, 2 (3),
+No. 100100.
+
+(3) Raj, A.; Larsson, I. A. S.; Ljung, A.-L.; Forslund, T.; Andersson,
+R.; Sundström, J.; Lundström, T. S. Evaluating Hydrogen Gas
+Transport in Pipelines: Current State of Numerical and Experimental
+Methodologies. Int. J. Hydrog. Energy 2024, 67, 136−149.
+
+(4) Islam, A.; Alam, T.; Sheibley, N.; Edmonson, K.; Burns, D.;
+Hernandez, M. Hydrogen Blending in Natural Gas Pipelines: A
+Comprehensive Review of Material Compatibility and Safety
+Considerations. Int. J. Hydrog. Energy 2024, 93, 1429−1461.
+
+(5) Marzouk, O. A. Expectations for the Role of Hydrogen and Its
+Derivatives in Different Sectors through Analysis of the Four Energy
+Scenarios: IEA-STEPS, IEA-NZE, IRENA-PES, and IRENA-1.5°C.
+Energies 2024, 17 (3), 646.
+
+(6) Bampaou, M.; Panopoulos, K. D. A Comprehensive Overview of
+Technologies Applied in Hydrogen Valleys. Energies 2024, 17 (24),
+6464.
+(7) Djermane, M.; Rezgui, Y.; Tighezza, A. Comparative Evaluation
+of Hydrogen Addition and Ammonia Cracking on the Combustion
+Characteristics of Ammonia/Methanol Blends. Kinet. Catal. 2025, 66,
+263.
+(8) Bhalani, D. V.; Lim, B. Hydrogen Separation Membranes: A
+Material Perspective. Molecules 2024, 29 (19), 4676.
+
+(9) Jin, X.; Wu, X.; Ng, D.; Freeman, B. D.; He, T.; Xie, Z.
+Challenges and Prospects of Microporous Membranes for High-
+Temperature Hydrogen Separation. Small Struct. 2025, 6 (6),
+2400521.
+(10) Ockwig, N. W.; Nenoff, T. M. Membranes for Hydrogen
+Separation. Chem. Rev. 2007, 107 (10), 4078−4110.
+
+(11) Sabouri, R.; Ladewig, B. P.; Prasetya, N. Mixed Matrix
+Membranes for Hydrogen Separation: A Comprehensive Review and
+Performance Analysis. J. Mater. Chem. A 2026, 14, 681.
+
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+
+https://doi.org/10.1021/acsomega.5c10086
+
+ACS Omega 2026, 11, 18814−18824
+18822
+
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​12/​18814/​63270700/​ao5c10086.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(12) Nain, D.; Mishra, H.; Jangir, R. Covalent Organic Frameworks
+and Their Composites as Enhanced Energy Storage Materials. Chem.
+Commun. 2025, 2403.
+
+(13) Aydin, S.; Altintas, C.; Keskin, S. High-Throughput Screening
+of COF Membranes and COF/Polymer MMMs for Helium
+Separation and Hydrogen Purification. ACS Appl. Mater. Interfaces
+2022, 14 (18), 21738−21749.
+(14) Comesaña-Gándara, B.; Chen, J.; Bezzu, C. G.; Carta, M.; Rose,
+I.; Ferrari, M.-C.; Esposito, E.; Fuoco, A.; Jansen, J. C.; McKeown, N.
+B. Redefining the Robeson Upper Bounds for CO 2/CH 4 and CO 2/
+N 2 Separations Using a Series of Ultrapermeable Benzotriptycene-
+Based Polymers of Intrinsic Microporosity. Energy Environ. Sci. 2019,
+12 (9), 2733−2740.
+(15) Robeson, L. M. The Upper Bound Revisited. J. Membr. Sci.
+2008, 320 (1−2), 390−400.
+(16) Robeson, L. M. Correlation of Separation Factor versus
+Permeability for Polymeric Membranes. J. Membr. Sci. 1991, 62 (2),
+165−185.
+(17) Vardhan, H.; Rummer, G.; Deng, A.; Ma, S. Large-Scale
+Synthesis of Covalent Organic Frameworks: Challenges and
+Opportunities. Membranes 2023, 13 (8), 696.
+
+(18) Jalali, M.; Wonanke, A. D. D.; Wöll, C. MOFGalaxyNet: A
+Social Network Analysis for Predicting Guest Accessibility in Metal−
+Organic Frameworks Utilizing Graph Convolutional Networks. J.
+Cheminformatics 2023, 15 (1), 94.
+
+(19) Matsumoto, K.; Miyao, T.; Funatsu, K. Ranking-Oriented
+Quantitative Structure−Activity Relationship Modeling Combined
+with Assay-Wise Data Integration. ACS Omega 2021, 6 (18), 11964−
+11973.
+(20) Takahara, W.; Baba, R.; Harashima, Y.; Takayama, T.;
+Takasuka, S.; Yamaguchi, Y.; Kudo, A.; Fujii, M. Data-Driven
+Approach Considering Imbalance in Data Sets and Experimental
+Conditions for Exploration of Photocatalysts. ACS Omega 2025, 10
+(15), 14626−14639.
+
+(21) Zakeri, S.; Chatterjee, P.; Konstantas, D.; Ecer, F. A Decision
+Analysis Model for Material Selection Using Simple Ranking Process.
+Sci. Rep. 2023, 13 (1), 8631.
+
+(22) Zhong, X.; Gallagher, B.; Liu, S.; Kailkhura, B.; Hiszpanski, A.;
+Han, T. Y.-J. Explainable Machine Learning in Materials Science. Npj
+Comput. Mater. 2022, 8 (1), 204.
+
+(23) Thomas, M.; O'Boyle, N. M.; Bender, A.; De Graaf, C.
+MolScore: A Scoring, Evaluation and Benchmarking Framework for
+Generative Models in de Novo Drug Design. J. Cheminformatics 2024,
+16 (1), 64.
+(24) Mosher, K.; Liu, Y.; Wilcox, J. The Impact of Pore Size on
+Methane and CO2 Adsorption in Carbon. Rep. Stanf. Univ. 2011.
+
+(25) Wang, S.; Tian, Z.; Dai, S.; Jiang, D. Effect of Pore Density on
+Gas Permeation through Nanoporous Graphene Membranes. Nanoscale 2018, 10 (30), 14660−14666.
+
+(26) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the
+Structure-Property Relationships of Covalent Organic Frameworks for
+Noble Gas Separations. Chem. Eng. Sci. 2017, 168, 456−464.
+
+(27) Ernst, M.; Evans, J. D.; Gryn'ova, G. Host−Guest Interactions
+in Framework Materials: Insight from Modeling. Chem. Phys. Rev.
+2023, 4 (4), No. 041303.
+(28) Mancosu, P.; Galvan, S.; Zach, R.An Introduction to Proof
+Theory: Normalization, Cut-Elimination, and Consistency Proofs; Oxford
+University Press, 2021. .
+
+(29) Adil, K.; Belmabkhout, Y.; Pillai, R. S.; Cadiau, A.; Bhatt, P. M.;
+Assen, A. H.; Maurin, G.; Eddaoudi, M. Gas/Vapour Separation
+Using Ultra-Microporous Metal−Organic Frameworks: Insights into
+the Structure/Separation Relationship. Chem. Soc. Rev. 2017, 46 (11),
+3402−3430.
+(30) Demir, H.; Keskin, S. Computational Investigation of
+Multifunctional MOFs for Adsorption and Membrane-Based
+Separation of CF4 /CH4, CH4 /H2, CH4 /N2, and N2 /H2 Mixtures.
+Mol. Syst. Des. Eng. 2022, 7 (12), 1707−1721.
+
+(31) Amer, J.; Benguerba, Y.; Elboughdiri, N.; Albrahim, M.;
+Burgard, M.; Ernst, B. Enhancing Hydrogen Separation Efficiency:
+
+Insights from the Permeability Study of Nickel-Based Composite
+Membranes. Int. J. Hydrog. Energy 2024, 66, 703−718.
+
+(32) Jia, C.; Chen, X.; Peng, W.; Yu, Q.; Zhang, D.; Huang, Y.; Li,
+G.; Rezakazemi, M.; Huang, R. MOF Membranes for Enhanced Gas
+Separation: Materials, Mechanisms, and Application Prospectsa
+Comprehensive Survey. Adv. Compos. Hybrid Mater. 2024, 7 (6), 221.
+
+(33) Anovitz, L. M.; Cole, D. R. Characterization and Analysis of
+Porosity and Pore Structures. Rev. Mineral. Geochem. 2015, 80 (1),
+61−164.
+(34) Ismail, A. F.; Khulbe, K. C.; Matsuura, T.Gas Separation
+Membranes. SpringerSwitz2015, 10, 973−978.
+
+(35) Yang, P.; Zhang, H.; Lai, X.; Wang, K.; Yang, Q.; Yu, D.
+Accelerating the Selection of Covalent Organic Frameworks with
+Automated Machine Learning. ACS Omega 2021, 6 (27), 17149−
+17161.
+(36) Bhambri, H.; Khullar, S.; Sakshi; Mandal, S. K. Nitrogen-Rich
+Covalent Organic Frameworks: A Promising Class of Sensory
+Materials. Mater. Adv. 2022, 3 (1), 19−124.
+
+(37) Yang, G.-P.; Meng, X.-L.; Xiao, S.-J.; Zheng, Q.-Q.; Tan, Q.-G.;
+Liang, R.-P.; Zhang, L.; Zhang, P.; Qiu, J.-D. Construction of D−A-
+Conjugated Covalent Organic Frameworks with Enhanced Photodynamic, Photothermal, and Nanozymatic Activities for Efficient
+Bacterial Inhibition. ACS Appl. Mater. Interfaces 2022, 14 (24),
+28289−28300.
+(38) Pütz, A. M.; Terban, M. W.; Bette, S.; Haase, F.; Dinnebier, R.
+E.; Lotsch, B. V. Total Scattering Reveals the Hidden Stacking
+Disorder in a 2D Covalent Organic Framework. Chem. Sci. 2020, 11
+(47), 12647−12654.
+
+(39) Wlazło, M.; Maegawa, K.; Nagai, A. Influence of Building Block
+Symmetry on the Band Structure of Stacked 2D Polyimide Covalent
+Organic Frameworks. ACS Omega 2023, 8 (50), 47913−47918.
+
+(40) Li, W. First-Principles Study on the Structural and Electronic
+Properties of the AB-Stacked γ-Graphyne Bilayer: A New 2D Carbon
+Allotrope with Tunable Bandgap. Eur. Phys. J. Plus 2024, 139 (9),
+813.
+(41) Nguyen, H. L.; Gropp, C.; Ma, Y.; Zhu, C.; Yaghi, O. M. 3D
+Covalent Organic Frameworks Selectively Crystallized through
+Conformational Design. J. Am. Chem. Soc. 2020, 142 (48), 20335−
+20339.
+(42) Zhang, L.; Zhang, H.; Fang, J.; Cui, J.; Liu, J.; Liu, H.; Sun, L.;
+Sun, Q.; Dong, L.; Zhao, Y. Highly Conjugated and Chemically Stable
+Three-Dimensional Covalent Organic Frameworks for Efficient
+Photocatalytic CO2 Reduction. Chin. J. Catal. 2025, 74, 144−154.
+
+(43) Kang, X.; Wu, X.; Han, X.; Yuan, C.; Liu, Y.; Cui, Y. Rational
+Synthesis of Interpenetrated 3D Covalent Organic Frameworks for
+Asymmetric Photocatalysis. Chem. Sci. 2020, 11 (6), 1494−1502.
+
+(44) Liu, Y.-Y.; Li, X.-C.; Wang, S.; Cheng, T.; Yang, H.; Liu, C.;
+Gong, Y.; Lai, W.-Y.; Huang, W. Self-Templated Synthesis of Uniform
+Hollow Spheres Based on Highly Conjugated Three-Dimensional
+Covalent Organic Frameworks. Nat. Commun. 2020, 11 (1), 5561.
+
+(45) Segura, J. L.; Mancheño, M. J.; Zamora, F. Covalent Organic
+Frameworks Based on Schiff-Base Chemistry: Synthesis, Properties
+and Potential Applications. Chem. Soc. Rev. 2016, 45 (20), 5635−
+5671.
+(46) Alsadun, N.; Mouchaham, G.; Guillerm, V.; Czaban-Jóźwiak, J.;
+Shkurenko, A.; Jiang, H.; Bhatt, P. M.; Parvatkar, P.; Eddaoudi, M.
+Introducing a Cantellation Strategy for the Design of Mesoporous
+Zeolite-like Metal−Organic Frameworks: Zr-Sod-ZMOFs as a Case
+Study. J. Am. Chem. Soc. 2020, 142 (49), 20547−20553.
+
+(47) Kang, Z.; Peng, Y.; Qian, Y.; Yuan, D.; Addicoat, M. A.; Heine,
+T.; Hu, Z.; Tee, L.; Guo, Z.; Zhao, D. Mixed Matrix Membranes
+(MMMs) Comprising Exfoliated 2D Covalent Organic Frameworks
+(COFs) for Efficient CO2 Separation. Chem. Mater. 2016, 28 (5),
+1277−1285.
+(48) Li, B.; Wang, Z.; Gao, Z.; Suo, J.; Xue, M.; Yan, Y.; Valtchev,
+V.; Qiu, S.; Fang, Q. Self-Standing Covalent Organic Framework
+Membranes for H2 /CO2 Separation. Adv. Funct. Mater. 2023, 33
+(16), No. 2300219.
+
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+
+https://doi.org/10.1021/acsomega.5c10086
+
+ACS Omega 2026, 11, 18814−18824
+18823
+
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​12/​18814/​63270700/​ao5c10086.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(49) Jamshidi Ghaleh, P.; Haslak, Z. P.; Batyrow, M.; Erucar, I.
+Harnessing Pore Size in COF Membranes: A Concentration
+Gradient-Driven Molecular Dynamics Study on Enhanced H2 /CH4
+Separation. ACS Appl. Mater. Interfaces 2025, 17 (10), 15372−15384.
+
+(50) Xu, D.; Jin, Y.; Li, C.; Fan, Y.; Kawi, S.; Meng, X.; Song, J.;
+Yang, N. COF/MXene Composite Membranes Compact Assembled
+by Electrostatic Interactions: A Strategy for H2/CO2 Separation. J.
+Membr. Sci. 2024, 700, No. 122678.
+
+ACS Omega
+http://pubs.acs.org/journal/acsodf
+Article
+
+https://doi.org/10.1021/acsomega.5c10086
+
+ACS Omega 2026, 11, 18814−18824
+18824
+
+Downloaded from pubs.​acs.​org/​acsodf/​article-pdf/​11/​12/​18814/​63270700/​ao5c10086.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

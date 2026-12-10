@@ -1,0 +1,1431 @@
+Adsorption of Light Gases in Covalent
+
+Organic Frameworks: Comparison of Classical
+
+Density Functional Theory and Grand
+
+Canonical Monte Carlo Simulations
+
+Christopher Kessler, Johannes Eller, Joachim Gross, and Niels Hansen∗
+
+Institute of Thermodynamics and Thermal Process Engineering, University of Stuttgart,
+
+Pfaffenwaldring 9, 70569 Stuttgart, Germany
+
+E-mail: hansen@itt.uni-stuttgart.de
+
+Abstract
+
+A classical density functional theory (cDFT) based on the PC-SAFT equation of state is
+
+proposed for the calculation of adsorption equilibrium of pure substances and their mixtures in
+
+covalent organic frameworks (COFs). Adsorption isotherms of methane, ethane, n-butane and
+
+nitrogen in the COFs TpPa-1 and 2,3-DhaTph are calculated and compared to results from
+
+grand canonical Monte Carlo (GCMC) simulations. Mixture adsorption is investigated for
+
+the methane/ethane and methane/n-butane binary systems. Excellent agreement between PC-
+
+SAFT DFT and GCMC is obtained for all adsorption isotherms up to pressures of 50 bar. The
+
+cDFT formalism accurately predicts the selective accumulation of longer hydrocarbons for bi-
+
+nary mixtures in the considered COFs. This application shows substantial predictive power
+
+of PC-SAFT DFT solved in three-dimensional geometries and the results suggest the method
+
+can in the future also be applied for efficient optimization of force field parameters or of struc-
+
+tural properties of the porous material based on analytical theory as opposed to a stochastic
+
+simulation.
+
+1
+
+arXiv:2103.12455v1  [cond-mat.stat-mech]  23 Mar 2021
+
+Introduction
+
+Covalent organic frameworks (COFs) are ordered nanoporous materials formed by covalent bonds
+
+between organic building blocks composed of light elements, such as carbon, nitrogen, oxygen, and
+
+hydrogen.1 The materials are characterized by their large surface area, high porosity and low molec-
+
+ular weights. Therefore, a broad variety of applications have been envisioned, including gas storage
+
+and separation, catalysis, sensing, drug delivery, and optoelectronic materials development.2-10
+
+Their bottom-up synthesis based on small building blocks allows the design of porous materials
+
+possessing a large variety of pore sizes and topologies. Similar to other porous materials such as
+
+zeolites or metal organic frameworks (MOFs), the number of hypothetical structures exceeds the
+
+ones synthesized so far by three orders of magnitude.11 Databases of curated structures12-14 and
+
+computational workflows that automatize molecular simulation and analysis are being developed
+
+to screen materials for different purposes.15-17
+
+In two-dimensional (2D) COFs the organic building blocks are linked into 2D atomic layers
+
+that further stack via 휋-휋interactions to crystalline layered structures. The manner in which ad-
+
+jacent sheets stack in this assembly process forming the crystalline material largely influence their
+
+material properties including pore accessibility and, in turn, adsorption capacity.18,19 It is therefore
+
+unclear how representative idealized structural models can be compared to real COF materials.
+
+This calls for an efficient computational approach that is able to quantify the impact of structural
+
+variations on the adsorption behavior. An established technique for this purpose are molecular
+
+simulations, in particular Monte Carlo simulations in the grand canonical ensemble20 (GCMC).
+
+Molecular simulation studies targeting adsorption and/or diffusion in COFs have considered rel-
+
+atively small adsorbate molecules such as helium, argon, hydrogen, methane, nitrogen or carbon
+
+dioxide,21-28 respectively, for which force fields can be expected to reproduce the fluid properties
+
+with reasonable accuracy. However, for CO2-adsorption on all-silica zeolites it was shown that
+
+computed Henry coefficients may differ by more than two orders of magnitude across different
+
+CO2 force fields, in particular for zeolites with more confined pore features, while different force
+
+fields yield consistent predictions of Henry coefficients, when structures are less confined.29 In the
+
+2
+
+case of COFs, containing significantly larger pore sizes compared to zeolites, the impact of the
+
+stacking motifs of adjacent layers in the structural model used in the simulations is expected to
+
+influence the simulation outcome at least to the same extent as residual discrepancies in the force
+
+fields used.21,26-28
+
+To increase versatility of computational methods, a more efficient alternative to molecular simu-
+
+lation could be classical density functional theory (cDFT)30,31 which is also rooted in the framework
+
+of statistical mechanics but relies on an inhomogeneous density profile compared to explicit atom-
+
+istic molecular simulation. One of the most common application of cDFT is adsorption in homoge-
+
+neous slit pores with two opposing planar walls. The solid is thereby modeled by an external field
+
+which commonly takes the form of a Lennard-Jones 9-3 potential or a Steele potential. cDFT accu-
+
+rately predicts the adsorption behaviour when compared to GCMC simulations including layering
+
+transitions32 and capillary condensation.33 The adsorption behaviour of real unordered porous ma-
+
+terials, however, is often not well represented by the homogeneous slit pore model with one given
+
+pore size. This is because of the ambiguous pore structures with often unknown porosity, chem-
+
+ical composition and pore size distributions. Therefore, cDFT models include heterogeneities,34
+
+both in pore size distribution and surface roughness/chemical heterogeneity, to compare accurately
+
+to adsorption experiments. Ordered porous media, in turn, are characterized by their regular pore
+
+structure and, thus, provide a consistency test between cDFT and molecular simulations beyond
+
+one-dimensional homogeneous slit pores.
+
+A key ingredient of cDFT is the Helmholtz energy functional used to describe the fluid-fluid
+
+interactions. Whereas the hard-sphere repulsion is often represented by a functional based on Fun-
+
+damental Measure Theory,35-37 dispersive attractions are either treated by a simple mean-field the-
+
+ory which ignores density correlations of the fluid or non-local weighted density approximations
+
+in combination with an underlying equation of state. Comparative computational studies of the
+
+adsorption in ordered porous frameworks between cDFT and GCMC simulations were performed
+
+by different groups; each utilizing different Helmholtz energy functionals. Guo and coworkers38
+
+compared adsorption isotherms of noble gases in metal organic frameworks using a mean-field
+
+3
+
+approach. Fu and Wu39 assessed the performance of different dispersive Helmholtz energy func-
+
+tionals from mean-field theory to weighted density approximations with an empirical equation of
+
+state. They compared calculated adsorption isotherms of methane in metal organic frameworks to
+
+molecular simulations.
+
+This study uses a functional based on the Perturbed-Chain Statistical Associating Fluid The-
+
+ory (PC-SAFT) equation state,40,41 which also utilizes a weighted density approximation.42 This
+
+functional was already successfully applied to adsorption in one-dimensional slit pores33 and the
+
+calculation of surface tension and Tolman lengths.43
+
+In this study we assess the PC-SAFT DFT model for predicting adsorption in ordered three-
+
+dimensional COF frameworks. We consider the adsorption of light gases in two typical COFs and
+
+we compare results from GCMC and cDFT. The results are discussed in light of methodological
+
+differences of the two approaches.
+
+Computational Details
+
+Classical Density Functional Theory
+
+In this section, we summarize the fundamental equations of classical density functional theory
+
+and the application to adsorption in COFs. Density functional theory is formulated in the grand
+
+canonical ensemble at constant chemical potentials 흁= {휇푖, 푖= 1, … , 휈} of all species, volume
+
+푉, and temperature 푇. The grand canonical potential was shown to be a unique functional of the
+
+inhomogeneous density profile 흆(퐫) = {휌푖(퐫), 푖= 1, … , 휈} and can be expressed as
+
+Ω [흆(퐫)] = 퐹[흆(퐫)] −
+
+휈∑
+
+푖=1 ∫휌푖
+
+(휇푖−푉ext
+
+푖
+(퐫)
+
+) d퐫
+(1)
+
+where 퐹[흆(퐫)] is the intrinsic Helmholtz energy functional capturing the fluid-fluid interactions
+
+and 푉ext
+
+푖
+(퐫) is the external potential due to solid-fluid interactions acting on species 푖. For adsorp-
+
+tion in microporous materials it is instructive to think of the system as being connected to a large
+
+4
+
+bulk reservoir with the same temperature and chemical potentials 흁, so that a pressure of a commu-
+
+nicating bulk fluid 푝(흁, 푇) can be calculated. The equilibrium density distribution 흆0 (퐫) minimizes
+
+the grand canonical functional
+
+Ω [흆(퐫) ≠흆0 (퐫)
+
+] > Ω [흆0 (퐫)
+
+] = Ω (흁, 푉, 푇)
+(2)
+
+and its value is then equal to the grand canonical potential Ω (흁, 푉, 푇), so that
+
+훿Ω [흆]
+
+훿휌푖
+
+||||휌푖(퐫)=휌0
+
+푖(퐫)
+
+= 0
+∀푖
+(3)
+
+The equilibrium density profile is obtained by solving the Euler-Lagrange equation
+
+훿Ω [흆(퐫)]
+
+훿휌푖
+
+= 훿퐹[흆(퐫)]
+
+훿휌푖(퐫)
+−휇푖+ 푉ext
+
+푖
+(퐫) = 0
+(4)
+
+using a damped Picard iteration in combination with an Anderson mixing scheme to accelerate the
+
+convergence rate.44 For a compact notation, we henceforth omit the subscript 0 in the equilibrium
+
+density profile; we use 흆(퐫) for the vector of density profiles of all components in the system. The
+
+intrinsic Helmholtz energy functional 퐹[흆(퐫)] describes the fluid-fluid interactions and is based
+
+on the PC-SAFT equation of state. The coarse-grained molecular model of the PC-SAFT equation
+
+of state represents molecules as chains of tangentially bound spherical segments. In this work,
+
+we only consider non-polar, non-associating molecules, leading to the following Helmholtz energy
+
+contributions
+
+퐹[흆(퐫)] = 퐹ig [흆(퐫)] + 퐹hs [흆(퐫)] + 퐹hc [흆(퐫)] + 퐹disp [흆(퐫)]
+(5)
+
+with repulsive hard-sphere interactions36,37,45 (hs), hard-chain formation46,47 (hc), and van der Waals
+
+(dispersive) attraction of chain fluids41,42 (disp). The White-Bear functional36,37 is based on Rosen-
+
+feld's Fundamental Measure Theory35 and is a commonly used Helmholtz energy functional to
+
+model hard sphere repulsion. However, we find the functional inadequate for the description of
+
+fluids in the narrow cylindrical pores encountered in the COF frameworks. Rosenfeld45 presented
+
+5
+
+a modification to Helmholtz energy functionals based on Fundamental Measure theory for fluids
+
+in strong confinement that reduces the effective dimensionality of the system. The resulting an-
+
+tisymmetrized functional yields accurate results for hard spheres in narrow cylindrical pores, e.g.
+
+quasi one-dimensional systems, while retaining the full three-dimensional properties and the bulk
+
+behaviour of the original White Bear functional. Additional details on the hard-sphere functional
+
+used in this work is provided in the Supporting Information.
+
+The required pure component parameters for the utilized Helmholtz energy contributions are
+
+the number of segments per molecule 푚푖, the segment size parameter 휎푖and the dispersive energy
+
+parameter 휀푖. We here use an approach that does not capture the connectivity of the different seg-
+
+ments of a chain. Rather, the local density of segments 휌푖(퐫) are considered as averages over all
+
+segments 훼푖of the chain, as
+
+휌푖(퐫) = 1
+
+푚푖
+
+푚푖
+∑
+
+훼푖
+
+휌훼푖(퐫)
+(6)
+
+leading to 휌푖(퐫) = 휌훼푖(퐫) for homosegmented chains.
+
+The external potential represents the van der Waals interactions exerted by the COF atoms onto
+
+a fluid (segment). The external potential is calculated by considering the interactions of a PC-SAFT
+
+molecule with all individual solid atoms of the framework, leading to
+
+푉ext
+
+푖
+(퐫) = 푚푖
+
+푀
+∑
+
+훼=1
+
+4휀훼푖
+
+((
+휎훼푖
+||퐫훼−퐫||
+
+)12
+
+−
+
+(
+휎훼푖
+||퐫훼−퐫||
+
+)6)
+
+(7)
+
+where 푀is the number of solid atom interaction sites of the considered framework and 퐫훼is the
+
+position of the atom interaction site 훼generated from the Crystallographic Information File (CIF) of
+
+the COF framework. The interaction parameters 휀훼푖and 휎훼푖are calculated using Lorentz-Berthelot
+
+combining rules48,49 with
+
+휎훼푖= (휎훼+ 휎푖)∕2
+
+휀훼푖= √휀훼휀푖
+
+6
+
+where 휎훼and 휀훼are the Lennard-Jones interaction parameters of atom interaction site 훼taken from
+
+the DREIDING force field50 representing the COF structure.
+
+In this work, the vector containing the number of adsorbed molecules 퐍ads = {푁ads
+
+푖
+, 푖= 1, … , 휈}
+
+of a 휈component mixture is calculated with
+
+퐍ads = ∫흆(퐫) d퐫
+(8)
+
+using the vector of density profiles 흆(퐫) of all components in the system. Similar to experiments, the
+
+fluid in the COF framework is in equilibrium with a bulk phase reservoir. The number of adsorbed
+
+molecules 퐍ads in the COF framework can then be calculated from the bulk conditions: for defined
+
+temperature 푇, pressure 푝and molar fractions 퐱= {푥푖, 푖= 1, … , 휈} of the bulk reservoir, we first
+
+calculate the chemical potentials 흁(푝, 푇, 퐱) from the PC-SAFT equation of state, we then use eq. (4)
+
+for determining the equilibrium densities 흆(퐫) and subsequently obtain the adsorbed amount using
+
+eq. (8).
+
+Grand Canonical Monte Carlo Simulation
+
+All GCMC calculations were performed using the molecular simulation software RASPA.51 In-
+
+tramolecular fluid and intermolecular fluid-fluid interactions were described with the TraPPE force
+
+field.52,53 The CHx groups in methane, ethane and 푛-butane were considered as single, chargeless
+
+interaction centers (united atoms) with effective Lennard-Jones potentials. Parameters for unlike
+
+interaction sites were determined using Lorentz-Berthelot combining rules. TraPPE approximates
+
+the quadrupolar nature of nitrogen by placing negative partial atomic charges at the position of the
+
+nitrogen atoms and a neutralizing positive partial charge at the center of mass. The COF frame-
+
+work was considered to be rigid such that only Lennard-Jones parameters and partial atomic charges
+
+needed to be assigned to the different atomic species. The Lennard-Jones parameters were taken
+
+from the DREIDING force field.50 Partial atomic charges of the COF structures were calculated
+
+using the extended charge equilibration (EQeq)54 method implemented in RASPA. EQeq expands
+
+7
+
+charge equilibration (Qeq)55 including measured ionization energies. The method was tested for
+
+screening MOFs56 and is computationally fast. For the purpose of the present work, where partial
+
+charges play only a minor role, this approach is sufficient. For other purposes an evaluation of
+
+different variants of the algorithm57 may be required or training the algorithm for COFs.16,58 Also
+
+test calculations using sophisticated methods such as REPEAT59 or DDEC60 which are based on
+
+electronic structure calculations on the cDFT level are recommended to validate results from EQeq
+
+calculations. All force field parameters applied in the present work are reported in the Supporting
+
+Information. To be comparable to the classical DFT calculations described in the previous section,
+
+the cut-offradius used for the Lennard-Jones corrections was 14.816 Å , which is equal to four times
+
+the 휎CH4-parameter of the PC-SAFT EoS.41 Although the density beyond the cut-offradius is not
+
+uniform, we applied analytic corrections to the long-range Lennard-Jones tail, in order to reduce
+
+the sensitivity of the results with respect to the cut-offradius.61 The real part of the electrostatic in-
+
+teractions was evaluated up to a cut-offradius of 12.0 Å. Long-range electrostatic interactions were
+
+calculated by Ewald summation62,63 with a relative precision of 10−6. To carry out simulations
+
+at constant chemical potential, the PC-SAFT EoS was used to pre-compute a fugacity coefficient
+
+at the given temperature and pressure that was then passed to the MC code. The number of MC
+
+cycles was 25 × 104, both, for equilibration and for the production phase. One cycle consists of
+
+max(20, 푁푡) MC moves (with 푁푡as the sum of adsorbate molecules in the system), i.e. translation,
+
+insertion or deletion and, in case of molecules represented by more than one site, rotation moves.
+
+In simulations of binary mixtures identity swap moves were carried out additionally. All moves
+
+were performed with equal probability.
+
+COF Structures
+
+The two COFs considered in the present work are the ketoenamine-linked COF TpPa-164 and the
+
+imine-linked COF 2,3-DhaTph65,66 having pore sizes of approximately 1.8 and 2.0 nm, respectively,
+
+see Figure 1.
+
+As the purpose of this study is the comparison between two computational approaches some-
+
+8
+
+Figure 1: Structural represenation of the covalent organic frameworks studied in the present work.
+(a) TpPa-1; (b) 2,3-DhaTph. Carbon, nitrogen, oxygen and hydrogen are represented as cyan, blue,
+red and white spheres, respectively.
+
+what idealized structures were used. For the hexagonal COF TpPa-1 we assumed a perfectly
+
+eclipsed arrangement, with coordinates taken from Cambridge Structural Database67 under depo-
+
+sition number 945096.64 A detailed investigation of the effects of interlayer slipping on adsorption
+
+was for example reported by Sharma et al.27
+
+For the COF 2,3-DhaTph initial coordinates in a perfectly eclipsed arrangement were taken from
+
+the CoRe COF database.12,13 However, the layer-layer distance in that structure of 6.7 Å is much
+
+larger than the experimentally reported value of 4.0 Å because the benzene rings were rotated by
+
+90◦. Moreover, the lattice was not tetragonal as in the experimentally derived X-ray structure,65,66
+
+but rather orthorhombic. To avoid artificial adsorption of adsorbates between the layers the benzene
+
+rings were rotated by approximately 30◦resembling the value in the experimental structure, which
+
+allowed to bring the layers closer together to 4.0 Å in our computational model without inducing
+
+steric clashes. In the GCMC simulations 9 layers were used for TpPa-1 and 8 layers for 2,3-DhaTph,
+
+resulting in simulation box sizes of 3.06 and 3.2 nm in 푧-direction, respectively. For the rectangular
+
+box of 2,3-DhaTph, the other dimensions are 4.0028 and 3.259 nm and for the hexagonal box of
+
+TpPa-1 the lengths are 4.5112 nm in each direction. The CIF-files of the two structures used in the
+
+present work are provided as Supporting Information.
+
+9
+
+Ideal Adsorbed Solution Theory
+
+Adsorption isotherms of mixtures can be estimated from the pure component isotherms using the
+
+ideal adsorbed solution theory (IAST).68 In the present work the IAST equations were solved with
+
+the pyIAST package.69 To account for non-ideal behavior of the gas phase at elevated pressure
+
+fugacities instead of pressures were employed in the IAST equations.70,71
+
+Results and Discussion
+
+Before comparing adsorption isotherms predicted by cDFT and GCMC we first investigate vapor-
+
+liquid equilibria to assess whether the two approaches show deviations that may impact their com-
+
+parability. Note that the segment size parameter 휎푖푖and the dispersive energy parameter 휀푖푖used
+
+in PC-SAFT are different from the force-field parameters used in the MC simulations, even for
+
+methane. Both were independently adjusted to experimental data of pure compounds. Results from
+
+both approaches are comparable, however, because pure component parameters were adjusted to
+
+experimental data for phase equilibria.
+
+Figure 2 shows that vapor-liquid coexistance curves in the temperature-density projection for ni-
+
+trogen, methane, ethane and 푛-butane obtained from Gibbs-Ensemble72,73 Monte Carlo simulations
+
+do not exhibit significant deviations between the two methods. For the vapor liquid equilibrium of
+
+the mixtures some deviations occur for the methane/푛-butane system. These deviations in the vapor
+
+phase can be attributed to rather significant deviations in vapor pressures observed for the TraPPE
+
+force field.74 For the mixture of methane/ethane sampling of a stable two-phase region was difficult
+
+to establish with Gibbs Ensemble Monte Carlo, because the vapor-liquid phase envelop is rather
+
+small and the system is close to the mixtures' critical point for all relevant compositions. However,
+
+simulations at 199.93 K, reported by Chakraborti and Adhikari75 showed a good agreement with
+
+experiment for the saturated liquid phase but significant deviations in the coexisting vapor phase,
+
+similar to the methane/푛-butane case studied here. As shown below, these differences do not have
+
+a significant impact on the adsorption equilibria in the considered pressure range. Therefore, an
+
+10
+
+attempt to use improved variants of the TraPPE force field76 was not pursued.
+
+0
+200
+400
+600
+800
+Density / kg / m3
+
+0
+
+100
+
+200
+
+300
+
+400
+
+Temperature / K
+
+methane
+
+ethane
+
+n-butane
+
+0
+200
+400
+600
+800
+1000
+Density / kg / m3
+
+40
+
+60
+
+80
+
+100
+
+120
+
+Temperature / K
+
+nitrogen
+
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Mole fraction xCH4, yCH4
+
+0
+
+20
+
+40
+
+60
+
+80
+
+100
+
+120
+
+140
+
+Pressure / bar
+
+Figure 2: Vapor-liquid coexistance curves for (a) methane, ethane, n-butane, (b) nitrogen and (c)
+binary mixtures of methane/ethane and methane/푛-butane. For the binary mixtures the equilibrium
+pressure is plotted over the methane mole fraction at 298 K. The symbols represent Gibbs-Ensemble
+Monte Carlo simulations, the lines PC-SAFT calculations.
+
+Pure Component Adsorption
+
+The pure component adsorption isotherms are presented by plotting the average absolute amount
+
+adsorbed 푁ads per mass of COF-framework as function of the pressure in the external reservoir. The
+
+statistical uncertainties in the GCMC results are in almost all cases smaller than the symbol size.
+
+Figure 3 shows adsorption isotherms of nitrogen, methane and ethane in COF 2,3-DhaTph at 298
+
+K with varying pressure up to 50 bar. For methane excellent agreement between cDFT and GCMC
+
+is obtained over the entire pressure range. For ethane the agreement between the two approaches is
+
+very good up to pressures of 2 bar. At higher pressures cDFT slightly underestimates the amount
+
+adsorbed. For nitrogen the agreement between GCMC and cDFT is remarkable given that the force
+
+field contains three collinear partial atomic charges to model the quadrupolar nature of the molecule
+
+while the PC-SAFT model entering the cDFT calculations describes nitrogen as non-polar, so that
+
+the van der Waals parameters effectively capture the (mild) quadrupole moment of nitrogen. Of
+
+course, the influence of the partial atomic charges on the adsorption behavior strongly depends
+
+on the magnitude of the charges of the adsorbent-framework, as reported for siliceous zeolites.77
+
+11
+
+For here considered COF 2,3-DhaTph nitrogen adsorption isotherms with and without framework
+
+partial charges show only minor differences (see Figure S7 in the Supporting Information).
+
+102
+103
+104
+105
+106
+107
+
+Pressure / Pa
+
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+14
+
+16
+
+Absolute loading / mol / kg Framework
+
+ethane
+
+methane
+
+nitrogen
+
+DFT
+GCMC
+
+Figure 3: Pure component adsorption isotherms of nitrogen, methane and ethane in COF 2,3-
+DhaTph at 298 K obtained from GCMC simulations and classical DFT calculations.
+
+Figure 4 shows adsorption isotherms of nitrogen, methane and n-butane in COF TpPa-1 at
+
+298 K up to a pressure of 50 bar. As before, excellent agreement between GCMC and cDFT is
+
+obtained for methane. For n-butane some deviations occur in the pressure range between 103 and
+
+104 Pa in which the shape of the cDFT isotherm is less smooth compared to its GCMC counterpart,
+
+possibly due to the averaged segment-density according to eq. (6). Based on these deviations, it
+
+is interesting to investigate a cDFT functional, where connectivity of segments is accounted for
+
+and the densities of individual segments are calculated. The formalism was proposed by Jain and
+
+Chapman78 and has also been applied with the PC-SAFT DFT model in previous work of our
+
+group.79 For nitrogen the cDFT isotherm is slightly lower than the GCMC one. Again, we tested
+
+the influence of the partial charges on the framework atoms with respect to nitrogen adsorption and
+
+found that the GCMC isotherm is in excellent agreement with the cDFT isotherm when evaluated in
+
+a framework exempt from partial charges (see Supporting Information). The TpPa-1 framework is
+
+somewhat more polar than 2,3-DhaTph, if we use the sum of squared partial charges 푞푖as a measure
+
+for how polar a framework is. We thus regard the sum of 푁푖푞2
+
+푖∕푉, where 푁푖is the number atoms
+
+of species 푖in the simulation cell and 푉its volume. For all of the four atomic species (C, H, N, O)
+
+12
+
+these values are higher for TpPa-1 compared to 2,3-DhaTph. Therefore, for frameworks with low
+
+to moderate charge densities, adsorption of quadrupolar fluids may be approximated by dispersion
+
+interactions alone. In summary, and in view of the fact that no parameter is adjusted for relating
+
+the two modelling approaches, we consider the overall agreement observed in Fig. 3 and 4 as good.
+
+102
+103
+104
+105
+106
+107
+
+Pressure / Pa
+
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+Absolute loading / mol / kg Framework
+
+n-butane
+
+methane
+
+nitrogen
+
+DFT
+GCMC
+
+Figure 4: Pure component adsorption isotherms of nitrogen, methane and 푛-butane in COF TpPa-1
+at 298 K obtained from GCMC simulations and classical DFT calculations.
+
+Binary Mixture Adsorption
+
+The binary mixture isotherms are presented by plotting the average absolute amount adsorbed of
+
+each species as function of the total pressure in the external reservoir. The mixture adsorption of
+
+methane and ethane was studied in the COF 2,3-DhaTph at methane mole fractions of the reservoir
+
+mixture of 푥bulk
+
+CH4 = {0.1, 0.4, 0.6, 0.8}. Figure 5 shows the case 푥bulk
+
+CH4 = 0.6. All other cases are
+
+presented in the Supporting Information. The adsorption isotherms of methane and ethane in the
+
+mixture predicted by cDFT are in very good agreement with the GCMC results. Only at higher
+
+pressure GCMC predicts a slightly larger amount adsorbed of ethane, as can be expected from
+
+the results obtained from the pure component isotherms discussed above. IAST is in very good
+
+agreement with the GCMC results indicating that the adsorbed phase is approximated well by an
+
+ideal solution. We note, however, that IAST takes the results from GCMC simulations of pure
+
+substances as input.
+
+13
+
+102
+103
+104
+105
+106
+
+Pressure / Pa
+
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+Absolute loading / mol / kg Framework
+
+ethane
+
+methane
+
+DFT
+IAST
+GCMC
+
+Figure 5: Adsorption isotherms for the methane/ethane mixture in COF 2,3-DhaTph at 298 K and
+푥bulk
+
+CH4 = 0.6. The IAST results are based on fits to the pure component GCMC isotherms.
+
+The mixture adsorption of methane and 푛-butane was studied in the COF TpPa-1 at methane
+
+mole fraction of 푥bulk
+
+CH4 = {0.2, 0.4, 0.6, 0.8}. Figure 6 shows the case 푥bulk
+
+CH4 = 0.8, all other cases
+
+are presented in the Supporting Information. Due to the much stronger adsorption of 푛-butane
+
+102
+103
+104
+105
+
+Pressure / Pa
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+Absolute loading / mol C4H10 / kg Framework
+
+n-butane
+
+methane
+
+0.00
+
+0.05
+
+0.10
+
+0.15
+
+0.20
+
+0.25
+
+0.30
+
+0.35
+
+0.40
+
+Absolute loading / mol CH4 / kg Framework
+
+DFT
+IAST
+GCMC
+
+Figure 6: Adsorption isotherms for the methane/푛-butane mixture in COF TpPa-1 at 298 K and
+푥bulk
+
+CH4 = 0.8. The IAST results are based on fits to the pure component GCMC isotherms. Methane
+adsorption is displayed on the secondary y-axis with higher resolution.
+
+relative to methane we introduced a second 푦-axis in Fig. 6, to better present the amount of adsorbed
+
+methane. For methane, cDFT and GCMC are in very good agreement as can be expected from the
+
+comparison of the pure methane isotherms discussed above. The 푛-butane isotherms as predicted
+
+from cDFT underestimate the adsorbed amount as compared to the GCMC results, similar to the
+
+14
+
+behavior for pure 푛-butane. For methane IAST predicts a slightly higher amount adsorbed above
+
+pressures of 104 Pa.
+
+Conclusion
+
+A classical DFT approach relying on a Helmholtz energy functional based on the PC-SAFT equa-
+
+tion of state was used to predict adsorption equilibria of pure components and binary mixtures in
+
+covalent organic frameworks. The results were compared to adsorption isotherms from GCMC sim-
+
+ulations (using the TraPPE force field for the fluids). While the latter approach is rooted in a fully
+
+atomistic description (within a united atom approximation for alkanes), cDFT employs a coarser
+
+description of the fluid by means of an analytical equation of state. The basis of the comparison is
+
+thus the ability of both approaches to describe the properties of the bulk fluid phases. Regarding the
+
+adsorption, both approaches employ the same Lennard-Jones parameters for the atoms of the COF-
+
+framework (DREIDING force field). Solid-fluid interactions are defined using Berthelot-Lorentz
+
+combining rules. In the case of cDFT using the PC-SAFT functional, however, van der Waals
+
+segment size and energy parameters enter the combining rules, whereas in the case of GCMC the
+
+Lennard-Jones parameters of each interaction site of the TraPPE model enter the combining rules.
+
+The remarkable agreement of the two approaches, even for 푛-butane, shows that cDFT is a powerful
+
+alternative to GCMC for studying adsorption equilibria in porous materials. The advantage of this
+
+approach is its analytical nature allowing the calculation of derivatives and, therefore, optimization
+
+tasks with respect to force field parameters or structural properties of the porous materials. The
+
+second aspect is in particular relevance for COFs because the stacking motifs have a substantial
+
+impact on the materials properties, including the adsorption behavior. The current limitation of the
+
+cDFT approach is a lower coverage of the chemical space compared to molecular simulations, in
+
+particular with regard to polar molecules.
+
+15
+
+Author Notes
+
+Christopher Kessler and Johannes Eller contributed equally to this work.
+
+Acknowledgement
+
+This work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foun-
+
+dation) - Project-ID 358283783 - SFB 1333 and Project-ID 327154368 - SFB 1313. Monte Carlo
+
+simulations were performed on the computational resource BinAC at High Performance and Cloud
+
+Computing Group at the Zentrum für Datenverarbeitung of the University of Tübingen, funded
+
+by the state of Baden-Württemberg through bwHPC and the German Research Foundation (DFG)
+
+through grant no INST 37/935-1 FUGG.
+
+Supporting Information Available
+
+Further details on the cDFT calculations and Gibbs-ensemble MC simulations, Force-field param-
+
+eters, additional simulation results for mixtures, CIF files of the COF-structures, input files for
+
+RASPA and a Jupyter notebook containing the data analysis are found the supporting material.
+
+References
+
+(1) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger, A. J.; Yaghi, O. M. Porous,
+
+Crystalline, Covalent Organic Frameworks. Science 2005, 310, 1166-1170.
+
+(2) Huang, N.; Chen, X.; Krishna, R.; Jiang, D. Two-Dimensional Covalent Organic Frameworks
+
+for Carbon Dioxide Capture through Channel-Wall Functionalization. Angew. Chem. Int. Ed.
+
+2015, 54, 2986-2990.
+
+(3) Huang, N.; Wang, P.; Jiang, D. Covalent organic frameworks: A materials platform for struc-
+
+tural and functional design. Nat. Rev. Mater. 1, 16068.
+
+16
+
+(4) Song, Y.; Sun, Q.; Aguila, B.; Ma, S. Opportunities of Covalent Organic Frameworks for
+
+Advanced Applications. Adv. Sci. 2019, 6, 1801410.
+
+(5) Li, J.; Zhou, X.; Wang, J.; Li, X. Two-Dimensional Covalent Organic Frameworks (COFs)
+
+for Membrane Separation: a Mini Review. Ind. Eng. Chem. Res. 2019, 58, 15394-15406.
+
+(6) Sharma, R. K.; Yadav, P.; Yadav, M.; Gupta, R.; Rana, P.; Srivastava, A.; Zbořil, R.;
+
+Varma, R. S.; Antonietti, M.; Gawande, M. B. Recent Development of Covalent Organic
+
+Frameworks (COFs): Synthesis and Catalytic (Organic-Electro-Photo) Applications. Mater.
+
+Horiz. 2020, 7, 411-454.
+
+(7) Chen, X.; Geng, K.; Liu, R.; Tan, K. T.; Gong, Y.; Li, Z.; Tao, S.; Jiang, Q.; Jiang, D. Covalent
+
+Organic Frameworks: Chemical Approaches to Designer Structures and Built-In Functions.
+
+Angew. Chem. Int. Ed. 2020, 59, 5050-5091.
+
+(8) Wang, Z.; Zhang, S.; Chen, Y.; Zhang, Z.; Ma, S. Covalent Organic Frameworks for Separa-
+
+tion Applications. Chem. Soc. Rev. 2020, 49, 708-735.
+
+(9) Gottschling, K.; Savasci, G.; Vignolo-González, H.; Schmidt, S.; Mauker, P.; Banerjee, T.;
+
+Rovó, P.; Ochsenfeld, C.; Lotsch, B. V. Rational Design of Covalent Cobaloxime-Covalent
+
+Organic Framework Hybrids for Enhanced Photocatalytic Hydrogen Evolution. J. Am. Chem.
+
+Soc. 2020, 142, 12146-12156.
+
+(10) Nagai, A. Covalent Organic Frameworks; Jenny Stanford Publishing: Singapore, 2020.
+
+(11) Lan, Y.; Han, X.; Tong, M.; Huang, H.; Yang, Q.; Liu, D.; Zhao, X.; Zhong, C. Materials
+
+Genomics Methods for High-Throughput Construction of COFs and Targeted Synthesis. Nat.
+
+Commun. 2018, 9, 5274.
+
+(12) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the Structure-Property Relationships of
+
+Covalent Organic Frameworks for Noble Gas Separations. Chem. Eng. Sci. 2017, 168, 456-
+
+464.
+
+17
+
+(13) Tong, M.; Lan, Y.; Qin, Z.; Zhong, C. Computation-Ready, Experimental Covalent Organic
+
+Framework for Methane Delivery: Screening and Material Design. J. Phys. Chem. C 2018,
+
+122, 13009-13016.
+
+(14) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a Consistent and Reproducible
+
+Database for Adsorption Evaluation in Covalent-Organic Frameworks. ACS Cent. Sci. 2019,
+
+5, 1663-1675.
+
+(15) Yan, T.; Lan, Y.; Tong, M.; Zhong, C. Screening and Design of Covalent Organic Framework
+
+Membranes for CO2/CH4 Separation. ACS Sustainable Chem. Eng. 2019, 7, 1220-1227.
+
+(16) Deeg, K. S.; Damasceno Borges, D.; Ongari, D.; Rampal, N.; Talirz, L.; Yakutovich, A. V.;
+
+Huck, J. M.; Smit, B. In Silico Discovery of Covalent Organic Frameworks for Carbon Cap-
+
+ture. ACS Appl. Mater. Interfaces 2020, 12, 21559-21568.
+
+(17) Ongari, D.; Talirz, L.; Smit, B. Too Many Materials and Too Many Applications: An Exper-
+
+imental Problem Waiting for a Computational Solution. ACS Cent. Sci. 2020, 6, 1890-1900.
+
+(18) Pütz, A. M.; Terban, M. W.; Bette, S.; Haase, F.; Dinnebier, R. E.; Lotsch, B. V. Total scat-
+
+tering reveals the hidden stacking disorder in a 2D covalent organic framework. Chem. Sci.
+
+2020, 11, 12647-12654.
+
+(19) Mähringer, A.; Medina, D. D. Taking stock of stacking. Nat. Chem. 2020, 12, 985-987.
+
+(20) Norman, G. E.; Filinov, V. S. Investigations of phase transitions by a Monte Carlo method.
+
+High. Temp. (USSR) 1969, 7, 216-222.
+
+(21) Garberoglio, G. Computer Simulation of the Adsorption of Light Gases in Covalent Organic
+
+Frameworks. Langmuir 2007, 23, 12154-12158.
+
+(22) Babarao, R.; Jiang, J. Exceptionally High CO2 Storage in Covalent-Organic Frameworks:
+
+Atomistic Simulation Study. Energy Environ. Sci. 2008, 1, 139-143.
+
+18
+
+(23) Liu, Y.; Liu, D.; Yang, Q.; Zhong, C.; Mi, J. Comparative Study of Separation Performance
+
+of COFs and MOFs for CH4/CO2/H2 Mixtures. Ind. Eng. Chem. Res. 2010, 49, 2902-2906.
+
+(24) Mendoza-Cortés, J. L.; Han, S. S.; Furukawa, H.; Yaghi, O. M.; Goddard, W. A. Adsorption
+
+Mechanism and Uptake of Methane in Covalent Organic Frameworks: Theory and Experi-
+
+ment. J. Phys. Chem. A 2010, 114, 10824-10833.
+
+(25) Zeng, H.; Liu, Y.; Liu, H. Adsorption and Diffusion of CO2 and CH4 in Covalent Organic
+
+Frameworks: an MC/MD Simulation Study. Mol. Simul. 2018, 44, 1244-1251.
+
+(26) Keskin, S. Adsorption, Diffusion, and Separation of CH4/H2 Mixtures in Covalent Organic
+
+Frameworks: Molecular Simulations and Theoretical Predictions. J. Phys. Chem. C 2012,
+
+116, 1772-1779.
+
+(27) Sharma, A.; Malani, A.; Medhekar, N. V.; Babarao, R. CO2 Adsorption and Separation in Co-
+
+valent Organic Frameworks with Interlayer Slipping. CrystEngComm 2017, 19, 6950-6963.
+
+(28) Sharma, A.; Babarao, R.; Medhekar, N. V.; Malani, A. Methane Adsorption and Separation
+
+in Slipped and Functionalized Covalent Organic Frameworks. Ind. Eng. Chem. Res. 2018, 57,
+
+4767-4778.
+
+(29) Lim, J. R.; Yang, C.-T.; Kim, J.; Lin, L.-C. Transferability of CO2 Force Fields for Prediction
+
+of Adsorption Properties in All-Silica Zeolites. J. Phys. Chem. C 2018, 122, 10892-10903.
+
+(30) Evans, R. The nature of the liquid-vapour interface and other topics in the statistical mechanics
+
+of non-uniform, classical fluids. Adv. Phys. 1979, 28, 143-200.
+
+(31) Wu, J. In Variational Methods in Molecular Modeling; Wu, J., Ed.; Springer: Singapore,
+
+2017; pp 65-69.
+
+(32) Peterson, B. K.; Heffelfinger, G. S.; Gubbins, K. E.; van Swol, F. Layering transitions in
+
+cylindrical pores. J. Chem. Phys. 1990, 93, 679-685.
+
+19
+
+(33) Sauer, E.; Gross, J. Prediction of Adsorption Isotherms and Selectivities: Comparison be-
+
+tween Classical Density Functional Theory Based on the Perturbed-Chain Statistical Associ-
+
+ating Fluid Theory Equation of State and Ideal Adsorbed Solution Theory. Langmuir 2019,
+
+35, 11690-11701.
+
+(34) Shen, G.; Lu, X.; Ji, X. Modeling of molecular gas adsorption isotherms on porous materials
+
+with hybrid PC-SAFT-DFT. Fluid Phase Equilib. 2014, 382, 116-126.
+
+(35) Rosenfeld, Y. Free-Energy Model for the Inhomogeneous Hard-Sphere Fluid Mixture and
+
+Density-Functional Theory of Freezing. Phys. Rev. Lett. 1989, 63, 980.
+
+(36) Roth, R.; Evans, R.; Lang, A.; Kahl, G. Fundamental Measure Theory for Hard-Sphere Mix-
+
+tures Revisited: the White Bear Version. J. Phys.: Condens. Matter 2002, 14, 12063.
+
+(37) Yu, Y.-X.; Wu, J. Structures of hard-sphere fluids from a modified fundamental-measure the-
+
+ory. J. Chem. Phys. 2002, 117, 10156-10164.
+
+(38) Guo, F.; Liu, Y.; Hu, J.; Liu, H.; Hu, Y. Fast screening of porous materials for noble gas
+
+adsorption and separation: a classical density functional approach. Phys. Chem. Chem. Phys.
+
+2018, 20, 28193-28204.
+
+(39) Fu, J.; Tian, Y.; Wu, J. Classical density functional theory for methane adsorption in metal-
+
+organic framework materials. AIChE Journal 2015, 61, 3012-3021.
+
+(40) Gross, J.; Sadowski, G. Application of Perturbation Theory to a Hard-Chain Reference Fluid:
+
+an Equation of State for Square-Well Chains. Fluid Phase Equilib. 2000, 168, 183-199.
+
+(41) Gross, J.; Sadowski, G. Perturbed-Chain SAFT: An Equation of State Based on a Perturbation
+
+Theory for Chain Molecules. Ind. Eng. Chem. Res. 2001, 40, 1244-1260.
+
+(42) Sauer, E.; Gross, J. Classical Density Functional Theory for Liquid-Fluid Interfaces and Con-
+
+fined Systems: A Functional for the Perturbed-Chain Polar Statistical Associating Fluid The-
+
+ory Equation of State. Ind. Eng. Chem. Res. 2017, 56, 4119-4135.
+
+20
+
+(43) Rehner, P.; Gross, J. Surface tension of droplets and Tolman lengths of real substances and
+
+mixtures from density functional theory. J. Chem. Phys. 2018, 148, 164703.
+
+(44) Mairhofer, J.; Gross, J. Numerical aspects of classical density functional theory for one-
+
+dimensional vapor-liquid interfaces. Fluid Phase Equilib. 2017, 444, 1-12.
+
+(45) Rosenfeld, Y.; Schmidt, M.; Löwen, H.; Tarazona, P. Fundamental-Measure Free-Energy
+
+Density Functional for Hard Spheres: Dimensional Crossover and Freezing. Phys. Rev. E
+
+1997, 55, 4245.
+
+(46) Tripathi, S.; Chapman, W. G. Microstructure of Inhomogeneous Polyatomic Mixtures From
+
+a Density Functional Formalism for Atomic Mixtures. J. Chem. Phys. 2005, 122, 094506.
+
+(47) Tripathi, S.; Chapman, W. G. Microstructure and Thermodynamics of Inhomogeneous Poly-
+
+mer Blends and Solutions. Phys. Rev. Lett. 2005, 94, 087801.
+
+(48) Lorentz, H. A. Ueber die Anwendung des Satzes vom Virial in der Kinetischen Theorie der
+
+Gase. Ann. Phys. 1881, 248, 127-136.
+
+(49) Berthelot, D. Sur le Melange des Gaz. C. R. Hebd. Seances Acad. 1898, 126, 1703.
+
+(50) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a Generic Force Field for Molecular
+
+Simulations. J. Phys. Chem. 1990, 94, 8897-8909.
+
+(51) Dubbeldam, D.; Calero, S.; Ellis, D. E.; Snurr, R. Q. RASPA: Molecular Simulation Software
+
+for Adsorption and Diffusion in Flexible Nanoporous Materials. Mol. Simul. 2016, 42, 81-101.
+
+(52) Martin, M. G.; Siepmann, J. I. Transferable Potentials for Phase Equilibria. 1. United-Atom
+
+Description of n-Alkanes. J. Phys. Chem. B 1998, 102, 2569-2577.
+
+(53) Martin, M. G.; Siepmann, J. I. Vapor-Liquid Equilibria of Mixtures Containing Alkanes,
+
+Carbon Dioxide, and Nitrogen. AIChE J. 2004, 47, 1676-1682.
+
+21
+
+(54) Wilmer, C. E.; Kim, K. C.; Snurr, R. Q. An Extended Charge Equilibration Method. J. Phys.
+
+Chem. Lett. 2012, 3, 2506-2511.
+
+(55) Rappe, A. K.; Goddard III, W. A. Charge Equilibration for Molecular Dynamics Simulations.
+
+J. Phys. Chem. 1991, 95, 3358-3363.
+
+(56) Wilmer, C. E.; Snurr, R. Q. Towards Rapid Computational Screening of Metal-Organic
+
+Frameworks for Carbon Dioxide Capture: Calculation of Framework Charges via Charge
+
+Equilibration. Chem. Eng. J. 2011, 171, 775-781.
+
+(57) Ongari, D.; Boyd, P. G.; Kadioglu, O.; Mace, A. K.; Keskin, S.; Smit, B. Evaluating Charge
+
+Equilibration Methods To Generate Electrostatic Fields in Nanoporous Materials. J. Chem.
+
+Theory Comput. 2019, 15, 382-401.
+
+(58) Kadantsev, E. S.; Boyd, P. G.; Daff, T. D.; Woo, T. K. Fast and Accurate Electrostatics in
+
+Metal Organic Frameworks with a Robust Charge Equilibration Parameterization for High-
+
+Throughput Virtual Screening of Gas Adsorption. J. Phys. Chem. Lett. 2013, 4, 3056-3061.
+
+(59) Campañá, C.; Mussard, B.; Woo, T. K. Electrostatic Potential Derived Atomic Charges for Pe-
+
+riodic Systems Using a Modified Error Functional. J. Chem. Theory Comput. 2009, 5, 2866-
+
+2878.
+
+(60) Manz, T. A.; Sholl, D. S. Chemically Meaningful Atomic Charges that Reproduce the Elec-
+
+trostatic Potential in Periodic and Nonperiodic Materials. J. Chem. Theory Comput. 2010, 6,
+
+2455-2468.
+
+(61) Jablonka, K. M.; Ongari, D.; Smit, B. Applicability of Tail Corrections in the Molecular
+
+Simulations of Porous Materials. J. Chem. Theory Comput. 2019, 15, 5635-5641.
+
+(62) Ewald, P. P. The Calculation of Optical and Electrostatic Grid Potential. Ann. Phys. 1921, 64,
+
+253-287.
+
+22
+
+(63) Dubbeldam, D.; Torres-Knoop, A.; Walton, K. S. On the Inner Workings of Monte Carlo
+
+Codes. Mol. Simul. 2013, 39, 1253-1292.
+
+(64) Kandambeth, S.; Mallick, A.; Lukose, B.; Mane, M. V.; Heine, T.; Banerjee, R. Construction
+
+of Crystalline 2D Covalent Organic Frameworks with Remarkable Chemical (Acid/Base) Sta-
+
+bility via a Combined Reversible and Irreversible Route. J. Am. Chem. Soc. 2012, 134, 19524-
+
+19527.
+
+(65) Kandambeth, S.; Shinde, D. B.; Panda, M. K.; Lukose, B.; Heine, T.; Banerjee, R. En-
+
+hancement of Chemical Stability and Crystallinity in Porphyrin-Containing Covalent Organic
+
+Frameworks by Intramolecular Hydrogen Bonds. Angew. Chem. Int. Ed. 2013, 52, 13052-
+
+13056.
+
+(66) Shinde, D. B.; Kandambeth, S.; Pachfule, P.; Kumar, R. R.; Banerjee, R. Bifunctional Co-
+
+valent Organic Frameworks with two Dimensional Organocatalytic Micropores. Chem. Com-
+
+mun. 2015, 51, 310-313.
+
+(67) Groom, C. R.; Bruno, I. J.; Lightfoot, M. P.; Ward, S. C. The Cambridge Structural Database.
+
+Acta Cryst. 2016, B72, 171-179.
+
+(68) Myers, A. L.; Prausnitz, J. M. Thermodynamics of Mixed-Gas Adsorption. AIChE J. 1965,
+
+11, 121-127.
+
+(69) M.Simon, C.; Smit, B.; Haranczyk, M. pyIAST: Ideal adsorbed solution theory (IAST) Python
+
+package. Comput. Phys. Commun 2016, 200, 364-380.
+
+(70) Keil, F. J. In Adsorption and Phase Behaviour in Nanochannels and Nanotubes; Dunne, L. J.,
+
+Manos, G., Eds.; Springer Netherlands: Dordrecht, 2010; pp 9-40.
+
+(71) Krishna, R.; van Baten, J. M. Investigating the non-idealities in adsorption of CO2-bearing
+
+mixtures in cation-exchanged zeolites. Sep. Purif. Technol. 2018, 206, 208-217.
+
+23
+
+(72) Panagiotopoulos, A. Z. Direct Determination of Phase Coexistence Properties of Fluids by
+
+Monte Carlo in a New Ensemble. Mol. Phys. 1987, 61, 813-826.
+
+(73) Panagiotopoulos, A. Z.; Quirke, N.; Stapleton, M.; Tildesley, D. J. Phase Equilibria by Sim-
+
+ulation in the Gibbs Ensemble. Mol. Phys. 1988, 63, 527-545.
+
+(74) Hemmen, A.; Gross, J. Transferable anisotropic united-atom force field based on the Mie
+
+potential for phase equilibrium calculations: n-alkanes and n-olefins. J. Phys. Chem. B 2015,
+
+119, 11695-11707.
+
+(75) Chakraborti, T.; Adhikari, J. Phase Equilibria and Critical Point Predictions of Mixtures of
+
+Molecular Fluids Using Grand Canonical Transition Matrix Monte Carlo. Ind. Eng. Chem.
+
+Res. 2017, 56, 6520-6534.
+
+(76) Shah, M. S.; Siepmann, J. I.; Tsapatsis, M. Transferable Potentials for Phase Equilibria. Im-
+
+proved United-Atom Description of Ethane and Ethylene. AIChE J. 2017, 63, 5098-5110.
+
+(77) Hackett, C.; Hammond, K. D. Simulating the Effect of the Quadrupole Moment on the Ad-
+
+sorption of Nitrogen in Siliceous Zeolites. Microporous and Mesoporous Mater. 2018, 263,
+
+231-235.
+
+(78) Jain, S.; Dominik, A.; Chapman, W. G. Modified interfacial statistical associating fluid theory:
+
+A perturbation density functional theory for inhomogeneous complex fluids. J. Chem. Phys.
+
+2007, 127, 244904.
+
+(79) Mairhofer, J.; Xiao, B.; Gross, J. A classical density functional theory for vapor-liquid inter-
+
+faces consistent with the heterosegmented group-contribution perturbed-chain polar statistical
+
+associating fluid theory. Fluid Phase Equilib. 2018, 472, 117-127.
+
+24

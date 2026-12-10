@@ -1,0 +1,1565 @@
+Ensemble Learning of Partition Functions for the Prediction of
+Thermodynamic Properties of Adsorption in Metal−Organic and
+Covalent Organic Frameworks
+
+Published as part of The Journal of Physical Chemistry virtual special issue “Machine Learning in Physical
+Chemistry”.
+
+Caroline Desgranges and Jerome Delhommelle*
+
+Cite This: J. Phys. Chem. C 2020, 124, 1907−1917
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+
+ABSTRACT: We develop several ensemble learning models to predict the partition function of fluids adsorbed in nanoporous
+materials. The partition functions so obtained allow rapid access to all thermodynamic properties of adsorption and provide an
+assessment of the performance of these materials over a wide range of conditions, without performing additional simulations. We
+examine different types of applications related to the environment and energy, including carbon capture and storage in IRMOF-1,
+hydrogen storage in COF-102, as well as the separation of light hydrocarbons, methane, and ethane in COF-102 and COF-108. A
+diversity ensemble learning approach, in which predictions obtained from neural networks with different architectures are averaged,
+is found to provide the most accurate predictions. Comparisons with simulation results obtained using grand-canonical Monte Carlo
+simulations and flat-histogram methods establish the versatility of the ensemble learning model. Most notably, the new insights
+brought by the ensemble learning predictions include the rapid determination of the selectivity and of the desorption free energy
+over a wide range of operating conditions (pressure or mole fraction of the gas feed). This, in turn, provides a means to assess rapidly
+the performance of nanoporous materials for separation purposes, as well as of the energetic cost to regenerate the adsorbent.
+■INTRODUCTION
+
+Metal−organic frameworks (MOFs), as well as covalent
+organic frameworks (COFs), are extremely versatile nanoporous materials and, as such, have drawn considerable interest
+in recent years.1−9 Their versatility stems from the
+considerable freedom one has in the design of these
+materials,10 specifically in the choice of the metal ions and
+organic linkers of MOFs. This, in turn, allows one to tailor the
+dimensions of the MOF pores and to fine-tune the selectivity
+of the MOFs by making it particularly efficient for the
+adsorption of a specific chemical. This has led MOFs to
+become extremely promising candidates for the storage of
+methane for energy applications,11−14 as well as for carbon
+capture and sequestration.15−17 Because only light elements
+such as H, B, C, N, and O enter the composition of COFs,18
+
+COFs have a low density, which makes them especially
+appealing for gas storage in H2- and CH4-powered vehicles, in
+
+addition to their greater stability when compared to
+MOFs.19,20 Furthermore, given the selectivity of adsorption
+in MOFs and COFs, these materials have the potential to
+improve tremendously the efficiency of separation of
+mixtures,21 which account for up to 15% of the world's energy
+consumption.22
+
+In this work, we develop a machine learning (ML) approach
+to predict all thermodynamic properties of adsorption for
+single-component systems and binary mixtures, including,
+among others, the adsorption isotherms, the free energy of
+desorption (a key property in determining the cost of
+
+Received:
+August 19, 2019
+Revised:
+December 31, 2019
+Published: December 31, 2019
+
+Article
+pubs.acs.org/JPCC
+
+© 2019 American Chemical Society
+
+1907
+https://dx.doi.org/10.1021/acs.jpcc.9b07936
+
+J. Phys. Chem. C 2020, 124, 1907−1917
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​124/​3/​1907/​15960812/​jp9b07936.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+regenerating the adsorbent), and the selectivity of the materials
+toward one of the mixture components. Using structural and
+chemical descriptors, ML23−25 has been applied recently to
+screen MOFs for methane,26−28 carbon dioxide,29−31 and
+hydrogen32,33 adsorption performance. ML has also been
+recently combined with either ab initio34 or molecular
+simulation24,35 to augment the training data set or test the
+ML predictions. Here we focus on an ensemble learning
+approach36 that allows us to leverage the ability of flat
+histogram simulations to determine the partition function of
+adsorbed fluids. Indeed, recent work using Expanded Wang−
+Landau (EWL) simulations37−40 or the Transition Matrix
+Monte Carlo methods41,42 have led to a thorough thermodynamic characterization of adsorption processes. In recent work,
+we showed how an artificial neural network (ANN) could be
+trained to predict the partition function for bulk phases,43
+
+locate phase transitions,44 and simulate nucleation events.45
+
+Our approach here consists of using ensemble learning to learn
+the canonical partition function of single-component and
+binary mixtures adsorbed in MOFs and COFs. The key aspect
+here is that once the canonical partition function is known for
+all number of molecules N and temperatures T the grandcanonical partition function and all averages in the grandcanonical ensemble can be quickly evaluated. Indeed, this
+means that the grand potential is known, and all thermodynamic properties can be readily obtained through the statistical
+mechanics formalism.37,38 Ensemble learning bolsters the
+performance of ML predictions by combining the results
+obtained with different ANNs. Here we assess the performance
+of several ensemble learning strategies on the adsorption of
+single-component systems of relevance for energy and
+environmental applications, CO2 and H2, and predict their
+adsorption behaviors over a wide range of pressures and
+temperatures. We then generalize the ML predictions to binary
+mixtures of light hydrocarbons, containing CH4 and C2H6, for
+separation applications and predict the selectivity and
+thermodynamic properties of adsorption over a wide range
+of pressures, mole fractions, and temperatures. This includes
+the desorption free energy, which measures the amount of
+energy necessary to regenerate the porous material after its use
+and which contributes directly to the operating costs in
+practical applications. In particular, we show how the ML
+predictions provide new tools to assess the performance of
+nanoporous materials, in terms of loading and costeffectiveness, by providing maps of the excess loading and
+desorption free energies as a function of the operating
+conditions. We add that the great advantage of the ML
+model is its ability to predict instantly the properties for a new
+set of operating conditions, e.g., pressure or mole fraction of
+the gas feed, without performing any additional simulation.
+
+The paper is organized as follows. In the next section, we
+present the simulation methods and force fields used to
+generate the data set used for training and validating the ML
+model, as well as the ANNs and ensemble learning methods
+for the prediction of the partition functions of the adsorbed
+fluids and mixtures. We also briefly discuss how the ML
+predictions for the partition function provide access to the
+adsorption isotherms, desorption free energies, and selectivities
+of the nanoporous materials toward specific adsorbates. We
+then show how the ML approach can provide new tools to
+assess systematically the performance of nanoporous materials
+by providing maps of the adsorption properties, such as
+selectivity and desorption free energies in the case of mixtures,
+
+as a function of the operating conditions, before drawing the
+main conclusions from this work in the last section.
+■COMPUTATIONAL METHODS AND MODELS
+
+Expanded Wang−Landau Simulations. We perform
+EWL simulations37,46−49 to generate the data set used for
+training the ANNs and for testing the ML predictions. EWL
+simulations provide an estimate for the partition function of
+fluids confined in nanoporous materials.37,50 EWL are Monte
+Carlo (MC) simulations, implemented within a grandcanonical ensemble, that rely on the Wang−Landau
+method51−56 to sample extensively all configurations of the
+system. Moreover, the Wang−Landau sampling is combined
+with the expanded ensemble method57−61 to split the
+insertion/deletion steps into M steps to ensure high acceptance
+rates and, in turn, highly accurate values for the partition
+function.46 The output of EWL simulations includes the
+partition functions Θ(μ, V, T) (single-component system) and
+Θ(μ1, μ2, V, T) (binary mixtures) for the adsorbates, defined as
+
+∑
+
+∑∑
+
+μ
+λ
+
+μ
+μ
+λ
+λ
+
+Θ
+=
+
+Θ
+=
+
+=
+
+∞
+
+=
+
+∞
+
+=
+
+∞
+
+V T
+Q N V T
+
+V T
+Q N N
+V T
+
+( ,
+,
+)
+(
+,
+,
+)
+
+(
+,
+,
+,
+)
+(
+,
+,
+,
+)
+
+N
+
+N
+
+N
+N
+
+N
+N
+
+0
+
+1
+2
+0
+0
+1
+2
+1
+2
+
+1
+2
+
+1
+2
+
+(1)
+
+in which the Q(N, V, T) and Q(N1, N2, V, T) functions are
+evaluated dynamically during the EWL simulations; μ, λ, μi,
+and λi (i = 1, 2) are the chemical potentials and activities in the
+single-component and in the binary mixture, respectively.
+
+Simulation details are as follows. For the adsorption of CO2and CH4-based mixtures, we use the TRAPPE force field for
+CO2, CH4, and C2H6
+
+62,63 and the Dreiding force field,64 with
+the interactions between unlike sites estimated through the
+Lorentz−Berthelot combining rules. This approach yields
+results in very good agreement with the adsorption isotherms
+for these fluids in MOFs and COFs.11,15,17,65 For the
+adsorption of H2 in COFs, we use the force field developed
+by Goddard and co-workers, which models the H2 molecule as
+two interaction sites interacting with the COFs atoms through
+a Morse functional form, which performs very well for these
+systems.19,39 MC steps consist of translations (37.5% of the
+MC steps), rotations of a single molecule (37.5%), or changes
+in the number of molecules (25%). The EWL process updates
+the partition function according to an iterative process. Each
+iteration is associated with a given value of the convergence
+factor f, with f1 = e for the first iteration, f 2 =
+f1 for the second
+iteration, and so forth until the convergence factor becomes
+less than 10−8, which is achieved after 27 iterations. All
+simulation parameters used in this work are the same as those
+in previous work.37,39,40
+
+Ensemble Learning of Partition Functions. Our
+ensemble learning approach consists of considering a
+collection of predictors and combining their predictions to
+maximize accuracy.66 Building on our prior work,43−45 we use
+ANNs, with a feed-forward structure and back-propagation
+error calculation,67−71 as base predictors for the partition
+functions. Each of the ANNs includes four layers corresponding to the input layers, with neurons for N, T or N1, N2, and T
+depending on the system, two hidden layers with h1 and h2
+neurons, and the output layer, with neurons for Q(N, V, T),
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://dx.doi.org/10.1021/acs.jpcc.9b07936
+
+J. Phys. Chem. C 2020, 124, 1907−1917
+1908
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​124/​3/​1907/​15960812/​jp9b07936.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+E(N, V, T), Q(N1, N2, V, T), and E(N1, N2, V, T), where E
+denotes the potential energy of the adsorbed fluid or mixture.
+
+We obtain the following analytic expression for the ML
+prediction for QML
+
+Ä
+
+Ç
+
+ÅÅÅÅÅÅÅÅÅÅÅÅÅ
+
+i
+
+k
+
+jjjjjjj
+
+Ä
+
+Ç
+
+ÅÅÅÅÅÅÅÅÅÅÅ
+
+i
+
+k
+
+jjjjjj
+
+É
+
+Ö
+
+ÑÑÑÑÑÑÑÑÑÑÑ
+
+y
+
+{
+
+zzzzzzz
+
+É
+
+Ö
+
+ÑÑÑÑÑÑÑÑÑÑÑÑ
+∑
+∑
+∑
+=
++
++
++
+
+=
+=
+=
+Q
+f
+b
+W
+l
+f
+b
+W
+j l f
+b
+W
+i j G
+(3, 4, , 1)
+(2, 3, , )
+(1, 2, , )
+
+l
+
+h
+
+j
+
+h
+
+i
+
+i
+ML
+
+4
+3
+1
+3
+2
+1
+2
+1
+1
+
+3
+2
+1
+
+(2)
+
+In this equation, W(i −1, i, l, j) is the weight matrix
+connecting neuron l from layer i −1 to neuron j from layer i,
+the f i functions are the activation functions, here chosen to be
+the tanh function for i = 1, 2, 3 and the linear function for i = 4,
+the bi functions are bias nodes that act as adjustable offsets, and
+Gi are the input neurons. The weight matrix W is initially filled
+with random numbers (all members of the ensemble have the
+same exact starting weight matrix) and optimized by
+minimizing the squared error function using a backpropagation algorithm, as detailed in previous work.43 Here,
+in the ML optimization, both the partition function Q and its
+gradient E are used to reduce overfitting and improve the
+quality of the network predictions, as shown in previous
+work.43,68,70
+
+We then test five different ensemble learning strategies to
+generate the k members of the ensemble. First, we carry out kfold cross-validations by training a collection of ANNs with
+exactly the same architecture on randomized subsets of the
+training data set and use the k models as an ensemble.72
+
+Training data sets are generated as randomized subsets of the
+entire data set using a conventional k-fold approach.
+Specifically, the data is split into k randomized subsets, with
+one of the k sets serving as a testing data set and the remaining
+groups constituting the training data set. The ANN weights are
+then optimized on the training data set, and this process is
+repeated a total of k times. While the ML model can be seen as
+acting as an interpolator over the range of conditions covered
+by the training data set, its benefit is clearly in the ability of the
+model to extrapolate to conditions beyond those included in
+the training data set, such as, e.g., in the supercritical regime of
+adsorption, as studied here in the case of CO2 in IRMOF-1.
+
+We choose h1 = 8 and h2 = 5 for the network architecture as
+short tests show that it is a good accuracy/efficiency
+compromise. Second, we implement a bootstrap aggregation
+(bagging)73 approach with replacement to generate k training
+subsets with different sample densities. Third, we use a
+diversity approach and vary the number of neurons in the
+hidden layers h1 and h2 trained on the k randomized subsets.74
+
+In these three strategies, the estimates are then averaged over
+the k members of the ensemble to yield the ML predictions.
+Fourth, we use a weight averaging approach75 and average the
+optimized weight matrix W trained over the k randomized
+subsets to obtain the ML model. Fifth, we combine bagging
+and the averaging of the optimized weight matrix W trained
+over the k randomized subsets with replacement. We add that
+our approach differs from Bayesian ANNs. While Bayesian
+ANNs provide a probability distribution for the weights, our
+approach consists of generating an ensemble of ANNs by
+varying the training data sets and network architecture. In our
+approach, all ANNs are equally probable, and ensemble
+predictions are obtained by simply averaging over the
+predictions by each of the members of the ensemble. As
+shown below, this method converges very quickly with the
+ensemble size. It also allows one to obtain accurate values for
+the partition function and for the free energyas with the
+
+Bayesian regularized neural networks of Sidky and Whitmer76
+
+or as shown by a recent stochastic neural network approach.77
+
+In other words, by simply carrying out numerical averages over
+a set of numbers/predictions, we recover the correct statistics
+for the thermodynamic ensemble.
+
+Throughout this work, the performance of each of the
+predictors and of the ensemble will be given in terms of the
+root-mean-squared error (RMSE) defined as
+
+∑∑
+=
+−
+
+=
+Q
+s
+Q k V T
+Q
+k V T
+RMSE(
+)
+1
+(
+( ,
+,
+)
+( ,
+,
+))
+
+i
+
+s
+
+k
+
+i
+i
+i
+i
+i
+i
+1
+
+ML
+2
+
+i
+
+(3)
+
+In this equation, s denotes the number of samples used in the
+training/testing process. In practice,43 we carry out the
+optimization using ln Q rather than Q, given the large values
+taken by the partition function for large N. Furthermore, the
+values for ln Q are normalized by the maximum value reached
+over all possible N and T for a given system, meaning that the
+data sets used for the training of ANNs include values between
+0 and 1 for the partition function.
+We now comment on the significance and value of RMSEs
+for the partition function. The absolute RMSE between EWL
+simulations, carried out on the same system (i.e., a simulation
+cell of volume V, initially empty, and at a temperature T) but
+with different random seeds, is 0.0001.46 This deviation is of
+the same order as that between an EWL result and the results
+from another high-accuracy flat-histogram method, such as,
+e.g., the Transition Matrix Monte Carlo method.78 This means
+that EWL simulations provide a partition function within a
+RMSE of 0.0001 of the true partition function. Then, we look
+at partially converged EWL results. A RMSE of 0.01 is typically
+reached after 7 iterations (out of 27 for a complete EWL
+simulation). This leads, for instance, to relative deviations
+reaching about 16% for the density and pressure. This is the
+reason why we aim for an ensemble method to obtain results
+that are an order-of-magnitude more accurate.
+
+Thermodynamic Properties of Adsorption. The ML
+predictions for the partition function give access to all
+properties of the system. We provide here only a brief account
+of the formalism for a single-component system as it can be
+readily extended to a binary mixture. The knowledge of the
+partition function gives access to the grand potential79 Ω
+
+μ
+Ω = −
+Θ
+k T
+V T
+ln
+( ,
+,
+)
+B
+(4)
+
+and to the number distribution p(N)
+
+λ
+
+λ
+=
+
+∑
+p N
+Q N V T
+
+Q k V T
+( )
+(
+,
+,
+)
+
+( ,
+,
+)
+
+N
+
+k
+
+k
+(5)
+
+From there, the average number of adsorbed molecules ⟨N⟩=
+∑N N × p(N) and thus the adsorption isotherm can be
+calculated. The properties of the adsorbate follow from
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://dx.doi.org/10.1021/acs.jpcc.9b07936
+
+J. Phys. Chem. C 2020, 124, 1907−1917
+1909
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​124/​3/​1907/​15960812/​jp9b07936.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+i
+k
+jjj
+
+y
+{
+zzz
+∑
+
+μ
+= Ω +
+⟨⟩
+
+=
++
+
+=
++
+
+A
+N
+
+G
+A
+P V
+
+U
+E
+N
+n Nk T p N
+( )
+2
+( )
+
+N
+
+g
+
+pot
+
+f
+
+B
+
+(6)
+
+where nf is the number of degrees of freedom for the adsorbate
+and Pg is the external pressure of the gas phase, in equilibrium
+with the adsorbed fluid, for a given value of μ. The
+correspondence between the chemical potential μ and the
+external pressure of the gas was obtained from previous EWL
+simulations of the bulk,46 using the same models for the
+adsorbates as those used in this work. The other thermodynamic properties, including enthalpy and entropy, can be
+obtained from there through H = U + PgV and
+=
+−
+S
+A
+U
+T .
+To determine the thermodynamic functions of immersion
+and desorption, we follow Myers and Monson's approach and
+model adsorption in a two-step process.79 The first step is
+isothermal compression of the gas from its reference state to
+the equilibrium pressure P. The second step is an isothermal−
+isobaric immersion of the clean MOF/COF in the compressed
+gas. The compression Gibbs free energy is obtained from
+
+μ
+μ
+Δ
+=
+−
+G
+N (
+)
+comp
+e
+
+0
+(7)
+
+where Ne is the excess number of molecules adsorbed, μ the
+chemical potential of the adsorbate, and μ0 the chemical
+potential for the reference state. Ne is given by
+
+ρ
+=
+−
+N
+N
+V
+e
+void g
+(8)
+
+in which Vvoid is the void volume of the porous material and ρg
+the gas-phase density. We use the method of Myers and
+Monson79 to calculate the void volume for all MOFs and
+COFs using helium as a probe atom.80
+
+The immersion step is a function of the physical properties
+of the adsorbent, and the corresponding free energy is
+calculated as
+
+μ
+μ
+Δ
+= Δ
+−Δ
+= Δ
+−
+−
+G
+G
+G
+G
+N (
+)
+imm
+e
+comp
+e
+e
+
+0
+(9)
+
+where ΔGe = G −Vvoidρgμ is the differential Gibbs free energy.
+
+The desorption Gibbs free energy is then obtained as the
+excess grand potential |Ωe| = −ΔGimm. This quantity is equal to
+the minimum isothermal work required to regenerate the
+adsorbent, i.e., remove all adsorbed molecules until the
+adsorbent density is the same as the external gas pressure. It
+gives a measure of the operating costs for the separation
+process and provides a basis for the ranking of the performance
+of MOFs and COFs.
+■RESULTS AND DISCUSSIONS
+We start by commenting on the results obtained with the
+diversity ensemble average (E average) strategy on the example
+of the adsorption of CO2 in IRMOF-1. Using ANNs with
+randomly chosen numbers of neurons in the two hidden layers,
+we train the ANNs until the squared error sum becomes less
+than 10−5 for each of the ANNs. We show in Figure 1a the
+average RMSEs, taken over the number Ne of ANNs
+considered in the ensemble, for the training and validation
+data sets. In all cases, the RMSEs for the training and
+validation data sets are of the same order, showing that the
+ANN architecture used here leads to good models and does
+not result in any overfitting. The next step consists of carrying
+
+out the ensemble average of the predictions and obtaining the
+diversity (E average) RMSE as a function of Ne. The
+performance of the resulting model is plotted against Ne in
+Figure 1a. The graph shows that this RMSE reaches a plateau
+for Ne ≥8 and that the diversity (E average) strategy provides
+accurate predictions of the partition function of CO2 in
+IRMOF-1.
+
+We now compare the performance of the different ensemble
+learning strategies outlined above to the adsorption of CO2 in
+IRMOF-1. Specifically, the performance of the diversity (E
+average) strategy is tested against k-fold approaches, using
+either an ensemble average of the predictions (E average) or a
+weight matrix W averaged over the Ne ANNs (W average) and
+bagging approaches (either E or W averages). To assess the
+efficiency of these strategies, we use the same convergence
+condition for all, i.e., when the squared error sum becomes less
+than 10−5 for each of the ANNs trained in the ensemble. The
+results obtained with the diversity (E average) strategy, shown
+in Figure 1a, are used as the reference in the calculation of the
+relative deviation exhibited by the other strategies and plotted
+in Figure 1b as a function of Ne. The relative deviations are all
+
+Figure 1. Performance of ensemble learning strategies: (a) RMSE
+obtained for an ensemble (E) average using the diversity approach
+and (b) relative deviation from the diversity ensemble averages for
+each of the other four strategies (W averages correspond to
+predictions carried out with averaged weight matrices).
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://dx.doi.org/10.1021/acs.jpcc.9b07936
+
+J. Phys. Chem. C 2020, 124, 1907−1917
+1910
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​124/​3/​1907/​15960812/​jp9b07936.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+found to be positive and always greater than 3%, which
+indicates that the diversity (E average) strategy is the most
+accurate ensemble learning approach here. We also observe for
+small Ne some fluctuations in the relative deviation, which
+varies from about 3 to 6%, due to the random characteristics of
+the Ne ANNs used in the diversity approach. Finally, we
+observe as a general trend that carrying out an ensemble
+average of the predictions gives more accurate results than ML
+predictions based on an average of the weight matrix W. The
+results presented in Figure 1 point to an overall greater
+accuracy and reliability of the diversity (E average) approach.
+We thus select this approach in the rest of this work with Ne =
+8 for all systems and decrease the convergence condition for
+the squared error sum to 2 × 10−6 to optimize further the
+weights and obtain very accurate results for the adsorption
+properties (the gradient for the RMSE is found to be less than
+2 × 10−12 per step, which shows that the optimization process
+has converged).
+
+The results for the ML predictions for the partition function
+are shown in Figure 2 and plotted against the data obtained
+
+from the EWL simulations. The plot shows that the ML
+predictions using the diversity (E average) approach are very
+accurate across the whole N and T interval. This establishes
+that this ensemble learning strategy provides a reliable way to
+predict the partition function of confined CO2 for both lowdensity and high-density adsorbed phases and over a wide
+range of temperatures, extending well into the supercritical
+regime.
+
+We can use the ML predictions for the Q(N, V, T) functions
+to predict the adsorption isotherms of CO2. For this purpose,
+we first apply eq 5 to obtain the number distribution p(N) as a
+function of the chemical potential μ and then the number of
+molecules adsorbed through ⟨N⟩= ∑N N × p(N). We plot the
+resulting adsorption isotherms in Figure 3a for temperatures
+spanning the supercritical regime for CO2. We provide a
+comparison between the ML predictions for the adsorption
+isotherms and the simulated adsorption isotherms for temperatures between 320 and 360 K. The plot shows that there is
+very good agreement between the two types of adsorption
+isotherms, thereby establishing that the ensemble learning of
+
+the partition function provides a robust means to predict the
+adsorption properties. We also extend the ML predictions to
+temperatures beyond the range examined in the simulations at
+360 K and show in Figure 3a that the ML predictions transfer
+well to conditions outside of the range for which the ANNs are
+trained. The ML predictions can also be used to determine the
+excess properties of adsorption and thus allow for a direct
+comparison with the experiment, in which excess adsorption
+isotherms rather than absolute adsorption isotherms are
+obtained. To test the reliability of the ML predictions for
+excess properties, we focus on the adsorption isotherm
+obtained at 360 K and compute the excess number adsorbed
+from eq 8. The resulting absolute and excess adsorption
+isotherms are shown for both the ML approach and the
+simulations in Figure 3b. The plot shows excellent agreement
+between the two approaches for the two types of isotherms.
+Most notably, we recover the bell-shaped excess adsorption
+isotherm characteristic of adsorption in the supercritical
+regime, as discussed by Myers and Monson.79
+
+Using this approach, we now focus on the adsorption and
+storage of H2 in COFs. More specifically, we carry out the
+optimization of eight ANNs with numbers of neurons in the
+two hidden layers chosen randomly between 5 and 10, using a
+
+Figure 2. Comparison between the ML predictions for the partition
+function of adsorbed CO2, QML(N, V, T), and the EWL simulation
+results, QEWL(N, V, T), in IRMOF-1. Here the number of molecules
+per unit cell N varies from 0 to 220, while T varies from 220 to 360 K.
+
+Figure 3. Adsorption isotherms for CO2 in IRMOF-1: (a) ML
+predictions and simulation results for supercritical CO2 and (b)
+absolute and excess adsorption isotherms at T = 360 K.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://dx.doi.org/10.1021/acs.jpcc.9b07936
+
+J. Phys. Chem. C 2020, 124, 1907−1917
+1911
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​124/​3/​1907/​15960812/​jp9b07936.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+convergence condition for the squared error sum set to 2 ×
+10−6 and randomized training sets according to a five-fold
+cross-validation scheme. This leads us to obtain ensembleaveraged predictions for the partition function with a RMSE of
+1.56 × 10−3. We then use the ML predictions for the partition
+function to determine the adsorption isotherms, following the
+same procedure as that outlined for CO2. We show in Figure
+4a the resulting ML predictions for the adsorption isotherms of
+
+H2 in COF-102 for temperatures ranging from 77 to 298 K. A
+comparison of the ML predictions with the simulation results
+from EWL simulations is shown as an insert and establishes
+that the ensemble-averaged QML(N, V, T) is of high quality
+because it leads to an excellent agreement with the EWL
+results. We also provide a comparison with an adsorption
+isotherm obtained under cryogenic conditions using grandcanonical Monte Carlo (GCMC) simulations.19 Figure 4a
+shows that GCMC results and ML prediction adsorption
+isotherms are in very good agreement, validating the reliability
+of the ensemble learning approach for the prediction of
+adsorption isotherms. The next step consists of using the ML
+predictions to determine the thermodynamic properties of
+desorption, including the desorption free energy that measures
+
+the cost of completely regenerating the adsorbent. We plot in
+Figure 4b a comparison of the ML predictions for |Ωe|, as well
+as for the desorption enthalpy and entropy, to the desorption
+properties found in previous simulations using the same
+models for the adsorbate and the COF39 at 77 K. Figure 4b
+shows that there is excellent agreement between the two
+methods and establishes the accuracy of the ML predictions for
+the desorption thermodynamic functions.
+
+Turning to the case of mixtures, we examine how the
+diversity ensemble learning approach performs for the
+adsorption of an ethane−methane mixture in COFs at 300
+K. For mixtures, ensemble learning is carried out with the same
+numbers of members in the ensemble (8) and criterion for
+convergence (squared error below 2 × 10−6). In the case of a
+binary mixture, the partition function becomes Q(N1, N2, V,
+T), in which N1 and N2 denote the numbers of molecules of
+ethane and methane, respectively. We show in Figure 5a the
+
+ML predictions for the partition function surface obtained as a
+function of N1 and N2. The ML surface plotted in Figure 5a is
+smooth, confirming that the ML model has not resulted in any
+overfitting. To assess the accuracy of the ML predictions for
+the partition function surface, we also show in Figure 5b the
+
+absolute deviation, defined as
+Q
+N N V T
+
+Q
+N N V T
+
+log
+(
+,
+,
+,
+)
+
+log
+(
+,
+,
+,
+)
+
+ML
+
+1
+2
+EWL
+
+1
+2
+, between the
+
+Figure 4. Adsorption of H2 in COFs: (a) ML predictions and
+simulation results for the adsorption isotherms of H2 in COF-102 and
+(b) desorption functions in COF-102 at 77 K (simulation results for
+the desorption free energy are taken from previous work39).
+
+Figure 5. Adsorption of ethane−-methane mixtures in COF-102 at
+300 K: (a) ML predictions for the partition function surface QML(N1,
+N2, V, T) and (b) absolute deviation between the ML predictions and
+the EWL simulation results.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://dx.doi.org/10.1021/acs.jpcc.9b07936
+
+J. Phys. Chem. C 2020, 124, 1907−1917
+1912
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​124/​3/​1907/​15960812/​jp9b07936.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+ML predictions and the EWL simulation results. The results
+show that the ML predictions are within 1% of the simulation
+results for almost the entire range of (N1, N2) and only rise to
+3% in the region where log Q(N1, N2, V, T) is close to 0 or,
+equivalently, when both N1 and N2 are close to 0.
+
+To assess the ability of the ML model to predict accurately
+the thermodynamic properties of adsorption, we provide a
+comparison with EWL simulation results in Figure 6. The top
+
+panel shows that the ML predictions are in excellent agreement
+with the simulation results for the excess numbers of both
+ethane and methane molecules adsorbed in COF-102. This
+implies that the ML predictions will thus be able to perform
+very well for the adsorption isotherms. Moving on to the
+thermodynamic properties, we examine the capability of the
+ML model to predict the excess Gibbs free energy (Ge), excess
+enthalpy (He), and excess entropy (Se). As shown in the
+bottom panel, both the ML predictions and EWL simulation
+results capture the predominance of the entropic contribution
+to Ge. This finding is consistent with the fact that the operating
+conditions (300 K) are above the critical temperature of both
+methane and ethane, thus leading to adsorbed phases with a
+high entropy. Again, we observe that there is very good
+agreement for the thermodynamic properties of adsorption
+between the ML model and the EWL simulation results. This
+establishes the accuracy and reliability of the ensemble learning
+strategy for the prediction of mixture properties in nanoporous
+materials.
+
+Applying the same approach to the adsorption of CH4−
+C2H6 in COF-108, we can now test the ability of the ML
+predictions to assess and rank the relative performance of two
+similar nanoporous materials, COF-102 and COF-108. We
+plot Ne of the two components for the two COFs in Figure 7.
+COF-102 is shown to adsorb greater amounts of hydrocarbons
+at low pressure. This is in line with previous results on the
+adsorption of light hydrocarbons65 in COFs and can be
+attributed to the stronger adsorbate−adsorbent interactions in
+COF-102, when compared to COF-108. Furthermore, the
+ratio NE
+
+e:NM
+
+e is also greater for COF-102 than that for COF-
+
+108. This reveals the better selectivity of COF-102 toward the
+adsorption of ethane, in agreement with prior simulations
+using the same force field.40 This, in turn, shows that the ML
+model can reliably rank the relative performance of different
+frameworks.
+
+The great advantage of the ML model is its ability to predict
+instantly the properties for a new set of operating conditions,
+e.g., pressure or mole fraction of the gas feed, without
+performing any additional simulation. This means that the ML
+model can map the performance of the nanoporous material,
+measured for instance through the selectivity, and the related
+energetic cost incurred during the adsorption process,
+measured through the desorption free energy. Focusing on
+COF-102, we use the ML predictions to map the selectivity of
+COFs toward the adsorption of ethane as a function of the
+operating conditions. For this purpose, we determine the
+excess numbers for ethane and methane by applying eqs 5 and
+8 to the ethane−methane binary mixture. This, in turn,
+provides the selectivity toward ethane SE according to
+
+=
+S
+x
+x
+y
+y
+(
+/
+)/( /
+)
+E
+E
+M
+E
+M
+(10)
+
+in which xE and xM are the excess mole fractions for ethane and
+methane in the adsorbed phase and yE and yM are the mole
+fractions in the gas phase.
+
+The selectivity map obtained with the ML model is shown in
+Figure 8a for mixtures with a mole fraction in methane
+between 40 and 60% and for pressures up to 50 bar (the range
+for the pressure and mole fraction is dictated by the range of
+pressures for which the relation between P and the chemical
+potential of the two components μM and μE has been
+determined for this force field in previous simulation
+work40). The map shows that, while the selectivity of COF-
+102 toward the adsorption of ethane remains above 7 for the
+entire range of yM and P, a maximum selectivity, greater than
+10, can be achieved for intermediate pressures that are between
+5 and 10 bar, in line with the observations from previous
+work.40 We add that this finding remains valid for all values of
+yM and is even more pronounced when yM gets close to 0.4.
+Here, the ML model provides a very rapid estimate of the gas
+feed conditions optimizing the selectivity of the adsorbent.
+Turning to the desorption free energy map, the ML model is
+
+Figure 6. Adsorption of ethane−methane mixtures in COF-102:
+(top) Comparison between ML predictions (squares) and EWL
+simulation results (circles) for the excess number of ethane (NE
+
+e) and
+methane (NM
+
+e ) molecules adsorbed and (bottom) excess thermodynamic function as predicted by ML (squares) and simulations
+(circles).
+
+Figure 7. Ranking COFs using ML for a gas feed with YM = 0.5: ML
+predictions for COF-102 (in black) and for COF-108 (in red) are
+compared for the excess number of methane molecules adsorbed per
+unit cell (NM
+
+e ) and for the excess number of ethane molecules
+adsorbed per unit cell (NE
+
+e).
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://dx.doi.org/10.1021/acs.jpcc.9b07936
+
+J. Phys. Chem. C 2020, 124, 1907−1917
+1913
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​124/​3/​1907/​15960812/​jp9b07936.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+also shown to have a very rapid overview of the energy cost for
+the adsorption process because the free energy of desorption
+provides a measure of the amount of energy necessary to
+regenerate the adsorbent.79 The map shows that the
+desorption free energy steadily increases over the 1−50 bar
+range, with |Ωe| being multiplied by a factor of about 1.5 when
+P goes from 10 to 50 bar. This trend corresponds to the
+increase in the number of molecules adsorbed for both ethane
+and methane as the pressure increases. The two maps for
+selectivity and desorption free energy thus allow for a direct
+choice of conditions of operation for a given application. If
+capturing as much ethane as possible is the goal, then having a
+pressure of 50 bar will achieve this for an energy cost of about
+120 kJ/kg and a selectivity SE of 7. On the other hand, if the
+separation of the two hydrocarbons is paramount, then the
+selectivity map suggests conditions of pressure at around 10
+bar, leading to a value of SE of 10 and an energy cost of about
+80 kJ/kg.
+We finally consider another application of ensemble learning
+approaches to the determination of the canonical partition
+function of confined fluid. For this purpose, we use a set of
+partially converged EWL simulations as the training data set.
+Specifically, we include EWL results obtained after 14, 15, and
+16 iterations (out of the 27 for the full EWL simulations).
+These are obtained after sampling about 200 million
+configurations rather than 2 billion configurations as for the
+full EWL simulations. This provides a data set with a RMSE on
+the order of 10−3 with respect to the full EWL results, as shown
+in the inset of Figure 9. We then train a diversity ensemble of
+ANNs on this data set and present the results obtained in the
+case of CO2 adsorbed in IRMOF-1. Figure 9 provides a
+comparison of the ensemble learning prediction with the full
+EWL partition function. This shows that excellent agreement
+with the results from the full EWL simulations can be obtained
+for 1/10 of the CPU costs. We add that this procedure can be
+readily applied to any flat histogram sampling method/any
+property determination from the density of states in a system.
+■CONCLUSIONS
+
+In this work, we use machine learning (ML) and, more
+specifically, ensemble learning strategies to predict the
+partition function of molecular fluids adsorbed in metal−
+and covalent organic frameworks (MOFs and COFs,
+respectively). This, in turn, provides rapid access to all
+
+thermodynamic properties of adsorption, including the
+adsorption isotherms and the excess thermodynamic properties
+of adsorption, including the entropy and Gibbs free energy of
+the adsorbed fluid. The additional advantage of a ML-based
+model is its ability to provide an assessment of the
+performance of these materials over a wide range of conditions,
+without performing additional simulations. To determine the
+best ensemble learning strategies, we test several approaches
+including k-fold cross-validations, bagging, weight matrix
+averaging, as well as a diversity approach. The latter, which
+consists of averaging the predictions over an ensemble of
+artificial neural networks (ANNs) with different architectures
+(specifically, different numbers of neurons in the hidden
+layers), is found to be the most accurate for the partition
+functions of adsorbed fluids. We apply this approach to singlecomponent systems, including CO2 in IRMOF-1 and H2 in
+COF-102, as well as to binary mixtures of CH4−C2H6 in COF-
+102 and COF-108 and establish the accuracy and versatility of
+this ensemble learning approach through comparisons with
+results from prior work. We also leverage the transferability of
+
+Figure 8. ML performance maps for the adsorption of ethane−methane mixtures (0.4 < yM < 0.6) in COF-102: (a) Selectivity SE toward ethane
+adsorption against P and yM (dimensionless) and (b) free energy of desorption (in kJ/kg).
+
+Figure 9. Ensemble learning on a set of partially converged EWL
+simulations for CO2 in IRMOF-1. (Inset) RMSE of a partially
+converged EWL simulation as a function of the iteration number.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://dx.doi.org/10.1021/acs.jpcc.9b07936
+
+J. Phys. Chem. C 2020, 124, 1907−1917
+1914
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​124/​3/​1907/​15960812/​jp9b07936.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+ensemble learning predictions to determine the thermodynamic properties of adsorption over a wide range of conditions.
+This leads us to obtain maps for adsorption selectivity and for
+the desorption free energy. These maps are especially useful in
+evaluating nanoporous materials for separation purposes.
+Indeed, the mapping of the selectivity as a function of the
+operating conditions, the pressure and composition of the gas
+feed, allows for rapid optimization of the process, while the
+mapping of the free energy of desorption readily provides an
+assessment of the energetic cost of regenerating the adsorbent.
+■AUTHOR INFORMATION
+Corresponding Author
+
+Jerome Delhommelle
+orcid.org/0000-0002-6498-
+6927; Email: jerome.delhommelle@und.edu
+
+Other Author
+
+Caroline Desgranges
+orcid.org/0000-0003-4171-
+5750
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.jpcc.9b07936
+
+Notes
+The authors declare no competing financial interest.
+■REFERENCES
+
+(1) Li, H.; Eddaoudi, M.; O'Keeffe, M.; Yaghi, O. M. Design and
+Synthesis of an Exceptionally Stable and Highly Porous Metal-
+Organic Framework. Nature 1999, 402, 276.
+
+(2) Eddaoudi, M.; Kim, J.; Rosi, N.; Vodak, D.; Wachter, J.;
+O'keeffe, M.; Yaghi, O. M. Systematic Design of Pore Size and
+Functionality in Isoreticular MOFs and their Application in Methane
+Storage. Science 2002, 295, 469−472.
+
+(3) Furukawa, H.; Yaghi, O. M. Storage of Hydrogen, Methane, and
+Carbon Dioxide in Highly Porous Covalent Organic Frameworks for
+Clean Energy Applications. J. Am. Chem. Soc. 2009, 131, 8875−8883.
+
+(4) Keskin, S.; Sholl, D. S. Assessment of a Metal−Organic
+Framework Membrane for Gas Separations using Atomically Detailed
+Calculations: CO2, CH4, N2, H2 mixtures in MOF-5. Ind. Eng. Chem.
+Res. 2009, 48, 914−922.
+
+(5) Babarao, R.; Jiang, J. Unprecedentedly High Selective
+Adsorption of Gas Mixtures in rho Zeolite-like Metal−Organic
+Framework: a Molecular Simulation Study. J. Am. Chem. Soc. 2009,
+131, 11417−11425.
+(6) Bae, Y.-S.; Snurr, R. Q. Development and Evaluation of Porous
+Materials for Carbon Dioxide Separation and Capture. Angew. Chem.,
+Int. Ed. 2011, 50, 11586−11596.
+
+(7) Makal, T. A.; Li, J.-R.; Lu, W.; Zhou, H.-C. Methane Storage in
+Advanced Porous Materials. Chem. Soc. Rev. 2012, 41, 7761−7779.
+
+(8) Getman, R. B.; Bae, Y.-S.; Wilmer, C. E.; Snurr, R. Q. Review
+and Analysis of Molecular Simulations of Methane, Hydrogen, and
+Acetylene Storage in Metal−Organic Frameworks. Chem. Rev. 2012,
+112, 703−723.
+(9) He, Y.; Zhou, W.; Qian, G.; Chen, B. Methane Storage in
+Metal−Organic Frameworks. Chem. Soc. Rev. 2014, 43, 5657−5678.
+
+(10) Yaghi, O. M.; O'Keeffe, M.; Ockwig, N. W.; Chae, H. K.; et al.
+Reticular Synthesis and the Design of New Materials. Nature 2003,
+423, 705.
+(11) Liu, Y.; Liu, D.; Yang, Q.; Zhong, C.; Mi, J. Comparative study
+of separation performance of COFs and MOFs for CH4/CO2/H2
+mixtures. Ind. Eng. Chem. Res. 2010, 49, 2902−2906.
+
+(12) Konstas, K.; Osl, T.; Yang, Y.; Batten, M.; Burke, N.; Hill, A. J.;
+Hill, M. R. Methane Storage in Metal Organic Frameworks. J. Mater.
+Chem. 2012, 22, 16698−16708.
+
+(13) Herm, Z. R.; Bloch, E. D.; Long, J. R. Hydrocarbon Separations
+in Metal−Organic Frameworks. Chem. Mater. 2014, 26, 323−338.
+
+(14) Chen, Y.; Qiao, Z.; Lv, D.; Wu, H.; Shi, R.; Xia, Q.; Wang, H.;
+Zhou, J.; Li, Z. Selective Adsorption of Light Alkanes on a Highly
+Robust Indium Based Metal−Organic Framework. Ind. Eng. Chem.
+Res. 2017, 56, 4488−4495.
+
+(15) Garberoglio, G.; Skoulidas, A. I.; Johnson, J. K. Adsorption of
+Gases in Metal-Organic Materials: Comparison of Simulations and
+Experiments. J. Phys. Chem. B 2005, 109, 13094−13103.
+
+(16) Skoulidas, A. I.; Sholl, D. S. Self-diffusion and Transport
+Diffusion of Light Gases in Metal−Organic Framework Materials
+Assessed using Molecular Dynamics Simulations. J. Phys. Chem. B
+2005, 109, 15760−15768.
+(17) Walton, K. S.; Millward, A. R.; Dubbeldam, D.; Frost, H.; Low,
+J. J.; Yaghi, O. M.; Snurr, R. Q. Understanding Inflections and Steps
+in Carbon Dioxide Adsorption Isotherms in Metal−Organic Frameworks. J. Am. Chem. Soc. 2008, 130, 406−407.
+
+(18) Waller, P. J.; Gandara, F.; Yaghi, O. M. Chemistry of Covalent
+Organic Frameworks. Acc. Chem. Res. 2015, 48, 3053−3063.
+
+(19) Han, S. S.; Mendoza-Cortés, J. L.; Goddard, W. A., III Recent
+Advances on Simulation and Theory of Hydrogen Storage in Metal−
+Organic Frameworks and Covalent Organic Frameworks. Chem. Soc.
+Rev. 2009, 38, 1460−1476.
+
+(20) Ding, S.-Y.; Wang, W. Covalent Organic Frameworks (COFs):
+from Design to Applications. Chem. Soc. Rev. 2013, 42, 548−568.
+
+(21) Liu, B.; Smit, B. Comparative Molecular Simulation Study of
+CO2/N2 and CH4/N2 separation in zeolites and metal- organic
+frameworks. Langmuir 2009, 25, 5918−5926.
+
+(22) Sholl, D. S.; Lively, R. P. Seven chemical separations to change
+the world. Nature 2016, 532, 435.
+
+(23) Boyd, P. G.; Lee, Y.; Smit, B. Computational Development of
+the Nanoporous Materials Genome. Nat. Rev. Mater. 2017, 2, 17037.
+
+(24) Simon, C. M.; Mercado, R.; Schnell, S. K.; Smit, B.; Haranczyk,
+M. What are the Best Materials to Separate a Xenon/Krypton
+Mixture? Chem. Mater. 2015, 27, 4459−4475.
+
+(25) Evans, J. D.; Coudert, F.-X. Predicting the Mechanical
+Properties of Zeolite Frameworks by Machine Learning. Chem.
+Mater. 2017, 29, 7833−7839.
+
+(26) Fernandez, M.; Woo, T. K.; Wilmer, C. E.; Snurr, R. Q. Large-
+Scale Quantitative Structure−Property Relationship (QSPR) Analysis
+of Methane Storage in Metal−Organic Frameworks. J. Phys. Chem. C
+2013, 117, 7681−7689.
+(27) Ohno, H.; Mukae, Y. Machine Learning Approach for
+Prediction and Search: Application to Methane Storage in a Metal−
+Organic Framework. J. Phys. Chem. C 2016, 120, 23963−23968.
+
+(28) Pardakhti, M.; Moharreri, E.; Wanik, D.; Suib, S. L.; Srivastava,
+R. Machine Learning using Combined Structural and Chemical
+Descriptors for Prediction of Methane Adsorption Performance of
+Metal Organic Frameworks (MOFs). ACS Comb. Sci. 2017, 19, 640−
+645.
+(29) Fernandez, M.; Barnard, A. S. Geometrical Properties can
+Predict CO2 and N2 Adsorption Performance of Metal−Organic
+Frameworks (MOFs) at Low Pressure. ACS Comb. Sci. 2016, 18,
+243−252.
+(30) Fernandez, M.; Boyd, P. G.; Daff, T. D.; Aghaji, M. Z.; Woo, T.
+K. Rapid and Accurate Machine Learning Recognition of High
+Performing Metal Organic Frameworks for CO2 Capture. J. Phys.
+Chem. Lett. 2014, 5, 3056−3060.
+
+(31) Anderson, R.; Rodgers, J.; Argueta, E.; Biong, A.; Gómez-
+Gualdrón, D. A. Role of Pore Chemistry and Topology in the CO2
+Capture Capabilities of MOFs: from Molecular Simulation to
+Machine Learning. Chem. Mater. 2018, 30, 6325−6337.
+
+(32) Thornton, A. W.; Simon, C. M.; Kim, J.; Kwon, O.; Deeg, K. S.;
+Konstas, K.; Pas, S. J.; Hill, M. R.; Winkler, D. A.; Haranczyk, M.;
+et al. Materials Genome in Action: Identifying the Performance Limits
+of Physical Hydrogen Storage. Chem. Mater. 2017, 29, 2844−2854.
+
+(33) Bucior, B. J.; Bobbitt, N. S.; Islamoglu, T.; Goswami, S.;
+Gopalan, A.; Yildirim, T.; Farha, O. K.; Bagheri, N.; Snurr, R. Q.
+Energy-Based Descriptors to Rapidly Predict Hydrogen Storage in
+Metal−Organic Frameworks. MSDE 2019, 4, 162−174.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://dx.doi.org/10.1021/acs.jpcc.9b07936
+
+J. Phys. Chem. C 2020, 124, 1907−1917
+1915
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​124/​3/​1907/​15960812/​jp9b07936.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(34) He, Y.; Cubuk, E. D.; Allendorf, M. D.; Reed, E. J. Metallic
+Metal−Organic Frameworks Predicted by the Combination of
+Machine Learning Methods and Ab Initio Calculations. J. Phys.
+Chem. Lett. 2018, 9, 4562−4569.
+
+(35) Sun, Y.; DeJaco, R. F.; Siepmann, J. I. Deep Neural Network
+Learning of Complex Binary Sorption Equilibria from Molecular
+Simulation Data. Chem. Sci. 2019, 10, 4377.
+
+(36) Dietterich, T. G. Ensemble Methods in Machine Learning.
+Multiple Classifier Systems, MCS 2000 2000, 1857, 1−15.
+
+(37) Desgranges, C.; Delhommelle, J. Evaluation of the Grand-
+Canonical Partition Function using Expanded Wang-Landau Simulations. II. Adsorption of Atomic and Molecular Fluids in a Porous
+Material. J. Chem. Phys. 2012, 136, 184108.
+
+(38) Hicks, J. M.; Desgranges, C.; Delhommelle, J. Characterization
+and Comparison of the Performance of IRMOF-1, IRMOF-8, and
+IRMOF-10 for CO2 Adsorption in the Subcritical and Supercritical
+Regimes. J. Phys. Chem. C 2012, 116, 22938−22946.
+
+(39) Koenig, A. R. V.; Desgranges, C.; Delhommelle, J. Adsorption
+of Hydrogen in Covalent Organic Frameworks using Expanded
+Wang−Landau Simulations. Mol. Simul. 2014, 40, 71−79.
+
+(40) Gopalsamy, K.; Desgranges, C.; Delhommelle, J. Selectivity and
+Desorption fFree Energies for Methane−Ethane Mixtures in Covalent
+Organic Frameworks. J. Phys. Chem. C 2017, 121, 24692−24700.
+
+(41) Siderius, D. W.; Shen, V. K. Use of the grand canonical
+transition-matrix Monte Carlo method to model gas adsorption in
+porous materials. J. Phys. Chem. C 2013, 117, 5861−5872.
+
+(42) Witman, M.; Mahynski, N. A.; Smit, B. Flat-Histogram Monte
+Carlo as an Efficient Tool to Evaluate Adsorption Processes Involving
+Rigid and Deformable Molecules. J. Chem. Theory Comput. 2018, 14,
+6149−6158.
+(43) Desgranges, C.; Delhommelle, J. A New Approach for the
+Prediction of Partition Functions using Machine Learning Techniques. J. Chem. Phys. 2018, 149, 044118.
+
+(44) Desgranges, C.; Delhommelle, J. Determination of Mixture
+Properties via a combined Expanded Wang-Landau Simulations-
+Machine Learning Approach. Chem. Phys. Lett. 2019, 715, 1−6.
+
+(45) Desgranges, C.; Delhommelle, J. Crystal Nucleation along an
+Entropic Pathway: Teaching Liquids how to Transition. Phys. Rev. E:
+Stat. Phys., Plasmas, Fluids, Relat. Interdiscip. Top. 2018, 98, 063307.
+
+(46) Desgranges, C.; Delhommelle, J. Evaluation of the Grand-
+Canonical Partition Function using Expanded Wang-Landau Simulations. I. Thermodynamic Properties in the Bulk and at the Liquid-
+Vapor Phase Boundary. J. Chem. Phys. 2012, 136, 184107.
+
+(47) Desgranges, C.; Delhommelle, J. Evaluation of the Grand-
+Canonical Partition Function using Expanded Wang-Landau Simulations. III. Adsorption of Atomic and Molecular Fluids in a Porous
+Material. J. Chem. Phys. 2012, 136, 184108.
+
+(48) Desgranges, C.; Delhommelle, J. Evaluation of the Grand-
+Canonical Partition Function using Expanded Wang-Landau Simulations. IV. Performance of Many-Body Force Fields and Tight-
+Binding Schemes for the Fluid Phases of Silicon. J. Chem. Phys. 2016,
+144, 124510.
+(49) Desgranges, C.; Delhommelle, J. Evaluation of the Grand-
+Canonical Partition Function using Expanded Wang-Landau Simulations. V. Impact of an Electric Field on the Thermodynamic
+Properties and Ideality Contours of Water. J. Chem. Phys. 2016, 145,
+184504.
+(50) Desgranges, C.; Delhommelle, J. Many-Body Effects on the
+Thermodynamics of Fluids, Mixtures, and Nanoconfined Fluids. J.
+Chem. Theory Comput. 2015, 11, 5401−5414.
+
+(51) Wang, F.; Landau, D. Efficient, Multiple-Range Random Walk
+Algorithm to calculate the Density of States. Phys. Rev. Lett. 2001, 86,
+2050−2053.
+(52) Yan, Q.; Faller, R.; de Pablo, J. J. Density-of-States Monte Carlo
+Method for Simulation of Fluids. J. Chem. Phys. 2002, 116, 8745−
+8750.
+(53) Shell, M. S.; Debenedetti, P. G.; Panagiotopoulos, A. Z.
+Generalization of the Wang-Landau Method for Off-Lattice
+
+Simulations. Phys. Rev. E: Stat. Phys., Plasmas, Fluids, Relat. Interdiscip.
+Top. 2002, 66, 056703.
+
+(54) Ganzenmüller, G.; Camp, P. J. Applications of Wang-Landau
+Sampling to Determine Phase Equilibria in Complex Fluids. J. Chem.
+Phys. 2007, 127, 154504.
+
+(55) Desgranges, C.; Delhommelle, J. Phase Equilibria of Molecular
+Fluids via Hybrid Monte Carlo Wang-Landau Simulations:
+Applications to Benzene and n-Alkanes. J. Chem. Phys. 2009, 130,
+244109.
+(56) Desgranges, C.; Hicks, J. M.; Magness, A.; Delhommelle, J.
+Phase Equilibria of Polyaromatic Hydrocarbons by Hybrid Monte
+Carlo Wang−Landau Simulations. Mol. Phys. 2010, 108, 151−158.
+
+(57) Lyubartsev, A. P.; Martsinovski, A. A.; Shevkunov, S. V.;
+Vorontsov-Velyaminov, P. N. New Approach to Monte Carlo
+Calculation of the Free Energy: Method of Expanded Ensembles. J.
+Chem. Phys. 1992, 96, 1776−1783.
+
+(58) Escobedo, F.; de Pablo, J. J. Expanded Grand Canonical and
+Gibbs Ensemble Monte Carlo Simulation of Polymers. J. Chem. Phys.
+1996, 105, 4391.
+(59) Singh, J. K.; Errington, J. R. Calculation of Phase Coexistence
+Properties and Surface Tensions of n-Alkanes with Grand-Canonical
+Transition-Matrix Monte Carlo Simulation and Finite-Size Scaling. J.
+Phys. Chem. B 2006, 110, 1369−1376.
+
+(60) Shi, W.; Maginn, E. J. Continuous Fractional Component
+Monte Carlo: An Adaptive Biasing Method for Open System
+Atomistic Simulations. J. Chem. Theory Comput. 2007, 3, 1451−1463.
+
+(61) Desgranges, C.; Delhommelle, J. Thermodynamics of Phase
+Coexistence and Metal−Nonmetal Transition in Mercury: Assessment of Effective Potentials via Expanded Wang−Landau Simulations.
+J. Phys. Chem. B 2014, 118, 3175−3182.
+
+(62) Potoff, J. J.; Siepmann, J. I. Vapor−Liquid Equilibria of
+Mixtures Containing Alkanes, Carbon Dioxide, and Nitrogen. AIChE
+J. 2001, 47, 1676−1682.
+
+(63) Martin, M. G.; Siepmann, J. I. Transferable potentials for Phase
+Equilibria. 1. United-Atom Description of n-alkanes. J. Phys. Chem. B
+1998, 102, 2569−2577.
+(64) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a
+generic force field for molecular simulations. J. Phys. Chem. 1990, 94,
+8897−8909.
+(65) Garberoglio, G. Computer Simulation of the Adsorption of
+Light Gases in Covalent Organic Frameworks. Langmuir 2007, 23,
+12154−12158.
+(66) Krogh, A.; Sollich, P. Statistical mechanics of ensemble
+learning. Phys. Rev. E: Stat. Phys., Plasmas, Fluids, Relat. Interdiscip.
+Top. 1997, 55, 811.
+
+(67) LeCun, Y.; Bottou, L.; Orr, G. B.; Müller, K.-R. Neural
+Networks: Tricks of the Trade; Springer, 1998; pp 9−50.
+
+(68) Witkoskie, J. B.; Doren, D. J. Neural Network Models of
+Potential Energy Surfaces: Prototypical Examples. J. Chem. Theory
+Comput. 2005, 1, 14−23.
+
+(69) Hansen, K.; Montavon, G.; Biegler, F.; Fazli, S.; Rupp, M.;
+Scheffler, M.; Von Lilienfeld, O. A.; Tkatchenko, A.; Müller, K.-R.
+Assessment and Validation of Machine Learning Methods for
+Predicting Molecular Atomization Energies. J. Chem. Theory Comput.
+2013, 9, 3404−3419.
+(70) Behler, J. Perspective: Machine learning Potentials for
+Atomistic Simulations. J. Chem. Phys. 2016, 145, 170901.
+
+(71) Brockherde, F.; Vogt, L.; Li, L.; Tuckerman, M. E.; Burke, K.;
+Müller, K.-R. Bypassing the Kohn-Sham equations with Machine
+Learning. Nat. Commun. 2017, 8, 872.
+
+(72) Krogh, A.; Vedelsby, J. Neural Network Ensembles, Cross
+Validation, and Active Learning. Adv. Neur. Inf. Process. Syst. 1995,
+231−238.
+(73) Breiman, L. Bagging Predictors. Mach. Learn. 1996, 24, 123−
+140.
+(74) Goodfellow, I.; Bengio, Y.; Courville, A. Deep Learning; MIT
+Press, 2016.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://dx.doi.org/10.1021/acs.jpcc.9b07936
+
+J. Phys. Chem. C 2020, 124, 1907−1917
+1916
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​124/​3/​1907/​15960812/​jp9b07936.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(75) Izmailov, P.; Podoprikhin, D.; Garipov, T.; Vetrov, D.; Wilson,
+A. G. Averaging weights leads to wider optima and better
+generalization. arXiv 2018, 1803.05407.
+
+(76) Sidky, H.; Whitmer, J. K. Learning free energy landscapes using
+artificial neural networks. J. Chem. Phys. 2018, 148, 104111.
+
+(77) Schneider, E.; Dai, L.; Topper, R. Q.; Drechsel-Grau, C.;
+Tuckerman, M. E. Stochastic neural network approach for learning
+high-dimensional free energy surfaces. Phys. Rev. Lett. 2017, 119,
+150601.
+(78) Errington, J. R. Direct Calculation of Liquid-Vapor Phase
+Equilibria from Transition Matrix Monte Carlo simulation. J. Chem.
+Phys. 2003, 118, 9915−9925.
+
+(79) Myers, A.; Monson, P. Adsorption in porous materials at high
+pressure: theory and experiment. Langmuir 2002, 18, 10261−10273.
+
+(80) Brandani, S.; Mangano, E.; Sarkisov, L. Net, excess and absolute
+adsorption and adsorption of helium. Adsorption 2016, 22, 261−276.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://dx.doi.org/10.1021/acs.jpcc.9b07936
+
+J. Phys. Chem. C 2020, 124, 1907−1917
+1917
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​124/​3/​1907/​15960812/​jp9b07936.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

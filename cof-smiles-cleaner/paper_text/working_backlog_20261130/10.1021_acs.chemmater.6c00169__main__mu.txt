@@ -1,0 +1,1504 @@
+Transferable Neural Network Potential for Elastic and Vibrational
+Properties of Carbon, Hydrogen, Oxygen, and Nitrogen-Based Two
+Dimensional Covalent Organic Frameworks
+
+Yunrui Yan, Somayeh Faraji, and Mingjie Liu*
+
+Cite This: Chem. Mater. 2026, 38, 5925−5937
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Covalent organic frameworks (COFs) are promising
+porous materials for a wide range of applications; however, firstprinciples simulations of COFs remain challenging due to their
+large unit cells compared with inorganic materials. Here, we present
+a machine learning interatomic potential (MLIP), named “COF-
+NN”, specifically developed for two-dimensional COFs composed
+of carbon, hydrogen, oxygen, and nitrogen. By combining a
+molecular-cluster training strategy, constructed from COF-relevant
+monomer condensation chemistry, with active learning and
+uncertainty quantification, this artificial neural network-based
+MLIP achieves both high efficiency and robust performance across
+a set of structurally diverse 2D COFs while retaining near−DFT
+accuracy. Benchmarking results show that COF-NN accurately reproduces equilibrium structures, elastic constants, and phonon
+frequencies, with performance comparable to that of two state-of-the-art universal MLIPs. Beyond COFs, our cluster-based active
+learning framework provides a general strategy for constructing interatomic potentials that transfer local chemical environments
+learned from molecular clusters to periodic, complex, low-symmetry porous materials. We believe this work enables scalable
+atomistic simulations and high-throughput discovery of COF materials with predictive fidelity that was previously inaccessible.
+
+1. INTRODUCTION
+
+Covalent organic frameworks (COFs) are crystalline, porous
+organic materials assembled from molecular building blocks
+connected by strong covalent bonds.1,2 Since their discovery in
+2005,3 COFs have attracted significant attention owing to their
+topology design, synthetic versatility, and tunable functionalities.4−7 Layered two-dimensional (2D) COFs, stacked via
+π−π interactions, are particularly appealing because their pore
+size, surface area, and functionality can be tailored by
+molecular design. A variety of 2D COF topologies have been
+synthesized, including honeycomb (hcb),3 kagome (kgm),8
+
+hexagonal (hxl),9 and square (sql),10 enabling applications in
+gas storage, molecular separation, catalysis, chemical sensing,
+and energy devices.11−26 For many practical applications of 2D
+COFs, mechanical integrity is a critical consideration. For
+example, COF separation membranes must maintain their
+porous structure under pressure gradients;27−29 COF-based
+sensors and electrodes must endure repeated mechanical
+stresses without loss of functionality.30−35 Mechanical robustness under such conditions is fundamentally governed by the
+material's elastic response and lattice dynamics: elastic
+constants determine a material's deformation behavior under
+load, while phonon properties reflect its dynamic stability and
+vibrational characteristics, which influence structural integrity.
+Therefore, reliable prediction of elastic and phonon properties
+
+is essential, particularly in applications where structural
+stability under stress or deformation is critical.
+
+Accurate prediction based on atomistic simulations for
+COFs remains challenging because typical unit cells are large.
+First-principles methods such as Density Functional Theory
+(DFT) can accurately predict elastic constants and phonon
+dispersions,36 but the computational cost becomes prohibitive
+for routine evaluation of full elastic tensors and phonons that
+require supercell force constant calculations.37−40 Classical
+force fields provide scalability but face a fundamental trade-off
+between generality and fidelity. The Universal Force Field
+(UFF)41 offers broad transferability yet lacks the chemical
+specificity that is needed to accurately capture features across
+different COF systems, particularly the dependence of dihedral
+angles on long-range electrostatic and van der Waals
+interactions, as well as π−π stacking.41,42 As a nonreactive
+model, UFF also cannot represent bond breaking/formation or
+changes in hybridization.43,44 Reactive models such as
+
+Received:
+January 19, 2026
+Revised:
+May 25, 2026
+Accepted:
+May 28, 2026
+Published: June 3, 2026
+
+Article
+pubs.acs.org/cm
+
+© 2026 The Authors. Published by
+
+American Chemical Society
+
+5925
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+AIREBO45 improve accuracy for hydrocarbons but are limited
+in elemental coverage and thus cannot be applied to most
+COFs containing heteroatoms.46 These limitations hinder
+systematic, high-throughput evaluation of COF mechanical
+and vibrational properties using classical force fields.47−49
+
+Machine learning interatomic potentials (MLIPs) offer a
+promising route to bridge the accuracy−efficiency gap by
+learning energies and forces from DFT data while retaining
+computational efficiency.50−53 This strategy has been successfully applied to porous framework materials such as metal−
+organic frameworks (MOFs), enabling simulations of structural dynamics and thermal behavior that are computationally
+prohibitive with direct DFT.47,52,54−58 However, MLIP
+development for COFs has often lacked demonstrated
+transferability: models are typically trained and validated on
+the same systems used to generate training data.59−62 For
+example, Wang et al. developed a neuroevolution potential
+(NEP) using AIMD trajectories from COF-1 and COF-5 and
+validated it on the thermoelastic properties of those same
+systems.59 Li et al. also developed an NEP exclusively for COF-
+5 to investigate its thermal conductivity.61 Similarly, Wu et al.
+trained system-specific MLIPs for porphyrin-based 2D COFs
+and applied them to predict properties of the same systems
+used for training.60 This reflects a general limitation of MLIPs:
+they can perform poorly when encountering chemical
+environments not represented in training data.63 Although
+universal MLIPs (uMLIPs) have been developed to cover
+broader material classes,64−70 their objectives emphasize
+energy and force accuracy across heterogeneous data sets
+and they may struggle to capture specialized properties such as
+phonon behavior and elastic properties in specific material
+systems.71−73 In principle, fine-tuning uMLIPs can enhance
+their transferability; however, it typically requires a substantial
+amount of periodic AIMD reference data.74 Similarly, existing
+workflows for developing COF-specific MLIPs remain
+computationally demanding: high-fidelity training data sets
+
+often rely on long AIMD trajectories and extensive sampling of
+periodic COF structures. This requirement becomes impractical given the large unit cells of COFs and the rapidly
+expanding number of experimentally realized frameworks.59−61
+
+To address these challenges, we introduce a strategy to train
+a transferable and efficient MLIP tailored for 2D COFs using
+chemically informed, cluster-based training. Based on our
+previous work, an MLIP trained on C−H molecular clusters
+was successfully transferred to hydrocarbon systems spanning
+0D to 3D structures.75 We hypothesize that the interatomic
+interactions in COFs can be captured by finite molecular
+clusters representing local bonding environments of building
+blocks and linkages.76 Instead of computing entire periodic
+unit cells, we can construct training data from molecular
+clusters spanning diverse local environments, enabling the
+model to cover a broad range of COF-related chemical
+environments. Building on this idea, we develop a Behler−
+Parrinello neural-network (BPNN) based MLIP77 for 2D
+COFs within the C, H, O, N elemental space, denoted as
+COF-NN. A comprehensive pool of molecular clusters was
+constructed, and an active learning (AL) workflow with
+uncertainty quantification (UQ) was employed to iteratively
+select the most informative configurations for training, thereby
+substantially reducing the associated DFT cost.
+
+The resulting ML potential, COF-NN, generalizes across
+structures to predict not only energies and forces but also
+elastic properties and phonon modes. Across eight different 2D
+COFs, COF-NN achieves R2 = 0.97 for elastic constants and
+an average error of 1.68% for Young's modulus relative to
+DFT. For vibrational properties, the model yields average
+RMSDs of 4.4 cm−1 in the low-frequency region and 11.7 cm−1
+
+over the full spectrum. Notably, compared with two state-ofthe-art uMLIPs trained on millions of structuresMACE-
+MPA-0 (MACE)67 and UMA-s-1 (UMA),78 COF-NN shows
+property-dependent but overall good performance despite
+being trained on a much smaller domain-specific dataset.
+
+Figure 1. Construction of the initial data pool for training CHON-only two-dimensional COF-NN. (a) Literature-curated monomer inventory
+categorized by reactive handle: aldehyde (186 species), amine (100), cyano (76), and multifunctional (11). (b) Data-generation pipeline.
+PubChem SMILES of the monomers are cross-combined with condensation-reaction SMARTS to give ∼113,000 provisional product SMILES,
+which are subsequently filtered and sanitized. (c) Atom-count distribution of the cleaned molecular cluster library (23,461 entries).
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5926
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Figure 2. Overview of the 2D-COF database. (a) Distribution of topologies and elemental types (CHN vs CHON). (b) Histogram of pore-limiting
+diameters (PLD) and inset showing total atom counts per unit cell. (c) Structures and PLDs of six representative benchmark COFs spanning
+various topologies and pore sizes.
+
+Figure 3. Active learning workflow for training COF-NN. (Left) Model training: molecular clusters from the initial data pool (IDP) are labeled via
+DFT and used to train BPNN ensembles, which are evaluated on six representative COFs for structural integrity and mechanical property accuracy
+(<30% error). (Middle) Data augmentation: structural distributions of the remaining IDP are compared with failed test COFs to determine
+whether to sample directly from IDP or generate new structures via atom displacements, lattice deformations, or atom replacements. (Right)
+Uncertainty quantification: ensemble-based uncertainties (σE, σF) identify high-uncertainty configurations for DFT labeling. The cycle repeats until
+evaluation targets are met.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5927
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+These results support the effectiveness of the cluster-based
+training strategy, demonstrating that local chemical environments learned from molecular clusters can be transferred to
+periodic COF structures for COF-specific property prediction.
+
+2. METHODS
+
+2.1. Data Preparation
+
+To prepare the cluster-based training data, we first constructed an
+initial data pool (IDP) of molecular clusters representing the CHONbased chemical environments in 2D COFs for COF-NN training.
+Among commercially available CHON-based COF monomers,79
+
+aldehyde- and amine-functionalized species are most prevalent, with
+186 and 100 entries, respectively (Figure 1a). They can undergo
+imine condensation to generate a diverse set of molecules composed
+solely of CHON elements. Other monomers, such as cyano-based and
+multifunctional monomers, with 76 and 11 entries, can also form
+CHON-only molecules through alternative coupling reactions, but
+their smaller numbers yield far fewer combinatorial possibilities
+(Figure 1a). Therefore, we selected aldehyde- and amine-functionalized monomers to construct the MLIP training dataset, using the
+workflow summarized in Figure 1b. We web-scraped Chemical
+Abstracts Service (CAS) numbers for 186 aldehyde- and 100 aminefunctionalized monomers. Each CAS number was converted to a
+SMILES string using the PubChem API.80 Aldehyde−amine
+condensation reactions yield two product types: imine-based
+(−CN−) and β-ketoenamine-based [−C(O)−NH−] molecules,
+and we designed corresponding RDKit-based81 SMARTS templates
+for each pathway. Because β-ketoenamine formation requires
+aldehydes with α, β-unsaturated carbonyl moieties, we first screened
+approximately 30 suitable aldehydes for β-ketoenamine formation,
+generating 9,000 product SMILES. The remaining aldehydes were
+processed using the imine condensation reaction template, yielding
+104,000 SMILES. After deduplication using canonical SMILES and
+valence validation, this process yielded 23,461 COF-related molecular
+clusters constituting the initial data pool. The atom-count distribution
+of these clusters peaks between 30 and 80 atoms (Figure 1c),
+substantially smaller than typical 2D COF unit cells. Given that DFT
+single-point calculations scale approximately as
+N
+(
+)
+3 , these smaller
+clusters enable efficient generation of a large, high-quality reference
+data set for MLIP training (see Table S1). Importantly, none of these
+clusters were directly derived from the evaluation COFs used for
+property assessment (introduced below). Thus, the evaluation
+structures are strictly separated from the training data at the structural
+level, although related local chemical motifs may still be shared within
+the broader CHON-based 2D COF chemical space.
+
+For property evaluation, we selected benchmarked COF structures
+from the experimental covalent organic frameworks (CoRE COF)
+database,82 a comprehensive collection of experimentally synthesized
+COFs. Although computational databases (e.g., ReDD-COFFEE83
+
+and GenCOF84) offer extensive structural diversity with hundreds of
+thousands of hypothetical COFs, experimentally validated structures
+provide more reliable benchmarks for model development. The CoRE
+COF database includes 1,224 COF structures, of which 1,099 are 2D
+COFs, and 784 (≈80%) consist exclusively of C, H, O, and N atoms.
+We confined our analysis to CHON systems for two reasons: (i) they
+represent the majority of experimentally realized 2D COFs, and (ii)
+restricting the elemental composition reduces the number of Behler−
+Parrinello symmetry functions required, keeping training costs
+manageable. Among these 784 structures, CHON and CHN
+compositions account for 52.3% and 47.7%, respectively. The
+resulting data set exhibits diverse topologies (Figure 2a): honeycomb
+(hcb) dominates with 574 structures, followed by square (sql, 153)
+and kagome (kgm, 37), while other topologies (triangle,85 kgd,86
+
+bex,87 htb,88 fxt,89 mtf90) appear in minor proportions. The pore
+limiting diameter (PLD) spans primarily 5−30 Å (Figure 2b), and the
+number of atoms per unit cell averages about 280 with a positively
+skewed distribution (maximum 1,116 atoms). Based on this
+topological and structural analysis, we selected six representative
+
+COF structures (Figure 2c) to assess COF-NN performance. These
+six structures were chosen to span the three dominant topologies
+(hcb, sql, and kgm, which together account for over 97% of CHON
+2D COFs in the CoRE COF database), a wide range of pore-limiting
+diameters (4.5−31 Å, covering the primary PLD distribution), and
+two major linkage chemistries (imine and β-ketoenamine). Detailed
+structural information is provided in Supporting Information S-1.
+2.2. Model Training
+Our model-training workflow, as illustrated in Figure 3, begins with a
+training data pool comprising an IDP and an augmented data pool
+(ADP) built progressively through AL cycles with UQ (details in the
+next section). From IDP, we randomly selected 3,000 molecular
+clusters to form the initial training dataset, with energies and forces
+computed using single-point DFT calculations (see SI S-2 for
+computational details).
+
+The MLIP was trained using a BPNN architecture.77 The model
+uses 216 symmetry functions36 radial (G2) and 180 angular (G5)75
+
+to encode local atomic environments within a cutoff radius Rij. For
+each atom, the symmetry-function vector is mapped through the
+network to obtain an atomic energy contribution; the total energy is
+the sum over all atoms, and forces are computed as negative gradients
+with respect to atomic positions (see S-3.1 and S-3.2 in SI for
+mathematical detail). To identify optimal NN architecture (i.e., the
+number of hidden nodes) and enable ensemble-based uncertainty
+quantification for subsequent active learning cycles, we trained
+multiple models by varying the number of nodes per hidden layer
+(26−36 nodes across two hidden layers), cutoff radii Rij (6 or 7 Å),
+and initial weight seeds, as detailed in Table S2. Ensemble models are
+constructed based on two criteria: (1) comparable RMSE values
+across training and validation sets (Etrain ≈Evalid and Ftrain ≈Fvalid),
+indicating good generalization, and (2) RMSE values below
+predefined thresholds (Table S3). The ensemble models are then
+subjected to a rigorous Evaluation (Figure 3, left bottom) using six
+representative 2D COFs. A model is considered successful only if it
+meets two targets: first, it preserves structural integrity during
+geometry optimizationno isolated atoms, no framework collapse,
+and preservation of bonding topology; second, it predicts mechanical
+properties: Young's modulus (E), shear modulus (G), bulk modulus
+(K), and Poisson's ratio (ν) with average errors below 30% compared
+to DFT. The 30% threshold is used as a practical stopping criterion
+for the active-learning workflow rather than a universal accuracy
+standard. Although a stricter threshold could in principle further
+improve mechanical-property accuracy, it would require additional
+active learning cycles and more DFT-labeled configurations. As shown
+in Table S5, the improvement becomes much smaller after the fourth
+cycle. We therefore selected this threshold as a balance between
+computational cost, structural integrity, and mechanical-property
+accuracy across the evaluation COF set. Under this criterion, the
+initial training round did not yield a model satisfying both targets,
+whereas after five active learning cycles, one model met both criteria
+and was selected as the final COF-NN for subsequent property
+evaluations.
+2.3. Active Learning Implementation
+As discussed in the previous section, a single training round using the
+initial 3,000-structure data set cannot produce models that satisfy
+both evaluation targets. To improve the model, we employed an AL
+strategy guided by UQ. The AL cycle begins with an assessment of
+structural-information overlap between the remaining IDP (after
+excluding previously selected training structures) and the test COFs
+that failed evaluation targets (Figure 3, middle bottom panel). The
+structural-information distribution characterizes local geometric
+environments through bond-length and bond-angle statistics, as well
+as atomic-pair connectivity ratios. This comparison informs our dataaugmentation strategy: if sufficient overlap exists, UQ analysis
+proceeds directly on the remaining IDP; otherwise, new structures
+are generated via random atom displacements, lattice compression/
+expansion, or atom replacement. This new structure's generation
+strategy is physically motivated. Atom displacements and lattice
+deformations sample the types of structural distortions that atoms
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5928
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+experience within periodic frameworks under mechanical strain. In
+this way, the augmented clusters partially recover framework-specific
+environments such as compressed atomic spacings, that are not well
+represented in the original molecular-cluster library. These newly
+generated structures then undergo UQ analysis, from which highuncertainty configurations are selected to form the ADP (Figure 3,
+middle top panel).
+
+Specifically, the UQ analysis (Figure 3, right panel) leverages the
+model ensemble introduced in Section 2.2. We quantify energy
+uncertainty (σE, S-3.4 eqs 9) as the standard deviation of ensemblepredicted energies, and force uncertainty (σF
+di,α, S-3.4 eqs 10) as the
+standard deviation of each atomic force component across ensemble
+members. Clusters with uncertainties exceeding predefined thresholds
+are selected from either the remaining IDP or the ADP (see Table S4
+for detailed selection criteria). All selected clusters undergo DFT
+single-point calculations before being incorporated into the training
+data set. This iterative process continues until the ensemble produces
+at least one model satisfying both evaluation targets. The progressive
+performance of the best model within the ensemble across five AL
+cycles is detailed in Table S5.
+2.4. Evaluation of COF-NN on Energy and Force
+Our final COF-NN model achieves RMSE of 2.67 meV/atom for
+cohesive energies and 0.34 eV/Å for forces on the test set comprising
+COF-related molecular clusters (see Section S-3.3), with R2 exceeding
+0.99 for both quantities (Figure S1). To contextualize these results,
+we compare with existing MLIPs despite differences in training
+strategies and scope. NEPs developed for COF-1 and COF-5 report
+energy RMSE of 0.79−1.30 meV/atom and force RMSE of 0.07−0.11
+eV/Å on periodic structures.59,61 Our higher force RMSE (0.34 eV/
+Å) reflects an expected trade-off: training on chemically diverse
+clusters distributes model capacity across a broader configuration
+space rather than concentrating it on specific periodic structures.
+Compared to fine-tuned uMLIPs like MACE-MP-MOF0-v2 (3.6
+meV/atom energy RMSE, 0.029 eV/Å force RMSE),71 COF-NN
+demonstrates acceptable energy prediction, and force errors remain
+sufficient for downstream property predictions, as validated in the
+next section.
+
+3. RESULTS AND DISCUSSION
+We evaluated COF-NN by benchmarking it on six selected
+COFs (Figure 2c) against DFT calculations across properties
+of increasing complexity, as well as comparing its performance
+
+with two state-of-the-art uMLIPs (MACE67 and UMA78) to
+provide context for our model's capabilities. The systematic
+evaluation begins with the prediction of lattice parameters,
+which form the foundation for accurate property estimation,
+and progresses to the elastic constants (Cij), which assess the
+quality of force predictions through the second derivatives of
+the potential energy surface. From these, we further derived
+mechanical properties (E, G, K, ν) relevant to COF
+applications, and finally examined vibrational properties
+through phonon calculations, which serve as the most stringent
+test, requiring accurate force predictions throughout the entire
+Brillouin zone. This progressive approach demonstrates that
+COF-NN, despite its focused training strategy, achieves
+predictive accuracy comparable to general-purpose uMLIPs
+trained on millions of structures. To further examine the finitetemperature robustness of COF-NN, we conducted molecular
+dynamics simulations using LAMMPS.91
+
+3.1. Lattice Parameters Prediction
+
+We computed the absolute relative errors in lattice parameter
+prediction with respect to DFT and compared COF-NN with
+MACE and UMA. The relative errors for lattice parameters a,
+b, α, β, and γ are shown in Figure 4 and Tables S7−S8. The
+out-of-plane lattice parameter c was fixed at 30 Å as a vacuum
+layer for all 2D COFs. The largest lattice-parameter errors
+were observed for two sql COFs, TADP-COF, and TFBD-Py-
+COF, for which all three MLIPs show lattice-parameter errors
+of approximately 12−14%. The next largest error occurs for
+COF-TpMA, an hcb COF, for which COF-NN yields an error
+of 7.2%. Motivated by these results, we additionally included
+two randomly selected COFs, PyTTA-TPA, and TPA-TMT,
+for further evaluation. The detailed selection process and
+structural information are provided in Supporting Information
+S-1. Notably, the additional randomly selected sql COF,
+PyTTA-TPA, does not show a large lattice prediction error.
+This comparison suggests that the large errors for TADP-COF
+and TFBD-Py-COF are not caused by the topology type.
+Structural comparisons indicate that TADP-COF and TFBD-
+Py-COF exhibit pronounced ring and linker torsional
+
+Figure 4. Absolute relative errors in lattice parameter a for eight 2D COFs predicted by COF-NN, MACE-MPA-0, and UMA-S-OdAC, using DFT
+
+as the reference. The vertical axis is
+100%
+L a
+L a
+L a
+( )
+( )
+( )
+
+MLIP
+DFT
+
+DFT
+×
+. The set includes six original benchmark COFs and two additional COFs, PyTTA-
+
+TPA and TPA-TMT, selected after model training through topology-stratified random sampling from the CoRE COF database. COF-NN achieves
+competitive accuracy for most systems, with errors below 3% for five of the eight COFs. Large errors are observed for TADP-COF and TFBD-Py-
+COF across all three potentials, indicating that these particular conjugated and torsionally flexible frameworks remain challenging for the tested
+MLIPs.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5929
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+distortions in the DFT-optimized geometries, which are not
+fully reproduced by the tested MLIPs (Figures S2−S3). By
+contrast, for PyTTA-TPA, COF-NN is able to capture its
+DFT-observed ring-like torsional distortion (Figure S4).
+Therefore, the discrepancy likely arises from motif-specific
+conformational environments not fully represented in the
+current cluster database, particularly coupled torsional
+interactions in the porphyrin-centered multiaryl motif of
+TADP-COF and the O-containing conjugated aryl linkers of
+TFBD-Py-COF. Although the database was designed to span
+broad CHON-based COF chemical environments, it was not
+explicitly optimized to sample these specific node-linker motifs
+or their nonplanar torsional pathways. This interpretation is
+also consistent with the observation by Kulichenko et al.92 that
+MLIPs can under-sample torsional and out-of-plane deformations in conjugated systems, leading to larger errors when such
+configurations are insufficiently represented in the training set.
+
+Within the hcb topology family, prediction accuracy
+correlates with pore size in the present benchmark. As the
+PLD increases from TpMA (4.5 Å) to JLU2 (9.7 Å) to TAPB-
+PDA (30 Å), the COF-NN error decreases from 7.2% to 0.9%
+to 0.1%, respectively; TPA-TMT (PLD = 9.8 Å) similarly
+exhibits low error. This suggests a structure-dependent effect,
+where smaller pores impose constrained local geometries (e.g.,
+restricted dihedral angles or compressed contacts) that are less
+well represented by the cluster-based training set. Overall,
+COF-NN yields lattice-parameter errors below 3% for five of
+eight systems (COF-JLU2, COF-TAPB-PDA, Azo-COF-1,
+PyTTA-TPA, and TPA-TMT). However, it does not
+consistently outperform uMLIPs, as UMA achieves comparable accuracy across the evaluated systems.
+
+Based on the above analysis, the observed errors can be
+attributed to insufficient coverage of local environments in the
+training set. Mitigating this type of error, therefore, requires
+targeted augmentation of the cluster library, rather than adding
+more fragments or larger fragments without resolving poorly
+described local environments. For example, targeted clusters
+may include porphyrin-centered fragments with one or two
+neighboring arms (TADP-COF) and O-containing aryl linkeraromatic core motifs (TFBD-Py-COF), sampled along relevant
+torsional and out-of-plane coordinates. This targeted design is
+
+consistent with the conclusions of Dobbelaere et al.,76 which
+show that cluster-based MLIPs are most effective when the
+finite fragments include the neighboring building blocks
+needed to reproduce the local chemical environment of
+atoms in the periodic parent structure.
+
+While the preceding analysis focuses on local-environment
+coverage in the training set, missing long-range interactions
+may also contribute to some of the observed errors. However,
+such limitations are inherent to the BPNN architecture,93
+
+which relies on finite-cutoff atom-centered descriptors, rather
+than specific to the training data. In this work, their impact is
+mitigated by focusing on isolated single-layer COFs. A more
+comprehensive treatment of long-range effects will be
+discussed below.
+
+3.2. Benchmark of Mechanical Properties
+
+Prediction of mechanical properties serves as a key benchmark
+for validating MLIPs, as these properties directly reflect the
+quality of the underlying potential energy surface and its
+second derivatives. We analyzed all independent elastic
+constants (Cij) for each evaluated COF system. COFs with
+hexagonal primitive cells (COF-TpMA, COF-JLU2, COF-
+TAPB-PDA, TPA-TMT, and Azo-COF-1) possess two
+independent elastic constants, C11 and C12. In contrast,
+TFBD-Py-COF, TADP-COF, and PyTTA-TPA (sql topology)
+relax to lower-symmetry primitive cells with lattice angles
+deviating from 90°, yielding six independent stiffness
+constants: C11, C22, C12, C16, C26, C66.
+
+The comparison of elastic constants computed by DFT,
+COF-NN, MACE, and UMA is summarized in Figure 5. COF-
+NN achieves the highest coefficient of determination (R2 =
+0.97), followed by UMA (R2 = 0.95) and MACE (R2 = 0.90).
+Performance differences become pronounced across stiffness
+regimes. In the very low-stiffness regime (<50 N/m), with offdiagonal and shear components (C12, C16, C26), all three
+MLIPs generally reproduce the DFT values reasonably well,
+and most off-diagonal or soft shear components remain close
+to the perfect line. However, in the intermediate-stiffness
+regime of approximately 50−100 N/m, MACE begins to show
+deviations for several components, whereas COF-NN and
+UMA remain more closely clustered around the DFT
+reference. This trend becomes more evident in the high-
+
+Figure 5. Elastic constants comparison between DFT and three MLIPs: (a) COF-NN (b) MACE and (c) UMA for eight evaluated 2D COFs.
+Marker shape encodes the COF structure, while color encodes the elastic-constant component (C11, C12, C22, C66, C16, C26). The dashed diagonal
+line indicates perfect agreement with DFT results.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5930
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+stiffness regime (>100 N/m), where the differences among the
+MLIPs are most pronounced. For instance, the C11 values of
+COF-TpMA and TFBD-Py-COF approach 160 N/m due to
+rigid aromatic backbones94 and are better captured by COF-
+NN and UMA than by MACE. Overall, this systematic
+underestimation across the intermediate- and high-stiffness
+regimes may be related to the limited representation of porous
+materials in MACE's training dataset.67
+
+Furthermore, from the calculated elastic constants, we
+derived Young's modulus, shear modulus, bulk modulus, and
+Poisson's ratio for the evaluated COFs. COF-NN accurately
+reproduces the relative trends of these mechanical properties
+across the evaluated structures, although absolute values
+exhibit modest deviations from DFT (Figures 6 and S5).
+
+This reliability also extends to the two additional COFs, TPA-
+TMT and PyTTA-TPA, for which COF-NN gives Young's
+moduli and Poisson's ratios close to the DFT values. In
+contrast, MACE fails to capture several critical trends. For
+example, it incorrectly predicts nearly identical Young's
+modulus for COF-TpMA and Azo-COF-1 despite substantial
+DFT differences (Figure 6a), and overestimates Poisson's ratio
+for several hcb and kgm COFs (Figure 6b). For hcb and kgm
+COFs, Poisson's ratio is governed by the ratio C12/C11;
+MACE's systematic underestimation of C11 thus contributes
+directly to the observed overestimation of Poisson's ratio.
+Quantitatively, COF-NN achieves Young's modulus errors of
+−11% to 15%, comparable to UMA but substantially better
+than MACE (errors up to −37%). For Poisson's ratio in hcb/
+kgm COFs, COF-NN maintains errors between −19% and
+10%, while MACE exhibits errors of 23% to 67% (Table S9).
+COF-NN further provides insights into structure−property
+relationships that are relevant to COF materials design. Within
+
+the present benchmark set, frameworks with smaller pore sizes
+tend to exhibit higher in-plane stiffness, consistent with an
+increased density of covalent connectivity per unit area. In
+addition, linkage chemistry plays an important role in
+determining framework rigidity. For example, COF-TpMA
+exhibits the highest Young's modulus (168 N/m) among the
+evaluated structures, which can be attributed to its βketoenamine linkages together with its small pore diameter.
+Compared with imine linkages, β-ketoenamine linkages are
+known to provide enhanced chemical stability95,96 and can
+promote a more planar and rigid framework through
+intramolecular hydrogen bonding and extended π-conjugation.97,98 Combined with the high bond density associated with
+small pores, these features contribute to its exceptional
+mechanical stiffness.
+
+Conversely, COF-TAPB-PDA exhibits the lowest Young's
+modulus (57 N/m), consistent with its larger pore diameter
+and the more compliant nature of imine-linked frameworks.
+Recent studies have also suggested that imine-linked COFs
+generally exhibit lower stiffness than frameworks containing
+more rigid linkages such as ether, boronate ester, oxazole, and
+triazine motifs.94 The larger pore diameter of TAPB-PDA
+introduces more void space and lowers the effective loadbearing framework density, further reducing the in-plane elastic
+response. The larger deviations observed for TADP-COF and
+TFBD-Py-COF are consistent with the motif-specific coverage
+limitations discussed in Section 3.1. In contrast, the relatively
+accurate predictions for PyTTA-TPA indicate that these
+deviations should not be attributed simply to the topology
+type. Although the present data set is limited to eight COFs
+and does not yet allow universal conclusions across all linkage
+chemistries, these results suggest several preliminary design
+principles for mechanically robust 2D COFs: smaller pore
+sizes, higher framework density, more rigid and conjugated
+linkages, and reduced internal torsional flexibility are all
+favorable for enhanced mechanical stiffness. Therefore, beyond
+benchmarking predictive accuracy, COF-NN may also serve as
+a useful tool for identifying structure−property trends and
+guiding future screening of mechanically robust CHON-based
+2D COFs.
+
+3.3. Benchmark of Vibrational Properties
+
+Having demonstrated that COF-NN accurately captures elastic
+properties, we next evaluated its performance in predicting
+vibrational properties, which are more sensitive to the accuracy
+of the interatomic forces. Although COF-NN is trained on
+finite molecular fragments, the local-descriptor BPNN learns
+transferable short- to medium-range force responses from
+chemically representative environments within the cutoff
+radius. Therefore, the model can describe low-frequency inplane acoustic phonons without periodic training structures,
+provided that the relevant local bonding environments and
+force responses are adequately represented in the fragment
+training set. To this end, we computed the phonon dispersion
+for six COFs, COF-TpMA, COF-JLU2, Azo-COF-1, COF-
+TAPB-PDA, TPA-TMT, and PyTTA-TPA, and compared the
+low-frequency band structures (0−200 cm−1) obtained from
+DFT and COF-NN (Figures 7 and S6). We focus on this lowfrequency region because plotting the full spectrum offers
+limited insight due to the large number of bands, whereas this
+range contains the phonon modes most relevant to thermal
+transport and the relative thermal stability of different phases.74
+
+TFBD-Py-COF and TADP-COF were excluded from this
+
+Figure 6. Mechanical properties of eight evaluated 2D COFs
+predicted using density functional theory (DFT, solid bars) and
+benchmarked against COF-NN, MACE-MPA-0, and UMA. Properties shown include Young's modulus and Poisson's ratio. TFBD-Py-
+COF, TADP-COF, and PyTTA-TPA are separated to the right of the
+dashed line for clarity. For these anisotropic sql COFs, the reported
+Young's modulus and Poisson's ratio correspond to the maximum
+values along crystallographic directions.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5931
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+analysis because their DFT-optimized structures exhibited
+persistent imaginary phonon modes. Despite applying
+structure-perturbation procedures commonly used to remove
+such modes in MOFs71 (see SI S-2.3), the imaginary
+frequencies remained. Therefore, we cannot unambiguously
+determine whether these modes reflect genuine 0 K soft-mode
+instabilities or limitations of the harmonic DFT phonon
+treatment for these flexible porous frameworks. To avoid
+conflating MLIP prediction errors with unresolved instabilities
+in the DFT reference spectra, these two COFs were not
+included in the phonon RMSD comparison.
+
+COF-NN reproduces the DFT-calculated phonon band
+structures with high fidelity for the four original phonon-stable
+benchmark systems shown in Figure 7. For COF-TpMA and
+COF-JLU2, which exhibit more dispersive phonon bands,
+COF-NN accurately captures both the band curvatures and the
+intricate band crossings, with deviations typically below 5 cm−1
+
+(Figure 7a,b). For Azo-COF-1 and COF-TAPB-PDA, whose
+
+phonon spectra are comparatively flat, COF-NN successfully
+recovers the weak dispersion and subtle frequency separations
+between closely spaced vibrational modes (Figure 7c,d). In
+contrast, MACE and UMA reproduce the general qualitative
+trends but show systematic deviations from DFT (Figures S7−
+S10).
+
+While the phonon band structures show good agreement, a
+complete evaluation also requires analyzing the phonon density
+of states (DOS) over the entire frequency range. Figure 8
+presents the phonon DOS for Azo-COF-1, comparing DFT
+calculations with both COF-NN and MACE predictions. The
+dense phonon DOS of Azo-COF-1, arising from its complex
+unit cell with 240 atoms, presents a particularly challenging test
+for any MLIPs. As shown in Figure 8a, COF-NN demonstrates
+good overall agreement with DFT, accurately reproducing peak
+positions and relative intensities in most frequency regions.
+However, a notable discrepancy appears in the midfrequency
+region (660−1000 cm−1), where COF-NN predicts an
+
+Figure 7. Low-frequency phonon band structures (0−6 THz, 0−200 cm−1) of four representative 2D COFs obtained from density functional
+theory (DFT, black) and the COF-NN machine-learned potential (colored). From (a) to (d) COF-TpMA (steel blue), COF-JLU2 (crimson),
+Azo-COF-1 (dark orange), and COF-TAPB-PDA (forest green). The high-symmetry path Γ−X−W−K samples in-plane phonon dispersions.
+Frequencies are labeled in THz on the left axis and converted to wavenumbers (cm−1) on the right axis using 1 THz = 33.356 cm−1.
+
+Figure 8. Comparison of phonon density of states (DOS) for Azo-COF-1 calculated using density functional theory (DFT, blue) and two machinelearned interatomic potentials. (a) compares DFT with the COF-NN potential (teal), and (b) compares DFT with the MACE-MPA-0 potential
+(coral). The MLIP DOS curves are mirrored below the horizontal axis to facilitate visual comparison with the DFT reference. Frequencies are
+shown in THz on the bottom axis and in cm−1 on the top axis using 1 THz = 33.356 cm−1.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5932
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+anomalously large peak that is absent in the DFT reference.
+This overestimation may stem from the complexity of coupling
+between different vibrational modes in this frequency range,
+which poses challenges for MLIPs.71,99 Despite this limitation,
+COF-NN faithfully captures the low-frequency acoustic modes
+and the characteristic high-frequency modes around 1300 cm−1
+and 1600 cm−1. In contrast, MACE exhibits more widespread
+deviations from the DFT reference, with significant discrepancies in peak intensities throughout the spectrum and
+particularly poor agreement in the low-frequency region
+(Figure 8b). Similar comprehensive phonon DOS analyses
+for COF-TpMA, COF-JLU2, COF-TAPB-PDA (Figures S11−
+S13) demonstrate that despite some limitations, COF-NN
+generally outperforms MACE across diverse COF structures,
+more accurately reproducing system-specific features such as
+frequency gaps.
+
+To quantify the phonon prediction accuracy of the different
+MLIPs, Table 1 lists the root-mean-square deviations
+
+(RMSDs) for six phonon-stable COFs in both the lowfrequency region below 200 cm−1 (RMSD200) and the full
+frequency region (RMSDfull). COF-NN achieves the lowest
+RMSDs across all tested structures, with values ranging from
+0.8 to 9.3 cm−1 in the low-frequency region and 1.9 to 22.6
+cm−1 over the full spectrum. Particularly accurate predictions
+were obtained for COF-TAPB-PDA (1.9 cm−1) and Azo-COF-
+1 (2.5 cm−1) across the full frequency range. In comparison,
+MACE exhibits RMSDs ranging from 12.8 to 113.7 cm−1 for
+the full spectrum, with the largest deviation observed for COF-
+TpMA (113.7 cm−1). UMA shows intermediate performance
+with full-spectrum RMSDs between 29.3 and 80.4 cm−1. The
+substantially lower errors achieved by COF-NN across all COF
+structures highlight the effectiveness of material-specific
+training for accurate vibrational property prediction, which is
+essential for reliable modeling of temperature-dependent
+phenomena and finite-temperature simulations. The low
+phonon RMSDs are consistent with the higher accuracy of
+
+COF-NN force predictions in the low-force regime, where
+predictions cluster near the parity line at small forces, with
+larger deviations at higher magnitudes (Figure S1b). This is
+expected for phonon calculations, which probe the local
+harmonic region of the PES via small displacement (0.01 Å)
+from optimized structures. To further assess the force accuracy
+in this relevant regime, we computed per-COF force RMSEs
+on optimized periodic COF structures (Table S6), which are
+substantially lower than the global cluster-test RMSE. These
+results support the successful transfer of local force responses
+learned from molecular clusters to near-equilibrium periodic
+COF structures for vibrational property prediction.
+
+To further assess the finite-temperature robustness of COF-
+NN, we performed a 50 ps NVT molecular dynamics
+simulation of COF-TAPB-PDA at 300 K using LAMMPS,91
+
+demonstrating stable temperature control, bounded totalenergy fluctuations, and preserved local bonding environments
+throughout the trajectory (see Supporting Information S5.9
+and Movie S1).
+
+3.4. Discussion
+
+In this work, transferability is framed as the ability to transfer
+local chemical environments learned from molecular clusters to
+periodic COF structures. While finite molecular clusters lack
+explicit periodicity, they provide DFT-labeled bonding,
+coordination, and conformational environments that also
+occur in extended systems. Therefore, transferability depends
+on whether the cluster library adequately represents the local
+environments and force responses relevant to the target
+periodic COFs. This cluster-to-periodic transfer is consistent
+with Kohn's “nearsightedness of electronic matter” principle,
+which states that perturbations in electronic structure decay
+with distance.100,101 Under this framework, local environments
+in extended systems can often be approximated using finite
+molecular clusters that preserve the relevant bonding motifs.
+Similar strategies have been demonstrated in cluster-trained
+MLIPs for MOF-5,52 hydrocarbon systems,75 and UiO-66derived MOFs.76 Our results further support this perspective:
+COF-NN, trained on molecular clusters, reproduces the elastic
+and vibrational properties of periodic CHON-based 2D COFs.
+However, the transferability remains conditional on cluster
+representativeness. As discussed in Section 3.1, larger lattice
+errors in TADP-COF and TFBD-Py-COF suggest that motifspecific environments require targeted data augmentation
+when underrepresented in the training set.
+
+It is also worth noting that the BPNN architecture does not
+explicitly capture long-range interactions beyond the finite
+descriptor cutoff (7 Å in COF-NN). As a result, electrostatics,
+dispersion, interlayer interactions, and other nonlocal effects
+are only learned implicitly from DFT reference data (including
+Tkatchenko−Scheffler dispersion) within the cutoff. Consequently, COF-NN should be applied with caution to
+properties dominated by long-range interactions, such as
+interlayer binding or stacking energetics. This limitation is not
+unique to cluster-based training; many uMLIPs, such as
+MACE and NequIP,102 also rely on finite interaction cutoffs
+unless augmented with explicit long-range terms. Incorporating
+long-range electrostatics and dispersion remains an active area
+of MLIP development.93 In this work, the impact is mitigated
+by focusing on isolated single-layer COFs with a vacuum along
+the out-of-plane direction.
+
+Table 1. Root Mean Square Deviations (RMSDs) for the
+Phonon Frequencies of the Investigated Systemsa
+
+System
+Method
+RMSDfull/cm−1 ↓
+RMSD200/cm−1 ↓
+
+COF-TpMA
+COF-NN
+9.1
+4.3
+MACE
+113.7
+30.6
+UMA
+80.4
+22.9
+COF-JLU2
+COF-NN
+17.6
+3.7
+MACE
+90.1
+18.7
+UMA
+67.3
+10.3
+COF-TAPB-PDA
+COF-NN
+1.9
+1.0
+MACE
+28.6
+15.7
+UMA
+29.3
+11.2
+Azo-COF-1
+COF-NN
+2.5
+0.8
+MACE
+12.8
+9.8
+UMA
+30.7
+26.6
+TPA-TMT
+COF-NN
+18.3
+7.2
+MACE
+75.7
+22.4
+UMA
+50.7
+19.8
+PyTTA-TPA
+COF-NN
+22.6
+9.3
+MACE
+67.5
+15.6
+UMA
+54.1
+12.7
+aRMSDfull is evaluated over the entire phonon spectrum, whereas
+RMSD200 is restricted to modes below 200 cm−1. All values are given
+in cm−1.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5933
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+4. CONCLUSION
+To conclude, we have developed COF-NN, a machine-learned
+interatomic potential for 2D covalent organic frameworks
+containing C, H, O, and N atoms. Using a cluster-based
+training strategy combined with active learning, COF-NN
+achieves acceptable accuracy for the structures and properties
+examined in this work. Benchmarking on eight COF systems
+shows that COF-NN can successfully reproduce equilibrium
+structures, mechanical properties, and vibrational properties
+across several representative topologies. However, COF-NN
+does not consistently outperform uMLIPs across all systems,
+and the relative performance depends on structure, with UMA
+achieving comparable accuracy for certain COFs. Although the
+expanded validation set remains limited, the results indicate
+that the cluster-based strategy is a promising route for
+developing COF-specific MLIPs. Further validation on larger
+and more chemically diverse data sets will be needed to assess
+its broader applicability. COF-NN thus provides a useful
+foundation for future high-throughput screening and largescale simulations of COF materials beyond the reach of routine
+DFT calculations.
+■ASSOCIATED CONTENT
+
+Data Availability Statement
+Data sets are made available through Zenodo: 10.5281/
+zenodo.18247937, Trained models are made available on
+github: https://github.com/Liu-Group-UF/COF-NN.
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.chemmater.6c00169.
+
+Selected COF structures for validation; DFT computational details; fragment training data; neural-network
+architecture and training setup; active learning and
+uncertainty quantification details; energy and force
+parity plots; optimized sql-COF structures; mechanical-property details; phonon band structures and
+density of states; computational timing; lattice parameters and errors and finite-temperature molecular
+dynamics validation (PDF)
+50 ps NVT molecular dynamics trajectory of COF-
+TAPB-PDA at 300 K using COF-NN (Movie S1)
+(MP4)
+■AUTHOR INFORMATION
+Corresponding Author
+
+Mingjie Liu −Department of Chemistry, University of Florida,
+
+Gainesville, Florida 32611, United States; Quantum Theory
+Project, University of Florida, Gainesville, Florida 32611,
+United States;
+orcid.org/0000-0002-5341-4448;
+Email: mingjieliu@ufl.edu
+
+Authors
+
+Yunrui Yan −Department of Chemistry, University of Florida,
+
+Gainesville, Florida 32611, United States; Quantum Theory
+Project, University of Florida, Gainesville, Florida 32611,
+United States
+Somayeh Faraji −Department of Chemistry, University of
+
+Florida, Gainesville, Florida 32611, United States; Quantum
+Theory Project, University of Florida, Gainesville, Florida
+32611, United States
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.chemmater.6c00169
+
+Notes
+
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+
+This work was financially supported by the University of
+Florida's new faculty start-up funding. The authors acknowledge the University of Florida Research Computing for
+providing computational resources and support that have
+contributed to the research results reported in this publication.
+■REFERENCES
+
+(1) Tan, K. T.; Ghosh, S.; Wang, Z.; Wen, F.; Rodríguez-San-
+Miguel, D.; Feng, J.; Huang, N.; Wang, W.; Zamora, F.; Feng, X.; et al.
+Covalent organic frameworks. Nat. Rev. Methods Primers 2023, 3,
+No. 1.
+
+(2) Waller, P. J.; Gándara, F.; Yaghi, O. M. Chemistry of covalent
+organic frameworks. Acc. Chem. Res. 2015, 48, 3053−3063.
+
+(3) Cote, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, crystalline, covalent organic frameworks.
+Science 2005, 310, 1166−1170.
+
+(4) Ding, S.-Y.; Wang, W. Covalent organic frameworks (COFs):
+from design to applications. Chem. Soc. Rev. 2013, 42, 548−568.
+
+(5) Wang, H.; Wang, H.; Wang, Z.; Tang, L.; Zeng, G.; Xu, P.;
+Chen, M.; Xiong, T.; Zhou, C.; Li, X.; et al. Covalent organic
+framework photocatalysts: structures and applications. Chem. Soc. Rev.
+2020, 49, 4135−4165.
+(6) Zhang, W.; Chen, L.; Dai, S.; Zhao, C.; Ma, C.; Wei, L.; Zhu, M.;
+Chong, S. Y.; Yang, H.; Liu, L.; et al. Reconstructed covalent organic
+frameworks. Nature 2022, 604, 72−79.
+
+(7) Zhao, X.; Pachfule, P.; Thomas, A. Covalent organic frameworks
+(COFs) for electrochemical applications. Chem. Soc. Rev. 2021, 50,
+6871−6913.
+(8) Zhou, T.-Y.; Xu, S.-Q.; Wen, Q.; Pang, Z.-F.; Zhao, X. One-step
+construction of two different kinds of pores in a 2D covalent organic
+framework. J. Am. Chem. Soc. 2014, 136, 15885−15888.
+
+(9) Xu, X.; Wu, X.; Xu, K.; Xu, H.; Chen, H.; Huang, N. Pore
+partition in two-dimensional covalent organic frameworks. Nat.
+Commun. 2023, 14, No. 3360.
+
+(10) Ding, X.; Guo, J.; Feng, X.; Honsho, Y.; Guo, J.; Seki, S.;
+Maitarad, P.; Saeki, A.; Nagase, S.; Jiang, D. Synthesis of
+metallophthalocyanine covalent organic frameworks that exhibit
+high carrier mobility and photoconductivity. Angew. Chem., Int. Ed.
+2011, 50, 1289−1293.
+(11) Liu, M.; Liu, Y.; Dong, J.; Bai, Y.; Gao, W.; Shang, S.; Wang, X.;
+Kuang, J.; Du, C.; Zou, Y.; et al. Two-dimensional covalent organic
+framework films prepared on various substrates through vapor
+induced conversion. Nat. Commun. 2022, 13, No. 1411.
+
+(12) Bai, W.; Wang, J.; Ying, Y.; Liu, D.; Yang, Q. Two-Dimensional
+Covalent Organic Framework Membranes for Molecular and Ion
+Separation. Ind. Eng. Chem. Res. 2025, 64, 5782−5804.
+
+(13) Zhu, Y.; Yan, Y.; Feng, Y.; et al. A General Synthesis Method
+for Covalent Organic Framework and Inorganic 2D Materials
+Hybrids. Precis. Chem. 2024, 2, 398−405.
+
+(14) Wang, Q.; Ai, Z.; Guo, Q.; Wang, X.; Dai, C.; Wang, H.; Sun,
+J.; Tang, Y.; Jiang, D.; Pei, X.; et al. Photo-enhanced chemo-transistor
+platform for ultrasensitive assay of small molecules. J. Am. Chem. Soc.
+2023, 145, 10035−10044.
+(15) Zhu, Y.; Ai, Q.; Fang, Q.; Huang, X.; Liu, Y.; Shin, B.; Yan, Y.;
+Feng, Y.; Chen, M. T.; Zhang, X.; Han, Y.; Li, Q.; Ajayan, P. M.; Lou,
+J. Photoinduced synthesis of polymer-coated covalent organic
+framework microspheres for highly efficient lithium recovery. Nano
+Energy 2024, 130, No. 110111.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5934
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(16) Thomas, S.; Li, H.; Zhong, C.; Matsumoto, M.; Dichtel, W. R.;
+Bredas, J.-L. Electronic Structure of Two-Dimensional p-Conjugated
+Covalent Organic Frameworks. Chem. Mater. 2019, 31, 3051−3065.
+
+(17) Zhu, P.; Meunier, V. Electronic properties of two-dimensional
+covalent organic frameworks. J. Chem. Phys. 2012, 137, No. 244703.
+
+(18) Ghosh, S.; Tsutsui, Y.; Kawaguchi, T.; Matsuda, W.; Nagano,
+S.; Suzuki, K.; Kaji, H.; Seki, S. Band-like transport of charge carriers
+in oriented two-dimensional conjugated covalent organic frameworks.
+Chem. Mater. 2022, 34, 736−745.
+
+(19) Liu, B.; Yan, Y.; Liu, M. Harnessing DFT and machine learning
+for accurate optical gap prediction in conjugated polymers. Nanoscale
+2025, 17, 7865−7876.
+(20) Slot, M. R.; Gardenier, T. S.; Jacobse, P. H.; Van Miert, G. C.;
+Kempkes, S. N.; Zevenhuizen, S. J.; Smith, C. M.; Vanmaekelbergh,
+D.; Swart, I. Experimental realization and characterization of an
+electronic Lieb lattice. Nat. Phys. 2017, 13, 672−676.
+
+(21) Jiang, W.; Ni, X.; Liu, F. Exotic topological bands and quantum
+states in metal-organic and covalent-organic frameworks. Acc. Chem.
+Res. 2021, 54, 416−426.
+
+(22) Huang, S.; Lu, S.; Hu, Y.; Cao, Y.; Li, Y.; Duan, F.; Zhu, H.; Jin,
+Y.; Du, M.; Zhang, W. Covalent Organic Frameworks with Molecular
+Electronic Modulation as Metal-Free Electrocatalysts for Efficient
+Hydrogen Peroxide Production. Small Struct. 2023, 4, No. 2200387.
+
+(23) Zhang, J.; Xu, W.; Sheng, P.; Zhao, G.; Zhu, D. Organic donoracceptor complexes as novel organic semiconductors. Acc. Chem. Res.
+2017, 50, 1654−1662.
+(24) Duan, H.; Lyu, P.; Liu, J.; Zhao, Y.; Xu, Y. Semiconducting
+crystalline two-dimensional polyimide nanosheets with superior
+sodium storage properties. ACS Nano 2019, 13, 2473−2480.
+
+(25) Zhou, D.; Tan, X.; Wu, H.; Tian, L.; Li, M. Synthesis of C- C
+Bonded Two-Dimensional Conjugated Covalent Organic Framework
+Films by Suzuki Polymerization on a Liquid-Liquid Interface. Angew.
+Chem. 2019, 131, 1390−1395.
+
+(26) Feldblyum, J. I.; McCreery, C. H.; Andrews, S. C.; Kurosawa,
+T.; Santos, E. J.; Duong, V.; Fang, L.; Ayzner, A. L.; Bao, Z. Few-layer,
+large-area, 2D covalent organic framework semiconductor thin films.
+Chem. Commun. 2015, 51, 13894−13897.
+
+(27) Liu, J.; Han, G.; Zhao, D.; Lu, K.; Gao, J.; Chung, T.-S. Selfstanding and flexible covalent organic framework (COF) membranes
+for molecular separation. Sci. Adv. 2020, 6, No. eabb1110.
+
+(28) Yang, H.; Yang, L.; Wang, H.; Xu, Z.; Zhao, Y.; Luo, Y.; Nasir,
+N.; Song, Y.; Wu, H.; Pan, F.; Jiang, Z. Covalent organic framework
+membranes through a mixed-dimensional assembly for molecular
+separations. Nat. Commun. 2019, 10, No. 2101.
+
+(29) Shinde, D. B.; Cao, L.; Wonanke, A. D.; Li, X.; Kumar, S.; Liu,
+X.; Hedhili, M. N.; Emwas, A.-H.; Addicoat, M.; Huang, K.-W.; Lai, Z.
+Pore engineering of ultrathin covalent organic framework membranes
+for organic solvent nanofiltration and molecular sieving. Chem. Sci.
+2020, 11, 5434−5440.
+(30) Gao, W.; Bai, Y.; Wang, X.; Fu, H.; Zhao, P.; Zhu, P.; Yu, J.
+Self-standing perylene diimide covalent organic framework membranes for trace TMA sensing at room temperature. J. Colloid Interface
+Sci. 2024, 663, 262−269.
+
+(31) Mei, A.; Chen, W.; Yang, Z.; Zhou, M.; Jin, W.; Yang, S.; Chen,
+K.; Liu, Y. Study of intermolecular reconfiguration of flexible COF-5
+film and its ultra-high chemiresistive humidity sensitivity. Angew.
+Chem. 2023, 135, No. e202301440.
+
+(32) Li, J.; Wan, Y.; Jiang, G.; Ozaki, Y.; Pi, F. Hygrosensitive
+Dynamic Covalent Organic Framework Films: Harnessing Molecular
+Rotors for Moisture-Driven Actuation in Wearable Health Monitoring. Adv. Funct. Mater. 2024, 34, No. 2408778.
+
+(33) Xu, X.; Zhang, Z.; Xiong, R.; Lu, G.; Zhang, J.; Ning, W.; Hu,
+S.; Feng, Q.; Qiao, S. Bending resistance covalent organic framework
+superlattice:nano-hourglass-induced charge accumulation for flexible
+in-plane micro-supercapacitors. Nano-Micro Lett. 2023, 15, No. 25.
+
+(34) Xu, J.; He, Y.; Bi, S.; Wang, M.; Yang, P.; Wu, D.; Wang, J.;
+Zhang, F. An olefin-linked covalent organic framework as a flexible
+thin-film electrode for a high-performance micro-supercapacitor.
+Angew. Chem. 2019, 131, 12193−12197.
+
+(35) An, N.; Guo, Z.; Guo, C.; Wei, M.; Sun, D.; He, Y.; Li, W.;
+Zhou, L.; Hu, Z.; Dong, X. A novel COF/MXene film electrode with
+fast redox kinetics for high-performance flexible supercapacitor. Chem.
+Eng. J. 2023, 458, No. 141434.
+
+(36) Wang, V.; Xu, N.; Liu, J.-C.; Tang, G.; Geng, W.-T. VASPKIT:
+A user-friendly interface facilitating high-throughput computing and
+analysis using VASP code. Comput. Phys. Commun. 2021, 267,
+No. 108033.
+
+(37) He, Y.; Cubuk, E. D.; Allendorf, M. D.; Reed, E. J. Metallic
+Metal-Organic Frameworks Predicted by the Combination of
+Machine Learning Methods and Ab Initio Calculations. J. Phys.
+Chem. Lett. 2018, 9, 4562−4569.
+
+(38) Rosen, A. S.; Iyer, S. M.; Ray, D.; Yao, Z.; Aspuru-Guzik, A.;
+Gagliardi, L.; Notestein, J. M.; Snurr, R. Q. Machine learning the
+quantum-chemical properties of metal-organic frameworks for
+accelerated materials discovery. Matter 2021, 4, 1578−1597.
+
+(39) Rosen, A. S.; Fung, V.; Huck, P.; O'Donnell, C. T.; Horton, M.
+K.; Truhlar, D. G.; Persson, K. A.; Notestein, J. M.; Snurr, R. Q. Highthroughput predictions of metal-organic framework electronic properties: theoretical challenges, graph neural networks, and data
+exploration. npj Comput. Mater. 2022, 8, No. 112.
+
+(40) Fu, A.; Yi, G.; Li, Y. Phonon-Limited Electron Transport in a
+Highly Conductive Two-Dimensional Covalent Organic Framework:
+A Computational Study. J. Phys. Chem. C 2022, 126, 20127−20134.
+
+(41) Rappé, A. K.; Casewit, C. J.; Colwell, K.; Goddard, W. A., III;
+Skiff, W. M. UFF, a full periodic table force field for molecular
+mechanics and molecular dynamics simulations. J. Am. Chem. Soc.
+1992, 114, 10024−10035.
+(42) Kwon, J.; Ma, H.; Giri, A.; Hopkins, P. E.; Shustova, N. B.;
+Tian, Z. Thermal conductivity of covalent-organic frameworks. ACS
+Nano 2023, 17, 15222−15230.
+
+(43) Jaillet, L.; Artemova, S.; Redon, S. IM-UFF: Extending the
+universal force field for interactive molecular modeling. J. Mol.
+Graphics Modell. 2017, 77, 350−362.
+
+(44) Coupry, D. E.; Addicoat, M. A.; Heine, T. Extension of the
+universal force field for metal-organic frameworks. J. Chem. Theory
+Comput. 2016, 12, 5215−5225.
+
+(45) Stuart, S. J.; Tutein, A. B.; Harrison, J. A. A reactive potential
+for hydrocarbons with intermolecular interactions. J. Chem. Phys.
+2000, 112, 6472−6486.
+(46) Giri, A.; Evans, A. M.; Rahman, M. A.; McGaughey, A. J.;
+Hopkins, P. E. Highly negative poisson's ratio in thermally conductive
+covalent organic frameworks. ACS Nano 2022, 16, 2843−2851.
+
+(47) Vandenhaute, S.; Cools-Ceuppens, M.; DeKeyser, S.;
+Verstraelen, T.; Van Speybroeck, V. Machine learning potentials for
+metal-organic frameworks using an incremental learning approach. npj
+Comput. Mater. 2023, 9, No. 19.
+
+(48) Addicoat, M. A.; Vankova, N.; Akter, I. F.; Heine, T. Extension
+of the universal force field to metal-organic frameworks. J. Chem.
+Theory Comput. 2014, 10, 880−891.
+
+(49) Wieser, S.; Zojer, E. Machine learned force-fields for an Abinitio quality description of metal-organic frameworks. npj Comput.
+Mater. 2024, 10, No. 18.
+
+(50) Behler, J. P. Perspective: Machine learning potentials for
+atomistic simulations. J. Chem. Phys. 2016, 145, No. 170901,
+DOI: 10.1063/1.4966192.
+
+(51) Behler, J.; Csányi, G. Machine learning potentials for extended
+systems: a perspective. Eur. Phys. J. B 2021, 94, No. 142.
+
+(52) Eckhoff, M.; Behler, J. From molecular fragments to the bulk:
+development of a neural network potential for MOF-5. J. Chem.
+Theory Comput. 2019, 15, 3793−3809.
+
+(53) Gao, X.; Ramezanghorbani, F.; Isayev, O.; Smith, J. S.;
+Roitberg, A. E. TorchANI: a free and open source PyTorch-based
+deep learning implementation of the ANI neural network potentials. J.
+Chem. Inf. Model. 2020, 60, 3408−3415.
+
+(54) Achar, S. K.; Wardzala, J. J.; Bernasconi, L.; Zhang, L.; Johnson,
+J. K. Combined deep learning and classical potential approach for
+modeling diffusion in UiO-66. J. Chem. Theory Comput. 2022, 18,
+3593−3606.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5935
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(55) Zheng, B.; Oliveira, F. L.; Neumann Barros Ferreira, R.; Steiner,
+M.; Hamann, H.; Gu, G. X.; Luan, B. Quantum informed machinelearning potentials for molecular dynamics simulations of CO2's
+chemisorption and diffusion in Mg-MOF-74. ACS Nano 2023, 17,
+5579−5587.
+(56) Yue, Y.; Mohamed, S. A.; Loh, N. D.; Jiang, J. Toward a
+Generalizable Machine-Learned Potential for Metal-Organic Frameworks. ACS Nano 2025, 19, 933−949.
+
+(57) Sharma, A.; Sanvito, S. Quantum-accurate machine learning
+potentials for metal-organic frameworks using temperature driven
+active learning. npj Comput. Mater. 2024, 10, No. 237.
+
+(58) Mandal, S.; Maiti, P. K. Prediction of thermal conductivity in
+CALF-20 with first-principles accuracy via machine learning
+interatomic potentials. Commun. Mater. 2025, 6, No. 22.
+
+(59) Wang, B.; Ying, P.; Zhang, J. The thermoelastic properties of
+monolayer covalent organic frameworks studied by machine-learning
+molecular dynamics. Nanoscale 2023, 16, 237−248.
+
+(60) Wu, C.-W.; Li, F.; Zeng, Y.-J.; Zhao, H.; Xie, G.; Zhou, W.-X.;
+Liu, Q.; Zhang, G. Machine learning accelerated design of 2D
+covalent organic frame materials for thermoelectrics. Appl. Surf. Sci.
+2023, 638, No. 157947.
+(61) Li, Z.; Dong, H.; Wang, J.; Liu, L.; Yang, J.-Y. Active learning
+molecular dynamics-assisted insights into ultralow thermal conductivity of two-dimensional covalent organic frameworks. Int. J.
+Heat Mass Transfer 2024, 225, No. 125404.
+
+(62) Mortazavi, B.; Rabczuk, T.; Zhuang, X. Exploring the structural
+stability, thermal and mechanical properties of nanoporous carbon
+nitride nanosheets using a transferrable machine learning interatomic
+potential. Mach. Learn. Comput. Sci. Eng. 2025, 1, No. 5.
+
+(63) de Oca Zapiain, D. M.; Wood, M. A.; Lubbers, N.; Pereyra, C.
+Z.; Thompson, A. P.; Perez, D. Training data selection for accuracy
+and transferability of interatomic potentials. npj Comput. Mater. 2022,
+8, No. 189.
+(64) Chen, C.; Ong, S. P. A universal graph deep learning
+interatomic potential for the periodic table. Nat. Comput. Sci. 2022,
+2, 718−728.
+(65) Deng, B.; Zhong, P.; Jun, K.; Riebesell, J.; Han, K.; Bartel, C. J.;
+Ceder, G. CHGNet as a pretrained universal neural network potential
+for charge-informed atomistic modelling. Nat. Mach. Intell. 2023, 5,
+1031−1041.
+(66) Choudhary, K.; DeCost, B.; Major, L.; Butler, K.;
+Thiyagalingam, J.; Tavazza, F. Unified graph neural network forcefield for the periodic table: solid state applications. Digital Discovery
+2023, 2, 346−355.
+(67) Batatia, I.; Benner, P.; Chiang, Y.et al. A Foundation Model for
+Atomistic Materials Chemistry, arXiv:2401.00096. arXiv.org e-Print
+archive, 2023 https://arxiv.org/abs/2401.00096.
+
+(68) Merchant, A.; Batzner, S.; Schoenholz, S. S.; Aykol, M.; Cheon,
+G.; Cubuk, E. D. Scaling deep learning for materials discovery. Nature
+2023, 624, 80−85.
+(69) Zhang, D.; Bi, H.; Dai, F.-Z.; Jiang, W.; Liu, X.; Zhang, L.;
+Wang, H. Pretraining of attention-based deep learning potential
+model for molecular simulation. npj Comput. Mater. 2024, 10, No. 94.
+
+(70) Yan, K.; Bohde, M.; Kryvenko, A.; Xiang, Z.; Zhao, K.; Zhu, S.;
+Kolachina, S.; Sarıtürk, D.; Xie, J.; Arroyave, R.et al. A Materials
+Foundation Model via Hybrid Invariant-Equivariant Architectures,
+arXiv:2503.05771. arXiv.org e-Print archive, 2025 https://arxiv.org/
+abs/2503.05771.
+
+(71) Elena, A. M.; Kamath, P. D.; Inizan, T. J.; Rosen, A. S.; Zanca,
+F.; Persson, K. A. Machine Learned Potential for High-Throughput
+Phonon
+Calculations
+of
+Metal-Organic
+Frameworks,
+arXiv:2412.02877. arXiv.org e-Print archive, 2024. https://arxiv.org/
+abs/2412.02877.
+
+(72) Fu, X.; Wood, B. M.; Barroso-Luque, L.; Levine, D. S.; Gao, M.;
+Dzamba, M.; Zitnick, C. L. Learning Smooth and Expressive
+Interatomic Potentials for Physical Property Prediction,
+arXiv:2502.12147. arXiv.org e-Print archive, 2025 https://arxiv.org/
+abs/2502.12147.
+
+(73) Loew, A.; Sun, D.; Wang, H.-C.; Botti, S.; Marques, M. A.
+Universal Machine Learning Interatomic Potentials are Ready for
+Phonons, arXiv:2412.16551. arXiv.org e-Print archive, 2024 https://
+arxiv.org/abs/2412.16551.
+
+(74) Elena, A. M.; Kamath, P. D.; Inizan, T. J.; Rosen, A. S.; Zanca,
+F.; Persson, K. A. Machine learned potential for high-throughput
+phonon calculations of metalorganic frameworks. npj Comput. Mater.
+2025, 11, No. 125.
+(75) Faraji, S.; Liu, M. Transferable machine learning interatomic
+potential for carbon hydrogen systems. Phys. Chem. Chem. Phys. 2024,
+26, 22346−22358.
+(76) Dobbelaere, P.; Vandenhaute, S.; Van Speybroeck, V. Clusterbased machine learning potentials to describe disordered metalorganic frameworks up to the mesoscale. Chem. Mater. 2025, 37,
+5696−5709.
+(77) Behler, J.; Parrinello, M. Generalized neural-network
+representation of high-dimensional potential-energy surfaces. Phys.
+Rev. Lett. 2007, 98, No. 146401.
+
+(78) Wood, B. M.; Dzamba, M.; Fu, X.; Gao, M.; Shuaibi, M.;
+Barroso-Luque, L.; Abdelmaqsoud, K.; Gharakhanyan, V.; Kitchin, J.
+R.; Levine, D. S.et al. Uma: A family of universal models for atoms,
+arXiv:2506.23971. arXiv.org e-Print archive, 2025 https://arxiv.org/
+abs/2506.23971.
+
+(79) Pharm, B. L. D. Organic Monomers for Covalent Organic
+Frameworks 2024 https://www.bldpharm.com/organic-monomer-ofcof.html. Accessed: January 12, 2026.
+
+(80) Kim, S.; Chen, J.; Cheng, T.; Gindulyte, A.; He, J.; He, S.; Li,
+Q.; Shoemaker, B. A.; Thiessen, P. A.; Yu, B.; Zaslavsky, L.; Zhang, J.;
+Bolton, E. E. PubChem 2025 update. Nucleic Acids Res. 2025, 53,
+D1516−D1525.
+
+(81) RDKit: Open-source cheminformatics, 2025. https://www.
+rdkit.org. Accessed: August 22, 2025.
+
+(82) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the structureproperty relationships of covalent organic frameworks for noble gas
+separations. Chem. Eng. Sci. 2017, 168, 456−464.
+
+(83) De Vos, J. S.; Borgmans, S.; Van Der Voort, P.; Rogge, S. M.;
+Van Speybroeck, V. ReDD-COFFEE: a ready-to-use database of
+covalent organic framework structures and accurate force fields to
+enable high-throughput screenings. J. Mater. Chem. A 2023, 11,
+7468−7487.
+(84) Lan, Y.; Han, X.; Tong, M.; Huang, H.; Yang, Q.; Liu, D.;
+Zhao, X.; Zhong, C. Materials genomics methods for high-throughput
+construction of COFs and targeted synthesis. Nat. Commun. 2018, 9,
+No. 5274.
+
+(85) Dalapati, S.; Addicoat, M.; Jin, S.; Sakurai, T.; Gao, J.; Xu, H.;
+Irle, S.; Seki, S.; Jiang, D. Rational design of crystalline supermicroporous covalent organic frameworks with triangular topologies.
+Nat. Commun. 2015, 6, No. 7786.
+
+(86) Xu, S.-Q.; Liang, R.-R.; Zhan, T.-G.; Qi, Q.-Y.; Zhao, X.
+Construction of 2D covalent organic frameworks by taking advantage
+of the variable orientation of imine bonds. Chem. Commun. 2017, 53,
+2431−2434.
+(87) Banerjee, T.; Haase, F.; Trenker, S.; Biswal, B. P.; Savasci, G.;
+Duppel, V.; Moudrakovski, I.; Ochsenfeld, C.; Lotsch, B. V. Substoichiometric 2D covalent organic frameworks from tri-and
+tetratopic linkers. Nat. Commun. 2019, 10, No. 2689.
+
+(88) Cai, S.-L.; He, Z.-H.; Li, X.-L.; Zhang, K.; Zheng, S.-R.; Fan, J.;
+Liu, Y.; Zhang, W.-G. An unprecedented 2D covalent organic
+framework with an htb net topology. Chem. Commun. 2019, 55,
+13454−13457.
+(89) Qian, C.; Qi, Q.-Y.; Jiang, G.-F.; Cui, F.-Z.; Tian, Y.; Zhao, X.
+Toward covalent organic frameworks bearing three different kinds of
+pores: the strategy for construction and COF-to-COF transformation
+via heterogeneous linker exchange. J. Am. Chem. Soc. 2017, 139,
+6736−6743.
+(90) Zhao, W.; Yan, P.; Li, B.; Bahri, M.; Liu, L.; Zhou, X.; Clowes,
+R.; Browning, N. D.; Wu, Y.; Ward, J. W.; Cooper, A. I. Accelerated
+synthesis and discovery of covalent organic framework photocatalysts
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5936
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+for hydrogen peroxide production. J. Am. Chem. Soc. 2022, 144,
+9902−9909.
+(91) Thompson, A. P.; Aktulga, H. M.; Berger, R.; Bolintineanu, D.
+S.; Brown, W. M.; Crozier, P. S.; In't Veld, P. J.; Kohlmeyer, A.;
+Moore, S. G.; Nguyen, T. D.; et al. LAMMPS-a flexible simulation
+tool for particle-based materials modeling at the atomic, meso, and
+continuum scales. Comput. Phys. Commun. 2022, 271, No. 108171.
+
+(92) Kulichenko, M.; Nebgen, B.; Lubbers, N.; Smith, J. S.; Barros,
+K.; Allen, A. E.; Habib, A.; Shinkle, E.; Fedik, N.; Li, Y. W.; et al. Data
+generation for machine learning interatomic potentials and beyond.
+Chem. Rev. 2024, 124, 13681−13714.
+
+(93) Anstine, D. M.; Isayev, O. Machine learning interatomic
+potentials and long-range physics. J. Phys. Chem. A 2023, 127, 2417−
+2431.
+(94) Xiong, L.; Fu, C.; Tian, J.; Geng, Y.; Han, L.; Zhang, H.; Li, H.
+Intrinsic mechanical properties of two-dimensional covalent organic
+frameworks. Chem. Sci. 2025, 16, 15913−15925, DOI: 10.1039/
+D5SC02180D.
+
+(95) Chandra, S.; Kandambeth, S.; Biswal, B. P.; Lukose, B.; Kunjir,
+S. M.; Chaudhary, M.; Babarao, R.; Heine, T.; Banerjee, R.
+Chemically stable multilayered covalent organic nanosheets from
+covalent organic frameworks via mechanical delamination. J. Am.
+Chem. Soc. 2013, 135, 17853−17861.
+
+(96) Biswal, B. P.; Chandra, S.; Kandambeth, S.; Lukose, B.; Heine,
+T.; Banerjee, R. Mechanochemical synthesis of chemically stable
+isoreticular covalent organic frameworks. J. Am. Chem. Soc. 2013, 135,
+5328−5331.
+(97) Zhang, Y.; Li, Y.; Yu, J.; Sun, B.; Shang, H. A Heterostructure
+Photoelectrode Based on Two-Dimensional Covalent Organic
+Framework Film Decorated TiO2 Nanotube Arrays for Enhanced
+Photoelectrochemical Hydrogen Generation. Molecules 2023, 28,
+No. 822.
+
+(98) Ding, J.; Guan, X.; Chen, X.; Nan, P.; Qiu, S.; Fang, Q.
+Quantitative Assessment of Crystallinity and Stability in β-Ketoenamine-Based Covalent Organic Frameworks. Chem. - Eur. J. 2023, 29,
+No. e202302290.
+
+(99) Bandi, S.; Jiang, C.; Marianetti, C. A. Benchmarking machine
+learning interatomic potentials via phonon anharmonicity. Mach.
+Learn.: Sci. Technol. 2024, 5, No. 030502.
+
+(100) Prodan, E.; Kohn, W. Nearsightedness of electronic matter.
+Proc. Natl. Acad. Sci. U.S.A. 2005, 102, 11635−11638.
+
+(101) Kohn, W. Density functional and density matrix method
+scaling linearly with the number of atoms. Phys. Rev. Lett. 1996, 76,
+No. 3168.
+
+(102) Batzner, S.; Musaelian, A.; Sun, L.; Geiger, M.; Mailoa, J. P.;
+Kornbluth, M.; Molinari, N.; Smidt, T. E.; Kozinsky, B. E (3)equivariant graph neural networks for data-efficient and accurate
+interatomic potentials. Nat. Commun. 2022, 13, No. 2453.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c00169
+
+Chem. Mater. 2026, 38, 5925−5937
+5937
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​12/​5925/​65189221/​acs.​chemmater.​6c00169.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

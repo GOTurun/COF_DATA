@@ -1,0 +1,71 @@
+An effective strategy of designing thiazole-linked zwitterionic covalent organic frameworks with anti-biofouling capability for selective uranium extraction from seawater
+Yongkang Zhena, Wencheng Yaoa, Chaofeng Zhaob, Liping Songa, Yuejie Aia,*
+a MOE Key Laboratory of Resources and Environmental System Optimization, College of Environmental Science and Engineering, North China Electric Power University, Beijing, 102206, PR China
+b China Electric Power Research Institute, Beijing, 100192, PR China
+*: Corresponding authors. aiyuejie@ncepu.edu.cn (Y. Ai)
+Fig. S1. The initial unit cells of (a) TpBpy, (b) TpDpDbsa. The configurations with various hydrogen bonds of (c-d) TpBpy, (e-f) TpDpDbsa. The AA and AB stacking patterns (top views and side views) of (g-h) TpBpy, (i-j) TpDpDbsa.
+Table S1 
+The optimized energies of two kinds of COFs models. (kcal/mol)
+Esupercell-N: The optimized energies of configurations with the hydrogen bond between hydroxyl group and N atom. 
+Esupercell-S: The optimized energies of configurations with the hydroxyl bond between hydroxyl group and S atom. 
+EAA: The optimized energies of AA stacking pattern.
+EAB: The optimized energies of AB stacking pattern.
+Table S2
+The summary of key parameters employed in the MD simulations.
+Table S4
+The solvent accessible surface areas of COFs and corresponding percentage of hydrophilic area to total area.
+1.MD simulations and mechine learning
+1.1 Piston method
+The piston method was similar to the dead-end filtration method[1], and the detailed piston methods were as follows: the constant force along the z-direction was applied to each atom of two pistons to realize the desired pressures on the pistons. The relationship was described as:
+where P denotes the desired pressure on the piston, A is the area of the piston, and n represents the atom number of the piston. Hence, ΔP could be calculated by
+where Pfeed and Ppermeate are the pressures on feed and permeate pistons, respectively. In this work, Pfeed is 150 MPa, Ppermeate is 0.1 MPa, and △P is 149.9 MPa. The positions of the two graphene sheets can be automatically adjusted respectively in the presence of hydraulic pressure difference.
+1.2 Biological contamination simulation
+To imitate the seawater pH condition (pH = 8.2), the protonation/deprotonation states of functional groups in lysozyme and alginate were confirmed in our MD simulation. The crystal structure of lysozyme (pdb: 1AKI) was obtained from the Protein Data Bank. In seawater at pH 8.2, lysozyme carried a positive charge with a net charge of +8e⁻, while alginate carried a negative charge with a net charge of -3e⁻. In detail, for the lysozyme, the amino acid residues of arginine (Arg, pKa = 12.48) and lysine (Lys, pKa = 10.79) were protonated, whereas glutamate (Glu, pKa = 4.07) and aspartate (Asp, pKa = 3.90) were deprotonated. As for the alginate, its three carboxyl groups (pKa = 4~5) were completely deprotonated.The dynamic behaviors of fouling molecules with different initial configurations on COFs were investigated through three independent MD simulations, and the simulation systems were shown in Fig. S2(c-d).
+1.3 Steric partition factor
+The steric partition factor (Φ) was calculated according to the following formula[2,3]:
+Φ = (1 − λ)2                                                     (1)
+λ = dion/dpore                                                                                (2)
+where the "dion" represents the ion kinetic diameter and the "dpore" represents the pore size of COF. The small steric partition factor indicates that it is difficult for molecules to enter COFs.
+1.4 Mechine learning
+In this study, to comprehensively investigate the relationship between the various properties of these thiazole-linked zwitterionic COFs and their selective adsorption behaviors toward uranium, a series of characteristic parameters potentially related to adsorption performance were selected as features. These parameters included that maximum electrostatic potential distribution (ep_max, kcal/mol), minimum electrostatic potential distribution (ep_min, kcal/mol), difference between maximum and minimum electrostatic potential distributions (ep_dif, kcal/mol), global cavity diameter (GCD, Å), pore limiting diameter (PLD, Å), accessible surface area (ASA, Å²), crystal density (density, g/cm³), accessible anbprobe-occupiable pore volume (POAV, Å³), and volume fraction (VF, %). In addition, we have also introduced several other thiazole-linked COFs materials reported previously including TpBd, TpDb, TpBdsaPa and TbBd[4]. The ridge regression method was employed to construct the predictive model. Prior to training the machine learning models, both the features and the target scores were standardized. To optimize the model performance, a two-round grid search approach was implemented to systematically identify the best hyperparameters (Alpha). The range of the second round of grid search was around the hyperparameters where the model performed best in the first round. Additionally, leave-one-out cross-validation (LOOCV) was adopted to mitigate the risk of overfitting, thereby ensuring the reliability of model evaluation. The predictive accuracy of the model was evaluated using two key metrics: mean squared error (MSE), which quantifies the magnitude of absolute prediction deviations, and the coefficient of determination (R2), a statistical index used to assess the goodness of fit of the regression model. As shown in Fig. S6(a-b), after two rounds of search, the optimal alpha values for the models predicting selectivity score were found to be 0.04231, with corresponding MSE values of 0.155, and R² values of 0.84. After identifying the optimal model, SHAP (SHapley Additive exPlanations)[5] was employed to analyze the contribution of each feature to the model for every sample. 
+Fig. S2. Scheme of the simulations for (a) Na2HVO4, (b) NaH2VO4, (c) lysozyme and (d) alginate systems.
+Fig. S3. Radial distribution functions and coordination numbers of (a) UO22+ ions, (b) HVO42- and H2VO4- ions in the TpBpy system. 
+Fig. S4. The kinetic diameters of (a) Ca2UO2(CO3)3 complex, (b) HVO42- and (c) H2VO4- ions.
+Fig. S5. The two dimensional number density distributions of (a) Ca₂UO₂(CO₃)₃ complex, (b) HVO₄²⁻, and (c) H₂VO₄⁻ ions in the TpBpy system
+Fig. S6. The changes of MSE with Alpha during the Alpha search (a) first and (b) second process.
+Fig. S7. Time evolution of minimum distances between lysozyme and (a-b) TpBpy, (c-d)TpDpDbsa during the other two independent simulations.
+Fig. S8. Time evolution of minimum distances between alginate and (a-b) TpBpy, (c-d)TpDpDbsa during the other two independent simulations.
+Fig. S9. Interaction energies between TpBpy and (a) lysozyme, (b) alginate, and the interaction energies between TpDpDbsa and (c) lysozyme, (d) alginate.
+References
+[1] X. Zhang, M. Wei, Y. Wang, Designing sub-nanometer pores for efficient boron removal, Desalination. 533 (2022) 115755, https://doi.org/10.1016/j.desal.2022.115755. 
+[2] Y. Kiso, K. Muroshige, T. Oguchi, M. Hirose, T. Ohara, T. Shintani, Pore radius estimation based on organic solute molecular shape and effects of pressure on pore radius for a reverse osmosis membrane, J. Membr. Sci. 369 (2011) 290-298, https://doi.org/10.1016/j.memsci.2010.12.005. 
+[3] Y. Kiso, K. Muroshige, T. Oguchi, T. Yamada, M. Hhirose, T. Ohara, T. Shintani, Effect of molecular shape on rejection of uncharged organic compounds by nanofiltration membranes and on calculated pore radii, J. Membr. Sci. 358 (2010) 101-113, https://doi.org/10.1016/j.memsci.2010.04.034. 
+[4] C. Zhao, W. Yao, Y. Zhen, Y. Ai, L. Liang, Y. Ai, New insight into the mechanism of biofouling-resistant thiazole-linked covalent organic frameworks for selective uranium capture from seawater, Water Res. 255 (2024) 121470, https://doi.org/10.1016/j.watres.2024.121470. 
+[5] E. Strumbelj, I. Kononenko, An efficient explanation of individual classifications using game theory, J. Mach. Learn. Res. 11 (2010) 1-18.
+COFs | Esupercell-N | Esupercell-S | EAA | EAB
+TpBpy | 712.98 | 656.67 | 1494.38 | 1514.78
+TpDpDbsa | 1507.33 | 1510.01 | 3014.17 | 3043.55
+Parameter |  | Parameter | 
+Ensemble | NVT | Time step | 1.0 fs
+Temperature | 298.15 K | Total simulation time | 50 ns
+Pressure | 1 bar | Bond constraints | LINCS
+Coupling time constant | 0.1 ps | Thermostat | V-rescale
+Table S3
+The Pearson correlation coefficients between the selected features and the scores. | Table S3
+The Pearson correlation coefficients between the selected features and the scores. | Table S3
+The Pearson correlation coefficients between the selected features and the scores. | Table S3
+The Pearson correlation coefficients between the selected features and the scores. | Table S3
+The Pearson correlation coefficients between the selected features and the scores. | Table S3
+The Pearson correlation coefficients between the selected features and the scores. | Table S3
+The Pearson correlation coefficients between the selected features and the scores. | Table S3
+The Pearson correlation coefficients between the selected features and the scores. | Table S3
+The Pearson correlation coefficients between the selected features and the scores. | Table S3
+The Pearson correlation coefficients between the selected features and the scores.
+Feature name | ep_max | ep_min | ep_dif | GCD | PLD | ASA | density | POAV | VF
+Pearson Correlation | 0.96 | -0.90 | 0.93 | -0.60 | 0.70 | 0.77 | -0.59 | 0.70 | 0.69
+COFs | Hydrophobic
+(nm2) | Hydrophilic
+(nm2) | Total     (nm2) | Percentage
+(%)
+TpBpy | 83 | 96 | 179 | 35
+TpDpDbsa | 71 | 155 | 226 | 62

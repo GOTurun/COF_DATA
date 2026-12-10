@@ -1,0 +1,950 @@
+Band-Edge Prediction of 2D Covalent Organic Frameworks from
+Molecular Precursor via Machine Learning
+
+Dayong Wang,# Haifeng Lv,# Yangyang Wan,# Xiaojun Wu,* and Jinlong Yang
+
+Cite This: J. Phys. Chem. Lett. 2023, 14, 6757−6764
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: The band-edge positions of two-dimensional (2D) covalent organic
+frameworks (COFs) play a crucial role in their applications in photocatalysts and
+nanoelectronics. However, massive amounts of 2D COFs with targeted band-edge
+positions from high-level first-principles calculations based on their composition are
+time-consuming due to the diversity and complexity of unit cell structures. Here, we
+report a strategy to predict the band-edge positions of 2D COFs by combining firstprinciples calculations with machine learning (ML). The root-mean-square error
+(RMSE) of the predicted valence band maximum (VBM) and conduction band
+minimum (CBM) between ML prediction and first-principles calculated values at the
+Perdew−Burke−Ernzerhof (PBE) level are 0.229 and 0.247 eV in test data set,
+respectively. In addition, a linear relationship is established between the PBE results
+and the HSE06 results with RMSE values of 0.089 and 0.042 eV for VBMs and CBMs
+in the test data set. Finally, a workflow is developed to determine the band-edge
+positions of the 2D COFs.
+
+T
+
+wo-dimensional (2D) covalent organic frameworks
+(COFs) are a class of porous and crystalline polymers
+assembled from molecular precursors with covalent bonds.
+Since the successful synthesis of COF-1 and COF-2 in 2005 by
+Yaghi et al.,1 they have gained significant attention because of
+the permanent porosity with large specific surface area, low
+density, high thermal stabilities, and diverse electronic
+properties.2 These advantages have led to their wide
+applications in gas absorption3,4 and separation,5,6 catalysis,7,8
+
+energy storage,9 chromatography,10 proton conduction,11,12
+
+luminescence,13 solar cell,14 and photocatalysis15−17 etc. In
+particular, the electronic structures of 2D COFs can be
+modulated with molecular building blocks, which facilitates the
+design of 2D COF materials with specific properties by
+selecting molecular precursors. For instance, both the valence
+band maximum (VBM) and conduction band minimum
+(CBM) positions of 2D COF materials can be tuned with
+the molecular building blocks, leading to various 2D COFs
+containing different types of molecular units for photocatalytic
+overall water splitting under visible light.17−19 However, it is
+still a big challenge to select suitable molecular precursors in
+advance to design 2D COFs with targeted electronic
+properties.
+
+Predictive modeling of undiscovered 2D COFs from their
+compositions by using first-principles calculations has been
+widely used to accelerate the experiment discoveries. With this
+approach, the relationship between the electronic properties
+and the atomic arrangements in 2D COFs can be built to
+screen 2D COFs with desired properties from massive
+candidates.20−22 However, the diversity and structural
+
+complexity of 2D COFs require massive high-level firstprinciples calculations. As experimental synthesis of 2D COFs
+starts from molecular precursors, it is highly desirable to create
+a relationship between 2D COFs and molecular precursors in
+electronic properties to facilitate the selection of molecular
+precursors for the construction of 2D COFs with desired
+properties.
+
+Inspired by the ability of fast prediction, machine learning
+(ML) has been widely used in materials discovery in recent
+years.23−36 Several ML models have been developed to fast
+predict the gas adsorption and separation,37,38 electrocatalysis,39 and adsorption heat pumps40 behavior of COFs.
+Here, we developed a graph neural network41 (GNN) model
+to establish the relationship between orbitals energies of
+molecular precursors and band-edge positions (VBMs and
+CBMs) of 2D COFs by using first-principles calculations and
+ML. The root-mean-square error (RMSE) of the predicted
+valence band maximum (VBM) and conduction band
+minimum (CBM) between ML prediction and first-principles
+calculated values at the Perdew−Burke−Ernzerhof (PBE) level
+are 0.229 and 0.247 eV in test data set, respectively, and the
+relative errors of the VBM and CBM are within 10% for 98.7%
+
+Received:
+May 23, 2023
+Accepted:
+July 18, 2023
+Published: July 21, 2023
+
+Letter
+pubs.acs.org/JPCL
+
+© 2023 American Chemical Society
+
+6757
+https://doi.org/10.1021/acs.jpclett.3c01419
+
+J. Phys. Chem. Lett. 2023, 14, 6757−6764
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​14/​30/​6757/​3381283/​jz3c01419.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+and 85.7% of 2D COFs in test data set. In addition, a linear
+relationship is established between the PBE results and the
+screened hybrid HSE06 results with RMSE values of 0.089 and
+0.042 eV for VBMs and CBMs, respectively. This study
+presents a solution to predict the band-edge positions of 2D
+COFs with the molecular orbital information on molecular
+precursors, which can be used to fast screen 2D COFs for
+applications in photocatalytic water splitting and nanoelectronics.
+
+The CoRE COF Database42 (CoRE-COFs_DT591-v5.0), a
+publicly available database which consists of 591 experimentally synthesized COF structures from 2005 to 2021, was used.
+As illustrated in Figure 1a, 381 2D COFs are selected to
+construct data set by ruling out 3D COFs, repeated data,
+oxidized products,43 and 2D COFs with metals44 or ions45
+
+from the origin CoRE COF Database. The energy positions of
+VBMs and CBMs of 381 2D COFs are calculated by using
+DFT calculations at the PBE functional level (see computational method details in Supplementary Note 1), as
+summarized in Table S1. The distributions of VBMs and
+CBMs calculated with the PBE functional are shown in Figure
+1b,c. The data set is divided into training data set (80%) and
+test data set (20%). Due to the time cost of the HSE06
+functional calculation, the VBM and CBM positions of 30 2D
+COFs that contain less than 100 atoms are also calculated with
+the HSE06 functional, as shown in Figure 1d. For a small data
+set with the VBM and CBM positions calculated with the
+HSE06 functional, a large test data set (50%) is constructed to
+ensure the generalization of predictive model. Note that all ML
+methods used in this paper are trained in training data sets, and
+test data sets are used to validate the generalization ability of
+ML methods and select predictive models with the best
+performance.
+
+At first, descriptors should be chosen to train the ML model.
+In general, descriptors depending on element properties are
+used in materials and chemistry field.26,28,35,46,47 Since 2D
+COFs are synthesized with molecular precursors experimentally, we include molecular properties as descriptors to predict
+the electronic structure of 2D COFs. It is known that
+molecular orbitals can be approximately represented with
+linear combination of atomic orbitals.48 Here, we propose an
+idea of using molecular orbitals energies as one descriptor to
+predict the positions of the VBM and CBM calculated with the
+PBE functional. The energies of frontier molecular orbitals and
+their neighbors, including the highest occupied molecular
+orbital (HOMO), the lowest unoccupied molecular orbital
+(LUMO), and orbitals around HOMO and LUMO, are
+included in descriptors, i.e., EHOMO, EHOMO−1, ..., EHOMO−n,
+ELUMO, ELUMO+1, ..., ELUMO+n. The energies of these molecular
+orbitals of molecular precursors are calculated with the B3LYP
+functional.49,50 Our descriptors can describe the electronic
+properties of molecules and distinguish different molecules
+since different molecules are unlikely to have the same HOMO
+energy, LUMO energy, and orbital energies around HOMO
+and LUMO.
+
+Inspired by the work of tight-binding models on 2D
+COFs,22,51,52 and considering that the interaction between
+neighboring molecular building blocks in 2D COFs affects
+their electronic band structure, the topology of 2D COFs is
+included in descriptors. Due to the interaction between the
+molecular building blocks, a crystal graph with a topology
+similar to that of a 2D COF is constructed using an undirected
+graph to represent the 2D COF, where each molecular
+building block and each connection is represented by a node
+and an edge.53 Here, the node of the undirected graph
+represents a molecular building block instead of a constituent
+atom. The same pair of end nodes can have multiple edges due
+
+Figure 1. (a) Schematic for constructing the data set of VBMs and CBMs calculated with the PBE functional for 2D COFs from CoRE-
+COFs_DT591-v5.0. The distribution of (b) VBMs and (c) CBMs was calculated with the PBE functional. (d) The VBMs and CBMs calculated
+with the HSE06 functional of selected 2D COFs in data set, the labels of horizontal axis correspond to the Number labels in CoRE-COFs_DT591v5.0.
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.3c01419
+
+J. Phys. Chem. Lett. 2023, 14, 6757−6764
+6758
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​14/​30/​6757/​3381283/​jz3c01419.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+to the periodicity. The node feature is described by the orbital
+energies of the molecular precursor. To present the
+construction process of descriptor explicitly, BND-TFB
+COF54 assembled from TFB (1,3,5-triformylbenzene) and
+benzidine molecules is used as an example, as shown in Figure
+2a. Each TFB molecule is connected to three benzidine
+molecules in the undirected graph. EHOMO−4, ..., EHOMO−1,
+
+EHOMO, ELUMO, ELUMO+1, ..., ELUMO+4 of two molecular
+precursors are used as descriptor to describe molecular
+precursor, as shown in Figure 2b.
+
+Here, two ML processes are conducted in predicting the
+positions of the VBM and CBM at the PBE level by employing
+graph convolution networks55 (GCNs) and graph attention
+networks56 (GATs). To get appropriate hyper-parameters,
+
+Figure 2. (a) An example of construction of the graph for representing the 2D COF structure, and the node represents molecular precursor in the
+graph. The yellow node represents TFB molecule and the blue node represents bendizine molecule. (b) The descriptor of the molecular precursor.
+
+Figure 3. Scattergrams (left) and error levels (right) for VBMs at the PBE level predicted by (a) GCN and (b) GAT in the test data set. The
+scattergrams (left) and error levels (right) for CBMs at the PBE level predicted by (c) GCN and (d) GAT in the test data set.
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.3c01419
+
+J. Phys. Chem. Lett. 2023, 14, 6757−6764
+6759
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​14/​30/​6757/​3381283/​jz3c01419.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+cross validation and grid search are utilized. 6-fold cross
+validation is used to get appropriate hyper-parameters in the
+prediction of the positions of the VBM and CBM at the PBE
+level (see details in Supplementary Notes 2 and 3). Five
+indexes are chosen to evaluate the performance of each ML
+model, including mean absolute error (MAE), root mean
+squared error (RMSE), Pearson correlation coefficient (R),
+mean absolute fractional error (MAEF), and root mean squared
+fractional error (RMSEF) (see computational details in
+Supplementary Note 4).
+
+At first, we use EHOMO−4, ..., EHOMO−1, EHOMO, ELUMO,
+ELUMO+1, ..., ELUMO+4 calculated with B3LYP functional as
+molecular descriptor to determine the hyper-parameters of
+network by 6-fold cross validation. Then, the effect of the
+number of elements in the descriptor on the performance of
+the network by 6-fold cross validation is analyzed. The mean of
+RMSEs of 6-fold cross validation for different networks in
+which the descriptor contains different numbers of elements is
+shown in Figures S1 and S2 (see details in Supplementary
+Note 3). With the chosen molecular descriptors, predicted
+VBM and CBM positions in test data set with different GNN
+methods are compared with the first-principles calculated
+results at the PBE level, as shown in Figure 3. The prediction
+accuracy is characterized by the relative error of the predicted
+VBM (VBMML) and CBM (CBMML) to the first-principles
+calculated VBM (VBMPBE) and CBM (CBMPBE), which is
+defined as |(VBMML (CBMML) −VBMPBE (CBMPBE))/
+VBMPBE (CBMPBE)|. The scattergrams in Figure 3a,b show
+the distribution of the VBM predicted by the GCN and GAT
+models, in which most of the predicted results are distributed
+around the baseline. The relative error of the VBM positions is
+within 10% for 98.7% cases for both models at the PBE
+functional level. Figure 3 panels c and d show the distribution
+of the CBM predicted by two models. The relative error of
+CBM positions is within 10% for 85.7% and 83.1% cases for
+GCN and GAT models at the PBE functional level,
+respectively. The relative errors show that GCN and GAT
+models perform better in predicting the VBM position than the
+CBM position at the PBE level. For the CBM position
+prediction, the GCN model is better than the GAT model in
+our study.
+
+Table 1 summarizes the MAE, RMSE, MAEF, RMSEF, and R
+values in predicting VBM and CBM positions at the PBE level
+
+for GCN and GAT models. In the test data set, GCN and
+GAT models show similar RMSE values for the VBM position
+prediction at the PBE level, which are 0.227 and 0.229 eV,
+respectively. The corresponding MAE values are also similar,
+which are 0.175 and 0.174 eV, respectively. The GAT model
+presents smaller values in fractional errors (RMSEF and
+MAEF) than presented by the GCN model. For the CBM
+prediction at the PBE level, the values of RMSE (0.247 eV)
+
+and MAE (0.174 eV) in the GCN model are smaller than
+those in GAT model. The larger fractional errors in the GAT
+model than in the GCN model may be caused by the outlier
+data that have a relative error larger than 20%. Note that the
+absolute values of the CBM position are generally smaller than
+those of the VBM position in semiconductors. Even the
+predicted positions of the CBM and VBM have similar error
+values, and the fractional error in CBM position prediction is
+larger than that in the VBM position prediction due to the
+smaller denominator of the former.
+
+The Pearson correlation coefficient (R) represents the
+correlation of two variables, which are positively or negatively
+correlated if R is larger or smaller than zero. A zero value of R
+indicates that the two variables are not correlated. Table 1 lists
+the calculated values of R, which range from 82% to 87%,
+indicating that the predicted positions of the VBM and CBM
+are highly correlated with the results calculated with the PBE
+functional. Taking into the evaluation the metrics in test data
+set, two models can be used to predict the VBM and CBM
+positions of 2D COFs calculated with the PBE functional from
+the molecular orbital information on the molecular precursors.
+In addition, the GAT model is suitable for prediction of the
+VBM position, while the GCN model is suitable for prediction
+of the CBM position.
+
+Then, we also employ a benchmark to measure the
+predictive ability of the models in the test data set. As
+reported in the previous work, the largest HOMO energy and
+the smallest LUMO energy of molecular precursors are close
+to the VBM and CBM of 2D COFs due to weak π-conjugation
+through the vertices in the 2D COFs.57 Hence, we calculated
+the MAEs by setting the largest HOMO energy and the
+smallest LUMO energy of molecular precursors as the VBM
+and CBM of 2D COFs to serve as the benchmark. The results
+show that the MAE is 0.461 eV for the CBM prediction and
+0.503 eV for the VBM prediction, which are both larger than
+the MAEs of our models in the test data set.
+
+Further, considering the significant influence of HOMO and
+LUMO, the performance of ML models using merely the
+HOMO and LUMO as descriptors for the VBMs and CBMs in
+the test data set, respectively, is also evaluated, as shown in
+Table S2. It can be seen that the performance on the test data
+set of ML models with descriptors containing only HOMO or
+LUMO energy has decreased, it is still better than the
+benchmark. However, the HOMO or LUMO energy may not
+describe a molecular precursor well, since different molecules
+may have similar HOMO or LUMO energies. Our results
+indicate that the better performance of our model may be
+attributed to the consideration of the topology of 2D COFs,
+the type and number of molecular precursors in 2D COFs, and
+the interaction between molecular precursors.
+
+Based on the ML models, the VBMs and CBMs of 2D COFs
+calculated with the PBE functional can be obtained. Hence, by
+assembling various molecular precursors with known orbital
+information, we can predict the VBMs and CBMs of new 2D
+COFs without conducting DFT calculations (see details in
+Supplementary Note 5).
+
+Note that the PBE functional always underestimates the
+band gaps of semiconductors,58 and the HSE06 functional is
+widely used to obtain accurate electronic band structure in
+first-principles calculations. However, the time cost of the
+HSE06 functional is huge, hindering the massive screening of
+2D COFs at the HSE06 level. Previous work has shown that
+the band gap center energies are insensitive to the choice of
+
+Table 1. Statistics of Predicted VBMs and CBMs Calculated
+with the PBE Functional in the Test Set
+
+MAE (eV)
+MAEF
+RMSE (eV)
+RMSEF
+R
+
+VBMs
+
+GCN
+0.175
+3.345%
+0.227
+4.344%
+82.689%
+GAT
+0.174
+3.298%
+0.229
+4.280%
+82.996%
+CBMs
+
+GCN
+0.174
+4.926%
+0.247
+6.592%
+86.687%
+GAT
+0.192
+5.654%
+0.253
+7.491%
+86.023%
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.3c01419
+
+J. Phys. Chem. Lett. 2023, 14, 6757−6764
+6760
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​14/​30/​6757/​3381283/​jz3c01419.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+exchange−correlation functional and verified by the calculations of group-III monochalcogenides.59 Further, inspired by
+their work, we create linear models to explore the correlation
+between band-edge positions calculated with the HSE06 and
+PBE functionals.
+
+We take 30 2D COFs containing less than 100 atoms as a
+data set, and band-edge positions calculated with the PBE
+functional are used as a descriptor to predict band-edge
+positions calculated with the HSE06 functional. Two
+regression methods, linear regression and ridge regression,
+are used. 3-fold cross validation is used to get appropriate
+hyper-parameters in the prediction of the positions of the VBM
+and CBM at the HSE06 level (see details in Supplementary
+Note 3). Figure 4 shows the ML predicted results compared
+with the first-principles calculations with the HSE06 functional.
+It can be found that the relative prediction errors for both
+VBM and CBM positions are less than 5%, and both methods
+exhibit strong direct linear correlation between results
+calculated with the PBE functional and results calculated
+with the HSE06 functional. Table 2 lists the calculated MAE,
+RMSE, MAEF, RMSEF, and R values. Both methods have
+
+negligible RMSE values, which range from 0.089 to 0.090 eV
+and 0.042 to 0.043 eV for VBM and CBM positions at the
+HSE06 level, respectively. The RMSEF values are also as small
+as 1.524% to 1.532% and 1.455% to 1.489%, respectively. In
+addition, the high R value in both linear and ridge regression
+methods indicates that VBM and CBM positions predicted by
+two methods have a strong positive correlation with the results
+calculated with the HSE06 functional. According to the
+calculated evaluation metrics in the test data set, the linear
+regression method generates the more accurate VBM position
+than ridge regression, while ridge regression generates the
+more accurate CBM position at the HSE06 functional level.
+Linear relationships between the band-edge positions from the
+PBE and HSE06 functionals are further developed, which are
+defined as CBMHSE(or VBMHSE) = a × VBMPBE + b × CBMPBE
++ c. For the VBM calculated by the HSE06 functional
+prediction with a linear regression model, the a and b values
+are 1.208 and 0.036, respectively. For the CBM calculated by
+the HSE06 functional prediction with ridge regression, these
+two values are −0.079 and 1.117, respectively.
+
+Then, we develop a workflow to predict both VBM and
+CBM positions with HSE06 accuracy for 2D COFs without
+electronic band structure calculations, as illustrated in Figure 5.
+At first, the orbital energies of molecular precursors are
+obtained by first-principles calculation or some ML techniques
+in previous work.60−64 Next, both predicted VBM and CBM
+positions with PBE accuracy are obtained by using the
+developed GAT and GCN models. In the last step, both VBM
+and CBM positions with HSE06 accuracy can be predicted
+based on the PBE values. We evaluate the MAE of band-edge
+positions in the whole workflow (see details in Supplementary
+Note 6). The MAE values for predicted VBM and CBM
+positions with HSE06 accuracy are less than 0.293 and 0.242
+eV, respectively, and the workflow can be used to accelerate
+the screening of 2D COFs with suitable band-edge positions.
+
+Finally, the band-edge positions of 381 2D COFs with
+HSE06 accuracy are evaluated, as summarized in Table S1.
+
+Figure 4. Scattergrams (left) and error levels (right) for VBMs at the HSE06 level predicted by (a) GCN and (b) GAT models in the test data set.
+The scattergrams (left) and error levels (right) for CBMs at the HSE06 level predicted by (c) GCN and (d) GAT models in the test data set.
+
+Table 2. Statistics of Predicted VBMs and CBMs Calculated
+with the HSE06 Functional in the Test Data Set
+
+MAE
+
+(eV)
+MAEF
+
+RMSE
+
+(eV)
+RMSEF
+R
+
+VBMs
+
+Linear
+regression
+
+0.077
+1.310%
+0.089
+1.524%
+98.355%
+
+Ridge
+regression
+
+0.078
+1.314%
+0.090
+1.532%
+98.229%
+
+CBMs
+
+Linear
+regression
+
+0.035
+1.202%
+0.043
+1.489%
+99.456%
+
+Ridge
+regression
+
+0.034
+1.160%
+0.042
+1.455%
+99.467%
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.3c01419
+
+J. Phys. Chem. Lett. 2023, 14, 6757−6764
+6761
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​14/​30/​6757/​3381283/​jz3c01419.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+One practical application is to screen out photocatalysts for
+overall water splitting at neutral conditions, in which CBM and
+VBM positions straddle the redox potential of H+/H2 (−4.02
+V) and O2/H2O (−5.25 V). As shown in Figure 6, a rough
+
+screening indicates that 182 2D COFs are suitable as
+photocatalysts for overall water splitting; 107 2D COFs are
+photocatalysts for hydrogen evolution reaction only, while 11
+2D COFs are photocatalysts for oxygen evolution reaction
+only. Also, 59 2D COFs are predicted to possess wide band
+gaps larger than 3.10 eV, which can be used for roomtemperature detectors.65
+
+In summary, we report a strategy to predict the electronic
+band-edge positions of 2D COF semiconductors based on
+frontier molecular orbitals and their neighbors of molecular
+precursors by combining first-principles calculations and
+GNN-based ML. The RMSE of predicted VBM and CBM
+positions between ML model prediction and first-principles
+calculation at the PBE level are 0.229 and 0.247 eV,
+respectively. In addition, a linear relationship is established
+between the PBE results and the screened hybrid HSE06
+results with RMSE values of 0.089 and 0.042 eV for the VBM
+and CBM, respectively. Based on the developed ML models,
+we predict the band-edge positions of 2D COFs with HSE06
+accuracy for photocatalytic water splitting and nanoelectronics.
+Besides, we believe that the ML models can be further
+sophisticated and improved with the expansion of the COF
+data set in the future.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.jpclett.3c01419.
+
+Computational methods, K-fold cross validation, hyperparameters of GNN and ridge regression, evaluation
+metrics, prediction of the VBM and CBM calculated
+with the PBE functional, MAE estimation of the
+workflow, the mean of RMSEs of six-fold cross
+validation of different network for predicting the VBM
+and CBM calculated with the PBE functional in which
+the descriptor contains different number of elements,
+VBMs and CBMs calculated with the PBE functional in
+the data set, VBMs and CBMs calculated with HSE06
+functional and predicted VBMs and CBMs at HSE06
+levels, statistics of predicted VBMs and CBMs calculated
+with the PBE functional in the test data set in which the
+descriptor only contains HOMO or LUMO energy,
+respectively (PDF)
+■AUTHOR INFORMATION
+
+Corresponding Author
+
+Xiaojun Wu −Hefei National Research Center for Physical
+
+Sciences at the Microscale, School of Chemistry and Materials
+Sciences, Key Laboratory of Materials Sciences for Energy
+Conversion, Collaborative Innovation Center of Chemistry for
+Energy Materials (iChEM), and CAS Center for Excellence in
+Nanoscience, University of Science and Technology of China,
+Hefei, Anhui 230026, China;
+orcid.org/0000-0003-
+3606-1211; Email: xjwu@ustc.edu.cn
+
+Authors
+
+Dayong Wang −Hefei National Research Center for Physical
+
+Sciences at the Microscale, School of Chemistry and Materials
+Sciences, Key Laboratory of Materials Sciences for Energy
+Conversion, Collaborative Innovation Center of Chemistry for
+Energy Materials (iChEM), and CAS Center for Excellence in
+Nanoscience, University of Science and Technology of China,
+Hefei, Anhui 230026, China
+Haifeng Lv −Hefei National Research Center for Physical
+
+Sciences at the Microscale, School of Chemistry and Materials
+Sciences, Key Laboratory of Materials Sciences for Energy
+Conversion, Collaborative Innovation Center of Chemistry for
+Energy Materials (iChEM), and CAS Center for Excellence in
+Nanoscience, University of Science and Technology of China,
+
+Figure 5. Workflow for the prediction of VBMs and CBMs for 2D
+COFs.
+
+Figure 6. Distribution of predicted VBM and CBM positions
+calculated with the HSE06 functional for 2D COFs which are
+suitable as photocatalysts for (a) overall water splitting, (b) hydrogen
+evolution reaction only, and (c) oxygen evolution reaction only.
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.3c01419
+
+J. Phys. Chem. Lett. 2023, 14, 6757−6764
+6762
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​14/​30/​6757/​3381283/​jz3c01419.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Hefei, Anhui 230026, China;
+orcid.org/0000-0001-
+9491-6367
+Yangyang Wan −Institute for Advanced Materials, School of
+
+Materials Science and Engineering, Jiangsu University,
+Zhenjiang, Jiangsu 212013, China
+Jinlong Yang −Hefei National Research Center for Physical
+
+Sciences at the Microscale, School of Chemistry and Materials
+Sciences, Key Laboratory of Materials Sciences for Energy
+Conversion, Collaborative Innovation Center of Chemistry for
+Energy Materials (iChEM), and CAS Center for Excellence in
+Nanoscience, University of Science and Technology of China,
+Hefei, Anhui 230026, China;
+orcid.org/0000-0002-
+5651-5340
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.jpclett.3c01419
+
+Author Contributions
+#D.W., H.L., and Y.W. contributed equally.
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+We gratefully acknowledge the National Natural Science
+Foundation of China (22073087, 12147105, 22209061), the
+National Natural Science Foundation for Distinguished Young
+Scholars (22225301), the CAS Project for Young Scientists in
+Basic Research (YSBR-004), the Innovation Program for
+Quantum Science and Technology (2021ZD0303302), the
+Strategic Priority Research Program of the Chinese Academy
+of Sciences (XDB0450101), the Fundamental Research Funds
+for the Central Universities (20720220009), Start-up Fund for
+Senior Talents in Jiangsu University (21JDG060), and support
+from Super Computer Centre of USTCSCC and SCCAS.
+■REFERENCES
+
+(1) Cote, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, Crystalline, Covalent Organic Frameworks.
+Science 2005, 310, 1166−1170.
+
+(2) Song, Y. P.; Sun, Q.; Aguila, B.; Ma, S. Q. Opportunities of
+Covalent Organic Frameworks for Advanced Applications. Adv. Sci.
+2019, 6, No. 1801410.
+(3) Huang, N.; Krishna, R.; Jiang, D. L. Tailor-Made Pore Surface
+Engineering in Covalent Organic Frameworks: Systematic Functionalization for Performance Screening. J. Am. Chem. Soc. 2015, 137,
+7079−7082.
+(4) Huang, N.; Chen, X.; Krishna, R.; Jiang, D. L. Two-Dimensional
+Covalent Organic Frameworks for Carbon Dioxide Capture through
+Channel-Wall Functionalization. Angew. Chem.-Int. Ed. 2015, 54,
+2986−2990.
+(5) Ying, Y. P.; Tong, M. M.; Ning, S. C.; Ravi, S. K.; Peh, S. B.; Tan,
+S. C.; Pennycook, S. J.; Zhao, D. Ultrathin Two-Dimensional
+Membranes Assembled by Ionic Covalent Organic Nanosheets with
+Reduced Apertures for Gas Separation. J. Am. Chem. Soc. 2020, 142,
+4472−4480.
+(6) Fan, H. W.; Mundstock, A.; Feldhoff, A.; Knebel, A.; Gu, J. H.;
+Meng, H.; Caro, J. Covalent Organic Framework-Covalent Organic
+Framework Bilayer Membranes for Highly Selective Gas Separation. J.
+Am. Chem. Soc. 2018, 140, 10094−10098.
+
+(7) Ding, S. Y.; Gao, J.; Wang, Q.; Zhang, Y.; Song, W. G.; Su, C. Y.;
+Wang, W. Construction of Covalent Organic Framework for
+Catalysis: Pd/Cof-Lzu1 in Suzuki-Miyaura Coupling Reaction. J.
+Am. Chem. Soc. 2011, 133, 19816−19822.
+
+(8) Xu, H.; Gao, J.; Jiang, D. L. Stable, Crystalline, Porous, Covalent
+Organic Frameworks as a Platform for Chiral Organocatalysts. Nat.
+Chem. 2015, 7, 905−912.
+
+(9) Xu, F.; Yang, S. H.; Chen, X.; Liu, Q. H.; Li, H. J.; Wang, H. Q.;
+Wei, B. Q.; Jiang, D. L. Energy-Storage Covalent Organic Frameworks: Improving Performance Via Engineering Polysulfide Chains on
+Walls. Chem. Sci. 2019, 10, 6001−6006.
+
+(10) Yang, C. X.; Liu, C.; Cao, Y. M.; Yan, X. P. Facile Room-
+Temperature Solution-Phase Synthesis of a Spherical Covalent
+Organic Framework for High-Resolution Chromatographic Separation. Chem. Commun. 2015, 51, 12254−12257.
+
+(11) Chen, L.; Furukawa, K.; Gao, J.; Nagai, A.; Nakamura, T.;
+Dong, Y. P.; Jiang, D. L. Photoelectric Covalent Organic Frameworks:
+Converting Open Lattices into Ordered Donor-Acceptor Heterojunctions. J. Am. Chem. Soc. 2014, 136, 9806−9809.
+
+(12) Xu, H.; Tao, S. S.; Jiang, D. L. Proton Conduction in
+Crystalline and Porous Covalent Organic Frameworks. Nat. Mater.
+2016, 15, 722−726.
+(13) Dalapati, S.; Jin, E. Q.; Addicoat, M.; Heine, T.; Jiang, D. L.
+Highly Emissive Covalent Organic Frameworks. J. Am. Chem. Soc.
+2016, 138, 5797−5800.
+(14) Chang, P. H.; Sil, M. C.; Reddy, K. S. K.; Lin, C. H.; Chen, C.
+M. Polyimide-Based Covalent Organic Framework as a Photocurrent
+Enhancer for Efficient Dye-Sensitized Solar Cells. ACS Appl. Mater.
+Interfaces 2022, 14, 25466−25477.
+
+(15) Yang, S. Z.; Hu, W. H.; Zhang, X.; He, P. L.; Pattengale, B.; Liu,
+C. M.; Cendejas, M.; Hermans, I.; Zhang, X. Y.; Zhang, J.; Huang, J.
+E. 2d Covalent Organic Frameworks as Intrinsic Photocatalysts for
+Visible Light-Driven Co2 Reduction. J. Am. Chem. Soc. 2018, 140,
+14614−14618.
+(16) Fu, Z. W.; Wang, X. Y.; Gardner, A.; Wang, X.; Chong, S. Y.;
+Neri, G.; Cowan, A. J.; Liu, L. J.; Li, X. B.; Vogel, A.; Clowes, R.;
+Bilton, M.; Chen, L. J.; Sprick, R. S.; Cooper, A. I. A Stable Covalent
+Organic Framework for Photocatalytic Carbon Dioxide Reduction.
+Chem. Sci. 2020, 11, 543−550.
+
+(17) Wan, Y. Y.; Wang, L.; Xu, H. X.; Wu, X. J.; Yang, J. L. A Simple
+Molecular Design Strategy for Two-Dimensional Covalent Organic
+Framework Capable of Visible-Light-Driven Water Splitting. J. Am.
+Chem. Soc. 2020, 142, 4508−4516.
+
+(18) Zhang, G. G.; Lan, Z. A.; Wang, X. C. Conjugated Polymers:
+Catalysts for Photocatalytic Hydrogen Evolution. Angew. Chem.-Int.
+Ed. 2016, 55, 15712−15727.
+
+(19) Wang, L.; Wan, Y. Y.; Ding, Y. J.; Wu, S. K.; Zhang, Y.; Zhang,
+X. L.; Zhang, G. Q.; Xiong, Y. J.; Wu, X. J.; Yang, J. L.; Xu, H. X.
+Conjugated Microporous Polymer Nanosheets for Overall Water
+Splitting Using Visible Light. Adv. Mater. 2017, 29, No. 1702428.
+
+(20) Gutzler, R. Band-Structure Engineering in Conjugated 2d
+Polymers. Phys. Chem. Chem. Phys. 2016, 18, 29092−29100.
+
+(21) Raptakis, A.; Croy, A.; Dianat, A.; Gutierrez, R.; Cuniberti, G.
+Exploring the Similarity of Single-Layer Covalent Organic Frameworks Using Electronic Structure Calculations. RSC Adv. 2022, 12,
+12283−12291.
+(22) Ni, X. J.; Li, H.; Liu, F.; Bredas, J. L. Engineering of Flat Bands
+and Dirac Bands in Two-Dimensional Covalent Organic Frameworks
+(Cofs): Relationships among Molecular Orbital Symmetry, Lattice
+Symmetry, and Electronic-Structure Characteristics. Mater. Horiz.
+2022, 9, 88−98.
+(23) Raccuglia, P.; Elbert, K. C.; Adler, P. D. F.; Falk, C.; Wenny, M.
+B.; Mollo, A.; Zeller, M.; Friedler, S. A.; Schrier, J.; Norquist, A. J.
+Machine-Learning-Assisted Materials Discovery Using Failed Experiments. Nature 2016, 533, 73−76.
+
+(24) Behler, J.; Parrinello, M. Generalized Neural-Network
+Representation of High-Dimensional Potential-Energy Surfaces.
+Phys. Rev. Lett. 2007, 98, No. 146401.
+
+(25) Jose, K. V. J.; Artrith, N.; Behler, J. Construction of High-
+Dimensional Neural Network Potentials Using Environment-Dependent Atom Pairs. J. Chem. Phys. 2012, 136, No. 194111.
+
+(26) Rupp, M.; Tkatchenko, A.; Muller, K. R.; von Lilienfeld, O. A.
+Fast and Accurate Modeling of Molecular Atomization Energies with
+Machine Learning. Phys. Rev. Lett. 2012, 108, No. 058301.
+
+(27) Kadurin, A.; Nikolenko, S.; Khrabrov, K.; Aliper, A.;
+Zhavoronkov, A. Drugan: An Advanced Generative Adversarial
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.3c01419
+
+J. Phys. Chem. Lett. 2023, 14, 6757−6764
+6763
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​14/​30/​6757/​3381283/​jz3c01419.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Autoencoder Model for De Novo Generation of New Molecules with
+Desired Molecular Properties in Silico. Mol. Pharmaceutics 2017, 14,
+3098−3104.
+(28) Zhuo, Y.; Tehrani, A. M.; Brgoch, J. Predicting the Band Gaps
+of Inorganic Solids by Machine Learning. J. Phys. Chem. Lett. 2018, 9,
+1668−1673.
+(29) Dong, Y.; Wu, C. H.; Zhang, C.; Liu, Y. D.; Cheng, J. L.; Lin, J.
+Bandgap Prediction by Deep Learning in Configurationally
+Hybridized Graphene and Boron Nitride. npj Comput. Mater. 2019,
+5, 26.
+(30) Pilania, G.; Gubernatis, J. E.; Lookman, T. Structure
+Classification and Melting Temperature Prediction in Octet Ab
+Solids Via Machine Learning. Phys. Rev. B 2015, 91, No. 214302.
+
+(31) Pilania, G.; Gubernatis, J. E.; Lookman, T. Classification of
+Octet Ab-Type Binary Compounds Using Dynamical Charges: A
+Materials Informatics Perspective. Sci. Rep. 2015, 5, 17504.
+
+(32) Wang, D.-y.; Lv, H.-f.; Wu, X.-j. Crystallographic Groups
+Prediction from Chemical Composition Via Deep Learning. Chin. J.
+Chem. Phys. 2023, 36, 66−74.
+
+(33) Seko, A.; Maekawa, T.; Tsuda, K.; Tanaka, I. Machine Learning
+with Systematic Density-Functional Theory Calculations: Application
+to Melting Temperatures of Single- and Binary-Component Solids.
+Phys. Rev. B 2014, 89, No. 054303.
+
+(34) Tran, K.; Ulissi, Z. W. Active Learning across Intermetallics to
+Guide Discovery of Electrocatalysts for Co2 Reduction and H-2
+Evolution. Nat. Catal. 2018, 1, 696−703.
+
+(35) Faber, F. A.; Lindmaa, A.; von Lilienfeld, O. A.; Armiento, R.
+Machine Learning Energies of 2 Million Elpasolite (Abc(2)D(6))
+Crystals. Phys. Rev. Lett. 2016, 117, No. 135502.
+
+(36) Snyder, J. C.; Rupp, M.; Hansen, K.; Muller, K. R.; Burke, K.
+Finding Density Functionals with Machine Learning. Phys. Rev. Lett.
+2012, 108, No. 253002.
+(37) Zhang, H.; Yang, P. S.; Yu, D. L.; Wang, K. F.; Yang, Q. Y.
+Prediction of Methane Storage in Covalent Organic Frameworks
+Using Big-Data-Mining Approach. Chin. J. Chem. Eng. 2021, 39, 286−
+296.
+(38) Cao, X. H.; Zhang, Z. Q.; He, Y. J.; Xue, W. J.; Huang, H. L.;
+Zhong, C. L. Machine-Learning-Aided Computational Study of
+Covalent Organic Frameworks for Reversed C2h6/C2h4 Separation.
+Ind. Eng. Chem. Res. 2022, 61, 11116−11123.
+
+(39) Zhou, W.; Yang, L.; Wang, X.; Zhao, W. L.; Yang, J. X.; Zhai,
+D.; Sun, L.; Deng, W. Q. In Silico Design of Covalent Organic
+Framework-Based Electrocatalysts. Jacs Au 2021, 1, 1497−1505.
+
+(40) Li, W.; Xia, X. X.; Li, S. Screening of Covalent-Organic
+Frameworks for Adsorption Heat Pumps. ACS Appl. Mater. Interfaces
+2020, 12, 3265−3273.
+(41) Scarselli, F.; Gori, M.; Tsoi, A. C.; Hagenbuchner, M.;
+Monfardini, G. The Graph Neural Network Model. IEEE Trans.
+Neural Netw. 2009, 20, 61−80.
+
+(42) Tong, M. M.; Lan, Y. S.; Yang, Q. Y.; Zhong, C. L. Exploring
+the Structure-Property Relationships of Covalent Organic Frameworks for Noble Gas Separations. Chem. Eng. Sci. 2017, 168, 456−
+464.
+(43) Waller, P. J.; Lyle, S. J.; Popp, T. M. O.; Diercks, C. S.; Reimer,
+J. A.; Yaghi, O. M. Chemical Conversion of Linkages in Covalent
+Organic Frameworks. J. Am. Chem. Soc. 2016, 138, 15519−15522.
+
+(44) Chen, X.; Gao, J.; Jiang, D. L. Designed Synthesis of Porphyrin-
+Based Two-Dimensional Covalent Organic Frameworks with Highly
+Ordered Structures. Chem. Lett. 2015, 44, 1257−1259.
+
+(45) Mitra, S.; Kandambeth, S.; Biswal, B. P.; Khayum, M. A.;
+Choudhury, C. K.; Mehta, M.; Kaur, G.; Banerjee, S.; Prabhune, A.;
+Verma, S.; Roy, S.; Kharu, U. K.; Banerjee, R. Self-Exfoliated
+Guanidinium-Based Ionic Covalent Organic Nanosheets (Icons. J.
+Am. Chem. Soc. 2016, 138, 2823−2828.
+
+(46) Im, J.; Lee, S.; Ko, T. W.; Kim, H. W.; Hyon, Y.; Chang, H.
+Identifying Pb-Free Perovskites for Solar Cells by Machine Learning.
+npj Comput. Mater. 2019, 5, 37.
+
+(47) He, Y. P.; Cubuk, E. D.; Allendorf, M. D.; Reed, E. J. Metallic
+Metal-Organic Frameworks Predicted by the Combination of
+
+Machine Learning Methods and Ab Initio Calculations. J. Phys.
+Chem. Lett. 2018, 9, 4562−4569.
+
+(48) Hückel, E. Quantentheoretische Beiträge Zum Benzolproblem.
+Z. Phys. 1931, 70, 204−286.
+
+(49) Becke, A. D. Density-Functional Thermochemistry. 3. The Role
+of Exact Exchange. J. Chem. Phys. 1993, 98, 5648−5652.
+
+(50) Lee, C. T.; Yang, W. T.; Parr, R. G. Development of the Colle-
+Salvetti Correlation-Energy Formula into a Functional of the
+Electron-Density. Phys. Rev. B 1988, 37, 785−789.
+
+(51) Thomas, S.; Li, H.; Zhong, C.; Matsumoto, M.; Dichtel, W. R.;
+Bredas, J. L. Electronic Structure of Two-Dimensional Pi-Conjugated
+Covalent Organic Frameworks. Chem. Mater. 2019, 31, 3051−3065.
+
+(52) Merkel, K.; Greiner, J.; Ortmann, F. Understanding the
+Electronic Pi-System of 2d Covalent Organic Frameworks with
+Wannier Functions. Sci. Rep. 2023, 13, 1685.
+
+(53) Xie, T.; Grossman, J. C. Crystal Graph Convolutional Neural
+Networks for an Accurate and Interpretable Prediction of Material
+Properties. Phys. Rev. Lett. 2018, 120, No. 145301.
+
+(54) Vitaku, E.; Dichtel, W. R. Synthesis of 2d Imine-Linked
+Covalent Organic Frameworks through Formal Transimination
+Reactions. J. Am. Chem. Soc. 2017, 139, 12911−12914.
+
+(55) Kipf, T. N.; Welling, M. Semi-Supervised Classification with
+Graph Convolutional Networks. ICLR 2017, URL: https://
+openreview.net/forum?id=SJU4ayYgl.
+
+(56) Veličković, P.; Cucurull, G.; Casanova, A.; Romero, A.; Liò, P.;
+Bengio, Y. Graph Attention Networks. ICLR 2018, URL: https://
+openreview.net/forum?id=rJXMpikCZ.
+
+(57) Gutzler, R.; Perepichka, D. F. Pi-Electron Conjugation in Two
+Dimensions. J. Am. Chem. Soc. 2013, 135, 16585−16594.
+
+(58) Miro, P.; Audiffred, M.; Heine, T. An Atlas of Two-
+Dimensional Materials. Chem. Soc. Rev. 2014, 43, 6537−6554.
+
+(59) Zhuang, H. L. L.; Hennig, R. G. Single-Layer Group-Iii
+Monochalcogenide Photocatalysts for Water Splitting. Chem. Mater.
+2013, 25, 3232−3238.
+(60) Pereira, F.; Xiao, K. X.; Latino, D.; Wu, C. C.; Zhang, Q. Y.;
+Aires-de-Sousa, J. Machine Learning Methods to Predict Density
+Functional Theory B3lyp Energies of Homo and Lumo Orbitals. J.
+Chem. Inf. Model. 2017, 57, 11−21.
+
+(61) Faber, F. A.; Hutchison, L.; Huang, B.; Gilmer, J.; Schoenholz,
+S. S.; Dahl, G. E.; Vinyals, O.; Kearnes, S.; Riley, P. F.; von Lilienfeld,
+O. A. Prediction Errors of Molecular Machine Learning Models
+Lower Than Hybrid Dft Error. J. Chem. Theory Comput. 2017, 13,
+5255−5264.
+(62) Schutt, K. T.; Sauceda, H. E.; Kindermans, P. J.; Tkatchenko,
+A.; Muller, K. R. Schnet - a Deep Learning Architecture for Molecules
+and Materials. J. Chem. Phys. 2018, 148, No. 241722.
+
+(63) Chen, C.; Ye, W. K.; Zuo, Y. X.; Zheng, C.; Ong, S. P. Graph
+Networks as a Universal Machine Learning Framework for Molecules
+and Crystals. Chem. Mater. 2019, 31, 3564−3572.
+
+(64) Gaul, C.; Cuesta-Lopez, S. Machine Learning for Orbital
+Energies of Organic Molecules Upwards of 100 Atoms. Phys. Status
+Solidi B 2023, No. 2200553.
+
+(65) Xie, C.; Lu, X. T.; Tong, X. W.; Zhang, Z. X.; Liang, F. X.;
+Liang, L.; Luo, L. B.; Wu, Y. C. Recent Progress in Solar-Blind Deep-
+Ultraviolet Photodetectors Based on Inorganic Ultrawide Bandgap
+Semiconductors. Adv. Funct. Mater. 2019, 29, No. 1806006.
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.3c01419
+
+J. Phys. Chem. Lett. 2023, 14, 6757−6764
+6764
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​14/​30/​6757/​3381283/​jz3c01419.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

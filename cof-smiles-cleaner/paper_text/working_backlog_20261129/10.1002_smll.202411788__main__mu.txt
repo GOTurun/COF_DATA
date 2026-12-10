@@ -1,0 +1,704 @@
+RESEARCH ARTICLE
+
+www.small-journal.com
+
+Bayesian Optimized Crystallization of a
+Hydroxamate-Functionalized Covalent Organic Framework
+for Enhanced Uranyl Uptake
+
+Zhen-Wu Shao, Zhiyuan Zhang, Yunrui Kuang, Chaozhi Xiong, Jiajie Yang, Wenjing Wu,
+Yuxin Liu, Li Xiong, Xiangping Duan, and Chong Liu*
+
+To address the synthetic challenge of covalent organic frameworks (COFs),
+especially those with interfering functional groups, a Bayesian optimization
+(BO) centered approach is developed and implemented. Specifically, the
+crystallinity index for a well-known TAPB-PDA COF is improved by ≈80% via a
+one-round proof-of-concept BO. For a more complicated task toward the
+preparation of hydroxamate-functionalized TpPa COF, where improvement of
+both crystallinity and selectivity (against a crystalline byproduct) is needed, an
+efficient protocol comprising 6 BO iterations (with 5 experiments each) from
+an initial 64-experiment dataset is successfully developed. The functional
+COF, namely SUM-99 (SUM = Sichuan University Materials), with enhanced
+crystallinity, is subsequently demonstrated to be an effective, reversible, and
+selective sorbent for aquatic uranyl uptake. The importance of improved
+crystallinity, reflecting the power of BO, is showcased by a 23.7% increase in
+uranyl adsorption capacity. Therefore, the BO protocol and toolkit is presented
+for the efficient evolution of COF synthetic conditions, toward higher
+crystallinity and enhanced performances for downstream applications
+
+1. Introduction
+
+As a manifestation of reticular chemistry, the class of covalent organic frameworks (COFs) has some shared characteristics: modularity, crystallinity, and porosity.[1] Together, these features define the foundation for COFs' diverse chemical space and scope
+of applications.[2] Therefore, the development of COF materials usually starts with the rational design of structures which is
+based on their modularity.[3] At this stage, chemists try to imbue
+COFs with attractive properties like porosity and stability, via the
+introduction of suitable functional molecular building blocks.[4]
+
+Experimental realization of said design, however, is an entirely
+different story, revolving around the improvement of structural
+
+Z.-W. Shao, Z. Zhang, Y. Kuang, C. Xiong, J. Yang, W. Wu, Y. Liu, L. Xiong,
+X. Duan, C. Liu
+School of Chemical Engineering
+Sichuan University
+Chengdu 610065, China
+E-mail: liuchong@scu.edu.cn
+
+The ORCID identification number(s) for the author(s) of this article
+can be found under https://doi.org/10.1002/smll.202411788
+
+DOI: 10.1002/smll.202411788
+
+order, i.e., crystallinity. No matter what
+the
+molecular
+blueprint
+promised,
+the
+actual
+outcome
+of
+synthetic
+efforts, including the porosity and stability of the synthesized COFs, depends
+on the crystallinity of the products.[5]
+
+From a synthetic perspective, there are
+multiple factors to consider and many variables to tweak in order to achieve high
+crystallinity. First of all, different linkages (e.g., imine, borate, etc.) are available to assemble the monomers, featuring different degrees of reactivity and especially, reversibility, which is fundamental for the COF crystallization.[5b] Notably,
+imine-linked compounds comprise the majority of known COFs.[6] For a given system with fixed monomers and linkages, on
+the other hand, there are still several influential parameters relating to the reaction
+conditions that can be adjusted, such as
+modulator, solvent, and temperature. With
+these parameters systematically finetuned,
+no matter what the structure or topology is, the crystallinity of
+the (COF) products is usually the key index to evaluate the “quality” of the materials,[7] which can be assessed quantitatively via
+X-ray diffraction (XRD). Therefore, the central mission of synthetic optimization for COFs now boils down to mapping out
+the relationships between various tunable reaction condition parameters and the output XRD signals. However, the abovementioned analysis may be oversimplified at times when there are
+competing (side) reactions. Specifically for COFs, the unwanted
+side reactions are particularly prominent when additional functional groups are present on the monomers.[5b] In these cases, reaction condition optimization has another objective of maximizing the selectivity. Obviously, it requires extra synthetic efforts as
+simultaneously increasing the yield of one product while decreasing the yield(s) of other product(s) generally means testing more
+combinations of reaction parameters.
+
+Whichever the situation is, the evolution of synthetic conditions is no stranger to chemists. While the application of
+methodologies like “trial-and-error” has always been the norm,
+the landscape of chemical research is gradually being reshaped
+by artificial intelligence (AI).[8] AI-enhanced synthetic chemistry,
+which could pinpoint targets of synthesis via highly accurate
+virtual screening of big data,[9] or accelerate the experimental
+
+Small 2025, 21, 2411788
+© 2025 Wiley-VCH GmbH
+2411788 (1 of 9)
+
+www.advancedsciencenews.com
+www.small-journal.com
+
+Figure 1. Bayesian optimized synthesis of TAPB-PDA COF. a) Synthetic scheme of TAPB-PDA COF. b) PXRD patterns of TAPB-PDA COF, comparing the
+as-synthesized (black) and simulated (red), highlighting the crystallinity index Δa. c) Plotted distribution of experimental parameter and Δa data points
+in the initial dataset of TAPB-PDA COF synthesis. d) t-SNE plots of predicted mean Δa values (colored) and standard deviation (black and white) before
+(top) and after (bottom) BO iteration. Middle: comparison of the PXRD patterns with the highest Δa values in the initial dataset (red) and after BO
+(black).
+
+endeavors by non-linear, cross-level, multi-variable optimization,
+has garnered considerable success for small molecules as well as
+materials.[10] Enlightened by these breakthroughs where either
+the maximal yields of targeted species or specific (spectroscopic)
+properties were the objectives, we have gained another perspective regarding the optimization of COF synthesis. As shown in
+the literature, machine learning (ML) algorithms can be used to
+analyze existing data and iteratively suggest new experimental parameters. Specifically for finding the global optimum of an unknown objective function f(x) that describes the reaction output
+and various associated parameters, a Bayesian optimization (BO)
+approach could provide an expedited route for the experimental
+exploration in a high-dimensional reaction space.[10a,11]
+
+In the present study, first, we opted for a common imine-linked
+COF (TAPB-PDA, TAPB = 1,3,5-tris(4-aminophenyl)benzene,
+PDA = terephthaldehyde) as a proof-of-concept demonstration,
+applying BO to increase product crystallinity. In a grid of experiments with three key parameters explored: solvent ratio, temperature, and amounts (equivalents) of catalyst, a single round of BO
+could improve the crystallinity by ≈80%. Moreover, to prepare a
+functional COF with built-in chelating hydroxamates for uranyl
+uptake, the reaction between hydroxamate-functionalized Pa (p-
+
+phenylenediamine) and Tp (triformylphloroglucinol) was subjected to BO. Here a simultaneous promotion of hydroxamate-
+TpPa crystallization and suppression of highly crystalline byproducts were successfully achieved within six BO iterations. In
+fact, continuously improving crystallinity and selectivity were observed in the process, leading to an ≈24% increase in uranyl uptake for an optimized COF from BO-recommended condition,
+compared to the best performer in the initial experiments. This
+work highlights the influence and importance of the crystallinity
+of COF materials on their adsorptive behavior, which in return,
+accentuates the power of BO on the evolution of COF synthesis.
+
+2. Results and Discussion
+
+2.1. Bayesian Optimized COF Synthesis
+
+As stated earlier, to assess the capability of the proposed BO
+approach, a well-studied COF which was normally solvothermally prepared by joining TAPB and PDA via reversible imine
+bonds was selected, as shown in Figure 1a.[12] A preliminary literature search regarding the TAPB-PDA COF synthesis showed that the reaction temperature, catalyst scandium
+
+Small 2025, 21, 2411788
+© 2025 Wiley-VCH GmbH
+2411788 (2 of 9)
+
+16136829, 2025, 18, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/smll.202411788 by HONG KONG POLYTECHNIC UNIVERSITY HU NG HOM, Wiley Online Library on [09/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+www.advancedsciencenews.com
+www.small-journal.com
+
+trifluoromethanesulfonate (Sc(OTf)3), and the composition of a
+mixed solvent (1,4-dioxane/mesitylene) were three important parameters that were frequently varied.[13] As required for any ML
+process, BO also needs an initial dataset to jump-start. A total of
+65 combinations of experimental parameters was therefore put
+forth, varying three aforementioned experimental parameters:
+reaction temperature (range: −20-120 °C), amount of Sc(OTf)3
+(range: 0.001-0.1 equivalents), and the ratio of 1,4-dioxane to
+mesitylene (10:1-1:10). This initial set of experiments were systematically performed, and powder X-ray diffraction (PXRD) data
+were collected (Table S1 and Figures S1-S11, Supporting Information) for each product (with an identical mass of 20 mg), constituting a sufficiently diverse and representative dataset for subsequent optimization. The optimization objective, on the other
+hand, was the crystallinity index that represents the synthetic outcome. Accordingly, as shown in Figure 1b, the relative height (Δa)
+of the (tallest) diffraction peak from the collected PXRD pattern
+of each COF sample, at 2𝜃= 2.88°, corresponding to lattice plane
+(100), was used as the crystallinity index. The results are compiled
+in Figure 1c and Table S1 (Supporting Information). To summarize, the performance of the initial batch of 65 experimental conditions varied significantly, with Δa ranging from ≈1.4 × 103 to
+2.6 × 104. We note that a high degree of data diversity, especially
+the presence of “negative” data points is beneficial for global optimization, as more coverage in the parameters' continuum is
+offered.[14] Hence, starting from the acquired data, with a maximal Δa as the goal, a customized BO algorithm was developed
+as part of our Python package “hotpot”.[15] As detailed in the (Section S2.1, Supporting Information), the Gaussian process (GP),
+adapted from the Gpytorch Python package,[16] was used to fit experimental results to construct a mapping between synthetic parameters and Δa. And Expectance Improvement was used as the
+acquisition function, to assess the “worth” of potential parameters. In this work, one round of BO suggested 5 combinations of
+experimental parameters (Table S2, Supporting Information).[11e]
+
+As shown in Figure 1d, the predicted distribution of mean Δa
+values (colored) and the corresponding standard deviation (black
+and white) are visualized in t-distributed Stochastic Neighbor
+Embedding (t-SNE) plots. Clearly, the standard deviation for Δa
+prediction was generally large (top-right plot in Figure 1d) before BO, indicating that the depicted landscape of Δa distribution (top-left plot in Figure 1d) was generally inaccurate. With
+the BO-suggested reactions carried out (indicated by red stars in
+the t-SNE plots) and the model updated, a more reliable Δa distribution could be revealed, as shown in the bottom-left plot in
+Figure 1d, with significantly improved standard deviation values
+throughout (bottom-right plot in Figure 1d). Regarding the actual
+crystallinity indices, as shown in Figure 1d (middle), after only
+one BO iteration, the optimal Δa (47852) of TAPB-PDA COF increased by ≈80%, compared to the best data point (Δa = 26591)
+from the initial dataset whose position was pointed at in the corresponding t-SNE plots. The morphological evolution of TAPB-
+PDA COF before and after BO was also visualized using scanning electron microscopy (SEM) in Figures S13 and S14 (Supporting Information). Therefore, as a proof-of-concept, Bayesian
+optimized COF synthesis has been successfully demonstrated in
+the case of TAPB-PDA.
+
+Here we want to emphasize that even though (multiple) optimized conditions for TAPB-PDA COF are well-documented,[17]
+
+relevant existing knowledge was intentionally ignored before the
+array of 65 experiments was performed to generate a dataset
+for subsequent BO. It is noted that the “optimal” condition we
+arrived at after only one iteration was quite different from the
+literature.[13] As indicated in the t-SNE plots in Figure 1d, in the
+multi-dimensional space of reaction parameters, it is quite understandable and probably normal that there exist multiple optimal coordinates of parameter combinations. In addition, we also
+argue that the present method is applicable to tackle the wellknown issue of reproducibility regarding synthesizing materials reported in the literature. Possibly due to reagent sources,
+purity, and many uncontrolled environmental factors, the “optimized” condition from the literature may not always give outside researchers the best results. We propose that our method,
+with the complete BO algorithm and orthogonal experimental
+design (e.g., Taguchi's designs[18]) specific to the tasks in need,
+could help researchers to arrive at their own optimal conditions
+using the literature parameters as a starting point, by making BOsuggested adjustments through one or more iteration(s).
+
+With the successful demonstration of BO for a known COF,
+we were encouraged to test it in a more complicated system. For
+example, COFs have been employed for uranyl recovery from
+an aqueous environment, based on their outstanding stability
+and porosity.[19] Therefore, we propose to create a COF decorated with hydroxamate chelators, on account of their proven
+affinity toward metal cations in reticular materials.[20] Specifically, as shown in Figure 2a, starting from commercially available Tp and house-made 2,5-diamino-1,4-benzenedihydroxamic
+acid (Pa-HA) (Section S2.3, Supporting Information), preliminary solvothermal trials revealed that a conventional mixture
+of 1,4-dioxane/mesitylene or deep eutectic solvents (DESs)[21]
+
+of choline chloride-glycerol (ChCl-Gly) both yielded mixtures of
+two phases (Figure 2b), with the targeted COF (i.e., TpPa-HA)
+in the minor. This next-level application raised new challenges
+for the BO protocol as: 1) the significant chemical reactivity
+of Tp leads to strong interactions with amines and fast formation of solids, making it increasingly difficult to obtain highly
+crystalline COFs;[11c,22] 2) introduction of additional functional
+groups (e.g., hydroxamate) that are not strictly orthogonal or “innocent”, could harm the COF crystallization process and/or produce non-negligible side products.[23] Hence, it was intriguing
+to see if BO could simultaneously promote the (functionalized)
+COF crystallization and suppress the formation of side product(s). The performance of BO might be subsequently reflected
+in properties such as stability, porosity, and adsorptive capability
+for application. As shown in Figure 2b, based on PXRD data, the
+relative peak height at 2𝜃= 4.8° was denoted as Δb to represent
+the COF phase, the one at 2𝜃= 15.7° was denoted as Δc to represent the side product (most likely to be from self-assembly of
+Pa-HA rather than cross-coupling, as evidenced in Figure S21,
+Supporting Information). The optimization objective was therefore to maximize the ratio of Δb/Δc.
+
+As shown in the previous section and in the literature, reaction temperature was obviously a critical variable for any synthetic optimization for COFs. Additionally, as reported by Liu
+et al.,[24] acetic acid and H2O were revealed as two influential players in regulating the imine-linked COF synthesis in DESs. Therefore, three experimental variables were systematically explored
+(reaction temperature: 20-80 °C; acetic acid: 0.15-3.6 mmol;
+
+Small 2025, 21, 2411788
+© 2025 Wiley-VCH GmbH
+2411788 (3 of 9)
+
+16136829, 2025, 18, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/smll.202411788 by HONG KONG POLYTECHNIC UNIVERSITY HU NG HOM, Wiley Online Library on [09/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+www.advancedsciencenews.com
+www.small-journal.com
+
+Figure 2. Bayesian optimized synthesis of TpPa-HA COF. a) Synthetic scheme of TpPa-HA. b) PXRD patterns of TpPa-HA synthesized in conventional
+1,4-dioxane/mesitylene (black), and in ChCl-Gly DES (red), highlighting the crystallinity indices Δb and Δc, corresponding to the TpPa-HA COF phase
+and side product phase, respectively. c) Plotted distribution of experimental parameters and Δb/Δc data points in the initial dataset of TpPa-HA COF
+synthesis. d) t-SNE plots of predicted mean Δb/Δc values (colored) and standard deviation (black and white) of six BO iterations. e) Semi-logarithmic
+plot of Δb/Δc values from all 94 experiments, black spots are from the intial dataset and red spots are BO-recommended experiments. f) The semilogarithmic plot of Δb/Δc values from all BO-suggested experiments, with each iteration grouped together. g) PXRD patterns of samples with maximal
+Δb/Δc values from the initial dataset and each BO iteration.
+
+H2O: 15.7-249 μL) in a set of 64 initial combinations for the subsequent BO, with Δb/Δc documented as well based on PXRD
+results (Figures S22-S37, Supporting Information), as compiled
+in Figure 2c and Table S3 (Supporting Information). We note
+that Δb/Δc only dealt with the heights of the diffraction peaks,
+even though in many cases it was the area under the diffraction
+peaks that was defined as the “intensity”. In fact, statistical analysis (Figures S44 and S45, Supporting Information) revealed that
+the height and the area of the diffraction peaks in this system
+were closely correlated, showing a consistent changing trend. We
+
+therefore continued to use the height-related index to represent
+crystallinity as it is more easily extractable from raw data.
+
+Of note, the highest Δb/Δc in the initial dataset was only 3.271.
+Differing from the BO protocol for TAPB-PDA detailed previously, which only involved one iteration, here multiple rounds
+of BO were performed, with each iteration generating 5 suggested combinations of experimental parameters (Section S2.1
+and Table S4 and Figures S38-S43, Supporting Information),
+with extended ranges (reaction temperature: 0-100 °C; acetic
+acid: 0-17.5 mmol; H2O: 0-1000 μL). The mean predicted Δb/Δc
+
+Small 2025, 21, 2411788
+© 2025 Wiley-VCH GmbH
+2411788 (4 of 9)
+
+16136829, 2025, 18, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/smll.202411788 by HONG KONG POLYTECHNIC UNIVERSITY HU NG HOM, Wiley Online Library on [09/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+www.advancedsciencenews.com
+www.small-journal.com
+
+Figure 3. Characterization of SUM-99. a) PXRD patterns of COF samples with maximal Δb/Δc values from the initial dataset (black) and after BO (red),
+which was used for structural refinement. b) Pawley refinement of SUM-99: the observed PXRD data are shown in orange, the Pawley refinement curve
+in black, their difference in blue, the background in green, the simulated pattern in purple, and Bragg positions in red bars. c) Structural representation
+of SUM-99, viewed in the [001] (left) and [010] (right) directions. Color codes: C: grey spheres; N: blue spheres; O: red spheres; H: white spheres.
+d) CP/MAS 13C NMR spectrum of SUM-99 and assignment. e) FT-IR spectra of Tp (black), Pa-HA (blue), and SUM-99 (red). f) N2 sorption isotherms.
+
+values and standard deviation t-SNE plots for iteration Nos. 1-6
+are shown in the top and bottom rows in Figure 2d, respectively.
+Specifically, in the standard deviation maps, it was clear that with
+more BO iterations, predictions with higher confidence had more
+coverage. At the same time, in the Δb/Δc plots, a clearer depiction
+of the contour map was revealed with more BO iterations, unveiling more peaks with high Δb/Δc ratios. Additionally, Δb/Δc results of all 94 experiments (64 in the initial dataset, plus 5 per BO
+iteration × 6 iterations) were plotted in Figure 2e, showing a clear
+trend of constant improvement in the BO-suggested experiments
+(red datapoints), which quickly surpassed the Δb/Δc range in the
+initial dataset (black datapoints). The same observation could be
+made from Figure 2f, which presented the Δb/Δc distribution
+of all BO-suggested experiments, with each iteration grouped together. Finally, as shown in the PXRD patterns in Figure 2 g, with
+the maximal Δb/Δc values from the initial dataset and each batch
+of BO-recommended experiments stacked together, a continuous
+improvement of purity and crystallinity of the targeted COF was
+achieved.
+
+We note that even though the formation of COFs from
+a given set of precursors usually shows higher degrees of
+specificity and controllability, compared to their MOF counterparts, exceptions still exist, as reported in COF isomerism.[25]
+
+In those cases, isomers could be selectively synthesized by
+tuning the reaction temperature and changing solvents. We
+believe the BO protocol presented in this work that tackles the selective crystallization issue in the imine-linked
+
+COF could be transferred to other systems facing the same
+problem.
+
+2.2. Characterization and Uranyl Uptake of SUM-99
+
+After 6 BO iterations, the maximum value of Δb/Δc was now
+86.24, significantly higher than the one (Δb/Δc = 3.271) from
+the initial dataset of 64, as visualized in Figure 3a. Starting from
+the optimized synthesis and its corresponding diffractogram, the
+periodic structure of the COF was modeled in Materials Studio, with the simulated pattern agreeing well with the experimental (Figure 3b). Pawley refinement of the observed PXRD
+data generated unit cell parameters of a = b = 23.075 Å and c
+= 3.453 Å., 𝛼= 𝛽= 90°, and 𝛾= 120° (Residuals Rp = 4.13%,
+Rwp = 3.19%) (Table S5, Supporting Information). Three diffraction peaks at 2𝜃= 4.81°, 11.7° and 27.3° for the COF that
+is denoted as SUM-99 (SUM = Sichuan University Materials)
+hereafter, aligning well with the PXRD results of typical ketoenamine-linked 2D COFs,[26] corresponded to the (100), (120) and
+(001) planes, respectively. A structural representation is exhibited in Figure 3c, viewed in the [001] (left) and [010] (right) directions, respectively, showing an eclipsed arrangement of hexagonal channels, measuring 1.3 nm across, with hydroxamic acid
+groups densely decorating the internal surface. The crystallinity
+of SUM-99 was corroborated by high-resolution transmission electron microscopy (HR-TEM) and selected area electron
+
+Small 2025, 21, 2411788
+© 2025 Wiley-VCH GmbH
+2411788 (5 of 9)
+
+16136829, 2025, 18, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/smll.202411788 by HONG KONG POLYTECHNIC UNIVERSITY HU NG HOM, Wiley Online Library on [09/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+www.advancedsciencenews.com
+www.small-journal.com
+
+diffraction (SAED), as shown in Figures S46 and S47 (Supporting Information). Specifically, a lattice stripe spacing of 0.24 nm
+was observed for SUM-99, corresponding to the (120) lattice
+plane, and was consistent with the literature.[27] As shown in
+Figures S48 and S49 (Supporting Information), SEM revealed
+distinct morphologies of SUM-99 before and after BO. The formation of regular nanofibers, in contrast with ill-shaped conglomerates, indicated enhanced control of the crystallization process enabled by BO. Cross-polarization/magic angle spinning
+(CP/MAS) 13C Nuclear Magnetic Resonance (NMR) spectroscopy
+was used to confirm the keto-enamine linkage and the presence of hydroxamate groups in SUM-99, as shown in Figure 3d.
+The peaks at 184.8, 146.1, and 108.7 ppm were attributed to
+the ketone (a) and enamine (c and g) carbons, respectively, consistent with reference COFs in the literature.[28] The peak at
+166.3 ppm was assigned to the hydroxamate carbonyl carbon
+(b). As shown in Figure 3e, the Fourier transform infrared (FT-
+IR) spectrum of SUM-99 (red curve) showed characteristic peaks
+at 1652 cm−1 (C═O), 1577 cm−1 (C═C), and 1253 cm−1 (C─N),
+corresponding to the keto-enamine linkage, and the absence
+of aldehydic ─CH═O (1643 cm−1) from Tp and N─H (3335-
+3058 cm−1) from free diamine, indicating a successful formation
+of the targeted COF. In addition, the peak at 1701 cm−1 corresponded to the hydroxamate C═O group.[29] In the O 1s X-ray
+photoelectron spectroscopy (XPS) spectrum of SUM-99 (Figure
+S50, Supporting Information), the peaks located at 531.37 and
+533.40 eV can be attributed to the C═O groups in the COF
+and the N─O bond in hydroxamates, respectively. In the N 1s
+XPS spectrum of SUM-99 (Figure S52, Supporting Information), on the other hand, the two peaks at 401.67 and 399.96 eV
+corresponded to C─N from the keto-enamine linkage and O-N
+from the hydroxamates, respectively.[30] Next, N2 sorption experiments at 77 K of SUM-99 revealed a type I isotherm, confirming its microporosity (Figure 3f).[31] The Brunauer--Emmett-
+Teller (BET) surface area and pore volume were calculated to
+be 447 m2 g−1 and 0.56 cm3 g−1, respectively. With porosity and
+crystallinity confirmed, to qualify for aquatic uranium extraction,
+SUM-99′s behavior underwater needed to be assessed. Excellent
+hydrophilicity of framework materials could incorporate water
+molecules into the cavities through preferential hydrogen bonding interactions, beneficial for the accompanying transport of
+uranium, maximizing its diffusion to the adsorption sites within
+the porous framework and improving the overall adsorptive efficiency. Specifically, it was necessary to examine the influence
+of the densely installed hydroxamate groups on the water contact angle of the COF. As shown in Figures S53 and S54 (Supporting Information), the water contact angle of SUM-99 could
+be reduced from an initial 61.1° to 0 within 10 min, while TpPa
+requires ≈30 min to go from 63.1° to 0, indicating that SUM-99
+has significantly enhanced hydrophilicity, thanks to the introduction of dense hydroxamic acid groups on the skeleton. Hence,
+it was clear that the hydroxamate groups could significantly affect the parent COF's properties. Hydrophilicity aside, the thermal stability of SUM-99 was also studied, by thermogravimetric
+analysis (TGA). A two-stage weight loss profile (Figure S55, Supporting Information), at ≈200 and 400 °C, respectively, could be
+attributed to the distinct thermal decomposition behavior of appended hydroxamate groups and the main framework of SUM-
+99.[32] The chemical stability of SUM-99 was also studied under
+
+various solvents and acidic/basic conditions (Figure S56, Supporting Information).
+
+Having elucidated the structural and chemical characteristics
+of SUM-99, it was time to test its performance in the originally
+intended uranyl uptake scenario. Particularly, it was intriguing
+to find out the benefits of Bayesian optimized crystallinity for
+the hydroxamate-lined COF, if any. First of all, it was necessary
+to study the adsorbent's behavior at different pH values, especially those relevant to seawater. As shown in Figure 4a, the adsorption capacity of SUM-99 for uranyl ions peaked at pH = 8,
+which is close to the acidity of natural seawater.[33] According to
+the uranium speciation diagram, electrostatic attraction between
+the uranyl species and SUM-99 framework may be the reason
+for the favorable adsorption at higher pH values.[34] Therefore,
+at this optimal pH value, the maximal adsorption capacities of
+SUM-99 synthesized under (best) conditions before and after BO
+iterations were determined. As shown in Figure 4b, after BO,
+the maximum uptake of uranyl (535.88 mg g−1) in SUM-99 increased by 23.7%, compared to a 433.17 mg g−1 uptake in the
+COF with the highest crystallinity in the initial dataset (PXRD
+shown in Figure 3a, red diffractogram). Clearly, crystallinity has
+significant impacts on the porous material's properties and performances, and BO was quite effective in improving it through iterative synthesis. Consistent with other COF sorbents for uranyl
+cations, SUM-99 also conformed to the Langmuir model, rather
+than the Freundlich model, indicating a mono-layer adsorption
+nature (Figures S57 and S58, Supporting Information).[35] In addition, the adsorption kinetics of SUM-99 were compared before
+and after BO, as illustrated in Figure 4c and Figure S59 (Supporting Information), conforming to the pseudo-second-order model
+(Figures S60-S63 and Table S7, Supporting Information), indicating a chemisorption-dominated process.[36] As described previously, hydroxamate groups showed favorable interactions with
+several (high valent) metals.[20,37] Therefore, it was intriguing to
+see if, in SUM-99, other cations would interfere with the uranyl
+adsorption process. Shown in Figure 4d, in the presence of 12
+cations (Na+, K+, Sc3+, Mg2+, Ca2+, Sr2+, Ba2+, Cu2+, Co2+, Zn2+,
+Fe3+, Cr3+) with 5× molar concentrations to that of U, SUM-99′s
+uranyl uptake was little affected by the competing cations, with
+the exception of Sc3+, Ca2+ and Ba2+, which could decrease the
+qe by 7.46%, 4.20%, 4.78%, respectively. Next, the robustness of
+SUM-99 as a uranyl sorbent was demonstrated by cycling experiments (Figure 4e), showing a mere 3.9% decrease in qe for the 6th
+
+cycle, and PXRD (Figure 4f), proving the retention of crystallinity
+after adsorption.
+
+Finally, even though FT-IR and XPS spectra of SUM-99 after the uptake experiment could confirm the incorporation of
+uranyl, as evidenced by the emergence of a O═U═O vibration at
+917 cm−1 (Figure 4g), the U 4f double peaks at 392.4/381.5 eV
+(Figure 4h), and the U─O peak at 530.9 eV (Figure S64, Supporting Information), the exact chemisorption (vide supra) sites
+were still unclear. Therefore, the interaction between a structural
+unit of SUM-99 and uranyl cation was modeled in Gaussian. According to the computational results, as depicted in Figure 4i
+and summarized in Table S8 (Supporting Information), the electrostatic potential (ESP) distributed on the van der Waals (vdW)
+surface of the hydroxamate groups in SUM-99 was mainly negative, constituting an effective trap for the positively charged
+uranyl. Through density functional theory (DFT) calculations, the
+
+Small 2025, 21, 2411788
+© 2025 Wiley-VCH GmbH
+2411788 (6 of 9)
+
+16136829, 2025, 18, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/smll.202411788 by HONG KONG POLYTECHNIC UNIVERSITY HU NG HOM, Wiley Online Library on [09/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+www.advancedsciencenews.com
+www.small-journal.com
+
+Figure 4. Uranyl uptake properties of SUM-99. a) The removal efficiency of UO2
+
+2+ under different pH conditions. b) Equilibrium adsorption isotherms
+of uranium adsorption on SUM-99 before and after 6 BO iterations. c) Adsorption kinetics of uranium adsorption on SUM-99. d) Selectivity of SUM-99
+among various metal ions. e) The uranium adsorption efficiency of SUM-99 in six consecutive reusing cycles. f) PXRD patterns of SUM-99 before and
+after uranium adsorption. g) FT-IR spectra of SUM-99 before and after uranium adsorption. h) XPS survey spectra of SUM-99 before and after uranium
+adsorption. i) Calculated ESP distribution on a SUM-99 structural unit. The positive and negative values are represented by the red and blue zones,
+respectively.
+
+binding energy between SUM-99 and UO2
+
+2+ was determined to
+be −446.90 kcal mol−1, among the highest compared to literaturereported values (Table S9, Supporting Information). Moreover, as
+shown in Figure S67 (Supporting Information), it was predicted
+that 1.309 electrons transferred from uranium to SUM-99, indicating a strong electrostatic interaction between them, consistent
+with previously reported examples of U sorbents.[38]
+
+3. Conclusion
+
+To conclude, in recognition of the importance of the crystallinity
+of COF materials on their performances, here we developed and
+implemented a Bayesian optimization protocol to iteratively ad-
+
+just the reaction condition parameters to improve the products'
+crystallinity. Specifically, as a proof-of-concept, starting from 65
+combinations of three reaction variables (temperature, solvent
+composition, amount of catalyst) for the well-known TAPB-PDA
+COF, one round of BO was able to increase the crystallinity index by ≈80%. Next, in a more complex system suffering from
+functional group interference and side reactions, the optimal synthetic condition for a hydroxamate-functionalized TpPa COF featuring keto-enamine linkages was determined after 6 BO iterations, starting from a 64-experiment dataset, with crystallinity
+and selectivity simultaneously improved. The functional COF,
+namely SUM-99, was subsequently characterized and studied
+in a uranyl uptake scenario, demonstrating effective, reversible,
+
+Small 2025, 21, 2411788
+© 2025 Wiley-VCH GmbH
+2411788 (7 of 9)
+
+16136829, 2025, 18, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/smll.202411788 by HONG KONG POLYTECHNIC UNIVERSITY HU NG HOM, Wiley Online Library on [09/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+www.advancedsciencenews.com
+www.small-journal.com
+
+and selective adsorption for U. Particularly, Bayesian optimized
+SUM-99 showed a 23.7% increase in uranyl uptake, compared to
+a less crystalline sample. Therefore, we believe that our BO protocol and toolkit can be instrumental for efficiently evolving COF
+synthesis, to prepare more crystalline materials for enhanced performances in various applications.
+
+Supporting Information
+
+Supporting Information is available from the Wiley Online Library or from
+the author.
+
+Acknowledgements
+
+This research was supported by the National Natural Science Foundation of China (No. 22176135 to C.L.). Additionally, this research was
+supported by the Continuous-Support Basic Scientific Research Project
+(No. BJ030261224862 to C.L.) and by the Natural Science Foundation of
+Sichuan Province, China (No. 2023NSFSC0114 to C.L.). [Correction added
+on April 9, 2025, after first online publication: TOC has been replaced.]
+
+Conflict of Interest
+
+The authors declare no conflict of interest.
+
+Data Availability Statement
+
+The data that support the findings of this study are available in the supplementary material of this article.
+
+Keywords
+
+bayesian optimization, covalent organic framework, crystallinity, uranyl
+uptake
+
+Received: December 6, 2024
+
+Revised: February 16, 2025
+Published online: March 24, 2025
+
+[1] a) N. Huang, P. Wang, D. Jiang, Nat. Rev. Mater. 2016, 1, 16068; b) K.
+
+T. Tan, S. Ghosh, Z. Wang, F. Wen, D. Rodríguez-San-Miguel, J. Feng,
+N. Huang, W. Wang, F. Zamora, X. Feng, A. Thomas, D. Jiang, Nat.
+Rev. Methods Primers 2023, 3, 1; c) H. L. Nguyen, Chem. Sci. 2021 12,
+8632.
+[2] a) R. Freund, O. Zaremba, G. Arnauts, R. Ameloot, G. Skorupskii,
+
+M. Dinc˘a, A. Bavykina, J. Gascon, A. Ejsmont, J. Goscianska, M.
+Kalmutzki, U. Lächelt, E. Ploetz, C. S. Diercks, S. Wuttke, Angew.
+Chem., Int. Ed. 2021, 60, 23975; b) J. Á. Martín-Illán, D. Rodríguez-
+San-Miguel, F. Zamora, Coord. Chem. Rev. 2023, 495, 215342.
+[3] a) C. S. Diercks, O. M. Yaghi, Science 2017, 355, aal1585; b) K. Geng,
+
+T. He, R. Liu, S. Dalapati, K. T. Tan, Z. Li, S. Tao, Y. Gong, Q. Jiang, D.
+Jiang, Chem. Rev. 2020, 120, 8814.
+[4] R. Liu, K. T. Tan, Y. Gong, Y. Chen, Z. Li, S. Xie, T. He, Z. Lu, H. Yang,
+
+D. Jiang, Chem. Soc. Rev. 2021, 50, 120.
+[5] a) Y. Yusran, B. Miao, S. Qiu, Q. Fang, Acc. Mater. Res. 2024, 5, 1263;
+
+b) F. Haase, B. V. Lotsch, Chem. Soc. Rev. 2020, 49, 8469.
+[6] A. Volkov, J. Mi, K. Lalit, P. Chatterjee, D. Jing, S. L. Carnahan, Y. Chen,
+
+S. Sun, A. J. Rossini, W. Huang, L. M. Stanley, J. Am. Chem. Soc. 2023,
+145, 6230.
+
+[7] S. Paliwal, W. Li, P. Liu, A. Govind Rajan, JACS Au 2024, 4, 2862.
+[8] a) H. Wang, T. Fu, Y. Du, W. Gao, K. Huang, Z. Liu, P. Chandak, S. Liu,
+
+P. Van Katwyk, A. Deac, A. Anandkumar, K. Bergen, C. P. Gomes, S.
+Ho, P. Kohli, J. Lasenby, J. Leskovec, T.-Y. Liu, A. Manrai, D. Marks,
+B. Ramsundar, L. Song, J. Sun, J. Tang, P. Veliˇckovi´c, M. Welling, L.
+Zhang, C. W. Coley, Y. Bengio, M. Zitnik, Nature 2023, 620, 47; b) D.
+A. Boiko, R. MacKnight, B. Kline, G. Gomes, Nature 2023, 624, 570; c)
+K. M. Jablonka, P. Schwaller, A. Ortega-Guerrero, B. Smit, Nat. Mach.
+Intell. 2024, 6, 161.
+[9] a) A. Merchant, S. Batzner, S. S. Schoenholz, M. Aykol, G. Cheon, E.
+
+D. Cubuk, Nature 2023, 624, 80; b) K. M. Jablonka, D. Ongari, S. M.
+Moosavi, B. Smit, Chem. Rev. 2020, 120, 8066; c) A. V. Sadybekov, V.
+Katritch, Nature 2023, 616, 673.
+[10] a) B. Burger, P. M. Maffettone, V. V. Gusev, C. M. Aitchison, Y.
+
+Bai, X. Wang, X. Li, B. M. Alston, B. Li, R. Clowes, N. Rankin,
+B. Harris, R. S. Sprick, A. I. Cooper, Nature 2020, 583, 237; b)
+R. L. Greenaway, K. E. Jelfs, A. C. Spivey, S. N. Yaliraki, Nat.
+Rev. Chem. 2023, 7, 527; c) M. Abolhasani, E. Kumacheva, Nat.
+Synth 2023, 2, 483; d) D. Caramelli, J. M. Granda, S. H. M. Mehr,
+D. Cambié, A. B. Henson, L. Cronin, ACS Cent. Sci. 2021, 7,
+1821.
+[11] a) Y. Xie, C. Zhang, H. Deng, B. Zheng, J.-W. Su, K. Shutt, J. Lin, ACS
+
+Appl. Mater. Interfaces 2021, 13, 53485; b) S. Langner, F. Häse, J. D.
+Perea, T. Stubhan, J. Hauch, L. M. Roch, T. Heumueller, A. Aspuru-
+Guzik, C. J. Brabec, Adv. Mater. 2020, 32, 1907801; c) Z. Zheng,
+O. Zhang, H. L. Nguyen, N. Rampal, A. H. Alawadhi, Z. Rong, T.
+Head-Gordon, C. Borgs, J. T. Chayes, O. M. Yaghi, ACS Cent. Sci.
+2023, 9, 2161; d) F. Häse, L. M. Roch, C. Kreisbeck, A. Aspuru-Guzik,
+ACS Cent. Sci. 2018, 4, 1134; e) B. J. Shields, J. Stevens, J. Li, M.
+Parasram, F. Damani, J. I. M. Alvarado, J. M. Janey, R. P. Adams,
+A. G. Doyle, Nature 2021, 590, 89; f) A. Deshwal, C. M. Simon,
+J. R. Doppa, Mol. Syst. Des. Eng. 2021, 6, 1066; g) A. E. Gongora,
+B. Xu, W. Perry, C. Okoye, P. Riley, K. G. Reyes, E. F. Morgan, K.
+A. Brown, Sci. Adv 2020, 6, aaz1708; h) H. Wahab, V. Jain, A. S.
+Tyrrell, M. A. Seas, L. Kotthoff, P. A. Johnson, Carbon 2020, 167,
+609.
+[12] B. J. Smith, A. C. Overholts, N. Hwang, W. R. Dichtel, Chem. Commun.
+
+2016, 52, 3690.
+[13] M. Matsumoto, R. R. Dasari, W. Ji, C. H. Feriante, T. C. Parker,
+
+S. R. Marder, W. R. Dichtel, J. Am. Chem. Soc. 2017, 139,
+4999.
+[14] a) P. Raccuglia, K. C. Elbert, P. D. F. Adler, C. Falk, M. B. Wenny, A.
+
+Mollo, M. Zeller, S. A. Friedler, J. Schrier, A. J. Norquist, Nature 2016,
+533, 73; b) Y. Wu, A. Walsh, A. M. Ganose, Digit. Discov. 2024, 3,
+73.
+[15] https://github.com/Zhang-Zhiyuan-zzy/hotpot (accessed: October
+
+2025).
+[16] J. R. Gardner, G. Pleiss, D. Bindel, K. Q. Weinberger, A. G. Wilson,
+
+in Proceedings of the 32nd International Conf. on Neural Information
+Processing Systems, Curran Associates Inc, Montréal, Canada, 2018,
+pp. 7587-7597.
+[17] a) D. W. Burke, C. Sun, I. Castano, N. C. Flanders, A. M. Evans, E.
+
+Vitaku, D. C. McLeod, R. H. Lambeth, L. X. Chen, N. C. Gianneschi,
+W. R. Dichtel, Angew. Chem., Int. Ed. 2020, 59, 5165; b) W. Zhang,
+W. Wang, S. Liu, N. Tian, Q. Sun, Z. Wu, Appl. Surf. Sci. 2024, 649,
+159114; c) S. A. Ahmed, X.-L. Xing, Q.-B. Liao, Z.-Q. Li, C.-Y. Li, K. Xi,
+K. Wang, X.-H. Xia, Anal. Chem. 2022, 94, 11224; d) T. Zhang, X. Fu, C.
+Wu, F. J. Tan, Y. Liu, S. Xia, J. Environ. Chem. Eng. 2021, 9, 106807; e) F.
+Niu, Z.-W. Shao, J.-L. Zhu, L.-M. Tao, Y. Ding, J. Mater. Chem. C. 2021,
+9, 8562; f) R. L. Li, N. C. Flanders, A. M. Evans, W. Ji, I. Castano, L. X.
+Chen, N. C. Gianneschi, W. R. Dichtel, Chem. Sci. 2019, 10, 3796; g)
+M. Matsumoto, L. Valentino, G. M. Stiehl, H. B. Balch, A. R. Corcos,
+F. Wang, D. C. Ralph, B. J. Mariñas, W. R. Dichtel, Chem 2018, 4, 308;
+h) L. Valentino, M. Matsumoto, W. R. Dichtel, B. J. Mariñas, Environ.
+Sci. Technol. 2017, 51, 14352.
+
+Small 2025, 21, 2411788
+© 2025 Wiley-VCH GmbH
+2411788 (8 of 9)
+
+16136829, 2025, 18, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/smll.202411788 by HONG KONG POLYTECHNIC UNIVERSITY HU NG HOM, Wiley Online Library on [09/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+www.advancedsciencenews.com
+www.small-journal.com
+
+[18] R. N. Kacker, E. S. Lagergren, J. J. Filliben, J. Res. Natl. Inst. Stand.
+
+Technol. 1991, 96, 577.
+[19] a) Y. Liang, M. Xia, Q. Yu, Y. Li, Z. Sui, Y. Yuan, X.-M. Hu, Q. Chen,
+
+N. Wang, Adv. Compos. Hybrid. Mater. 2022, 5, 184; b) Q. Rong, J.
+Jin, S. Wang, X. Wang, Carbon Res. 2024, 3, 52; c) H. Yang, M. Hao,
+Y. Xie, X. Liu, Y. Liu, Z. Chen, X. Wang, G. I. N. Waterhouse, S. Ma,
+Angew. Chem., Int. Ed. 2023, 62, 202303129; d) M. Hao, Y. Xie, X. Liu,
+Z. Chen, H. Yang, G. I. N. Waterhouse, S. Ma, X. Wang, J. A. C. S. Au
+2023, 3, 239; e) J. Zhang, L. Zhou, Z. Jia, X. Li, Y. Qi, C. Yang, X. Guo,
+S. Chen, H. Long, L. Ma, Nanoscale 2020, 12, 24044; f) X. Li, Y. Qi, G.
+Yue, Q. Wu, Y. Li, M. Zhang, X. Guo, X. Li, L. Ma, S. Li, Green Chem.
+2019, 21, 649.
+[20] a) N. M. Padial, J. Castells-Gil, N. Almora-Barrios, M. Romero-Angel,
+
+I. da Silva, M. Barawi, A. García-Sánchez, V. A. de la Peña O'Shea, C.
+Martí-Gastaldo, J. Am. Chem. Soc. 2019, 141, 13124; b) J. A. Chiong,
+J. Zhu, J. B. Bailey, M. Kalaj, R. H. Subramanian, W. Xu, S. M. Cohen,
+F. A. Tezcan, J. Am. Chem. Soc. 2020, 142, 6907; c) Q. Lai, Z.-Q. Chu,
+X. Xiao, D. Dai, T. Song, T.-Y. Luo, W. Tang, X. Feng, Z. Zhang, T. Li,
+H. Xiao, J. Su, C. Liu, Chem. Commun. 2022, 58, 3601; d) X. Feng, Z.
+Qin, Q. Lai, Z. Zhang, Z.-W. Shao, W. Tang, W. Wu, Z. Dai, C. Liu, Sep.
+Purif. Technol. 2023, 305, 122476; e) W. Wu, Z. Qin, X. Duan, Y. Qiu,
+W. Tang, C. Xiong, Z.-W. Shao, L. Xiong, Z. Dai, C. Liu, Inorg. Chem.
+2024, 63, 10414.
+[21] J. Qiu, P. Guan, Y. Zhao, Z. Li, H. Wang, J. Wang, Green Chem. 2020,
+
+22, 7537.
+[22] L. Bourda, C. Krishnaraj, P. Van Der Voort, K. Van Hecke, Adv. Mater.
+
+2021, 2, 2811.
+[23] a) N. A. Rejali, M. Dinari, Y. Wang, Chem. Commun. 2023, 59,
+
+11631; b) M. S. Lohse, T. Bein, Adv. Funct. Mater. 2018, 28,
+1705553.
+[24] S. Liu, Q. Qing, R. I. Foster, Z. Wang, N. Chae, D. Shin, S. Choi, Y. Lu,
+
+J. Cleaner Prod. 2024, 434, 139970.
+
+[25] a) Y. Liu, J. Li, J. Lv, Z. Wang, J. Suo, J. Ren, J. Liu, D. Liu, Y. Wang,
+
+V. Valtchev, S. Qiu, D. Zhang, Q. Fang, J. Am. Chem. Soc. 2023, 145,
+9679; b) B. Gui, J. Xin, Y. Cheng, Y. Zhang, G. Lin, P. Chen, J.-X. Ma,
+X. Zhou, J. Sun, C. Wang, J. Am. Chem. Soc. 2023, 145, 11276; c) R.-R.
+Liang, F.-Z. Cui, A. R.-H., Q.-Y. Qi, X. Zhao, C. C. S. Chem 2020, 2,
+139.
+[26] C. Li, J. Liu, H. Li, K. Wu, J. Wang, Q. Yang, Nat. Commun. 2022, 13,
+
+2357.
+[27] J. Zhang, C. Cheng, L. Guan, H.-L. Jiang, S. Jin, J. Am. Chem. Soc.
+
+2023, 145, 21974.
+[28] N. Wang, H. Pan, G.-W. Wang, Sci. China Mater 2023, 66, 4689.
+[29] T. Wang, W. Liu, L. Chen, X. Li, Chem. Eng. J. 2023, 475, 146044.
+[30] Z. Wei, Y. Hu, H. Han, W. Sun, J. Colloid Interface Sci. 2020, 562, 342.
+[31] W. Weng, J. Guo, Nat. Commun 2022, 13, 5768.
+[32] a) W. Tang, Z.-W. Shao, L. Xiong, Z. Zhang, K. Tan, X. Feng, W. Wu, C.
+
+Liu, CrystEngComm 2023, 25, 1462; b) S. Kandambeth, A. Mallick, B.
+Lukose, M. V. Mane, T. Heine, R. Banerjee, J J. Am. Chem. Soc. 2012,
+134, 19524; c) Z.-W. Shao, C. Xiong, J. Yang, Z. Mei, L. Xiong, W. Wu,
+C. Liu, Chem. Commun. 2024, 60, 11100.
+[33] Y. Yuan, T. Liu, J. Xiao, Q. Yu, L. Feng, B. Niu, S. Feng, J. Zhang, N.
+
+Wang, Nat. Commun. 2020, 11, 5708.
+[34] Z. Li, R. Zhu, P. Zhang, M. Yang, R. Zhao, Y. Wang, X. Dai, W. Liu,
+
+Chem. Eng. J. 2022, 434, 134623.
+[35] S. Wang, G. Wei, Y. Xie, H. Shang, Z. Chen, H. Wang, H. Yang, G. I.
+
+N. Waterhouse, X. Wang, Sep. Purif. Technol. 2022, 303, 122256.
+[36] Y. Xu, Z. Yu, Q. Zhang, F. Luo, Adv. Sci. 2023, 10, 2300408.
+[37] a) X. Feng, W. Li, L. Yang, T. Song, Z. Xia, Q. Lai, X. Zhou, H. Xiao,
+
+C. Liu, Chem. Commun. 2022, 58, 13503; b) C. Xiong, Z.-W. Shao, Z.
+Zhang, Y. Dong, L. Xiong, Y. Qiu, X. Duan, Y. Liu, C. Liu, Cryst. Growth
+Des. 2024, 24, 8688.
+[38] T. Wen, X. Ma, Y. Huo, R. Guo, S. Zhang, Y. Han, Y. Liu, Y. Ai, X. Wang,
+
+Environ. Sci: Adv. 2024, 3, 177.
+
+Small 2025, 21, 2411788
+© 2025 Wiley-VCH GmbH
+2411788 (9 of 9)
+
+16136829, 2025, 18, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/smll.202411788 by HONG KONG POLYTECHNIC UNIVERSITY HU NG HOM, Wiley Online Library on [09/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

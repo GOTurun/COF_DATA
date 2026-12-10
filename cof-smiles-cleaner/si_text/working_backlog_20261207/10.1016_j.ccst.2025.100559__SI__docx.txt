@@ -1,0 +1,55 @@
+Diffusion Explorer for the COF Space: Data-Driven Discovery of High-Performing COF Membranes for Gas Separations
+Gokhan Onder Aksu, Seda Keskin*
+Department of Chemical and Biological Engineering, Koç University, Rumelifeneri Yolu, Sariyer, 34450, Istanbul, Turkey
+Submitted to Carbon Capture Science & Technology
+*Corresponding author. E-mail: skeskin@ku.edu.tr Phone: +90 (212) 338-1362.
+Figure S1. The box plot data distributions of selected 6786 hypoCOFs (blue boxes) and whole hypoCOF material space, 68404 hypoCOFs (purple boxes) with respect to their (a) infinite dilution diffusivities of gases, (b) heats of adsorption of gases at infinite dilution, and (c) surface areas. Points above and below the boxes represent the outliers in corresponding datasets. Empty black squares represent the mean values of each variable in the corresponding dataset.
+Figure S2. The box plot data distributions of train set of our ML models, which comprised of 801 CoRE COFs (blue boxes), 5428 hypoCOFs (purple boxes), and the remainder of hypoCOF material space comprising of 61618 materials (green boxes) with respect to their (a) infinite dilution diffusivities of gases, (b) heats of adsorption of gases at infinite dilution (c) largest cavity diameters, and (d) pore volumes. Points above and below the boxes represent the outliers in corresponding datasets. Empty black squares represent the mean values of each variable in the corresponding dataset.
+Figure S3. Correlation matrix for the all gas diffusivities, and structural, chemical, gas-related descriptors of 1001 CoRE COFs and 6786 hypoCOFs. Pearson coefficients (r) are provided for the relationship between each descriptor.
+Figure S4.  Adsorption, membrane, and diffusion selectivities of 1001 CoRE COFs (light-colored circles) and 6786 hypoCOFs (deep-colored circles) computed by combining GCMC and MD simulations for seven different gas separations at 1 bar and 298 K: (a) CO2/CH4, (b) CO2/N2, (c) H2/CO2, (d) H2/CH4, (e) H2/N2, (f) O2/N2 and (g) N2/CH4. 
+Figure S5. SHAP feature importance analysis for our ML models predicting (a) CO2, (b) CH4, (c) H2, (d) N2, and (e) O2 diffusivities at 1 bar.
+Table S1. The list of descriptors used to construct ML models.
+Table S2. The statistical accuracy metrics calculated to evaluate ML models.
+M: the number of samples, xi: ith data point of variable 1, yi: ith data point of variable 2, y: simulated value, : predicted value, : average of the simulated value, di: the difference between the ranks of corresponding variables.
+Table S3. The ML pipelines and their parameters based on each target gas diffusion properties of 1001 CoRE COFs and 6786 hypoCOFs at 1 bar, 298 K.
+Table S4. Performance metrics computed to evaluate COF membranes.
+Ni: gas uptake under adsorption conditions (mol/kg), Di: self-diﬀusivity of gas species (cm2/s), : density of the framework fi: feed side pressure (Pa). 1 Barrer=3.348×10−16 mol·m/(m2·s·Pa)
+Table S5. The statistical accuracy metrics calculated for HypoCoRE ML models for their predictions of logarithms of gas diffusivities at 1 bar. R2 and SRCC are dimensionless values ranging from 0 to 1, MAE and RMSE are also expressed in dimensionless for logarithmic conversion of target data.
+Descriptor Type	Descriptors
+Structural (6 descriptors)	Largest Cavity Diameter (Å), LCD
+Pore Limiting Diameter (Å), PLD
+LCD-to-PLD ratio, LCD/PLD
+Accessible Surface Area (m2/g), Sacc
+Porosity, ϕ
+Pore Volume (cm3/g), PV
+Chemical (7 descriptors)	Carbon percentage, C%
+Hydrogen percentage, H%
+Nitrogen percentage, N%
+Oxygen percentage, O%
+Metalloid Percentage, Metalloid%
+Ametal Percentage, Ametal%
+Halogen Percentage, Halogen%
+Gas-Related (2 descriptors)	Heat of adsorption of gases (kJ/mol), Qst
+Logarithm of infinite dilution diffusivity (cm2/s), log(
+	Formula
+Pearson Correlation Constant (r)	
+Coefficient of Determination (R2)	
+Mean Absolute Error (MAE)	
+Root Mean Square Error (RMSE)	
+Spearman Ranking Correlation Coefficient (SRCC)	
+Property	Best Pipeline with Parameters
+CO2	XGBRegressor(learning_rate=0.1,max_depth=8,min_child_weight=6, n_estimators=100, n_jobs=1, objective="reg:squarederror", subsample=0.7500000000000001, verbosity=0)
+CH4	ExtraTreesRegressor(bootstrap=False,max_features=0.8,min_samples_leaf=1,min_samples_split=14, n_estimators=100)
+H2	ExtraTreesRegressor(bootstrap=True,max_features=1.0,min_samples_leaf=3,min_samples_split=19, n_estimators=100)
+N2	MaxAbsScaler(),StackingEstimator(estimator=RidgeCV()),RandomForestRegressor(bootstrap=True,max_features=0.6000000000000001,min_samples_leaf=4,min_samples_split=6, n_estimators=100)
+O2	MaxAbsScaler(),StackingEstimator(estimator=RidgeCV()),ExtraTreesRegressor(bootstrap=False,max_features=0.7500000000000001,min_samples_leaf=1,min_samples_split=14, n_estimators=100)
+	Formula
+Permeability (Pi)	
+Membrane Selectivity (Smem, i/j)	
+	Train Set	Train Set	Train Set	Train Set	Test Set	Test Set	Test Set	Test Set
+	R2	MAE	RMSE	SRCC	R2	MAE	RMSE	SRCC
+CO2-1 bar	0.997	0.022	0.028	0.998	0.987	0.040	0.061	0.995
+CH4-1 bar	0.994	0.026	0.040	0.998	0.981	0.043	0.069	0.993
+H2-1 bar	0.978	0.044	0.064	0.988	0.968	0.054	0.076	0.982
+N2-1 bar	0.993	0.026	0.040	0.996	0.978	0.045	0.069	0.990
+O2-1 bar	0.995	0.025	0.034	0.997	0.983	0.043	0.061	0.991

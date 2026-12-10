@@ -1,0 +1,1928 @@
+ech
+T
+Press
+Science
+
+Doi:10.32604/cmc.2025.065674
+
+ARTICLE
+
+Topological Characterization and Predictive Modeling of Graph Energy in Ionic
+Covalent Organic Frameworks
+
+Micheal Arockiaraj1,*, Aravindan Maaran2 and C. I. Arokiya Doss2
+
+1Department of Mathematics, Loyola College, Chennai, 600034, India
+2Department of Mathematics, Loyola College, University of Madras, Chennai, 600034, India
+
+*Corresponding Author: Micheal Arockiaraj. Email: marockiaraj@gmail.com
+
+Received: 19 March 2025; Accepted: 29 July 2025; Published: 29 August 2025
+
+ABSTRACT: Covalent organic frameworks (COFs) are crystalline materials composed of covalently bonded organic
+ligands with chemically permeable structures. Their crystallization is achieved by balancing thermal reversibility with
+the dynamic nature of the frameworks. Ionic covalent organic frameworks (ICOFs) are a subclass that incorporates
+ions in positive, negative, or zwitterionic forms into the frameworks. In particular, spiroborate-derived linkages
+enhance both the structural diversity and functionality of ICOFs. Unlike electroneutral COFs, ICOFs can be tailored
+by adjusting the types and arrangements of ions, influencing their formation mechanisms and physical properties.
+This study focuses on analyzing the graph-based structural characteristics of ICOFs with spiroborate linkages. We
+compute graph based entropy using hybrid topological descriptors that capture both local and global structural
+patterns. Furthermore, statistical regression models are developed to predict graph energies of larger-dimensional
+ICOF structures based on these descriptors. To ensure the robustness and accuracy of our results, we validated
+our findings using a pseudocode algorithm specifically designed for computing degree-based topological indices.
+This computational validation confirms the consistency of the derived descriptors and supports their applicability in
+quantitative structure-property relationship (QSPR) modeling. Overall, this approach provides valuable insights for
+future applications in material design and property prediction within the framework of ICOFs.
+
+KEYWORDS: Vertex degree topological indices; iconic covalent organic frameworks; entropies; QSPR models
+
+1 Introduction
+
+Covalent organic frameworks are crystalline materials with a porous structure, formed by organic
+molecular building blocks made up of light elements, which are interconnected through covalent bonds [1,2].
+COFs can form crystalline structures with permanent porosity, enabling organic reactions to occur without
+altering their properties [3]. The structural adaptability of COFs enables their use in a wide range of
+applications, including gas separation, drug discovery, heterogeneous catalysis, and energy conversion [4,5].
+A defining feature of COFs is their uniquely predictable skeleton structures, which distinguish them from
+other porous polymeric materials [6]. The design of COFs with structural arrangements and tailored pore
+sizes relies on the strategic choice of linkers and molecular building units [7]. The polymerization process
+combines covalent bonds with noncovalent interactions, resulting in well-organized, extended crystalline
+frameworks. The crystallization of COFs successfully resolves the persistent challenge of crystallizing covalent solids. This is achieved by carefully balancing thermodynamic and kinetic factors during the reversible
+formation of covalent bonds, which is vital for producing extended crystalline structures [8]. Concurrently,
+
+Copyright © 2025 The Authors. Published by Tech Science Press.
+This work is licensed under a Creative Commons Attribution 4.0 International License, which permits
+unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.
+
+638
+Comput Mater Contin. 2025;85(1)
+
+advances in ion-regulated design, particularly the incorporation of multivalent ions [9,10], zwitterionic
+groups [11], and spatial ion-binding architectures [12,13], have significantly enhanced the performance
+of ICOFs in terms of selective ion adsorption, ion-exchange capacity, and long-range ionic conductivity,
+especially under conditions of high ionic competition and dynamic operating environments [14].
+
+The structure of a covalent organic framework is influenced by the size, arrangement, and connectivity
+of the linkers. COFs with boronate, spiroborate, imine, hydrazone, triazine, and benzyl nitrile linkages have
+been synthesized through polycondensation reactions between organic precursors [15]. Among these linkers,
+the spiroborates, derived from boronic acid, are ionic compounds known for their exceptional hydrolytic
+resistance and durability in aqueous, methanolic, and alkaline conditions [16]. Their ionic properties make
+spiroborate-linked COFs promising candidates for ion-conductive materials. These linkages are easily
+formed by condensing polyols with alkali tetraborate or boric acid, or through transesterification between
+borates and polyols under thermodynamically controlled conditions. They have also found widespread use
+in the synthesis of macrocycles, facilitating a wide range of applications, including electrolytes, sensors,
+catalysts, and hosts for neutral molecules or ions [17-19]. Recent developments in ionic covalent organic
+frameworks have highlighted a wide range of synthetic strategies, particularly leveraging dynamic covalent
+chemistry to achieve tunable architectures and enhanced energy functionalities [20-23].
+
+This study investigates the topological characterization of ionic covalent organic frameworks (ICOFs)
+via spiroborate linkages, incorporating sp3 hybridized boron anionic centers and tunable countercations [24]
+as depicted in Fig. 1. ICOFs are formed by their repeating ionic units and crystalline structures, providing
+high ionic conductivity [25-27]. By merging the properties of porous ionic polymers (PiPs) with COFs,
+they maintain atomic periodicity and porosity while introducing oppositely charged groups via electrostatic
+interactions or ion exchange [28]. Their adaptable structures, organized channels, and abundant charged
+sites make them highly promising for applications such as purification, ion transport, sensing, catalysis,
+and energy retention [29-32]. With permanent porosity and customizable architectures, ICOFs are highly
+suitable for selective trace element extraction, efficient ion transport, and sustained ionic flow, positioning
+them as ideal candidates for energy devices and material innovations [33].
+
+Topological descriptors serve as a means to characterize the molecular graphs of ICOF, with degreebased descriptors reflecting atom valency through vertex degrees at bond ends [34,35], and potentially being
+used to quantify ICOFs through QSPR and QSAR analyses [36-39]. Degree-based topological indices (TIs)
+are key graph invariants derived from various graph properties [40] which are fundamentally grounded
+in the vertex degree, representing the number of edges connected to a vertex. To refine this traditional
+degree-based TIs, neighborhood degree-based TIs, which sum the degrees of a vertex's adjacent vertices,
+are being developed as a more effective measure [41-44]. These descriptors are widely used in areas
+such as molecular modeling and applied materials research, delivering valuable insights across a broad
+range of disciplines [45-49]. In the context of ICOFs, these descriptors provide a rigorous framework for
+understanding structure-property relationships that influence critical functionalities such as ion transport,
+adsorption, and energy storage [50-54]. In information theory, Shannon's entropy plays a crucial role in
+quantifying system uncertainty. Graph entropy measures, particularly those derived from degree descriptors,
+are widely used in graph theory to assess the complexity and diversity of molecular graphs [55-57]. Its
+versatility across fields such as biology and chemistry makes it an essential tool for analyzing complex
+systems [58-60]. In parallel, topological descriptors and entropy-based analyses have gained traction in
+quantifying structure-property relationships in porous and crystalline frameworks [61-64]. This evolving
+literature forms the foundation for our graph-theoretic approach, which complements recent machinelearning-based models and contributes to a deeper understanding of structure-driven energy properties
+in ICOFs.
+
+Comput Mater Contin. 2025;85(1)
+639
+
+Figure 1: The building block of ICOF is composed of carbon atoms depicted in grey, boron atoms in yellow, and oxygen
+atoms in red
+
+The Hückel molecular orbital (HMO) theory is frequently used to calculate the total π-electron energy
+in alternant hydrocarbon frameworks, which is a key quantum-chemical feature of conjugated molecules.
+The π-electron energy and the graph-based energy for alternant hydrocarbons are generally correlated,
+although this relationship is not always valid for all molecular graphs. By applying the same approach
+used for graphs composed entirely of carbon atoms, this method can be modified to include graphs with
+heteroatoms [65,66] through the incorporation of external validation. While the current study employs
+linear regression models due to their simplicity and strong predictive performance, alternative nonlinear
+models such as exponential regressions can also be explored to capture more complex dependencies [67].
+Additionally, recent developments including the thermodynamically consistent deep energy method [68]
+and machine learning interatomic potentials [69] demonstrate the potential of machine learning techniques
+for accurate energy prediction in complex materials. These approaches offer promising avenues for future
+research. This study involved calculating topological descriptors and entropy values for ICOFs, comparing
+entropy at the bond level, and applying regression models to predict graph energy.
+
+2 Computational Methods
+
+The ionic covalent organic framework (ICOF), characterized by spiroborate linkages, can be represented
+as a molecular graph, where the vertex set V(ICOF) corresponds to the atoms, and the edge set E(ICOF)
+represents the bonds. The molecular graph of ICOF as shown in Fig. 1 is depicted in Fig. 2, in which all the
+atoms are considered as vertices and the bonds as edges.
+
+640
+Comput Mater Contin. 2025;85(1)
+
+Figure 2: The molecular graph of ICOF
+
+In this framework, the degree of a vertex g ∈V(ICOF), expressed as dICOF(g), refers to the number of bonds connected to g. The degree-sum, represented as sICOF(g), is the total of the degrees of
+all atoms adjacent to g. That is, sICOF(g) =
+∑
+h∈NICOF(g)
+
+dICOF(h) where NICOF(g) = {h ∈V(ICOF) ∣gh ∈
+
+E(ICOF)}. Let d( f ,u) = ∣{gh ∈E(ICOF) ∶f = dICOF(g) and u = dICOF(h)}∣and s(f ,u) = ∣{gh ∈E(ICOF) ∶
+
+f = sICOF(g) and u = sICOF(h)}∣. The edge classes, determined by d( f ,u) and s( f ,u), are grouped into the sets
+D(ICOF) and S(ICOF), respectively. The index function Υ is used to define the additive and multiplicative
+forms of topological descriptors, as outlined below [70-73].
+
+Υd(ICOF) =
+∑
+d( f ,u)∈D(ICOF)
+
+d(f ,u) Υ(f , u)
+
+Υd∗(ICOF) =
+∏
+d( f ,u)∈D(ICOF)
+
+d(f ,u) Υ(f , u)
+
+Υs(ICOF) =
+∑
+s( f ,u)∈S(ICOF)
+
+s(f ,u) Υ(f , u)
+
+Υs∗(ICOF) =
+∏
+s( f ,u)∈S(ICOF)
+
+s( f ,u) Υ(f , u)
+
+The index function Υ is exponentiated to its own value to derive the self-powered forms of the
+topological descriptors [74-76].
+
+Υd p(ICOF) =
+∑
+d( f ,u)∈D(ICOF)
+
+d( f ,u) Υ(f , u)Υ(f ,u)
+
+Υd p∗(ICOF) =
+∏
+d( f ,u)∈D(ICOF)
+
+d(f ,u) Υ(f , u)Υ( f ,u)
+
+Comput Mater Contin. 2025;85(1)
+641
+
+Υsp(ICOF) =
+∑
+s( f ,u)∈S(ICOF)
+
+s( f ,u) Υ(f , u)Υ( f ,u)
+
+Υsp∗(ICOF) =
+∏
+s( f ,u)∈S(ICOF)
+
+s( f ,u) Υ(f , u)Υ( f ,u)
+
+The hybrid descriptors, along with the index function Υ(f , u), are provided below [77-80].
+
+•
+M1(f , u) = f + u (First Zagreb)
+•
+M2(f , u) = f u (Second Zagreb)
+•
+HM(f , u) = (f + u)2 (Hyper Zagreb)
+•
+AZ(f , u) = (
+f u
+f +u−2)
+
+3 (Augmented Zagreb)
+•
+BM(f , u) = f + u + f u (Bi-Zagreb)
+•
+TM(f , u) = f 2 + u2 + f u (Tri-Zagreb)
+
+•
+GBM(f , u) =
+
+√
+
+f u
+f +u+f u (Geometric −Bi-Zagreb)
+
+•
+GTM(f , u) =
+
+√
+
+f u
+f 2+u2+f u (Geometric −Tri-Zagreb)
+
+•
+BMG(f , u) = (f +u+f u)
+√
+
+f u
+(Bi-Zagreb −Geometric)
+
+•
+TMG(f , u) = f 2+u2+f u
+√
+
+f u
+(Tri-Zagreb −Geometric)
+
+•
+TMA(f , u) = 2(f 2+u2+f u)
+
+f +u
+(Tri-Zagreb −Arithmetic)
+
+•
+BMA(f , u) = 2(f +u+f u)
+
+f +u
+(Bi-Zagreb −Arithmetic)
+
+As we see from the definitions of topological descriptors, the classification of edge classes does not
+consider the specific types of atoms at their terminal points. However, it is essential to distinguish between
+the three types of atoms that form the basis of ionic covalent organic frameworks. To enhance the partitions
+based on d( f ,u) and s( f ,u), we introduce weight functions that incorporate both atom and bond contributions.
+The function Φ represents atom weights, while Γ denotes bond weights. To be more specific, ΦB refers to the
+weight assigned to atom B, whereas ΓBC represents the weight function for the bond between atoms B and C.
+
+Shannon's entropy method is used to define a structural information function for the bonds in ICOF. A
+high entropy value signifies greater complexity or disorder, while a low entropy value indicates more order
+and regularity. The following form is used to define the entropy of the ICOF structure using Υ as the structural
+information function on E(ICOF) = {c1, c2, . . . , cm} as shown below.
+
+IΥ(ICOF) = −
+
+m
+∑
+k=1
+
+Υ(ck)
+∑m
+
+x=1 Υ(cx) log(
+Υ(ck)
+∑m
+
+x=1 Υ(cx))
+
+= log(
+
+m
+∑
+k=1
+
+Υ(ck)) −
+1
+∑m
+
+k=1 Υ(ck) log(
+
+m
+∏
+
+c=1
+
+Υ(ck)Υ(ck))
+
+The modified entropy approach, which replaces the multiplicative form with a scalar multiplicative
+form, is outlined below [57,81].
+
+IΥ(ICOF) = log(Υ(ICOF)) −
+1
+Υ(ICOF) log(Υp∗(ICOF))
+
+The adjacency matrix of an ICOF determines its spectrum through its eigenvalues, which are denoted
+as λ1, λ2, λ3, . . . , λn, arranged in descending order. Collectively, these eigenvalues form the eigen-spectrum
+
+642
+Comput Mater Contin. 2025;85(1)
+
+of the ICOF. As given below, the graph energy [82], represented as Eπ(ICOF) and expressed in β-units, is
+obtained by adding the non-negative values of the ICOF's eigenvalues.
+
+Eπ(ICOF) =
+
+n
+∑
+
+i=1
+
+∣λi∣
+
+3 Results and Discussion
+
+The structural configuration of ionic covalent organic frameworks, with an emphasis on comparing their
+topological features using entropy information is explored in this section. The COFs featuring spiroborate
+linkages are depicted in a parallelogram peripheral shape, achieved by arranging the ionic COF units in a
+
+p × r grid-like pattern, where p, r ≥1, as illustrated in Fig. 3. The ICOF is composed of 78pr −5p −5r vertices
+and 96pr −8p −8r edges, respectively.
+
+Figure 3: ICOF in parallelogram of dimensions (3, 5)
+
+The bond classes of ICOF are distributed over the set {B −O, O −C, C −C} with their corresponding
+bond degree classes being {(1, 4), (2, 2), (2, 3), (2, 4), (3, 3), (3, 4)} while degree-sum bond classes are
+{(4, 8), (5, 5), (5, 6), (5, 9), (6, 6), (6, 8), (6, 10), (8, 8), (8, 9), (9, 10)}. The bond classification of ICOFs is
+identified, and their numerical values are shown in Tables 1 and 2.
+
+Comput Mater Contin. 2025;85(1)
+643
+
+Table 1: ICOF(p, r) bonds are classified according to degree classes
+
+Bond
+(dICOF(A), dICOF(B))
+Frequency
+
+A−B
+Degrees
+ICOF(p, r)
+
+B−O
+(ΦB + ΦC, 4ΦO)
+2−4
+8pr −4p −4r
+O−C
+(2ΦC, ΦB + ΦC)
+2−2
+8pr −4p −4r
+C−C
+(ΦC, 4ΦC)
+1−4
+4p + 4r
+(2ΦC, 2ΦC)
+2−2
+12pr
+(2ΦC, 3ΦC)
+2−3
+40pr
+(2ΦC, 4ΦC)
+2−4
+8pr −4p −4r
+(3ΦC, 3ΦC)
+3−3
+12pr
+(3ΦC, 4ΦC)
+3−4
+8pr
+
+Table 2: ICOF(p, r) bonds are classified according to degree-sum classes
+
+Bond
+(sICOF(A), sICOF(B))
+Frequency
+
+A−B
+Degree-sums
+ICOF(p, r)
+
+B−O
+(4ΦB + 2ΦC, 8ΦO)
+6−8
+8pr −4p −4r
+O−C
+(4ΦC + 2ΦO, 4ΦB + 2ΦC)
+6−6
+8pr −4p −4r
+C−C
+(4ΦC, 8ΦC)
+4−8
+4p + 4r
+(5ΦC, 5ΦC)
+5−5
+12pr
+(5ΦC, 6ΦC)
+5−6
+16pr
+(5ΦC, 9ΦC)
+5−9
+8pr
+(6ΦC, 6ΦC)
+6−6
+8pr
+(6ΦC, 8ΦC)
+6−8
+8pr
+(6ΦC, 10ΦC)
+6−10
+8pr −4p −4r
+(8ΦC, 8ΦC)
+8−8
+4pr
+(8ΦC, 9ΦC)
+8−9
+8pr + 4p + 4r
+(9ΦC, 10ΦC)
+6−10
+8pr −4p −4r
+
+The degree and degree-sum-based descriptors for ICOF((p, r)) are calculated using the following
+equations with respect to Υ.
+
+Υd(ICOF(p, r)) = (8pr −4p −4r)ΓBOΥ(4ΦO, ΦB + ΦC) + (8pr −4p −4r)ΓOCΥ(2ΦC, ΦB + ΦC)
+
++ (4p + 4r)ΓCCΥ(ΦC, 4ΦC) + (12pr)ΓCCΥ(2ΦC, 2ΦC) + (40pr)ΓCCΥ(2ΦC, 3ΦC)
++ (8pr −4p −4r)ΓCCΥ(2ΦC, 4ΦC) + (12pr)ΓCCΥ(3ΦC, 3ΦC) + (8pr)ΓCCΥ(3ΦC, 4ΦC)
+Υs(ICOF(p, r)) = (8pr −4p −4r)ΓBOΥ(4ΦB + 2ΦC, 8ΦO) + (8pr −4p −4r)ΓOCΥ(4ΦC + 2ΦO, 4ΦB + 2ΦC)
+
++ (4p + 4r) ΓCCΥ(4ΦC, 8ΦC) + (12pr)ΓCCΥ(5ΦC, 5ΦC) + (16pr)ΓCCΥ(5ΦC, 6ΦC)
++ (8pr)ΓCCΥ(5ΦC, 9ΦC) + (8pr)ΓCCΥ(6ΦC, 6ΦC) + (8pr)ΓCCΥ(6ΦC, 8ΦC)
++ (8pr −4p −4r)ΓCCΥ(6ΦC, 10ΦC) + (4pr)ΓCCΥ(8ΦC, 8ΦC)
++ (8pr + 4p + 4r)ΓCCΥ(8ΦC, 9ΦC) + (8pr −4p −4r)ΓCCΥ(9ΦC, 10ΦC)
+
+644
+Comput Mater Contin. 2025;85(1)
+
+By setting the atom and bond weights to unity, the above two equations can be simplified in the following
+form.
+
+Υd(ICOF(p, r)) = (4p + 4r)Υ(1, 4) + (8pr −4p −4r)Υ(2, 2) + (12pr)Υ(2, 2) + (40pr)Υ(2, 3)
+
++ (16pr −8p −8r)Υ(2, 4) + (12pr)Υ(3, 3) + (8pr)Υ(3, 4)
+Υs(ICOF(p, r)) = (4p + 4r)Υ(4, 8) + (12pr)Υ(5, 5) + (16pr)Υ(5, 6) + (8pr)Υ(5, 9) + (16pr −4p −4r)Υ(6, 6)
+
++ (16pr −4p −4r)Υ(6, 8) + (8pr −4p −4r)Υ(6, 10) + (4pr)Υ(8, 8) + (8pr + 4p + 4r)Υ(8, 9)
++ (8pr −4p −4r)Υ(9, 10)
+
+We now illustrate the computation of the index M1(ICOF) of dimension (2, 2) as shown below.
+
+Md
+
+1 (ICOF(2, 2)) = 16 × (1 + 4) + 64 × (2 + 2) + 160 × (2 + 3) + 32 × (2 + 4) + 48 × (3 + 3) + 32 × (3 + 4)
+= 16 × (5) + 64 × (4) + 160 × (5) + 32 × (6) + 48 × (6) + 32 × (7)
+= 1840
+Ms
+
+1(ICOF(2, 2)) = 16 × (4 + 8) + 48 × (5 + 5) + 64 × (5 + 6) + 32 × (5 + 9) + 48 × (6 + 6) + 48 × (6 + 8)
++ 16 × (6 + 10) + 16 × (8 + 8) + 48 × (8 + 9) + 16 × (9 + 10)
+= 16 × (12) + 48 × (10) + 64 × (11) + 32 × (14) + 48 × (12) + 48 × (14) + 16 × (16) + 16 × (16)
+
++ 48 × (17) + 16 × (19)
+= 4704
+
+We now derive the numerical expressions for the topological descriptors of ICOF(p, r), with the
+resulting expressions presented in simplified form, Υ#(ICOF) = {Υd(ICOF), Υs(ICOF)}.
+
+Result 1. The topological descriptors for ICOF are algebraically expressed for p, r ≥2.
+
+1.
+M#
+
+1 (ICOF(p, r)) = {(504pr −44p −44r), (1304pr −128p −128r)}
+2.
+M#
+
+2(ICOF(p, r)) = {(652pr −64p −64r), (4516pr −520p −520r)}
+3.
+HM#(ICOF(p, r)) = {(2720pr −252p −252r), (18416pr −2096p −2096r)}
+4.
+AZ#(ICOF(p, r)) = {((1710559pr)/2000 −(2336p)/27 −(2336r)/27), ((31743354508473967412051
+pr)/5091288592416768000 −(293250748539392650537p)/377132488327168000 −
+(293250748539392650537r)/377132488327168000)}
+5.
+BM#(ICOF(p, r)) = {(1156pr −108p −108r), (5820pr −648p −648r)}
+6.
+TM#(ICOF(p, r)) = {(2068pr −188p −188r), (13900pr −1576p −1576r)}
+7.
+GBM#(ICOF(p, r)) = {(pr(150480
+
+√
+
+2 +
+√
+
+3(239400
+√
+
+2 + 55440) + 487179) −p(75240
+√
+
+2 +
+7315) −r(75240
+√
+
+2 + 7315)/65835), (pr(
+√
+
+5(2343382253520
+√
+
+2 +
+√
+
+3(4153311636320
+√
+
+2 +
+2240602330120) + 4329299417520) + 5739970014240
+√
+
+2 + 10986179167040
+√
+
+3 + 43787771251488) −
+p(
+
+√
+
+5(
+√
+
+21171691126760 + 1120301165060
+√
+
+3) −6740116304600
+√
+
+2 + 2746544791760
+√
+
+3 +
+5321430534035) −r(
+√
+
+5(1171691126760
+√
+
+2 + 1120301165060
+√
+
+3) −6740116304600
+√
+
+2 +
+2746544791760
+√
+
+3 + 5321430534035)/10642861068070)}
+8.
+GTM#(ICOF(p, r)) = {(2(pr(8436
+
+√
+
+2 +
+√
+
+3(15540
+√
+
+2 + 3192) + 34447) −p(4218
+√
+
+2 +
+2109) −r(4218
+√
+
+2 + 2109)/14763), (pr(
+√
+
+5(
+√
+
+3(473118780960
+√
+
+2 + 219662291160) +
+238305216240
+√
+
+2 + 427686845040) + 595213950240
+√
+
+2 + 1163616461280
+√
+
+3 + 4993045912673) −
+p(290904115320
+
+√
+
+3 −682015984650
+√
+
+2 +
+√
+
+5(119152608120
+√
+
+2 + 109831145580
+√
+
+3) +
+597969570380) −r(290904115320
+√
+
+3 −682015984650
+√
+
+2 +
+√
+
+5(119152608120
+√
+
+2 +
+109831145580
+√
+
+3) + 597969570380)/2690863066710)}
+
+Comput Mater Contin. 2025;85(1)
+645
+
+9.
+BMG#(ICOF(p, r)) = {(2(pr(84
+
+√
+
+2 +
+√
+
+3(110
+√
+
+2 + 38) + 210) −p(42
+√
+
+2 −3) −r(42
+√
+
+2 −
+3)/3), (pr(890
+√
+
+2 + 1240
+√
+
+3 +
+√
+
+5(436
+√
+
+2 +
+√
+
+3(328
+√
+
+2 + 304) + 472) + 3780) −p(310
+√
+
+3 −
+775
+√
+
+2 +
+√
+
+5(218
+√
+
+2 + 152
+√
+
+3) + 480) −r(310
+√
+
+3 −775
+√
+
+2 +
+√
+
+5(218
+√
+
+2 + 152
+√
+
+3) + 480)/15)}
+10.
+TMG#(ICOF(p, r)) = {(2(pr(168
+
+√
+
+2 +
+√
+
+3(190
+√
+
+2 + 74) + 342) −p(84
+√
+
+2 −27) −r(84
+√
+
+2 −
+27))/3), (pr(2170
+√
+
+2 + 2960
+√
+
+3 +
+√
+
+5(1084
+√
+
+2 +
+√
+
+3(728
+√
+
+2 + 784) + 1208) + 8460) −p(740
+√
+
+3 −
+1925
+√
+
+2 +
+√
+
+5(542
+√
+
+2 + 392
+√
+
+3) + 1080) −r(740
+√
+
+3 −1925
+√
+
+2 +
+√
+
+5(542
+√
+
+2 + 392
+√
+
+3) + 1080)/15)}
+11.
+TMA#(ICOF(p, r)) = {((6460pr)/3 −128p −128r), ((230462pr)/45 −(4163p)/9 −(4163r)/9)}
+12.
+BMA#(ICOF(p, r)) = {((4012pr)/3 −96p −96r), ((115934pr)/45 −(2123p)/9 −(2123r)/9)}
+
+The numerical values for the dimensions of ICOFs are computed using mathematical expressions
+derived from prior results, as presented in Table 3, and are further validated using the pseudocode algorithm
+for computing degree-based topological indices, as presented in Algorithm 1. These values are essential
+for determining the frameworks entropy levels such that the multiplicative self-powered descriptors are
+available. The algebraic expressions for these descriptors are given below.
+
+1.
+Υd p∗(ICOF(p, r)) = Υα(4915200p6r5 −3440640p6r4 + 491520p6r3 + 4915200p5r6 −6881280p5r5 +
+1474560p5r4 −3440640p4r6 + 1474560p4r5 + 491520p3r6)
+2.
+Υsp∗(ICOF(p, r)) = Υβ(3221225472p10r9 −3221225472p10r8 + 201326592p10r7 + 704643072p10r6 −
+251658240p10r5 + 25165824p10r4 + 3221225472p9r10 −6442450944p9r9 + 603979776p9r8 +
+2818572288p9r7 −1258291200p9r6 + 150994944p9r5 −3221225472p8r10 + 603979776p8r9 +
+4227858432p8r8 −2516582400p8r7 + 377487360p8r6 + 201326592p7r10 + 2818572288p7r9 −
+2516582400p7r8 + 503316480p7r7 + 704643072p6r10 −1258291200p6r9 + 377487360p6r8 −
+251658240p5r10 + 150994944p5r9 + 25165824p4r10)
+
+where we used D = {(1, 4), (2, 2), (2, 3), (2, 4), (3, 3), (3, 4)}, S = {(4, 8), (5, 5), (5, 6), (5, 9), (6, 6), (6, 8),
+(6, 10), (8, 8), (8, 9), (9, 10)} such that Υα = ∏(f ,u)∈D Υ(f , u)Υ( f ,u), Υβ = ∏(f ,u)∈S1 Υ(f , u)Υ( f ,u).
+
+The formulas based on topological and self-powered descriptors are used to derive entropy expressions,
+resulting in more complex formulations. An illustrative computation of the modified Shannon entropy for
+ICOF(3,3), using the Md
+
+1 index, is presented below.
+
+IMd
+
+1 (ICOF(3,3)) = log(4272) −(
+1
+4272) × log(1006157168640 × (4)4 × 2(5)5 × 2(6)6 × (7)7) = 8.3401
+
+We have now correlated the topological index and entropy values for the case where the dimensions
+p = r. Among the degree-based indices, the bi-Zagreb-geometric index is the most effective for modeling
+the logarithmic regression model of ICOF, as shown below with the correlation (r), F-value (F) and standard
+error (Se),
+
+IBMGd(ICOF(p, r)) = 1.0072 log(BMGd) −0.0757, r = 1, F = 50.08743672, Se = 3773.59342.
+
+Extending this approach, QSPR models could be formulated when experimental physicochemical data
+for ICOF become available.
+
+646
+Comput Mater Contin. 2025;85(1)
+
+Table 3: Topological descriptor values for ICOF(p, r) based on degree and degree-sum
+
+ICOF
+
+Υ
+d
+p = 1
+p = 2
+p = 3
+p = 4
+p = 5
+
+s
+r = 1
+r = 2
+r = 3
+r = 4
+r = 5
+r = 2
+r = 3
+r = 4
+r = 5
+r = 3
+r = 4
+r = 5
+r = 4
+r = 5
+r = 5
+
+M1
+416
+876
+1336
+1796
+2256
+1840
+2804
+3768
+4732
+4272
+5740
+7208
+7712
+9684
+12,160
+1048
+2224
+3400
+4576
+5752
+4704
+7184
+9664
+12,144
+10,968
+14,752
+18,536
+19,840
+24,928
+31,320
+M2
+524
+1112
+1700
+2288
+2876
+2352
+3592
+4832
+6072
+5484
+7376
+9268
+9920
+12,464
+15,660
+3476
+7472
+11,468
+15,464
+19,460
+15,984
+24,496
+33,008
+41,520
+37,524
+50,552
+63,580
+68,096
+85,640
+107,700
+HM
+2216
+4684
+7152
+9620
+12,088
+9872
+15,060
+20,248
+25,436
+22,968
+30,876
+38,784
+41,504
+52,132
+65,480
+14,224
+30,544
+46,864
+63,184
+79,504
+65,280
+100,016
+134,752
+169,488
+153,168
+206,320
+259,472
+277,888
+349,456
+439,440
+AZ
+682.2425
+1451
+2219.8
+2988.5
+3757.3
+3075
+4699.1
+6323.1
+7947.2
+7178.4
+9657.7
+12,137
+12,992
+16,327
+20,517
+4679.7
+10,137
+15,594
+21,051
+26,509
+21,829
+33,521
+45,213
+56,905
+51,448
+69,375
+87,302
+93,537
+117,700
+148,100
+BM
+940
+1988
+3036
+4084
+5132
+4192
+6396
+8600
+10,804
+9756
+13,116
+16,476
+17,632
+22,148
+27,820
+4524
+9696
+14,868
+20,040
+25,212
+20,688
+31,680
+42,672
+53,664
+48,492
+65,304
+82,116
+87,936
+110,568
+139,020
+TM
+1692
+3572
+5452
+7332
+9212
+7520
+11,468
+15,416
+19,364
+17,484
+23,500
+29,516
+31,584
+39,668
+49,820
+10,748
+23,072
+35,396
+47,720
+60,044
+49,296
+75,520
+101,744
+127,968
+115,644
+155,768
+195,892
+209,792
+263,816
+331,740
+GBM
+17.5436
+36.8145
+56.0855
+75.3564
+94.6273
+77.0837
+117.353
+157.6222
+197.8914
+178.6205
+239.888
+301.1555
+322.1538
+404.4197
+507.6838
+9.6093
+20.0257
+30.4421
+40.8586
+51.275
+41.6657
+63.3058
+84.9458
+106.5859
+96.1695
+129.0331
+161.8968
+173.1204
+217.2077
+272.5186
+GTM
+10.0011
+21.0959
+32.1908
+43.2857
+54.3806
+44.3796
+67.6632
+90.9468
+114.2304
+103.1355
+138.6079
+174.0802
+186.2689
+233.93
+293.7798
+4.1337
+8.6166
+13.0995
+17.5824
+22.0653
+17.9315
+27.2464
+36.5613
+45.8762
+41.3933
+55.5403
+69.6872
+74.5192
+93.4981
+117.3091
+BMG
+367.5079
+772.6137
+1177.7
+1582.8
+1987.9
+1620.4
+2468.2
+3316
+4163.9
+3758.7
+5049.3
+6339.8
+6782.5
+8515.7
+10,692
+679.7671
+1439.5
+2199.2
+2958.9
+3718.6
+3038.8
+4638.1
+6237.5
+7836.8
+7077.1
+9516.1
+11,955
+12,795
+16,073
+20,191
+TMG
+659.7165
+1380.6
+2101.5
+2822.5
+3543.4
+2883.7
+4386.7
+5889.7
+7392.7
+6671.8
+8956.9
+11,242
+12024
+15,091
+18,941
+1604.4
+3400.2
+5196
+6991.8
+8787.6
+7183.2
+10,966
+14,749
+18,532
+16,737
+22,507
+28,277
+30,264
+38,022
+47,767
+TMA
+1897.3
+3922.7
+5948
+7973.3
+9998.7
+8101.3
+12,280
+16,459
+20637
+18,612
+24,944
+31,276
+33,429
+41,915
+52,553
+4196.3
+8855.1
+13,514
+18,173
+22,832
+18,635
+28,415
+38,196
+47,976
+43,317
+58,219
+73,120
+78,242
+98,265
+123,410
+BMA
+1145.3
+2386.7
+3628
+4869.3
+6110.7
+4965.3
+7544
+10,123
+12,701
+11,460
+15,376
+19,292
+20,629
+25,883
+32,473
+2104.5
+4445
+6785.4
+9125.8
+11,466
+9361.7
+14,278
+19,195
+24,112
+21,771
+29,265
+36,758
+39,334
+49,403
+62,049
+
+Comput Mater Contin. 2025;85(1)
+647
+
+As a result, entropy values of topological descriptors based on degree and degree-sum are calculated by
+equating their dimensions, setting p = r in their configurations to ensure that entropy values are measured
+on a consistent scale. Among these, the geometric-tri-Zagreb index exhibits the highest entropy, whereas
+the hyper-Zagreb index displays the lowest entropy. To ensure consistency in comparing entropies across
+ICOF configurations, the values are scaled relative to the total number of bonds in each structure, accounting
+for variations caused by their fixed dimensions. This scaling facilitates a direct comparison of degree and
+degree-sum entropies across different ICOF configurations. For ICOF(3,3), the scaled entropy based on M1
+is calculated as 8.3401/816 = 0.0102. Table 4 shows that ICOFs consistently exhibits higher entropy values
+than ICOFd, as illustrated in Fig. 4. These results reveal that scaled entropies decrease asymptotically as the
+dimensions of p and r increase.
+
+Table 4: Scaled entropy values for ICOF(p, r) based on degree and degree-sum
+
+p = r = 3
+p = r = 4
+p = r = 5
+p = r = 6
+
+Υ
+ICOFd
+ICOFs
+ICOFd
+ICOFs
+ICOFd
+ICOFs
+ICOFd
+ICOFs
+
+M1
+0.010221
+0.011354
+0.006073
+0.006708
+0.004051
+0.004456
+0.002908
+0.003189
+M2
+0.010525
+0.012841
+0.006243
+0.007539
+0.00416
+0.004986
+0.002984
+0.003555
+HM
+0.01227
+0.014542
+0.007213
+0.008488
+0.004775
+0.005589
+0.003409
+0.003973
+AZ
+0.010856
+0.013221
+0.006427
+0.007776
+0.004277
+0.005122
+0.003064
+0.00365
+BM
+0.011229
+0.013152
+0.006634
+0.007712
+0.004407
+0.005096
+0.003154
+0.003631
+TM
+0.011937
+0.014201
+0.007028
+0.008298
+0.004658
+0.005469
+0.003327
+0.003889
+GBM
+0.006178
+0.005085
+0.003862
+0.003321
+0.002659
+0.002338
+0.001951
+0.001738
+GTM
+0.005371
+0.003345
+0.003444
+0.002501
+0.002403
+0.001866
+0.001778
+0.001432
+BMG
+0.010065
+0.010822
+0.005986
+0.006411
+0.003996
+0.004268
+0.00287
+0.003058
+TMG
+0.010764
+0.011865
+0.006374
+0.006993
+0.004242
+0.004637
+0.00304
+0.003314
+TMA
+0.01201
+0.013016
+0.007065
+0.007633
+0.00468
+0.005044
+0.003342
+0.003595
+BMA
+0.011423
+0.012184
+0.006739
+0.00717
+0.004474
+0.00475
+0.0032
+0.003391
+
+Figure 4: Bar diagram of scaled entropy for ICOF(3,3) based on various descriptors
+
+648
+Comput Mater Contin. 2025;85(1)
+
+Algorithm 1: Computation of topological indices from an adjacency matrix
+1: Input: Adjacency matrix A of a simple undirected graph (from newGRAPH software).
+2: Output: Dictionary indices of computed topological indices.
+Vertex Degree Calculation
+3: n ←number of vertices in A
+4: deg ←[0, . . . , 0]
+⊳Array of size n
+5: for i ←0 to n −1 do
+6:
+deg[i] ←∑n−1
+
+j=0 A[i][j]
+⊳Sum row i to count degree of vertex i
+7: end for
+Initialize Topological Indices
+8: M1, M2, HM, AZ, BM, TM, GBM, GTM, BMG, TMG, BMA, TMA ←0
+Edge Processing and Index Updates
+9: for u ←0 to n −2 do
+10:
+for v ←u + 1 to n −1 do
+⊳Avoid double-counting of edges
+11:
+if A[u][v] = 1 then
+⊳Edge exists between u and v
+12:
+f ←deg[u], g ←deg[v]
+⊳Degrees of endpoints
+13:
+First Zagreb Index: M1 ←M1 + (f + g)
+14:
+Second Zagreb Index: M2 ←M2 + (f ⋅g)
+15:
+Hyper Zagreb Index: HM ←HM + (f + g)2
+
+16:
+if f + g ≠2 then
+⊳Avoid division by zero
+
+17:
+Augmented Zagreb Index: AZ ←AZ + (
+f ⋅g
+f +g−2)
+
+3
+
+18:
+end if
+19:
+Bi-Zagreb Index: BM ←BM + (f + g + f ⋅g)
+20:
+Tri-Zagreb Index: TM ←TM + (f 2 + g2 + f ⋅g)
+
+21:
+Geometric Bi-Zagreb: GBM ←GBM +
+
+√
+
+f ⋅g
+f +g+ f ⋅g
+
+22:
+Geometric Tri-Zagreb: GTM ←GTM +
+
+√
+
+f ⋅g
+f 2+g2+f ⋅g
+23:
+Bi-Zagreb Geometric: BMG ←BMG + f +g+ f ⋅g
+√
+
+f ⋅g
+24:
+Tri-Zagreb Geometric: TMG ←TMG + f 2+g2+f ⋅g
+√
+
+f ⋅g
+25:
+Bi-Zagreb Arithmetic: BMA ←BMA + 2⋅(f +g+ f ⋅g)
+
+f +g
+26:
+Tri-Zagreb Arithmetic: TMA ←TMA + 2⋅(f 2+g2+f ⋅g)
+
+f +g
+27:
+end if
+28:
+end for
+29: end for
+30: return indices
+
+4 Modeling of Graph Energy
+
+In this section, we develop linear regression models for producing the graph energies of ICOFs using
+the topological indices that were determined in the preceding section. The relationship between a graph's
+structural characteristics and the overall π-electron energy in molecules is examined through graph energy.
+McClelland's theory for calculating Eπ is a groundbreaking contribution to the field of total π-electron energy.
+As an effective computational substitute for complex quantum chemistry methods, McClelland introduced
+the formula Eπ(G) ≈0.91 ×
+
+√
+
+2∣V(G)∣∣E(G)∣, which provides a straightforward method for estimating
+
+Comput Mater Contin. 2025;85(1)
+649
+
+the total π-electron energy [83,84]. While McClelland's formula offers a fast and simple approximation
+of π-electron energy based solely on the number of vertices and edges in a molecular graph, it does not
+capture the full complexity of electronic interactions in large or highly conjugated systems. As the size and
+structural intricacy of ICOFs increase, the limitations of this approach become more evident. For example,
+as shown in Table 5, for ICOF(5,5), the actual graph energy is 2653.47942, whereas McClelland's estimate
+is 2701.9, resulting in a discrepancy of approximately 48.4 units. To address this, our work incorporates
+regression models based on topological descriptors, which better reflect structural nuances and provide
+energy estimates that more closely align with spectral values [85-88]. In this paper, we compute graph
+energies using the well-known platform newGRAPH, a comprehensive tool designed to facilitate and
+advance research in graph theory.
+
+Table 5: ICOF Graph energy and McClelland's energy
+
+ICOF(p, r)
+Eπ
+McClelland's Eπ
+ICOF(1,1)
+91.27135
+94.9196
+ICOF(1,2)
+191.83738
+198.0709
+ICOF(1,3)
+292.40342
+301.2196
+ICOF(1,4)
+392.96945
+404.3678
+ICOF(1,5)
+493.53548
+507.5157
+ICOF(2,2)
+402.25846
+412.5904
+ICOF(2,3)
+612.67951
+627.1056
+ICOF(2,4)
+823.10056
+841.6196
+ICOF(2,5)
+1033.52161
+1056.1
+ICOF(3,3)
+932.95552
+952.9851
+ICOF(3,4)
+1253.23153
+1278.9
+ICOF(3,5)
+1573.50754
+1604.7
+ICOF(4,4)
+1683.36251
+1716.1
+ICOF(4,5)
+2113.49348
+2153.3
+ICOF(5,5)
+2653.47942
+2701.9
+
+The eigen-spectrum and graph energy for specific dimensions of ICOFs were calculated using the
+machine-generated package [89] in conjunction with McClelland's graph energy as shown in Table 5. A
+linear regression model, Eπ(ICOF) = a(Υ(ICOF)) + b, was developed to predict graph energy based on
+topological descriptor values. In this equation, a and b are constants and parameters related to statistics, such
+as correlation (r), standard error (Se), and F-value, are incorporated.
+
+The bi-Zagreb-geometric index is the most effective for modeling linear regression models of ICOFs
+using degree descriptors, whereas the tri-Zagreb-arithmetic index yields the highest accuracy for degree-sum
+descriptors, as shown below.
+
+Eπ(ICOF(p, r) = 0.24816806778517(BMGd) + 0.146261847,
+
+r = 0.999999999, F = 4611352006, Se = 0.041570275
+
+Eπ(ICOF(p, r)) = 0.0214883975178587(TMAs) + 2.072468999,
+
+r = 0.999999825, F = 37225220.86, Se = 0.462677438
+
+650
+Comput Mater Contin. 2025;85(1)
+
+The geometric-tri-Zagreb and bi-Zagreb-geometric indices exhibit higher entropy values due to their
+strong topological structural relevance, allowing them to effectively capture the intricate connectivity and
+branching patterns of ICOF frameworks. This enhances their capacity to reflect the spectral and energetic
+characteristics of these materials.
+
+Given that the computation of graph energy through spectral methods involves eigenvalue analysis,
+which becomes increasingly complex and resource-intensive for large molecular structures, we developed
+linear regression models based on topological descriptors as a practical alternative. These models enable
+efficient estimation of graph energies without the need for full spectral decomposition. As shown in Table 6,
+the predicted values closely approximate the actual spectral energies, with minimal error (e.g., an error
+of only 0.089 units for ICOF-P(6,1)). Although minor discrepancies are observed, the models offer a
+computationally efficient and scalable approach for estimating graph energies in complex systems. This
+predictive framework serves as a useful tool for large-scale applications, where exact spectral calculations
+may be impractical.
+
+Table 6: Comparison of original and predicted ICOF energies based on degree and degree-sum descriptors
+
+ICOF-P(p,r)
+Eπ
+Predicted Eπ by BMGd
+Predicted by TMAs
+
+ICOF-P(6,1)
+594.10152
+594.0124481
+592.7885168
+ICOF-P(6,2)
+1243.94266
+1243.890167
+1243.156356
+ICOF-P(6,3)
+1893.78356
+1893.743069
+1893.524195
+ICOF-P(6,4)
+2543.62445
+2543.620789
+2543.935011
+ICOF-P(6,5)
+3193.46535
+3193.572958
+3194.17392
+
+The graph energy of ICOFs is predicted using degree and degree-sum descriptors, based on the
+regression equations outlined earlier. As shown in Table 6, these predicted values are compared with the
+original Eπ values and depicted in Fig. 5.
+
+Figure 5: Graph energy prediction using (a) degree and (b) degree-sum
+
+5 Conclusion
+
+We have discussed the topological descriptors and entropies of ICOFs with parallelogram configurations. Our analysis, using scaled entropy measures, demonstrated that degree-based entropy reveals a
+
+Comput Mater Contin. 2025;85(1)
+651
+
+higher level of informational disorder than degree-sum entropy, offering a more comprehensive understanding of the structural arrangement. To further enhance computational efficiency, we developed a set of
+optimized linear regression models specifically designed to predict graph energy across ICOF frameworks
+of varying dimensions. By refining these models, we were able to significantly reduce the computational
+complexity while maintaining high predictive accuracy. The results not only expand our understanding of
+the structural diversity within ICOF frameworks but also provide valuable insights into the relationship
+between framework dimensions and graph energy. These findings open new avenues for future research by
+providing a robust framework for exploring ICOF properties and guiding the design of advanced materials
+in this domain.
+
+Acknowledgement: Not applicable.
+
+Funding Statement: The authors received no specific funding for this study.
+
+Author Contributions: The authors confirm their contributions to the study as follows: Conceptualization, Micheal
+Arockiaraj and Aravindan Maaran; methodology, Aravindan Maaran and C. I. Arokiya Doss; validation, Aravindan
+Maaran and C. I. Arokiya Doss; investigation, Micheal Arockiaraj and Aravindan Maaran; writing--original draft
+preparation, Aravindan Maaran; writing--review and editing, Micheal Arockiaraj and C. I. Arokiya Doss. All authors
+reviewed the results and approved the final version of the manuscript.
+
+Availability of Data and Materials: All data generated during this work are included in this paper.
+
+Ethics Approval: Not applicable.
+
+Conflicts of Interest: The authors declare no conflicts of interest to report regarding the present study.
+
+References
+
+1.
+Waller PJ, Gándara F, Yaghi OM. Chemistry of covalent organic frameworks. Acc Chem Res. 2015;48(12):3053-63.
+doi:10.1021/acs.accounts.5b00369.
+2.
+Geng K, He T, Liu R, Dalapati S, Tan KT, Li Z, et al. Covalent organic frameworks: design, synthesis, and functions.
+Chem Rev. 2020;120(16):8814-933. doi:10.1021/acs.chemrev.9b00550.
+3.
+Lyle SJ, Waller PJ, Yaghi OM. Covalent organic frameworks: organic chemistry extended into two and three
+dimensions. Trends Chem. 2019;1(2):172-84. doi:10.1016/j.trechm.2019.03.001.
+4.
+Wu MX, Yang Y-W. Applications of covalent organic frameworks (COFs): from gas storage and separation to drug
+delivery. Chin Chem Lett. 2017;28(6):1135-43. doi:10.1016/j.cclet.2017.03.026.
+5.
+Wang D-G, Qiu T, Guo W, Liang Z, Tabassum H, Xia D, et al. Covalent organic framework-based materials for
+energy applications. Energy Environ Sci. 2021;14(2):688-728. doi:10.1039/d0ee02309d.
+6.
+Tran QN, Lee HJ, Tran N. Covalent organic frameworks: from structures to applications. Polymers. 2023;15(5):1279.
+7.
+Abuzeid HR, Mahdy AFME, Kuo S-W. Covalent organic frameworks: design principles, synthetic strategies, and
+diverse applications. Giant. 2021;6(2):100054. doi:10.1016/j.giant.2021.100054.
+8.
+Côté AP, El-Kaderi HM, Furukawa H, Hunt JR, Yaghi OM. Reticular synthesis of microporous and mesoporous
+2D covalent organic frameworks. J Am Chem Soc. 2007;129(43):12914-5. doi:10.1021/ja0751781.
+9.
+Hu Y, Dunlap N, Wan S, Lu S, Huang S, Sellinger I, et al. Crystalline lithium imidazolate covalent organic
+frameworks with high Li-ion conductivity. J Am Chem Soc. 2019;141(18):7518-25. doi:10.1021/jacs.9b02448.
+10.
+Wang Y, Qi Y, Bi G, Yin W, Zhang W. Temperature-adaptive aqueous zinc-iodine batteries enabled by ionic covalent
+organic framework modified separator. J Phys Chem Lett. 2025;16(22):5515-22. doi:10.1021/acs.jpclett.5c01097.
+11.
+Kim Y, Li C, Huang J, Yuan Y, Tian Y, Zhang W. Ionic covalent organic framework solid-state electrolytes. Adv
+Mater. 2024;36(40):2407761. doi:10.1002/adma.202407761.
+
+652
+Comput Mater Contin. 2025;85(1)
+
+12.
+Meng QW, Li J, Xing Z, Xian W, Lai Z, Dai Z, et al. Regulation of ion binding sites in covalent organic framework
+membranes for enhanced selectivity under high ionic competition. ACS Nano. 2025;19(12):12080-9. doi:10.1021/
+acsnano.4c18135.
+13.
+Zhao X, Chen Y, Wang Z, Zhang Z. Design and application of covalent organic frameworks for ionic conduction.
+Polym Chem. 2021;12(34):4874-94. doi:10.1039/d1py00776a.
+14.
+Wang W, Zhang Y, Jiang H, Zhang R, Wang N, Dou Y, et al. Achieving multi-dimensional Li+ transport
+nanochannels via spatial-partitioning in crystalline ionic covalent organic frameworks for highly stable lithium
+metal anode. Chem Eng J. 2023;472(18):144888. doi:10.1016/j.cej.2023.144888.
+15.
+Liang X, Tian Y, Yuan Y, Kim Y. Ionic covalent organic frameworks for energy devices. Adv Mater.
+2021;33(52):2105647. doi:10.1002/adma.202105647.
+16.
+Brown HC, Rangaishenvi MV. Organoboranes: LI. Convenient procedures for the recovery of pinanediol in
+asymmetric synthesis via one-carbon homologation of boronic esters. J Organomet Chem. 1988;358(1-3):15-30.
+17.
+Danjo H, Hirata K, Yoshigai S, Azumaya I, Yamaguchi K. Back to back twin bowls of D3-symmetric
+tris(spiroborate)s for supramolecular chain structures. J Am Chem Soc. 2009;131(5):1638-39. doi:10.1021/ja8071435.
+18.
+Loewer Y, Weiss C, Biju AT, Fröhlich R, Glorius F. Synthesis and application of a chiral diborate. J Org Chem.
+2011;76(7):2324-27. doi:10.1021/jo102559s.
+19.
+Moriya M, Kato D, Sakamoto W, Yogo T. Plastic crystalline lithium salt with solid-state ionic conductivity and
+high lithium transport number. Chem Commun. 2011;47(22):6311-3. doi:10.1039/c1cc00070e.
+20. Ben H, Du W, Zhao J, Wang Y, Wu Y, Lin F, et al. Ionic covalent organic frameworks: from synthetic strategies to
+advanced electro-, photo-, and thermo- energy functionalities. Coord Chem Rev. 2024;517:216003. doi:10.1016/j.
+ccr.2024.216003.
+21.
+Zhang X, Li W, Guan Y, Zhou B, Zhang J. Theoretical investigation of the topology of spiroborate-linked ionic
+covalent organic frameworks (ICOFs). Chem Eur J. 2019;25(26):6569-74. doi:10.1002/chem.201806400.
+22. Jin Y, Yu C, Denman RY, Zhang W. Recent advances in dynamic covalent chemistry. Chem Soc Rev.
+2013;42(13):6634-54. doi:10.1039/c3cs60044k.
+23. Lei Z, Chen H, Huang S, Wayment LJ, Xu Q, Zhang W. New advances in covalent network polymers via dynamic
+covalent chemistry. Chem Rev. 2024;124(12):7829-906. doi:10.1021/acs.chemrev.3c00926.
+24. Du Y, Yang H, Whiteley JM, Wan S, Jin Y, Lee S-H, et al. Ionic covalent organic frameworks with spiroborate
+linkage. Angew Chem Int Edit. 2016;55(5):1737-41. doi:10.1002/anie.201509014.
+25. Li J, Zhang F-Q, Li F, Wu Z, Ma C, Xu Q, et al. A pre-synthetic strategy to construct single ion conductive covalent
+organic frameworks. Chem Commun. 2020;56(18):2747-50. doi:10.1039/d0cc00454e.
+26. Jeong K, Park S, Jung GY, Kim SH, Lee Y-H, Kwak SK, et al. Solvent-free, single lithium-ion conducting covalent
+organic frameworks. J Am Chem Soc. 2019;141(14):5880-5. doi:10.1021/jacs.9b00543.
+27.
+Yu F, Ciou J-H, Chen S, Poh WC, Chen J, Chen J, et al. Ionic covalent organic framework based electrolyte for
+fast-response ultra-low voltage electrochemical actuators. Nat Commun. 2022;13(1):390. doi:10.1038/s41467-022-
+28023-2.
+28. Li Z, Li H, Guan X, Tang J, Yusran Y, Li Z, et al. Three-dimensional ionic covalent organic frameworks for rapid,
+reversible and selective ion exchange. J Am Chem Soc. 2017;139(49):17771-4. doi:10.1021/jacs.7b11283.
+29.
+Liu M, Xu Q, Zeng G. Ionic covalent organic frameworks in adsorption and catalysis. Angew Chem.
+2024;136(22):e202404886.
+30. Xu Q, Tao S, Jiang Q, Jiang D. Designing covalent organic frameworks with a tailored ionic interface for ion
+transport across one-dimensional channels. Angew Chem. 2020;132(11):4587-93. doi:10.1002/ange.201915234.
+31.
+Chen H, Tu H, Hu C, Liu Y, Dong D, Sun Y, et al. Cationic covalent organic framework nanosheets for fast Li-ion
+conduction. J Am Chem Soc. 2018;140(3):896-9. doi:10.1021/jacs.7b12292.
+32.
+Yu J, Luo L, Shang H, Sun B. Rational fabrication of ionic covalent organic frameworks for chemical analysis
+applications. Biosensors. 2023;13(6):636. doi:10.3390/bios13060636.
+33.
+Tan X, Gou Q, Yu Z, Pu Y, Huang J, Huang H, et al. Nanocomposite based on organic framework-loading
+transition-metal Co ion and cationic pillar[6]arene and its application for electrochemical sensing of L-ascorbic
+acid. Langmuir. 2020;36(48):14676-85. doi:10.1021/acs.langmuir.0c02398.
+
+Comput Mater Contin. 2025;85(1)
+653
+
+34. Ravi V, Desikan K. Curvilinear regression analysis of benzenoid hydrocarbons and computation of some reduced
+reverse degree based topological indices for hyaluronic acid-paclitaxel conjugates. Sci Rep. 2023;13(1):3239. doi:10.
+1038/s41598-023-28416-3.
+35.
+Hasani M, Ghods M. Topological indices and QSPR analysis of some chemical structures applied for the treatment
+of heart patients. Int J Quantum Chem. 2024;124(1):e27234. doi:10.1002/qua.27234.
+36. Kiranaa B, Shanmukha MC, Usha A. A QSPR analysis and curvilinear regression models for various degree-based
+topological indices: quinolone antibiotics. Heliyon. 2024;10(12):e32397. doi:10.1016/j.heliyon.2024.e32397.
+37.
+Zaman S, Yaqoob HSA, Ullah A, Sheikh M. QSPR analysis of some novel drugs used in blood cancer treatment
+via degree based topological indices and regression models. Polycycl Aromat Comp. 2024;44(4):2458-74. doi:10.
+1080/10406638.2023.2217990.
+38. Abubakar MS, Aremu KO, Aphanea M, Amusa LB. A QSPR analysis of physical properties of antituberculosis drugs
+using neighbourhood degree-based topological indices and support vector regression. Heliyon. 2024;10(7):e28260.
+doi:10.1016/j.heliyon.2024.e28260.
+39.
+Pattabiraman K. Empowerments of blood cancer therapeutics via molecular descriptors. Chemom Intell Lab Syst.
+2024;252(7):105180. doi:10.1016/j.chemolab.2024.105180.
+40. Hayat S, Mahadi H, Alanazi SJF, Wang S. Predictive potential of eigenvalues-based graphical indices for determining thermodynamic properties of polycyclic aromatic hydrocarbons with applications to polyacenes. Comput
+Mater Sci. 2024;238(34):112944. doi:10.1016/j.commatsci.2024.112944.
+41.
+Mondal S, Das KC. Degree-based graph entropy in structure-property modeling. Entropy. 2023;25(7):1092.
+42. Yang J, Konsalraj J, Raja AAS. Neighbourhood sum degree-based indices and entropy measures for certain family
+of graphene molecules. Molecules. 2023;28(1):168. doi:10.3390/molecules28010168.
+43. Gutman I. Degree-based topological indices. Croat Chem Acta. 2013;86(4):351-61. doi:10.5562/cca2294.
+44. Kumar V, Das S. On structure sensitivity and chemical applicability of some novel degree-based topological indices,
+MATCH Commun. Math Comput Chem. 2024;92:165-203.
+45. Balasubramanian K. Relativistic quantum chemical and molecular dynamics techniques for medicinal chemistry
+of bioinorganic compounds. In: Saxena AK, editor. Biophysical and computational tools in drug discovery, topics
+in medicinal chemistry. Vol. 37. Cham: Springer; 2021. p. 133-93. doi:10.1007/7355_2020_109.
+46. Balasubramanian K. Computational and artificial intelligence techniques for drug discovery and administration.
+Compr Adv Pharmacol. 2022;2(1):553-616. doi:10.1016/b978-0-12-820472-6.00015-3.
+47.
+Meharban S, Ullah A, Zaman S, Hamraz A, Razaq A. Molecular structural modeling and physical characteristics
+of anti-breast cancer drugs via some novel topological descriptors and regression models. Curr Res Struct Biol.
+2024;7(9):100134. doi:10.1016/j.crstbi.2024.100134.
+48. Zhang X, Siddiqui MK, Javed S, Sherin L, Kausar F, Muhammad MH. Physical analysis of heat for formation and
+entropy of ceria oxide using topological indices. Comb Chem High Throughput Screen. 2022;25(3):441-50. doi:10.
+2174/1386207323999201001210832.
+49. Zhang X, Saif MJ, Idrees N, Kanwal S, Parveen S, Saeed F. QSPR analysis of drugs for treatment of schizophrenia
+using topological indices. ACS Omega. 2023;8(44):41417-26. doi:10.1021/acsomega.3c05000.
+50. Arockiaraj M, Greeni AB, Kalaam ARA. Linear versus cubic regression models for analyzing generalized reverse
+degree based topological indices of certain latest corona treatment drug molecules. Int J Quantum Chem.
+2023;123(16):e27136. doi:10.1002/qua.27136.
+51.
+Liu JB, Wang C, Wang S, Wei B. Zagreb indices and multiplicative Zagreb indices of Eulerian graphs. Bull Malays
+Math Sci Soc. 2019;429(1):67-78. doi:10.1007/s40840-017-0463-2.
+52.
+Hayat S, Khan A, Ali K, Liu J-B. Structure-property modeling for thermodynamic properties of benzenoid
+hydrocarbons by temperature-based topological indices. Ain Shams Eng J. 2024;15(3):102586. doi:10.1016/j.asej.
+2023.102586.
+53.
+Liu JB, Bao Y, Zheng WT, Hayat S. Network coherence analysis on a family of nested weighted n-polygon networks.
+Fractals. 2021;29(8):2150260. doi:10.1142/s0218348x21502601.
+54. Zhang X, Arockiaraj M, Maaran A, Doss CIA. Topological information entropy and spectral energy analysis in
+aminal-linked covalent organic frameworks. Sci Rep. 2025;15(1):19861. doi:10.1038/s41598-025-01210-z.
+
+654
+Comput Mater Contin. 2025;85(1)
+
+55.
+Sabirov DS, Shepelevich IS. Information entropy in chemistry: an overview. Entropy. 2021;23(10):1240.
+56. Lal S, Bhat VK, Sharma S. Topological indices and graph entropies for carbon nanotube Y-junctions. J Math Chem.
+2024;62(1):73-108. doi:10.1007/s10910-023-01520-5.
+57.
+Arockiaraj M, Jency J, Mushtaq S, Shalini AJ, Balasubramanian K. Covalent organic frameworks: topological
+characterizations, spectral patterns and graph entropies. J Math Chem. 2023;61(8):1633-64. doi:10.1007/s10910-
+023-01477-5.
+58. Afzal F, Razaq MA, Afzal D, Hameed S. Weighted entropy of penta chains graph. Eurasian Chem Commun.
+2020;2(6):652-62. doi:10.33945/sami/ecc.2020.6.2.
+59.
+Kazemi R. Entropy of wieghted graphs with the degree-based topological indices as weights. MATCH Commun
+Math Comput Chem. 2016;76:69-80.
+60. Rashevsky N. Life information theory, and topology. Bull Math Biophys. 1955;17:229-35.
+61.
+Peter P, Clement J, Arockiaraj M, Jacob K. Predictive modeling of molecular interaction energies using topological
+and spectral entropies of zeolite AWW. Front Chem. 2025;13:1543588. doi:10.3389/fchem.2025.1543588.
+62. Kalaam ARA, Greeni AB, Arockiaraj M. Modified reverse degree descriptors for combined topological and
+entropy characterizations of 2D metal organic frameworks: applications in graph energy prediction. Front Chem.
+2024;12:1470231. doi:10.3389/fchem.2024.1470231.
+63. Jacob K, Clement J, Arockiaraj M, Peter P, Balasubramanian K. Network topology and entropy analysis of tetragonal
+farneseite zeolites. Sci Rep. 2025;15(1):14896. doi:10.1038/s41598-025-90177-y.
+64. Krishnapriya AS, Haranczyk M, Morozov D. Topological descriptors help predict guest adsorption in nanoporous
+materials. J Phys Chem C. 2020;124(17):9360-8. doi:10.1021/acs.jpcc.0c01167.
+65. Raza Z, Arockiaraj M, Maaran A, Shalini AJ. A comparative study of topological entropy characterization and
+graph energy prediction for marta variants of covalent organic frameworks. Front Chem. 2024;12:1511678. doi:10.
+3389/fchem.2024.1511678.
+66. Graovac A, Gutman I, Trianjisti´c N. A linear relationship between the total π-electron energy and the characteristic
+polynomial. Chem Phys Lett. 1976;37(3):471-74. doi:10.1016/0009-2614(76)85016-6.
+67.
+Jacob K, Clement J. Topological entropy characterization of zeolite EDI and its application in predicting molecular
+interactions. Eur Phys J Plus. 2024;139(2):161. doi:10.1140/epjp/s13360-024-04939-0.
+68. Samaniego E, Anitescu C, Goswami S, Nguyen-Thanh VM, Guo H, Hamdia K, et al. An energy approach
+to the solution of partial differential equations in computational mechanics via machine learning: concepts,
+implementation and applications. Comput Methods Appl Mech Eng. 2020;362(2):112790. doi:10.1016/j.cma.2019.
+112790.
+69. Mortazavi B, Rahaman O, Rabczuk T, Pereira LFC. Exceptional piezoelectricity, high thermal conductivity and
+stiffness and promising photocatalysis in two-dimensional MoSi2N4 family confirmed by first-principles. Nano
+Energy. 2021;82:105716. doi:10.1016/j.nanoen.2020.105716.
+70. Yang H, Hanif MF, Siddiqui MK, Hussain M, Hussain N, Fufa SA. On topological analysis of two-dimensional
+covalent organic frameworks via M-polynomial. Sci Rep. 2024;14(1):6931. doi:10.1038/s41598-024-57291-9.
+71.
+Jacob K, Clement J. Zeolite ATN: topological characterization and predictive analysis on potential energies using
+entropy measures. J Mol Struct. 2024;1299(3):137101. doi:10.1016/j.molstruc.2023.137101.
+72.
+Junias JS, Clement J, Rahul MP, Arockiaraj M. Two-dimensional phthalocyanine frameworks: topological descriptors, predictive models for physical properties and comparative analysis of entropies with different computational
+methods. Comput Mater Sci. 2024;235(24):112844. doi:10.1016/j.commatsci.2024.112844.
+73.
+Shanmukha MC, Ismail R, Gowtham KJ, Usha A, Azeem M, Sabri EHAA. Chemical applicability and computation
+of K-Banhatti indices for benzenoid hydrocarbons and triazine-based covalent organic frameworks. Sci Rep.
+2023;13(1):17743. doi:10.1038/s41598-023-45061-y.
+74.
+Hakeem A, Ullah A, Zaman S. Computation of some important degree-based topological indices for γ-graphyne
+and zigzag graphyne nanoribbon. Mol Phys. 2023;121(14):e2211403. doi:10.1080/00268976.2023.2211403.
+75.
+Das S, Kumar V. Neighborhood degree sum-based molecular indices and their comparative analysis of some silicon
+carbide networks. Phys Scr. 2024;99(5):055941. doi:10.1088/1402-4896/ad3682.
+
+Comput Mater Contin. 2025;85(1)
+655
+
+76. Nagarajan S, Durga M. A computational approach on fenofibrate drug using degree-based topological indices and
+M-polynomials. Asian J Chem Sci. 2024;14(2):43-57. doi:10.9734/ajocs/2024/v14i2293.
+77.
+Arockiaraj M, Fiona JC, Shalini AJ. Comparative study of entropies in silicate and oxide frameworks. Silicon.
+2024;16(8):3205-16. doi:10.1007/s12633-024-02892-2.
+78. Arockiaraj M, Raza Z, Maaran A, Abraham J, Balasubramanian K. Comparative analysis of scaled entropies
+and topological properties of triphenylene-based metal and covalent organic frameworks. Chem Pap.
+2024;78(7):4095-118. doi:10.1007/s11696-023-03295-0.
+79.
+Arockiaraj M, Paul D, Clement J, Tigga S, Jacob K, Balasubramanian K. Novel molecular hybrid geometricharmonic-Zagreb degree based descriptors and their efficacy in QSPR studies of polycyclic aromatic hydrocarbons.
+SAR QSAR Environ Res. 2023;34(7):569-89. doi:10.1080/1062936x.2023.2239149.
+80. Arockiaraj M, Jency J, Maaran A, Abraham J, Balasubramanian K. Refined degree bond partitions, topological
+indices, graph entropies and machine-generated boron NMR spectral patterns of borophene nanoribbons. J Mol
+Struct. 2024;1295(11):136524. doi:10.1016/j.molstruc.2023.136524.
+81.
+Manzoor S, Siddiqui MK, Ahmad S. On entropy measures of molecular graphs using topological indices. Arab J
+Chem. 2020;13(8):6285-98. doi:10.1016/j.arabjc.2020.05.021.
+82. Gutman I. The energy of a graph: old and new results. In: Betten A, Kohnert A, Laue R, Wassermann A, editors.
+Algebraic combinatorics and applications. Berlin/Heidelberg, Germany: Springer; 2001. doi:10.1007/978-3-642-
+59448-9.
+83. McClelland BJ. Properties of the latent roots of a matrix: the estimation of π-electron energies. J Chem Phys.
+1971;54(2):640-43. doi:10.1063/1.1674889.
+84. Gutman I, Koolen JH, Moulto V, Parac M, Soldatovi´c T, Vidovi´c D. Estimating and approximating the total
+π-electron energy of benzenoid hydrocarbons. Z Naturforsch A. 2000;55(5):507-12. doi:10.1515/zna-2000-0506.
+85. Taherpour A, Mohammadinasab E. Topological relationship between Wiener, Padmaker-Ivan, and Szeged indices
+and energy and electric moments in armchair polyhex nanotubes with the same circumference and varying lengths.
+Fullerenes Nanotubes Carbon Nanostruct. 2010;18(1):72-86. doi:10.1080/15363830903291580.
+86. Hayat S, Khan S, Khan A, Imran M. A computer-based method to determine predictive potential of distancespectral descriptors for measuring the π-electronic energy of benzenoid hydrocarbons with applications. IEEE
+Access. 2021;9:19238-53. doi:10.1109/access.2021.3053270.
+87.
+Balasubramanian K. Topological indices, graph spectra, entropies, Laplacians, and matching polynomials of
+n-dimensional hypercubes. Symmetry. 2023;15(2):557. doi:10.3390/sym15020557.
+88. Greeni AB, Kalaam ARA, Arockiaraj M. Predicting graph energy and entropy analysis of pent-heptagonal
+nanomaterials: insights from regression models using generalized reverse degree-sum topological indices. Mater
+Today Commun. 2024;41(2):110229. doi:10.1016/j.mtcomm.2024.110229.
+89.
+Stevanovi´c L, Brankov V, Cvetkovi´c D, Simi´c S. newGRAPH, A fully integrated environment used for research
+process in graph theory [Online]. [cited 2025 Jul 28]. Available from: http://www.mi.sanu.ac.rs/.

@@ -1,0 +1,1376 @@
+Transferable Molecular Model of Woven Covalent Organic
+Framework Materials
+
+Yaset M. Acevedo, Nikita Sengar, Meng Min, and Paulette Clancy*
+
+Cite This: ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Two woven covalent organic framework materials
+(COF-505 and COF-506) have been synthesized since 2016, and
+the latter demonstrated the ability to take up dyes and other small
+molecules. This opens the door to applications such as separations,
+sensing, and catalysis. However, accelerating the design of future
+woven materials by changing the chemistry of the “threads” will
+require a computational model for these materials. Since no such
+atomic-scale model exists, we have developed a protocol for
+optimizing a force field for woven materials which can be used as
+the input to molecular dynamics simulations. Their high density
+and elasticity made these COFs challenging to model at a semiempirical level. Our modeling approach required simultaneous
+optimization of lattice parameters and elasticity using density functional theory-derived energy barriers and available experimental
+results. We used this force field, parameterized to fit COF-505, without change, to predict the structure of COF-506. This model
+allowed us to predict an anisotropy in 505's elasticity and preferred directions for diffusion which cannot be seen experimentally. The
+pore size distribution for 506 is dominated by small pores (80% <10 Å dia.), though 5% of the pores are up to 20 Å in diameter. We
+confirmed the experimental result that gases (barring helium) do not diffuse appreciably in COF-505. We validated our (unaltered)
+force field model to accurately predict experimental uptake data for tetrahydrofuran and methyl orange dye in COF-506. We
+proposed an atomic-scale mechanism by which COF-505 becomes metallated and demetallated. In addition, in advance of
+experimental studies, we determined the ability of 505 to incorporate other metals, such as Zn and Fe, which might be considered
+artificial photosynthesis agents. These predictions validate that Cu was a particularly appropriate choice of metal center for the
+synthesis, showcasing the ability of this model to play a role in designing woven materials a priori.
+KEYWORDS: covalent organic framework materials, woven materials, force field development, molecular dynamics, nanoporous materials
+■INTRODUCTION
+
+Nanoscopically woven materials that resemble textiles in their
+interlacing of molecular strands are an emerging class of new
+materials.1−3 These weaves can be 3D covalent organic
+frameworks (COFs)1,3 or 2D polymer materials.2 Such
+materials are intriguing for the novel properties that they
+might possess or their potential applications in gas storage,
+adsorption, optoelectronics, or tailored surfaces with “smart”
+nanoscale morphologies.1−3 The emergence of a woven COF1
+
+marked the first time that the concept of a “fabric” has been
+expressed at the molecular level. COFs are similar in concept
+to metal organic frameworks (MOFs) and zeolitic imidazolate
+frameworks and represent crystalline nanoporous materials
+synthesized using principles of reticular chemistry.4 They are
+made of organic building units (“connectors” and “linkers”)
+that are covalently linked to form extended ordered structures
+in both 2D5 and 3D.6 Due to their low density, large surface
+area, tunable pore size, and designable functionality, rigid
+COFs have been used for gas storage,7−9 photoelectronics,10
+
+catalysis,11 and chemosensing.12
+
+Like conventional fabrics, the weaving of organic threads can
+create a strong and elastic material that can retain its shape
+under deformation and stress. COF-505, for example, exhibited
+a ten-fold increase in elasticity between its metallated form, an
+integral part of its synthesis, and its stretchy, demetallated
+woven form.1 These materials are excitingly different for their
+unusual properties and would readily lend themselves to being
+tailored for a desired application. This could be achieved by
+changing the chemistry of the component threads or their
+functionalization. However, to avoid a trial-and-error design
+process, even if guided by experience and intuition, it will be
+necessary to computationally model these materials. The ideal
+vehicle for this model will be in the form of an atomic-scale
+force field that would facilitate molecular simulation of the
+
+Received:
+August 2, 2020
+Accepted:
+September 25, 2020
+Published: September 25, 2020
+
+Research Article
+www.acsami.org
+
+© 2020 American Chemical Society
+
+48957
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+candidate weave's bulk and interfacial properties and thereby
+assess the performance of alternative weave designs. Unfortunately, no such atomic-scale model exists.
+
+In this study, we create a validated force field model for
+woven COFs using molecular simulation and optimization
+techniques. We parameterized this force field to fit COF-505
+and then used it, without any reparameterization, to model
+COF-506 successfully. This validation includes close to
+quantitative agreement of uptake of small dyes. We predict
+the pore size distribution in the COF-506-Cu weave and
+illustrate the model's ability to predict the diffusion of small
+molecules within these two woven materials. The insight
+provided by molecular simulation allows us to confirm the
+experimentally posited, but untested, mechanism for diffusion
+in the weave. It also allows us to predict the viability of
+supplanting the current use of copper in the synthesis with
+other metals such as Zn and Fe, which could offer a material
+suitable for artificial photosynthesis. Relatedly, we uncover the
+mechanisms governing metallation and demetallation processes that are unexplorable using experiments alone.
+■STRATEGY FOR MODELING POROUS MATERIALS
+
+The force field we develop is central to the modeling of woven COFs
+and other flexible materials. For rigid microporous materials, such as
+MOFs, the standard computational method used to capture gas
+adsorption is grand canonical Monte Carlo.13 This approach couples a
+rigid scaffold using highly accurate ab initio potentials with simpler
+(computationally faster) united atom (“coarse-grained”) potentials for
+the adsorbents. The inherent flexibility and nanoporous structure of
+COF-505 (1−2 nm pores) effectively prohibit adopting this
+methodology. Instead, we use an explicit “all-atom” molecular
+dynamics (MD) approach to predict the structure of COF-505 as a
+response to temperature changes and mechanical stress and to
+determine the diffusional properties of guest molecules traversing the
+pores. This approach has been used to describe the diffusion of small
+molecules in MOFs and silica zeolites.14−16
+
+The ability of MD to accurately predict structural and dynamical
+properties is largely determined by the appropriateness of the force
+field to describe short-range and long-range inter and intramolecular
+interactions. Molecular simulation models usually rely on using one of
+the many published force fields, such as Dreiding,17 CHARMM,18 or
+optimized potentials for liquid simulations (OPLS).19 In the case of
+COF-505, no previously published force field contained sufficient
+parameters to describe all of the atom types (species) that are present.
+We chose to adapt the OPLS force field due to its widespread use for
+organic molecules and its many parameter set expansions.20−22 This
+makes it an ideal platform upon which to simulate the unusual nature
+of a COF-505 weave.
+
+Force field development usually has three aims: provide an accurate
+molecular description of the material, offer validation against known
+macroscopic properties, and be transferable to situations outside
+where the force field parameters were fitted. While fitting parameters
+to density functional theory (DFT) data alone is often sufficient for
+molecular systems, it can be limited in systems with complex, longrange atomic environments such as polymer networks and, the
+anticipated, woven materials. As a result, we fitted parameters to DFT
+and the limited experimental data that was available. For COF-505,
+our model was designed to match the experimental crystal structure
+and elasticity because these are essentially the only known
+experimental information. These macroscopic properties result from
+both enthalpic and entropic contributions, making parameterizing
+against these metrics particularly challenging in this sterically
+constrained woven material. The current best practices recommend
+an iterative approach where both atomic potentials and macroscopic
+properties are optimized in sequence.23
+
+We created an effective force field that captured the known
+characteristics of COF-505. As we finished creating the model, a new
+
+weave (COF-506) was announced.24 This provided an ideal
+opportunity to test the transferability of the parameters of our
+COF-505 model to another woven material. We shall show a
+successful validation of this approach, which should embolden future
+MD studies of interwoven deformable crystals to employ this force
+field for a broader range of materials, processes, and properties.
+Extensive details of the force field development process are provided
+in the Simulation Methods section and, especially, in Section S1 of
+Supporting Information. In the Results and Discussion section that
+follows, we use this new model to predict the diffusion of solutes in
+the two weaves, to investigate the mechanism for the demetallation
+process, and predict the viability of supplanting copper ions by other
+metals in the fabrication of new woven materials.
+■RESULTS AND DISCUSSION
+
+Model Creation and Parameterization. We developed a
+force field to describe the experimental data available for COF-
+505 using the optimization and parameter fitting approach
+described in detail in the Simulation Methods section and,
+especially, in the Supporting Information. The parameters
+determined for the COF-505 force field that resulted from this
+fitting process are given in Table S1, Section S1.1.
+
+Model Validation. To validate the model for COF-505, we
+first reproduced the structure and Young's modulus of COF-
+505 and compared them to experimental results.1 Then, we
+predicted the solute uptake of methyl orange and tetrahydrofuran (THF) for COF-506 for which experimental data
+were available.24 These studies are provided in this section.
+
+Reproducing the Experimental Structure and
+Young's Modulus for COF-505. The force field produced
+a set of simulated lattice parameters for the metallated and
+demetallated COF-505 versions, as shown in Table S2. Our
+first validation task involved checking that the unit cell for the
+metallated structure1 and Young's modulus for the system for
+which the parameters were fitted (COF-505) were predicted to
+be close to the experimental values.1 Note that while these data
+were used for the fitting process, this does not automatically
+guarantee that we will match the experimental data as
+compromises inevitably abound in the fitting process.
+
+Structure. Using the optimization methodology developed
+in this work, we predicted the lattice parameters for COF-505,
+described in Section S1.5, with results shown in Table S2. We
+found that the simulated lattice constants for metallated COF-
+505 are in close agreement with the experimental values:
+differences of 0.7 Å in x-, 2.7 Å in y-, and 1.7 Å in the zdirection (Table S2). This strongly suggests that our force field
+parameterization model is robust, leading us to hope that it can
+be extended to model similar weave-like materials. The
+demetallated COF-505 structure is formed by removing the
+copper atoms located at the places where the threads
+interweave. Simulations of the relaxed demetallated unit cell,
+for which no experimental data are available, predicted an x/y/
+z ratio close to 2:1:2 (relative to the x-dimension). In contrast,
+the metallated unit cell (from experiment or simulation) is
+closer to 1:1:1.5. The considerable deformation of the
+demetalled version reflects its much greater flexibility, as was
+intended for its functionality (Table S2). As a note to future
+modelers of other woven materials, we found that the COF-
+505 parameters are highly sensitive to the values of the charges
+used in the system. Given the densely packed arrangement of
+COF-505 (Figures S22 and S23), this would mean that slight
+variations in the charges of atoms could significantly alter the
+entire structure.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+48958
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+Young's Modulus. The structural anisotropy was also
+present in the Young's modulus for the metallated and
+demetallated COF-505 materials. As shown in Table S3,
+metallated COF-505 is stiffest along the z-axis, showing a
+roughly 1:1:2 ratio for x/y/z. Demetallated COF-505 is much
+less stiff(roughly 1/3 of the Young's modulus), as might be
+expected, and it, also, is stiffer in the z-direction. The
+experimental elasticity was reported as an effective Young's
+modulus, assuming no anisotropy. However, since the periodic
+computational cell is orthorhombic, the system is not isotropic,
+as confirmed by our calculations. Nevertheless, to compare
+with the effective experimental value for the metallated
+structure, we calculated an average value from our results in
+the x-, y-, and z-directions, as shown in Table S3. These
+effective values are close, and the experimental and simulation
+values are 12.5 and 11.3, respectively. The simulation predicts
+that the strong anisotropy in metallated COF-505 is
+maintained, but weakened, in the demetallated version.
+Again, we note that matching the experimentally measured
+metallated crystal structure did not guarantee that we would
+match the measured elasticity. As for the crystal structure
+fitting, we found that the elasticity was highly sensitive to the
+long-range interactions, especially charges. With the parameterization complete, we use this model to predict how gas
+molecules diffuse in the weave as a function of temperature and
+external isotropic pressure.
+
+THF Solute Uptake in COF-506-Cu. A key objective in
+simulating COF-506-Cu was to test the transferability of the
+OPLS force field parameters developed for COF-505 to COF-
+506. To do so, we conducted two tests: measuring the vapor
+solute uptake of THF and of methyl orange, both of which are
+provided in ref 24. We also tested how solute density affects
+solute uptake and diffusional behavior in COF-506-Cu. We
+simulated two systems, one corresponding to a vapor phase of
+THF and one at a more liquid-like density. We measured the
+vapor uptake at 1 atm. For the liquid case, the number of
+molecules was determined from its normal density (0.889 g/
+cm3).
+
+Non-equilibrium molecular dynamics (NEMD) studies for
+both COF-505 and COF-506 used the same rectangular
+simulation box shown in Section S2.5. Bulk vapor (or liquid)
+regions containing THF molecules were created at each end of
+the COF-506-Cu weave. Uptake of THF was obtained by
+integrating the density distribution of the molecules inside the
+COF region once the system reached a quasi-equilibrium state.
+Results in Figure 1 show that when the THF density is low,
+most of the THF molecules are adsorbed onto the external
+surface of the COF weave. We calculated the vapor uptake to
+be 0.8 mmol/cm3, which is 85% of the experimentally
+determined value,24 a strikingly similar result. This serves as
+a powerful validation of our structural model of COF-506-Cu.
+At a liquid-like density of THF, absorption within the COF
+rose correspondingly, resulting in a maximum uptake that is
+about 9 times higher than that using a vapor-like density. This
+suggests that the pores inside the woven structure of COF-506-
+Cu remain accessible to THF molecules over a wide range of
+THF density.
+
+Self-diffusion of THF in COF-506-Cu (Figure S12) at 300 K
+and 1 atm is 5 × 10−9 cm2/s, which is far slower than diffusion
+of He and CO2 in COF-506, by factors of 600 and 60,
+respectively. The temperature-dependence of diffusion of THF
+in COF-506 follows a typical Arrhenius behavior, see Figures
+S12 and S14. Closer observation of THF's diffusional
+
+trajectories provides some valuable insights into its interactions
+with the COF-506-Cu weave. Despite encountering a somewhat tortuous path, He and CO2 can readily find a diffusional
+path through the COF weave. In contrast, the non-aromatic
+(but cyclic) nature of THF, in concert with its lone pair of
+electrons on the oxygen atom, results in strong binding
+between THF and copper ions, which significantly constrains
+the mobility of the THF molecules. This electrostatic effect is
+believed to play a more significant role than the size difference
+between the two types of molecules.26
+
+Methyl Orange Uptake in COF-506-Cu. We investigated
+update of the dye, methyl orange, in COF-506-Cu. As it is a
+relatively large molecule (more than 17 Å long; see Figure
+S21), compared to the small solutes we have tested so far, dye
+diffusion in the COF weave rarely takes place on MDaccessible timescales of tens of ns. To circumvent this, we used
+steered molecular dynamics (SMD) to pull the dye molecule
+through the COF weave and observe its interaction with the
+COF without constraining its pathway. OPLS force field
+parameters were used to model the dye molecules, without
+modification from existing literature values.19,27,28
+
+As the dye molecule was pulled through the COF weave in
+the SMD simulation, we observed that the organic threads
+surrounding the dye molecule were flexible enough to distort
+into the void space inside the weave due to non-bonded
+interactions with the dye. This mode of dynamic motion,
+which we did not observe in COF-505 due to its high density,
+was also posited in the experimental work and termed
+“adaptive inclusion.”24 A representative snapshot from the
+SMD simulation is plotted in Figure 2a for illustration. To
+quantify the disruptive effect of the dye molecule on the weave,
+we calculated the displacement of individual atoms in the COF
+weave relative to their original positions during the passage of
+the dye molecule. As shown in Figure 2b, the dye molecule
+displaces proximal sections of the weave by as much as 15 Å, as
+the head of the molecule pushes the elastic threads out of its
+way.
+
+Model Predictions. In the previous section, we provided
+validation of the force field we developed for COF-505 and its
+transferability to COF-506 without altering parameters. In this
+section, we provide predictions made using the force field for
+COF-505 and -506 that are unavailable experimentally or
+would be very difficult, if not impossible, to determine
+
+Figure 1. Density profiles of THF in COF-506 across the simulation
+box at both vapor-like (red) and liquid-like (green) densities.
+Preferential adsorption of THF at both the entrance (LHS) and
+exit (RHS) of the weave is visible at both THF densities.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+48959
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+experimentally. These predictions cover the nature of the
+porous structure in the more practically useful material, COF-
+506. It will also cover aspects that provide insights into the
+synthesis of woven materials as it concerns the mechanism
+underlying the metallation and demetallation processes and the
+choice of the central metal atom used in the synthesis to
+interweave the threads.
+
+Structure for COF-506-Cu (Pore Size Distributions). This is
+an integral part of understanding solute diffusion inside these
+materials. Our calculations (Figure S15) suggest that most
+(about 80%) of the pores inside this metallated COF weave are
+between 6 and 10 Å in diameter. A small fraction of the pores
+can be up to 20 Å in diameter. Pores of such sizes allow small
+molecules such as He and CO2 to traverse the weave with
+relative ease; however, larger molecules such as THF find it
+more difficult to navigate the dense woven material, thereby
+hindering their motion inside these materials and making it a
+more tortuous path. These results help explain our selfdiffusivity results in Figures S10−12.
+
+Self-Diffusion and Transport Diffusion in COF-505 and
+COF-506. The allure of woven materials lies to a considerable
+extent on its usefulness for separations and other properties
+related to its porous nature. In keeping with that, we studied
+diffusional characteristics in both COF-505 and, especially,
+COF-506. We looked at the tendency for a single molecule to
+diffuse in the COFs, using He, Ne, Ar, O2, N2, H2O, CO2, and
+CH4 as the solutes, tested at four temperatures (200−500 K in
+100 K intervals). Data for each gas at the various temperatures
+and pressures were collected over 10 ns and are shown in
+Supporting Information (Sections S2 and S3, Figures S5−
+S14). Note that diffusion over these short timeframes for one
+solute molecule is probably not accurate beyond providing the
+
+order of magnitude of the diffusion coefficient; however, the
+trends should be instructive.
+
+COF-505 Self-Diffusion. Solutes diffuse far more readily in
+demetallated COF-505 than in the metallated version (as
+shown in Section S2). For He, for example, diffusion increased
+by about 40 times in the demetallated version (demetallated:
+127 × 10−6 vs 3.2 × 10−6 cm2 s−1 for the metallated version at
+300 K and 1 atm). The greater flexibility of the demetallated
+weave provides significantly fewer barriers to diffusion for small
+atoms. Other predictable trends emerged for small-molecule
+self-diffusion in COF-505: (1) the larger the molecule, the
+slower the diffusion and (2) diffusion is consistently larger in
+demetallated COF-505 relative to the metallated version. Selfdiffusivities for noble gases, diatomic molecules (O2 and N2),
+and triatomic molecules (H2O, CO2, and CH4), are shown in
+sections Figures S5−S7, respectively. Neither pressure nor
+temperature, over the ranges studied, showed noteworthy
+effects; see Sections S2 and S3 for data. Overall, the high
+density and restrictive nature of the pore channels restrict
+diffusion in metallated and demetallated COF-505. Selfdiffusivities of O2, N2, H2O, CO2, and CH4 are all very low
+(around 10−6 cm2 s−1 at 300 K and 1 atm). Such values
+resemble the diffusion of small solutes through rubber gloves.
+None of the very small solutes we tested, except He, can
+readily travel through COF-505. This confirms the experimental result in ref 24.
+
+COF-505 Transport Diffusion. We performed NEMD
+transport diffusion simulations of helium diffusing in COF-
+505 at four temperatures over a range from 200 to 500 K;
+details given in Supporting Information (Table S5 and Figures
+S8 and S9). The most notable observation was a dependence
+of transport diffusion on pathways: except at the lowest
+temperature, helium prefers to diffuse along the y- and z-
+
+Figure 2. Illustration of the distortion of the flexible COF-506-Cu weave to permit transport of the large dye molecule. (a) MD snapshot of methyl
+orange pushing through COF-506, showing the distortion of the woven structure to allow passage of the dye molecule. (b) Dynamic snapshot of
+the distortion of the structure of the flexible COF-506-Cu weave, as shown in Figure 3a, but here given in terms of the final displacement of the
+atoms in the weave from their starting positions before the passage of the methyl orange molecule. The color bar on the right provides that
+displacement, in Å, ranging from atoms that have returned to their original positions (shown in blue) to those currently actively being displaced by
+the passage of the methyl orange molecule. Atoms being displaced the most are shown in red and orange.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+48960
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+directions, with diffusion rates 7−8 times higher than that in
+the x-direction. This direction is orthogonal to the direction of
+the molecular threads, suggesting that pores between crossing
+threads are the most available pathways. To illustrate this, we
+generated spatial distribution maps for He diffusion at 300 K
+and 1 atm along the x-, y-, and z-lattice directions, as shown in
+Figure 3. Spatial distribution maps were consolidated into one
+unit cell for clarity. Pressure-driven diffusion along the xdirection shows He aggregation into vertical pockets, whereas
+diffusion along the y- and z-directions show preferential
+pathways, leading to faster transport diffusion.
+
+COF-506-Cu: Self-Diffusion. We calculated self-diffusivities
+for two representative solutes, He and CO2, in COF-506-Cu
+(i.e., COF-506 with Cu as the central metal atoms interweaving
+the threads). At 300 K and 1 atm, the self-diffusivities of He
+and CO2 in COF-506-Cu are 13 × 10−6 and 2.8 × 10−8 cm2
+
+s−1, respectively. For He, diffusion is about 4 times faster in
+COF-506-Cu compared to COF-505-Cu, and comparable for
+CO2. The non-interpenetrated structure of COF-506-Cu
+facilitates the free movement of small guest molecules inside
+the weave. However, compared to its diffusion rate in rigid
+COFs, such as TS-COFs and PI-COFs, or MOFs such as
+MOF-5, diffusion in COF-506-Cu is slower by an order of
+magnitude.14,25 The effects of changing temperature and
+pressure on diffusion are unremarkable, as shown in Section
+S3. The guest-accessible pores within the COF-506-Cu weave
+can undergo more flexibility in terms of expansion and
+contraction in pore size due to its single layer structure.
+
+COF-506-Cu Transport Diffusion. NEMD simulationderived transport diffusivities of He and CO2 along the xand y-lattice directions of COF-506-Cu are shown in Table S6.
+The transport diffusivity of both molecules exhibits the same
+order of magnitude as the self-diffusivity. Diffusion is preferred
+along the x-direction of COF-506-Cu by a factor of 2−3 times
+that in the y-direction. This differs from our observation in
+COF-505, presumably due to structural differences between
+the weaves. In COF-505, the most available diffusion pathway
+of guest molecules exists at the crossing of the organic threads.
+In COF-506-Cu, elimination of the doubly interpenetrated
+
+structure brought more guest-accessible space along diffusional
+pathways in the x-direction.
+
+Mechanisms of Reversible Demetallation in COF-505. For
+a complex system such as a woven material with a large
+number of degrees of freedom, we cannot know, a priori, how
+solutes will move through the weave. This precludes a
+thermodynamic integration approach since the reaction
+coordinate is unknown. Instead, we used the two lowest free
+energy reaction pathways suggested by the SMD simulations,
+described above, for further study.
+
+Both experiments1 and our computational work here have
+shown that the void space inside the COF-505 framework is
+severely limited, such that no significant distortion of the
+structure is likely to happen. Therefore, in the first model, we
+constrained the movement of the COF monomer. However,
+the cramped space inside the weave does not eliminate the
+possibility of other degrees of freedom within the molecule
+becoming engaged, including possible rotation of the aromatic
+rings on the organic threads. As such, care must be taken when
+implementing constraints. With that in mind, we tethered four
+carbon atoms on the benzene rings at the end of the structure
+and the four nitrogen atoms at the center of the “pocket”
+(pictured in Figure S16) to their positions in the simulationoptimized structure with a harmonic potential of 10 kcal/(mol·
+Å2). This constraint not only minimized any artificial influence
+on the structure but also allowed us to observe unconstrained
+local interactions. Conversely, for the second model, only the
+four carbon atoms were constrained with the same harmonic
+potential, leaving all accessible degrees of freedom to the rest
+of the structure. Perhaps not surprisingly, SMD simulations
+performed on these two systems showed completely different
+demetallation pathways. Figures 4 and 5 provide representative
+snapshots of the two systems during the SMD simulations.
+
+Once the motion of the organic threads is restricted, the
+demetallation pathway starts with the rotation of the aromatic
+rings to create space for the copper ion to leave, see Figure 4.
+Instead of being pulled away from the center orthogonally (i.e.,
+perpendicular to the plane of the pocket), the preferred
+trajectory involves the copper “sliding” along the organic
+thread. This is probably due to the strong Coulombic
+
+Figure 3. Spatial distribution map for boundary-driven non-equilibrium molecular dynamics (BD-NEMD) He diffusion in demetallated COF-505
+at 300 K and 1 atm along the a, b, and c lattice directions (synonymous with x-, y-, and z-directions). Five unit cells along the pressure-driven
+direction are consolidated into one unit cell for clarity. Pressure-driven flow along the x-direction shows He aggregation into vertical pockets, while
+pressure-driven flow along the y- and z-directions shows clear diffusional pathways for He.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+48961
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+interactions between Cu and the nitrogen atoms. On reaching
+the edge of the thread, further demetallation is achieved from
+the attractive ionic interactions between Cu and BF4
+
+−. It is
+important to note that, in this pathway, the effect of the Cu−N
+
+bond is not crucial, as shown in Figure S20a, where this
+bonded interaction disappears after the copper ion is pulled
+away by about 5 Å from its fully metallated position.
+
+On the contrary, if the motion of the molecule is not
+constrained, the demetallation pathway is influenced mostly by
+the bonded interactions between Cu and the adjacent nitrogen
+atoms. In this case, a distortion of the organic threads is
+observed as a result of the SMD “dragging” the copper ion, as
+shown in Figure 5. It can also be observed from Figure 8 that
+the Cu−N bond in this model persists for a much longer
+distance, to around 10 Å. Once the copper ion has been
+completely pulled out from its original position, the distortion
+disappears.
+
+In both demetallation mechanisms, once the copper ion has
+been fully removed, the organic threads were restored to their
+original positions, including the π−π stacking. The size of the
+pore in the center, measured by the average distance between
+the nitrogen atoms (N1−N3, N2−N4), increased significantly,
+from 3.9 to 5.0 Å, suggesting that the loss of covalent linkages
+reduces the rigidity of the structure. This agrees with the
+experimental result that the demetallated structure is ten times
+more elastic than the metallated one.1 It also agrees with the
+DFT-optimized geometry of a demetallated COF-505
+monomer. Liu et al.'s experiments showed that the copper
+ion can be reinserted into the demetallated COF-505,
+reforming a metallated structure that is thermodynamically
+stable and crystalline.1 Our SMD investigation of the insertion
+process is presented in the next section.
+
+Candidate Metal Center Replacements: Zn and Fe in
+COF-505. In addition to copper as the metal center for the
+synthesis of the COF-505 weave, it is certainly reasonable to
+consider whether covalent bonds could be formed between the
+demetallated COF-505 weave and other transition metal ions,
+given that such complexes have been seen for a variety of 2D
+and 3D COFs.29 Using different metals can often bring novel
+properties and applications to the resulting COF molecules. To
+that end, we tested whether other transition metal ions can be
+inserted into the demetallated form of COF-505 and whether
+new pathways might exist for their insertion. Such a study
+could suggest other synthetic targets for new COF materials
+with a different central metal ion.
+
+Common transition metal ions of interest are fairly similar in
+size: the ionic radii of Cu(I), Co(II), Zn(II), and Fe(II) are 91,
+88.5, 88, and 92 pm, respectively.30 The ionic radius of Fe(III)
+is significantly smaller, 78.5 pm, corresponding to only 64% of
+the volume of Cu(I).31 Hence, we decided to focus on the
+effect of charge on the mechanism of metal insertion. Results
+in the previous section suggest that the constrained model
+better captures the high potential energy imposed on the
+organic threads and the resultant limited structural distortion
+inside the cramped space that exists in COF-505. As a result,
+we adopted the constrained model.
+
+As shown in Figure S17, we found that insertion of Cu with
+BF4
+
+−exhibits a similar behavior to that observed in the
+demetallation process. The ions are likely to insert along the
+organic thread from its edge. However, the interactions
+between Cu and BF4
+
+−are not easily broken during the
+insertion. This results in the insertion of, not just the copper
+ion alone, but an ionic complex formed between Cu and BF4
+
+−.
+As a result, some distortion of the COF monomer was
+observed during the insertion. The net effect, however, does
+not prevent Cu−N covalent bonds from being reformed to
+regain the rigidity of the original COF monomer.
+
+Figure 4. SMD snapshots at four time-points along the demetallation
+pathway of Cu(I) from a COF-505 monomer in a constrained model:
+(a) shows the initial configuration of the fully metallated structure.
+(b,c) show the copper ion “sliding” along the organic thread. (d)
+shows the final demetallated COF monomer.
+
+Figure 5. SMD snapshots at four time-points along the demetallation
+pathway of Cu(I) from the COF-505 monomer in an unconstrained
+model. (a) shows the initial configuration of the fully metallated
+structure. (b,c) show the copper ion “dragging” the organic thread
+along with it. (d) shows the final demetallated COF monomer. Note
+that the BF4
+
+−ion binds to the Cu atom early in the process.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+48962
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+Similar insertion behavior was observed for two other
+transition metals with different charges, Zn(II) and Fe(III), as
+shown in Figures S18 and S19. However, these bulky ionic
+complexes interact strongly with the local environment,
+causing significant distortion of the organic threads during
+insertion. When the metal atoms were inserted into the center
+of the COF monomer, stacking could not be restored to the
+local minimum energy structure. Covalent bonds formed
+between the metal ion and the nitrogen atoms are partially
+reformed for Zn(II) but not for Fe(III) (Figure 6). This can
+also be illustrated by comparing the sizes of the nitrogen pores
+from the three metallated structures: while we can insert
+Fe(III) into the center of the structure in the SMD
+simulations, the presence of the metal ion does not contribute
+to the crystallinity or stability of the COF.
+
+Potential of Mean Force Calculations. Using the reaction
+coordinate from the Steered MD results for reversible
+demetallation, we used a thermodynamic integration technique
+to calculate more accurate free energies through potentials of
+mean force (PMFs). Figure 7 shows a comparison between the
+
+free energy change in two Cu demetallation models: in the
+constrained model, the free energy increases rapidly in the
+initial stage as the structure distorts to create space to remove
+the copper atom. A local minimum is observed at λ = 6.5 to 7.5
+Å, as Cu interacts with nitrogen atoms on the edge of the
+organic thread. The free energy then gradually increases as the
+copper ion is pulled further away from the organic structure. In
+
+experiments, we would not expect the latter part of the
+demetallation process described above to take place due to the
+fact that void space is severely limited in this densely packed
+woven material, as well as possible ion exchange reactions.
+These PMF calculations allow us to determine that
+demetallization would have to overcome a very large free
+energy barrier of ∼31 kcal/mol corresponding to A (λ = 4.5) −
+A (λ = 0). This is consistent with experiments needing the
+temperature raise to 363 K to overcome the activation energy
+barrier and achieve demetallation.
+
+In the unconstrained demetallization model, the nature of
+the free energy change is rather different as there is no local
+minimum in the PMF curve (Figure 7). This translates to a
+much lower free energy increase than in the constrained
+model, making it the preferred pathway of the two we
+considered. Beyond a separation of about 9 Å, the free energy
+barrier exceeds that in the constrained model. This
+corresponds to a huge distortion of the structure due to
+strong Cu−N covalent bonds which drag the metal ion into an
+environment that lacks an otherwise strong potential energy.
+The free energy barrier is extremely large for this process, 52
+kcal/mol. Once the covalent bond is broken, there is little or
+no increase in the PMF as the metal center is pulled beyond
+the range of its influence with the weave. As mentioned earlier,
+this very large barrier at large distance is irrelevant since it will
+not represent the experimental situation. At this point, we do
+not know how large a structural distortion can be tolerated in
+reality. Clearly, there is some tolerance for structural distortion,
+at least in experiments on COF-506, which is consistent with
+the smaller energy barrier for demetallation of COF-506 that
+we predict.
+
+Figure 8 compares PMFs found for the insertion of Cu(I),
+Zn(II), and Fe(III). Along the insertion pathway, we observe a
+local minimum when the copper ion is attracted to the
+nitrogen atom in a similar fashion to that mentioned earlier.
+There is a 23 kcal/mol free energy barrier for the metal to
+insert into the center, less than that for a demetallization
+process. The final covalent linkage of the carbon threads helps
+stabilizing the structure. In comparison, Zn−N and Fe−N
+interactions occur slightly earlier in the insertion than for Cu.
+As expected from the SMD result, the insertion of Fe(III) with
+a bulky ionic complex is extremely energetically unfavorable,
+with an energy barrier over 130 kcal/mol. At the end of the
+insertion, due to lack of strong covalent bonding, the structure
+is still unstable, resulting in high forces acting on the atoms in
+the system. The insertion of Zn(II) is slightly more favorable
+than Fe(III), but the 72 kcal/mol energy barrier may make it
+difficult to be achieved in experiments.
+
+Figure 6. SMD snapshots of the remetallated structure of the COF-505 monomer. After metal insertion, the metal-nitrogen covalent bonds (dark
+blue) are (a) re-formed with Cu, (b) partially re-formed with Zn, and (c) not re-formed with the bulky Fe complex.
+
+Figure 7. Comparison of PMFs for Cu(I) demetallation in
+constrained (green) and unconstrained (red) models. The reaction
+coordinate is the distance between Cu and its position in the fully
+metallated structure.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+48963
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+■CONCLUSIONS
+As the first woven materials consisting of molecularly defined
+strands, COF-505 and COF-506, have unique properties that
+we are only just beginning to uncover. The inherent flexibility
+of woven materials, coupled with their accommodation to
+mechanical stress, make COF-505, COF-506, and future
+derivatives potentially interesting materials to design for
+prechosen functionality. Our validated model of these
+materials will help facilitate the design of other woven
+materials optimized for a prechosen solute selectivity or
+catalytic activity or other design characteristics.
+
+Using a simultaneous optimization of lattice parameters and
+elasticity using DFT-derived energy barriers and available
+experimental results, we developed a molecular-scale force field
+that exposed the high density of COF-505, which is the key to
+determining its suitability for gas separation. COF-505's high
+density, coupled with its elasticity, made this material
+challenging to model. We predicted that the “unit cell” for
+the demetallated COF-505 is anisotropic, with an x/y/z ratio
+close to 2:1:2, mirroring experimental values. The experimental
+assumption of an isotropic Young's modulus for the metallated
+COF-505 appears to be unwarranted, as the simulation results
+predict it to be anisotropic.
+
+In COF-505, gases preferentially diffuse along the zdirection, orthogonal to the intersecting molecular threads.
+This finding could potentially be exploited in the design of new
+molecular woven materials to help improve diffusion and
+selectivity. The high density of the material clearly acts as an
+effective deterrent to diffusion. Of all the simple small
+molecules we studied, only He was able to diffuse through
+COF-505, making this woven material an effective solute trap.
+Perhaps, this suggests the value of COF-505 as a protective
+mesh material for personal safety.
+
+We predicted COF-506 to be a far more practical
+nanomaterial, both in terms of its flexibility and porosity.
+The pore size distribution of metallated COF-506 was
+
+dominated by small pores (80% lie in the 6−10 Å range of
+diameter), although a few (∼5%) can be up to 20 Å in
+diameter, as well as uncovering the locations of these pores. To
+model COF-506, we used exactly the same set of force field
+parameters as for COF-505, allowing us to validate the model
+independently of the fitting process. In spite of the different
+crystal structure of COF-506, it is clear that the COF-505
+model worked extremely well in predicting COF-506. This is
+evidenced, for example, in the quantitatively accurate value for
+the uptake of THF in comparison to the experimental value, a
+prediction that is 85% of the experimental value.
+
+In contrast to COF-505, our study of molecule diffusion and
+uptake in COF-506 showed that removal of the doubly
+interpenetrated layer in the COF-506-Cu weave not only
+significantly accelerates the diffusion of small molecules within
+its matrix but also influenced their preferred diffusion pathway:
+Diffusion along the x-direction becomes the faster pathway in
+COF-506, an observation not possible with experiments.
+
+Our success in predicting diffusion in COF-506 using the
+original COF-505 model suggests that the model is potentially
+transferable to other woven materials. Depending on how far
+from COF-505 a future weave might be constructed, our
+strategy for modeling, if not the same parameter set, offers a
+strong starting point to describe other woven systems.
+
+We also gained some insights into the reversible
+demetallation reactions associated with the woven COFs
+from the SMD-determined pathways and TI-calculated free
+energy profiles. We found that, if the movement of the organic
+threads is constrained, as in the case of COF-505,
+demetallation of Cu and insertion of the transition metals Zn
+and Fe follow a similar trajectory. However, the free energy
+barriers vary significantly for different metals, resulting from
+the size of the ionic complex that forms and is linked to the
+ionic charges.
+
+The experimental choice of Cu as the metal center was
+validated by the low insertion free energy barrier we predicted,
+reflecting the mild conditions under which the experiments
+were able to synthesize the weave. In contrast, we predict that
+Zn will show a higher energy barrier, and Fe a very large one,
+making these metal choices potentially more challenging in
+woven COF materials. The validation of Cu as a particularly
+suitable choice of metal center for the synthesis, found
+experimentally, together with our prediction for the results for
+other metal centers, showcases the value of this model to play a
+role in the design of woven materials a priori.
+■SIMULATION METHODS
+
+Force Field Development for COF 505. For the COF-505
+model to reproduce the weave's realistic behavior under the physical
+conditions it will experience for chemical sensing and gas adsorption,
+we need to capture how this elastic organic fabric is deformed due to
+changes in temperature and pressure. Using DFT calculations to
+develop the force field would not be appropriate here, since they are
+almost invariably performed at 0 K. But we will need DFT
+calculations (described in the SI) to help us model charge−charge
+interactions. Woven materials contain an inherent porosity. Whether
+compressing the mesh will fully close any of the pores is unknown. We
+validated our COF-505 model by attempting to reproduce two known
+macroscopic properties: (1) experimental elasticity measurements for
+the Young's modulus of COF-505, and (2) orthorhombic unit cell
+parameters for the metallated COF-505, as determined by powder Xray diffraction.1 Unit cell parameters for the demetallated version are
+unknown.
+
+Figure 8. PMFs for Cu(I), Zn(II), and Fe(III) insertion into a
+demetallated COF-505 monomer. The experimental choice, Cu (blue
+dots), is validated by a low insertion free energy barrier. Zn (green)
+shows a higher barrier, and Fe (red) shows a very large one. The
+reaction coordinate is the distance between the metal ion and the
+center of the pore. The initial reaction coordinate occurs at 15 Å and
+the final one at 0 Å; thus, the reaction pathway moves from right to
+left. Energy barriers occur at 6 Å for Cu, 7 Å for Zn, and 8 Å for Fe.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+48964
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+The first task was to determine OPLS force field parameters that
+describe the metallated and demetallated weaves. OPLS captured
+most of the atomic interactions in COF-505.19−22 But there were still
+around 60 missing parameters, including 28 charges, three dihedral
+(4-atom) interactions, and the Cu−N interaction in the metallated
+COF-505. This is an uncommonly large set of missing information,
+which introduced two additional optimization objectives: (1)
+predicting appropriate charges using electrostatic potential calculations and (2) matching missing interatomic potentials against
+energies predicted by DFT. We needed a cyclical method to achieve
+this multiobjective optimization. Determining the charges and the
+choice of DFT optimization were critical stepping stones to
+understand gas diffusion in woven materials. Only once this was
+achieved could we attempt to match macroscopic values for the
+elasticity and metallated crystal structure.
+
+Extensive details of the force field fitting process are given in
+Supporting Information. This includes determination of: (1) charge
+interactions (Section S1.2); (2) metal−ligand, Cu−N, interactions
+(Section S1.3); (3) missing dihedral interactions (Section S1.4); (4)
+crystal lattice structure (Section S1.5); (5) Young's modulus of the
+material (Section S1.6); and (6) selection of a suitable parameter
+optimization strategy (Section S1.7).
+
+For all isobaric-isothermal NPT MD simulations, we use a Nosé-
+Hoover barostat and thermostat. For the transport diffusion studies,
+the sections containing the gas are run in the microcanonical
+ensemble, NVE; the section containing the COF is run under NPT
+conditions. We performed the MD simulations for 1 ns of NPT
+annealing for the COF prior to simulation.
+
+We tested the quality of the model against known experimental
+data (Young's modulus and crystal lattice parameters for metallated
+COF-505). This is a necessary first test of the compromises made in
+the fitting process. As a stronger test of the model, we predicted the
+self-diffusion and non-equilibrium transport diffusion of solutes in
+both COF-505 and COF-506. Methods used for diffusion calculations
+are described in Section S5.
+
+Predicting the Structure and Young's Modulus. The
+parameters for the COF-505 force field that resulted from the
+optimization and parameter fitting approach described in detail in the
+Simulation Methods section and, especially, in Supporting Information are given in Section S1.1. They produced a set of simulated
+lattice parameters for the metallated and demetallated COF-505
+versions shown in Table S2. The demetallated COF-505 structure
+removes the copper atoms which are located at points at which the
+threads interweave. Simulations of the relaxed demetallated unit cell,
+for which no experimental data are available, predicted an x/y/z ratio
+close to 2:1:2. This considerable deformation reflects the flexibility of
+the demetallated structure. This anisotropy was confirmed by looking
+at Table S3, which shows Young's modulus for the metallated and
+demetallated COF-505 materials. Metallated COF-505 is stiffest along
+the z-axis, whereas the demetallated COF-505 has approximately
+equal flexibility in all lattice directions, as we might expect.
+
+The experimental elasticity was reported as an effective Young's
+modulus, assuming no anisotropy. However, since the periodic
+computational cell is orthorhombic,1 the system is not isotropic, as
+our calculations show (in orthorhombic systems, the three directions
+have the relation a ≠b ≠c, but all three angles are equal, α = β = γ =
+90°). Therefore, the directions corresponding to x, y, and z axes
+correspond to lattice directions along a, b, and c, respectively.
+Nevertheless, to compare to the effective experimental value, we
+calculated an average value from our results in the x-, y-, and zdirections, shown in Table S3. The values are close, belying the strong
+anisotropy in metallated COF-505 predicted by the simulations.
+
+Matching the experimentally measured metallated crystal structure
+does not guarantee matching the calculated elasticity. As for the
+crystal structure fitting, we found that the elasticity was highly
+sensitive to the long-range interactions, especially charge. With
+parameterization complete, we use this model to predict how gas
+molecules diffuse in the weave under thermal and mechanical stresses.
+
+Diffusion Calculations. We explored the diffusion of small
+solutes through the pores of COF-505 and 506 and under “transport”
+
+diffusion to observe the impact of a concentration gradient.
+Understanding the diffusion of molecules within the pores of COF-
+505 and COF-506 is important for gas separation-related applications
+of woven materials, which can be difficult to measure experimentally.
+In contrast, MD offers an efficient computational approach to predict
+this diffusion, even in dense materials. The high density of COF-505
+precludes the diffusion of large molecules at room temperature;
+instead, we focus on the diffusion of small molecules of commercial
+interest.
+
+Our first test studied simple spherical atoms of different sizes: He,
+Ne, and Ar.19 We also studied the diffusion of two diatomic
+molecules, O2
+
+31 and N2,32 which are similar in size and shape.33 H2O
+was studied due to its relevance infiltration and separation
+applications. TIP4P was used to model water since it offers a
+reasonable compromise between computational efficiency and charge
+accuracy.34 CO2 is of interest for carbon-capture purposes and offers a
+contrasting shape to H2O. CO2 was modeled using a rigid three-site
+model with EPM2 potential parameters, optimized to give good
+agreement with experimental vapor−liquid coexistence curves.35
+
+Finally, we studied CH4, which is of interest in energy storage
+applications. In order to capture geometric constraints, all-atom OPLS
+parameters were used in this study.1
+
+Self-Diffusion Simulations. For particles which exhibit purely
+diffusive behavior, the self-diffusion coefficient can be calculated from
+the well-known Einstein equation
+
+⟨⟩=
+r
+dDt
+2
+2
+s
+(1)
+
+where ⟨r2⟩is the mean squared displacement (MSD), d is the
+dimensionality, Ds is the self-diffusivity, and t is time. The MSD of
+selected particles was measured using an MD-derived trajectory. We
+used a unit cell of metallated and demetallated COF-505, as well as
+constructed a 2 × 2 × 2 mesh of COF-506-Cu, to resemble a
+homogeneous bulk environment. All systems were annealed using an
+isothermal−isobaric (NPT) ensemble. One of the small molecules of
+interest was randomly inserted into the system, and its trajectory was
+collected over the ensuing ns. This was repeated using 10 random
+initial positions per temperature and pressure. To improve statistics,
+the MSD data were analyzed from multiple time origins: the
+simulation was divided into statistically independent sub-trajectories,
+the number of which was determined based on the degree of
+correlation in the data. The MSD of the particle was calculated from
+each of these windows and averaged over the entire simulation
+trajectory; this tended to yield a linear correlation with time.36
+
+Representation of COF-506. Due to the similarity between
+COF-506 and COF-505, we used the same force field model and
+parameters for COF-506 that we developed for COF-505. Since there
+was no parameter fitting for COF-506, this will serve as a strong
+validation of the transferability of the model and parameters to
+represent other similar woven materials. We adopted literature values
+of the lattice parameters and fractional coordinates of the COF-506-
+Cu unit cell determined by powder X-ray diffraction.24 Compared to
+COF-505, a distinctive geometric feature of the COF-506-Cu unit cell
+is its monoclinic geometry, with a slight tilt in the x−z direction.
+Using a different crystal structure with the same force field and
+parameter set, which we have done here is, itself, a test of the
+robustness of the force field.
+
+Transport Diffusion Simulations. For most practical applications, the transport diffusion is a better measure of transport
+phenomena. Transport diffusion measures diffusion as a function of
+the concentration gradient imposed on the system; the system is
+under non-equilibrium conditions with an associated mass flux. The
+transport diffusion coefficient can be calculated from the Fick's first
+law,37 which (in 1D) is
+
+ρ
+= −
+J
+D
+x
+(d /d )
+t
+
+where J is the mass flux, Dt is the transport diffusion coefficient, ρ is
+the fluid density, and x is the diffusion length.
+
+To create a concentration gradient, we used BD-NEMD. An
+external force is applied at the boundaries of the material in order to
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+48965
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+generate a steady-state density gradient. Periodic boundary conditions
+ensure that no particles are lost. NEMD simulations38 have been used
+to study water permeation,39,40 gas permeability,41 and transport of
+hydrocarbons.42 This approach is similar to dual-control volume
+grand canonical molecular dynamics simulations,43 where a flow is
+generated by connecting the material under study to two reservoirs of
+fluids at different densities. However, BD-NEMD is purely
+deterministic since no stochastic moves, such as particle insertion
+and deletion, are needed.
+
+While previous NEMD studies used a slab of material surrounded
+by the fluid of interest, we chose to use a large aspect ratio periodic
+material. This allowed us to exert thermal and mechanical forces on
+the system without the COF weave contorting to unrealistic shapes. A
+system length of five unit cells was annealed using an isothermal−
+isobaric (NPT) ensemble for 1 ns. Gas molecules were randomly
+placed within the simulation cell44 and briefly equilibrated using an
+isothermal (NVT) ensemble for 10 ps. BD-NEMD simulations were
+then run by applying a constant force to the gas molecules along the
+boundary. An NVT ensemble was employed with a weak harmonic
+force applied to keep the material stationary. Once gas molecules were
+inserted, we used a constant-energy (NVE) ensemble to avoid
+artificially influencing the trajectories of the gas molecules. BD-
+NEMD simulations were run for 5 ns, with data collection occurring
+after the first 0.5 ns. A schematic of the BD-NEMD simulation system
+is shown in Figure 9. To explore any anisotropic diffusional
+
+characteristics, BD-NEMD simulations were performed along the x-,
+y-, and z-lattice directions of the demetallated COF-505 and along the
+x- and y-lattice directions of COF-506-Cu.
+
+Reversible Demetallation Reactions. Experiments use high
+temperatures to demetallize the weave by removing the embedded Cu
+atoms. We focused on the local interactions between the metal ions
+and the nitrogen “pore” in which it resides, as well as the organic
+threads that form the surrounding weave. Thus, instead of modeling
+all the available copper ions in the COF-505 weave, we chose to
+model the reversible demetallation process using a representative
+
+“monomer,” that is, Cu(PBM)2 (Figure S15) as in the parameterization work.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acsami.0c13792.
+
+COF-505 force field parameterization process and
+parameters, diffusivity calculations, pore size distribution, and computational methods and results on
+insertion pathways of different transition metals into
+demetallated COF-505 (PDF)
+■AUTHOR INFORMATION
+Corresponding Author
+
+Paulette Clancy −Robert F. Smith School of Chemical and
+
+Biomolecular Engineering, Cornell University, Ithaca, New York
+14853, United States; Department of Chemical and
+Biomolecular Engineering, The Johns Hopkins University,
+Baltimore, Maryland 21218, United States;
+orcid.org/0000-
+0002-0468-6420; Email: pclancy3@jhu.edu
+
+Authors
+
+Yaset M. Acevedo −Robert F. Smith School of Chemical and
+
+Biomolecular Engineering, Cornell University, Ithaca, New York
+14853, United States;
+orcid.org/0000-0003-1205-5503
+Nikita Sengar −Robert F. Smith School of Chemical and
+
+Biomolecular Engineering, Cornell University, Ithaca, New York
+14853, United States; Department of Chemical and
+Biomolecular Engineering, The Johns Hopkins University,
+Baltimore, Maryland 21218, United States;
+orcid.org/0000-
+0001-7549-2095
+Meng Min −Robert F. Smith School of Chemical and
+
+Biomolecular Engineering, Cornell University, Ithaca, New York
+14853, United States; Department of Chemical and
+Biomolecular Engineering, The Johns Hopkins University,
+Baltimore, Maryland 21218, United States;
+orcid.org/0000-
+0002-8444-4287
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acsami.0c13792
+
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+Y.M.A. thanks Cornell's Colman Fellowship and the Cornell
+Family Foundation for support. N.S. and P.C. thank the Johns
+Hopkins University for funding this work. The extensive
+computational resources needed for this study were provided
+by Cornell's Institute for Computational Science and Engineering and from the computational resources available at the
+Maryland Advanced Research Computing Center (MARCC),
+which is partially funded by the State of Maryland.
+■REFERENCES
+
+(1) Liu, Y.; Ma, Y.; Zhao, Y.; Sun, X.; Gandara, F.; Furukawa, H.;
+Liu, Z.; Zhu, H.; Zhu, C.; Suenaga, K.; Oleynikov, P.; Alshammari, A.
+S.; Zhang, X.; Terasaki, O.; Yaghi, O. M. Weaving of Organic Threads
+into a Crystalline Covalent Organic Framework. Science 2016, 351,
+365−369.
+(2) Champsaur, A. M.; Mézière, C.; Allain, M.; Paley, D. W.;
+Steigerwald, M. L.; Nuckolls, C.; Batail, P. Weaving Nanoscale Cloth
+
+Figure 9. (a) Simulation cell for BD-NEMD calculations of He
+transport diffusion through COF-505. Force is only exerted on He
+atoms within the force region. Elsewhere, atoms are simulated within
+a microcanonical NVE ensemble. Brown atoms represent He (shown
+larger for clarity), dark blue atoms are nitrogen, and teal-colored
+atoms are carbon. Hydrogen atoms omitted for clarity. (b) Close-up
+view of He atoms penetrating the COF weave structure. The blue
+horizontal lines denote the corners of the unit cell.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+48966
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+through Electrostatic Templating. J. Am. Chem. Soc. 2017, 139,
+11718−11721.
+(3) Zhao, Y.; Guo, L.; Gándara, F.; Ma, Y.; Liu, Z.; Zhu, C.; Lyu, H.;
+Trickett, C. A.; Kapustin, E. A.; Terasaki, O.; Yaghi, O. M. A Synthetic
+Route for Crystals of Woven Structures, Uniform Nanocrystals, and
+Thin Films of Imine Covalent Organic Frameworks. J. Am. Chem. Soc.
+2017, 139, 13166−13172.
+(4) Rungtaweevoranit, B.; Diercks, C. S.; Kalmutzki, M. J.; Yaghi, O.
+M. Spiers Memorial Lecture: Progress and prospects of reticular
+chemistry. Faraday Discuss. 2017, 201, 9−45.
+
+(5) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, Crystalline, Covalent Organic Frameworks.
+Science 2005, 310, 1166−1170.
+
+(6) El-Kaderi, H. M.; Hunt, J. R.; Mendoza-Cortés, J. L.; Côté, A. P.;
+Taylor, R. E.; O'Keeffe, M.; Yaghi, O. M. Designed Synthesis of 3D
+Covalent Organic Frameworks. Science 2007, 316, 268−272.
+
+(7) Yu, J.-T.; Chen, Z.; Sun, J.; Huang, Z.-T.; Zheng, Q.-Y.
+Cyclotricatechylene-based Porous Crystalline Material: Synthesis and
+Applications in Gas Storage. J. Mater. Chem. 2012, 22, 5369−5373.
+
+(8) Li, Y.; Yang, R. T. Hydrogen Storage in Metal-Organic and
+Covalent-Organic Frameworks by Spillover. AIChE J. 2007, 54, 269−
+279.
+(9) Furukawa, H.; Yaghi, O. M. Storage of Hydrogen, Methane, and
+Carbon Dioxide in Highly Porous Covalent Organic Frameworks for
+Clean Energy Applications. J. Am. Chem. Soc. 2009, 131, 8875−8883.
+
+(10) Spitler, E. L.; Dichtel, W. R. Lewis Acid-Catalysed Formation of
+Two-Dimensional Phthalocyanine Covalent Organic Frameworks.
+Nat. Chem. 2010, 2, 672−677.
+
+(11) Ding, S.-Y.; Gao, J.; Wang, Q.; Zhang, Y.; Song, W.-G.; Su, C.-
+Y.; Wang, W. Construction of Covalent Organic Framework for
+Catalysis: Pd/COF-LZU1 in Suzuki-Miyaura Coupling Reaction. J.
+Am. Chem. Soc. 2011, 133, 19816−19822.
+
+(12) Dalapati, S.; Jin, S.; Gao, J.; Xu, Y.; Nagai, A.; Jiang, D. An
+Azine-Linked Covalent Organic Framework. J. Am. Chem. Soc. 2013,
+135, 17310−17313.
+(13) Smit, B.; Maesen, T. L. M. Molecular Simulations of Zeolites:
+Adsorption, Diffusion, and Shape Selectivity. Chem. Rev. 2008, 108,
+4125−4184.
+(14) Skoulidas, A. I.; Sholl, D. S. Self-Diffusion and Transport
+Diffusion of Light Gases in Metal-Organic Framework Materials
+Assessed using Molecular Dynamics Simulations. J. Phys. Chem. B
+2005, 109, 15760−15768.
+(15) Skoulidas, A. I.; Sholl, D. S. Molecular Dynamics Simulations of
+Self-Diffusivities, Corrected Diffusivities, and Transport Diffusivities
+of Light Gases in Four Silica Zeolites to Assess Influences of Pore
+Shape and Connectivity. J. Phys. Chem. A 2003, 107, 10132−10141.
+
+(16) Koo, B. T.; Clancy, P. Towards Optimal Packing and Diffusion
+of Fullerene Molecules in the Pc-PBBA Covalent Organic Framework.
+Mol. Simul. 2014, 40, 58−70.
+
+(17) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a
+Generic Force Field for Molecular Simulations. J. Phys. Chem. 1990,
+94, 8897−8909.
+(18) MacKerell, A. D., Jr.; Bashford, D.; Bellott, M.; Dunbrack, R. L.,
+Jr.; Evanseck, J. D.; Field, M. J.; Fischer, S.; Gao, J.; Guo, H.; Ha, S.;
+Joseph-McCarthy, D.; Kuchnir, L.; Kuczera, K.; Lau, F. T. K.; Mattos,
+C.; Michnick, S.; Ngo, T.; Nguyen, D. T.; Prodhom, B.; Reiher, W. E.;
+Roux, B.; Schlenkrich, M.; Smith, J. C.; Stote, R.; Straub, J.;
+Watanabe, M.; Wiórkiewicz-Kuczera, J.; Yin, D.; Karplus, M. All-Atom
+Empirical Potential for Molecular Modeling and Dynamics Studies of
+Proteins. J. Phys. Chem. B 1998, 102, 3586−3616.
+
+(19) Jorgensen, W. L.; Maxwell, D. S.; Tirado-Rives, J. Development
+and Testing of the OPLS All-Atom Force Field on Conformational
+Energetics and Properties of Organic Liquids. J. Am. Chem. Soc. 1996,
+118, 11225−11236.
+(20) Canongia Lopes, J. N.; Pádua, A. A. H. Molecular Force Field
+for Ionic Liquids III: Imidazolium, Pyridinium, and Phosphonium
+Cations; Chloride, Bromide, and di-Cyanamide Anions. J. Phys. Chem.
+B 2006, 110, 19586−19592.
+
+(21) Dahlgren, M. K.; Schyman, P.; Tirado-Rives, J.; Jorgensen, W.
+L. Characterization of Biaryl Torsional Energetics and its Treatment
+in OPLS All-Atom Force Fields. J. Chem. Inf. Model. 2013, 53, 1191−
+1199.
+(22) Robertson, M. J.; Tirado-Rives, J.; Jorgensen, W. L. Improved
+Peptide and Protein Torsional Energetics with the OPLS-AA Force
+Field. J. Chem. Theory Comput. 2015, 11, 3499−3509.
+
+(23) Heinz, H.; Lin, T.-J.; Kishore Mishra, R.; Emami, F. S.
+Thermodynamically Consistent Force Fields for the Assembly of
+Inorganic, Organic, and Biological Nanostructures: The INTERFACE
+Force Field. Langmuir 2013, 29, 1754−1765.
+
+(24) Liu, Y.; Ma, Y.; Yang, J.; Diercks, C. S.; Tamura, N.; Jin, F.;
+Yaghi, O. M. Molecular Weaving of Covalent Organic Frameworks for
+Adaptive Guest Inclusion. J. Am. Chem. Soc. 2018, 140, 16015−16019.
+
+(25) Zeng, H.; Liu, Y.; Liu, H. Adsorption and Diffusion of CO2 and
+CH4 in Covalent Organic Frameworks: An MC/MD Simulation
+Study. Mol. Simul. 2018, 44, 1244−1251.
+
+(26) Lee, J. Y.; Yun, T. S.; Santamarina, J. C.; Ruppel, C.
+Observations Related to Tetrahydrofuran and Methane Hydrates for
+Laboratory Studies of Hydrate-Bearing Sediments. Geochem., Geophys., Geosyst. 2007, 8, Q06003.
+
+(27) Schäfer, L. V.; Müller, E. M.; Gaub, H. E.; Grubmüller, H.
+Elastic Properties of Photo-Switchable Azobenzene Polymers from
+Molecular Dynamics Simulations. Angew. Chem., Int. Ed. 2007, 46,
+2232−2237.
+(28) Lopes, J. N. C.; Pádua, A. A. H.; Shimizu, K. Molecular Force
+Field for Ionic Liquids IV: Tri-Alkylimidazolium and Alkoxycarbonyl-
+Imidazolium Cations; Alkylsulfonate and Alkylsulfate Anions. J. Phys.
+Chem. B 2008, 112, 5039−5046.
+
+(29) Lin, S.; Diercks, C. S.; Zhang, Y.-B.; Kornienko, N.; Nichols, E.
+M.; Zhao, Y.; Paris, A. R.; Kim, D.; Yang, P.; Yaghi, O. M.; Chang, C.
+J. Covalent Organic Frameworks Comprising Cobalt Porphyrins for
+Catalytic CO2 Reduction in Water. Science 2015, 349, 1208−1213.
+
+(30) Shannon, R. D. Revised Effective Ionic Radii and Systematic
+Studies of Interatomic Distances in Halides and Chalcogenides. Acta
+Crystallogr., Sect. A: Cryst. Phys., Diffr., Theor. Gen. Crystallogr. 1976,
+32, 751−767.
+(31) Klein, M. L.; Levesque, D.; Weis, J.-J. Molecular-Dynamics
+Study of Solid γ-O2. Phys. Rev. B 1980, 21, 5785−5792.
+
+(32) Murthy, C. S.; Singer, K.; Klein, M. L.; McDonald, I. R.
+Pairwise Additive Effective Potentials for Nitrogen. Mol. Phys. 2006,
+41, 1387−1399.
+(33) Arora, G.; Sandler, S. I. Mass Transport of O2 and N2 in
+Nanoporous Carbon (C168 Schwarzite) using a Quantum Mechanical
+Force Field and Molecular Dynamics Simulations. Langmuir 2006, 22,
+4620−4628.
+(34) Jorgensen, W. L.; Chandrasekhar, J.; Madura, J. D.; Impey, R.
+W.; Klein, M. L. Comparison of Simple Potential Functions for
+Simulating Liquid Water. J. Chem. Phys. 1983, 79, 926−935.
+
+(35) Harris, J. G.; Yung, K. H. Carbon Dioxide's Liquid-Vapor
+Coexistence Curve and Critical Properties as Predicted by a Simple
+Molecular Model. J. Phys. Chem. 1995, 99, 12021−12024.
+
+(36) Frenkel, D.; Smit, B. Understanding Molecular Simulation: From
+Algorithms to Applications; Elsevier (formerly published by Academic
+Press), 2002; Vol. 1.
+
+(37) Bird, R. B.; Stewart, W. E.; Lightfoot, E. N. Transport
+Phenomena, 2nd ed.; Wiley: New York, 2002.
+
+(38) Frentrup, H.; Avendaño, C.; Horsch, M.; Salih, A.; Müller, E. A.
+Transport Diffusivities of Fluids in Nanopores by Non-Equilibrium
+Molecular Dynamics Simulation. Mol. Simul. 2012, 38, 540−553.
+
+(39) Turgman-Cohen, S.; Araque, J. C.; Hoek, E. M. V.; Escobedo,
+F. A. Molecular Dynamics of Equilibrium and Pressure-Driven
+Transport Properties of Water through LTA-type Zeolites. Langmuir
+2013, 29, 12389−12399.
+(40) Daly, K. B.; Benziger, J. B.; Panagiotopoulos, A. Z.;
+Debenedetti, P. G. Molecular Dynamics Simulations of Water
+Permeation Across Na on Membrane Interfaces. J. Phys. Chem. B
+2014, 118, 8798−8807.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+48967
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+(41) Frentrup, H.; Hart, K.; Colina, C.; Müller, E. In silico
+Determination of Gas Permeabilities by Non-Equilibrium Molecular
+Dynamics: CO2 and He Through PIM-1. Membranes 2015, 5, 99−
+119.
+(42) Collell, J.; Galliero, G.; Vermorel, R.; Ungerer, P.;
+Yiannourakou, M.; Montel, F.; Pujol, M. Transport of Multicomponent Hydrocarbon Mixtures in Shale Organic Matter by
+Molecular Simulations. J. Phys. Chem. C 2015, 119, 22587−22595.
+
+(43) Boţan, A.; Vermorel, R.; Ulm, F.-J.; Pellenq, R. J.-M. Molecular
+Simulations of Supercritical Fluid Permeation Through Disordered
+Microporous Carbons. Langmuir 2013, 29, 9985−9990.
+
+(44) Martínez, L.; Andrade, R.; Birgin, E. G.; Martínez, J. M.
+PACKMOLA Package for Building Initial Configurations for
+Molecular Dynamics Simulations. J. Comput. Chem. 2009, 30,
+2157−2164.
+
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+
+https://dx.doi.org/10.1021/acsami.0c13792
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968
+48968
+
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​12/​43/​48957/​18437891/​am0c13792.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026

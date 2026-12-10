@@ -1,0 +1,1828 @@
+Topology-Driven Node−Linker Coupling Enables Exceptional
+Thermal and Mechanical Performance in Covalent Organic
+Frameworks
+Achyut Subedi, Patrick E. Hopkins, and Ashutosh Giri*
+Cite This: ACS Nano 2026, 20, 18359−18372
+Read Online
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+ABSTRACT: Materials that combine low density with high
+thermal and mechanical performance are essential for applications
+ranging from thermal management to lightweight structural
+systems, yet such combinations are rarely achieved in porous
+solids due to intrinsic trade-offs between porosity, stiffness, and
+heat transport. Here, we demonstrate that covalent organic
+frameworks (COFs) can overcome this limitation through
+topology-driven control of node−linker coupling. Using a high-
+fidelity computational framework that integrates density functional
+tight binding with machine-learned interatomic potentials, we
+systematically investigate thermal transport and elastic behavior in
+three-dimensional COFs with nearly identical chemistry and
+density but distinct topologies. With our emergent computational
+framework for modeling phonon transport, we show that framework topology alone can tune thermal conductivity by more than an
+order of magnitude and elastic modulus by nearly a factor of 10, with optimized COFs exhibiting room-temperature thermal
+conductivities exceeding 10 W m−1 K−1 and Young’s moduli approaching ∼160 GPa, which are values uncommon for nanoporous
+polymers. Spectral and heat-flux decomposition analyses reveal that cooperative node−linker vibrational coupling enables long
+phonon lifetimes and mean free paths comparable to those of fully dense inorganic crystals, while simultaneously enhancing
+mechanical rigidity through balanced stress distribution. In contrast, such correlated transport is suppressed in metal−organic
+frameworks due to mass mismatch and bond heterogeneity. These findings establish node−linker topology as a powerful and general
+design principle for simultaneously optimizing thermal and mechanical performance in nanoporous materials, providing a framework
+for the design of lightweight thermomechanical materials.
+KEYWORDS: reticular materials, machine-learned interatomic potentials, thermal transport, phonon dynamics, node−linker coupling,
+topology−property relationships
+■INTRODUCTION
+Materials that combine low density with exceptional
+mechanical and thermal transport properties are critical for
+emerging technologies such as flexible optoelectronics,1,2
+thermal management in integrated circuits,3,4 aerospace
+structures,5,6 and energy devices.7,8 Achieving this combination
+within a single material platform, however, remains a
+fundamental challenge. Porous solids, while attractive due to
+their ultralight weight and high surface area, typically suffer
+from mechanical fragility and suppressed thermal conductivity
+as a direct consequence of their void-rich architectures.9−12
+This long-standing trade-off between porosity, stiffness, and
+heat transport has constrained the deployment of nanoporous
+materials in the aforementioned applications.
+Covalent organic frameworks (COFs) represent a distinct
+opportunity to overcome these limitations. As crystalline,
+nanoporous polymers assembled from lightweight organic
+building blocks, COFs offer unparalleled structural and
+chemical tunability through rational selection of nodes, linkers,
+and topology.13−19 Since their introduction, COFs have been
+explored extensively for gas storage and separation,16,17,20−22
+catalysis,23−28 energy storage,29 optoelectronics,30 and sens-
+ing,31 owing to their ordered pore networks, low density, and
+modular design. Despite these advantages, COFs are generally
+regarded as mechanically compliant and thermally insulat-
+ing,32−34 assumptions that have limited their consideration for
+applications requiring robust thermomechanical performance.
+Received:
+March 10, 2026
+Revised:
+May 20, 2026
+Accepted:
+May 21, 2026
+Published: June 12, 2026
+Article
+www.acsnano.org
+© 2026 American Chemical Society
+18359
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+Much of what is currently known about thermomechanical
+behavior in porous crystalline solids originates from inves-
+tigations of metal−organic frameworks (MOFs), which follow
+reticular construction principles closely related to those of
+covalent organic frameworks (COFs). In the case of MOFs, a
+substantial body of experimental and computational work has
+clarified how mechanical response is dictated by framework
+topology, metal−ligand bonding motifs, and pore architec-
+ture.35−48 By comparison, the mechanical behavior of COFs
+has received far less systematic attention. For layered two-
+dimensional COFs, recent studies indicate that elastic
+properties are highly sensitive to linkage chemistry and
+network topology,49,50 as well as to interlayer stacking
+arrangements,51 and the presence of structural defects.52,53 In
+contrast, experimental and computational data for three-
+dimensional COFs remain sparse, with reported bulk moduli
+typically falling within the range of 5−20 GPa, values that are
+comparable to (or slightly lower than) those observed for
+MOFs of similar porosity.32,54 Notably, specific structural
+motifs such as rotational freedom of functional groups in 2D
+frameworks,55 and framework interpenetration in 3D archi-
+tectures,56 have been shown to substantially increase
+mechanical stiffness. Despite these advances, the immense
+chemical diversity and topological flexibility inherent to COFs
+mean that robust, transferable structure−property relationships
+for predicting their mechanical response remain largely
+undeveloped.
+A comparable disparity is evident in the current under-
+standing of thermal transport behavior in COFs. Foundational
+knowledge of heat conduction in nanoporous crystalline solids
+has largely been shaped by investigations of metal−organic
+frameworks and zeolites. These materials generally display
+relatively low thermal conductivities on the order of ∼0.3−1 W
+m−1 K−1,57−80 a behavior commonly attributed to enhanced
+phonon scattering driven by pronounced mass contrast
+between heavy inorganic nodes and comparatively light organic
+linkers, as comprehensively summarized in the review by
+Nguyen et al.81 COFs, composed entirely of light elements
+connected through extended covalent networks, offer a
+fundamentally different platform in which thermal transport
+can be more effectively engineered. Measurements and
+simulations by Evans et al.3 provided the first direct evidence
+of anisotropic thermal transport in 2D COFs, demonstrating
+that in-plane thermal conductivity along covalent bonds can be
+several times higher than cross-plane transport mediated by
+van der Waals interactions. Building on this work, later
+molecular dynamics investigations, despite relying largely on
+empirical force fields, have demonstrated that COF thermal
+conductivities vary widely as a function of framework density,
+pore topology, linker rigidity, guest molecule loading, and the
+presence of interpenetrated networks.55,56,82−92
+Despite these advances, a coherent and predictive under-
+standing of structure−property relationships in COFs remains
+largely undeveloped. This shortfall arises from fundamental
+limitations in the theoretical and computational tools currently
+available. On one hand, molecular dynamics simulations are
+widely employed but often depend on empirical force fields,
+which, while computationally efficient, can compromise
+predictive accuracy.33 On the other hand, first-principles
+approaches such as density functional theory provide higher
+fidelity but are rarely tractable for COFs, whose unit cells
+frequently contain hundreds to thousands of atoms. Accurate
+modeling of thermal transport further compounds this
+challenge, as Boltzmann transport equation analyses require
+large supercells and the explicit calculation of second- and
+third-order interatomic force constants, leading to prohibitive
+computational cost. Consequently, large-scale or high-
+throughput studies typically adopt generic force fields such
+as the Universal Force Field (UFF),32,60,92 enabling rapid
+screening at the expense of fidelity. While such approaches
+capture broad trends, they struggle to resolve subtle vibrational
+correlations, anisotropic bonding environments, and topology-
+dependent transport mechanisms, thereby limiting quantitative
+predictions of thermal conductivity, mechanical response, and
+their interdependence.
+Machine-learned interatomic potentials (MLIPs) offer a
+promising route to overcome this bottleneck by combining
+near−quantum-mechanical accuracy with classical MD effi-
+ciency.93 When trained on high-quality reference data, MLIPs
+can accurately reproduce energies, forces, and stresses while
+enabling simulations at length and time scales inaccessible to
+first-principles methods. Density Functional Tight Binding
+(DFTB), an approximate quantum mechanical method derived
+from DFT,94,95 provides an ideal balance of accuracy and
+efficiency for generating such training data in large unit cell
+organic frameworks, capturing both covalent bonding and
+dispersive interactions at a fraction of the computational cost
+of full DFT.
+In this work, we integrate DFTB-based reference calcu-
+lations with state-of-the-art machine-learned interatomic
+potentials to establish a high-fidelity, scalable framework for
+probing the thermal transport characteristics and mechanical
+behavior in nanoporous organic frameworks. We focus on two
+COFs identified from our prior high-throughput screening that
+possess nearly identical densities but exhibit thermal
+conductivities differing by more than an order of magnitude,92
+along with the prototypical MOF-5 as a point of comparison.
+Using large-scale equilibrium molecular dynamics simulations,
+we demonstrate that framework topology and node−linker
+connectivity alone (independent of chemistry and density) can
+tune thermal conductivity by over an order of magnitude and
+elastic stiffness by nearly a factor of 10.
+Beyond property prediction, this work provides direct
+microscopic insight into the mechanisms governing heat
+transport in reticular materials. By decomposing the heat
+current into node, linker, and cross-correlation components,
+we demonstrate that cooperative node−linker vibrational
+coupling constitutes a dominant heat-transport channel in
+COFs, while remaining negligible in MOFs due to mass-
+induced dynamical mismatch and bond heterogeneity. This
+correlated transport is further associated with markedly
+enhanced phonon lifetimes and extended mean free paths,
+with heat-carrying acoustic modes sustaining transport over
+length scales of several hundred nanometers, which are
+comparable to those observed in fully dense inorganic solids
+such as crystalline silicon. Topologically optimized frameworks
+also exhibit suppressed vibrational disorder, enabling coherent
+phonon propagation despite their nanoporous architecture.
+Strikingly, the same architectural features that promote
+efficient thermal transport simultaneously enhance mechanical
+rigidity, revealing a direct and previously unexplored coupling
+between thermal and mechanical performance in porous
+crystalline polymers. Together, these findings establish
+node−linker topology as a powerful design lever for
+concurrently optimizing thermal and mechanical properties
+in COFs. The combined DFTB−MLIP framework presented
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18360
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+here enables accurate, large-scale simulations of complex
+reticular materials and provides a generalizable pathway for the
+rational design of next-generation nanoporous systems with
+enhanced thermomechanical performance.
+■RESULTS AND DISCUSSION
+Figure 1a,b show the schematics of the two 3D COFs in which
+triazine (Figure 1a) and pyridazine (Figure 1b) linkers connect
+the same molecular node, giving rise to distinct framework
+topologies, denoted as ins and mdf, respectively. In the triazine-
+based ins-COF, the node is three-connected, with each linker
+forming three covalent bonds, whereas in the pyridazine-based
+mdf-COF the node is four-connected, with each linker forming
+only two covalent bonds to the node (Figure 1c). This pair of
+COFs therefore provides an ideal platform for isolating
+topological effects, as the frameworks exhibit closely matched
+chemical composition, mass density, and void fractionfactors
+that are known to strongly influence both thermal and
+mechanical properties. By minimizing these confounding
+variables, this comparison enables direct insight into
+structure−property relationships governed by topology rather
+than density, thereby challenging the conventional assumption
+that thermomechanical performance in nanoporous materials is
+primarily density-controlled. The COFs studied here were
+selected from the in silico database reported by Mercado et
+al.,97 in which candidate structures were designed to favor
+reversible bond formation on time scales that permit defect
+healing during self-assembly, facilitating the formation of
+extended crystalline frameworks stabilized by strong covalent
+bonds.17,97,98
+We first compute the temperature-dependent thermal
+conductivity of the COFs along the three principal crystallo-
+graphic directions using the Green−Kubo (GK) formalism, as
+shown in Figure 1d. Because experimental measurements of
+single-crystal COFs are currently unavailable, we validate our
+computational framework by applying the same DFTB−MLIP
+approach to the prototypical MOF-5, for which reliable
+experimental thermal conductivity data exist. Details of the
+computational methodology are provided in the Methods
+section. The excellent agreement between the thermal
+conductivity of MOF-5 predicted by our framework and
+experimental measurements (Figure 1d),96 together with the
+close correspondence between phonon dispersion relations
+obtained from first-principles calculations and those predicted
+by the DFTB−MLIP model (as we discuss in more detail
+below), establishes the accuracy and reliability of our approach.
+This validation provides strong confidence in the thermal
+transport predictions reported here for the COF structures.
+The pronounced structural anisotropy of the ins-COF
+(Figure 1a) is directly reflected in its directional thermal
+transport behavior. As shown in Figure 1d, the thermal
+conductivity along the x-direction reaches ∼13.3 ± 1.3 W m−1
+K−1 at room temperature, substantially exceeding that along
+the y- and z-directions. In contrast, the mdf-COF exhibits a
+more isotropic framework topology and correspondingly lower
+thermal conductivity in all directions, highlighting the critical
+Figure 1. Structural motifs and thermal transport behavior of two covalent organic frameworks (COFs) with distinct network connectivities. (a, b)
+Representative crystal structures of the triazine-linked ins-COF (a) and the pyridazine-linked mdf-COF (b), constructed from the same molecular
+building block but differing in node connectivity. (c) In ins-COF, the admantane-derived node is three-connected with each linker forming three
+covalent bonds, whereas in mdf-COF the node is four-connected with each linker forming two covalent bonds. (d) Temperature-dependent
+thermal conductivities along the principal crystallographic directions for both COFs, highlighting an order-of-magnitude enhancement in thermal
+conductivity for ins-COF relative to mdf-COF. For comparison, data for MOF-5 are also shown, exhibiting consistently lower thermal conductivity
+across the full temperature range. The experimental thermal conductivity of MOF-596 at room temperature is also included, showing excellent
+agreement with the MLIP-predicted value and validating our computational approach. The elevated thermal conductivity of ins-COF is
+accompanied by pronounced anisotropy, reflecting directional heat transport arising from its pore architecture. (e) Comparison of thermal
+conductivity versus mass density for a broad range of porous and low density materials, including aerogels, MOFs, zeolites, polymers, and COFs.
+While zeolites generally exhibit higher thermal conductivities due to their greater mass densities, ins-COF uniquely combines ultralow density with
+thermal conductivity exceeding even that of zeolites, underscoring the potential of tailored COF architectures for lightweight, thermally conductive
+materials.
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18361
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+role of framework connectivity in governing heat transport.
+The thermal conductivity of the ins-COF along the x-direction
+also displays a stronger temperature dependence than in the
+transverse directions, indicative of enhanced anharmonic
+phonon−phonon (Umklapp) scattering along the primary
+transport pathway. Notably, deviations from the ideal
+crystalline 1/T temperature scaling observed in all directions
+can be attributed to additional vibrational scattering at pore
+walls, which becomes significant in nanoporous architectures.33
+Because the characteristic pore dimension along the x-
+direction is smaller (Figure 1a), pore-wall scattering is more
+effective in limiting transport along the transverse directions,
+leading to reduced thermal conductivity in those orientations
+despite the overall anisotropy. Importantly, both COFs exhibit
+substantially higher thermal conductivity than MOF-5, under-
+scoring the advantages of lightweight, covalently bonded
+frameworks for thermal transport. The microscopic origins of
+this enhanced performance are examined in detail in the
+following discussions.
+It is instructive to compare the thermal transport predictions
+obtained using our DFTB−MLIP framework with those
+derived from widely used empirical force fields, particularly
+the Universal Force Field (UFF), as shown in Figure S1
+(Supporting Information). While UFF qualitatively captures
+the presence of anisotropic thermal transport (most notably in
+the ins-COF) it substantially overestimates the magnitude of
+the thermal conductivity, especially along the high-conductivity
+direction, where deviations of up to a factor of 4 are observed.
+A similar overprediction is evident for the prototypical MOF-5,
+for which experimental benchmarks are available. These
+discrepancies indicate that although empirical force fields
+such as UFF are valuable for rapid screening and relative
+comparisons across large libraries of framework structures, they
+lack the fidelity required for quantitative predictions of thermal
+conductivity. In particular, their inability to accurately capture
+anharmonic interactions and subtle node−linker vibrational
+coupling leads to systematic overestimation of heat transport in
+nanoporous frameworks. Our results therefore underscore the
+need for caution when interpreting absolute thermal
+conductivity values obtained from empirical potentials and
+highlight the importance of first-principles-informed, machine-
+learned approaches for reliable thermophysical predictions in
+reticular materials.
+To place the thermal conductivity values predicted by our
+DFTB−MLIP framework in a broader materials context, we
+compare the room-temperature conductivities of the COFs
+studied here with those of other low-density porous solids,
+including zeolites, MOFs, and aerogels, as summarized in
+Figure 1e. Zeolites typically exhibit higher thermal conductiv-
+ities than most reticular frameworks, largely due to their higher
+mass densities and more compact inorganic networks. In
+contrast, MOFs generally display ultralow thermal conductiv-
+ities, often around 0.3 W m−1 K−1, a behavior commonly
+attributed to strong vibrational scattering and short phonon
+mean free paths arising from their porous architectures and
+pronounced mass mismatch between nodes and linkers.
+Aerogels similarly exhibit some of the lowest reported thermal
+conductivities, reflecting extreme porosity and highly disor-
+dered structures that suppress coherent phonon transport.
+Against this backdrop, COFs occupy a distinct regime. In
+recent experimental work, we demonstrated that (layered)
+COF-5 simultaneously achieves relatively high thermal
+conductivity (1 W m−1 K−1 along the nonbonded direction)
+at low mass density (0.55 g cm−3), which we attributed to its
+long-range crystalline order and lightweight framework
+composed of strong covalent bonds. Building on this
+Figure 2. Vibrational origins of thermal transport in two COFs studied. (a) Phonon density of states (DOS) for ins-COF and mdf-COF,
+highlighting the enhanced population of low-frequency vibrational modes in ins-COF. (b, c) Frequency-resolved spectral thermal conductivity (left
+axis) and accumulated thermal conductivity (right axis) for ins-COF (b) and mdf-COF (c), demonstrating that heat transport in both frameworks is
+dominated by low-frequency vibrational modes, with a markedly larger contribution from modes below ∼10 THz in ins-COF.
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18362
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+foundation, the systematic atomistic simulations presented
+here reveal that appropriately designed COF topologies can
+support thermal conductivities exceeding 10 W m−1 K−1 at
+room temperature, which are values that are unrivaled among
+nanoporous, low-density materials. These results underscore
+the unique potential of COFs to transcend the conventional
+trade-off between low density and efficient heat transport
+through topology-driven control of vibrational properties.
+To further place these predictions in an experimentally
+relevant context, we include a comparison with measured
+thermal conductivities of representative MOF-, COF-, and
+polymer-based materials in Figure 1e. These include measure-
+ments on highly crystalline edge-on 2D polyamide (v2DPA),99
+COF-300 powder,100 P3HT films,101 layered 2D COF-5
+measured along the cross-plane (nonbonded) direction,3
+several 2D COF thin films measured along the in-plane
+bonded layers,102 as well as single crystals of MOF-5 and thin
+films of HKUST-1.96,103 While these materials differ in
+dimensionality, morphology, and measurement orientation
+from the ideal three-dimensional COFs studied here, they
+provide important experimental benchmarks for low-density
+polymeric and reticular systems.
+This comparison shows that the predicted thermal
+conductivity of ins-COF exceeds experimentally reported
+values for many polymeric and organic framework-based
+materials by more than an order of magnitude at comparable
+densities. This result highlights the central finding of this work:
+framework topology, independent of chemistry and density,
+can enable highly efficient phonon transport in nanoporous
+polymers. At the same time, it is important to distinguish
+between the intrinsic thermal conductivities predicted by
+molecular dynamics simulations and experimentally measured
+values. The simulations reported here correspond to ideal,
+defect-free, periodic crystals, whereas experimentally synthe-
+sized COF films and powders are typically nanocrystalline and
+contain grain boundaries, stacking disorder, residual defects,
+Figure 3. Individual mode-level analysis of phonon properties in nanoporous frameworks. (a−c) Longitudinal and transverse dynamical structure
+factors (CL(q, ω) and CT(q, ω)) for MOF-5, mdf-COF, and ins-COF, illustrating differences in phonon dispersion and mode broadening; brighter,
+sharper features indicate longer-lived, more weakly scattered phonons. (d) Frequency-dependent phonon lifetimes extracted from spectral energy
+density analysis, showing systematically longer lifetimes for low-frequency modes in ins-COF compared to mdf-COF. (e) Corresponding frequency-
+dependent phonon mean free paths, confirming that extended low-frequency phonons in ins-COF underpin its enhanced thermal conductivity
+relative to mdf-COF. (f) Callaway-type fit to the temperature-dependent thermal conductivity obtained from equilibrium MD simulations for our
+ins-COF along the high-thermal conductivity direction. The bulk model includes intrinsic Umklapp-like scattering and a residual frequency-
+dependent scattering term, but no boundary scattering. The fit captures the intrinsic temperature dependence of the ideal defect-free COF crystal
+and serves as the reference bulk conductivity for finite-size analysis. Predicted effect of 20−100 nm characteristic grain size or film thickness on the
+temperature-dependent thermal conductivity. The finite-size curve is obtained by applying the MFP-based suppression function to the fitted
+intrinsic Callaway kernel.The open circle represents the 20 nm NEMD result, showing good agreement with the model.
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18363
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+and interfaces. These microstructural features introduce
+additional phonon scattering channels that are not present in
+the intrinsic simulations. The calculated thermal conductivities
+should therefore be interpreted as upper-bound values that
+reflect the intrinsic transport capability enabled by topology
+and node−linker coupling, rather than direct predictions for
+polycrystalline samples.
+To gain deeper insight into the origin of the contrasting
+thermal transport behavior of the two COFs, we analyze their
+vibrational properties through the phonon density of states
+(DOS; Figure 2a) and the frequency-resolved contributions to
+thermal conductivity (Figure 2b−c). While both frameworks
+exhibit vibrational spectra spanning a broad frequency range, a
+pronounced distinction emerges in the low-frequency regime
+below ∼10 THz. In this region, ins-COF displays a
+substantially higher density of vibrational modes that follow
+Debye-like scaling, indicative of collective, extended vibrations.
+As a consequence, low-frequency modes dominate heat
+transport in ins-COF, with phonons below 10 THz accounting
+for up to ∼90% of the total heat flux. In contrast, the low
+thermal conductivity mdf-COF derives only ∼60% of its heat
+transport from this same frequency window, reflecting a
+reduced population and effectiveness of low-frequency heat-
+carrying modes.
+Despite vibrational states extending to frequencies as high as
+∼50 THz in both frameworks, the spectral decomposition of
+thermal conductivity reveals that heat transport is over-
+whelmingly governed by low-frequency vibrations. This
+observation underscores the critical role of long-wavelength
+phonons in determining thermal transport in porous organic
+frameworks and motivates a closer examination of how
+structural features influence phonon dynamics in this regime.
+To elucidate the microscopic origins of these differences, we
+performed spectral energy density (SED) analyses to resolve
+phonon dispersions, lifetimes, and frequency-dependent mean
+free paths. These quantities were extracted from the
+longitudinal and transverse dynamical structure factors, CL(q,
+ω) and CT(q, ω), calculated for thermally equilibrated systems
+at room temperature (see Methods section for details). The
+dynamical structure factor characterizes the self-correlation of
+mass-current fluctuations, with high-intensity features in the
+spectral maps corresponding to vibrational modes that
+contribute most strongly to heat transport.
+We first examine the low−thermal-conductivity reference
+system, MOF-5, which exhibits pronounced peak broadening
+in both longitudinal and transverse spectra, indicative of
+strongly anharmonic vibrational dynamics. Importantly, our
+DFTB−MLIP framework accurately reproduces the phonon
+dispersion of MOF-5, showing excellent agreement with first-
+principles DFT calculations (Figure 3a), thereby validating the
+reliability of our approach. The minor discrepancies observed
+arise from temperature-dependent anharmonic effects that are
+not captured within conventional harmonic lattice-dynamics
+treatments.
+In contrast to MOF-5, both ins- and mdf-COFs exhibit
+markedly sharper low-frequency acoustic branches that extend
+to higher frequencies, reflecting reduced anharmonic scatter-
+ing. This effect is particularly pronounced in the high−thermal-
+conductivity ins-COF, which displays the narrowest phonon
+line widths and the most well-defined dispersions (Figure
+3b,c). Notably, sharper and more well-defined peaks in ins-
+COF indicate longer-lived phonon modes with reduced
+scattering, whereas the broader spectral features observed in
+mdf-COF reflect enhanced anharmonicity, increased phonon−
+phonon interactions, and consequently shorter phonon
+lifetimes. These differences directly translate into the observed
+disparity in thermal conductivity between the two frameworks.
+By fitting Lorentzian peaks in the dynamical structure factors
+using a damped harmonic oscillator model (see Methods
+section for details), we extract phonon lifetimes and mean free
+paths for each framework. As shown in Figure 3d,e, the ins-
+COF supports long phonon lifetimes, which are on the order
+of several hundred picoseconds, and mean free paths extending
+into the hundreds of nanometers. Importantly, these values are
+comparable to those of fully dense, high−thermal-conductivity
+inorganic crystals such as silicon, for which we performed
+additional benchmark simulations using a Tersoff potential
+(Figure S12). They also far exceed typical values observed in
+conventional polymers, where phonon mean free paths are
+usually limited by structural disorder, chain entanglement, and
+weak interchain interactions, and even in semicrystalline
+polymers rarely exceed 100 nm. The ins-COF thus approaches
+the transport regime of highly stretched polymer nanofibers, in
+which phonons can propagate over length scales of ∼100−
+1000 nm. These results underscore the unique ability of
+topologically optimized COFs to sustain coherent phonon
+transport over macroscopic distances despite their nanoporous
+architecture.
+The long phonon mean free paths observed in the ins-COF
+have important implications for experimentally realized COF
+films. In practice, heat-carrying phonons will additionally
+scatter from grain boundaries, finite crystalline domains, and
+interfaces. This effect is expected to be particularly important
+because experimentally synthesized COF films are typically
+nanocrystalline, with reported grain sizes commonly in the
+range of ∼20−100 nm based on transmission electron
+microscopy and diffraction measurements.104,105 These length
+scales are directly comparable to the mean free paths of the
+dominant low-frequency acoustic phonons in ins-COF.
+To quantitatively assess how such microstructural length
+scales affect thermal transport, we developed a Callaway-type
+analytical model informed by the phonon mean free path
+distributions extracted from the spectral energy density analysis
+(details in the Supporting Information). In this approach, the
+bulk thermal conductivity is first described using an intrinsic
+Callaway-type expression that includes Umklapp-like scattering
+and an additional frequency-dependent scattering term.106,107
+Importantly, no boundary scattering is included in this bulk fit,
+ensuring that the model captures only intrinsic phonon
+transport as obtained from the MD simulations. Finite-size
+effects are then introduced separately using the mode-resolved
+mean free paths. For a characteristic grain size or film thickness
+d, each phonon mode with mean free path Λ is assigned a
+suppression factor of the form 1/(1 + Λ/d), which captures
+the transition from intrinsic to boundary-limited transport.
+Rather than relying on a single averaged mean free path, the
+full distribution of Λ values is used to construct a frequency-
+dependent suppression function, which is then incorporated
+into the spectral conductivity calculation.
+As shown in Figure 3f, grain sizes in the range of ∼20−100
+nm can substantially reduce the temperature-dependent
+thermal conductivity along the high-conductivity direction of
+the ins-COF. To further validate this prediction, we performed
+additional nonequilibrium molecular dynamics (NEMD)
+simulations on a ∼20 nm domain along the same direction
+(see Supporting Information for details). In this configuration,
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18364
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+long-wavelength phonons are effectively scattered at the heat
+baths, mimicking the truncation of long-mean-free-path modes
+by grain boundaries and interfaces. The resulting thermal
+conductivity is in good agreement with the predictions of our
+MFP-informed analytical model, providing independent
+validation of the approach. Because a significant fraction of
+the heat-carrying acoustic modes have mean free paths
+extending to tens or hundreds of nanometers, grain sizes on
+the order of ∼100 nm can selectively suppress these long-mean
+free path modes and substantially reduce the overall thermal
+conductivity. These results provide an important physical
+interpretation of the topology−transport relationship. The
+same topological features that enable high intrinsic thermal
+conductivity in ins-COF (namely long-lived, low-frequency
+acoustic phonons) also make it more sensitive to micro-
+structural disorder and finite domain size. Consequently,
+realizing the full thermal transport potential of topology-
+optimized COFs will require synthesis strategies that maximize
+crystalline domain size, improve orientational alignment, and
+minimize interfacial disorder.
+To further elucidate the microscopic origins of the high
+thermal conductivity and long phonon mean free paths
+observed in the ins-COF, we decompose the total heat flux
+into contributions arising from node, linker, and node−linker
+cross-correlation terms (see Methods section for details).
+Figure 4a−c present the temperature-dependent decomposi-
+tion of the thermal conductivity for the ins-COF, mdf-COF,
+and MOF-5, respectively. In both COF systems (Figure 4a,b),
+cooperative node−linker vibrational coupling emerges as a
+dominant heat-transport channel, with its contribution being
+particularly pronounced in the high−thermal-conductivity ins-
+COF. In striking contrast, the corresponding cross-correlation
+term in MOF-5 (Figure 4c) is negligible, indicating weak
+dynamical coupling between nodes and linkers.
+This qualitative difference can be traced to the intrinsic mass
+and bonding characteristics of the frameworks. In COFs, nodes
+and linkers are composed of chemically similar, lightweight
+elements, enabling efficient vibrational coupling and coherent
+energy transfer across the framework. By contrast, MOF-5
+exhibits a substantial mass contrast between the heavy Zn-
+based nodes and the comparatively light organic linkers, which
+promotes mass-mismatch−induced phonon scattering and
+enhances anharmonicity, thereby suppressing correlated heat
+transport. To directly test this hypothesis, we performed a
+numerical experiment in which the mass of the Zn atoms in
+MOF-5 was artificially reduced (Figure 4d). This modification
+leads to a marked increase in node−linker heat-flux correlation
+and a concomitant enhancement in the overall thermal
+conductivity, confirming the critical role of mass matching in
+enabling cooperative vibrational transport.
+A more subtle but equally important insight emerges from
+comparison of the two COF topologies. Despite having nearly
+identical chemical compositions and atomic masses (differing
+only by an additional nitrogen atom in the azine-based ins-
+COF) the ins-COF exhibits substantially stronger node−linker
+correlations than the mdf-COF. This difference arises from
+their distinct connectivities: the three-connected ins-COF
+forms balanced, multibonded node−linker interfaces, whereas
+in the four-connected mdf-COF each linker is bonded to a
+node through only two covalent bonds. These results indicate
+that optimal thermal transport is achieved not simply by
+increasing connectivity, but by balancing the bonding
+constraints at both nodes and linkers to maximize cooperative
+vibrational coupling. Such enhanced node−linker cross-
+correlation directly underpins the longer phonon lifetimes
+and extended mean free paths observed in the ins-COF.
+The high thermal conductivity observed in the ins-COF is
+accompanied by an enhancement in mechanical stiffness. From
+Figure 4. Decomposition of thermal conductivity contributions in framework materials into node, linker, and node−linker components.
+Temperature-dependent thermal conductivity for (a) ins-COF, (b) mdf-COF and (c) MOF-5, showing the total conductivity alongside the partial
+contributions to the heat flux arising from nodes, organic linkers, and node−linker cross-correlation. While all systems exhibit a monotonic decrease
+in thermal conductivity with increasing temperature, the relative balance between node- and linker-dominated transport varies significantly across
+frameworks. The accompanying bar charts quantify the fractional contributions of node, linker, and node-linker components to the Green−Kubo−
+integrated thermal conductivity. At 300 K, the summed contribution of node−linker cross correlations and intraunit (node and linker) terms
+approaches 100% of the total thermal conductivity, demonstrating that the heat flux can be rigorously decomposed into physically meaningful
+framework units without loss of information. This decomposition highlights the role of interfacial coupling between nodes and linkers in governing
+thermal transport in framework materials. (d) Dependence of the decomposed thermal conductivity contributions on the atomic mass of the metal
+node in MOF-5, illustrating that increasing node mass suppresses node−linker coupling and reduces overall thermal transport. Across all cases,
+linker vibrations provide a substantial baseline contribution, whereas strong node−linker coupling enhances heat conduction in lighter-node
+frameworks. These results highlight the critical role of mass contrast and connectivity in governing phonon-mediated heat transport in porous
+crystalline materials.
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18365
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+uniaxial tensile simulations, we extract direction-dependent
+elastic properties and find that the Young’s modulus along the
+x-direction reaches ∼160 GPa, which is a value comparable to
+that of several fully dense inorganic solids. Such stiffness is
+uncommon for polymeric materials, which are typically
+characterized by high flexibility and low elastic moduli. The
+superior mechanical performance of the ins-COF relative to
+both MOF-5 and the mdf-COF originates from the same
+structural features that underpin its enhanced thermal
+conductivity. In MOF-5 and the mdf-COF, mechanical
+deformation leads to pronounced stress localization within
+the linkers (Figures S13 and 5d respectively), promoting early
+bond softening and limiting stiffness. By contrast, the ins-COF
+exhibits a more homogeneous stress distribution across nodes
+and linkers (Figure 5c), even at strain levels approaching the
+yield point, reflecting stronger node−linker coupling and a
+more balanced bonding environment inherent to its three-
+connected topology.
+The concurrent enhancement of thermal and mechanical
+performance places the ins-COF in a previously unexplored
+regime of material behavior. This is illustrated in Figure 5e,
+which maps the specific elastic modulus against the specific
+thermal conductivity for a wide range of materials. In
+conventional solids, low thermal conductivity is typically
+correlated with low elastic stiffness, as exemplified by highly
+anharmonic materials such as halide perovskites. In contrast,
+the ins-COF achieves thermal conductivities comparable to
+those of metallic systems and high−thermal-conductivity
+inorganic crystals such as silicon, while simultaneously
+exhibiting a specific elastic modulus that exceeds those of
+generic polymers and even rivals or surpasses fully dense
+materials such as sapphire and MgO. These results
+demonstrate that topology-driven control of node−linker
+coupling enables nanoporous polymeric frameworks to over-
+come the conventional trade-off between porosity and
+thermomechanical performance, highlighting topology as a
+key design parameter for lightweight multifunctional materials.
+■CONCLUSIONS
+In this work, we have demonstrated that framework topology
+alone (independent of chemistry and density) can be leveraged
+as a powerful design variable to simultaneously optimize
+thermal transport and mechanical stiffness in nanoporous
+polymers. By integrating density functional tight binding with
+machine-learned interatomic potentials, we established a high-
+fidelity and scalable computational framework capable of
+resolving phonon-mediated heat transport and elastic response
+in complex COFs with high accuracy. Applying this approach
+to topologically distinct three-dimensional COFs with nearly
+identical compositions and porosities, we showed that thermal
+conductivity can be tuned by more than an order of magnitude
+and Young’s modulus by nearly a factor of 10 purely through
+changes in node−linker connectivity.
+Our results reveal that enhanced thermomechanical
+performance in COFs originates from cooperative node−
+linker vibrational coupling enabled by balanced bonding
+constraints and reduced mass mismatch. In topologically
+optimized frameworks, this coupling sustains long-lived, low-
+Figure 5. Mechanical response, structural anisotropy, and performance benchmarking of ins-COF relative to reference frameworks. (a) Stress−
+strain curves highlighting the enhanced stiffness and strength of ins-COF compared to mdf-COF and MOF-5. (b) Direction-dependent elastic
+moduli revealing pronounced mechanical anisotropy. (c) Atomic-scale structural architecture of ins-COF, illustrating its highly interconnected rigid
+backbone. Schematics of (c) ins-COF and (d) mdf-COF showing volumetric strain under hydrostatic compression at 5% strain. The high thermal
+conductivity ins-COF shows minimal stress localizations in the nodes and linkers, whereas the low thermal conductivity mdf-COF shows significant
+stress localization at the linkers. It indicates that the linkers and nodes in the ins-COF are more structurally rigid than the other COF and MOF-5
+(Figure S13). (e) Ashby-type performance map comparing elastic modulus-to-density and thermal conductivity-to-density across polymers, porous
+frameworks, ceramics, and metals, demonstrating that ins-COF occupies a regime combining ultralight weight with simultaneously high stiffness
+and thermal transport.
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18366
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+frequency phonons with mean free paths extending into the
+hundreds of nanometers, which are comparable to those of
+fully dense inorganic crystals, despite the presence of intrinsic
+porosity. Strikingly, the same vibrational coherence that
+enhances thermal conductivity also promotes homogeneous
+stress distribution under mechanical loading, leading to
+unusually high stiffness for a polymeric material. These
+findings challenge the conventional assumption that porosity
+necessarily imposes a trade-off between mechanical robustness
+and efficient heat transport. More broadly, this study
+establishes node−linker topology as a unifying principle for
+the rational design of lightweight materials with enhanced
+thermomechanical properties. The combined DFTB−MLIP
+framework introduced here enables predictive, large-scale
+simulations of reticular materials beyond the reach of
+conventional first-principles methods and provides a general-
+izable pathway for exploring vast chemical and topological
+design spaces. We anticipate that these insights will guide the
+development of next-generation COFs and related nanoporous
+systems for applications in thermal management, lightweight
+structural components, and multifunctional devices where low
+density, high stiffness, and efficient heat transport are
+simultaneously required.
+■METHODS
+Ab Initio Molecular Dynamics for Training Data
+Generation
+The accuracy and transferability of machine-learned interatomic
+potentials (MLIPs) critically depend on the quality, diversity, and
+physical fidelity of the reference data used for training. For structurally
+complex systems such as covalent organic frameworks (COFs),
+generating sufficiently large and representative data sets using
+conventional density functional theory (DFT) is computationally
+prohibitive due to their large unit cells and extended periodicity. To
+overcome this limitation, we employ the third-order density
+functional tight binding (DFTB3) method,108 as implemented in
+the open-source DFTB+ package,109 as an approximate quantum-
+mechanical approach that offers a favorable balance between accuracy
+and computational efficiency.
+The DFTB3 formalism, augmented with DFT-D3 dispersion
+corrections,110,111 enables reliable treatment of both covalent bonding
+and long-range noncovalent interactions that are essential for
+accurately describing COF structures. All ab initio molecular dynamics
+(AIMD) simulations were performed using the third order slater
+koster parameter set for organic molecules.112 In accordance with the
+requirements of the parametrization, a damping correction was
+applied to all interactions involving hydrogen and non-hydrogen
+atoms, with the damping coefficient set to ζXH = 4.0.113
+All AIMD simulations were carried out in the isothermal−isobaric
+(NPT) ensemble to allow for simultaneous thermal and volumetric
+relaxation. Temperature was controlled using a Nosé−Hoover chain
+thermostat,114 while pressure was regulated at atmospheric conditions
+using a Berendsen barostat.115 The self-consistent charge (SCC)
+convergence tolerance was set to 10−5 electrons. Prior to production
+runs, all structures were fully relaxed using a total energy convergence
+criterion of 10−3 Hartree and a maximum force threshold of 10−3
+Hartree Bohr−1. Given the large unit cells of the COFs, all electronic
+structure calculations were performed using Γ-point sampling only.
+To generate a diverse and thermally representative training data set,
+AIMD simulations were conducted at temperatures ranging from 200
+to 600 K. A time step of 0.5 fs was used to accurately resolve high-
+frequency vibrational modes associated with hydrogen atoms. In total,
+12,000 atomic configurations were extracted from the AIMD
+trajectories, of which 10,000 were used for training and 2,000 were
+reserved for independent validation.
+Neuroevolution Potential Training and Validation
+Machine-learned interatomic potentials inherit their accuracy ceiling
+from the underlying first-principles reference data. In this work, we
+employ the Neuroevolution Potential (NEP) framework, a class of
+neural-network-based interatomic potentials optimized for high
+accuracy and computational efficiency on graphics processing units
+(GPUs).116 NEP has been successfully applied to a wide range of
+crystalline and amorphous materials, including studies of thermal
+transport.116−118
+We specifically adopt the NEP4 framework,119 as implemented in
+the open-source GPUMD package,120,121 to train interatomic
+potentials for COFs and MOF-5. All subsequent molecular dynamics
+simulations were performed using GPUMD,120,122 with additional
+validation using the LAMMPS interface to the NEP3 class.123
+The radial and angular cutoff radii were set to 6 Å and 4 Å,
+respectively. The descriptor employed a maximum order of nmax = 4
+for both radial and angular components, with a basis size of 12 for the
+embedding and fitting networks. The maximum angular expansion
+orders were chosen as lmax = 4, 2, and 0 for three-, four-, and five-body
+terms, respectively.121 Each hidden layer of the neural network
+contained 80 neurons to ensure sufficient representational capacity.
+During training, equal weights (λe = 1, λf = 1) were assigned to the
+energy and force components of the loss function. Optimization was
+carried out using the separable natural evolution strategy (SNES),124
+with a batch size of 500 configurations, a population size of 80, and a
+total of 500,000 generations to ensure convergence.
+Model validation was performed using independent test data sets
+not included during training. Quantitative accuracy was assessed by
+comparing predicted energies and atomic forces against DFTB
+reference values using standard metrics, including the root-mean-
+square error (RMSE) and the coefficient of determination (r2).
+Transferability was evaluated through molecular dynamics simulations
+across a range of temperatures, with structural descriptors such as
+radial distribution functions (RDFs) computed at 300 K and
+compared against AIMD results (Figures S5 and S6). Thermody-
+namic stability was further confirmed by monitoring temperature and
+pressure fluctuations. A representative comparison for MOF-5 is
+shown in Figure S14, while the excellent agreement between NEP-
+predicted phonon dispersions and experimental measurements
+(Figure 3a) further validates the fidelity of the trained potentials.
+Thermal Conductivity Calculations
+The lattice thermal conductivity was computed using the Green−
+Kubo (GK) formalism within equilibrium molecular dynamics
+simulations.125−127 The running thermal conductivity along the α
+direction is given by
+t
+k T V
+A
+t
+t
+( )
+1
+( )d
+t
+B
+2
+0
+=
+(1)
+where kB is Boltzmann’s constant, T is the temperature, V is the
+system volume, and Aα(t) is the heat current autocorrelation function
+(HCACF)
+A
+t
+J
+J t
+( )
+(0) ( )
+=
+(2)
+where Jα(0) and Jα(t) are the α-components of the total heat current
+of the system, and the symbol ⟨·⟩represents time average in EMD
+simulations. The lattice thermal conductivities are calculated at
+various temperatures for our framework computational domains using
+eq 1. Initially, the energy of the domain studied is minimized using
+the fast inertial relaxation engine (FIRE)128,129 algorithm which is
+then relaxed in NVT ensemble at target temperature for 1 ns using
+Bussi−Donadio−Parrinello method.130 Then finally, NVE ensemble is
+used to collect the heat current data for a total production run of 4 ns.
+For additional validation, the lattice thermal conductivities were
+independently evaluated using the homogeneous nonequilibrium
+molecular dynamics (HNEMD) method at room temperature (see SI
+for details). The thermal conductivity values obtained from the
+Green−Kubo formalism show excellent agreement with those
+computed using HNEMD, as shown in Figure S10. The close
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18367
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+correspondence between the equilibrium (Green−Kubo) and non-
+equilibrium (HNEMD) results at room temperature confirms the
+robustness and reliability of the computed thermal conductivities.
+This agreement further demonstrates that the observed trends in
+thermal transport are intrinsic to the studied frameworks and are not
+sensitive to the choice of simulation methodology.
+Node-Linker Heat Current Decomposition. In molecular
+dynamics simulations, the heat current is commonly expressed as131
+Q
+t
+e r
+ev
+r
+U
+r v
+d
+d
+E
+i
+i i
+i
+i i
+i
+j
+i
+ij
+i
+ji
+j
+i
+k
+jjjjjj
+y
+{
+zzzzzzz
+=
+=
++
+·
+(3)
+where ei is the energy of atom i, r⃗ij is the relative position vector
+between atoms i and j, and Ui denotes the atomic potential energy.
+The first term in eq 3 represents the convective contribution to the
+heat current arising from atomic motion, while the second term
+corresponds to the virial heat current associated with interatomic
+forces. For crystalline and framework solids, the virial contribution
+dominates heat transport and is therefore the primary focus of the
+present analysis.
+For framework materials such as COFs and MOFs, which consist
+of chemically distinct nodes and organic linkers, the virial heat current
+can be further decomposed into contributions from different
+structural components
+Q
+Q
+Q
+virial
+node
+linker
+=
++
+(4)
+This decomposition enables a microscopic analysis of how nodes and
+linkers contribute to thermal transport without altering the underlying
+Green−Kubo formalism. Accordingly, the total thermal conductivity
+can be expressed in terms of the autocorrelation and cross-correlation
+functions of the node and linker heat currents
+VT k
+Q
+Q
+t
+t
+1
+(0)
+( ) d
+t
+linker
+2
+B
+0
+linker
+linker
+=
+(5)
+VT k
+Q
+Q
+t
+t
+2
+(0)
+( ) d
+t
+node linker
+2
+B
+0
+node
+linker
+=
+(6)
+VT k
+Q
+Q
+t
+t
+1
+(0)
+( ) d
+t
+node
+2
+B
+0
+node
+node
+=
+(7)
+Here, V is the system volume, T is the temperature, and kB the
+Boltzmann constant. The cross-correlation term, κnode‑linker, specifically
+quantifies the contribution of correlated motion between heat current
+of nodes and linkers to the total thermal conductivity, providing a
+detailed microscopic understanding of heat transport mechanisms in
+these framework materials.
+Current Correlation Calculations
+The vibrational spectra of the COFs are obtained from molecular
+dynamics (MD) trajectories using the DYNASOR package, which
+computes longitudinal and transverse current correlation functions
+directly from atomic velocities and positions, fully accounting for
+anharmonic effects.132 The longitudinal and transverse vibrational
+spectra in frequency domain are obtained from the Fourier transform
+of the corresponding correlation functions in time domain. These are
+expressed as
+C q
+C q t
+t
+( ,
+)
+( , )e
+d
+L
+L
+i t
+=
+(8)
+C
+q
+C
+q t
+t
+( ,
+)
+( , )e
+d
+T
+T
+i t
+=
+(9)
+where CL(q, t) and CT(q, t) denote, respectively, the longitudinal and
+transverse current correlation functions in the time domain, defined as
+C q t
+N
+q t
+q
+j
+j
+( , )
+1
+( , )
+(
+, 0)
+L
+L
+L
+=
+·
+(10)
+C
+q t
+N
+q t
+q
+j
+j
+( , )
+1
+( , )
+(
+, 0)
+T
+T
+T
+=
+·
+(11)
+Here, N denotes the number of atoms, q is the wave vector, and
+jL(q, t) and jT(q, t) are the longitudinal and transverse microscopic
+current densities. These are given by
+q t
+t q q
+j
+v
+( , )
+( ( ) ) e
+L
+i
+N
+i
+iq
+t
+r( )
+i
+=
+·
+·
+(12)
+q t
+t
+t q q
+j
+v
+v
+( , )
+( )
+( ( ) )
+e
+T
+i
+N
+i
+i
+iq
+t
+r( )
+i
+=
+[
+·
+]
+·
+(13)
+In these expressions, q̂ is the unit vector along the wave vector q,
+while vi(t) and ri(t) denote the velocity and position of atom i at time
+t, respectively.
+For spectral calculations, the unit cells are replicated enough to
+ensure sufficient q-point resolution. The replicated supercell is then
+first relaxed and equilibrated at room temperature for total of 400 ps,
+followed by NVE production runs of 2 ns, during which velocities and
+positions are sampled at regular intervals for the postprocessing.
+Fitting to Damped Harmonic Oscillators
+The current correlation functions, CL(q, ω) and CT(q, ω), are fitted to
+a damped harmonic oscillator (DHO) model to extract phonon
+lifetimes and frequencies.132−134 The governing differential equation
+for the displacement of a DHO, A(t), is
+A t
+A t
+A t
+( )
+( )
+( )
+0
+n
+2
++
++
+=
+(14)
+Where, ωn is the natural frequency and Γ is the damping constant.
+The velocity power spectral density (PSD) of this equation is
+obtained by performing a Fourier transformation and is given by
+A
+B
+( )
+2
+(
+)
+(
+)
+n
+n
+2
+2
+2 2
+2
+=
++
+(15)
+This gives three fitting parameters B, Γ, and ωn for each q. The
+DHO form for current correlation functions can be extended to
+C
+q
+B
+( ,
+)
+2
+(
+)
+(
+)
+L T
+n
+n
+,
+2
+2
+2
+2 2
+2
+=
++
+(16)
+From the fitted parameters, the phonon lifetime is evaluated using τ
+= 2/Γ, while the longitudinal and transverse group velocities vL,T are
+obtained from the slope of the corresponding dispersion relations
+ωL,T(q).
+Spectral Thermal Conductivity
+The thermal conductivity obtained from the homogeneous non-
+equilibrium molecular dynamics (HNEMD)135 method can be
+decomposed in the frequency domain. The the steady-state time
+correlation function K(t) is expressed as136,137
+K t
+U
+t
+m
+r
+r
+p
+( )
+(0)
+(0)
+( )
+i
+j
+i
+ij
+j
+ji
+i
+i
+ne
+=
+·
+(17)
+where rij denotes the displacement vector from particle i to particle j,
+Uj is the potential energy associated with particle j, and pi = mivi
+denotes the momentum of atom i, with mi and vi being the mass and
+velocity of atom i, respectively.
+The frequency-domain representation of the correlation function is
+obtained through the Fourier transform
+K
+K t
+t
+K t
+K
+( )
+( )e
+d ,
+( )
+( )e
+d
+2
+i t
+i t
+=
+=
+(18)
+By evaluating the inverse transform at t = 0, the nonequilibrium
+spectral heat current (SHC) is defined as
+J
+K
+d
+2
+2 ( )
+ne
+0
+=
+(19)
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18368
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+The spectral thermal conductivity is subsequently derived from the
+SHC according to
+K
+TVF
+( )
+2 ( ) ,
+d
+2
+( )
+e
+0
+=
+=
+(20)
+where T is the system temperature, V is the simulation volume, and Fe
+denotes the external driving field applied in the HNEMD framework.
+■ASSOCIATED CONTENT
+Data Availability Statement
+The data that support the findings of this study are available
+from the corresponding author upon reasonable request.
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acsnano.6c04527.
+Validation tests of the machine-learning interatomic
+potential including energy and force comparisons;
+additional details and convergence tests for equilibrium
+molecular dynamics simulations used to calculate
+thermal conductivity; methodology and supplementary
+results for homogeneous nonequilibrium molecular
+dynamics simulations (PDF)
+■AUTHOR INFORMATION
+Corresponding Author
+Ashutosh Giri −Department of Mechanical Engineering,
+University of Maryland, College Park, Maryland 20742,
+United States;
+orcid.org/0000-0002-8899-4964;
+Email: ashgiri@umd.edu
+Authors
+Achyut Subedi −Department of Mechanical Engineering,
+University of Maryland, College Park, Maryland 20742,
+United States
+Patrick E. Hopkins −Department of Mechanical and
+Aerospace Engineering, University of Virginia, Charlottesville,
+Virginia 22904, United States; Department of Physics and
+Department of Materials Science and Engineering, University
+of Virginia, Charlottesville, Virginia 22904, United States;
+orcid.org/0000-0002-3403-743X
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acsnano.6c04527
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+This work is supported by the Office of Naval Research, Grant
+No. N00014-26-1-2113 and N00014-23-1-2630.
+■REFERENCES
+(1) Reb, L. K.; Böhmer, M.; Predeschly, B.; Grott, S.; Weindl, C. L.;
+Ivandekic, G. I.; Guo, R.; Dreißigacker, C.; Gernhäuser, R.; Meyer, A.;
+Müller-Buschbaum, P. Perovskite and organic solar cells on a rocket
+flight. Joule 2020, 4, 1880−1892.
+(2) Li, X.; Li, P.; Wu, Z.; Luo, D.; Yu, H.-Y.; Lu, Z.-H. Review and
+perspective of materials for flexible solar cells. Mater. Rep.: Energy
+2021, 1, No. 100001.
+(3) Evans, A. M.; Giri, A.; Sangwan, V. K.; Xun, S.; Bartnof, M.;
+Torres-Castanedo, C. G.; Balch, H. B.; Rahn, M. S.; Bradshaw, N. P.;
+Vitaku, E.; et al. Thermally conductive ultra-low-k dielectric layers
+based on two-dimensional covalent organic frameworks. Nat. Mater.
+2021, 20, 1142−1148.
+(4) Liu, K.; Ouyang, B.; Guo, X.; Guo, Y.; Liu, Y. Advances in
+flexible organic field-effect transistors and their applications for
+flexible electronics. npj Flexible Electron. 2022, 6, No. 1.
+(5) Ashby, M. F. Materials Selection in Mechanical Design, 4th ed.;
+Butterworth-Heinemann (Elsevier), 2011.
+(6) Liu, Y.; Fang, Z.; Liu, Y.; Zhao, N. Toward High-Thermal-
+Conductivity Polymer-Based Materials: Breakthroughs and Barriers.
+Polym. Compos. 2025, 47, 2995−3038, DOI: 10.1002/pc.70362.
+(7) Xie, Z.; Hu, B.-L.; Li, R.-W.; Zhang, Q. Hydrogen bonding in
+self-healing elastomers. ACS Omega 2021, 6, 9319−9333.
+(8) Liu, H.; Li, H.; Wang, Z.; Wei, X.; Zhu, H.; Sun, M.; Lin, Y.; Xu,
+L. Robust and Multifunctional Kirigami Electronics with a Tough and
+Permeable Aramid Nanofiber Framework (Adv. Mater. 50/2022).
+Adv. Mater. 2022, 34, No. 2270348.
+(9) Su, L.; Jia, S.; Ren, J.; et al. Strong yet flexible ceramic aerogel.
+Nat. Commun. 2023, 14, No. 7057, DOI: 10.1038/s41467-023-42703-
+7.
+(10) Li, L.; Zhou, Y.; Gao, Y.; et al. Large-scale assembly of isotropic
+nanofiber aerogels based on columnar-equiaxed crystal transition. Nat.
+Commun. 2023, 14, No. 5410, DOI: 10.1038/s41467-023-41087-y.
+(11) Merillas, B.; Vareda, J. P.; Martín-de León, J.; et al. Thermal
+Conductivity of Nanoporous Materials: Where Is the Limit? Polymers
+2022, 14, No. 2556, DOI: 10.3390/polym14132556.
+(12) Dang, W.; Wang, B.; Xu, Z.; et al. Pore structure, thermal
+insulation and compressive property of ZrO2 nanofiber aerogels with
+carbon junction fabricated by freeze drying. J. Non-Cryst. Solids 2023,
+600, No. 122031, DOI: 10.1016/j.jnoncrysol.2022.122031.
+(13) Geng, K.; He, T.; Liu, R.; Dalapati, S.; Tan, K. T.; Li, Z.; Tao,
+S.; Gong, Y.; Jiang, Q.; Jiang, D. Covalent organic frameworks: design,
+synthesis, and functions. Chem. Rev. 2020, 120, 8814−8933.
+(14) Cote, A. P.; Benin, A. I.; Ockwig, N. W.; O’Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, crystalline, covalent organic frameworks.
+Science 2005, 310, 1166−1170.
+(15) Uribe-Romo, F. J.; Hunt, J. R.; Furukawa, H.; Klock, C.;
+O’Keeffe, M.; Yaghi, O. M. A crystalline imine-linked 3-D porous
+covalent organic framework. J. Am. Chem. Soc. 2009, 131, 4570−4571.
+(16) Mendoza-Cortés, J. L.; Han, S. S.; Furukawa, H.; Yaghi, O. M.;
+Goddard, W. A., III Adsorption mechanism and uptake of methane in
+covalent organic frameworks: theory and experiment. J. Phys. Chem. A
+2010, 114, 10824−10833.
+(17) Waller, P. J.; Gándara, F.; Yaghi, O. M. Chemistry of covalent
+organic frameworks. Acc. Chem. Res. 2015, 48, 3053−3063.
+(18) Diercks, C. S.; Yaghi, O. M. The atom, the molecule, and the
+covalent organic framework. Science 2017, 355, No. eaal1585.
+(19) Qian, C.; Feng, L.; Teo, W. L.; Liu, J.; Zhou, W.; Wang, D.;
+Zhao, Y. Imine and imine-derived linkages in two-dimensional
+covalent organic frameworks. Nat. Rev. Chem. 2022, 6, 881−898.
+(20) Mendoza-Cortes, J. L.; Pascal, T. A.; Goddard, W. A., III
+Design of covalent organic frameworks for methane storage. J. Phys.
+Chem. A 2011, 115, 13852−13857.
+(21) Lohse, M. S.; Bein, T. Covalent organic frameworks: structures,
+synthesis, and applications. Adv. Funct. Mater. 2018, 28, No. 1705553.
+(22) Furukawa, H.; Yaghi, O. M. Storage of hydrogen, methane, and
+carbon dioxide in highly porous covalent organic frameworks for clean
+energy applications. J. Am. Chem. Soc. 2009, 131, 8875−8883.
+(23) Xu, S.; Sun, H.; Addicoat, M.; Biswal, B. P.; He, F.; Park, S.;
+Paasch, S.; Zhang, T.; Sheng, W.; Brunner, E.; et al. Thiophene-
+Bridged Donor-Acceptor sp2-Carbon-Linked 2D Conjugated Poly-
+mers as Photocathodes for Water Reduction. Adv. Mater. 2021, 33,
+No. 2006274.
+(24) Liu, M.; Liu, J.; Zhou, K.; Chen, J.; Sun, Q.; Bao, Z.; Yang, Q.;
+Yang, Y.; Ren, Q.; Zhang, Z. Turn-On Photocatalysis: Creating Lone-
+Pair Donor−Acceptor Bonds in Organic Photosensitizer to Enhance
+Intersystem Crossing. Adv. Sci. 2021, 8, No. 2100631.
+(25) Hu, X.; Zhan, Z.; Zhang, J.; Hussain, I.; Tan, B. Immobilized
+covalent triazine frameworks films as effective photocatalysts for
+hydrogen evolution reaction. Nat. Commun. 2021, 12, No. 6596.
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18369
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+(26) Xia, C.; Kirlikovali, K. O.; Nguyen, T. H. C.; Nguyen, X. C.;
+Tran, Q. B.; Duong, M. K.; Dinh, M. T. N.; Nguyen, D. L. T.; Singh,
+P.; Raizada, P.; et al. The emerging covalent organic frameworks
+(COFs) for solar-driven fuels production. Coord. Chem. Rev. 2021,
+446, No. 214117.
+(27) Chen, Z.; Li, N.; Zhang, Q. Covalent organic frameworks as
+promising platforms for efficient electrochemical reduction of carbon
+dioxide: A review. Small Struct. 2024, 5, No. 2300495.
+(28) Yang, J.; Chen, Z.; Zhang, L.; Zhang, Q. Covalent organic
+frameworks for photocatalytic reduction of carbon dioxide: a review.
+ACS Nano 2024, 18, 21804−21835.
+(29) Yusran, Y.; Miao, B.; Qiu, S.; Fang, Q. Functional Covalent
+Organic Frameworks: Design Principles and Their Applications in
+Energy Storage. Acc. Mater. Res. 2024, 5, 1263−1278, DOI: 10.1021/
+accountsmr.4c00195.
+(30) Keller, N.; Bein, T. Optoelectronic Processes in Covalent
+Organic Frameworks. Chem. Soc. Rev. 2021, 50, 1813−1845.
+(31) Liu, R.; Han, M.; Zhang, X.; Sun, Y.; Liu, R.; Jin, S. Covalent
+Organic Frameworks (COFs)-based Sensors: Advances in Environ-
+mental Monitoring, Food Safety and Biomedicine Detection.
+Microchem. J. 2025, 215, No. 114529, DOI: 10.1016/j.mi-
+croc.2025.114529.
+(32) Thakur, S.; Giri, A. Guiding the Design of Multifunctional
+Covalent Organic Frameworks: High-Throughput Screening of
+Thermal and Mechanical Properties. Chem. Mater. 2025, 37, 8978−
+8995.
+(33) Kwon, J.; Ma, H.; Giri, A.; Hopkins, P. E.; Shustova, N. B.;
+Tian, Z. Thermal Conductivity of Covalent-Organic Frameworks.
+ACS Nano 2023, 17, 15222−15230.
+(34) Geng, K.; He, T.; Liu, R.; Dalapati, S.; Tan, K. T.; Li, Z.; Tao,
+S.; Gong, Y.; Jiang, Q.; Jiang, D. Covalent Organic Frameworks:
+Design, Synthesis, and Functions. Chem. Rev. 2020, 120, 8814−8933.
+(35) Moghadam, P. Z.; Rogge, S. M.; Li, A.; Chow, C.-M.; Wieme,
+J.; Moharrami, N.; Aragones-Anglada, M.; Conduit, G.; Gomez-
+Gualdron, D. A.; Van Speybroeck, V.; Fairen-Jimenez, D. Structure-
+mechanical stability relations of metal-organic frameworks via
+machine learning. Matter 2019, 1, 219−234.
+(36) Lee, I.; Lee, J.; Kim, M.; Park, J.; Kim, H.; Lee, S.; Min, K.
+Uncovering the Relationship between Metal Elements and Mechan-
+ical Stability for Metal-Organic Frameworks. ACS Appl. Mater.
+Interfaces 2024, 16, 52162−52178.
+(37) Nandy, A.; Yue, S.; Oh, C.; Duan, C.; Terrones, G. G.; Chung,
+Y. G.; Kulik, H. J. A database of ultrastable MOFs reassembled from
+stable fragments with machine learning models. Matter 2023, 6,
+1585−1603.
+(38) Hajek, J.; Caratelli, C.; Demuynck, R.; De Wispelaere, K.;
+Vanduyfhuys, L.; Waroquier, M.; Van Speybroeck, V. On the intrinsic
+dynamic nature of the rigid UiO-66 metal-organic framework. Chem.
+Sci. 2018, 9, 2723−2732.
+(39) Moosavi, S. M.; Boyd, P. G.; Sarkisov, L.; Smit, B. Improving
+the mechanical stability of metal-organic frameworks using chemical
+caryatids. ACS Cent. Sci. 2018, 4, 832−839.
+(40) Castel, N.; Coudert, F.-X. Computation of finite temperature
+mechanical properties of zeolitic imidazolate framework glasses by
+molecular dynamics. Chem. Mater. 2023, 35, 4038−4047.
+(41) Kapustin, E. A.; Lee, S.; Alshammari, A. S.; Yaghi, O. M.
+Molecular retrofitting adapts a metal-organic framework to extreme
+pressure. ACS Cent. Sci. 2017, 3, 662−667.
+(42) Sarkisov, L.; Martin, R. L.; Haranczyk, M.; Smit, B. On the
+flexibility of metal-organic frameworks. J. Am. Chem. Soc. 2014, 136,
+2228−2231.
+(43) Rogge, S. M. J.; Waroquier, M.; Van Speybroeck, V. Reliably
+modeling the mechanical stability of rigid and flexible metal-organic
+frameworks. Acc. Chem. Res. 2018, 51, 138−148.
+(44) Burtch, N. C.; Heinen, J.; Bennett, T. D.; Dubbeldam, D.;
+Allendorf, M. D. Mechanical properties in metal-organic frameworks:
+emerging opportunities and challenges for device functionality and
+technological applications. Adv. Mater. 2018, 30, No. 1704124.
+(45) Vanduyfhuys, L.; Rogge, S.; Wieme, J.; Vandenbrande, S.;
+Maurin, G.; Waroquier, M.; Van Speybroeck, V. Thermodynamic
+insight into stimuli-responsive behaviour of soft porous crystals. Nat.
+Commun. 2018, 9, No. 204.
+(46) Coudert, F.-X.; Fuchs, A. H. Computational characterization
+and prediction of metal-organic framework properties. Coord. Chem.
+Rev. 2016, 307, 211−236.
+(47) Wu, H.; Yildirim, T.; Zhou, W. Exceptional mechanical stability
+of highly porous zirconium metal-organic framework UiO-66 and its
+important implications. J. Phys. Chem. Lett. 2013, 4, 925−930.
+(48) Ortiz, A. U.; Boutin, A.; Fuchs, A. H.; Coudert, F.-X.
+Anisotropic Elastic Properties of Flexible Metal-Organic Frameworks:
+How Soft are Soft Porous Crystals? Phys. Rev. Lett. 2012, 109,
+No. 195502.
+(49) Raptakis, A.; Dianat, A.; Croy, A.; Cuniberti, G. Predicting the
+bulk modulus of single-layer covalent organic frameworks with square-
+lattice topology from molecular building-block properties. Nanoscale
+2021, 13, 1077−1085.
+(50) Gazzato, L.; Missale, E.; Asnicar, D.; Sedona, F.; Speranza, G.;
+Del Giudice, A.; Galantini, L.; Ferrarini, A.; Frasconi, M.; Pantano, M.
+F. Structural Insights into the Mechanical Behavior of Large-Area 2D
+Covalent Organic Framework Nanofilms. ACS Appl. Mater. Interfaces
+2025, 17, 25819−25827.
+(51) Zhou, W.; Wu, H.; Yildirim, T. Structural stability and elastic
+properties of prototypical covalent organic frameworks. Chem. Phys.
+Lett. 2010, 499, 103−107.
+(52) Hao, W.; Sui, C.; Cheng, G.; Li, J.; Sang, Y.; Zhao, C.; Zhou, Y.;
+Zang, Z.; Zhao, Y.; He, X.; Wang, C. High-Strength Polycrystalline
+Covalent Organic Framework with Abnormal Thermal Transport
+Insensitive to Grain Boundary. Nano Lett. 2024, 24, 4248−4255.
+(53) Li, H.; Bredas, J.-L. Impact of structural defects on the elastic
+properties of two-dimensional covalent organic frameworks (2D
+COFs) under tensile stress. Chem. Mater. 2021, 33, 4529−4540.
+(54) Carrington, M. E.; Rampal, N.; Madden, D. G.; O’Nolan, D.;
+Casati, N. P. M.; Divitini, G.; Martín-Illán, J. Á.; Tricarico, M.;
+Cepitis, R.; Çamur, C.; et al. Sol-gel processing of a covalent organic
+framework for the generation of hierarchically porous monolithic
+adsorbents. Chem 2022, 8, 2961−2977.
+(55) Giri, A.; Evans, A. M.; Rahman, M. A.; McGaughey, A. J.;
+Hopkins, P. E. Highly negative poisson’s ratio in thermally conductive
+covalent organic frameworks. ACS Nano 2022, 16, 2843−2851.
+(56) Thakur, S.; Giri, A. Supramolecular reinforcement drastically
+enhances thermal conductivity of interpenetrated covalent organic
+frameworks. J. Mater. Chem. A 2023, 11, 18660−18667.
+(57) Liu, D.; Purewal, J.; Yang, J.; Sudik, A.; Maurer, S.; Mueller, U.;
+Ni, J.; Siegel, D. MOF-5 composites exhibiting improved thermal
+conductivity. Int. J. Hydrogen Energy 2012, 37, 6109−6117.
+(58) Wang, X.; Guo, R.; Xu, D.; Chung, J.; Kaviany, M.; Huang, B.
+Anisotropic lattice thermal conductivity and suppressed acoustic
+phonons in MOF-74 from first principles. J. Phys. Chem. C 2015, 119,
+26000−26008.
+(59) Islamov, M.; Babaei, H.; Wilmer, C. E. Influence of missing
+linker defects on the thermal conductivity of metal-organic framework
+HKUST-1. ACS Appl. Mater. Interfaces 2020, 12, 56172−56177.
+(60) Islamov, M.; Babaei, H.; Anderson, R.; Sezginel, K. B.; Long, J.
+R.; McGaughey, A. J.; Gomez-Gualdron, D. A.; Wilmer, C. E. High-
+throughput screening of hypothetical metal-organic frameworks for
+thermal conductivity. npj Comput. Mater. 2023, 9, No. 11.
+(61) Huang, B.; McGaughey, A.; Kaviany, M. Thermal conductivity
+of metal-organic framework 5 (MOF-5): Part I. Molecular dynamics
+simulations. Int. J. Heat Mass Transfer 2007, 50, 393−404.
+(62) Huang, B.; Ni, Z.; Millward, A.; McGaughey, A.; Uher, C.;
+Kaviany, M.; Yaghi, O. Thermal conductivity of a metal-organic
+framework (MOF-5): Part II. Measurement. Int. J. Heat Mass Transfer
+2007, 50, 405−411.
+(63) Zhang, X.; Jiang, J. Thermal conductivity of zeolitic imidazolate
+framework-8: A molecular simulation study. J. Phys. Chem. C 2013,
+117, 18441−18447.
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18370
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+(64) Babaei, H.; DeCoster, M. E.; Jeong, M.; Hassan, Z. M.;
+Islamoglu, T.; Baumgart, H.; McGaughey, A. J.; Redel, E.; Farha, O.
+K.; Hopkins, P. E.; et al. Observation of reduced thermal conductivity
+in a metal-organic framework due to the presence of adsorbates. Nat.
+Commun. 2020, 11, No. 4010.
+(65) Babaei, H.; McGaughey, A. J.; Wilmer, C. E. Effect of pore size
+and shape on the thermal conductivity of metal-organic frameworks.
+Chem. Sci. 2017, 8, 583−589.
+(66) Babaei, H.; Wilmer, C. E. Mechanisms of heat transfer in
+porous crystals containing adsorbed gases: Applications to metal-
+organic frameworks. Phys. Rev. Lett. 2016, 116, No. 025902.
+(67) Han, L.; Budge, M.; Greaney, P. A. Relationship between
+thermal conductivity and framework architecture in MOF-5. Comput.
+Mater. Sci. 2014, 94, 292−297.
+(68) Wieme, J.; Vandenbrande, S.; Lamaire, A.; Kapil, V.;
+Vanduyfhuys, L.; Van Speybroeck, V. Thermal engineering of
+metal-organic frameworks for adsorption applications: a molecular
+simulation perspective. ACS Appl. Mater. Interfaces 2019, 11, 38697−
+38707.
+(69) Babaei, H.; McGaughey, A. J.; Wilmer, C. E. Transient mass
+and thermal transport during methane adsorption into the metal-
+organic framework HKUST-1. ACS Appl. Mater. Interfaces 2018, 10,
+2400−2406.
+(70) DeCoster, M. E.; Babaei, H.; Jung, S. S.; Hassan, Z. M.;
+Gaskins, J. T.; Giri, A.; Tiernan, E. M.; Tomko, J. A.; Baumgart, H.;
+Norris, P. M.; et al. Hybridization from guest-host interactions
+reduces the thermal conductivity of metal-organic frameworks. J. Am.
+Chem. Soc. 2022, 144, 3603−3613.
+(71) Erickson, K. J.; Léonard, F.; Stavila, V.; Foster, M. E.; Spataru,
+C. D.; Jones, R. E.; Foley, B. M.; Hopkins, P. E.; Allendorf, M. D.;
+Talin, A. A. Thin film thermoelectric metal-organic framework with
+high Seebeck coefficient and low thermal conductivity. Adv. Mater.
+2015, 27, 3453−3459.
+(72) Lamaire, A.; Wieme, J.; Hoffman, A. E.; Van Speybroeck, V.
+Atomistic insight in the flexibility and heat transport properties of the
+stimuli-responsive metal-organic framework MIL-53 (Al) for water-
+adsorption applications using molecular simulations. Faraday Discuss.
+2021, 225, 301−323.
+(73) Zhang, S.; Liu, J.; Liu, L. Insights into the thermal conductivity
+of MOF-5 from first principles. RSC Adv. 2021, 11, 36928−36933.
+(74) Cheng, R.; Li, W.; Wei, W.; Huang, J.; Li, S. Molecular insights
+into the correlation between microstructure and thermal conductivity
+of zeolitic imidazolate frameworks. ACS Appl. Mater. Interfaces 2021,
+13, 14141−14149.
+(75) Ying, P.; Zhang, J.; Zhong, Z. Effect of Phase Transition on the
+Thermal Transport in Isoreticular DUT Materials. J. Phys. Chem. C
+2021, 125, 12991−13001.
+(76) Ying, P.; Zhang, J.; Zhang, X.; Zhong, Z. Impacts of functional
+group substitution and pressure on the thermal conductivity of ZIF-8.
+J. Phys. Chem. C 2020, 124, 6274−6283.
+(77) Huang, J.; Xia, X.; Hu, X.; Li, S.; Liu, K. A general method for
+measuring the thermal conductivity of MOF crystals. Int. J. Heat Mass
+Transfer 2019, 138, 11−16.
+(78) Sezginel, K. B.; Asinger, P. A.; Babaei, H.; Wilmer, C. E.
+Thermal transport in interpenetrated metal-organic frameworks.
+Chem. Mater. 2018, 30, 2281−2286.
+(79) Islamov, M.; Boone, P.; Babaei, H.; McGaughey, A. J.; Wilmer,
+C. E. Correlated missing linker defects increase thermal conductivity
+in metal-organic framework UiO-66. Chem. Sci. 2023, 14, 6592−6600,
+DOI: 10.1039/D2SC06120A.
+(80) Thakur, S.; Giri, A. Impact of carbon dioxide loading on the
+thermal conductivity of metal organic frameworks. J. Chem. Phys.
+2025, 162, No. 154501.
+(81) Nguyen, C. C.; Tran, N. M. Q.; Lai, H. T.; Doan, T. L. H.;
+Snyder, G. J.; Phan, T. B. Thermal conductivity of metal-organic
+frameworks (MOFs). Chem. Phys. Rev. 2025, 6, No. 041305.
+(82) Feng, D.; Feng, Y.; Liu, Y.; Zhang, W.; Yan, Y.; Zhang, X.
+Thermal conductivity of a 2D covalent organic framework and its
+enhancement using fullerene 3D self-assembly: A molecular dynamics
+simulation. J. Phys. Chem. C 2020, 124, 8386−8393.
+(83) Liu, Y.; Feng, Y.; Huang, Z.; Zhang, X. Thermal conductivity of
+3D boron-based covalent organic frameworks from molecular
+dynamics simulations. J. Phys. Chem. C 2016, 120, 17060−17068.
+(84) Ma, H.; Ma, Y.; Tian, Z. Simple theoretical model for thermal
+conductivity of crystalline polymers. ACS Appl. Polym. Mater. 2019, 1,
+2566−2570.
+(85) Thakur, S.; Giri, A. Reversible and high-contrast thermal
+conductivity switching in a flexible covalent organic framework
+possessing negative Poisson’s ratio. Mater. Horiz. 2023, 10, 5484−
+5491.
+(86) Giri, A.; Hopkins, P. E. Heat transfer mechanisms and tunable
+thermal conductivity anisotropy in two-dimensional covalent organic
+frameworks with adsorbed gases. Nano Lett. 2021, 21, 6188−6193.
+(87) Rahman, M. A.; Dionne, C. J.; Giri, A. Pore Size Dictates
+Anisotropic Thermal Conductivity of Two-Dimensional Covalent
+Organic Frameworks with Adsorbed Gases. ACS Appl. Mater.
+Interfaces 2022, 14, 21687−21695.
+(88) Rahman, M. A.; Dionne, C. J.; Giri, A. Thermally Conductive
+Self-Healing Nanoporous Materials Based on Hydrogen-Bonded
+Organic Frameworks. Nano Lett. 2022, 22, 8534−8540.
+(89) Ma, H.; Aamer, Z.; Tian, Z. Ultrahigh thermal conductivity in
+three-dimensional covalent organic frameworks. Mater. Today Phys.
+2021, 21, No. 100536.
+(90) Rahman, M. A.; Thakur, S.; Hopkins, P. E.; Giri, A. Engineering
+the Electronic and Thermal Properties of Two-Dimensional Covalent
+Organic Frameworks. J. Phys. Chem. C 2023, 127, 11157−11166.
+(91) Dionne, C. J.; Rahman, M. A.; Hopkins, P. E.; Giri, A.
+Supramolecular Interactions Lead to Remarkably High Thermal
+Conductivities in Interpenetrated Two-Dimensional Porous Crystals.
+Nano Lett. 2022, 22, 3071−3076.
+(92) Thakur, S.; Giri, A. Pushing the Limits of Heat Conduction in
+Covalent Organic Frameworks Through High-Throughput Screening
+of Their Thermal Conductivity. Small 2024, 20, No. 2401702.
+(93) Kulichenko, M.; Nebgen, B.; Lubbers, N.; Smith, J. S.; Barros,
+K.; Allen, A. E. A.; Habib, A.; Shinkle, E.; Fedik, N.; Li, Y. W.; et al.
+Data Generation for Machine Learning Interatomic Potentials and
+Beyond. Chem. Rev. 2024, 124, 13681−13714.
+(94) Elstner, M.; Porezag, D.; Jungnickel, G.; Elsner, J.; Haugk, M.;
+Frauenheim, T.; Suhai, S.; Seifert, G. Self-consistent-charge density-
+functional tight-binding method for simulations of complex materials
+properties. Phys. Rev. B 1998, 58, No. 7260.
+(95) Porezag, D.; Frauenheim, T.; Köhler, T.; Seifert, G.; Kaschner,
+R. Construction of tight-binding-like potentials on the basis of
+density-functional theory: Application to carbon. Phys. Rev. B 1995,
+51, No. 12947.
+(96) Huang, B. L.; Ni, Z.; Millward, A.; McGaughey, A. J. H.; Uher,
+C.; Kaviany, M.; Yaghi, O. Thermal conductivity of a metal-organic
+framework (MOF-5): Part II. Measurement. Int. J. Heat Mass Transfer
+2007, 50, 405−411.
+(97) Mercado, R.; Fu, R.-S.; Yakutovich, A. V.; Talirz, L.; Haranczyk,
+M.; Smit, B. In silico design of 2D and 3D covalent organic
+frameworks for methane storage applications. Chem. Mater. 2018, 30,
+5069−5086.
+(98) Smith, B. J.; Overholts, A. C.; Hwang, N.; Dichtel, W. R. Insight
+into the crystallization of amorphous imine-linked polymer networks
+to 2D covalent organic frameworks. Chem. Commun. 2016, 52, 3690−
+3693.
+(99) Li, X.; Lv, G.; Hu, Y.; Tsao, Y.-H.; Hu, R.; Tian, Z.; Liu, K.; Ma,
+H. High Through-Thickness Thermal Conductivity in an Edge-On
+Two-Dimensional Polyamide Thin Film. Nano Lett. 2025, 25, 8948−
+8953.
+(100) Freitas, S. K. S.; Borges, R. S.; Merlini, C.; Barra, G. M. O.;
+Esteves, P. M. Thermal Conductivity of Covalent Organic Frame-
+works as a Function of Their Pore Size. J. Phys. Chem. C 2017, 121,
+27247−27252.
+(101) Kim, J.; Guio, L.; Kawai, T.; Murayama, S.; Okabe, T.;
+Meguro, H.; Dai, J.; Kielar, S.; Kwon, J.; Luscombe, C.; Tian, Z.
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18371
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+Significant Thickness Dependence of In-Plane Thermal Conductivity
+in Poly(3-hexylthiophene-2,5-diyl) Thin Films. ACS Mater. Lett.
+2026, 8, 1358−1365, DOI: 10.1021/acsmaterialslett.5c01197.
+(102) Dai, J.; Fang, Q.; Alvarez, G. A.; Schaeffer, A.; Page, K. A.;
+Kim, J.; Kielar, S. M.; Christiansen-Salameh, J.; Jeong, E.;
+Bhagwandin, D. D.; et al. Directly measured high in-plane thermal
+conductivity of two-dimensional covalent organic frameworks. Nat.
+Commun. 2025, 16, No. 6476.
+(103) Babaei, H.; DeCoster, M. E.; Jeong, M.; Hassan, Z. M.;
+Islamoglu, T.; Baumgart, H.; McGaughey, A. J. H.; Redel, E.; Farha,
+O. K.; Hopkins, P. E.; et al. Observation of reduced thermal
+conductivity in a metal-organic framework due to the presence of
+adsorbates. Nat. Commun. 2020, 11, No. 4010.
+(104) Liu, M.; Kuang, J.; Han, X.; Liu, Y.; Gao, W.; Shang, S.; Wang,
+X.; Hong, J.; Guan, B.; Zhao, X.; et al. Diffusion limited synthesis of
+wafer-scale covalent organic framework films for adaptative visual
+device. Nat. Commun. 2024, 15, No. 10487.
+(105) Castano, I.; Evans, A. M.; Reis, R.; Dravid, V. P.; Gianneschi,
+N. C.; Dichtel, W. R. Mapping Grains, Boundaries, and Defects in 2D
+Covalent Organic Framework Thin Films. Chem. Mater. 2021, 33,
+1341−1352.
+(106) Callaway, J. Model for Lattice Thermal Conductivity at Low
+Temperatures. Phys. Rev. 1959, 113, No. 1046.
+(107) Allen, P. B. Improved Callaway model for lattice thermal
+conductivity. Phys. Rev. B 2013, 88, No. 144302.
+(108) Gaus, M.; Cui, Q.; Elstner, M. DFTB3: Extension of the self-
+consistent-charge density-functional tight-binding method (SCC-
+DFTB). J. Chem. Theory Comput. 2011, 7, 931−948.
+(109) Hourahine, B.; Aradi, B.; Blum, V.; Bonafe, F.; Buccheri, A.;
+Camacho, C.; Cevallos, C.; Deshaye, M.; Dumitrică, T.; Dominguez,
+A.; et al. DFTB+, a software package for efficient approximate density
+functional theory based atomistic simulations. J. Chem. Phys. 2020,
+152, No. 124101, DOI: 10.1063/1.5143190.
+(110) Grimme, S.; Antony, J.; Ehrlich, S.; Krieg, H. A consistent and
+accurate ab initio parametrization of density functional dispersion
+correction (DFT-D) for the 94 elements H-Pu. J. Chem. Phys. 2010,
+132, No. 154104, DOI: 10.1063/1.3382344.
+(111) Grimme, S.; Ehrlich, S.; Goerigk, L. Effect of the damping
+function in dispersion corrected density functional theory. J. Comput.
+Chem. 2011, 32, 1456−1465.
+(112) Gaus, M.; Goez, A.; Elstner, M. Parametrization and
+benchmark of DFTB3 for organic molecules. J. Chem. Theory Comput.
+2013, 9, 338−354.
+(113) Gaus, M.; Lu, X.; Elstner, M.; Cui, Q. Parameterization of
+DFTB3/3OB for sulfur and phosphorus for chemical and biological
+applications. J. Chem. Theory Comput. 2014, 10, 1518−1537.
+(114) Martyna, G. J.; Klein, M. L.; Tuckerman, M. Nosé-Hoover
+chains: The canonical ensemble via continuous dynamics. J. Chem.
+Phys. 1992, 97, 2635−2643.
+(115) Berendsen, H. J. C.; Postma, J.; Van Gunsteren, W. F.;
+DiNola, A.; Haak, J. R. Molecular dynamics with coupling to an
+external bath. J. Chem. Phys. 1984, 81, 3684−3690.
+(116) Fan, Z.; Zeng, Z.; Zhang, C.; Wang, Y.; Song, K.; Dong, H.;
+Chen, Y.; Ala-Nissila, T. Neuroevolution machine learning potentials:
+Combining high accuracy and low cost in atomistic simulations and
+application to heat transport. Phys. Rev. B 2021, 104, No. 104309.
+(117) Fan, Z. Improving the accuracy of the neuroevolution machine
+learning potential for multi-component systems. J. Phys.: Condens.
+Matter 2022, 34, No. 125902.
+(118) Dong, H.; Cao, C.; Ying, P.; Fan, Z.; Qian, P.; Su, Y.
+Anisotropic and high thermal conductivity in monolayer quasi-
+hexagonal fullerene: A comparative study against bulk phase fullerene.
+Int. J. Heat Mass Transfer 2023, 206, No. 123943.
+(119) Song, K.; Zhao, R.; Liu, J.; Wang, Y.; Lindgren, E.; Wang, Y.;
+Chen, S.; Xu, K.; Liang, T.; Ying, P.; et al. General-purpose machine-
+learned potential for 16 elemental metals and their alloys. Nat.
+Commun. 2024, 15, No. 10208.
+(120) Fan, Z.; Chen, W.; Vierimaa, V.; Harju, A. Efficient molecular
+dynamics simulations with many-body potentials on graphics
+processing units. Comput. Phys. Commun. 2017, 218, 10−16.
+(121) Fan, Z.; Wang, Y.; Ying, P.; Song, K.; Wang, J.; Wang, Y.;
+Zeng, Z.; Xu, K.; Lindgren, E.; Rahm, J. M.; et al. GPUMD: A package
+for constructing accurate machine-learned potentials and performing
+highly efficient atomistic simulations. J. Chem. Phys. 2022, 157,
+No. 114801, DOI: 10.1063/5.0106617.
+(122) Xu, K.; Bu, H.; Pan, S.; Lindgren, E.; Wu, Y.; Wang, Y.; Liu, J.;
+Song, K.; Xu, B.; Li, Y.; et al. GPUMD 4.0: A high-performance
+molecular dynamics package for versatile materials simulations with
+machine-learned potentials. Mater. Genome Eng. Adv. 2025, 3,
+No. e70028.
+(123) Plimpton, S. Fast parallel algorithms for short-range molecular
+dynamics. J. Comput. Phys. 1995, 117, 1−19.
+(124) Schaul, T.; Glasmachers, T.; Schmidhuber, J. High Dimensions
+and Heavy Tails for Natural Evolution Strategies, Proceedings of the
+13th Annual Conference on Genetic and Evolutionary Computation;
+ACM, 2011; pp 845−852.
+(125) Green, M. S. Markoff random processes and the statistical
+mechanics of time-dependent phenomena. II. Irreversible processes in
+fluids. J. Chem. Phys. 1954, 22, 398−413.
+(126) Kubo, R. Statistical-mechanical theory of irreversible
+processes. I. General theory and simple applications to magnetic
+and conduction problems. J. Phys. Soc. Jpn. 1957, 12, 570−586.
+(127) Lepri, S.; Livi, R.; Politi, A. Thermal conduction in classical
+low-dimensional lattices. Phys. Rep. 2003, 377, 1−80.
+(128) Bitzek, E.; Koskinen, P.; Gähler, F.; Moseler, M.; Gumbsch, P.
+Structural relaxation made simple. Phys. Rev. Lett. 2006, 97,
+No. 170201.
+(129) Guénolé, J.; Nöhring, W. G.; Vaid, A.; Houllé, F.; Xie, Z.;
+Prakash, A.; Bitzek, E. Assessment and optimization of the fast inertial
+relaxation engine (fire) for energy minimization in atomistic
+simulations and its implementation in lammps. Comput. Mater. Sci.
+2020, 175, No. 109584.
+(130) Bussi, G.; Donadio, D.; Parrinello, M. Canonical sampling
+through velocity rescaling. J. Chem. Phys. 2007, 126, No. 014101,
+DOI: 10.1063/1.2408420.
+(131) Irving, J. H.; Kirkwood, J. G. The statistical mechanical theory
+of transport processes. IV. The equations of hydrodynamics. J. Chem.
+Phys. 1950, 18, 817−829.
+(132) Fransson, E.; Slabanja, M.; Erhart, P.; Wahnström, G.
+Dynasora tool for extracting dynamical structure factors and current
+correlation functions from molecular dynamics simulations. Adv.
+Theory Simul. 2021, 4, No. 2000240.
+(133) Petry, W.; Heiming, A.; Trampenau, J.; Alba, M.; Herzig, C.;
+Schober, H.; Vogl, G. Phonon dispersion of the bcc phase of group-IV
+metals. I. bcc titanium. Phys. Rev. B 1991, 43, No. 10933.
+(134) Meyer, R.; Entel, P. Martensite-austenite transition and
+phonon dispersion curves of Fe 1- x Ni x studied by molecular-
+dynamics simulations. Phys. Rev. B 1998, 57, No. 5140.
+(135) Evans, D. J. Homogeneous NEMD algorithm for thermal
+conductivity−Application of non-canonical linear response theory.
+Phys. Lett. A 1982, 91, 457−460.
+(136) Gabourie, A. J.; Fan, Z.; Ala-Nissila, T.; Pop, E. Spectral
+decomposition of thermal conductivity: Comparing velocity decom-
+position methods in homogeneous molecular dynamics simulations.
+Phys. Rev. B 2021, 103, No. 205421.
+(137) Fan, Z.; Dong, H.; Harju, A.; Ala-Nissila, T. Homogeneous
+nonequilibrium molecular dynamics method for heat transport and
+spectral decomposition with many-body potentials. Phys. Rev. B 2019,
+99, No. 064308.
+ACS Nano
+www.acsnano.org
+Article
+https://doi.org/10.1021/acsnano.6c04527
+ACS Nano 2026, 20, 18359−18372
+18372
+Downloaded from pubs.​acs.​org/​ancac3/​article-pdf/​20/​25/​18359/​65272934/​acsnano.​6c04527.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026

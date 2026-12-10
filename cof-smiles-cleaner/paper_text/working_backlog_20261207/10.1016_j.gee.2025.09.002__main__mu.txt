@@ -1,0 +1,1366 @@
+Research Paper
+Computational screening of covalent organic frameworks for He purification
+
+with adsorption or membrane separation
+
+Zenan Shi a, Lijun Liao a, Shujun Peng b,*, Yanying Wei a,c,*, Libo Li a,d,*
+
+a School of Chemistry and Chemical Engineering, Guangdong Provincial Key Lab of Green Chemical Product Technology, State Key Laboratory of Pulp and Paper
+
+Engineering, South China University of Technology, Guangzhou, 510641, China
+b School of Chemistry & Chemical Engineering, Jinggangshan University, No. 28 Xueyuan Road, Ji'an, 343009, China
+
+c Quzhou Membrane Material Innovation Institute, Quzhou, 324000, China
+d Key Laboratory of Heat and Mass Transfer and Low-Carbon Conversion, Ministry of Education, South China University of Technology, Guangzhou, 510640,
+
+China
+
+Received 26 June 2025; revised 7 August 2025; accepted 9 September 2025
+
+Available online 17 September 2025
+
+Abstract
+
+Separating He from CH4 or N2 is crucial for natural gas He extraction, a prevailing industrial approach. Herein, molecular simulation and 
+machine learning (ML) were combined to screen 801 experimentally synthesized COFs for He/CH4 and He/N2 separation, either by means of 
+adsorption or membrane separation. Top 10 COFs for 4 different gas separation purposes (CH4/He or N2/He separation with either adsorption or 
+membrane) were identified respectively. The highest adsorption performance score (APSmix, defined as the product of working capacity and 
+adsorption selectivity for mixture gas) reached 447.88 mol/kg and 49.45 mol/kg for CH4/He and N2/He, with corresponding adsorption 
+selectivity of 115.56 and 30.33. He permeabilities of 1.5 × 106 or 1.2 × 106 Barrer were achieved for equimolar He/CH4 or He/N2 mixture gas 
+separations, accompanied by permselectivity of 5.47 and 11.80 well surpassing 2008 Robeson's upper bound. Best performing COFs for 
+adsorption separation are 3D COFs with pore diameter below 0.8 nm while those for membrane separation are 2D COFs with large pores. 
+Additionally, ML models were developed to predict separation performance, with key descriptors identified. The mechanism for how COFs' 
+structure affects their separation performance was also revealed.
+© 2025 Institute of Process Engineering, Chinese Academy of Sciences. Publishing services by Elsevier B.V. on behalf of KeAi Communi­
+cations Co., Ltd. This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+Keywords: Computational screening; COFs; Gas separation; Adsorption and membrane separation; Machine learning
+
+1. Introduction
+
+Helium (He) plays vital roles in numerous fields such as 
+low-temperature superconductivity, nuclear magnetic reso­
+nance, semiconductor manufacturing, aerospace technology, 
+and healthcare [1-3], yet global helium reserves are extremely 
+limited. One of the primary industrial methods for obtaining
+
+high-purity helium is extraction from helium-rich natural gas 
+[3,4]. Since the helium concentration in natural gas is typically 
+below 2% [2], and methane (CH4) and nitrogen (N2) constitute 
+the major components of the mixture, efficient separation and 
+purification of He from CH4 and N2 are crucial [1]. Although 
+conventional cryogenic separation has been industrially 
+implemented, it still faces challenges including but not limited 
+to significantly high energy consumption and complex oper­
+ational processes [5-7]. In contrast, emerging adsorption and 
+membrane-based separation technologies have been widely 
+applied in gas separation due to their advantages of high 
+efficiency, low energy consumption, low cost, and good 
+operational feasibility [8,9]. For example, activated carbon
+
+* Corresponding authors. 
+E-mail addresses: pengshujun@jgsu.edu.cn (S. Peng), ceyywei@scut.edu. 
+cn (Y. Wei), celbli@scut.edu.cn (L. Li).
+
+Peer review under the responsibility of Editorial Board of Green Energy & 
+Environment
+
+Available online at www.sciencedirect.com
+
+ScienceDirect
+
+Green Energy & Environment 10 (2025) 2143--2155
+
+www.keaipublishing.com/gee
+
+https://doi.org/10.1016/j.gee.2025.09.002
+2468-0257/© 2025 Institute of Process Engineering, Chinese Academy of Sciences. Publishing services by Elsevier B.V. on behalf of KeAi Communications Co., 
+Ltd. This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+(Norit RB-3 [10]) and zeolite 13X [11] have been employed as 
+adsorbents to separate He from CH4 and N2, with recorded He 
+purity of 93.22% and recovery of 83.9% [10]. In terms of 
+membrane separation, zeolites (SAPO-34 [12]), polymers 
+(polyimide, PI [13,14]) and metal-organic frameworks (MOFs) 
+(ZIF-62 glass membrane [15]) have been studied to extract He 
+from gas mixtures with CH4 or N2, where permeance of 65.3 
+GPU [13] has been reported. Denning et al. [12] studied the 
+He/CH4 separation performance of SAPO-34 zeolite mem­
+branes at 298 K and 138 kPa, reporting a He permeance of 
+6.81 × 102 GPU and He/CH4 selectivity of 13.8. However, 
+conventional adsorbents such as activated carbon and zeolites 
+suffer from low working capacity and poor regeneration ability. 
+On the other hand, traditional polymer membranes, such as PI 
+and polyamide (PA) face a vital challenge that, the well-known 
+“trade-off” between permeability and selectivity [16-18]. 
+Therefore, developing novel materials [19,20] for He/CH4 and 
+He/N2 separation is of great scientific and engineering signif­
+icance for achieving efficient helium enrichment.
+
+Covalent Organic Frameworks (COFs) are a class of crys­
+talline porous materials constructed from lightweight elements 
+via strong covalent bonds [21,22]. With their exceptionally high 
+specific surface area (up to 5000 m2/g), low density, tunable 
+pore sizes, and excellent chemical stability, COFs have emerged 
+as star materials in the field of separation [23-26]. Compared 
+with inorganic porous materials such as zeolites and meso­
+porous silica, COFs possess high surface area, tailorable pores, 
+abundant accessible active sites, and highly tunable structural 
+units [27]. In comparison with other porous materials like 
+MOFs, COFs exhibit lower density, higher porosity, as well as 
+excellent thermal and chemical stabilities [27]. Moreover, most 
+COFs are two-dimensional (2D) with perpendicularly aligned 
+channels which not only minimize intercrystalline defects but 
+also shorten mass transport pathways [28]. With the experi­
+mental synthesis of COFs now yielding an ever-expanding li­
+brary of structures, the traditional trial-and-error approach to 
+searching for COFs with specific separation properties in vast 
+databases has become increasingly challenging. High- 
+throughput computational screening (HTCS) based on molec­
+ular simulation and machine learning (ML) offers a powerful 
+alternative, significantly reducing computational costs while 
+efficiently identifying high-performance materials. Such an 
+approach was developed in very recent years [29-35]. Com­
+bined with molecular simulations, ML not only predicts mate­
+rial properties but also, when combined with SHAP (Shapley 
+Additive Explanations) values, provides deeper insights into 
+material characteristics, thereby guiding the experimental syn­
+thesis of high-performance COFs [36].
+
+Currently, several well-established databases, including the 
+Computation-Ready Experimental COFs (CoRE COFs) [37], 
+the Clean, Uniform, and Refined with Automatic Tracking 
+from Experimental Database COFs (CURATED COFs) [38], 
+and the Ready-to-Use Database of Covalent Organic Frame­
+work Structures and Accurate Force Fields (ReDD-COFFEE) 
+[39], have greatly facilitated the application of COFs for 
+gas separation. For instance, Xin et al. [36] applied ML to 
+screen approximately 70,000 COFs, identifying COF-based
+
+membranes with acidic gas permeabilities as high as 8 × 105
+
+Barrer. Gokhan Onder et al. [40] combined molecular simu­
+lations with ML to evaluate CO2/CH4 separation performance 
+across various COFs under multiple conditions. Their results 
+identified PTSA as the most effective COF-based adsorption 
+process for natural gas purification. Meanwhile, De Vos et al. 
+[23] computed the CO2/N2 adsorption separation performance 
+of ~15,000 ReDD-COFFEE COFs, identifying imide (keto) 
+enamine, and (acyl)hydrazone COFs as promising candidates 
+for carbon capture.
+
+Therefore, in this study, we evaluated the theoretical per­
+formance of 801 COFs from the CURATED COFs database 
+for He/CH4 and He/N2 separation via adsorption and mem­
+brane processes using Grand Canonical Monte Carlo (GCMC) 
+and Molecular Dynamics (MD) simulations. Our goal was to 
+identify the most promising candidates. Furthermore, we 
+developed ML models to predict COF adsorption and mem­
+brane separation performance, using SHAP values to interpret 
+the key structural factors influencing separation properties. 
+Then, the relationship between COF descriptors and gas sep­
+aration performance was modeled and the influence of the key 
+descriptor was analyzed. These findings provide valuable in­
+sights into the gas separation in COFs and offer guidance for 
+the experimental design of high-performance COFs.
+
+2. Simulation methods
+
+Fig. 1 illustrates the workflow for gas adsorption and 
+membrane separation using COFs as adsorbents and mem­
+branes. In this study, we conducted computational screening 
+on the CURATED COFs [38] to identify COFs that can be 
+directly utilized for gas separation. Prior to screening, this 
+database contained 801 COFs that had been optimized using 
+density functional theory (DFT). To characterize the structural 
+properties of each COF, we employed Zeo++ software 
+(version 0.3) [41], calculating six key structural descriptors: 
+pore limiting diameter (PLD, Å), largest cavity diameter 
+(LCD, Å), volumetric surface area (VSA, m2/cm3), void 
+fraction (ϕ), density (ρ, kg/m3), and pore volume (Vp, m3/g). 
+The VSA values were determined using nitrogen (N2) with a 
+probe radius of 1.82 Å. Two energy descriptors, Henry coef­
+ficient (K, mol/kg/Pa) and heat of adsorption (Qst, kJ/mol), 
+were calculated using the Widom insertion method in RASPA 
+(version 2.0.47) [42]. Additionally, a modified version of 
+MOF-Features was employed to determine the elemental 
+composition of the COF frameworks, including percentages of 
+carbon (C), hydrogen (H), oxygen (O), nitrogen (N), boron 
+(B), and halogens (X) as atomic descriptors. To ensure all 
+target gases could diffuse through the COF pores, we excluded 
+COFs with VSA = 0 and PLD < 3.8 Å (the kinetic diameter of 
+CH4). After these filtering steps, we obtained a final dataset of 
+772 DFT-optimized COFs for further analysis.
+
+2.1. Model and force field
+
+The non-bonded interactions between gas molecules and 
+COF atoms are primarily governed by Lennard-Jones (LJ) and
+
+2144 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155
+
+electrostatic interactions. The LJ potential parameters for COF 
+framework atoms were taken from the Dreiding force field 
+[43], while missing elements were supplemented using the 
+Universal Force Field (UFF) [44], as listed in Table S1. 
+Numerous studies have demonstrated that the Dreiding and 
+UFF force fields are suitable for describing gas-COF in­
+teractions [36,45-47]. The COF atomic charges were obtained 
+from high-quality density-derived electrostatic and chemical 
+(DDEC) charges [48] in the CURATED database. The force 
+field parameters for He were taken from Hirschfelder et al. 
+[49], while the parameters for N2 and CH4 were derived from 
+the Transferable Potentials for Phase Equilibria (TraPPE) [50] 
+force field, as listed in Table S2. The N2 molecule was 
+modelled using a three-site with a virtual site at the center of 
+mass and an N-N bond length of 1.10 Å. CH4 was treated 
+using a united-atom model. All abbreviations were defined at 
+their first occurrence, and a comprehensive list was given in 
+Table S3.
+
+2.2. GCMC and MD simulation
+
+GCMC and MD simulations were performed at 298 K on 
+all COFs to study the adsorption and diffusion properties of 
+He, N2, and CH4. To reduce the required computational re­
+sources, both COFs and gases were treated as rigid. Periodic 
+boundary conditions were applied in all three dimensions, 
+ensuring that the simulation cell extended by at least 25.6 Å in 
+each direction. A cutoff radius of 12.8 Å was applied, with 
+long-range coulombic interactions calculated using the Ewald 
+summation method [51]. The Lorentz-Berthelot mixing rules 
+were used to determine LJ cross-interaction parameters be­
+tween different types of atoms. For each COF, the GCMC 
+simulation consisted of 100,000 cycles, with the initial 50,000 
+cycles used for equilibration and the subsequent 50,000 cycles
+
+for production. Each GCMC cycle included translation, rota­
+tion, regeneration, insertion, and deletion, with a ratio of 
+1:1:1:1:1. The final GCMC adsorption configuration (5 bar- 
+298 K for single-component gas, and 10 bar-298 K for mixture 
+gas) was used as the initial configuration for MD simulations 
+to calculate the self-diffusion coefficients (D) of the gases. The 
+mole ratios of all studied He/CH4 or He/N2 mixtures were 1:1. 
+The MD simulations were conducted with a time step of 1 fs, 
+using the Nose-Hoover thermostat [52] to maintain the NVT 
+ensemble (where N, V, and T represent the number of parti­
+cles, volume, and temperature, respectively) for 5 ns, with the 
+first 3 ns for equilibration and the last 2 ns for production. In 
+all GCMC simulations, the Peng-Robinson equation of state 
+was used to convert pressure into fugacity. Both MC and MD 
+simulations were performed using the RASPA simulation 
+software (version 2.0.47) [42]. The Einstein relation 
+Di = MSD/6t was employed to calculate the gas self-diffusion 
+coefficient (Di) with MSD (mean square displacement), and a 
+home-written python script was used to identify the time span 
+where MSD increases linearly with the simulation time [53].
+
+2.3. Adsorbent/membrane performance indicators
+
+To accurately and objectively assess the adsorption per­
+formance of COFs, four performance indicators were defined: 
+working capacity (ΔN, mol/kg), adsorption selectivity (Sads), 
+adsorption performance score (APS, mol/kg), and percent 
+regenerability (R%). APS is the product of working capacity 
+and adsorption selectivity, which effectively integrates the 
+evaluation of the COF's adsorption performance. A higher R% 
+value reflects enhanced regeneration potential, which is crit­
+ical for practical cyclic adsorption processes. Consequently, 
+COFs exhibiting high APS values with R% exceeding 85% are 
+identified as promising candidates. In parallel, three additional
+
+Fig. 1. Schematic representation of computational screening combined molecular simulations with ML. The blue arrow indicates some absorbent metrics were also 
+used to calculate the Membrane metrics (see Table S4 of Supplementary Information).
+
+2145 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155
+
+indicators were introduced to evaluate membrane perfor­
+mance: permeability (P), diffusion selectivity (Sdiff), and 
+membrane permselectivity (Sperm). Detailed formulas for 
+calculating the adsorbent and membrane performance are lis­
+ted in Table S4.
+
+2.4. Machine learning
+
+ML can accelerate the evaluation process of material per­
+formance, significantly reducing computational time and 
+saving computational resources in large-scale calculations. In 
+this study, we employed performance indicators of adsorbents 
+and membranes obtained from GCMC and MD simulations as 
+prediction targets, while multiple feature descriptors serve as 
+inputs to construct ML models. The Tree-based Pipeline 
+Optimization Tool [54] (TPOT), an automated ML framework, 
+optimizes models via pipeline-based genetic algorithms, 
+enabling efficient identification of optimal models and 
+hyperparameters (A concise overview of TPOT can be found 
+on page S12 of Supplementary Information). To prevent 
+overfitting, 5-fold cross-validation was performed during 
+model training. Furthermore, SHAP analysis was used to 
+interpret the importance of input features. SHAP values reflect 
+the influence of each feature on performance and indicate 
+whether the relationship is positive or negative. All datasets 
+were randomly split into 80% for training and 20% for testing 
+sets. The accuracy of models was evaluated using three met­
+rics: the coefficient of determination (R2), root mean square 
+error (RMSE), and mean absolute error (MAE), as listed in 
+Table S5.
+
+3. Results and discussion
+
+3.1. COF adsorbents
+
+Operating conditions significantly influence the perfor­
+mance of adsorbents, therefore, selecting appropriate oper­
+ating conditions can enhance separation performance. Taking 
+CH4/He as an example, we analyzed the single-component gas 
+performance of COFs as adsorbents under 298 K and different 
+operating pressures: adsorption/desorption pressures of 5/1 
+bar, 1/0.1 bar, and 5/0.1 bar, as shown in Fig. 2. When 
+adsorption occurs at 5 bar and desorption at 1 bar, R% (the 
+ratio of working capacity to the gas uptake) of most COFs is 
+below 80%. Under adsorption at 1 bar and desorption at 0.1
+
+bar, only a few COFs exhibit R% below 80%, yet their APS is 
+moderately high. In contrast, under adsorption at 5 bar and 
+desorption at 0.1 bar, only four COFs show R% below 90%. 
+Moreover, under this condition, ΔNCH4 and APS are both 
+higher than under other operation conditions. Likewise, the 
+adsorption performance for N2/He under this pressure swing 
+condition is also optimal, as demonstrated in Fig. S1. All the 
+above data indicate that adsorption at 5 bar and desorption at 
+0.1 bar is the best operational condition. Therefore, all sub­
+sequent analyses involving single-component gas adsorption 
+are conducted under adsorption at 5 bar-298 K and desorption 
+at 0.1 bar-298 K.
+
+Currently, most of the COFs synthesized in experiments are 
+two-dimensional (2D) structures. In this study, we classified 
+COFs based on their dimensionality into 2D COFs and 3D 
+COFs, with their respective counts being 674 and 98. Fig. S2
+shows the ideal adsorption performance of COFs at 5/0.1 bar- 
+298 K. There exists a clear trade-off between working capacity 
+and adsorption selectivity, where a higher working capacity 
+corresponds to lower adsorption selectivity, and vice versa. For 
+instance, 21091N3 exhibits the highest ideal adsorption 
+selectivity (Sads;CH4=He = 70.30, Sads;N2=He = 30.59), but its 
+working capacity is relatively low (ΔNCH4 = 2.08 mol/kg, 
+ΔNN2 = 0.95 mol/kg). Thus, APS is used to screen high-per­
+formance COF adsorbents, which takes into account both 
+working capacity and adsorption selectivity. According to Fig. 
+S2, almost all COFs exhibit preferential adsorption of CH4 and 
+N2 than He, as CH4 and N2 interact more strongly with the 
+COF frameworks. Furthermore, CH4 uptake is even higher 
+than N2, leading to Sads;CH4=He and APS for CH4/He higher 
+than N2/He for most COFs. The top 10 COFs with the highest 
+single-component APS for CH4/He and the other top 10 for 
+N2/He are listed in Table S6 and Table S7. Eight COFs 
+(CURATED_ID: 20563N3, 13181N3, 21550N3, 13180N3, 
+13182N3, 23001N2, 16370N2, 20571N3) can be used adsor­
+bents for both CH4/He and N2/He separation applications. 
+Comparing the optimal COF selectivity for CH4/He and N2/ 
+He, the selectivity improvement for CH4/He is more signifi­
+cant than that for N2/He. This is due to the strong interaction 
+of the CH4-COF framework and stronger CH4 adsorption. 
+Observation of these optimal COFs reveals that they all 
+possess relatively small pore sizes (PLD < 7.5 Å), moderate 
+void fraction (0.45 < ϕ < 0.66) and density (899 < ρ < 1100 
+kg/m3), and high Henry coefficients (KCH4 > 1.16 × 10−5 mol/ 
+kg/Pa, KN2 > 1.9 × 10−6 mol/kg/Pa). The moderate void
+
+Fig. 2. Relationships between ideal APS and R% for CH4 adsorption under 298 K and different operating conditions. The adsorption/desorption pressures are (a) 5/ 
+1 bar, (b) 1/0.1 bar, and (c) 5/0.1 bar.
+
+2146 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155
+
+fraction and density allow for accommodating large uptake of 
+gas molecules, while small pore size favors selective gas 
+adsorption.
+
+The ideal selectivity of the single-component gas provides 
+preliminary insights into the separation of CH4/He and N2/He 
+by COFs. However, practical gas separation processes are 
+more accurately represented by mixture gas adsorption, where 
+competitive adsorption plays a critical role. Therefore, it is 
+necessary to explore the separation performance of mixture 
+gas for COFs. The adsorption performance of mixture gas at a 
+1:1 ratio was simulated at 10 bar (the partial pressure for each 
+gas component is 5 bar, same as the single-component gas 
+adsorption studied above) and 298 K. Based on APS of mixed 
+gas (APSmix), COFs are categorized into three performance 
+levels: low performance (< 50 mol/kg for CH4/He, < 10 mol/ 
+kg for N2/He), moderate performance (50-100 mol/kg for 
+CH4/He, 10-15 mol/kg for N2/He), and high performance (> 
+100 mol/kg for CH4/He, > 15 mol/kg for N2/He). For COFs 
+with high APSmix of CH4/He, the corresponding ranges of 
+Smix
+
+ads;CH4=He and ΔNmix
+
+CH4 are 30.08-328.32 mol/kg and 1.04- 
+6.10 mol/kg, while for N2/He, the ranges of Smix
+ads;N2=He and 
+ΔNmix
+
+N2 are 10.22-48.55 and 0.51-2.19 mol/kg, respectively (In 
+adsorption separation, CH4 and N2 usually adsorb stronger 
+than He. Thus in Smix
+
+ads;(CH4;N2)=He, He is placed after CH4 or N2 
+to yield selectivities usually above 1). Among these COFs with 
+high performance, the proportion of 3D COFs was 17/ 
+31 = 54.8% and 12/22 = 54.5%, which increased significantly 
+than (98/772 = 12.7%) the proportion of 3D COFs in the 
+database. This further indicates that 3D COFs are more suit­
+able for adsorption separation, i.e., show high APS. Fig. 3
+shows the relationship between adsorption selectivity and 
+working capacity of mixture gas. Most high-performance 
+COFs (with high APS) show similar selectivity, thus the 
+working capacity has a greater influence on the APSmix, and 
+dominates the screening of optimal COFs. In the mixture gas, 
+the competition adsorption between CH4 (or N2) and He 
+significantly reduces the He uptake but has little effect on the 
+uptake of CH4 (or N2), which leads to a further increase in the 
+adsorption selectivity of the mixture gas compared with that of 
+the single-component gas [55]. And the rise in adsorption 
+selectivity also led to a further rise in APSmix due to the small
+
+change in gas uptake (Fig. S3 and S4). Finally, the top 10 
+COFs with the highest APSmix for CH4/He and the other top 
+10 for N2/He are listed in Table S8 and S9. Among top COFs 
+in Table S8 and S9, most COFs possess pore sizes smaller than 
+0.8 nm, moderate void fraction (0.3-0.7), and high Henry 
+coefficients (> 1.8 ×
+10−5 mol/kg/Pa for CH4, > 
+2.0 × 10−6 mol/kg/Pa for N2). The highest APSmix for the 
+best-performing COFs (for CH4/He or N2/He separation) reach 
+447.88 mol/kg and 49.45 mol/kg, with corresponding selec­
+tivities of 115.56 and 30.33, respectively. The APSmix of the 
+top CH4/He separation COFs (Table S8) is above 250 mol/kg, 
+while the APSmix of the top N2/He separation COF(Table S9) 
+is above 25 mol/kg. This is consistent with Henry coefficients 
+of COF adsorption for CH4 and N2. It is noteworthy that 
+except for these COFs (23000N2, 21091N2 and 2245xN2 for 
+CH4/He, 2245xN2 for N2/He), the top 7 (9) COFs with high 
+APSmix for CH4/He (N2/He) also possess the high APS of 
+single-component gas. This suggests that ideal selectivity can 
+effectively screen the optimal COFs, and this step is particu­
+larly useful for complex gas separation systems.
+
+Next, we further analyze the common feature of the above 
+top-performing COFs. Figs. 4 and S5 show the center of mass 
+(COM) probability density distributions of CH4, N2, and He in 
+three representative COFs. A comparative analysis of the 
+adsorption sites in 13180N3 (NPN-1), 13181N3 (NPN-2), and 
+13182N3 (NPN-3) reveals that all three frameworks exhibit 
+adsorption regions characterized by high CH4 density. While 
+N2 adsorption sites are also observed, their corresponding 
+probability densities are lower than those of CH4 (Fig. 4a and 
+c). The predominant adsorption sites for CH4 are localized at 
+electron-rich regions (e.g. the azodioxy connections on the 
+linkers, the aromatic phenyl rings), and such observation is 
+consistent with the results reported by Jamshidi et al. [56], 
+where DFT calculations identified similar CH4 adsorption sites 
+in the NPN-1, NPN-2, and NPN-3. In contrast, the COM 
+distributions for He are quite uniformly distributed, indicating 
+the absence of distinct adsorption sites for He. This phenom­
+enon can be attributed to the rather low polarizability of He 
+(13.8 
+×
+10−25 
+cm3) 
+[57], 
+in 
+contrast 
+to 
+CH4 
+(25.9 × 10−25 cm3) and N2 (17.4 × 10−25 cm3) [58]. The 
+larger polarizability of CH4 and N2 leads to stronger
+
+Fig. 3. Relationship between mixture gas adsorption selectivity and working capacity for (a) CH4/He, (b) N2/He. The APSmix of COFs are represented by different 
+colors.
+
+2147 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155
+
+interactions with the COF framework, which is also indicated 
+by their higher Henry coefficients (the order of magnitude of 
+Henry coefficients for CH4, N2, and He are 10−5, 10−6, and 
+10−7 mol/kg/Pa, respectively). Consequently, CH4 and N2 
+exhibit more localized adsorption behavior, resulting in more 
+pronounced adsorption sites within COFs. Additionally, COFs 
+with the highest APS (Tables S6-S9) usually show hcb and 
+dia topologies, which may possess well-ordered channel 
+structures that facilitate gas separation.
+
+3.2. COF membranes
+
+The relatively large pore size of COFs allows gases to 
+permeate rapidly, making them promising candidates for 
+membrane separation. The potential of COFs as membrane is 
+evaluated through adsorption and diffusion analyses. Fig. 5
+shows the He/CH4 and He/N2 separation performance of COF 
+membranes. The weak interaction between He and the COF 
+framework leads to lower adsorption and thus faster perme­
+ation compared to CH4 and N2. The permselectivity 
+Smix
+
+perm;He=CH4 > 1 indicates that these COF membranes possess 
+the capability to separate He from CH4 (In membrane sepa­
+ration, He diffuses much faster than CH4 or N2. Thus in 
+Smix
+
+perm;He=(CH4;N2) and Smix
+
+diff;He=(CH4;N2), He is placed before CH4 or 
+N2 to yield selectivities usually above 1). Meanwhile, the 
+preferential adsorption of CH4 and N2 results in Smix
+
+ads;He=CH4 and 
+Smix
+
+ads;He=N2 both being lower than 1. Owing to the relatively high 
+diffusion selectivities Smix
+
+diff;He=CH4 (ranging from 4.96 to 28.51) 
+and Smix
+
+diff;He=N2 (ranging from 4.37 to 44.75), 22 and 53 COFs 
+exhibit 
+high 
+He 
+selectivity 
+(Smix
+
+perm;He=CH4 
+> 
+2.5 
+or 
+Smix
+
+perm;He=N2 > 3). The separation performance of these He-se­
+lective COFs is primarily dictated by the diffusion selectivity. 
+Furthermore, the differences in He/CH4 and He/N2 separation 
+performance among different COFs originate from the 
+adsorption effects of the framework on gas molecules. Addi­
+tionally, it is observed that many 2D COFs exhibit better 
+membrane separation performance than 3D COFs. This may 
+be attributed to the tortuous pore channels in 3D COFs, which 
+hinder gas molecule diffusion [59]. In contrast, most 2D COFs
+
+possess vertically aligned straight channels that facilitate 
+faster gas diffusion. As a result, 2D COFs show significant 
+potential as membrane materials for He/CH4 or He/Ne sepa­
+ration. Table S10 and S11 list the top 10 COF membranes for 
+He/CH4 and He/N2 separation, respectively. Since the He 
+permeability (Pmix
+
+He ) of COFs usually exceeds 105 Barrer, the 
+top COF membranes are ranked based on permselectivity. The 
+top COF membranes exhibit high void fraction (ϕ > 0.6), large 
+pore sizes (PLD > 1.0 nm), and moderate VSA (804 < VSA 
+<1302 m2/cm3). Only two 3D COFs (21280N3 and 20430N3) 
+appear among the top 10 COF membranes for He/CH4 sepa­
+ration, owing to their large PLD (33.80 and 47.1 Å), which 
+results in exceptional Pmix
+
+He of 2.07 × 106 and 1.94 × 106
+
+Barrer, respectively. For He/N2 separation, all top 10 COF 
+membranes are 2D COFs. This suggests that 2D COFs are 
+more suited for membrane separation than 3D COFs. The 
+underlying mechanism why 2D COFs outperform 3D COFs 
+may be attributed to that, 2D COFs usually possess perpen­
+dicularly aligned channels (Fig. S6a) while 3D COFs possess 
+more complex and interpenetrated pore networks (Fig. S6e). 
+Consequently, He molecules in 2D COFs move along the z 
+direction (Fig. S6b), which considerably enhance the per­
+meance [28]. To the contrary, He molecules in 3D COFs move 
+randomly in all directions, which yield a tortuous trajectory 
+(Fig. S6f-S6i) and a low permeance. Interestingly, the top- 
+performing 3D COFs (only two in the study) also show 
+vertically aligned pores (Fig. S6c) and He trajectories similar 
+to 2D COFs (Fig. S6d), which confirm the importance of the 
+perpendicularly aligned channels for gas membrane separa­
+tion. The permeability of the top COF membranes in Table 
+S10 and S11 are all above 105 Barrer, with He/CH4 and He/N2 
+permselectivity exceeding 3.2 and 7.08, respectively. The 
+highest permselectivity of COF membranes for He/CH4 and 
+He/N2 are 5.47 and 11.8, respectively. It is also observed that 
+He/N2 selectivity is slightly higher than He/CH4 selectivity, 
+which can be attributed to the lower diffusion of N2. Fig. 5c 
+and d illustrate the relationship between He permeability and 
+permselectivity for He/CH4 and He/N2 separation, respec­
+tively. Many COFs exhibit separation performance that
+
+Fig. 4. COM probability distribution diagrams of (a) CH4, (b) N2 in COF 13180N3, and (c) CH4, (d) N2 in COF 13183N3 at 10 bar and 298 K (CH4/He, or N2/He 
+mixture gas with molar ratios of 1:1), with corresponding He distribution shown as sub-figures below (e-h). Relative density is presented by different colors.
+
+2148 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155
+
+surpasses Robeson's upper bound, demonstrating their great 
+potential in membrane separation applications. In contrast to 
+the trade-off effect commonly observed in other membrane 
+materials, this study reveals a linear positive correlation be­
+tween permeability and permselectivity, which aligns with the 
+results reported by Aydin et al. [60] This phenomenon may be 
+attributed to that COFs with relatively large pore sizes exhibit 
+lower gas selectivity, while the rate of increase He perme­
+ability is greater than that of CH4 and N2, making He 
+permeability the dominant factor in permselectivity. Mean­
+while, the void fraction color mapping indicates that high- 
+performance COFs possess both high He permeability and 
+high permselectivity in Fig. 5c and d. Therefore, increasing the 
+porosity may be beneficial for developing high-performance 
+COF membranes. Fig. 5e and f also compare the mixture gas 
+separation performance of the COF membranes, with several
+
+recently reported membranes. In contrast to the reported 
+membranes, all top COF membranes surpass the Robeson's 
+upper bound, offering much higher He permeability than other 
+kinds of porous materials, such as MOFs, zeolites, and poly­
+mers (Table S12). Further, these studied COFs' permselectivity 
+can be improved via strategies such as controlling the stacking 
+modes of nanosheets, covering ionic liquid film, or filling 
+polymer. These findings further highlight the significant po­
+tential of COF membranes for gas separation.
+
+3.3. Machine learning screening COFs with optimal 
+He/CH4 and He/N2 separation performance
+
+ML has been widely applied in predicting material per­
+formance for gas separation [62-66]. Thus, we employed ML 
+to predict the separation performance of COF adsorbents and
+
+Fig. 5. Relationships between permselectivity and adsorption selectivity for (a) He/CH4 and (d) He/N2 mixture gas, the diffusion selectivity of COFs are rep­
+resented by different colors. Relationships between permselectivity and permeability for (c) He/CH4 and (d) He/N2 mixture gas, the ϕ of COFs are represented by 
+different colors. Separation performance of COF membranes for (e) He/CH4 and (f) He/N2 compared with literature experimental data (Table S12 lists the values 
+with corresponding references). Red lines indicate the 2008 Robeson's upper bound [61].
+
+2149 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155
+
+membranes. Using the descriptors and performance data ob­
+tained from simulations, we developed ML models to predict 
+gas adsorption and membrane separation performance. TPOT 
+integrates many mainstream ML algorithms, including linear 
+models (Ridge Regression, Elastic Net Regression), tree-based 
+models (Random Forest, XGBoost, Extra Trees Regressor), 
+and support vector regression. These algorithms are widely 
+used in studies on gas separation and material property 
+prediction.
+
+According to the types of descriptors, we constructed three 
+categories of ML models: (1) models using only structure 
+descriptors (e.g., PLD, ϕ, and ρ), (2) models using structural 
+and energy descriptors (e.g., K, and Qst), and (3) models 
+incorporating all descriptors, including structure, energy, and 
+atomic descriptors (e.g., percentages of C, N, H and O). The 
+parameters of the optimal TPOT pipeline models are listed in 
+Table S13. We first predicted the adsorption separation per­
+formance of CH4/He. The results show that using only struc­
+ture descriptors leads to poor prediction accuracy, with R2
+
+values of 0.745 and 0.728 for the training and test sets, 
+respectively (Fig. S7a). After incorporating energy descriptors, 
+the prediction accuracy significantly improves, as the gas 
+adsorption is usually associated with energy transfer, with R2
+
+values reaching 0.996 and 0.926 for the training and test sets, 
+respectively. The corresponding MAE and RMSE for the test 
+set are 0.073 and 0.176, respectively (Fig. S7c). However, 
+adding atomic descriptors does not further improve the pre­
+diction accuracy, indicating that atomic descriptors have little 
+impact on CH4 working capacity (Fig. S7e). Fig. 6a presents
+
+the prediction APSmix of CH4/He, demonstrating excellent 
+predictive performance with R2, MAE and RMSE values of 
+0.953, 2.696 and 7.034. Similarly, we also predict the APSmix
+
+of N2/He (Fig. 6c), which exhibits a high R2 (0.919) and low 
+MAE (0.367) and RMSE (1.056). In addition, the adsorption 
+performance of single-component gases was predicted, as 
+shown in Fig. S8 and Table S15 (best ML pipelines listed in 
+Table S16). The results indicate that the developed ML model 
+also demonstrates high predictive accuracy for the adsorption 
+performance of single-component gases. Overall, our ML 
+models achieve exceptional predictive accuracy for COF 
+adsorption performance. Except for the R% predictions of CH4 
+and N2, which yield R2 values of 0.855 and 0.777, all other 
+adsorption performance predictions produce R2 values above 
+0.9 (listed in Table 1, with corresponding the best ML pipe­
+lines shown in Table S14).
+
+Similar to adsorption performance, we developed ML 
+models to correlate descriptors with membrane permeability. 
+Fig. 7 illustrates the ML model predictions for gas perme­
+ability. In order to improve the prediction accuracy, MLs were 
+applied to the logarithmic transformations of performance 
+indicators, such as log(APS), log (P) instead of using APS and 
+P directly, since the data dispersion and variance of log(APS), 
+log (P) were significantly reduced than APS and P [47]. For all 
+ML predictions, XGBoost usually yields superior predictive 
+performance, which can be attributed to its ensemble-based 
+structure and robustness against overfitting [67].
+
+Furthermore, we employed SHAP values to investigate the 
+impact of different descriptors on performance. The beeswarm
+
+Fig. 6. Parity Plots of APSmix for (a) CH4/He, (c) N2/He comparing ML predictions with GCMC simulation data. (b) and (d) are SHAP feature importance of the 
+corresponding ML models (both are XGBoost, see Table S14 for details), respectively. The mean absolute SHAP values for descriptors are also shown, where 
+larger value indicates greater importance for the descriptor.
+
+2150 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155
+
+plots in Fig. 6b and d illustrate the distribution of SHAP values 
+for all COFs. For APSmix analysis, the Henry coefficient is 
+identified as the most influential descriptor. Higher Henry 
+coefficient and ρ correlate positively with APSmix, whereas 
+higher LCD and PLD show a negative correlation for CH4/He. 
+For the weakly adsorbing N2, both heat of adsorption and 
+Henry coefficient positively correlated with APSmix of N2/He. 
+Similarly, the prediction of working capacity also reveals that 
+Henry coefficient and VSA exert the greatest influence, as 
+shown in Fig. S7. This result is expected because under low 
+pressure conditions, gas uptake is rather low and gas- 
+framework interactions govern adsorption performance [55]. 
+Regarding diffusion, pore-related descriptors such as ϕ and 
+PLD are identified as key descriptors (Fig. 7b and d). Other 
+pore descriptors, such as Vp and VSA, also significantly 
+impact permeability. Overall, energy descriptors are more 
+closely related to adsorption performance, while diffusion is 
+primarily governed by structural descriptors. Atomic de­
+scriptors have a negligible effect on both adsorption and 
+membrane separation performance.
+
+3.4. Relationships of structure-performance: the 
+physical rules behind screening COFs
+
+ML has provided insights into the impact of descriptors on 
+various separation performance metrics, as discussed in the 
+previous section. However, variable analysis can uncover the
+
+underlying mechanisms for how descriptors affect the per­
+formance and find the descriptor ranges where the candidate 
+COFs may show the optimal performance. First, we investi­
+gated the correlation between different descriptors and sepa­
+ration performance metrics using the Spearman rank 
+correlation coefficient, as shown in Figs. S9-S10. Descriptors 
+such as PLD, LCD, Vp, ρ, and ϕ are all relevant to and show 
+significant positive correlations with pore structure. Energy 
+descriptors, including Henry coefficient (K ) and heat of 
+adsorption (Qst), show a positive correlation with gas 
+adsorption properties such as working capacity, adsorption 
+selectivity, and APSmix. In contrast, permeability is primarily 
+influenced by pore size and other structural descriptors. These 
+findings are consistent with the SHAP value analysis from the 
+ML models. Moreover, atomic descriptors exhibit weak cor­
+relations with other variables and descriptors, thus their impact 
+on separation performance was not further considered.
+
+Fig. 8 illustrates the relationship between adsorption selec­
+tivity and PLD, ϕ, and K. Since COFs usually possesses large 
+size pores, the values of LCD and PLD are very close. There­
+fore, we primarily use PLD for analysis. For CH4/He separation, 
+both adsorption selectivity and APSmix decrease as PLD and ϕ
+increase (Fig. 8a-8b), suggesting that smaller pores enhance 
+gas-framework interactions. Specifically, COFs with PLD < 25 
+Å exhibit high ΔNmix
+
+CH4 (Fig. S11), and those with PLD < 8 Å 
+show even higher ΔNmix
+
+CH4. Conversely, adsorption selectivity and 
+APSmix increase with the KCH4 (Fig. 8c), indicating that a higher
+
+Table 1 
+Performance evaluation metrics for the best ML models.
+
+Application
+Performance indicators
+Training set
+Test set
+
+R2
+MAE
+RMSE
+R2
+MAE
+RMSE
+
+Adsorption separation of
+ΔNmix
+
+CH4
+0.992
+0.023
+0.059
+0.923
+0.075
+0.180
+CH4/He
+log(ΔNmix
+
+CH4)
+0.997
+0.014
+0.020
+0.962
+0.038
+0.068
+RCH4%
+0.943
+0.102
+0.430
+0.855
+0.103
+0.239
+Smix
+
+ads;CH4=He
+0.842
+0.738
+8.740
+0.945
+1.448
+3.001
+log(Smix
+
+ads;CH4=He)
+0.999
+0.015
+0.025
+0.984
+0.052
+0.087
+APSmix
+0.991
+1.686
+4.935
+0.953
+2.696
+7.034
+log(APSmix)
+0.998
+0.027
+0.043
+0.974
+0.082
+0.133
+N2/He
+ΔNmix
+
+N2
+0.981
+0.019
+0.053
+0.969
+0.031
+0.066
+log(ΔNmix
+
+N2 )
+0.993
+0.015
+0.035
+0.977
+0.028
+0.063
+RN2%
+0.956
+0.060
+0.072
+0.777
+0.068
+0.107
+Smix
+
+ads;N2=He
+0.987
+0.134
+0.510
+0.958
+0.215
+0.607
+log(Smix
+
+ads;N2=He)
+0.999
+0.008
+0.018
+0.972
+0.045
+0.081
+APSmix
+0.984
+0.272
+0.598
+0.919
+0.367
+1.056
+log(APSmix)
+0.998
+0.020
+0.028
+0.938
+0.062
+0.137
+Membrane separation of
+Pmix
+
+He
+0.915
+0.424
+0.756
+0.777
+0.595
+0.989
+He/CH4
+log(Pmix
+
+He )
+0.891
+0.197
+0.353
+0.866
+0.250
+0.420
+Pmix
+
+CH4
+0.946
+0.137
+0.282
+0.830
+0.271
+0.410
+log(Pmix
+
+CH4)
+0.984
+0.032
+0.058
+0.804
+0.123
+0.180
+Smix
+
+perm;He=CH4
+0.730
+0.204
+0.354
+0.550
+0.278
+0.435
+log(Smix
+
+perm;He=CH4)
+0.940
+0.178
+0.227
+0.738
+0.313
+0.452
+He/N2
+Pmix
+
+He
+0.801
+0.625
+1.273
+0.718
+0.714
+1.514
+log(Pmix
+
+He )
+0.833
+0.224
+0.399
+0.810
+0.257
+0.412
+Pmix
+
+N2
+0.710
+0.239
+0.494
+0.557
+0.251
+0.702
+log(Pmix
+
+N2 )
+0.952
+0.079
+0.118
+0.847
+0.158
+0.218
+Smix
+
+perm;He=N2
+0.650
+0.158
+0.241
+0.282
+0.241
+0.334
+log(Smix
+
+perm;He=N2)
+0.731
+0.203
+0.364
+0.568
+0.246
+0.397
+
+The units for working capacity (ΔN ), APS, and permeability (P) are mol/kg, mol/kg, and 105 Barrer, respectively.
+
+2151 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155
+
+KCH4 indicates enhanced CH4-framework interactions which 
+increased ΔNmix
+
+CH4. A similar trend is observed for the relation 
+between N2/He selectivity, APSmix and PLD, ϕ, KN2 (Fig. 8d- 
+8f). However, the adsorption selectivity and APSmix of N2/He 
+are lower than those of CH4/He, as the Henry coefficient of CH4 
+is usually an order of magnitude higher than corresponding 
+Henry coefficient of N2 for any certain COF. Overall, the dis­
+tribution of working capacity across descriptors is more scat­
+tered, particularly for 3D COFs, whereas adsorption selectivity
+
+exhibits a stronger correlation with descriptors (Fig. S11 and 
+S12). This explains why ML achieves its highest predictive 
+accuracy for adsorption selectivity among all performance 
+metrics. Additionally, compared to ΔNmix
+
+CH4, ΔNmix
+
+N2 shows a 
+clearer relationship with descriptors and a more concentrated 
+distribution, as shown in Fig. S12.
+
+Following the approach for adsorption analysis, we 
+selected three descriptors that significantly impact membrane 
+performance for ML prediction and analysis. Fig. 9 and Figs.
+
+Fig. 8. Relationships of Smix
+
+ads;CH4=He versus (a) PLD, (b) ϕ, and (c) KCH4 for CH4/He adsorption separation; Relationships of Smix
+
+ads;N2=He versus (d) PLD, (e) ϕ, and (f) 
+KN2 for N2/He adsorption separation. The color code represents APSmix.
+
+Fig. 7. Parity Plots of (a) Pmix
+
+He of He/CH4, (c) Pmix
+
+N2 of He/N2, comparing ML predictions with molecular simulation data. (b) and (d) are SHAP bar plots of the 
+corresponding ML models (Random Forest for (a) and XGBoost for (b), see Table S14 for details).
+
+2152 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155
+
+S13-S14 illustrate the relationship between He permeability, 
+selectivity, and three descriptors for COF membranes. Larger 
+pore sizes and higher porosity lead to an increased diffusion 
+coefficient for small gas molecules in COFs. Due to the lower 
+mass of He, it diffuses rapidly through COF membranes, 
+resulting in high He permeability. Pmix
+
+He increases with pore size 
+for PLD < 35 Å and then reaches a constant stabilizes (Fig. 9a 
+and c). As ϕ increases, the framework density decreases while 
+free pore volume expands, consequently increases gas perme­
+ability (Fig. 9b and e). Additionally, ultra large pore sizes 
+weaken gas-framework interactions, and the transport mech­
+anism of gas molecules in COFs gradually shifts to Knudsen 
+diffusion. The corresponding Knudsen selectivities are ~2 for 
+He/CH4 and ~2.6 for He/N2 (Fig. 9c and f). Since the 
+competitive adsorption between N2 and He is weaker than that 
+between CH4 and He, He/N2 selectivity is higher than He/CH4 
+selectivity. Consequently, more COFs exhibit selectivity for 
+He/N2 above the Knudsen limit (Fig. 9f).
+
+4. Conclusions
+
+In this study, we employed a combined approach inte­
+grating GCMC, MD, and ML to evaluate the He/CH4 and He/ 
+N2 adsorption and membrane separation performance of 801 
+COFs in the CURATED database. Top 10 performance COFs 
+for separating He from CH4 and N2 with adsorption (based on 
+APSmix) or membrane (based on PHe and Smix perm) method 
+were screened, respectively. 3D COFs possessing small pore 
+sizes (PLD < 0.8 nm) are favorable for adsorption separation, 
+while 2D COFs with large pores (1.0 < PLD < 3.5 nm) are 
+more appropriate for membrane separation. Further, ML 
+models were constructed to predict gas adsorption or mem­
+brane separation performance, where XGBoost usually ach­
+ieved the best prediction performance. SHAP analysis 
+indicated that, the Henry coefficient and void fraction were the
+
+critical descriptors affecting the adsorption and membrane 
+separation performance, respectively. In addition, structure- 
+performance relationships for adsorption and membrane per­
+formance were revealed, and the mechanism on how key de­
+scriptors affect the gas separation performance was 
+systematically analyzed. For instance, as PLD and ϕ decrease 
+and Henry coefficient increases, the adsorption performance 
+(APSmix) improves. In contrast, as PLD and ϕ increase, the 
+membrane separation performance (PHe) is considerably 
+enhanced, and gas transport mechanism shift toward Knudsen 
+diffusion, resulting in membrane selectivity approaching the 
+Knudsen selectivity. The above data and insights provide 
+valuable guidance for designing or screening COFs with su­
+perior gas separation performance.
+
+CRediT authorship contribution statement
+
+Zenan Shi: Writing - original draft, Visualization, 
+Software, Methodology, Investigation, Conceptualization. 
+Lijun Liao: Validation, Software. Shujun Peng: Writing - 
+review & editing, Supervision, Funding acquisition. Yanying 
+Wei: Writing - review & editing, Supervision, Funding 
+acquisition, Conceptualization. Libo Li: Writing - review & 
+editing, Supervision, Methodology, Funding acquisition, 
+Conceptualization.
+
+Data availability
+
+Data will be made available on request.
+
+Declaration of competing interest
+
+The authors declare that they have no known competing 
+financial interests or personal relationships that could have 
+appeared to influence the work reported in this paper.
+
+Fig. 9. Relationships of Pmix
+
+He versus (a) PLD, (b) ϕ and (c) Smix
+
+perm;He=CH4 versus PLD for He/CH4 membrane separation; Pmix
+
+He versus (d) PLD, (e) ϕ and (f) Smix
+
+perm;He=N2 
+versus PLD for He/N2 membrane separation. Red lines represent the Knudsen selectivity.
+
+2153 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155
+
+Acknowledgements
+
+We gratefully acknowledge the support from the Natural 
+Science Foundation of China (U23A20115), Science and 
+Technology 
+Key 
+Project 
+of 
+Guangdong 
+Province 
+(2025B0101060003), the Natural Science Foundation of 
+Guangdong 
+Province 
+(2024A1515012725, 
+2024A15150 
+12724), Guangzhou Municipal Science and Technology Proj­
+ect (2024A04J6251), State Key Laboratory of Pulp and Paper 
+Engineering 2024ZD03, Fundamental Research Funds for the 
+Central Universities (2025ZYGXZR023) and the Natural 
+Science Foundation of China (22368027, 22078104).
+
+Appendix A. Supplementary data
+
+Supplementary data to this article can be found online at 
+https://doi.org/10.1016/j.gee.2025.09.002.
+
+References
+
+[1] Z. Dai, J. Deng, X. He, C.A. Scholes, X. Jiang, B. Wang, H. Guo, Y. Ma,
+
+L. Deng, Sep. Purif. Technol. 274 (2021) 119044.
+[2] H. Rezaei, H. Erfan-Niya, J. Azamat, S. Pakdel, Comput. Mater. Sci. 223
+
+(2023) 112143.
+[3] Z. Shi, S. Liao, Y. Wei, L. Li, Chem. Eng. Sci. 287 (2024) 119781.
+[4] W.J. Nuttall, R.H. Clarke, B.A. Glowacki, Nature 485 (2012) 573-575.
+[5] S. Esfandiarpoor, M. Fazli, M.D. Ganji, Sci. Rep. 7 (2017) 16561.
+[6] I.V. Grenev, V.Y. Gavrilov, Microporous Mesoporous Mater. 368 (2024)
+
+113021.
+[7] P. Zhang, X. Ma, Z. Tu, X. Zhang, X. Hu, Y. Wu, Green Energy Environ.
+
+10 (2025) 560-572.
+[8] R. Vysyaraju, J.A. Sawada, L.E. Perez, A. Rajendran, Chem. Eng. J. 499
+
+(2024) 155929.
+[9] L. Yu, B. Mayne, M.S. Nobandegani, T. Grekou, J. Hedlund, J. Membr.
+
+Sci. 644 (2022) 120113.
+[10] C. Fu, Y. Guo, J. Luo, Z. Qi, T. Qi, G. Hu, Ind. Eng. Chem. Res. 64
+
+(2025) 639-649.
+[11] P.E. Jahromi, S. Fatemi, A. Vatani, Ind. Eng. Chem. Res. 57 (2018)
+
+12895-12908.
+[12] S. Denning, J. Lucero, C.A. Koh, M.A. Carreon, ACS Mater. Lett. 1
+
+(2019) 655-659.
+[13] L. Liu, Q. Wu, S. Wang, W. Lai, P. Zheng, C. Wang, X. Wei, S. Luo, Ind.
+
+Eng. Chem. Res. 62 (2023) 708-716.
+[14] W.S.K. Abudaqqa, O. Chaalal, M. Chaalal, H.A. Hashimi, F. Messaoudi,
+
+J. Environ. Chem. Eng. 13 (2025) 116625.
+[15] Z. Zhao, L. Ding, A. Mundstock, O. St€olting, S. Polarz, H. Wang,
+
+A. Feldhoff, J. Membr. Sci. 700 (2024) 122677.
+[16] Y.-H. Jin, M.-H. Li, Y.-W. Yang, Adv. Sci. 12 (2025) 2412600.
+[17] S. Yuan, X. Li, J. Zhu, G. Zhang, P. van Puyvelde, B. van der Bruggen,
+
+Chem. Soc. Rev. 48 (2019) 2665-2681.
+[18] X. Zhang, G. Hai, Y. Yao, Z. Zhang, Q. Cao, H. Tan, L. Ding, J. Han,
+
+Y. Wei, J. Caro, H. Wang, Angew. Chem. Int. Ed. 63 (2024) 
+e202411440.
+[19] M. Luo, Z. Lu, Y. Zhao, Y. Wang, Y. Wei, H. Wang, AlChE J. 69 (2023)
+
+e18105.
+[20] W. Wu, X. Cai, X. Yang, Y. Wei, L. Ding, L. Li, H. Wang, Nat. Commun.
+
+15 (2024) 10730.
+[21] Y. Fan, J. Zhang, Y. Shen, B. Zheng, W. Zhang, F. Huo, Nano Res. 14
+
+(2021) 1-28.
+
+[22] Z. Qin, Y. Ma, J. Wei, H. Guo, B. Wang, J. Deng, C. Yi, N. Li, S. Yi,
+
+Y. Deng, W. Du, J. Shen, W. Jiang, L. Yao, L. Yang, Z. Dai, Green 
+Energy Environ. 9 (2024) 831-858.
+[23] J.S. de Vos, S. Ravichandran, S. Borgmans, L. Vanduyfhuys, P. van der
+
+Voort, S.M.J. Rogge, V. van Speybroeck, Chem. Mater. 36 (2024) 4315- 
+4330.
+[24] H.M. El-Kaderi, J.R. Hunt, J.L. Mendoza-Cortes, A.P. C^ote, R.E. Taylor,
+
+M. O'keeffe, O.M. Yaghi, Science 316 (2007) 268-272.
+[25] G. He, R. Zhang, Z. Jiang, Acc. Mater. Res. 2 (2021) 630-643.
+[26] G. Feng, X. Li, M. Zhang, J. Xu, Z. Liu, L. Wu, S. Lei, Nano Res. 17
+
+(2024) 6603-6618.
+[27] Y. Liu, L. Chen, L. Yang, T. Lan, H. Wang, C. Hu, X. Han, Q. Liu,
+
+J. Chen, Z. Feng, X. Cui, Q. Fang, H. Wang, L. Li, Y. Li, H. Xing, 
+S. Yang, D. Zhao, J. Li, Green Energy Environ. 9 (2024) 217-310.
+[28] C. Yin, M. Liu, Z. Zhang, M. Wei, X. Shi, Y. Zhang, J. Wang, Y. Wang,
+
+J. Am. Chem. Soc. 145 (2023) 11431-11439.
+[29] Z. Shi, W. Yang, X. Deng, C. Cai, Y. Yan, H. Liang, Z. Liu, Z. Qiao, Mol.
+
+Syst. Des. Eng. 5 (2020) 725-742.
+[30] Z. Shi, X. Yuan, Y. Yan, Y. Tang, J. Li, H. Liang, L. Tong, Z. Qiao,
+
+J. Mater. Chem. A 9 (2021) 7656-7666.
+[31] X. Yuan, L. Li, Z. Shi, H. Liang, S. Li, Z. Qiao, Adv. Powder Mater. 1
+
+(2022) 100026.
+[32] X. Zhang, T. Zhou, K. Sundmacher, AlChE J. 68 (2022) e17788.
+[33] Y. Wu, H. Duan, H. Xi, Chem. Mater. 32 (2020) 2986-2997.
+[34] Y. Yang, Z. Yu, D.S. Sholl, Chem. Mater. 35 (2023) 10156-10168.
+[35] H. Yin, M. Xu, Z. Luo, X. Bi, J. Li, S. Zhang, X. Wang, Green Energy
+
+Environ. 9 (2024) 54-70.
+[36] B. Xin, M. Feng, M. Cheng, Z. Dai, S. Ye, L. Zhou, Y. Dai, X. Ji, Ind.
+
+Eng. Chem. Res. 63 (2024) 8369-8382.
+[37] M. Tong, Y. Lan, Q. Yang, C. Zhong, Chem. Eng. Sci. 168 (2017) 456-
+
+464.
+[38] D. Ongari, A.V. Yakutovich, L. Talirz, B. Smit, ACS Cent. Sci. 5 (2019)
+
+1663-1675.
+[39] J.S. de Vos, S. Borgmans, P. van der Voort, S.M.J. Rogge, V. van
+
+Speybroeck, J. Mater. Chem. A 11 (2023) 7468-7487.
+[40] G.O. Aksu, S. Keskin, ACS Appl. Mater. Interfaces 16 (2024) 19806-
+
+19818.
+[41] T.F. Willems, C.H. Rycroft, M. Kazi, J.C. Meza, M. Haranczyk,
+
+Microporous Mesoporous Mater. 149 (2012) 134-141.
+[42] D. Dubbeldam, C. Sofía, , E.D. E., R.Q. Snurr, Mol. Simul. 42 (2016)
+
+81-101.
+[43] S.L. Mayo, B.D. Olafson, W.A. Goddard, J. Phys. Chem. 94 (1990)
+
+8897-8909.
+[44] A.K. Rappe, C.J. Casewit, K.S. Colwell, W.A. Goddard Iii, W.M. Skiff,
+
+J. Am. Chem. Soc. 114 (1992) 10024-10035.
+[45] T. Yan, D. Liu, Q. Yang, C. Zhong, Chin. J. Chem. Eng. 42 (2022) 170-177.
+[46] G.O. Aksu, S. Keskin, J. Mater. Chem. A 11 (2023) 14788-14799.
+[47] J. Ning, K. Shen, R. Zhao, K. Gao, J. Cai, L. Hou, J. Phys. Chem. C 128
+
+(2024) 11355-11366.
+[48] T.A. Manz, D.S. Sholl, J. Chem. Theor. Comput. 6 (2010) 2455-2468.
+[49] O. Talu, A. Myers, AlChE J. 47 (2001) 1160-1168.
+[50] M.G. Martin, J.I. Siepmann, J. Phys. Chem. B 102 (1998) 2569-2577.
+[51] P.P. Ewald, Ann. Phys. 64 (1921) 253-287.
+[52] Q. Ke, X. Gong, S. Liao, C. Duan, L. Li, J. Mol. Liq. 365 (2022) 120116.
+[53] L. Ding, Y. Wei, L. Li, T. Zhang, H. Wang, J. Xue, L.-X. Ding, S. Wang,
+
+J. Caro, Y. Gogotsi, Nat. Commun. 9 (2018) 155.
+[54] T.T. Le, W. Fu, J.H. Moore, Bioinformatics 36 (2020) 250-256.
+[55] L. Li, Y. Duan, S. Liao, Q. Ke, Z. Qiao, Y. Wei, Chem. Eng. J. 386 (2020)
+
+123945.
+[56] P. Jamshidi Ghaleh, Z.P. Haslak, M. Batyrow, I. Erucar, ACS Appl.
+
+Mater. Interfaces 17 (2025) 15372-15384.
+[57] P. Schwerdtfeger, J.K. Nagle, Mol. Phys. 117 (2019) 1200-1225.
+[58] L. Li, T. Zhang, Y. Duan, Y. Wei, C. Dong, L. Ding, Z. Qiao, H. Wang,
+
+J. Mater. Chem. A 6 (2018) 11734-11742.
+
+2154 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155
+
+[59] W. Wang, Y. Wei, J. Fan, J. Cai, Z. Lu, L. Ding, H. Wang, Front. Chem.
+
+Sci. Eng. 15 (2021) 793-819.
+[60] S. Aydin, C. Altintas, S. Keskin, ACS Appl. Mater. Interfaces 14 (2022)
+
+21738-21749.
+[61] L.M. Robeson, J. Membr. Sci. 320 (2008) 390-400.
+[62] Y. Li, Y. Situ, K. Guan, Y. Guan, X. Huang, C. Cai, S. Li, Z. Liu,
+
+H. Liang, Y. Wu, Q. Yang, Z. Qiao, AlChE J. 70 (2024) e18283.
+[63] Z. Qiao, L. Li, S. Li, H. Liang, J. Zhou, R.Q. Snurr, AlChE J. 67 (2021)
+
+e17352.
+
+[64] K. Shi, Z. Li, D.M. Anstine, D. Tang, C.M. Colina, D.S. Sholl, J.
+
+I. Siepmann, R.Q. Snurr, J. Chem. Theor. Comput. 19 (2023) 4568-4583.
+[65] G. Zheng, S. Zhang, L. Meng, S. Zhang, X. Wang, Adv. Funct. Mater. 34
+
+(2024) 2410075.
+[66] Z. Wang, T. Zhou, K. Sundmacher, Chem. Eng. J. 444 (2022) 136651.
+[67] T. Chen, C. Guestrin, XGBoost: A Scalable Tree Boosting System, in:
+
+Proceedings of the 22nd ACM SIGKDD International Conference on 
+Knowledge Discovery and Data Mining, Association for Computing 
+Machinery, San Francisco, California, USA, 2016, pp. 785-794.
+
+2155 
+Z. Shi et al. / Green Energy & Environment 10 (2025) 2143-2155

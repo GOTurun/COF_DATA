@@ -1,0 +1,1596 @@
+Design Principles for PFAS Adsorption in Three-Dimensional
+Covalent Organic Frameworks
+
+Daniel D. Mottern, Andrei L. Kolesnikov, Gennady Y. Gor,* and Joshua Young
+
+Cite This: J. Phys. Chem. C 2026, 130, 5721−5732
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Recent concerns over the accumulation of per- and
+polyfluoroalkyl substances (PFAS) in surface and groundwater
+sources have stimulated research into novel porous materials for
+selective PFAS adsorption. Covalent organic frameworks (COFs)
+represent one of the promising families of materials for this
+application. Here, we investigated the effects of the chemistry and
+structure of three-dimensional COFs on the adsorption of
+perfluorooctanoic acid (PFOA), a commonly seen PFAS molecule.
+Through Monte Carlo (MC) simulations, we found that nitrogenbased COFs tend to show high potential for PFAS adsorption. We
+also see that the porosity of the COF pores has a significant effect
+on PFOA adsorption, with higher porosity structures exhibiting
+lower potential for PFAS adsorption than those with moderate porosity. We additionally investigated the effects of COF
+functionalization with −CF3 and −NH2 functional groups, showing that both functional groups strengthen interactions between the
+PFOA molecule and COF, but may decrease the porosity needed for effective adsorption of PFOA. For COFs with large enough
+pores, the addition of these functional groups can greatly improve the adsorption of PFOA and could allow for the improved capture
+of PFAS from aqueous environments.
+■INTRODUCTION
+Per- and polyfluoroalkyl substances (PFAS) are a large family
+of chemicals which are notable for their fluorinated carbon
+backbone, lending high thermal and chemical stability.1 These
+properties have led to their use in various industries and
+applications, including wastewater treatment, fire fighting
+foams, nonstick cooking surfaces, and textiles.1−3 While this
+high stability allows PFAS molecules to serve as surfactants, it
+also allows the molecules to resist degradation and
+decomposition in nature.1 This has led to these so-called
+“forever chemicals” accumulating in freshwater and groundwater sources, as well as within soil.4−6 From there, PFAS can
+enter the human body through drinking water and bottled
+beverages.7,8
+
+Human and animal studies on the toxicity of PFAS have
+shown connections to various adverse health effects, including
+increased risks of kidney, testicular, and breast cancers9,10
+
+neurological disorders11 and higher incidence of childhood
+diabetes and adiposity.12,13 Concerns regarding PFAS accumulation in the environment, as well as these potential health
+hazards, have spurred interest in new materials and methods
+for the removal of PFAS from water. Popular methods for
+remediating PFAS from aqueous environments include
+degradation and adsorption.14,15
+
+Particular attention has gone toward adsorptive methods for
+PFAS removal due to the low cost and high scalability of the
+materials being considered.14 One of the most readily available
+
+materials, activated carbon, is an incredibly inexpensive
+material that has been used for water remediation prior to
+the newer concerns of PFAS.14 Despite its wide use, activated
+carbon has very slow adsorption kinetics for long chain PFAS,
+and has been shown ineffective at adsorbing short chain PFAS
+altogether.16 Other carbonaceous adsorbents, such as carbon
+nanotubes and graphene sheets, improve on the performance
+of activated carbon, due to their higher surface areas and
+porosity, but are significantly more expensive.17 Polymeric
+materials, such as ion exchange resins and polymer networks,
+have additionally shown potential as adsorptive materials, with
+some showing stronger PFAS capture performance than
+activated carbon, but the regeneration has been a hindrance
+to progress with these materials.18
+
+One novel group of materials that have shown promise are
+porous crystalline materials, including zeolites, metal organic
+frameworks (MOFs), and covalent organic frameworks
+(COFs).19,20 These families of materials have attracted
+attention due to their high internal surface areas and pore
+
+Received:
+March 10, 2026
+Revised:
+March 31, 2026
+Accepted:
+April 1, 2026
+Published: April 8, 2026
+
+Article
+pubs.acs.org/JPCC
+
+© 2026 The Authors. Published by
+
+American Chemical Society
+
+5721
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+
+This article is licensed under CC-BY 4.0
+This article is licensed under CC-BY 4.0
+
+volumes, as well as their capabilities for further functionalization to improve their properties.20 Several MOFs, such as NU-
+1000, MIL-101(Cr), and UiO-66, have been experimentally
+studied for their PFAS removal capabilities,21−23 while zeolite
+Beta has been researched extensively, showing faster and larger
+PFAS uptake compared to activated carbon.19 COFs, meanwhile, have received some attention, but it has been limited to
+a small number of structures.24,25
+
+More recently, computational molecular modeling has been
+used to investigate the adsorption capability of COFs without
+the need to synthesize the structures. One example comes from
+Zhang et al., which utilized machine learning-assisted
+molecular simulations to study the adsorption energy of
+perfluorobutanoic acid (PFBA), a short-chain PFAS molecule,
+in a number of hypothetical COF structures.26 COFs were
+screened based on several structural parameters, such as the
+pore-limiting diameter and porosity. Monte Carlo simulations
+were used to build the training data set for a machine learning
+model, which was then able to predict the adsorption
+performance of 65,000 hypothetical COF structures.26
+
+Beyond the pristine structures, functionalization has shown
+potential to improve the adsorptive removal of PFAS in both
+MOFs27 and COFs.25 Two functional groups in particular,
+trifluoromethyl groups (−CF3) and amine groups (−NH2),
+have been studied experimentally for their effects on the
+strength and nature of PFAS adsorption.25,28,29 Trifluoromethyl groups were found to improve adsorption by introducing
+fluorine−fluorine interactions between the adsorbate and the
+PFAS tail group.28,29 Meanwhile, amine functional groups
+target the often anionic headgroup of the PFAS molecules.25,29
+
+However, these functionalization studies often focused on
+specialized COFs that were built with their functional groups
+in mind rather than altering existing COF structures. The
+question remains how these functional groups can be applied
+to more well-known and commonly synthesized COFs.
+
+In this work, we investigate 96 three-dimensional COF
+structures using Monte Carlo (MC) simulations to explore
+their potential to remove PFAS from water. We study
+perfluorooctanoic acid (PFOA), one of the most commonly
+seen PFAS molecules in freshwater and groundwater, to
+analyze how this molecule interacts with the COF structures.
+Henry's law coefficients were calculated for both PFOA and
+water in each COF, and these values are used to compare and
+assess the performance of different COFs. Further, 10 COF
+structures were chosen for functionalization with trifluoromethyl and amine groups. We find that these functional
+groups have the potential to improve PFAS adsorption
+performance, but that it is dependent on the pore size and
+chemistry of the initial COF.
+■COMPUTATIONAL METHODS
+
+In this study, we considered the nearly 900 experimentally synthesized
+COF structures collected in the Curated COF Database, which have
+been optimized using DFT.30 We chose to focus on the available
+three-dimensional COF structures in this database, due to their
+generally higher internal surface areas and water stability compared to
+layered two-dimensional structures.31,32 This makes them more
+advantageous for the adsorption of aqueous PFAS.31 This left us
+with 120 three-dimensional COFs, which included more common
+boron- and nitrogen-based COFs33 as well as more novel structures,
+such as borophosphonate COFs34 and COFs that feature trace
+amounts of metallic elements.35 Of these 120 COF structures, seven
+were discarded due to the lack of geometrically optimized structures
+in the database30 and another 17 received Monte Carlo simulations as
+
+described below, but due to their low pore diameters resulted in
+negligible adsorption, and were removed from further testing. The
+remaining 96 COF structures were studied using Monte Carlo
+simulations, with a small selection of structures chosen as candidates
+for functionalization with trifluoromethyl (−CF3) and amine (−NH2)
+functional groups. The workflow for this study is shown in Figure 1.
+
+Force Field Parameters
+The force fields used in the simulations in this paper utilize Lennard-
+Jones (LJ) potentials to compute the short-range atomic interactions,
+and Coulomb potentials for the long-range electrostatic interactions
+of the system. These were calculated with the equation:
+
+U r
+r
+r
+
+q q
+
+r
+( )
+4
+4
+ij
+ij
+
+ij
+
+ij
+
+ij
+
+ij
+
+i j
+
+ij
+
+12
+6
+
+0
+=
++
+
+Ä
+
+Ç
+
+ÅÅÅÅÅÅÅÅÅÅÅÅÅ
+
+i
+
+k
+
+jjjjjj
+
+y
+
+{
+
+zzzzzz
+
+i
+
+k
+
+jjjjjj
+
+y
+
+{
+
+zzzzzz
+
+É
+
+Ö
+
+ÑÑÑÑÑÑÑÑÑÑÑÑÑ
+(1)
+
+where U is the total energy between interacting atoms i and j, at a
+distance of rij from one another. The first term of the equation defines
+the contribution of the LJ potential to the total energy, where ϵij and
+σij are the well depth of the LJ potential energy curve, and the
+interatomic distance at which the interatomic potential energy
+between atoms i and j is zero, respectively. The second term
+describes the Coulombic interactions of the system, with qi and qj
+being the partial charges of atoms i and j, and ϵ0 being the vacuum
+permittivity.
+
+The LJ parameters for atoms in the COF structures were taken
+from the UFF force field46 while LJ parameters acting between
+different atoms in the systems were calculated using the Lorentz−
+Berthelot mixing rules. The UFF model was chosen over more
+
+Figure 1. Computational workflow followed in this paper. For
+relevant steps, corresponding computational tools are mentioned.
+This includes; the Curated COF Database;30 RASPA36 a classical
+Monte Carlo package; Poreblazer37 a pore size analysis software;
+Mercury38 a visualization software; VASP39−42 a Density Functional
+Theory package; and ChargeMol,43−45 a DDEC charge analysis code.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+5722
+
+system-specific, DFT-derived force fields due to its wide applicability,
+which can account for the vast structural and chemical variety of the
+3D COFs being studied. The UFF model shows reasonable
+agreement with experimental gas adsorption data on COFs47 and
+has been widely used in previous computational studies.48−51 For the
+COF structures available in the Curated COF Database, the
+optimized structures and partial charges were taken from the database.
+
+The COFs were treated as rigid structures for all Monte Carlo
+simulations. While all nanoporous materials show some degree of
+flexibility during the adsorption process, resulting in adsorptioninduced deformation, most materials show strain on the order of
+fractions of a percent, and these strains are neglected.52 Due to their
+covalent bonds, most COFs, unlike MOFs, have quite rigid structures,
+not showing appreciable flexibility, with only a few exceptions
+reported in the literature.53−55 To our knowledge, there are no
+molecular simulation studies which take into account the flexibility of
+COFs during adsorption, and so we are also considering the structures
+rigid.
+
+For the adsorbate molecules, PFOA and water, two different
+models were used. For water, the TIP4P-Ew model was utilized.56
+
+This model was selected based on its high degree of consistency with
+experimental results compared to other water models, such as SPC or
+OPC models.57 The bond lengths and angles for water molecules
+were also fixed. We chose the PFOA model developed by Erkal et al.58
+
+which treats the −CF2 and −CF3 groups in the fluorinated carbon tail
+as united atoms, but explicitly defines the atoms for the carboxyl
+headgroup. The chemical structure and united atom model of PFOA
+can be seen in Figure 2. The bond lengths for the PFOA molecule
+
+were constant, but harmonic bending and dihedral torsion were
+modeled for the bonds. Tail corrections were not used. The
+parameters were derived from available force fields for molecules
+with similar structures, such as perfluoroalkanes and carboxylic
+acid.59−61
+
+A set of sample files for simulations conducted in this study,
+including the force field parameters for PFOA, are available in the
+Supporting Information. We validated the force field using a
+molecular dynamics simulation in the NPT ensemble on pure
+PFOA. The simulation ran for 104 time steps of 0.001 ps, and the
+density was calculated at a temperature of 298 K and pressure of 1
+atm. Ewald summation was employed to capture long-range
+interactions, with a precision of 10−6. Additionally, we calculated
+Henry's law coefficients for MOFs studied by Erkal et al. in their
+initial paper to compare our values.58
+
+Although PFOA and other acidic PFAS molecules are expected to
+dissociate from their acidic hydrogen in the presence of liquid water,
+the above force field describes PFOA in its protonated form. This is
+due to the presumed hydrophobic nature of the pore surfaces of the
+COF structures, which we intend to show through the calculated
+water Henry's law coefficient (HLC) values. In hydrophobic pores,
+this surface hydrophobicity is expected to result in negligible amounts
+of water making their way into the pore structure.58 In this case,
+PFOA would then remain in its neutral, protonated form. This
+assumption however would be dependent on the size of the pores, as
+
+larger pores would see more affinity for water entering the pores than
+smaller pores. In the case of sufficiently large pore sizes, the
+development of force field parameters for the anionic form of PFOA
+may be necessary for comparison.
+Henry's Law Coefficient Simulations
+Monte Carlo (MC) simulations were performed using the RASPA
+molecular simulation software package version 2.0.39.36 All
+simulations employed a 12 Å cutoff distance for LJ and Coulombic
+potentials. The unit cells were simulated such that all sides of the unit
+cell were longer than twice the cutoff distance. MC simulations were
+utilized in order to calculate the HLCs of both PFOA and water
+inside the COF structures. This was done by following the Widom
+insertion method62 which randomly samples the properties of a
+singular molecule being inserted at a random position within the pore.
+Unlike traditional MC simulation methods, the molecule is not
+“permanently inserted” in the Widom insertion method, but
+properties such as the energy, chemical potential, and Henry's law
+coefficient can be calculated. By sampling 105 insertion positions, we
+can find the HLC of an adsorbate molecule inside the COF pore. For
+each randomly sampled position, the HLCs for PFOA and water are
+calculated by RASPA following the equation,
+
+K
+RT
+
+W
+W
+1
+H
+
+f
+
+ig
+=
+
+(2)
+
+where ρf is the density of the COF framework, ⟨W⟩is the Rosenbluth
+weight of the molecule in the COF pore, and ⟨Wig⟩is the Rosenbluth
+weight of the molecule in the ideal gas phase, which serves as a
+reference point.63 These values for each molecule are averaged over
+the sampled positions. Next, the ratio of the Henry's law coefficients
+of PFOA and water were taken, and used to select a small group of
+COF structures to functionalize, listed in Table 1.
+
+Functionalization of COF Structures
+Of the 96 COF structures which yielded Henry's law coefficient
+results, 10 structures, given in Table 1, were chosen for
+functionalization with trifluoromethyl and amine groups. COF-300,
+COF-320, and BF-COF-1 were chosen based on existing experimental
+studies showing their capability for removing aqueous pollutants.64−67
+
+BP-COF-1 and BP-COF-4 were selected as the highest performing
+non-nitrogen-containing COF structures. IL-COF-2 and IL-COF-3,
+PPQV-1, PPQV-2, and TPTF-COF were picked as five structures in
+the CHN family of COFs which showed promise for PFOA
+adsorption. Functional groups were manually added using the
+Mercury software system38 to replace terminal hydrogen atoms on
+the COF linkers with functional groups, either −CF3 or −NH2. In
+order to both limit the effects of these functional groups on the
+available pore diameters, and to retain a system size that can be
+reasonably optimized using DFT, only 10−15% of linker hydrogen
+atoms were functionalized. Experimental studies have shown that
+excess functionalization can begin to hinder the uptake of PFAS
+molecules.25 The 10−15% functionalization was chosen as a
+
+Figure 2. (Top) Chemical formula of PFOA. (Bottom) United atom
+model of PFOA, with purple representing CF3, cyan as CF2, gray as C,
+red as O, and white as H.
+
+Table 1. Names and Chemical Formulas for Candidates for
+Functionalization with −CF3 and −NH2
+
+COF Name
+Chemical Formula
+Refs
+
+BF-COF-1
+C78H60
+67
+BP-COF-1
+C48H32B8P8O24
+34
+BP-COF-4
+C80H48B8P8O24
+34
+COF-300
+C164H112N16
+53
+COF-320
+C53H36N4
+68
+IL-COF-2
+C212H144N16
+69
+IL-COF-3
+C260H176N16
+69
+PPQV-1
+C180H108N12
+70
+PPQV-2
+C216H132N12
+70
+TPTF-COF
+C74H44N4
+71
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+5723
+
+reasonable range of functionalization to be able to investigate the
+effects of the groups while avoiding the pore blockage arising from too
+high a concentration. This translates to between one and three
+functional groups per linker, depending on the COF pore size. The
+functional groups were placed within the COF pore such that they are
+oriented toward the center of the pore, making them more accessible
+to PFOA and water molecules. However, the exact pattern of
+functionalization, including the total number of functional groups per
+COF pore and their arrangement, will vary significantly, especially in
+experimental synthesis. The variations and randomness of a realistic
+functionalized COF will have an effect on the actual adsorption
+strength, but are difficult to recreate in simulations that utilize
+periodic boundary conditions. Thus, the functionalized structures
+analyzed in this study represent one possible arrangement for these
+functional groups, but allow for an understanding of their effect on
+PFAS adsorption.
+
+After introducing functional groups to the COF, we employed
+geometric and electronic optimization using periodic density
+functional theory (DFT), which was carried out with the Vienna ab
+initio Simulation Package version 6.4.2 (VASP 6.4.2).39−42 The PBE
+functional was utilized72 with a cutoff energy of 800 eV. A force
+convergence of 0.001 eVÅ−1 was selected, as well as a 1 × 1 × 1 Γcentered k-mesh. After geometrically optimizing the functionalized
+COF structures, the partial atomic charges were calculated using the
+ChargeMol software package, which follows the Density Derived
+Electrostatic and Chemical (DDEC6) method.43−45 This process is
+consistent with the method described in the database30 to optimize
+and assign point charges to the pristine COF structures in this study.
+The functionalized and geometrically optimized COFs then underwent the same process as their pristine counterparts to determine the
+HLC ratio between PFOA and water.
+
+Pore Size Analysis
+
+In order to further understand the relationship between the pore
+geometry of a given COF and its ability to adsorb PFOA, the pore size
+distribution (PSD) of the 10 selected COFs before and after
+functionalization were computed. These PSDs were created using the
+PoreBlazer v4.0 software, which utilizes a nitrogen probe to explore
+the interior surface of the COF.37 The PoreBlazer software was
+benchmarked against both RASPA and another common structural
+analysis package, Zeo++, and was found to achieve results consistent
+with both for a variety of properties.37 In addition, we calculated the
+porosities for a handful of pristine COF structures that were the focus
+of this work using RASPA, PoreBlazer, and Zeo++ to form a
+comparison of our own. The resulting porosities are shown in Table
+S1. The three methods produce results that are consistently within 5%
+of each other. The default nitrogen probe settings at 298 K were
+selected for these pore size distribution calculations. 500 samples were
+taken per framework atom, with a maximum histogram bin size of
+0.25 Å. These PSDs allow us to see how the introduction of the −CF3
+or −NH2 functional groups affect the diameters of the COF pores,
+and how these shifts might relate to the COF's ability to adsorb
+PFOA.
+■RESULTS
+
+Prior to beginning any PFOA-COF simulations for this study,
+we first performed a molecular dynamics simulation in the
+NPT ensemble on pure PFOA at 298 K and 1 atm, showing
+that the force field from Erkal et al. replicated the amorphous
+solid density of PFOA well (1830 kg m−3 in our calculation vs
+1800 kg m−3 experimentally).58 Additionally, we reproduced
+the Henry's law coefficients for PFOA with selected MOFs
+from Erkal et al.58
+
+After verifying the force field parameters, we began working
+with the 96 three-dimensional COF structures available on the
+Curated COF Database.30 These structures represented a
+variety of pore diameters and chemical compositions.
+Following the study by Erkal et al.58 our primary criterion
+
+for a suitable COF adsorbent was a high ratio of the Henry's
+law coefficients of PFOA to water,
+
+R
+H
+
+H
+HLC
+
+PFOA
+
+H O
+2
+=
+
+(3)
+
+with HPFOA and HH O
+2
+representing the Henry's law coefficients
+of PFOA and water respectively. Based on the low
+concentrations of PFOA in water sources17 the solubility of
+PFOA in the COF pore can be modeled following Henry's law,
+making RHLC a way of comparing the relative solubility of
+PFOA and water in the COF pore. A higher RHLC thus would
+mean a high Henry's law coefficient for PFOA, indicating high
+removal capacity, and a low Henry's law coefficient for water,
+suggesting a hydrophobic pore interior.58 We first looked for
+trends in RHLC for the COF structures, which are summarized
+in Figure 3. From these results, we selected 10 COF structures
+
+that showed a capacity for adsorbing PFOA to functionalize
+with −CF3 and −NH2 functional groups. These structures
+were optimized, and the RHLC values were calculated. These
+values are shown in Figure 4, alongside their pristine RHLC.
+Finally, the porosities and pore size distributions for the
+pristine and functionalized COFs were analyzed to gain further
+insight on how functionalization affects the adsorption
+properties of these COFs.
+
+Figure 3. Scatterplot of RHLC against porosity for five families of COF
+structures. The CHNO COF family is marked in dark blue, CHNOX
+in red, CHO in dark green, CHBOX in yellow, and CHNBO in cyan.
+COFs chosen for functionalization with trifluoromethyl and amine
+groups have been labeled.
+
+Figure 4. RHLC values for pristine, CF3-functionalized, and NH2functionalized versions of the ten selected COFs.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+5724
+
+Pristine COF Henry's Law Coefficients
+
+We computed the Henry's law coefficient of both water and
+PFOA in the remaining COF structures, as well as calculated
+the RHLC values. These values are tabulated for all 96 COF
+structures, and are provided in Supporting Information. Of the
+113 optimized COF structures available in the database30 not
+all were suitable for the adsorption of PFOA. Since the Widom
+insertion method samples random adsorption positions
+without “truly placing” the molecule in the COF pore, large
+molecules and small pore sizes can lead to results that
+approach extreme highs and lows. In the case of the Henry's
+law coefficient of PFOA, we found that 17 COF structures with
+very low pore diameters produced HLC values that
+approached zero, indicating that the molecule would not
+realistically fit into the COF pore. Due to the size restriction,
+these COF structures were removed from future consideration,
+leaving us with 96 total COFs to investigate.
+
+We next analyze the trends in the RHLC values for the COFs
+through the lens of two important factors for the adsorption of
+PFOA in a COF structure. The first is the porosity of the COF,
+described by the equation
+
+V
+V
+
+void
+
+total
+=
+
+(4)
+
+ranging from 0 for a nonporous material to 1 for a hypothetical
+pure void with no matter. Since this is not realistic, a COF
+structure will never achieve a porosity of 1. However, for COFs
+with very high pore volumes and simplistic ligands, such as
+JUC-556-HZxE, porosities as high as 0.97 can be achieved.
+The second factor is the chemical composition of the COFs,
+which will affect the adsorption strength of a molecule within
+the COF pore. By combining these two, we can look at the
+trends in how the RHLC values vary with the COF porosity.
+Further, the COFs have been categorized into five families
+based on the chemical formulas of the COF (CHO, CHNO,
+CHNOX, CHBOX, and CHNBO). CHO, CHNO, and
+CHNBO COFs contain only the elements contained in their
+respective family's namecarbon, hydrogen, oxygen, nitrogen,
+and boron. CHNOX and CHBOX feature their respective
+elements, but with an additional element, X; the majority of
+COFs in these two categories incorporate elements such as X =
+fluorine, chlorine, phosphorus, and sulfur, but a handful also
+include metals and metalloids, such as nickel, copper, and
+silicon.
+
+Figure 3 shows a scatterplot of RHLC against porosity for the
+five different COF families. In terms of overall trends for the 96
+COFs, there is a decrease in the RHLC values as the porosity
+increases. This trend is especially pronounced at very high
+porosity, between 0.7 and 1.0, where many of the COFs are
+clustered together. For COFs with porosity below 0.7, the
+majority still have high RHLC values, but we see much higher
+variation in the exact magnitude, and the COFs are not as
+tightly clustered. In this low range of porosity, we see some of
+the highest performing COF structures, such as 3D-COF-10,
+COF-320 and IL-COF-2, as well as COFs with middling
+strength. This is due to the hydrophobic nature of the interior
+surfaces of the COF pore. When the surface is hydrophobic,
+the pore volume near the surface will serve as a depletion
+region, where water molecules are much less likely to
+accumulate. In a COF with a smaller pore diameter or
+porosity, this depletion region will account for a larger portion
+of the pore volume, while COFs with a larger pore diameter or
+
+porosity will have larger volumes that fall outside of the
+depletion region. In the case of COFs with a higher porosity,
+we tend to see an increase in the HLC of water, which
+indicates that there are more available configurations for water
+inside of the COF pore volume, supporting this trend.
+
+Moving on to trends within COF families, we first have to
+look at the distribution of the COFs within these groups. The
+CHO and CHNBO families only have 2 and 4 structures in
+them each, while CHNO, CHNOX, and CHBOX have 61, 19,
+and 10 each. As a result, the CHO and CHNBO families do
+not show any significant trends. However, we do see that both
+of these families exhibit relatively low RHLC values, with the
+highest being BF-COF-1, a CHO COF with a RHLC value of
+5.6 × 107.
+Looking at the larger COF families, the CHNO and
+CHBOX COFs seem to follow a similar trend to the overall
+plot, with higher porosity COFs showing generally lower RHLC
+values. For the CHNO COFs, this trend takes place over a
+wide ranges of porosities. On the other hand, we see that the
+CHBOX family COFs only cover a range of porosities between
+0.6 and 1.0 while still agreeing with the overall trend.
+Meanwhile, the CHNOX family of COFs does not align very
+well with the overall trend. These COFs have porosities
+ranging between 0.3 and 1.0, and while the lower porosity
+COFs have the highest performing COF from this category, in
+TPB-COF-F, it also shows one of the weakest COFs of any
+category in CCOF-15. Meanwhile, the remaining COFs all
+show relatively middling strength, regardless of their porosity.
+
+Of the six COFs with the highest RHLC values, all six had
+porosities below 0.4. Five structures are members of the
+CHNO COF family, while the one remaining COF is in the
+CHNOX family. Extending to more of the high performing
+structures, we can see that 17 total COFs exhibited RHLC above
+109, with 12 falling into the CHNO family, 3 in CHNOX, and
+2 in CHBOX. This can likely be attributed to the more
+hydrophobic nature of nitrogen-based COFs compared to
+boron-based COFs.33 The two CHBOX structures that
+performed well are both from a family of boron−phosphorus
+COFs, which increase the valency of the COF, and result in
+stronger adsorption.34
+
+With this, we have established that the chemistry, pore size,
+and porosity will have an effect on the hydrophobicity of the
+COF pores, and by extension, on the adsorption of PFOA and
+water molecules within the pore. The nitrogen-based COFs
+tend to be more stable in water, and show more hydrophobic
+behavior, while boron and boron−nitrogen COFs tend to
+show overall weaker performance, which is consistent with
+experimental results.73 Meanwhile, we see that the RHLC of
+COFs tends to increase at lower porosities, where larger
+portions of the pore volume exhibit hydrophobic behavior.
+
+Henry's Law Coefficients for Functionalized COFs
+
+Now that we have analyzed the trends for pristine COFs, we
+can investigate how we can modify these structures to improve
+their performance. To do this, we selected ten COF structures
+which showed some capability to adsorb PFOA as the bases for
+functionalization with trifluoromethyl (−CF3) and amine
+(−NH2) functional groups. The COFs that were chosen are
+COF-300, COF-320, BF-COF-1, BP-COF-1, BP-COF-4, IL-
+COF-2, IL-COF-3, PPQV-1, PPQV-2, and TPTF-COF. Each
+COF was functionalized by replacing 10−15% of hydrogen
+atoms on the COF linkers with the chosen functional group,
+optimized using DFT, and assigned partial atomic charges
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+5725
+
+using the DDEC6 method. The partial charges can give us
+insight into the changes in the electrostatic potential of our
+system before and after functionalization. In the CF3functionalized systems, we see that the atoms of the COF
+backbone tend to become slightly more positively charged
+compared to the pristine case, while the atoms in the
+functional group tend to be negatively charged, indicating
+that the functional groups are acting as electron withdrawing
+groups. Meanwhile, in the NH2-functionalized structures, we
+see that the nitrogen atoms in both the COF and functionals
+become slightly more negatively charged, while other elements,
+such as carbon, become more positively charged. Changes in
+the electrostatic interactions in COFs have been shown to
+positively impact the binding energy of both neutral and
+anionic PFAS molecules.74
+
+Once the structures were optimized, we computed the RHLC
+inside the functionalized COF, following the same steps as
+before, and compared the RHLC of the two functionalized
+structures to that of the pristine COF. The RHLC values for the
+pristine, CF3-functionalized, and NH2-functionalized COFs are
+plotted in Figure 4, while the HLCs for PFOA and water are
+displayed in Figure 5. Looking at the trends in Figure 4, we can
+
+see that each COF responds differently to being functionalized.
+Of the ten COFs, 8 NH2-functionalized structures showed a
+similar or improved RHLC value compared to the pristine
+version, while the remaining two COFs, TPTF-COF and
+COF-320, showed a slight decrease. As shown in Figure 5, the
+COFs that showed improvement generally see an increase in
+the HLC of PFOA compared to the pristine COF, while the
+HLC of water tends to stay approximately the same, leading to
+an overall higher RHLC. This rise in HLC for PFOA can be
+attributed to improved electrostatic interactions between the
+PFOA headgroup and the newly functionalized surfaces. For
+TPTF-COF and COF-320, we see a significant decrease in the
+HLC of PFOA when functionalized with NH2, resulting in
+increased RHLC values.
+
+The CF3-functionalized structures meanwhile show much
+more variety. The CF3-functionalized COFs outperform their
+pristine counterparts in five cases (BF-COF-1, BP-COF-4,
+COF-300, IL-COF-3, and TPTF-COF), with small to severe
+decreases in RHLC for the other five COFs (BP-COF-1, COF-
+320, IL-COF-2, PPQV-1, and PPQV-2). For COFs that saw
+improvement, we find moderate increases in the HLC for
+PFOA, and little change in the HLC for water, as shown in
+Figure 5. These can be attributed to the −CF3 functional
+groups providing a platform for fluorophilic interactions with
+
+the PFOA molecule, as well as making the pore interior more
+hydrophobic. For the structures that show worse performance
+postfunctionalization, the most significant change comes from
+these structures having decreased HLCs for PFOA, with the
+same or slightly lower HLCs for water.
+
+We can see from these results that the chemistry of the
+−CF3 and −NH2 functional groups have the potential to
+improve the adsorption strength of COFs. However, we cannot
+predict just from the chemistry of the functional group and
+COF structure whether or not PFOA adsorption will improve.
+To get a better idea of how functionalization effects COF
+performance, we need to look at the porosity and pore
+diameters of the COF structures.
+Porosity and Pore Size Analysis
+In order to provide an additional comparison between the
+pristine and functionalized COFs, the porosities of each
+structure before and after functionalization were calculated
+using RASPA, and the values are given in Table 2. The
+
+majority of COFs see a decrease in porosity after
+functionalization. This is a reasonable outcome, as the
+functional groups will occupy some of the pore volume that
+might previously have been accessible for adsorption.
+However, this is not the case for the COF-300, COF-320,
+and BF-COF-1 structures. For the COF-300 and COF-320
+structures, we see a slight increase in porosity for −CF3 and
+−NH2 functionalized structures. For the case of BF-COF-1, we
+see that the porosity decreases when functionalized with −CF3,
+but increases slightly when functionalized with −NH2. These
+changes in porosity may be a result of how the COF structures
+rearranged during the DFT geometric relaxations. In these
+cases, the pores may have further opened during relaxation,
+leading to slight increases in the porosity.
+
+The magnitude of the changes in porosity are also largely
+consistent, with most COFs showing an absolute difference of
+less than ±10% from the pristine structure. However, the
+porosity of TPTF-COF decreases from 63% to 41% for the
+NH2-functionalized structure, and to 25% for the CF3functionalized structure. Looking ahead to the pore size
+distributions in Figure 6 again, we can see that TPTF-COF
+also shows some of the largest differences in pore radii within
+the distribution, decreasing from 11 to 12 Å for the pristine
+case, to 8.5 Å for NH2-functionalized, and 7−7.5 Å for the
+CF3-functionalized structure. This large difference in pore sizes
+may contribute to the large magnitude of difference in porosity
+for TPTF-COF.
+
+Our data did not show any clear trend between the porosity
+changes and the RHLC values for PFOA and water in the
+
+Figure 5. Henry's law coefficient values for PFOA and water in
+pristine and functionalized COF structures.
+
+Table 2. Porosities of Pristine and CF3- and NH2-
+Functionalized COF Structures
+
+COF Name
+Pristine
+CF3−COF
+NH2−COF
+
+COF300
+0.58
+0.64
+0.68
+COF320
+0.21
+0.24
+0.24
+BFCOF1
+0.73
+0.66
+0.77
+BPCOF-1
+0.60
+0.31
+0.50
+BPCOF-4
+0.74
+0.62
+0.72
+ILCOF-2
+0.32
+0.24
+0.27
+ILCOF-3
+0.37
+0.30
+0.32
+PPQV1
+0.59
+0.49
+0.57
+PPQV2
+0.60
+0.55
+0.57
+TPTF-COF
+0.63
+0.25
+0.41
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+5726
+
+pristine and functionalized COFs. Even for structures that
+exhibit similar changes in porosity, the RHLC values can vary
+significantly. This is because the porosity only tells us the
+relative volume of a pore available for adsorption, and does not
+provide information about the size of the pores themselves. A 4
+Å pore and a 10 Å pore with the same porosity will likely not
+be able to adsorb the same molecules with the same strength.
+Because of this, it is important for us to directly investigate the
+pore sizes of the pristine and functionalized COFs. The pore
+size distributions of the structures were calculated using the
+PoreBlazer 4.0 software.37 The resulting PSDs from these
+simulations are shown in Figure 6 below.
+
+There are three trends that we can see in the PSDs for the
+COFs. For COF-320, BF-COF-1, PPQV-1, IL-COF-2, IL-
+COF-3, and TPTF-COF, the functionalized COFs all exhibit a
+shift in PSD peaks toward smaller diameters. This shows that
+overall, the pore sizes decrease with functionalization, which
+can lead to PFOA molecules not being able to adsorb in the
+pores. In COF-300 and PPQV-2, we find that the pore
+diameters do not change significantly in the functionalized
+structures. Lastly, for BP-COF-1 and BP-COF-4 the behavior
+is mixed. In BP-COF-4, the NH2-functionalized structure has a
+
+nearly identical pore size distribution to the pristine structure,
+while the CF3-functionalized structure shifts toward smaller
+pore sizes, and there is a change from one large peak to two
+smaller peaks, indicating more variety in pore diameters. For
+BP-COF-1, we see some movement toward smaller pore sizes
+for both functional groups, as well as a difference in peak
+numbers. The pristine COF features one prominent peak at
+approximately 4.75 Å and a much smaller peak at 3.25 Å. The
+NH2-functionalized structure has two prominent peaks, at 3.5
+Å and 4.5 Å. Finally, the CF3-functionalized structure exhibits
+three peaks, at 3, 4, and 5 Å.
+
+We can use these PSDs to understand some of the RHLC
+results for the functionalized COFs. COF-300, BF-COF-1, BP-
+COF-4, and IL-COF-3 showed improvement for both −CF3
+and −NH2 functionalization. The pore sizes for these COFs
+fall between 5.5 Å and 12 Å. Previous studies with
+functionalized MOFs found that pores in the range of 5.5−
+10 Å were ideal for the adsorption of PFOA molecules, which
+aligns with the results for these COFs.58 Looking at the other
+extreme, COF-320 exhibited a decrease in RHLC for both
+functional groups. The pore diameters for COF-320 range
+between 3.5 Å and 5.5 Å, with the pristine structure showing
+
+Figure 6. Pore size distributions for pristine and functionalized COF structures.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+5727
+
+the largest pores by a small degree. These narrow pores below
+5 Å would limit the available positions and orientations for
+PFOA to successfully be inserted, leading to a decrease in its
+HLC, and thus lower RHLC values.
+
+For COFs where the results for −CF3 and −NH2
+functionalization differ, several can be explained by the pore
+size distributions. IL-COF-2, BP-COF-1, PPQV-1, and PPQV-
+2 all see a decrease in RHLC with −CF3 functionalization, but
+similar or higher values for −NH2 functionalization. CF3functionalized IL-COF-2 and BP-COF-1 both have major
+peaks in the range of 3−4 Å, while the pristine and NH2functionalized structures have large peaks closer to 5 Å, leading
+to the decrease in the CF3-functionalized structures' RHLC
+values.
+
+PPQV-1 and PPQV-2 are more difficult to discern. For
+PPQV-1, we do see a large shift in the largest pore sizes going
+from the pristine structure to CF3-functionalized, with the
+smallest pores in the functionalized structure falling at 4 Å.
+However, the CF3-functionalized structure still has a large
+portion of its pores with diameters of 8−10 Å. This likely
+means that these small 4 Å pores are lowering the average
+HLC for PFOA, leading to a slightly lower RHLC value than
+anticipated. PPQV-2, on the other hand, shows very similar
+peaks for all three structures, with pores ranging from 7 to 14
+Å, indicating that this is likely not an issue of the pore size
+excluding the PFOA molecule, but rather an issue of chemistry.
+
+Moving in the other direction, the only COF that shows
+improvement with −CF3 functionalization and not −NH2
+functionalization is TPTF-COF. Looking at the PSD for
+TPTF-COF, the pores for the pristine and functionalized
+structures are all wide enough for PFOA adsorption, with
+NH2-functionalized TPTF-COF having one large peak at
+approximately 9 Å. This pore size is very similar to that of
+NH2-functionalized COF-300, where we saw an improvement
+in RHLC over the pristine COF. This may indicate that this is an
+issue of chemistry, rather than the size of the pore.
+
+While the porosity of a pristine COF may give an
+approximation of its capacity for PFOA adsorption, the change
+in porosity with functionalization does not relate directly with
+the resulting RHLC values. Instead, we can draw conclusions
+based on the pore size distributions of the pristine and
+functionalized COF structures. If functionalization creates
+excessively small pores (i.e., < 5.5 Å), the PFOA will have
+limited space to adsorb in the pore, resulting in a low RHLC
+value. With sufficiently large pores, the PFOA will easily be
+able to adsorb into the pores. Despite this, predicting COF
+performance by using the pore diameters are not without
+issues, as we have seen in the cases of CF3-functionalized
+PPQV-2 and NH2-functionalized TPTF-COF. In these cases,
+despite having large pores, PFOA shows significantly lower
+HLC values, likely due to some fundamental difference in the
+chemistry of the COFs.
+■DISCUSSION
+
+The results found here show promise for the design and
+prediction of new COF structures for the adsorption of PFOA,
+one of the most commonly studied PFAS molecules. While the
+effects of pore size and functionalization have been studied
+extensively for the adsorption of smaller molecules, such as
+carbon dioxide, the higher complexity of molecules like PFOA
+make the interplay between these different properties difficult
+to predict based on chemical intuition alone. As such, this work
+
+lays out the mechanisms by which the pore size and
+functionalization jointly control the level of PFAS adsorption.
+
+PFOA, as considered here, is only one molecule in a family
+of several thousand perfluorinated chemicals. Different PFAS
+molecules can vary in their functional headgroup, such as
+perfluorocarboxylic acids (PFCAs) and perfluorosulfonic acids
+(PFSAs), which feature −COOH and −SO3H groups
+respectively. The fluorinated tail can also increase the
+complexity of a PFAS molecule, with many having increasing
+tail lengths, as well as branching75 and cyclic76 structures.
+Changing any of these structural characteristics of the PFAS
+molecule will have a profound effect on the adsorptive
+performance of these COFs, and require further examination
+of the mechanisms controlling these molecules' adsorption.
+Additional computational work may also be necessary to
+understand the effect of specific binding sites within COF
+structures as well. We have investigated the effects of binding
+site and functional positions within the COF-300 structure in
+our recent work74 finding that changes in the electrostatic
+nature of COF-300 as a result of functionalization can alter the
+method of PFAS adsorption and the ideal binding site.
+However, this work did not focus directly on the effects of
+differing binding sites.
+
+A recent computational study by Johnson et al. focused on
+the effects of fluorinated tail length in linear PFCAs, as well as
+nonpolar perfluoroalkanes on their adsorption in the metal
+organic framework NU-1000.77 By varying the chain length for
+these two classes of PFAS molecules, they found that larger
+PFCAs tended to adsorb more favorably than short chain
+PFCAs due to the size and lower hydrophobicity of the smaller
+molecules. PFCAs and perfluoroalkanes also tended to show
+different behavior to each other in the presence and absence of
+water molecules during adsorption.77
+
+In future works, it may be pertinent to study the effects of
+PFAS chain length on the adsorption capability of COFs. The
+Lennard-Jones parameters for the PFCAs and perfluoroalkanes
+studied by Johnson et al. have been made available for
+molecules with chain lengths between 2 and 9 carbon atoms,
+which will allow researchers to further investigate these
+molecules.77 However, well-defined force field parameters for
+other classes of PFAS molecules, such as PFSAs and molecules
+with more complex tail structures, are difficult to find. Future
+work in this field will require the development of these
+parameters for new and emerging PFAS molecules.
+
+Similarly, the data analyzed represents only a small number
+of total possible COF structures. As discussed in our
+methodology, we chose to study the 120 three-dimensional
+COFs available in the Curated COF Database. However, other
+databases of experimentally synthesized COF structures exist,
+such as the CoRE COF Database.78 While there is a significant
+overlap between their available structures, a large number of
+COFs are unique to each of the databases. Beyond
+experimentally synthesized COFs, the ReDD-COFFEE database provides over 250,000 hypothetical COF structures,
+created through the combination of varied clusters and linkers
+to form novel frameworks.79 The methodology and computational screening approach proposed in this work to investigate
+this vast number of COFs can help to eliminate structures that
+are unlikely to perform well for PFAS adsorption, and guide
+future experimental COF research and synthesis.
+
+It is important to investigate how this computational data
+compares to existing experimental results. While previously
+discussed studies looking at the effects of −CF3 and −NH2
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+5728
+
+functionalized COFs did not use COF structures from the
+Curated COF Database30 we can compare the trends seen in
+these functionalized COFs. Ji et al. sought to investigate the
+effect of different levels of amine functionalization on the
+adsorption of GenX, an emerging PFAS molecule, from
+wastewater.25 Eight COF structures with varied percentages of
+functional positions replaced with −NH2 groups were
+synthesized, and the equilibrium GenX removal percentage
+and adsorption capacity were evaluated in a batch experiment.
+The results showed that the introduction of amine
+functionalization improved the GenX removal capability for
+the COF, however the GenX removal percentage peaked at
+approximately 20% amine functionalization before depreciating
+at higher percentages. This aligns with the computational
+findings discussed here, as higher functional percentages will
+lead to reduced BET surface areas and average pore diameters,
+limiting the PFAS adsorption capability.
+
+An experimental study by Sun et al. focused on the
+introduction of trifluoromethyl functional groups to a nitrogenbased COF for the solid-phase microextraction of various
+PFAS molecules from milk samples.28 The CF3-functionalized
+COF served as a coating for fibers being applied in
+microextraction techniques. These samples were characterized
+with ultrahigh performance liquid chromatography, and tested
+for repeated extraction. The addition of the trifluoromethyl
+functional group resulted in high extraction capability for a
+wide range of PFAS molecules, with the CF3−COF coated
+fibers able to be used repeatedly with satisfactory results.28
+
+Similarly, this is in agreement with the findings outlined in this
+study.
+
+Finally, Song et al. synthesized a multifunctionalized COF
+structure, utilizing −NH, −CO, and −C4F9 functional groups
+to take advantage of electrostatic and fluorophilic interactions
+with PFAS molecules.29 Fourteen molecules, including anionic,
+cationic, and zwitterionic PFAS molecules, were used to study
+the ability of this multifunctionalized COF to adsorb different
+types of PFAS, both in microextraction conditions and in real
+water samples. This combination of functionals was found to
+adsorb various PFAS molecules more effectively than the three
+functional groups alone, as well as the combination of −NH
+and −CO functional groups.29 This aligns with the previously
+discussed experimental studies and our computational results,
+but further, this research can serve as an inspiration for future
+computational works on mixed-functional COFs for PFAS
+adsorption.
+■CONCLUSIONS
+With growing concerns over the accumulation of fluorinated
+“forever chemicals” in the environment, novel porous materials
+for the adsorption of these chemicals are in high demand. In
+this work, we used molecular simulations to investigate the
+adsorption of perfluorooctanoic acid (PFOA) in 96 threedimensional COF structures. We also functionalized 10 of
+these structures with trifluoromethyl (−CF3) and amine
+(−NH2) groups to study their effects on adsorption. Of the
+96 COFs studied, we found that the vast majority exhibited
+hydrophobic behavior based on the Henry's law coefficient of
+water in the COF pores being in the range of 10−3−10−6
+mol kg−1 Pa−1. By measuring the ratio between the Henry's law
+coefficients of PFOA and water (RHLC), we showed that a large
+number of COFs, particular nitrogen-based structures, have
+high potential for PFOA adsorption. In our functionalized
+COFs, we saw that both the −CF3 and −NH2 functional
+
+groups have the ability to improve the RHLC of a COF, but it is
+heavily dependent on the pore sizes before and after
+functionalization.
+
+Further tests could be performed on COFs with larger pores
+that exhibited low RHLC values in the pristine case, to see if
+functionalization with −CF3 and −NH2 would significantly
+improve the adsorption of PFOA. COFs with larger pore sizes
+may also allow for the study of multifunctionalized COFs, to
+combine the benefits of several functional groups. Investigating
+different PFAS molecules with novel functional head groups
+and fluorinated tail structures may also elucidate the changes in
+the mechanisms dominating adsorption in variously functionalized COFs.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.jpcc.6c01608.
+
+Porosity, Henry's law coefficients (PFOA and water);
+RHLC values for 96 pristine COFs; 10 COFs functionalized with trifluoromethyl and amine groups (XLSX)
+Example files for COF-300; calculation of Henry's law
+coefficients; geometric and electronic optimization of
+functionalized structures; pore size analysis (ZIP)
+Porosities for 10 selected COFs selected calculated using
+PoreBlazer v4.0, RASPA, Zeo++ respectively (PDF)
+■AUTHOR INFORMATION
+Corresponding Author
+
+Gennady Y. Gor −Otto H. York Department of Chemical and
+
+Materials Engineering, New Jersey Institute of Technology,
+Newark, New Jersey 07102, United States;
+orcid.org/
+0000-0001-7455-1778; Email: gor@njit.edu
+
+Authors
+
+Daniel D. Mottern −Otto H. York Department of Chemical
+
+and Materials Engineering, New Jersey Institute of
+Technology, Newark, New Jersey 07102, United States;
+
+orcid.org/0000-0002-6878-8100
+Andrei L. Kolesnikov −Otto H. York Department of
+
+Chemical and Materials Engineering, New Jersey Institute of
+Technology, Newark, New Jersey 07102, United States;
+Institut für Nichtklassische Chemie e. V., Leipzig 04318,
+Germany
+Joshua Young −Otto H. York Department of Chemical and
+
+Materials Engineering, New Jersey Institute of Technology,
+Newark, New Jersey 07102, United States; Matlantis Inc.,
+Cambridge, Massachusetts 02142, United States
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.jpcc.6c01608
+
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+D.M. thanks Santiago Flores Roman for initial assistance in
+setting up RASPA, and Geordy Jomon for assistance with
+selected figures. The authors thank the High-Performance
+Computing Center at NJIT for providing computing resources
+through their supercomputing cluster, Wulver. D.M. was
+supported by the New Jersey Health Foundation grant PC
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+5729
+
+22−25. A.K. and G.G. thank the support by the National
+Science Foundation (CBET-2234028).
+■REFERENCES
+
+(1) Pabon, M.; Corpart, J. M. Fluorinated surfactants: Synthesis,
+properties, effluent treatment. J. Fluor. Chem. 2002, 314, 149−156.
+
+(2) Wolf, N.; Müller, L.; Enge, S.; Ungethüm, T.; Simat, T. J.
+Analysis of PFAS and further VOC from fluoropolymer-coated
+cookware by thermal desorption-gas chromatography-mass spectrometry (TD-GC-MS). Food Addit. Contam.,:Part A 2024, 41, 1663−
+1678.
+(3) Drage, D. S.; Sharkey, M.; Berresheim, H.; Coggins, M.; Harrad,
+S. Rapid determination of selected PFAS in textiles entering the waste
+stream. Toxics 2023, 11, 55.
+
+(4) Zhang, S.; Peng, H.; Mu, D.; Zhao, H.; Hu, J. Simultaneous
+determination of (N-ethyl perfluorooctanesulfonamido ethanol)based phosphate diester and triester and their biotransformation to
+perfluorooctanesulfonate in freshwater sediments. Environ. Pollut.
+2018, 234, 821−829.
+(5) Dauchy, X.; Boiteux, V.; Colin, A.; Hémard, J.; Bach, C.; Rosin,
+C.; Munoz, J.-F. Deep seepage of per- and polyfluoroalkyl substances
+through the soil of a firefighter training site and subsequent
+groundwater contamination. Chemosphere 2019, 214, 729−737.
+
+(6) Skaar, J. S.; Raeder, E. M.; Lyche, J. L.; Ahrens, L.; Kallenborn,
+R. Elucidation of contamination sources for poly- and perfluoroalkyl
+substances (PFASs) on Svalbard (Norwegian Arctic). Environ. Sci.
+Pollut. Res. Int. 2019, 26, 7356−7363.
+
+(7) Igarashi, Y.; Takahashi, M.; Tsutsumi, T.; Inoue, K.; Akiyama, H.
+Monitoring analysis of perfluoroalkyl substances and F-53B in bottled
+water, tea and juice samples by LC-MS/MS. Chem. Pharm. Bull. 2021,
+69, 286−290.
+(8) Hu, X. C.; Andrews, D. Q.; Lindstrom, A. B.; Bruton, T. A.;
+Schaider, L. A.; Grandjean, P.; Lohmann, R.; Carignan, C. C.; Blum,
+A.; Balan, S. A.; Higgins, C. P.; Sunderland, E. M. Detection of polyand perfluoroalkyl substances (PFASs) in U.s. drinking water linked
+to industrial sites, military fire training areas, and wastewater
+treatment plants. Environ. Sci. Technol. Lett. 2016, 3, 344−350.
+
+(9) Bonefeld-Jørgensen, E. C.; Long, M.; Fredslund, S. O.; Bossi, R.;
+Olsen, J. Breast cancer risk after exposure to perfluorinated
+compounds in Danish women: A case-control study nested in the
+Danish National Birth Cohort. Cancer Causes Control 2014, 25,
+1439−1448.
+(10) Barry, V.; Winquist, A.; Steenland, K. Perfluorooctanoic acid
+(PFOA) exposures and incident cancers among adults living near a
+chemical plant. Environ. Health Perspect. 2013, 121, 1313−1318.
+
+(11) Delcourt, N.; Pouget, A.-M.; Grivaud, A.; Nogueira, L.; Larvor,
+F.; Marchand, P.; Schmidt, E.; Le Bizec, B. First observations of a
+potential association between accumulation of per- and polyfluoroalkyl substances in the central nervous system and markers of
+Alzheimer's disease. J. Gerontol., Ser. A 2024, 79 (3), glad208.
+
+(12) Holdsworth-Carson, S. J.; Lim, R.; Mitton, A.; Whitehead, C.;
+Rice, G. E.; Permezel, M.; Lappas, M. Peroxisome proliferatoractivated receptors are altered in pathologies of the human placenta:
+Gestational diabetes mellitus, intrauterine growth restriction and
+preeclampsia. Placenta 2010, 31, 222−229.
+
+(13) Chen, Q.; Zhang, X.; Zhao, Y.; Lu, W.; Wu, J.; Zhao, S.; Zhang,
+J.; Huang, L. Prenatal exposure to perfluorobutanesulfonic acid and
+childhood adiposity: A prospective birth cohort study in Shanghai,
+China. Chemosphere 2019, 226, 17−23.
+
+(14) Li, P.; Zhi, D.; Zhang, X.; Zhu, H.; Li, Z.; Peng, Y.; He, Y.; Luo,
+L.; Rong, X.; Zhou, Y. Research progress on the removal of hazardous
+perfluorochemicals: A review. J. Environ. Manage. 2019, 250, 109488.
+
+(15) Etz, B. D.; Shukla, M. K. Per- and polyfluoroalkyl substances
+chemical degradation strategies: Insights into the underlying reaction
+mechanisms. Curr. Opin. Chem. Eng. 2023, 42, 100956.
+
+(16) Park, M.; Wu, S.; Lopez, I. J.; Chang, J. Y.; Karanfil, T.; Snyder,
+S. A. Adsorption of perfluoroalkyl substances (PFAS) in groundwater
+by granular activated carbons: Roles of hydrophobicity of PFAS and
+carbon characteristics. Water Res. 2020, 170, 115364.
+
+(17) Liu, L.; Liu, Y.; Gao, B.; Ji, R.; Li, C.; Wang, S. Removal of
+perfluorooctanoic acid (PFOA) and perfluorooctane sulfonate
+(PFOS) from water by carbonaceous nanomaterials: A review. Crit.
+Rev. Environ. Sci. Technol. 2020, 50, 2379−2414.
+
+(18) Dixit, F.; Barbeau, B.; Mostafavi, S. G.; Mohseni, M. PFOA and
+PFOS removal by ion exchange for water reuse and drinking
+applications: Role of organic matter characteristics. Environ. Sci.:
+Water Res. Technol. 2019, 5, 1782−1795.
+
+(19) Van den Bergh, M.; Krajnc, A.; Voorspoels, S.; Tavares, S. R.;
+Mullens, S.; Beurroies, I.; Maurin, G.; Mali, G.; De Vos, D. E. Highly
+selective removal of perfluorinated contaminants by adsorption on allsilica zeolite Beta. Angew. Chem., Int. Ed. 2020, 59, 14086−14090.
+
+(20) Waller, P. J.; Gándara, F.; Yaghi, O. M. Chemistry of covalent
+organic frameworks. Acc. Chem. Res. 2015, 48, 3053−3063.
+
+(21) Chen, M.-J.; Yang, A.-C.; Wang, N.-H.; Chiu, H.-C.; Li, Y.-L.;
+Kang, D.-Y.; Lo, S.-L. Influence of crystal topology and interior
+surface functionality of metal-organic frameworks on PFOA sorption
+performance. Microporous Mesoporous Mater. 2016, 236, 202−210.
+
+(22) Li, R.; Alomari, S.; Stanton, R.; Wasson, M. C.; Islamoglu, T.;
+Farha, O. K.; Holsen, T. M.; Thagard, S. M.; Trivedi, D. J.; Wriedt, M.
+Efficient removal of per- and polyfluoroalkyl substances from water
+with zirconium-based metal−organic frameworks. Chem. Mater. 2021,
+33, 3276−3285.
+(23) Liu, K.; Zhang, S.; Hu, X.; Zhang, K.; Roy, A.; Yu, G.
+Understanding the adsorption of PFOA on MIL-101(Cr)-based
+anionic-exchange metal-organic frameworks: Comparing DFT calculations with aqueous sorption experiments. Environ. Sci. Technol.
+2015, 49, 8657−8665.
+(24) Wang, B.; Lee, L. S.; Wei, C.; Fu, H.; Zheng, S.; Xu, Z.; Zhu, D.
+Covalent triazine-based framework: A promising adsorbent for
+removal of perfluoroalkyl acids from aqueous solution. Environ.
+Pollut. 2016, 216, 884−892.
+
+(25) Ji, W.; Xiao, L.; Ling, Y.; Ching, C.; Matsumoto, M.; Bisbey, R.
+P.; Helbling, D. E.; Dichtel, W. R. Removal of GenX and
+perfluorinated alkyl substances from water by Amine-functionalized
+covalent organic frameworks. J. Am. Chem. Soc. 2018, 140, 12677−
+12681.
+(26) Zhang, M.; Ma, T.; Ozlek, M.; Yazaydin, A. O. Machine
+learning-assisted exploration of covalent organic frameworks for shortchain per- and polyfluoroalkyl substances (PFAS) removal from
+water. J. Colloid Interface Sci. 2026, 702, 138970.
+
+(27) Loukopoulos, E.; Marugán-Benito, S.; Raptis, D.; Tylianakis, E.;
+Froudakis, G. E.; Mavrandonakis, A.; Platero-Prats, A. E. Chemically
+tailored metal-organic frameworks for enhanced capture of short- and
+long-chain per- and polyfluoroalkyl substances from water. Adv. Funct.
+Mater. 2024, 34 (51), 2409932.
+
+(28) Sun, X.; Ji, W.; Hou, S.; Wang, X. Facile synthesis of
+trifluoromethyl covalent organic framework for the efficient microextraction of per-and polyfluorinated alkyl substances from milk
+products. J. Chromatogr. A 2020, 1623, 461197.
+
+(29) Song, C.; Zheng, J.; Zhang, Q.; Yuan, H.; Yu, A.; Zhang, W.;
+Zhang, S.; Ouyang, G. Multifunctionalized covalent organic frameworks for broad-spectrum extraction and ultrasensitive analysis of perand polyfluoroalkyl substances. Anal. Chem. 2023, 95, 7770−7778.
+
+(30) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a
+Consistent and Reproducible Database for Adsorption Evaluation in
+Covalent−Organic Frameworks. ACS Cent. Sci. 2019, 5, 1663−1675.
+
+(31) Wang, R.; Zhao, J.; Fang, Q.; Qiu, S. Advancements and
+applications of three-dimensional covalent organic frameworks. Chem.
+Synth. 2024, 4 (2), 29.
+
+(32) Meng, Y.; Luo, Y.; Shi, J.-L.; Ding, H.; Lang, X.; Chen, W.;
+Zheng, A.; Sun, J.; Wang, C. 2D and 3D porphyrinic covalent organic
+frameworks: The influence of dimensionality on functionality. Angew.
+Chem., Int. Ed. 2020, 59, 3624−3629.
+
+(33) Geng, K.; He, T.; Liu, R.; Dalapati, S.; Tan, K. T.; Li, Z.; Tao,
+S.; Gong, Y.; Jiang, Q.; Jiang, D. Covalent Organic Frameworks:
+Design, Synthesis, and Functions. Chem. Rev. 2020, 120, 8814−8933.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+5730
+
+(34) Gropp, C.; Ma, T.; Hanikel, N.; Yaghi, O. M. Design of higher
+valency in covalent organic frameworks. Science 2020, 370 (6515),
+No. eabd6406.
+
+(35) Baldwin, L. A.; Crowe, J. W.; Pyles, D. A.; McGrier, P. L.
+Metalation of a Mesoporous Three-Dimensional Covalent Organic
+Framework. J. Am. Chem. Soc. 2016, 138, 15134−15137.
+
+(36) Dubbeldam, D.; Calero, S.; Ellis, D. E.; Snurr, R. Q. RASPA:
+Molecular simulation software for adsorption and diffusion in flexible
+nanoporous materials. Mol. Simul. 2016, 42, 81−101.
+
+(37) Sarkisov, L.; Bueno-Perez, R.; Sutharson, M.; Fairen-Jimenez,
+D. Materials informatics with PoreBlazer v4.0 and the CSD MOF
+database. Chem. Mater. 2020, 32, 9849−9867.
+
+(38) Macrae, C. F.; Sovago, I.; Cottrell, S. J.; Galek, P. T. A.;
+McCabe, P.; Pidcock, E.; Platings, M.; Shields, G. P.; Stevens, J. S.;
+Towler, M.; Wood, P. A. Mercury 4.0: From visualization to analysis,
+design and prediction. J. Appl. Crystallogr. 2020, 53, 226−235.
+
+(39) Kresse, G.; Hafner, J. Ab initio molecular-dynamics simulation
+of the liquid-metal-amorphous-semiconductor transition in germanium. Phys. Rev. B 1994, 49, 14251−14269.
+
+(40) Kresse, G.; Furthmüller, J. Efficiency of ab-initio total energy
+calculations for metals and semiconductors using a plane-wave basis
+set. Comput. Mater. Sci. 1996, 6, 15−50.
+
+(41) Kresse, G.; Furthmüller, J. Efficient iterative schemes for ab
+initio total-energy calculations using a plane-wave basis set. Phys. Rev.
+B 1996, 54, 11169−11186.
+
+(42) Kresse, G.; Joubert, D. From ultrasoft pseudopotentials to the
+projector augmented-wave method. Phys. Rev. B 1999, 59, 1758−
+1775.
+(43) Manz, T. A.; Limas, N. G. Introducing DDEC6 atomic
+population analysis: Part 1. Charge partitioning theory and methodology. RSC Adv. 2016, 6, 47771−47801.
+
+(44) Limas, N. G.; Manz, T. A. Introducing DDEC6 atomic
+population analysis: Part 2. Computed results for a wide range of
+periodic and nonperiodic materials. RSC Adv. 2016, 6, 45727−45747.
+
+(45) Manz, T. A. Introducing DDEC6 atomic population analysis:
+Part 3. Comprehensive method to compute bond orders. RSC Adv.
+2017, 7, 45552−45581.
+(46) Rappe, A. K.; Casewit, C. J.; Colwell, K. S.; Goddard, W. A., III;
+Skiff, W. M. UFF, a full periodic table force field for molecular
+mechanics and molecular dynamics simulations. J. Am. Chem. Soc.
+1992, 114, 10024−10035.
+(47) Keskin, S. Adsorption, diffusion, and separation of CH4/H2
+mixtures in covalent organic frameworks: Molecular simulations and
+theoretical predictions. J. Phys. Chem. C 2012, 116, 1772−1779.
+
+(48) Garberoglio, G. Computer simulation of the adsorption of light
+gases in covalent organic frameworks. Langmuir 2007, 23, 12154−
+12158.
+(49) Aksu, G. O.; Daglar, H.; Altintas, C.; Keskin, S. Computational
+selection of high-performing covalent organic frameworks for
+adsorption and membrane-based CO2/H2 separation. J. Phys.
+Chem. C 2020, 124, 22577−22590.
+
+(50) Maurya, M.; Singh, J. K. Effect of ionic liquid impregnation in
+highly water-stable metal−organic frameworks, covalent organic
+frameworks, and carbon-based adsorbents for post-combustion flue
+gas treatment. Energy Fuels 2019, 33, 3421−3428.
+
+(51) De Vos, J. S.; Ravichandran, S.; Borgmans, S.; Vanduyfhuys, L.;
+Van Der Voort, P.; Rogge, S. M.; Van Speybroeck, V. Highthroughput screening of covalent organic frameworks for carbon
+capture using machine learning. Chem. Mater. 2024, 36, 4315−4330.
+
+(52) Gor, G. Y.; Huber, P.; Bernstein, N. Adsorption-Induced
+Deformation of Nanoporous Materials −a Review. Appl. Phys. Rev.
+2017, 4 (1), 011303.
+(53) Uribe-Romo, F. J.; Hunt, J. R.; Furukawa, H.; Klöck, C.;
+O'Keeffe, M.; Yaghi, O. M. A crystalline imine-linked 3-D porous
+covalent organic framework. J. Am. Chem. Soc. 2009, 131, 4570−4571.
+
+(54) Chen, Y.; Shi, Z.-L.; Wei, L.; Zhou, B.; Tan, J.; Zhou, H.-L.;
+Zhang, Y.-B. Guest-dependent dynamics in a 3D covalent organic
+framework. J. Am. Chem. Soc. 2019, 141, 3298−3303.
+
+(55) Yao, A.; Xu, H.; Shao, K.; Sun, C.; Qin, C.; Wang, X.; Su, Z.
+Guest-induced structural transformation of single-crystal 3D covalent
+organic framework at room and high temperatures. Nat. Commun.
+2025, 16 (1), 1385.
+(56) Abascal, J. L. F.; Vega, C. A general purpose model for the
+condensed phases of water: TIP4P/2005. J. Chem. Phys. 2005, 123
+(23), 234505.
+
+(57) Soczó, B.; Pethes, I. Comparison of water models for structure
+prediction. J. Mol. Liq. 2025, 433, 127975.
+
+(58) Erkal, T. S.; Shamsuddin, N.; Kirmizialtin, S.; Yazaydin, A. O.
+Computational Investigation of Structure−Function Relationship in
+Fluorine-Functionalized MOFs for PFOA Capture from Water. J.
+Phys. Chem. C 2023, 127, 3204−3216.
+
+(59) Zhang, L.; Siepmann, J. I. Pressure dependence of the vaporliquid-liquid phase behavior in ternary mixtures consisting of nalkanes, n-perfluoroalkanes, and carbon dioxide. J. Phys. Chem. B
+2005, 109, 2911−2919.
+(60) Potoff, J. J.; Bernard-Brunel, D. A. Mie potentials for phase
+equilibria calculations: Application to alkanes and perfluoroalkanes. J.
+Phys. Chem. B 2009, 113, 14725−14731.
+
+(61) Kamath, G.; Cao, F.; Potoff, J. J. An improved force field for the
+prediction of the Vapor-Liquid equilibria for carboxylic acids. J. Phys.
+Chem. B 2004, 108, 14130−14136.
+
+(62) Widom, B. Some topics in the theory of fluids. J. Chem. Phys.
+1963, 39, 2808−2812.
+(63) Frenkel, D.; Smit, B. Understanding molecular simulation; 2nd
+ed.; Computational science series, Academic Press: San Diego, CA,
+2001.
+(64) He, Q.; Chen, Y.; Liu, Y.; Wang, Q.; He, C.; Liu, S. Large-size
+porous spherical 3D covalent organic framework for preconcentration
+of bisphenol F in water samples and orange juice. Talanta 2024, 270,
+125601.
+(65) Zeppuhar, A. N.; Rollins, D. S.; Huber, D. L.; Bazan-
+Bergamino, E. A.; Chen, F.; Evans, H. A.; Taylor, M. K. Linkage
+transformations in a three-dimensional covalent organic framework
+for high-capacity adsorption of perfluoroalkyl substances. ACS Appl.
+Mater. Interfaces 2023, 15, 52622−52630.
+
+(66) Li, S.; Yang, Y.; Shan, H.; Zhao, J.; Wang, Z.; Cai, D.; Qin, P.;
+Baeyens, J.; Tan, T. Ultrafast and ultrahigh adsorption of furfural from
+aqueous solution via covalent organic framework-300. Sep. Purif.
+Technol. 2019, 220, 283−292.
+
+(67) Fang, Q.; Gu, S.; Zheng, J.; Zhuang, Z.; Qiu, S.; Yan, Y. 3D
+microporous base-functionalized covalent organic frameworks for
+size-selective catalysis. Angew. Chem., Int. Ed. 2014, 53, 2878−2882.
+
+(68) Zhang, Y.-B.; Su, J.; Furukawa, H.; Yun, Y.; Gándara, F.;
+Duong, A.; Zou, X.; Yaghi, O. M. Single-crystal structure of a covalent
+organic framework. J. Am. Chem. Soc. 2013, 135, 16336−16339.
+
+(69) Guan, X.; Ma, Y.; Li, H.; Yusran, Y.; Xue, M.; Fang, Q.; Yan, Y.;
+Valtchev, V.; Qiu, S. Fast, ambient temperature and pressure
+ionothermal synthesis of three-dimensional covalent organic frameworks. J. Am. Chem. Soc. 2018, 140, 4494−4498.
+
+(70) Pastoetter, D. L.; Xu, S.; Borrelli, M.; Addicoat, M.; Biswal, B.
+P.; Paasch, S.; Dianat, A.; Thomas, H.; Berger, R.; Reineke, S.;
+Brunner, E.; Cuniberti, G.; Richter, M.; Feng, X. Synthesis of
+vinylene-linked two-dimensional conjugated polymers via the Horner-
+Wadsworth-Emmons reaction. Angew. Chem., Int. Ed. 2020, 59,
+23620−23625.
+(71) Shan, Z.; Wu, M.; Gu, Z.; Nishiyama, Y.; Zhang, G. A nonplanar 2D covalent organic framework derived from a Z-shaped
+building unit. Chem. Commun. 2021, 57, 9236−9239.
+
+(72) Perdew, J. P.; Burke, K.; Ernzerhof, M. Generalized gradient
+approximation made simple. Phys. Rev. Lett. 1996, 77, 3865−3868.
+
+(73) Xia, Z.; Zhao, Y.; Darling, S. B. Covalent Organic Frameworks
+for Water Treatment. Adv. Mater. Interfaces 2021, 8 (1), 2001507.
+
+(74) Mottern, D.; Young, J.First principles analysis of perfluoroalkyl
+substance adsorption on COF-300 covalent organic frameworksChemRxiv2025
+
+(75) Richard, A. M.; Hidle, H.; Patlewicz, G.; Williams, A. J.
+Identification of branched and linear forms of PFOA and potential
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+5731
+
+precursors: A user-friendly SMILES structure-based approach. Front.
+Environ. Sci. 2022, 10, 865488.
+
+(76) De Silva, A. O.; Spencer, C.; Scott, B. F.; Backus, S.; Muir, D.
+C. G. Detection of a cyclic perfluorinated acid, perfluoroethylcyclohexane sulfonate, in the Great Lakes of North America. Environ. Sci.
+Technol. 2011, 45, 8060−8066.
+
+(77) Johnson, P. I.; Gregory, G. N.; Bukowski, B. C. Thermodynamic implications of size, hydrophilicity, and fluorine content on
+perfluoroalkyl adsorption in NU-1000. AIChE J. 2024, 70 (12),
+No. e18579.
+
+(78) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the structureproperty relationships of covalent organic frameworks for noble gas
+separations. Chem. Eng. Sci. 2017, 168, 456−464.
+
+(79) De Vos, J. S.; Borgmans, S.; Van Der Voort, P.; Rogge, S. M. J.;
+Van Speybroeck, V. ReDD-COFFEE: A ready-to-use database of
+covalent organic framework structures and accurate force fields to
+enable high-throughput screenings. J. Mater. Chem. A 2023, 11,
+7468−7487.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.6c01608
+
+J. Phys. Chem. C 2026, 130, 5721−5732
+5732

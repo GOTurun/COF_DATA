@@ -1,0 +1,1830 @@
+Influence of Layer Slipping on Adsorption of
+
+Light Gases in Covalent Organic Frameworks:
+
+A Combined Experimental and Computational
+
+Study
+
+Christopher Kessler,† Robin Schuldt,‡ Sebastian Emmerling,¶ Bettina Lotsch,§
+
+Johannes Kästner,‡ Joachim Gross,† and Niels Hansen∗,†
+
+†Institute of Thermodynamics and Thermal Process Engineering, University of Stuttgart,
+
+Pfaffenwaldring 9, 70569 Stuttgart, Germany
+
+‡Institute for Theoretical Chemistry, University of Stuttgart, Pfaffenwaldring 55, 70569 Stuttgart,
+
+Germany
+
+¶Nanochemistry Department, Max Planck Institute for Solid State Research, Heisenbergstrasse 1,
+
+70569 Stuttgart, Germany
+
+§Nanochemistry Department, Max Planck Institute for Solid State Research, Heisenbergstrasse 1,
+
+70569 Stuttgart, Germany, and Department of Chemistry, University of Munich (LMU),
+
+Butenandtstraße 5-13, 81377 München, Germany
+
+E-mail: hansen@itt.uni-stuttgart.de
+
+Abstract
+
+Sorption of gases in micro- and mesoporous materials is typically interpreted on the basis
+
+of idealized structural models where real structure effects such as defects and disorder are ab-
+
+sent. For covalent organic frameworks (COFs) significant discrepancies between measured and
+
+1
+
+arXiv:2112.10137v1  [physics.chem-ph]  19 Dec 2021
+
+simulated adsorption isotherms are often reported but rarely traced back to their origins. This
+
+is because little is known about the real structure of COFs and its effect on the sorption proper-
+
+ties of these materials. In the present work molecular simulations are used to obtain adsorption
+
+isotherms of argon, nitrogen, and carbon dioxide in the COF-LZU1 at various temperatures.
+
+The (perfect) model COF has a BET surface that is higher than the experimental BET surface
+
+by a factor of approximately 1.33, suggesting defects or inclusions are present in the real struc-
+
+ture. We find that the saturation adsorption loading of small gaseous species in COF-LZU1,
+
+as determined from grand canonical Monte Carlo simulations, is also higher by approximately
+
+the same factor compared to the experimental saturation loading. The influence of interlayer
+
+slipping on the shape of the adsorption isotherm and the adsorption capacity is studied. Com-
+
+parison between simulation and experiment at lower loadings suggests the layers to be shifted
+
+instead of perfectly eclipsed. The sensitivity of the adsorption isotherms in this regime towards
+
+the underlying framework topology shows that real structure effects have significant influence
+
+on the gas uptake. Accounting for layer slipping is important to applications such as catalysis,
+
+gas storage and separation.
+
+Introduction
+
+Covalent organic frameworks (COFs) are porous materials formed by strong covalent bonds of or-
+
+ganic secondary building units (SBUs) composed of light elements (e.g. C, N, H, O).1 They can be
+
+classified as two- or three-dimensional polymers in which layers are connected by 휋-휋interactions
+
+or by covalent bonds, respectively. COFs can be characterized by high specific surface areas, crys-
+
+tallinity and large porosity. In contrast to metal organic frameworks (MOFs) that are also formed
+
+by organic linkers but contain metal atoms, the molecular weight of COFs is comparably low.2
+
+These characteristics make COFs intriguing candidates for applications such as gas storage, sepa-
+
+ration, drug delivery, sensing, catalysis and as optoelectronic materials.3-11 The variety of SBUs
+
+and the seemingly endless possibilities of their combinations leads to a large number of already
+
+synthesized as well as hypothetical frameworks.12 Therefore, it is desirable to choose the "best"
+
+2
+
+COF for the given application and further tune it by changing linkers or incorporating functional
+
+groups.13 Regarding the tremendous amount of possible materials it is necessary to establish COF
+
+databases providing structures and properties.14-16 Since carrying out random experiments for such
+
+a large variety of possible frameworks without an informed selection is neither feasible nor eco-
+
+nomic, molecular simulations are a tool of choice to study for example the adsorption properties
+
+of COFs. Automated workflows for screening COFs are proposed and applied e.g. for separation,
+
+carbon-dioxide capture and other applications.17-19
+
+Computer simulations are well established in the field of porous media and led to prection of
+
+adsorption and diffusion behavior that are not experimentally explorable. Starting from zeolites and
+
+other molecular sieves, great progress considering simulation techniques and force fields has been
+
+made.20,21 Since those materials are ordered crystals, their lattice structures can be experimentally
+
+explored by X-ray diffraction, which can be directly transferred to a molecular model. The recent
+
+and rapidly emerging research in the field of porous media concentrates on tailored materials such as
+
+MOFs and COFs.1,22,23 Due to their similarities we briefly review the new challenges on simulation
+
+techniques that both types of materials require and also elaborate on the differences. First publi-
+
+cations on adsorption in MOFs already showed promising results regarding the reproducibility of
+
+experimental adsorption isotherms by simulation and the usability in fields like energy storage.24-26
+
+For all performed simulations with "ideal", i.e. defect-free crystal structures fully accessible to an
+
+adsorbate, it appears natural that adsorption is overestimated,27 which has been accounted for by
+
+a scaling factor to adjust the excess amount of adsorbate relative to that experimentally observed.
+
+Surblé et al. and Dubbeldam et al. used the ratio of experimentally obtained pore volume to calcu-
+
+lated volume of the perfect crystal of MIL-102 and IRMOF1, respectively, to account for imper-
+
+fections and thus scale down the simulated loading.28,29 Garberoglio obtained comparable results
+
+for argon adsorption in 3D COFs (COF-102 and COF-103).30 Simulations of hydrogen adsorption
+
+in 2D (COF-1, COF-5, COF-6, COF-8, COF-10) and 3D (COF-102, COF-103) COFs reported by
+
+Assfour and Seifert used a scaling factor derived by accessible volume.31 The crystal structure was
+
+obtained by X-ray diffraction without further relaxation by DFT calculations. The scaled adsorp-
+
+3
+
+tion isotherms for the 3D COFs are in good agreement with the experimental isotherms while for
+
+2D COFs larger deviations occur. Recent experimental studies indicate that structures from X-ray
+
+diffraction should be regarded as "average structures" in a crystallographic sense that typically do
+
+not take into account real structure effects such as stacking disorder and different stacking poly-
+
+types in a single material.32 Although most 2D COFs show random layer offsets to some degree,
+
+as demonstrated recently by pair-distribution function analysis and stacking fault simulations,32 the
+
+stacking in 2D COFs is simplistically regarded as eclipsed, meaning that the COF-layers are stacked
+
+exactly on top of each other. However, assuming ideal eclipsed stacking results in an overestimation
+
+of the true adsorption capacity compared to COFs with shifted layers.33,34
+
+The uncertainty on the crystal structure leads to interesting considerations. Adsorption isotherms
+
+can be divided into three pressure regimes in which the loading is proportional to the enthalpy of
+
+adsorption (low pressure), to the accessible surface area, and to the accessible volume (high pres-
+
+sure).35 All three regimes are more or less influenced by the structural model. We will look at
+
+the impact of layer slipping on various properties in the regimes in the part Study on Interlayer
+
+Slipping. The positions of framework atoms can influence the calculated point charges, as shown
+
+by Hamad et al.36 The impact of the chosen method to calculate framework charges on adsorption
+
+has been extensively studied. For a detailed overview we refer to the literature.36-38 The fact that
+
+most zeolites furnish unambiguous crystal structure information and are composed of a limited
+
+variety of elements (namely oxygen, aluminium, silicon and counterions) allowed to develop trans-
+
+ferable force fields for adsorption and diffusion.39-43 Fitting force field parameters to experimental
+
+isotherms in COFs or MOFs is precarious because of the various uncertainties and the fact that er-
+
+ror cancellation might lead to non-transferable sets of parameters. Therefore, it is state of the art to
+
+use generic force fields such as Dreiding44 or UFF.45 For further details we refer to the literature.46
+
+While deformation and structural transitions of the framework under the influence of adsor-
+
+bates in MOFs have been simulated using flexible framework models,47,48 such studies are less
+
+common for COFs.49 Another challenge concerning MOFs are (unsaturated) metal sites that re-
+
+quire advanced simulation techniques.50,51 Despite the existence of databases, screening studies
+
+4
+
+and investigations of adsorption in COFs, a quantitative prediction of isotherms is still challenging.
+
+With the presented techniques and state of the art methodology it is in general possible to get a
+
+rather qualitative view of the adsorption isotherm, which is often sufficient to reduce the number of
+
+suitable COFs for further detailed experimental or computational investigation of the properties.
+
+In this work we combine experimental studies on the imine-linked 2D COF-LZU152 with com-
+
+putational methods to elucidate the impact of the various degrees of freedom that need to be fixed
+
+when defining a computational model. By studying the influence of adsorbate-framework interac-
+
+tion strength and layer slipping on the adsorption properties of small gaseous species, real structure
+
+effects can be partially separated from uncertainties in the computational model, thus allowing to
+
+highlight the need for improved strucutural models of covalent organic frameworks.
+
+Experimental Work
+
+For the synthesis of COF-LZU1 a modified room temperature synthesis method developed by Shi-
+
+raki et al. was used.53 In a glass vial 1,3,5-triformylbenzene (49.9 mg, 0.308 mmol) and para-
+
+phenylenediamine (50.0 mg, 0.462 mmol) were fully dissolved in 5 mL 1,4-dioxane and 0.5 mL
+
+3 M aqueous acetic acid was added. The vial was closed and after sonicating the mixture for one
+
+minute, it was left standing at room temperature for 48 h. The resulting solid was filtered off, washed
+
+with Aceton, DMF, and methanol and then subjected to Soxhlet extraction with MeOH for 16 h. The
+
+MeOH soaked solid was then activated by supercritical CO2 drying and further under high vacuum
+
+for 24 h to obtain 77.2 mg COF-LZU1 (93 %). Fourier-transform infrared spectroscopy (FTIR)
+
+and X-Ray powder diffraction (XRPD) analysis showed a successful COF formation in accordance
+
+with literature, see also Figures S1 and S2.
+
+The sorption measurements for this work were performed on a Quantachrome Instruments Au-
+
+tosorb iQ 3 with argon as adsorbate at 87 K, nitrogen at 77 K and 273 K as well as CO2 at 273 K,
+
+288 K and 298 K. Before measurement, the sample was activated under high vacuum at 120 °C for
+
+12 h. The experimental pore size distribution was determined from the nitrogen adsorption isotherm
+
+5
+
+using the NLDFT (cylindrical pores, adsorption branch) kernel for nitrogen at 77 K implemented
+
+in the ASiQwin software v 3.01.
+
+Computational Studies
+
+Computational Details of the DFT-Calculations
+
+Cell Optimization
+
+The crystal structure of the utilized COFs was extracted from X-ray powder diffraction. Comparison
+
+to the results of Ding et al. shows good agreement.52 The experimentally obtained initial structures
+
+were optimized using Kohn-Sham density functional theory (DFT) with the Gaussian and plane-
+
+waves (GPW) approach as implemented in the quickstep module54,55 within the CP2K 5.1 program
+
+package.56 Cell optimizations with simultaneous geometry optimization were performed, under
+
+constrained hexagonal cell symmetry, applying the LBFGs algorithm. For the exchange and corre-
+
+lation functional we used the PBE generalized gradient correction,57 with Grimme's D3 dispersion
+
+correction.58,59 For all framework atoms, TZV2P-GTH-PBE60 basis sets were used. For all atoms,
+
+corresponding GTH-PBE pseudo potentials61 were used for the non-valence electrons. During the
+
+optimization, we used a plane wave cutoffof 300 Ry with an EPS_DEFAULT value of 10−12 de-
+
+termining the cutofffor considered overlap elements. The self consistent field (SCF) calculations
+
+were considered converged after reaching the target accuracy of 10−6 Hartree. Optimizations were
+
+performed for two layered unit cells of the investigated COF-LZU1, with systems created based on
+
+two distinct configurations: one corresponding to perfectly eclipsed stacking and one with layers
+
+shifted with respect to each other. The shifted initial structure was created by displacing the top
+
+layer by 1.55 Å along the 푥-direction from the eclipsed configuration.
+
+6
+
+Charge Calculations
+
+Atomic partial charges were calculated based on the electronic density obtained from the optimized
+
+unit cells. The density was calculated based on single-point calculations using a plane-wave cutoff
+
+of 500 Ry, an EPS_DEFAULT value of 10−14 and a SCF target accuracy of 10−7 Hartree. The
+
+obtained density distribution was extracted and used together with the optimized unit cell for the
+
+calculation of DDEC6 partial charges,62-65 as implemented in the Chargemole 3.5 program package.
+
+Random Path Generation
+
+For the generation of random stacking schemes, an in-house code was utilized, creating random
+
+displacements in the 푥−푦plane for every layer stacked in 푧-direction. The random paths were
+
+generated by duplicating one layer and displacing it by 3.601 Å in 푧-direction, in agreement with
+
+the experimentally obtained interlayer distance.52 The stacked layer is then further displaced by the
+
+random shift in the 푥−푦plane. Displacements associated with an individual layer were chosen
+
+in the range of 1.55 to 5.0 Å, which includes the one observed in DFT-optimized cells of approxi-
+
+mately 2.19 Å, in order to gain an overview of their impact on the obtained isotherms. The created
+
+paths were constructed under the constraint of avoiding large in-plane displacements over the cell
+
+boundary in stacking direction. As starting point, paths based on an initial guess of random dis-
+
+placements were created. In order to obtain a periodic displacement function, these were obtained
+
+by discrete inverse Fourier transform of, randomly chosen, complex coefficients. The obtained
+
+displacement lengths were then optimized by a spring model to match the desired displacement
+
+lengths (see Supporting Information for details). An examplary path generated with the explained
+
+algorithm is shown in Fig. 1. Acting as an example, the chosen path was constructed for the largest
+
+used displacement of 5 Å, to improve visibility of the shifts. The displacement paths in 푥and 푦di-
+
+rection are illustrated in Fig. 1a and Fig. 1b by aligning the view with the 푦- and 푥-axis, respectively.
+
+7
+
+(a)
+(b)
+
+Figure 1: Example of a generated random path for a target in-plane displacement of 푑= 5 Å
+for COF-LZU1, and an interlayer distance of 3.601 Å in stacking direction, in agreement with the
+experiment. (a) The view aligned with the 푥-axis. (b) The view aligned with the 푦-axis.
+
+Grand Canonical Monte Carlo (GCMC) Simulation
+
+Adsorption isotherms were obtained by the GCMC methodology66 using the molecular simulation
+
+software package RASPA.67 Figures visualizing the pore topology were created with iRASPA.68
+
+To describe adsorbate-adsorbate interactions the TraPPE force field69 was used for nitrogen and
+
+carbon-dioxide and Lennard-Jones parameters by Michels et al. for argon.70 The quadrupole mo-
+
+ment of nitrogen was taken into account by placing negative point charges (-0.482 e) on each ni-
+
+trogen atom which is neutralized by a positive point charge (0.964 e) in the center of mass of the
+
+molecule. Carbon dioxide is a three site model with a point charge on each atom and argon consists
+
+of a single uncharged Lennard-Jones bead. The COF framework was considered to be rigid such
+
+that only Lennard-Jones parameters and partial atomic charges needed to be assigned to the differ-
+
+ent atomic species. The Lennard-Jones parameters were taken from the DREIDING force field.44
+
+Parameters for unlike Lennard-Jones interaction sites were determined using Lorentz-Berthelot
+
+combining rules.71,72 The real part of the electrostatic interactions was evaluated up to a cut-off
+
+radius of 12.0 Å. Long-range electrostatic interactions were calculated by Ewald summation73,74
+
+with a relative precision of 10−6. We compute van der Waals interactions up to a spherical cutoff
+
+radius of 14 Å. Although the density beyond the cut-offradius is not uniform, we applied analytic
+
+corrections to the long-range Lennard-Jones tail, in order to reduce the sensitivity of the results
+
+with respect to the cut-offradius.75 All force field parameters used in the present work are reported
+
+8
+
+in the Supporting Information.
+
+The simulated state points are chosen to match the experimental adsorption isotherms. In
+
+GCMC simulations the pore is in equilibrium to a bulk phase which is represented by the chemical
+
+potential and temperature. The pressure in experiments is converted to fugacity, i.e. the chemical
+
+potential, using Peng-Robinson equation of state (EOS). The applicability of Peng-Robinson-EOS
+
+for the given adsorbates and state points was checked by comparing the results to the ones of PC-
+
+SAFT EOS.76 As experimental data does not show significant hysteresis we do not expect it to
+
+occur in simulation and so simulated all points in parallel. If one would be looking for hysteresis,
+
+we had to use a simulation at high pressure as starting condition and subsequently decrease pressure
+
+to follow the desorption branch.
+
+The chosen Monte Carlo moves were insertion, deletion, translation, and rotation. The number
+
+of MC cycles was at least 25 × 103, both, for equilibration and for the production phase. One cycle
+
+consists of max(20, 푁푡) MC moves (with 푁푡as the sum of adsorbate molecules in the system).
+
+The observable in GCMC simulations is the absolute number of molecules in the simulation box,
+
+while experimentally the excess adsorption is measured. The relation between the two quantities is
+
+푛excess = 푛absolute −휌bulk푉pore
+(1)
+
+where 푉pore is the free pore volume and 휌bulk the density of the equilibrium bulk phase calculated
+
+by Peng-Robinson EOS.77 In simulation we compute the pore volume by random insertions of a
+
+helium probe atom at a temperature of 298 K in the framework and subsequent evaluation of the
+
+Boltzmann factor according to78
+
+푉pore = ∫푒
+
+−휙푖(퐫)
+
+푘퐵푇d퐫
+(2)
+
+where 휙푖= ∑
+
+푗휙푖푗is the potential energy between a test molecule of type 푖and all solid (COF)
+
+interaction sites 푗. Further 휙푖푗is the pair potential. Note that eq. (2) is not simply a geometric
+
+evaluation, the results depend on the choice of the test species 푖, which is helium in our case,
+
+through the resulting 휖푖푗- and 휎푖푗- Lennard-Jones parameters and on temperature. The free volume
+
+9
+
+calculated here is based on an ideal COF structure, which does not take into account cracks or
+
+powder packing occurring in experiments. Pore size distribution and surface area are (in contrast
+
+to eq. (2)) calculated by purely geometric evaluation i.e. they are only dependent on 휎푖푗of the test
+
+molecule and solid atoms. To do a geometric evaluation the test molecule is inserted randomly
+
+in a certain distance to the framework atom and then checked for overlaps to framework atoms.
+
+Common choices for the distance are 휎푖푗or 21∕6휎푖푗which is the well-depth of the Lennard-Jones
+
+potential. The latter yields smaller values for surface area and pore size distribution is shifted to
+
+smaller values. In the present work we chose 휎푖푗of hydrogen. The cumulative pore volume function
+
+푉pore (푟) is obtained by searching for the largest sphere that overlaps grid points in the free volume of
+
+the simulation box without overlapping any framework atoms.79,80 The pore size distribution, which
+
+can be obtained experimentally by applying an isotherm model, is the derivative of the cumulative
+
+pore volume function
+
+d푉pore(푟)
+
+d푟
+.
+
+Results and Discussion
+
+COF Structure
+
+The DFT-optimized cells used in the following simulations are shown in Fig. 2. A comparison of the
+
+total energies calculated by means of DFT, showed that slightly displaced layers are energetically
+
+more favourable by Δ퐸≈15.32 kcal mol−1. The obtained structures after cell optimization are
+
+planar without any notable corrugation in both cases. The cell parameters of the hexagonal unit cell
+
+were obtained as 푎= 푏= 22.470 Å and 푐= 8.101 Å for the eclipsed initial configuration shown
+
+in Fig. 2a. For the shifted initial structure, the cell parameters after optimization were obtained as
+
+푎= 푏= 22.465 Å and 푐= 7.274 Å, the resulting structure is illustrated in Fig. 2b.
+
+10
+
+(a)
+(b)
+
+Figure 2: Top view onto the unit cell of the investigated COF-LZU1, with the unit-cell boundaries
+in the 푥-푦-plane indicated in blue. (a) Shows the optimized unit cell for the eclipsed configuration
+whereas in (b), the shifted structures are illustrated.
+
+Partial Atomic Charges
+
+To analyze the influence of point charges of the framework atoms on the adsorption behavior, we
+
+simulated nitrogen adsorption at 77 K and carbon-dioxide adsorption at 288 K in the DFT-optimized
+
+structure. For comparison, we used symmetrized DDEC6 charges, extended charge equilibration
+
+(EQeq)81 charges with and without symmetrization and neglected charges of the solid atoms. The
+
+results are plotted in Figure 3. The influence of the point charges on nitrogen adsorption in COF-
+
+LZU1 is nearly insignificant. For carbon dioxide the influence at 288 K is larger, so that neglecting
+
+solid charges leads to an error up to 10 %. It has been shown by Hackett and Hammond 37 for
+
+sileceous zeolites that the influence of partial atomic charges on the adsorbed loading is strongly
+
+dependent on the framework geometry and the magnitude of adsorbate-framework charges. Com-
+
+parison of several charge-assignment schemes for CO2-adsorption in MOFs also showed a signif-
+
+icant effect in many cases.82,83 In recent work, we showed that the influence of partial charges for
+
+COF TpPA-1 and COF 2,3-DhaTph, which are quite similar in pore size and atomic structure, is of
+
+minor importance for nitrogen adsorption at higher temperatures.84 To estimate the impact of us-
+
+ing a non-polarizable force field on the adsorption isotherm, we recalculated partial atomic charges
+
+with the DDEC6 approach for COF structures loaded with adsorbate molecules. These new charges
+
+were then used in a subsequent GCMC simulation at the same pressure. However, the changes in
+
+the amount adsorbed were found to be not significant, leading us to conclude that framework partial
+
+11
+
+100
+101
+102
+103
+104
+105
+Pressure / Pa
+
+0
+
+5
+
+10
+
+15
+
+20
+
+25
+
+30
+
+Absolute loading
+
+/ molecules / Kg Framework
+
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+N2
+77 K
+CO2
+288 K
+
+QEq
+QEq sym
+No solid q
+DDEC
+
+Figure 3: Pure component adsorption of nitrogen at 77 K and carbon dioxide adsorption in the
+shifted structure at 288 K with various point charges of the solid atoms. CO2 is displayed on the
+secondary 푦-axis.
+
+charges play a minor role, compared to other influences, for this COF system and for the considered
+
+adsorbates.
+
+Scaling factor
+
+Table 1: Brunauer-Emmett-Teller (BET) surface areas85 from experimental and simulated adsorption isotherms
+
+Experiment
+Simulation DFT opt.
+푓S
+S-BETAr / m2/g
+1973.7
+2581.9
+0.76
+S-BETN2 / m2/g
+1815.3
+2506.3
+0.72
+S-Connolly / m2/g
+2468.0
+
+To compare experimental adsorption isotherms in MOFs with simulated ones, Becker et al.86
+
+used a scaling factor of 0.85 to account for imperfections and blocked pores in the real structure.
+
+Likewise, Assfour and Seifert applied a scaling factor to reach agreement between simulated and
+
+experimental adsorption isotherms of hydrogen in COFs.31 In the present study, we also notice that
+
+simulated adsorption tends to be higher than experiment. Therefore, we use a scaling factor 푓s
+
+which is related to the surface area:
+
+푓s =
+
+푆BET,exp
+푆BET,sim
+
+(3)
+
+12
+
+Assuming circular pores this factor not only scales the accessible surface area but also the pore vol-
+
+ume. When deciding whether to use volume or surface to determine a scaling factor one has to con-
+
+100
+101
+102
+103
+104
+105
+Pressure / Pa
+
+0
+
+200
+
+400
+
+600
+
+800
+
+Excess adso ption
+
+/ cm3
+
+STP / g F amewo k
+
+Exp. N2 77K
+Eclipsed
+DFT
+DFT ⋅ fs
+
+0.00001 0.0001
+0.001
+0.01
+0.1
+1.0
+p/p0
+
+Figure 4: Pure component adsorption of nitrogen at 77 K. Red symbols represent loading in the
+perfectly eclipsed structure (see Fig. 2a). Green circles represent adsorption in a DFT-optimized
+(i.e. shifted) version of the framework (see Fig. 2b). Scaled results are displayed by blue diamonds,
+while black symbols show the experimental adsorption isotherm.
+
+sider that porosity determined from adsorption isotherms uses several assumptions such as round
+
+pores that have to be verified experimentally to get a physical basis. Also BET theory relies on sev-
+
+eral assumptions that have to be checked when applying it.87 We decided that the most convincing
+
+method to calculate the scaling factor is to determine BET surfaces from experimental isotherms
+
+and simulated ones. The calculation was performed using the Python package pyGAPS.88 We also
+
+chose to utilize the adsorption isotherm of the DFT-optimized structure of COF-LZU1 for calculat-
+
+ing the BET surface. Results are given in Table 1. Following the procedure for argon and nitrogen
+
+we obtained scaling factors of 0.76 and 0.72, respectively. As both factors are similar we chose to
+
+use their mean, 0.74, for further calculations. The Connolly surface area89,90 of the framework, a
+
+purely geometric calculation, yields a scaling factor in the same range (argon 0.80, nitrogen 0.73).
+
+To discuss the necessity of scaling factors we analyze adsorption at lower temperatures. Figure
+
+4 shows a comparison between experiment and simulation for nitrogen adsorption at 77 K. The
+
+adsorption isotherm of the eclipsed structure distinctly overestimates adsorption even if one would
+
+apply the scaling factor. Simulated adsorption in the DFT-optimized (shifted) structure reproduces
+
+13
+
+the experimental adsorption isotherm qualitatively. It should be noted here that the lower satura-
+
+tion capacity of the shifted structure is mainly caused by the 10% decrease of the unit cell size
+
+in 푧-direction compared to the eclipsed structure during DFT optimization. At low pressures, the
+
+simulation results are seen in good agreement with experimental results. Using the described scal-
+
+ing law we can reproduce the saturation loading quantitatively but underestimate loading at lower
+
+pressures. Considering argon adsorption at 87 K displayed in Figure 5, we found similar results.
+
+In contrast to nitrogen, a step is observed in the isotherm at 푝≈2 ⋅104 Pa calculated in the DFT-
+
+optimized shifted structure. This could be traced back to the regular zig-zag structure of the layers
+
+such that the size of argon is commensurate with the space between two next-nearest layers. By
+
+keeping the same shifting distance from layer to layer but generating a random path the behavior
+
+disappears and saturation loading is only marginally overestimated after scaling. For argon we find
+
+that scaling does not lead to underestimations in the low pressure regime. However, as shown in
+
+the next section in the low pressure regime, the amount adsorbed is very sensitive to small changes
+
+in the strength of the interaction between fluid and solid. For further analysis on interlayer slipping
+
+we generally apply the scaling factor of 0.74 for nitrogen at 77 K and argon at 87 K.
+
+100
+101
+102
+103
+104
+105
+Pressure / Pa
+
+0
+
+200
+
+400
+
+600
+
+800
+
+Excess adso ption
+
+/ cm3
+
+STP / g F amewo k
+
+Exp. A  87K
+Eclipsed
+DFT
+DFT  andomized ⋅ fs
+
+0.00001 0.0001
+0.001
+0.01
+0.1
+1.0
+p/p0
+
+Figure 5: Pure component adsorption of argon at 87 K. Red symbols represent loading in the perfectly eclipsed structure (see Fig. 2a). Green circles represent adsorption in a DFT-optimized version of the framework (see Fig. 2b). Scaled results are displayed by blue diamonds in structure
+shifted by 2.19 Å, which is the shifting distance observed in DFT-optimization but in a random direction which removes the step at 푝≈2 ⋅104 Pa. Black symbols show the experimental adsorption
+isotherm.
+
+14
+
+Force field
+
+The force fields used for the gas molecules have been calibrated to reproduce vapor-liquid equi-
+
+librium, while the DREIDING force field is commonly used to model the framework atoms in
+
+COFs. The impact of a variation of the Lennard-Jones energy parameter of the framework atoms
+
+by up to 10% on low-temperature argon adsorption isotherms is illustrated in Figure 6. It can be
+
+observed that varying the force field parameters most prominently affects the low-pressure regime
+
+(푝< 2 ⋅103 Pa), where adsorption is governed by the solid-fluid interactions and available sur-
+
+face area. At higher pressures the adsorption behavior is mainly determined by the free volume,
+
+so that fluid-fluid interactions are controlling the amount adsorbed and solid-fluid Lennard-Jones
+
+parameters are of minor importance. It can therefore be concluded that the underestimation of
+
+scaled nitrogen adsorption isotherm discussed above could be remedied by slightly increasing the
+
+fluid-solid interaction strength.
+
+100
+101
+102
+103
+104
+105
+Pressure / Pa
+
+0
+
+200
+
+400
+
+600
+
+800
+
+Excess adsorption
+
+/ cm3
+
+STP / g Framework
+
+Dreiding
+εs, i +5 %
+
+εs, i +10 %
+
+εs, i -5 %
+
+εs, i -10 %
+
+Figure 6: Pure component adsorption of argon at 87.3 K for the randomly shifted structure. The
+Lennard-Jones energy-parameters of the solid atoms are varied.
+
+Study on interlayer slipping
+
+The layers of 2D COFs interact mainly by 휋−휋-interactions and Van der Waals (vdW) forces,
+
+stabilizing the system in order to form crystalline porous structures. An often discussed feature of
+
+COFs is interlayer slipping, leading to larger lateral displacements between subsequent layers91.
+
+15
+
+0.0
+2.5
+5.0
+7.5
+10.0
+12.5
+15.0
+17.
+Diameter / Å
+
+0.0
+
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+
+0.6
+
+Probability distribution / -
+
+0.00 Å
+1.60 Å
+2.20 Å
+3.00 Å
+5.00 Å
+
+Figure 7: Cumulative pore volume curves (obtained by geometric evaluation) in different random
+path COF structures. Here, the shifting of 2.2 Å is almost the same as that found in the DFToptimized structure.
+
+0.0
+2.5
+5.0
+7.5
+10.0
+12.5
+15.0
+17.5
+Diameter / Å
+
+0.0
+
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+3.0
+
+PSD / -
+
+0.00 Å
+1.60 Å
+2.20 Å
+3.00 Å
+5.00 Å
+
+Figure 8: Pore size distributions (PSD) in different random path COF structures.
+
+As a result, subsequent layers are no longer stacked directly on top of each other (eclipsed stacking
+
+motif) but are noticeably displaced to each other (shifted stacking motif). Therefore we study the
+
+effects of random displacements up to a maximum of 5 Å generated using the random path gen-
+
+erator and the procedure explained in section Random Path Generation. In general the slipping is
+
+not necessarily random but can also be directed in a single direction. We do not consider this case
+
+in the present work. Note that we used a constant interlayer distance of 3.601 Å for all random
+
+path structures, and also for the eclipsed structure in this part of the study. Therefore the unit cell
+
+of the eclipsed structure becomes significantly smaller, which results in higher framework densi-
+
+16
+
+ties and thus lower loadings in comparison to an interlayer distance of 4.0505 Å as obtained from
+
+DFT for the eclipsed case. For each hypothetical structure adsorption isotherms of argon, nitrogen
+
+and carbon dioxide, cumulative pore volume curves, enthalpy of adsorption at 0.98 Pa for argon,
+
+specific surface area and the void fraction are computed. This allows a systematic study of the
+
+effect of random interlayer slipping on those properties and finally on their effect on the adsorption
+
+isotherm. The cumulative pore volume curves plotted in Figure 7 give a first impression on the
+
+0.5
+
+0.6
+
+0.7
+
+ε / -
+
+2.0
+
+2.5
+
+3.0
+
+S / m2/g
+
+1e3
+
+0
+1
+2
+3
+4
+5
+Layer slipping distance /Å
+
+10
+
+15
+
+20
+
+- Qst / kJ / mol
+
+Figure 9: Effect of layer shifting distances on void fraction (calculated according to eq. (2)), specific
+surface area and enthalpy of adsorption for argon at 0.98 Pa.
+
+geometric effects of interlayer slipping. The intersect of the cumulative pore volume curve and
+
+the axis of ordinate is the void fraction of each structure, which is only influenced slightly by the
+
+shifting. Small shifting distances lead to steps in the curves, indicative of more uniform pores.
+
+With increasing shifting distance the curves become more flat, indicating the pore size distribution
+
+is more heterogeneous. Especially the shifting of 5 Å results in areas in between three layers that
+
+interact as nanocavities which impact the adsorption behavior. Therefore the pore size distribution
+
+shown in Figure 8 becomes broader due to the different pore sizes found in the strongly shifted
+
+structure. The void fraction can also be determined by random insertions of helium. The results
+
+are plotted in Figure 9. Small deviation between the results obtained by random insertions and the
+
+17
+
+Figure 10: Visualisations of simulation boxes. Left: Eclipsed structure. Right: Random path
+structure with a layer slipping of 5 Å. The increasing disorder and available surface becomes clearly
+visible. The random path structure also provides a visualization of "small" cavities in between three
+adjacent layers. Additional pictures are provided in the Supporting Information.
+
+pore volume curves are due to differences in the methodology. It can be concluded that the free
+
+volume of the simulation box is almost independent of the interlayer slipping distance. It can also
+
+be concluded that with increasing slipping distance the pore size is reduced by layers intruding into
+
+the main pores as illustrated in Fig. 10. Another geometric property is the specific accessible sur-
+
+face area. With increasing interlayer slipping also the specific surface area increases as the surface
+
+of the layers intruding into the main pore becomes accessible since it is not covered by adjacent
+
+layers anymore.
+
+Interestingly, a larger layer slipping introduces indentations between layers which appear to be
+
+100
+101
+102
+103
+104
+105
+Pressure / Pa
+
+0
+
+100
+
+200
+
+300
+
+400
+
+500
+
+600
+
+Excess adsorption
+
+/ cm3
+
+STP / g Framework
+
+Exp. 87 K
+0.00 Å
+1.60 Å
+2.20 Å
+3.00 Å
+5.00 Å
+
+Figure 11: Pure component adsorption of argon at 87.3 K in different random path COF structures.
+The COF layers are shifted by 1.60 Å up to 5 Å. All isotherms have been scaled with the previously
+discussed factor of 0.74. Lines are displayed to guide the eye.
+
+18
+
+highly favorable adsorption sites and result in high values of enthalpy of adsorption, computed at
+
+0.98 Pa. At low pressures the enthalpy of adsorption only depends on the solid-fluid interactions
+
+and the framework geometry. The value increases with layer slipping, as seen in Figure 9. Frost
+
+et al. 35 studied adsorption in chemically similar isoreticular MOFs with different pore sizes, which
+
+are a consequence of increasing linker sizes connecting the vertexes that contain the metal or metal
+
+oxide. It was found that adsorption isotherms can be divided into three regimes, with distinct shape
+
+effects determining the adsorption behavior. The first one at the lowest pressures is governed by
+
+the enthalpy of adsorption. For argon adsorption at 87 K (figure 11) and nitrogen adsorption at 77
+
+K (Figure 12) in COF-LZU1 we found this regime at pressures below 100 Pa. It is followed by a
+
+pressure-regime where surface area determines the amount adsorbed, which we found from 100 Pa
+
+< p < 2000 Pa, and finally at higher pressures the decisive factor is the free volume. Figure 11
+
+and 12 show the isotherms of various layer slipping motifs for argon at 87 K and nitrogen at 77 K,
+
+respectively. Results for both systems are equal so we discuss them together. The isotherms with
+
+a layer slipping up to 3 Å show capillary condensation at 푝≈2000 Pa whereas the isotherm of
+
+the structure shifted by 5 Å does not show this behavior but a smoother transition to higher load-
+
+ings. The smooth adsorption isotherms can be explained with the increasing disorder caused by
+
+the larger layer slipping. Therefore the indentations act like nanocavities with a diameter ≈3.8 Å,
+
+which is two times the interlayer distance (3.6 Å) minus the Lennard-Jones 휎-parameter of car-
+
+bon (3.47Å). With those cavities filled with the adsorbates the pore diameter of the larger pores
+
+decreases for further adsorption and so the cavities show characteristic adsorption of smaller pores
+
+than reported for COF-LZU1. The resulting adsorption behavior is assumed to be similar for any
+
+2D COF. We can also emphasize that the isotherm of the eclipsed structure yields lower loadings
+
+for the low-pressure regime where the enthalpy of adsorption is the decisive factor. At ≈100 Pa,
+
+where the surface area determines the loading, adsorption is higher for the eclipsed structure than
+
+for the shifted structures. Close to saturation pressure where pores are filled, the eclipsed struc-
+
+ture has the highest loading which matches its highest free volume. All slipped structures result
+
+in almost the same saturation loading, as expected because of similar void fractions. Concerning
+
+19
+
+adsorption of nitrogen and argon at low temperatures it can be summarized that the DFT-optimized
+
+structure with an interlayer slipping of ≈2.19 Å and the application of a scaling factor yields the
+
+best results in comparison with experiments.
+
+100
+101
+102
+103
+104
+105
+Pressure / Pa
+
+0
+
+100
+
+200
+
+300
+
+400
+
+500
+
+600
+
+Excess adsorption
+
+/ cm3
+
+STP / g Framework
+
+Exp. 77 K
+0.00 Å
+1.60 Å
+2.20 Å
+3.00 Å
+5.00 Å
+
+Figure 12: Pure component adsorption of nitrogen at 77 K in different random path COF structures.
+The COF layers are shifted by 1.60 Å up to 5 Å. All isotherms have been scaled with the previously
+discussed factor of 0.74. Lines are displayed to guide the eye.
+
+103
+104
+105
+Pressure / Pa
+
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+Excess adsorption
+
+/ cm3
+
+STP / g Framework
+
+Exp. 273.15 K
+0.00 Å
+1.60 Å
+2.20 Å
+3.00 Å
+5.00 Å
+
+Figure 13: Pure component adsorption of nitrogen at 273.15 K in different random path COF structures. The COF layers are shifted by 1.60 Å up to 5 Å. Lines are displayed to guide the eye.
+
+We carried out the same analysis for nitrogen at 273.15 K and for carbon dioxide at 298 K, see
+
+Figs 13 and 14. For both isotherms no scaling has been applied. For both adsorbates the bulk states
+
+are supercritical and thus the loading in the frameworks is relatively low. Therefore adsorption
+
+will predominantly occur in the lower pressure regime (determined by enthalpy of adsorption). At
+
+20
+
+those temperatures the DFT-optimized structure does not match well. For both cases a layer slipping
+
+of approx 3 Å results in loadings in good agreement to experimental results. We note that COF
+
+structures may thermally expand with increasing temperature - an effect we do not capture with our
+
+modelling approach with fixed frameworks. The impact on adsorption may not be negligible and
+
+should be addressed in a future study.
+
+103
+104
+105
+Pressure / Pa
+
+0
+
+10
+
+20
+
+30
+
+40
+
+50
+
+Excess adsorption
+
+/ cm3
+
+STP / g Framework
+
+Exp. 298 K
+0.00 Å
+1.60 Å
+2.20 Å
+3.00 Å
+5.00 Å
+
+Figure 14: Pure component adsorption of carbon dioxide at 298 K in different random path COF
+structures. The COF layers are shifted by 1.60 Å up to 5 Å. Lines are displayed to guide the eye.
+
+Conclusion
+
+The present work aims at clarifying the role of framework geometry (especially) interlayer slipping
+
+on adsorption of gases (argon, N2 and CO2) in COF-LZU1. In agreement to earlier studies we
+
+observe an overestimation of the amount adsorbed in simulations relative to experiment. The over-
+
+estimated adsorption can not be explained by uncertainties in the molecular force field, suggesting
+
+there are defects or inclusions in the COF structure. More specifically we found that the influence
+
+of framework point charges for the considered COF is of minor importance for adsorption of N2
+
+and CO2. The Lennard-Jones energy parameters of the framework force field have a higher impact
+
+on the adsorption isotherm. However, possible deficiencies in the commonly used Dreiding force
+
+field are not expected to exclusively account for the overestimated adsorption. Following earlier
+
+work, a scaling factor for the simulated isotherms was introduced that relates the BET surface area
+
+21
+
+of the model structure to that of the experiment. The saturation loading of the scaled isotherms
+
+is in good agreement with the experimental data. Although there is no sophisticated method to
+
+measure imperfections in the COF framework directly, there is much evidence pointing to their
+
+existence.32,92-94
+
+The influence of interlayer slipping on various properties such as pore size distribution, enthalpy
+
+of adsorption, void fraction, accessible surface area and the amount adsorbed was studied by using
+
+hypothetical COF structures with different layer slipping in random directions. We demonstrate that
+
+interlayer slipping has a significant effect on the adsorption isotherm in the low-pressure regime,
+
+whereby layer slipping leads to an increased amount adsorbed. For COF layers shifted randomly in
+
+lateral direction by 2 −3 Å, we find good agreement between simulation results and experimental
+
+adsorption data. This work shows structure-property-relationships that allow conclusions to be
+
+drawn from the adsorption isotherm about the framework structure and its possible deviations from
+
+an ideal structure.
+
+Acknowledgement
+
+This work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foun-
+
+dation) - Project-ID 358283783 - SFB 1333. We also thank the DFG for supporting this work by
+
+funding - EXC 2075/1 - 390740016 and EXC 2089/1-390776260 - under Germany's Excellence
+
+Strategy. We acknowledge the support by the Stuttgart Center for Simulation Science (SimTech).
+
+Monte Carlo simulations were performed on the computational resource BinAC at High Perfor-
+
+mance and Cloud Computing Group at the Zentrum für Datenverarbeitung of the University of
+
+Tübingen, funded by the state of Baden-Württemberg through bwHPC and the German Research
+
+Foundation (DFG) through grant no INST 37/935-1 FUGG.
+
+22
+
+Supporting Information Available
+
+Further details on the force field parameters, additional simulation results, CIF files of the COF
+
+structures, input files for RASPA and a Jupyter notebook containing the data analysis are found in
+
+the supporting material.
+
+References
+
+(1) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger, A. J.; Yaghi, O. M. Porous,
+
+Crystalline, Covalent Organic Frameworks. Science 2005, 310, 1166-1170.
+
+(2) Kushwaha, R.; Kaleeswaran, D.; Haldar, S.; Chakraborty, D.; Mullangi, D.; Borah, A.;
+
+Vinod, C. P.; Murugavel, R.; Vaidhyanathan, R. Nanoporous Covalent Organic Framework
+
+Embedded with Fe/Fe3O4 Nanoparticles as Air-Stable Low-Density Nanomagnets. ACS Appl.
+
+Nano Mater. 2020, 3, 9088-9096.
+
+(3) Huang, N.; Chen, X.; Krishna, R.; Jiang, D. Two-Dimensional Covalent Organic Frameworks
+
+for Carbon Dioxide Capture through Channel-Wall Functionalization. Angew. Chem. Int. Ed.
+
+2015, 54, 2986-2990.
+
+(4) Huang, N.; Wang, P.; Jiang, D. Covalent organic frameworks: A materials platform for struc-
+
+tural and functional design. Nat. Rev. Mater. 2016, 1, 16068.
+
+(5) Song, Y.; Sun, Q.; Aguila, B.; Ma, S. Opportunities of Covalent Organic Frameworks for
+
+Advanced Applications. Adv. Sci. 2019, 6, 1801410.
+
+(6) Li, J.; Zhou, X.; Wang, J.; Li, X. Two-Dimensional Covalent Organic Frameworks (COFs)
+
+for Membrane Separation: a Mini Review. Ind. Eng. Chem. Res. 2019, 58, 15394-15406.
+
+(7) Sharma, R. K.; Yadav, P.; Yadav, M.; Gupta, R.; Rana, P.; Srivastava, A.; Zbořil, R.;
+
+Varma, R. S.; Antonietti, M.; Gawande, M. B. Recent development of covalent organic frame-
+
+23
+
+works (COFs): Synthesis and catalytic (organic-electro-photo) applications. Mater. Horiz.
+
+2020, 7, 411-454.
+
+(8) Chen, X.; Geng, K.; Liu, R.; Tan, K. T.; Gong, Y.; Li, Z.; Tao, S.; Jiang, Q.; Jiang, D. Covalent
+
+Organic Frameworks: Chemical Approaches to Designer Structures and Built-In Functions.
+
+Angew. Chem. Int. Ed. 2020, 59, 5050-5091.
+
+(9) Wang, Z.; Zhang, S.; Chen, Y.; Zhang, Z.; Ma, S. Covalent Organic Frameworks for Separa-
+
+tion Applications. Chem. Soc. Rev. 2020, 49, 708-735.
+
+(10) Gottschling, K.; Savasci, G.; Vignolo-González, H.; Schmidt, S.; Mauker, P.; Banerjee, T.;
+
+Rovó, P.; Ochsenfeld, C.; Lotsch, B. V. Rational Design of Covalent Cobaloxime-Covalent
+
+Organic Framework Hybrids for Enhanced Photocatalytic Hydrogen Evolution. J. Am. Chem.
+
+Soc. 2020, 142, 12146-12156.
+
+(11) Nagai, A. Covalent Organic Frameworks; Jenny Stanford Publishing: Singapore, 2020.
+
+(12) Lan, Y.; Han, X.; Tong, M.; Huang, H.; Yang, Q.; Liu, D.; Zhao, X.; Zhong, C. Materials
+
+Genomics Methods for High-Throughput Construction of COFs and Targeted Synthesis. Nat.
+
+Commun. 2018, 9, 5274.
+
+(13) Mendoza-Cortes, J. L.; Pascal, T. A.; Goddard III, W. A. Design of covalent organic frame-
+
+works for methane storage. J. Phys. Chem. A 2011, 115, 13852-13857.
+
+(14) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the Structure-Property Relationships of
+
+Covalent Organic Frameworks for Noble Gas Separations. Chem. Eng. Sci. 2017, 168, 456-
+
+464.
+
+(15) Tong, M.; Lan, Y.; Qin, Z.; Zhong, C. Computation-Ready, Experimental Covalent Organic
+
+Framework for Methane Delivery: Screening and Material Design. J. Phys. Chem. C 2018,
+
+122, 13009-13016.
+
+24
+
+(16) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a Consistent and Reproducible
+
+Database for Adsorption Evaluation in Covalent-Organic Frameworks. ACS Cent. Sci. 2019,
+
+5, 1663-1675.
+
+(17) Yan, T.; Lan, Y.; Tong, M.; Zhong, C. Screening and Design of Covalent Organic Framework
+
+Membranes for CO2/CH4 Separation. ACS Sustainable Chem. Eng. 2019, 7, 1220-1227.
+
+(18) Deeg, K. S.; Damasceno Borges, D.; Ongari, D.; Rampal, N.; Talirz, L.; Yakutovich, A. V.;
+
+Huck, J. M.; Smit, B. In Silico Discovery of Covalent Organic Frameworks for Carbon Cap-
+
+ture. ACS Appl. Mater. Interfaces 2020, 12, 21559-21568.
+
+(19) Ongari, D.; Talirz, L.; Smit, B. Too Many Materials and Too Many Applications: An Exper-
+
+imental Problem Waiting for a Computational Solution. ACS Cent. Sci. 2020, 6, 1890-1900.
+
+(20) Smit, B.; Maesen, T. L. M. Molecular simulations of zeolites: adsorption, diffusion, and shape
+
+selectivity. Chem. Rev. 2008, 108, 4125-4184.
+
+(21) Glover, J.; Besley, E. In Computer Simulation of Porous Materials: Current Approaches and
+
+Future Opportunities; Jelfs, K. E., Ed.; The Royal Society of Chemistry, 2022; pp 122-214.
+
+(22) Barton, T. J.; Bull, L. M.; Klemperer, W. G.; Loy, D. A.; McEnaney, B.; Misono, M.; Mon-
+
+son, P. A.; Pez, G.; Scherer, G. W.; Vartuli, J. C.; Yaghi, O. M. Tailored porous materials.
+
+Chem. Mater. 1999, 11, 2633-2656.
+
+(23) Rowsell, J. L. C.; Yaghi, O. M. Metal-organic frameworks: a new class of porous materials.
+
+Microporous Mesoporous Mater. 2004, 73, 3-14.
+
+(24) Düren, T.; Sarkisov, L.; Yaghi, O. M.; Snurr, R. Q. Design of new materials for methane
+
+storage. Langmuir 2004, 20, 2683-2689.
+
+(25) Yang, Q.; Zhong, C. Molecular simulation of adsorption and diffusion of hydrogen in Metal-
+
+Organic Frameworks. J. Phys. Chem. B 2005, 109, 11862-11864.
+
+25
+
+(26) Garberoglio, G.; Skoulidas, A. I.; Johnson, J. K. Adsorption of gases in metal organic materi-
+
+als: comparison of simulations and experiments. J. Phys. Chem. B 2005, 109, 13094-13103.
+
+(27) Ge, Y.; Zhou, H.; Ji, Y.; Ding, L.; Cheng, Y.; Wang, R.; Yang, S.; Liu, Y.; Wu, X.; Li, Y. Un-
+
+derstanding Water Adsorption and the Impact on CO2 Capture in Chemically Stable Covalent
+
+Organic Frameworks. J. Phys. Chem. C 2018, 122, 27495-27506.
+
+(28) Surblé, S.; Millange, F.; Serre, C.; Düren, T.; Latroche, M.; Bourrelly, S.; Llewellyn, P. L.; ;
+
+Férey, G. Synthesis of MIL-102, a chromium carboxylate metal-organic framework, with gas
+
+sorption analysis. J. Am. Chem. Soc. 2006, 128, 14889-14896.
+
+(29) Dubbeldam, D.; Frost, H.; S.Walton, K.; Snurr, R. Q. Molecular simulation of adsorption
+
+sites of light gases in the metal-organic framework IRMOF-1. Fluid Phase Equilib. 2007,
+
+261, 152-161.
+
+(30) Garberoglio, G. Computer Simulation of the adsorption of light gases in covalent organic
+
+frameworks. Langmuir 2007, 23, 12154-12158.
+
+(31) Assfour, B.; Seifert, G. Adsorption of hydrogen in covalent organic frameworks: Comparison
+
+of simulations and experiments. Microporous Mesoporous Mater. 2010, 133, 59-65.
+
+(32) Pütz, A. M.; Terban, M. W.; Bette, S.; Haase, F.; Dinnebier, R. E.; Lotsch, B. V. Total scat-
+
+tering reveals the hidden stacking disorder in a 2D covalent organic framework. Chem. Sci.
+
+2020, 11, 12647-12654.
+
+(33) Sharma, A.; Malani, A.; Medhekar, N. V.; Babarao, R. CO2 Adsorption and Separation in Co-
+
+valent Organic Frameworks with Interlayer Slipping. CrystEngComm 2017, 19, 6950-6963.
+
+(34) Sharma, A.; Babarao, R.; Medhekar, N. V.; Malani, A. Methane adsorption and separation
+
+in slipped and functionalized covalent organic frameworks. Ind. Eng. Chem. Res. 2018, 57,
+
+4767-4778.
+
+26
+
+(35) Frost, H.; Düren, T.; Snurr, R. Q. Effects of Surface Area, Free Volume, and Heat of Ad-
+
+sorption on Hydrogen Uptake in Metal-Organic Frameworks. J. Phys. Chem. B 2006, 110,
+
+9565-9570.
+
+(36) Hamad, S.; Balestra, S. R. G.; Bueno-Perez, R.; Calero, S.; Ruiz-Salvador, R. Atomic charges
+
+for modeling metal-organic frameworks: Why and how. J Solid State Chem 2015, 223, 144-
+
+151.
+
+(37) Hackett, C.; Hammond, K. D. Simulating the effect of the quadrupole moment on the ad-
+
+sorption of nitrogen in siliceous zeolites. Microporous and Mesoporous Mater. 2018, 263,
+
+231-235.
+
+(38) Nazarian, D.; Camp, J. S.; Sholl, D. S. A comprehensive set of high-quality point charges for
+
+simulations of metal-organic frameworks. Chem. Mater. 2016, 28, 785-793.
+
+(39) Lim, J. R.; Yang, C.-T.; Kim, J.; Lin, L.-C. Transferability of CO2 force fields for prediction
+
+of adsorption properties in all-silica zeolites. J. Phys. Chem. C 2018, 122, 10892-10903.
+
+(40) García-Sánchez, A.; Ania, C. O.; Parra, J. B.; Dubbeldam, D.; Vlugt, T. J. H.; Krishna, R.; ;
+
+Calero, S. Transferable force field for carbon dioxide adsorption in zeolites. J. Phys. Chem. C
+
+2009, 113, 8814-8820.
+
+(41) Liu, B.; Smit, B.; Rey, F.; Valencia, S.; ; Calero, S. A new united atom force field for adsorption
+
+of alkenes in zeolites. J. Phys. Chem. C 2008, 112, 2492-2498.
+
+(42) Calero, S.; Dubbeldam, D.; Krishna, R.; Smit, B.; Vlugt, T. J. H.; Denayer, J. F. M.;
+
+Martens, J. A.; Maesen, T. L. M. Understanding the role of sodium during adsorption: A
+
+force field for alkanes in sodium-exchanged Faujasites. J. Am. Chem. Soc. 2004, 126, 11377-
+
+11386.
+
+(43) Bai, P.; Tsapatsis, M.; Siepmann, J. I. TraPPE-zeo: Transferable potentials for phase equilibria
+
+force field for all-silica zeolites. J. Phys. Chem. C 2013, 117, 24375-24387.
+
+27
+
+(44) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a generic force field for molecular
+
+simulations. J. Phys. Chem. 1990, 94, 8897-8909.
+
+(45) Rappe, A. K.; Casewit, C. J.; Colwell, K. S.; Goddard III, W. A.; Skiff, W. M. UFF, a full
+
+periodic table force field for molecular mechanics and molecular dynamics simulations. J.
+
+Am. Chem. Soc. 1992, 114, 10024-10035.
+
+(46) Dubbeldam, D.; Walton, K. S.; Vlugt, T. J. H.; Calero, S. Design, parameterization, and imple-
+
+mentation of atomic force fields for adsorption in nanoporous materials. Adv. Theory Simul.
+
+2019, 2.
+
+(47) Schneemann, A.; Bon, V.; Schwedler, I.; Senkovska, I.; Kaskel, S.; Fischer, R. A. Flexible
+
+metal-organic frameworks. Chem. Soc. Rev. 2014, 43, 6062-6096.
+
+(48) Heinen, J.; Dubbeldam, D. On flexible force fields for metal-organic frameworks: Recent
+
+developments and future prospects. Wiley Interdiscip. Rev. Comput. Mol. Sci. 2018, 8, e1363.
+
+(49) Amirjalayer, S.; Snurr, R. Q.; Schmid, R. Prediction of Structure and Properties of Boron-
+
+Based Covalent Organic Frameworks by a First-Principles Derived Force Field. J. Phys.
+
+Chem. C 2012, 116, 4921-4929.
+
+(50) Chen, L.; Grajciar, L.; Nachtigall, P.; Düren, T. Accurate prediction of methane adsorption
+
+in a metal-organic framework with unsaturated metal sites by direct implementation of an
+
+ab initio derived potential energy surface in GCMC simulation. J. Phys. Chem. C 2011, 115,
+
+23074-23080.
+
+(51) Li, Z.; Bucior, B. J.; Chen, H.; Haranczyk, M.; Siepmann, J. I.; Snurr1, R. Q. Machine learn-
+
+ing using host/guest energy histograms to predict adsorption in metal-organic frameworks:
+
+Application to short alkanes and Xe/Kr mixtures. J. Chem. Phys. 2021, 155, 014701.
+
+(52) Ding, S.-Y.; Gao, J.; Wang, Q.; Zhang, Y.; Song, W.-G.; Su, C.-Y.; ; Wang, W. Construction
+
+28
+
+of covalent organic framework for catalysis: Pd/COF-LZU1 in Suzuki-Miyaura coupling re-
+
+action. J. Am. Chem. Soc. 2011, 133, 19816-19822.
+
+(53) Shiraki, T.; Kim, G. K.; Nakashima, N. Room-temperature Synthesis of a Covalent Organic
+
+Framework with Enhanced Surface Area and Thermal Stability and Application to Nitrogen-
+
+doped Graphite Synthesis. Chem. Lett. 2015, 44, 1488-1490.
+
+(54) Gerald, L.; Michele, P.; Jürg, H. A hybrid Gaussian and plane wave density functional scheme.
+
+Mol. Phys. 1997, 92, 477-488.
+
+(55) VandeVondele, J.; Krack, M.; Mohamed, F.; Parrinello, M.; Chassaing, T.; Hutter, J. Quick-
+
+step: Fast and accurate density functional calculations using a mixed Gaussian and plane
+
+waves approach. Comput. Phys. Commun. 2005, 167, 103-128.
+
+(56) Kühne, T. D.; Iannuzzi, M.; Del Ben, M.; Rybkin, V. V.; Seewald, P.; Stein, F.; Laino, T.;
+
+Khaliullin, R. Z.; Schütt, O.; Schiffmann, F., et al. CP2K: An electronic structure and molec-
+
+ular dynamics software package-Quickstep: Efficient and accurate electronic structure calcu-
+
+lations. J. Chem. Phys. 2020, 152, 194103.
+
+(57) Perdew, J. P.; Burke, K.; Ernzerhof, M. Generalized gradient approximation made simple.
+
+Phys. Rev. Lett. 1996, 77, 3865.
+
+(58) Grimme, S.; Antony, J.; Ehrlich, S.; Krieg, H. A consistent and accurate ab initio parametriza-
+
+tion of density functional dispersion correction (DFT-D) for the 94 elements H-Pu. J. Chem.
+
+Phys. 2010, 132, 154104.
+
+(59) Grimme, S.; Ehrlich, S.; Goerigk, L. Effect of the damping function in dispersion corrected
+
+density functional theory. J. Comp. Chem. 2011, 32, 1456-1465.
+
+(60) VandeVondele, J.; Hutter, J. Gaussian basis sets for accurate calculations on molecular systems
+
+in gas and condensed phases. J. Chem. Phys. 2007, 127, 114105.
+
+29
+
+(61) Goedecker, S.; Teter, M.; Hutter, J. Separable dual-space Gaussian pseudopotentials. Phys.
+
+Rev. B 1996, 54, 1703.
+
+(62) Manz, T. A.; Limas, N. G. Introducing DDEC6 atomic population analysis: part 1. Charge
+
+partitioning theory and methodology. RSC Adv. 2016, 6, 47771-47801.
+
+(63) Manz, T. A. Introducing DDEC6 atomic population analysis: part 3. Comprehensive method
+
+to compute bond orders. RSC Adv. 2017, 7, 45552-45581.
+
+(64) Limas, N. G.; Manz, T. A. Introducing DDEC6 atomic population analysis: part 2. Computed
+
+results for a wide range of periodic and nonperiodic materials. RSC Adv. 2016, 6, 45727-
+
+45747.
+
+(65) Limas, N. G.; Manz, T. A. Introducing DDEC6 atomic population analysis: part 4. Efficient
+
+parallel computation of net atomic charges, atomic spin moments, bond orders, and more.
+
+RSC Adv. 2018, 8, 2678-2707.
+
+(66) Norman, G. E.; Filinov, V. S. Investigations of phase transitions by a Monte Carlo method.
+
+High. Temp. (USSR) 1969, 7, 216-222.
+
+(67) Dubbeldam, D.; Calero, S.; Ellis, D. E.; Snurr, R. Q. RASPA: Molecular Simulation Software
+
+for Adsorption and Diffusion in Flexible Nanoporous Materials. Mol. Simul. 2016, 42, 81-101.
+
+(68) Dubbeldam, D.; Calero, S.; Vlugt, T. J. iRASPA: GPU-accelerated visualization software for
+
+materials scientists. Mol. Simul. 2018, 44, 653-676.
+
+(69) Potoff, J. J.; Siepmann, J. I. Vapor-liquid equilibria of mixtures containing alkanes, carbon
+
+dioxide, and nitrogen. AIChE J. 2004, 47, 642-651.
+
+(70) Michels, A.; Wijker, H.; Wijker, H. Isotherms of argon between 0° and 150° and pressures up
+
+to 2900 atm. Physica 1949, 15, 627-633.
+
+(71) Lorentz, H. A. Ueber die Anwendung des Satzes vom Virial in der Kinetischen Theorie der
+
+Gase. Ann. Phys. 1881, 248, 127-136.
+
+30
+
+(72) Berthelot, D. Sur le Melange des Gaz. C. R. Hebd. Seances Acad. 1898, 126, 1703.
+
+(73) Ewald, P. P. The Calculation of Optical and Electrostatic Grid Potential. Ann. Phys. 1921, 64,
+
+253-287.
+
+(74) Dubbeldam, D.; Torres-Knoop, A.; Walton, K. S. On the Inner Workings of Monte Carlo
+
+Codes. Mol. Simul. 2013, 39, 1253-1292.
+
+(75) Jablonka, K. M.; Ongari, D.; Smit, B. Applicability of Tail Corrections in the Molecular
+
+Simulations of Porous Materials. J. Chem. Theory Comput. 2019, 15, 5635-5641.
+
+(76) Gross, J.; Sadowski, G. Perturbed-Chain SAFT: An Equation of State Based on a Perturbation
+
+Theory for Chain Molecules. Ind. Eng. Chem. Res. 2001, 40, 1244-1260.
+
+(77) Talu, O.; Myers, A. L. Molecular Simulation of Adsorption: Gibbs Dividing Surface and
+
+Comparison with Experiment. AIChE J. 2001, 47, 1160-1168.
+
+(78) Talu, O.; Myers, A. L. Reference potentials for adsorption of helium, argon, methane, and
+
+krypton in high-silica zeolites. Colloids Surf. A Physicochem. Eng. Asp. 2001, 187-188, 83-
+
+93.
+
+(79) Sarkisov, L.; Harrison, A. Computational structure characterisation tools in application to
+
+ordered and disordered porous materials. Mol. Simul. 2011, 37, 1248-1257.
+
+(80) Gelb, L. D.; Gubbins, K. E. Pore Size Distributions in Porous Glasses: A Computer Simula-
+
+tion Study. Langmuir 1999, 15, 305-308.
+
+(81) Wilmer, C. E.; Kim, K. C.; Snurr, R. Q. An Extended Charge Equilibration Method. J. Phys.
+
+Chem. Lett. 2012, 3, 2506-2511.
+
+(82) Sladekova, K.; Campbell, C.; Grant, C.; Fletcher, A. J.; Gomes, J. R. B.; Jorge, M. The effect of
+
+atomic point charges on adsorption isotherms of CO2 and water in metal organic frameworks.
+
+Adsorption 2020, 26, 663-685.
+
+31
+
+(83) Sladekova, K.; Campbell, C.; Grant, C.; Fletcher, A. J.; Gomes, J. R. B.; Jorge, M. Correction
+
+to: The effect of atomic point charges on adsorption isotherms of CO2 and water in metal
+
+organic frameworks. Adsorption 2021, 27, 995-1000.
+
+(84) Kessler, C.; Eller, J.; Gross, J.; Hansen, N. Adsorption of Light Gases in Covalent Or-
+
+ganic Frameworks: Comparison of Classical Density Functional Theory and Grand Canonical
+
+Monte Carlo Simulations. Microporous Mesoporous Mater. 2021, 324, 111263.
+
+(85) Brunauer, S.; Emmett, P. H.; Teller, E. Adsorption of Gases in Multimolecular Layers. J. Am.
+
+Chem. Soc. 1938, 60, 309-319.
+
+(86) Becker, T. M.; Heinen, J.; Dubbeldam, D.; Lin, L.-C.; Vlugt, T. J. H. Polarizable Force Fields
+
+for CO2 and CH4 Adsorption in M-MOF-74. J. Phys. Chem. C 2017, 121, 4659-4673.
+
+(87) Walton, K. S.; Snurr, R. Q. Applicability of the BET Method for Determining Surface Areas
+
+of Microporous Metal-Organic Frameworks. J. Am. Chem. Soc. 2007, 129, 8552-8556.
+
+(88) Iacomi, P.; Llewellyn, P. L. pyGAPS: a Python-based framework for adsorption isotherm pro-
+
+cessing and material characterisation. Adsorption 2019, 25, 1533-1542.
+
+(89) Düren, T.; Millange, F.; Férey, G.; Walton, K. S.; Snurr, R. Q. Calculating geometric surface
+
+areas as a characterization tool for metal-organic frameworks. J. Phys. Chem. C 2007, 111,
+
+15350-15356.
+
+(90) Connolly, M. L. Analytical molecular surface calculation. J. Appl. Cryst 1983, 16, 548-558.
+
+(91) Lukose, B.; Kuc, A.; Heine, T. The Structure of Layered Covalent-Organic Frameworks.
+
+Chem. Eur. J 2011, 17, 2388-2392.
+
+(92) Nguyen, H. L.; Gándara, F.; Furukawa, H.; Doan, T. L. H.; Cordova, K. E.; Yaghi, O. M. A
+
+Titanium-Organic Framework as an Exemplar of Combining the Chemistry of Metal- and
+
+Covalent-Organic Frameworks. J. Am. Chem. Soc. 2016, 138, 4330-4333.
+
+32
+
+(93) Alahakoon, S. B.; Diwakara, S. D.; Thompson, C. M.; Smaldone, R. A. Supramolecular design
+
+in 2D covalent organic frameworks. Chem. Soc. Rev 2020, 49, 1344-1356.
+
+(94) Zeng, Y.; Zou, R.; Zhao, Y. Covalent Organic Frameworks for CO2 Capture. Adv. Mater.
+
+2016, 28, 2855-2873.
+
+33

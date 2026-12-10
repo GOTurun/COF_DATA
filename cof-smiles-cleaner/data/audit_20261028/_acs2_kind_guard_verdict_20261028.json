@@ -1,0 +1,39 @@
+{
+ "run": "acs2_kind_guard_verdict_20261028",
+ "tool": "工作_si_main/check_kind_guard.py (repo twin: scripts/audit/check_kind_guard.py)",
+ "machine_report": "数据文件/_kind_guard_acs2_20261028.json (log: _kind_guard_acs2_20261028.log)",
+ "batch": "SI_downloads (2).zip -> 工作_si_main/si_acs_20261028/ (141 files, 135 DOIs)",
+ "question": "the intake claimed --as SI; does any landed file actually read like the article?",
+ "measured": "141 documents, each against the same DOI's article cache (6-gram containment, cut 0.30, article-if-same-document band 0.38-0.97, different-document band 0.01-0.14)",
+ "bands": {
+  "<0.30 a different document": 140,
+  "0.30-0.90 argue": 1,
+  ">=0.90 suspect": 0
+ },
+ "headers": {
+  "open_with_supporting_information": 14,
+  "same_allowing_a_leading_page_marker": 90
+ },
+ "band_breaker": {
+  "doi": "10.1021/jp807692w",
+  "file": "10.1021_jp807692w__SI.pdf",
+  "overlap": 0.385,
+  "pages": 1,
+  "first_line": "1 Supporting Information J. Phys. Chem., B Title: Metal Ion Dependent Fluorescent Dynamics",
+  "siblings": "SI-2..SI-7 are the single-page Figure S1..S6 sheets at 0.046-0.097",
+  "verdict": "label stands",
+  "why": "the ACS SI cover page reprints the article title and the author list, which is exactly the vocabulary the article cache is dense in, so the shingle count crosses 0.30 without the file being the article. The header signal says the rest: it opens 'Supporting Information', one page, followed by six figure sheets. relabel_si.py would find nothing to do here - its own header rule is anchored and would miss this page-marked spelling, which is why check_kind_guard.py reports both spellings."
+ },
+ "new_finding_this_run": {
+  "doi": "10.1038/s41467-020-15918-1",
+  "file": "10.1038_s41467-020-15918-1__main__layout.txt (paper_text/1022_batch + 工作_1022_1/text)",
+  "how_it_was_seen": "the page-marked header pattern added to naming_regression.py section I and check_kind_guard.py: the cache opens 'S1 Supporting Information for Crystalline and Stable Benzofuran...', 25389 characters, pages S1-S20, 22 'Figure S' hits, no Abstract anywhere",
+  "state": "the ONLY text cached for this DOI - there is no article cache and no SI cache and no PDF on disk for it; it came from the 20261022 batch",
+  "db_rows": "6 rows (878, 879, 2782, 2783, 2784, 2785) attribute to this DOI with paper_source='pdf' and no text_file",
+  "proposed_repair": "rename the two caches to __SI__layout.txt via relabel_si.py --dirs (manifest-guarded, reversible), then re-score those 6 rows; NOT run - it renames committed repo files and retags rows, which needs the same approval the 2026-10-28 repair had",
+  "why_the_98_doi_repair_missed_it": "section I's header rule is anchored at the first character, and this file's first token is the SI page marker 'S1'; its containment rule needs an __SI cache for the same DOI, and this DOI has none"
+ },
+ "conclusion": "141 files / 135 DOIs are SI as claimed: 0 renames, 0 re-labels, no DB change. One unrelated corpus finding is recorded above and left for the user to approve.",
+ "next": "SI_PROBE=数据文件/_si_probe_acs2_20261028.json SI_JOBS=数据文件/_audit_si_jobs_acs2_20261028.json python 工作_si_main/build_si_jobs.py -> 33 dry-run jobs (24 DOIs); no DB write",
+ "also_measured": "the previous intake folder with the same tool: 数据文件/_kind_guard_pdfintake_20261028.json - 159 documents, 145 measurable, max 0.344 (10.1038/s41467-024-45457-y__SI-1.pdf, a Nature Open-access licence page), no suspect; the \"max 0.14\" quoted in V3.7h came from the broken ad-hoc version of this check and is corrected in the changelog"
+}

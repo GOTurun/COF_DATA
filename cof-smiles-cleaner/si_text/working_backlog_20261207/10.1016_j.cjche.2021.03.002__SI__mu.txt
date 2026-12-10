@@ -1,0 +1,1056 @@
+Supporting Information for
+
+Prediction of Methane Storage in Covalent Organic Frameworks
+Using Big-Data-Mining Approach
+
+Huan Zhanga,b, Peisong Yangc, Duli Yub,c, Kunfeng Wangc,*,
+Qingyuan Yanga,b,*
+
+a State Key Laboratory of Organic-Inorganic Composites, Beijing
+University of Chemical Technology, Beijing 100029, China
+
+b Beijing Advanced Innovation Center for Soft Matter Science and
+Engineering, Beijing University of Chemical Technology, Beijing
+100029, China
+
+c College of Information Science and Technology, Beijing University
+of Chemical Technology, Beijing 100029, China
+
+*Corresponding authors. E-mail: qyyang@mail.buct.edu.cn,
+wangkf@mail.buct.edu.cn
+
+1. Validation of the adopted Force fields
+
+The adsorbate-adsorbate and adsorbate-COF interactions were both
+described by the Lennard Jones (LJ) potential. The potential
+parameters are listed in Table S1. The validations of the adopted
+force fields are shown in Fig. S1. The results demonstrate that the
+DREIDING-based simulation results are in good agreement with the
+experimental data, while there are large deviations for the universal
+force field (UFF). Thus, the selection of the DREIDING force field
+should be suitable for studying the CH4 adsorption properties of the
+COFs examined in this work.
+
+Table S1. Lennard-Jones potential parameters adopted for CH4 and
+the COF atoms
+
+atom type
+
+ε/kB (K)
+
+σ (nm)
+
+H
+
+7.649
+
+0.2846
+
+C
+
+47.859
+
+0.3473
+
+O
+
+48.161
+
+0.3033
+
+N
+
+38.951
+
+0.3263
+
+F
+
+36.485
+
+0.3093
+
+Cl
+
+142.570
+
+0.3519
+
+Br
+
+186.202
+
+0.3519
+
+B
+
+47.809
+
+0.3581
+
+Si
+
+156.007
+
+0.3804
+
+S
+
+173.117
+
+0.3590
+
+CH4
+
+148.00
+
+0.3730
+
+Figure S1. Comparison of the simulated adsorbed isotherms of CH4
+in four COFs using different force fields with the experimental data
+at 298 K [1].
+
+2. Feature parameters
+
+Table S2. The feature parameters and their symbols used for
+machine learning analysis
+
+Feature
+
+Unit
+
+largest cavity diameter (LCD)
+
+nm
+
+pore limiting diameter (PLD)
+
+nm
+
+global cavity diameter (GCD)
+
+nm
+
+volumetric surface area (VSA)
+
+m2·cm-3
+
+gravimetric surface area (GSA)
+
+m2·g-1
+
+unit cell-based surface area (ASA)
+
+nm2
+
+unit cell volume (Vol)
+
+nm3
+
+density (Dc)
+
+g·cm-3
+
+void fraction ( )
+
+-
+
+free volume (Vfree )
+
+cm3·g-1
+
+unit cell-based accessible pore volume (Vc)
+
+nm3
+
+zero-coverage heat of adsorption ()
+
+kJ·mol-1
+
+henry coefficient (KH)
+
+mol·kg-1·Pa-1
+
+ratio of the number of atoms for specific element (H, C, O, B, etc) to
+total number of atoms in each structure (total 10 types of elements
+in the considered COFs )
+
+%
+
+3. Feature correlation analysis
+
+In order to avoid the multicollinearity of the built ML model, we
+analyzed the correlation between different features using the
+following equation:
+
+(S1)
+
+where x and y represent features, r represents the correlation
+coefficient between the features x and y, andrepresent the mean of
+x and y, respectively. When the correlation coefficient r is greater
+than 0.9, a strong correlation was considered to exist between two
+features, which will lead to multicollinearity and inaccurate
+prediction accuracy of the model. One of the most relevant features
+in each group is retained for subsequent analysis One of the features
+in each strongly-corrected group was retained for subsequent
+analysis.
+
+Table S3. The correlation coefficients between different features
+
+Vol
+
+Dc
+
+LCD
+
+PLD
+
+GCD
+
+ASA
+
+VSA
+
+GSA
+
+Vc
+
+Vfree
+
+Vol
+
+1.000
+
+-0.617
+
+0.592
+
+0.439
+
+0.587
+
+0.779
+
+-0.594
+
+0.684
+
+0.999
+
+0.647
+
+0.936
+
+Dc
+
+-0.617
+
+1.000
+
+-0.625
+
+0.515
+
+-0.621
+
+-0.608
+
+0.477
+
+-0.816
+
+-0.616
+
+-0.979
+
+-0.677
+
+LCD
+
+0.592
+
+-0.625
+
+1.000
+
+0.975
+
+0.999
+
+0.335
+
+-0.780
+
+0.282
+
+0.591
+
+0.682
+
+0.587
+
+PLD
+
+0.439
+
+0.515
+
+0.975
+
+1.000
+
+0.977
+
+0.174
+
+-0.756
+
+0.121
+
+0.437
+
+0.508
+
+0.444
+
+GCD
+
+0.587
+
+-0.621
+
+0.999
+
+0.977
+
+1.000
+
+0.329
+
+-0.779
+
+0.276
+
+0.586
+
+0.624
+
+0.583
+
+ASA
+
+0.779
+
+-0.608
+
+0.335
+
+0.174
+
+0.329
+
+1.000
+
+-0.312
+
+0.686
+
+0.770
+
+0.641
+
+0.619
+
+VSA
+
+-0.594
+
+0.477
+
+-0.780
+
+-0.756
+
+-0.779
+
+-0.312
+
+1.000
+
+-0.272
+
+-0.596
+
+-0.477
+
+-0.630
+
+GSA
+
+0.684
+
+-0.816
+
+0.282
+
+0.121
+
+0.276
+
+0.686
+
+-0.272
+
+1.000
+
+0.687
+
+0.842
+
+0.778
+
+Vc
+
+0.999
+
+-0.616
+
+0.591
+
+0.437
+
+0.586
+
+0.770
+
+-0.596
+
+0.687
+
+1.000
+
+0.647
+
+0.941
+
+0.647
+
+-0.979
+
+0.682
+
+0.508
+
+0.624
+
+0.641
+
+-0.477
+
+0.842
+
+0.647
+
+1.000
+
+0.707
+
+Vfree
+
+0.936
+
+-0.677
+
+0.587
+
+0.444
+
+0.583
+
+0.619
+
+-0.630
+
+0.778
+
+0.941
+
+0.707
+
+1.000
+
+4. Identified Top 10 materials
+
+CUBE_PBB_BA2----COF-A;
+
+CUBE_KET2_BA2----COF-B;
+
+cn4_fimr2-funan1_No1----COF-C;
+
+cn4_fimr2-saifen1_N o1----COF-D;
+
+ball_cen2-BA2_PBB_2HYD2_No1----COF-E;
+
+MET_N2_BA2----COF-F;
+
+bar-sisaifenjiawan-nai----COF-G;
+
+bar-sifumajiwan-2biqin-ket----COF-H;
+
+bar-sifumajiwan-fei----COF-I;
+
+Boro-BDC_A-irmof20_A_No23----COF-J
+
+5. Microscopic adsorption behaviors in promising material
+
+Figure S2. Adsorption snapshot of CH4 in COF-A (CUBE_PBB_BA2)
+at 298 K and different pressures. (a) 0.1 MPa; (b) 0.58 MPa; (c) 1.5
+MPa;(d) 3.5 MPa; (e) 6.5 MPa; (f) view of the adsorption sites at 6.5
+MPa where the distances are reported in unit of nm. Atom colors:
+CH4 molecules, yellow spheres; C, gray; O, red; H, white; B, pink.
+
+6. Summary of methane adsorption performance of some
+microporous materials
+
+Table S4. Comparison of some microporous materials with highperformance for the methane storage reported in other literature (at
+298 K, 6.5 MPa for storage capacity and 6.5-0.58 MPa for
+deliverable capacity).
+
+Adsorbents
+
+GSA
+
+Dc
+
+Total uptake
+
+(6.5 MPa)
+
+Deliverable capacity
+
+(6.5-0.58 MPa)
+
+Data Types
+
+Ref.
+
+m2·g-1
+
+g·cm-3
+
+VSTP·V-1
+
+g·g-1
+
+VSTP·V-1
+
+g·g-1
+
+MOFs
+
+Cu-BTC
+
+1850
+
+0.883
+
+267
+
+0.216
+
+185
+
+0.150
+
+Exp.
+
+[2]
+
+USTA-110a
+
+3241
+
+0.600
+
+241
+
+0.287
+
+190
+
+0.226
+
+Exp.
+
+[3]
+
+USTA-76a
+
+2820
+
+0.699
+
+256
+
+0.261
+
+187
+
+0.191
+
+Exp.
+
+[4]
+
+NOTT-102a
+
+3342
+
+0.587
+
+233
+
+0.288
+
+182
+
+0.224
+
+Exp.
+
+[5]
+
+NU-111
+
+4930
+
+0.409
+
+206
+
+0.350
+
+173
+
+0.304
+
+Exp.
+
+[2]
+
+NU-125
+
+3286
+
+0.589
+
+232
+
+0.287
+
+174
+
+0.217
+
+Exp.
+
+[2]
+
+NU-800
+
+3150
+
+/
+
+197
+
+0.257
+
+167
+
+0.215
+
+Exp.
+
+[6]
+
+MAF-38
+
+2022
+
+0.761
+
+263
+
+0.247
+
+177
+
+0.167
+
+Exp.
+
+[7]
+
+MOF-905
+
+3490
+
+0.537
+
+207
+
+0.276
+
+175
+
+0.233
+
+Exp.
+
+[8]
+
+LIFM-38
+
+1624
+
+0.922
+
+245
+
+0.190
+
+182
+
+0.141
+
+Exp.
+
+[9]
+
+COFs
+
+COF-102
+
+3620
+
+0.43
+
+194
+
+0.324
+
+185
+
+0.168
+
+Exp.
+
+[1]
+
+COF-103
+
+3530
+
+0.43
+
+185
+
+0.309
+
+181
+
+0.159
+
+Exp.
+
+[1]
+
+COF-5
+
+1520
+
+0.58
+
+98
+
+0.121
+
+75
+
+0.093
+
+Exp.
+
+[1]
+
+COF-8
+
+1320
+
+0.71
+
+110
+
+0.111
+
+80
+
+0.081
+
+Exp.
+
+[1]
+
+COF-1
+
+750
+
+0.98
+
+63
+
+0.046
+
+27
+
+0.027
+
+Exp.
+
+[1]
+
+COF-10
+
+1760
+
+0.48
+
+76
+
+0.113
+
+65
+
+0.096
+
+Exp.
+
+[1]
+
+COF-6
+
+750
+
+1.1
+
+98
+
+0.064
+
+61
+
+0.004
+
+Exp.
+
+[1]
+
+PPNs
+
+PPN-A
+
+237
+
+141
+
+Sim.
+
+[10]
+
+PPN-B
+
+224
+
+83
+
+Sim.
+
+[10]
+
+PPN-C
+
+340
+
+23
+
+Sim.
+
+[10]
+
+Carbon materials
+
+LMA405
+
+3551
+
+0.45
+
+177
+
+0.281
+
+128
+
+0.203
+
+Exp.
+
+[11]
+
+LMA738
+
+3290
+
+0.53
+
+222
+
+0.299
+
+167
+
+0.225
+
+Exp.
+
+[11]
+
+LMA726
+
+3425
+
+0.54
+
+202
+
+0.268
+
+151
+
+0.200
+
+Exp.
+
+[11]
+
+F400
+
+1070
+
+0.91
+
+141
+
+0.111
+
+93
+
+0.073
+
+Exp.
+
+[11]
+
+RGC30
+
+1440
+
+0.59
+
+132
+
+0.160
+
+98
+
+0.119
+
+Exp.
+
+[11]
+
+Maxsorb
+
+1800
+
+0.67
+
+171
+
+0.183
+
+116
+
+0.124
+
+Exp.
+
+[11]
+
+REFERENCES
+
+H. Furukawa, O.M. Yaghi, Storage of Hydrogen, Methane, and
+Carbon Dioxide in Highly Porous Covalent Organic Frameworks for
+Clean Energy Applications, J. Am. Chem. Soc. 131 (2009) 8875-
+8883.
+
+Y. Peng, V. Krungleviciute, I. Eryazici, J.T. Hupp, O.K. Farha, T.
+Yildirim, Methane Storage in Metal-Organic Frameworks: Current
+Records, Surprise Findings, and Challenges, J. Am. Chem. Soc. 135
+(2013) 11887-11894.
+
+H.-M. Wen, B. Li, L. Li, R.-B. Lin, W. Zhou, G. Qian, B. Chen, A
+Metal-Organic Framework with Optimized Porosity and Functional
+Sites for High Gravimetric and Volumetric Methane Storage
+Working Capacities, Adv. Mater. 30 (2018) 1704792.
+
+B. Li, H.M. Wen, H. Wang, H. Wu, M. Tyagi, T. Yildirim, W. Zhou,
+B. Chen, A Porous Metal−Organic Framework with Dynamic
+Pyrimidine Groups Exhibiting Record High Methane Storage
+Working Capacity, J. Am. Chem. Soc. 136 (2014) 6207-6210.
+
+Y. He, W. Zhou, T. Yildirim, B. Chen, A series of metal-organic
+frameworks with high methane uptake and an empirical equation
+for predicting methane storage capacity, Energy Environ. Sci. 6
+(2013) 2735-2744.
+
+D.A. Gomez-Gualdron, O. V. Gutov, V. Krungleviciute, B. Borah,
+J.E. Mondloch, J.T. Hupp, T. Yildirim, O.K. Farha, R.Q. Snurr,
+Computational Design of Metal−Organic Frameworks Based on
+Stable Zirconium Building Units for Storage and Delivery of
+Methane, Chem. Mater. 26 (2014) 5632-5639.
+
+J.M. Lin, C.T. He, Y. Liu, P.Q. Liao, D.D. Zhou, J.P. Zhang, X.M.
+Chen, A Metal-Organic Framework with a Pore Size/Shape Suitable
+for Strong Binding and Close Packing of Methane, Angew. Chemie -
+Int. Ed. 55 (2016) 4674-4678.
+
+J. Jiang, H. Furukawa, Y.B. Zhang, O.M. Yaghi, High Methane
+Storage Working Capacity in Metal−Organic Frameworks with
+Acrylate Links, J. Am. Chem. Soc. 138 (2016) 10244-10251.
+
+C.X. Chen, Z.W. Wei, Q.F. Qiu, Y.Z. Fan, C.C. Cao, H.P. Wang, J.J.
+Jiang, D. Fenske, C.Y. Su, A Porous Zn(II)-Metal-Organic
+Framework Constructed from Fluorinated Ligands for Gas
+Adsorption, Cryst. Growth Des. 17 (2017) 1476-1479.
+
+R.L. Martin, C.M. Simon, B. Smit, M. Haranczyk, In silico Design of
+Porous Polymer Networks: High-Throughput Screening for Methane
+Storage Materials, J. Am. Chem. Soc. 136 (2014) 5006-5022.
+
+M.E. Casco, M. Martínez-Escandell, E. Gadea-Ramos, K. Kaneko, J.
+Silvestre-Albero, F. Rodríguez-Reinoso, High-Pressure Methane
+
+Storage in Porous Materials: Are Carbon Materials in the Pole
+Position?, Chem. Mater. 27 (2015) 959-964.

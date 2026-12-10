@@ -1,0 +1,829 @@
+Accelerating Band Gap Prediction and High-Throughput Screening
+of Covalent Organic Frameworks Based on Transfer Learning
+
+Qinglin Wei, Jiaxiang Qiu, Ruirui Wang, Zhongti Sun, Yuee Xie,* Yuanping Chen, and Yangyang Wan*
+
+Cite This: J. Phys. Chem. C 2025, 129, 7126−7133
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Covalent organic frameworks (COFs) are a vast class of materials with nearly infinite structural possibilities, making it
+challenging to quickly identify COFs with specific properties, particularly their electronic properties. In this study, we apply transfer
+learning to overcome these limitations by fine-tuning a pretrained model (PMTransformer) on various COF data sets, enabling the
+rapid prediction of COF band gaps. Our model accurately predicts COF band gaps with a mean absolute error of 0.23 eV and R2 of
+0.89, outperforming the crystal graph convolutional neural network model. We validate the model's predictions using density
+functional theory (DFT) calculations on a separate COF data set, confirming the consistency of predicted and DFT-calculated band
+gaps. By applying the model to a large COF database, we identify promising (sim) conductive COFs, demonstrating the model's
+potential as an efficient screening tool for discovering COFs with optimized electronic properties for future applications in
+electronics and optics.
+■INTRODUCTION
+
+Covalent organic frameworks (COFs) are crystalline materials
+composed of organic molecules interconnected by strong
+covalent bonds, forming porous two- or three-dimensional
+networks. These materials are notable for their high surface area,
+tunable structures, and large pore volumes, which make them
+highly attractive for applications in areas such as gas storage,1
+
+separation,2 catalysis,3−5 sensing,6−8 and food chemistry.9,10
+
+The structural versatility of COFs arises from the nearly limitless
+design possibilities, which can be tailored by selecting different
+organic building blocks and adjusting their connectivity.11−13
+
+However, the vast array of potential structures presents a
+challenge in identifying COFs with specific properties,
+particularly those required for optoelectronic or catalytic
+applications.14−17 Traditional experimental methods, which
+often rely on trial-and-error approaches, are time-consuming
+and inefficient, making it difficult to quickly identify and
+synthesize COFs with desired characteristics.
+
+In recent years, machine learning (ML) has emerged as a
+powerful tool for predicting material properties and accelerating
+the discovery of new functional materials.18−21 For COFs, ML
+techniques have proven effective in correlating structural
+
+features with specific properties, facilitating the screening of
+materials for target applications.22−25 Geometric descriptors
+such as pore size, connectivity, and symmetry have been utilized
+to predict key properties like gas adsorption capacity, which is
+essential for storage and separation tasks. Additionally, ML
+models have been developed to predict other critical material
+properties, including thermal stability and chemical reactivity, by
+analyzing both geometric and chemical features.26−29 These
+advancements underscore the potential of ML to reduce the
+need for labor-intensive experimental trials, allowing for faster
+and more efficient identification of COFs with desirable
+characteristics across a wide range of applications.
+
+Despite these successes, predicting the electronic properties
+of COFs remains a significant challenge.10,30 Several factors
+
+Received:
+March 9, 2025
+Revised:
+March 26, 2025
+Accepted:
+March 27, 2025
+Published: April 1, 2025
+
+Article
+pubs.acs.org/JPCC
+
+© 2025 American Chemical Society
+
+7126
+https://doi.org/10.1021/acs.jpcc.5c01307
+
+J. Phys. Chem. C 2025, 129, 7126−7133
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​129/​14/​7126/​40745894/​jp5c01307.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+hinder the development of robust ML models for this purpose.
+First, the available experimental and theoretical data on COF
+crystal structures and their electronic properties are limited, with
+only a few hundred COFs available for training ML models,
+which is insufficient for reliable predictions. Second, highthroughput first-principles calculations are often necessary to
+build a more comprehensive database of electronic properties
+for COFs, but these calculations are computationally expensive
+and time-consuming.31−33 Third, even when using density
+functional theory (DFT) to calculate electronic properties, the
+large unit cells of COFs, which often contain hundreds or
+thousands of atoms, pose additional challenges. The large lattice
+constants and extensive pore volumes make it difficult to
+efficiently obtain accurate electronic structure information.
+Given the importance of electronic properties for COFs in
+optoelectronic and catalytic applications,34 there is an urgent
+need for more efficient methods to predict these properties.
+
+To address these challenges, transfer learning, a subset of ML,
+has emerged as a promising solution. This technique allows
+knowledge learned from one data set to be transferred to a
+related but different set of materials.35,36 As a popular underlying
+framework for large language models in recent years, the
+Transformer37 possesses this capability. It can be fine-tuned
+through large-scale pretraining38 using vast data sets from the
+materials science field,39 learning the complex relationships
+between material properties and structures,40 thereby enhancing
+its generalization ability to predict the properties of new
+materials. Recently, Kim et al. applied transfer learning to predict
+properties of metal−organic frameworks (MOFs), developing
+the PMTransformer model.41 This multimodal transformer
+architecture was pretrained on a large data set of hypothetical
+MOF structures, incorporating atom-based graph embeddings
+to capture local bonding information and energy-grid
+embeddings to capture global structural features. After
+pretraining, the model was fine-tuned on smaller data sets,
+achieving accurate predictions of various material properties,
+including gas adsorption, diffusion behavior, and electronic
+characteristics.
+
+Given the structural similarities between MOFs and COFs,
+we asserted that the knowledge learned by the PMTransformer
+model could be effectively transferred to COFs. In this work,
+inspired by the success of PMTransformer, we built upon this
+model and fine-tuned it using CoRE COFs,42 CURATED
+COFs43 and QMOF32 database, with the goal of effectively
+predicting the electronic properties of COFs. As the band gap is
+
+a key material property related to many applications, such as
+electronic devices, photo/electrocatalysis, optoelectronics, and
+energy storage materials, we focused on the band gap property in
+this study. By fine-tuning the model with various database
+combinations, the optimal model achieved a mean absolute
+error (MAE) of 0.23 eV and a coefficient of determination (R2)
+of 0.89 when comparing predicted band gaps from the ML
+model to available values. The performance of the optimal
+model also outperforms the crystal graph convolutional neural
+network (CGCNN)44 model in terms of both prediction
+accuracy and learning speed. To further validate model's
+generalizability, we tested its performance on a separate data
+set which was used methane storage application and contains
+about 70,000 COFs, with DFT calculation validations. The
+predicted band gaps showed excellent consistency with the DFT
+results, further confirming the model's robustness and predictive
+power across different COF data sets. Finally, we used the
+predicted band gaps of all COFs in the database, successfully
+identifying several promising three-dimensional COFs with
+(sim)conductive properties. These findings highlight the
+potential of our model to efficiently screen large COF libraries
+for optimized electronic properties and provide valuable insights
+for the development of next-generation conductive COF
+materials.
+■RESULTS AND DISCUSSION
+
+Model and Methods. Figure 1 illustrates the workflow for
+predicting the electronic properties of COFs. The process
+consists of three main stages: model pretraining, model finetuning for high-throughput prediction of new COFs, and DFT
+calculation for result validation. The pretraining stage We
+utilized a data set of 1.9 million porous materials, including
+MOFs, COFs, porous polymer networks, and zeolites, which
+was generated using the PORMAKE program. To capture both
+the local and global features of the COF materials, we employed
+atom-based graph embeddings and energy grid embeddings.
+The atom-based graph embedding is generated by modifying the
+crystal graph convolutional neural network (CGCNN).
+CGCNN converts atoms (nodes), bonds (edges), and their
+features (distances between atoms) into vector space. Although
+CGCNN is composed of the original convolutional and pooling
+layers, the atom-based graph embedding in PMTransformer
+uses only the output vectors from CGCNN and removes the
+pooling layers. This allows the model to process atomic-level
+features without losing information, which helps the model
+
+Figure 1. Schematic diagram of our ML model for the COF's band gap prediction. Reproduced from ref 36. Copyright 2023 American Chemical
+Society.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.5c01307
+
+J. Phys. Chem. C 2025, 129, 7126−7133
+7127
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​129/​14/​7126/​40745894/​jp5c01307.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+understand the microscopic atomic structure of materials. For
+energy grid embeddings,45 a methane molecule probe is used to
+calculate the energy grid, chosen for its convenience in
+modeling. The 3D energy grid can be viewed as a 3D image,
+where the grid points and energy values serve as pixels and
+single-channel colors, respectively. Similar to Vision Transformer, PMTransformer adopts flattened 1D patches of the 3D
+energy grid, where (H, W, D) represent the height, width, and
+depth of the energy grid. These grids are generated by the
+GRIDAY program. Since gas adsorption and diffusion rates are
+highly correlated with the topological structure and porosity,
+while electronic properties such as the band gap rely more on
+localized chemical features (e.g., metal atoms, organic ligand
+types), three pretraining tasks were designed to help the model
+capture fundamental material features: (1) topology prediction,
+(2) porosity prediction, and (3) classification of metal nodes and
+organic ligands. Given the limited availability of DFT data for
+COF materials, we adopted a mixed fine-tuning strategy,
+incorporating both MOF and COF data to leverage PMTransformer's transfer learning capabilities. Various fine-tuning
+methods were explored to optimize the model's performance
+for predicting COF band gaps. After fine-tuning, the model was
+used to predict the band gaps of target materials, with randomly
+selected COFs undergoing DFT calculations for validation.
+
+The fine-tuning data were sourced from three key databases:
+QMOF, CURATED COF (version v10), and CoRE COF
+(CoRE-COFs_DT 591-v5.0). The QMOF database contains
+20,375 MOFs with DFT-calculated properties, such as
+optimized geometry, energy, band gap, charge density, and
+density of states. This database has been successfully used for
+
+building ML models to predict MOF properties and identify
+conductive MOFs.32 CURATED COF includes 871 COFs
+reported in the literature, with band gap data available for 400 of
+them.15 The CoRE COF database is a publicly accessible
+resource containing 591 experimentally synthesized COF
+structures. Wu et al. excluded 3D COFs, duplicate data,
+oxidation products, and metal- or ion-containing 2D COFs
+from the original database, selecting 381 2D COFs for band gap
+calculations using the PBE functional.14 The target COF
+database for prediction and screening was developed by
+Mercado et al. and contains 69,840 COF structures assembled
+from 666 distinct organic ligands and four well-established
+synthetic pathways.46 The database provides properties such as
+density, methane uptake, and geometric surface area, although
+electronic properties, including band gaps, are not included. For
+the preprocessing step, we generated two essential embeddings:
+atom-based graph embeddings and energy grid embeddings,
+using crystal information files (CIF format) for the materials.
+These embeddings provided the necessary input for model
+training and enabled the efficient prediction of the electronic
+properties of COFs.
+
+Fine-Tuning Results. Figure 2a illustrates the four different
+fine-tuning methods used for predicting the band gaps of COFs.
+Model 1 serves as the control group, representing the unfinetuned PMTransformer model. Model 2 fine-tuned the model
+using a small amount of COF data, while Model 3 implemented
+secondary fine-tuning with both QMOF and COF data sets.
+Model 4 used a mixed fine-tuning strategy that combines both
+QMOF and COF data. For all fine-tuning processes, the data
+sets were divided into training, validation, and test sets in an
+
+Figure 2. (a) Schematic of four different fine-tuning models for predicting the band gap of COFs. (b) Mean absolute error (MAE, in eV) and R2 scores
+for the four fine-tuning models. (c) Learning curves for the PMTransformer and CGCNN models, with MAE as the target.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.5c01307
+
+J. Phys. Chem. C 2025, 129, 7126−7133
+7128
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​129/​14/​7126/​40745894/​jp5c01307.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+8:1:1 ratio to ensure robust model evaluation. The performance
+metrics for each fine-tuning method are shown in Figure 2b. As
+expected, Model 1, which was not fine-tuned for the band gap
+prediction task, performed the worst. The lack of domainspecific fine-tuning led to suboptimal results. Model 2 showed
+some improvement over Model 1, but the performance was still
+limited, mainly due to the insufficient amount of COF data for
+effective model training. Notably, Model 3, which used
+secondary fine-tuning with both QMOF and COF data, did
+not show significant performance improvements. This suggests
+that while incorporating both data sets is beneficial, the model
+struggled to capture the complex correlations between the
+features of MOFs and COFs, leading to only a modest
+enhancement in prediction accuracy. In contrast, Model 4,
+which combined MOF and COF data for mixed fine-tuning,
+achieved significantly better results. This model demonstrated
+the true potential of transfer learning, where knowledge learned
+from one material class (MOFs) was effectively transferred to
+another (COFs), thereby enhancing the model's predictive
+capabilities. Model 4 achieved a mean absolute error (MAE) of
+0.23 eV and a coefficient of determination (R2) of 0.89 when
+comparing the predicted band gaps to the available experimental
+or theoretical data. These results highlight the power of transfer
+learning and suggest that integrating data from different but
+related material classes can lead to improved prediction
+accuracy, even when the target data set is relatively small or
+incomplete. Model 2 has a slightly lower MAE than Model 3;
+however, Model 3 exhibits a higher R2 score than Model 2. The
+reason for this is that MAE treats all errors equally without
+considering the distribution of error magnitudes, whereas the R2
+score measures the model's ability to explain the variance in the
+
+data and is more sensitive to outliers. Model 2 was fine-tuned on
+a small amount of COF data, resulting in a better fit and a lower
+MAE on the COF test set. However, since it was not fine-tuned
+on MOF data, it may not have fully learned the broader
+characteristics of porous materials, leading to a lower R2 score
+than Model 3. The significant performance discrepancy between
+Model 3 and Model 4 could be attributed to several factors. First,
+after fine-tuning on the MOF data set, Model 3 have overfitted
+to the features specific to MOFs, resulting in a reduced ability to
+generalize when applied to COF data. During the subsequent
+fine-tuning, the limited amount of COF data prevented the
+model from sufficiently learning the distinguishing characteristics of COFs, leading to suboptimal performance. In contrast,
+Model 4, which combined both MOF and COF data for mixed
+fine-tuning, allowed the model to learn the features of both
+material types simultaneously. This approach enhanced its
+generalization ability, enabling the model to leverage the
+available COF data more effectively, even in the presence of
+limited COF samples. Furthermore, fine-tuning on the MOF
+data first may have led to catastrophic forgetting during the finetuning phase on COF data, where the model loses its capability
+to perform well on previously learned tasks when learning new
+ones. However, by simultaneously learning from both COF and
+MOF data, Model 4 mitigated the risk of catastrophic forgetting.
+This issue could potentially be alleviated by expanding the finetuning data set and incorporating unsupervised data into the
+fine-tuning process. Lastly, although COF and MOF materials
+share structural similarities, there are inherent differences
+between them. By exposing the model to both material types
+during training, Model 4 was better equipped to adapt to the
+differences in data distribution between the two.
+
+Figure 3. (a) Summary of the predicted band gaps for 41,579 COFs from Mercado's COF database, plotted as a function of unit cell volume and atom
+count. (b) Probability density curve comparing the predicted and training data band gaps. (c) Violin plot showing the distribution of band gaps, unit
+cell volumes, and atom counts for the COFs. (d) Comparison of predicted band gaps with DFT-calculated values.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.5c01307
+
+J. Phys. Chem. C 2025, 129, 7126−7133
+7129
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​129/​14/​7126/​40745894/​jp5c01307.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+To further evaluate the performance of our model, we
+compared it with the widely used CGCNN model for the COF
+band gap prediction task,47,48 as shown in Figure 2c. Both
+models demonstrated improved performance as the amount of
+fine-tuning data increased. However, PMTransformer consistently outperformed CGCNN, which can be attributed to its
+large-scale pretraining on a diverse set of porous materials,
+including MOFs, COFs, and other porous networks. This
+pretraining allowed PMTransformer to better generalize and
+capture the underlying structural-property relationships, resulting in superior prediction accuracy compared to CGCNN,
+which was trained on a more specific set of data.
+
+Prediction for COF Band Gaps and DFT Validations.
+Having established the capabilities of our model in predicting
+COF band gaps, we applied it to predict the band gaps of a
+proposed COF database from Mercado, which was originally
+compiled for screening COFs for methane storage applications.
+Before performing the predictions, we first preprocessed the
+data by generating two types of embeddings: atom-based graph
+embeddings and energy grid embeddings, derived from the
+crystal information files of the structures. The original database
+contained 69,840 COF structures; however, due to incomplete
+data in some of the crystal files (e.g., missing symmetryequivalent positions or chemical formula-related keywords), the
+final data set used for prediction consisted of 41,579 COF
+structures. Using the fine-tuned model weights from Model 4,
+we predicted the band gaps for the target database. The results of
+these predictions are displayed in Figure 3a, where the predicted
+band gaps for the 41,579 COF structures are shown. Figure 3b
+presents the probability density function (PDF) of the predicted
+band gaps alongside the distribution of the band gaps from the
+DFT-calculated training data. Most of the predicted band gaps
+concentrated around 1.5 eV, with a decreasing trend on either
+side. The similarity between the two PDFs suggests that the
+model's predictions are reliable.
+
+Additionally, Figure 3c displays violin plots showing the
+distribution of the predicted band gaps, volumes, and atom
+counts of all COF structures. The band gap distribution aligns
+
+well with the PDF in Figure 3b. Most of the COF structures had
+volumes greater than 35,000 Å3, and the majority contained over
+500 atoms. Given the large size of these structures, performing
+band gap calculations using DFT for all these materials would be
+highly computationally expensive and time-consuming. Thus,
+our model's predictions can serve as a useful prescreening tool,
+narrowing down the search range significantly and reducing the
+computational burden for subsequent DFT calculations. To
+further validate the accuracy of the model's predictions and
+identify promising COF materials, we selected seven COFs with
+the smallest predicted band gaps (in the 0.6−0.7 eV range) as
+well as additional structures with predicted band gaps between 1
+and 3 eV for DFT calculations. Since most of these COFs have
+an atomic number above 500 and the usual DFT software is not
+up to the task, we used PWmat to calculate their band gap, which
+is particularly well suited for the simulation of large system
+materials. PWmat is an atomic-scale material simulation
+software that utilizes plane-wave basis sets and pseudopotential
+methods for electronic structure calculations and molecular
+dynamics simulations. Notably, PWmat supports GPU acceleration through CUDA, achieving a 20-fold speedup compared
+to CPU-based software (PEtot). This enabled us to simulate
+systems with over 4000 electrons, making it well-suited for the
+large-scale COF structures in our study. Since the fine-tuning of
+our model was based on PBE functional data, we also used the
+PBE functional for DFT validation. The pseudopotentials
+employed were the norm-conserving pseudopotentials from
+Quantum Espresso (SG15). We set the plane wave cutoff energy
+to 50 Ryd (Ryd = 13.6057 eV) to ensure high computational
+accuracy. For both structural optimization and electronic
+structure calculations, we used a 3 × 3 × 3 k-point mesh
+density. In terms of convergence criteria for energy and lattice
+stress, we set the energy convergence to 0.01 eV and the lattice
+stress convergence to 0.01 eV/Å.
+
+Figure 3d compares the DFT-calculated band gaps with the
+predicted values for the selected COF structures. For COFs with
+predicted band gaps in the range of 1−3 eV, the difference
+between the DFT-calculated and predicted values ranged from
+
+Figure 4. Projected density of states (PDOS) for COFs with low band gaps.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.5c01307
+
+J. Phys. Chem. C 2025, 129, 7126−7133
+7130
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​129/​14/​7126/​40745894/​jp5c01307.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+0.1 to 0.3 eV, which is consistent with the model test results
+presented in Figure 2b. However, for the four COFs with
+predicted band gaps in the 0.6 to 0.7 eV range (identified by
+their COF names), the discrepancies between the predicted and
+DFT-calculated band gaps were relatively large, with the DFTcalculated values being consistently below 0.3 eV. This result
+may be attributed to the limited representation of low-band gap
+COFs in our training data, as the smallest band gaps in the
+training set were in the range of 0.6−0.7 eV, and these made up a
+smaller proportion of the overall data set. This limitation led to a
+slight overestimation of the band gaps for COFs with smaller
+gaps. Nevertheless, the model performed well for most
+structures, especially those with band gaps around 1.5 eV, as
+shown in the probability density function of Figure 3b. And it
+also has the ability to identify low-band gap structures, even if it
+slightly overestimates their band gaps in some cases. The
+successful application of our trained model to predict the band
+gaps of a large COF database highlights the practical utility of
+our approach.
+
+Highlighting Notable Low Band Gap COFs. Finally, we
+focus on several COFs with low band gaps identified in this
+study, driven by the aim of discovering more (semi)conductive
+porous COF/MOF materials.49−54 Materials with smaller band
+gaps typically exhibit higher electrical conductivity, prompting
+us to conduct a deeper analysis on those COFs with the lowest
+band gaps from the database mentioned earlier. Figure 4 shows
+the structural schematic and projected density of states (PDOS)
+for these materials. Their PBE band gaps are 0.173, 0.123, 0.152,
+and 0.103 eV for COFs linker106_N_linker78_CH_gis,
+linker106_CH_linker68_N_uoj, linker106_N_linker78_CH_gis, and linker106_NH_linker65_CO_unc, respectively. Interestingly, the PDOS near the Fermi level is
+predominantly contributed by nitrogen atoms, which contrasts
+with the typical case where carbon atoms contribute more to the
+density of states in COF materials. This suggests that for
+designing COF materials with enhanced conductivity, the
+introduction of more nitrogen elements should be considered. It
+is worth noting that the PBE functional typically underestimates
+the band gap. To obtain more accurate predictions, we
+performed full structural relaxation and band gap calculations
+using the hybrid HSE06 functional for a select group of COFs.
+Due to computational limitations, we applied the HSE06
+method to the COFs linker106_CH_linker68_N_uoj and
+linker106_NH_linker65_CO_unc, which yielded band gaps
+of 0.389 and 0.283 eV, respectively, as shown in Figure 4. To
+sum up, we identified four potential (sim)conductive threedimensional COF materials. It is worth noting that most of the
+reported conductive COFs are typically two-dimensional,54 and
+our findings contribute to advancing the development of novel
+conductive COFs.
+■CONCLUSIONS
+In this study, we introduced a robust machine learning-based
+approach for predicting the band gaps of COFs, leveraging the
+power of transfer learning. By fine-tuning the PMTransformer
+model on a diverse data set that includes both MOFs and COFs,
+we achieved significant improvements in band gap prediction
+accuracy, with a mean absolute error (MAE) of 0.23 eV and a
+coefficient of determination (R2) of 0.89. The model's predictive
+capabilities were validated through DFT calculations, which
+confirmed that our model accurately predicted COF band gaps,
+particularly for structures with moderate band gaps around 1.5
+eV. We further demonstrated the utility of our approach by
+
+applying it to a large COF database, identifying promising
+candidates for (sim)conductive COFs, which could be further
+explored for electronic and energy storage applications. The
+prescreening capability of our model reduces the computational
+burden associated with DFT calculations, making it a valuable
+tool for high-throughput screening. Given the large number of
+COF structures, relying solely on DFT would be computationally prohibitive. Our model provides a solution by rapidly
+narrowing down the list of COFs worth further investigation.
+With additional data, its predictive accuracy is expected to
+improve, enabling the identification of COFs with even more
+specific electronic properties.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.jpcc.5c01307.
+
+The Supporting Information is available free of charge at
+https://pubs.acs.org/.
+Comparison between reference and predicted band gaps
+of the COFs used for fine-tuning and comparison of
+predicted band gaps with DFT-calculated values (PDF)
+■AUTHOR INFORMATION
+Corresponding Authors
+
+Yuee Xie −School of Physics and Electronic Engineering, Jiangsu
+
+University, Zhenjiang, Jiangsu 212013, China;
+Email: yueex@ujs.edu.cn
+Yangyang Wan −School of Materials Science and Engineering,
+
+Jiangsu University, Zhenjiang 212013, P. R. China;
+
+orcid.org/0009-0001-0214-4046;
+Email: yangyang.wan@ujs.edu.cn
+
+Authors
+
+Qinglin Wei −School of Physics and Electronic Engineering,
+
+Jiangsu University, Zhenjiang, Jiangsu 212013, China
+Jiaxiang Qiu −School of Materials Science and Engineering,
+
+Jiangsu University, Zhenjiang 212013, P. R. China
+Ruirui Wang −School of the Environment and Safety
+
+Engineering, Jiangsu University, Zhenjiang 212013, P. R.
+China
+Zhongti Sun −School of Materials Science and Engineering,
+
+Jiangsu University, Zhenjiang 212013, P. R. China;
+
+orcid.org/0000-0002-4754-6583
+Yuanping Chen −School of Physics and Electronic Engineering,
+
+Jiangsu University, Zhenjiang, Jiangsu 212013, China;
+
+orcid.org/0000-0001-5349-3484
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.jpcc.5c01307
+
+Author Contributions
+Y.W. conceived and supervised the project. Q.W. performed the
+machine learning modeling and DFT calculations. Q.W. and
+Y.W. cowrote the manuscript and conducted the data analysis.
+All authors participated in scientific discussions and manuscript
+revisions.
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+The work was supported by National Natural Science
+Foundation of China (22209061, 12174157) and Start-up
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.5c01307
+
+J. Phys. Chem. C 2025, 129, 7126−7133
+7131
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​129/​14/​7126/​40745894/​jp5c01307.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Fund for Senior Talents in Jiangsu University (21JDG060). The
+theoretical calculations were supported by Hefei advanced
+computing center.
+■REFERENCES
+
+(1) Das, S.; Ben, T.; Qiu, S.; Valtchev, V. Two-Dimensional COF−
+Three-Dimensional MOF Dual-Layer Membranes with Unprecedentedly High H2/CO2 Selectivity and Ultrahigh Gas Permeabilities. ACS
+Appl. Mater. Interfaces 2020, 12 (47), 52899−52907.
+
+(2) Furukawa, H.; Yaghi, O. M. Storage of Hydrogen, Methane, and
+Carbon Dioxide in Highly Porous Covalent Organic Frameworks for
+Clean Energy Applications. J. Am. Chem. Soc. 2009, 131 (25), 8875−
+8883.
+(3) Yusran, Y.; Li, H.; Guan, X.; Fang, Q.; Qiu, S. Covalent Organic
+Frameworks for Catalysis. EnergyChem. 2020, 2 (3), No. 100035.
+
+(4) Yang, L.; Peng, Y.; Luo, X.; Dan, Y.; Ye, J.; Zhou, Y.; Zou, Z.
+Beyond C3N4 π-conjugated metal-free polymeric semiconductors for
+photocatalytic chemical transformations. Chem. Soc. Rev. 2021, 50 (3),
+2147−2172.
+(5) Wan, Y.; Sun, P.; Shi, L.; Yan, X.; Zhang, X. Three-Dimensional
+Fully Conjugated Covalent Organic Frameworks for Efficient Photocatalytic Water Splitting. J. Phys. Chem. Lett. 2023, 14 (33), 7411−7420.
+
+(6) Freund, R.; Zaremba, O.; Arnauts, G.; Ameloot, R.; Skorupskii, G.;
+Dinca, M.; Bavykina, A.; Gascon, J.; Ejsmont, A.; Goscianska, J.;
+Kalmutzki, M.; Lachelt, U.; Ploetz, E.; Diercks, C. S.; Wuttke, S. The
+Current Status of MOF and COF Applications. Angew. Chem., Int. Ed.
+Engl. 2021, 60 (45), 23975−24001.
+
+(7) Marimuthu, M.; Arumugam, S. S.; Sabarinathan, D.; Li, H.; Chen,
+Q. Metal organic framework based fluorescence sensor for detection of
+antibiotics. Trends in Food Science & Technology 2021, 116, 1002−1028.
+
+(8) Zhang, Z.; Zhang, Y.; Jayan, H.; Gao, S.; Zhou, R.; Yosri, N.; Zou,
+X.; Guo, Z. Recent and emerging trends of metal-organic frameworks
+(MOFs)-based sensors for detecting food contaminants: A critical and
+comprehensive review. Food Chem. 2024, 448, No. 139051.
+
+(9) Wang, S.; Liang, N.; Hu, X.; Li, W.; Guo, Z.; Zhang, X.; Huang, X.;
+Li, Z.; Zou, X.; Shi, J. Carbon dots and covalent organic frameworks
+based FRET immunosensor for sensitive detection of Escherichia coli
+O157:H7. Food Chem. 2024, 447, No. 138663.
+
+(10) Huang, A. J.; Dong, X. X.; Tan, S.; Chen, K.; Zhang, M.; Li, B.;
+Deng, H.; He, F.; Ni, H.; Wang, H.; Chen, Z. J. A covalent organic
+framework-derived pretreatment for pesticides in vegetables and fruits.
+Front. Sustainable Food Syst.s 2024, 8, 1472174.
+
+(11) Ongari, D.; Talirz, L.; Smit, B. Too Many Materials and Too
+Many Applications: An Experimental Problem Waiting for a Computational Solution. ACS Cent Sci. 2020, 6 (11), 1890−1900.
+
+(12) Tan, K. T.; Ghosh, S.; Wang, Z.; Wen, F.; Rodríguez-San-Miguel,
+D.; Feng, J.; Huang, N.; Wang, W.; Zamora, F.; Feng, X.; Thomas, A.;
+Jiang, D. Covalent organic frameworks. Nat.Rev. Methods Primers 2023,
+3 (1), 1.
+(13) Wan, Y.; Wang, L.; Xu, H.; Wu, X.; Yang, J. A Simple Molecular
+Design Strategy for Two-Dimensional Covalent Organic Framework
+Capable of Visible-Light-Driven Water Splitting. J. Am. Chem. Soc.
+2020, 142 (9), 4508−4516.
+(14) Wang, D.; Lv, H.; Wan, Y.; Wu, X.; Yang, J. Band-Edge Prediction
+of 2D Covalent Organic Frameworks from Molecular Precursor via
+Machine Learning. J. Phys. Chem. Lett. 2023, 14 (30), 6757−6764.
+
+(15) Mourino, B.; Jablonka, K. M.; Ortega-Guerrero, A.; Smit, B. In
+Search of Covalent Organic Framework Photocatalysts: A DFT-Based
+Screening Approach. Adv. Funct. Mater. 2023, 33 (32), 2301594.
+
+(16) Mancuso, J. L.; Mroz, A. M.; Le, K. N.; Hendon, C. H. Electronic
+Structure Modeling of Metal-Organic Frameworks. Chem. Rev. 2020,
+120 (16), 8641−8715.
+(17) Wan, Y.; Zhang, J.; Wang, D.; Sun, P.; Shi, L.; Li, S.; Zhang, J.;
+Yan, X.; Wu, X. A Data-Driven Search of Two-Dimensional Covalent
+Organic Frameworks for Visible-Light-Driven Overall Water Splitting.
+J. Phys. Chem. Lett. 2023, 14 (33), 7421−7432.
+
+(18) Park, J.; Kim, H.; Kang, Y.; Lim, Y.; Kim, J. From Data to
+Discovery: Recent Trends of Machine Learning in Metal−Organic
+Frameworks. JACS Au 2024, 4 (10), 3727−3743.
+
+(19) Chong, S.; Lee, S.; Kim, B.; Kim, J. Applications of machine
+learning in metal-organic frameworks. Coord. Chem. Rev. 2020, 423,
+No. 213487.
+
+(20) Wang, C.; Wan, Y.; Yang, S.; Xie, Y.; Chu, S.; Chen, Y.; Yan, X.
+Revealing the Untapped Potential of Photocatalytic Overall Water
+Splitting in Metal Organic Frameworks. Adv. Funct. Mater. 2023, 34
+(13), 2313596.
+
+(21) Nandy, A.; Duan, C.; Kulik, H. J. Using Machine Learning and
+Data Mining to Leverage Community Knowledge for the Engineering
+of Stable Metal−Organic Frameworks. J. Am. Chem. Soc. 2021, 143
+(42), 17535−17547.
+
+(22) Wu, C. W.; Li, F.; Zeng, Y. J.; Zhao, H.; Xie, G.; Zhou, W. X.; Liu,
+Q.; Zhang, G. Machine learning accelerated design of 2D covalent
+organic frame materials for thermoelectrics. Appl. Surf. Sci. 2023, 638,
+No. 157947.
+
+(23) Zanca, F.; Glasby, L. T.; Chong, S.; Chen, S.; Kim, J.; Fairen-
+Jimenez, D.; Monserrat, B.; Moghadam, P. Z. Computational
+techniques for characterisation of electrically conductive MOFs:
+quantum calculations and machine learning approaches. Journal of
+Materials Chemistry C 2021, 9 (39), 13584−13599.
+
+(24) Ning, J.; Shen, K.; Zhao, R.; Gao, K.; Cai, J.; Hou, L. Computer-
+Aided Design of Covalent Organic Frameworks for SF6 Capture: The
+Combination of High-Throughput Screening and Machine Learning. J.
+Phys. Chem. C 2024, 128 (27), 11355−11366.
+
+(25) Yang, P.; Zhang, H.; Lai, X.; Wang, K.; Yang, Q.; Yu, D.
+Accelerating the Selection of Covalent Organic Frameworks with
+Automated Machine Learning. ACS Omega 2021, 6 (27), 17149−
+17161.
+(26) Jose, A.; Devijver, E.; Jakse, N.; Poloni, R. Informative Training
+Data for Efficient Property Prediction in Metal−Organic Frameworks
+by Active Learning. J. Am. Chem. Soc. 2024, 146 (9), 6134−6144.
+
+(27) Zhang, Z.; Shi, Y.; A. Shakib, F. Machine Learning Prediction of
+Thermodynamic Stability and Electronic Properties of 2D Layered
+Conductive Metal-Organic Frameworks. ChemRxiv, 2024.
+
+(28) Korolev, V.; Mitrofanov, A. Coarse-Grained Crystal Graph
+Neural Networks for Reticular Materials Design. J. Chem. Inf. Model.
+2024, 64 (6), 1919−1931.
+(29) Rosen, A. S.; Fung, V.; Huck, P.; O'Donnell, C. T.; Horton, M.
+K.; Truhlar, D. G.; Persson, K. A.; Notestein, J. M.; Snurr, R. Q. Highthroughput predictions of metal−organic framework electronic properties: theoretical challenges, graph neural networks, and data
+exploration. npj Comput. Mater. 2022, 8 (1), 112.
+
+(30) Dudakov, I.; Savelev, S.; Nevolin, I.; Mitrofanov, A.; Korolev, V.;
+Gorbunova, Y. Examining proton conductivity of metal-organic
+frameworks by means of machine learning. ChemRxiv 2024.
+
+(31) He, Y.; Cubuk, E. D.; Allendorf, M. D.; Reed, E. J. Metallic
+Metal−Organic Frameworks Predicted by the Combination of
+Machine Learning Methods and Ab Initio Calculations. J. Phys.
+Chem. Lett. 2018, 9 (16), 4562−4569.
+
+(32) Rosen, A. S.; Iyer, S. M.; Ray, D.; Yao, Z.; Aspuru-Guzik, A.;
+Gagliardi, L.; Notestein, J. M.; Snurr, R. Q. Machine learning the
+quantum-chemical properties of metal−organic frameworks for
+accelerated materials discovery. Matter 2021, 4 (5), 1578−1597.
+
+(33) De Vos, J. S.; Borgmans, S.; Van Der Voort, P.; Rogge, S. M. J.;
+Van Speybroeck, V. ReDD-COFFEE: a ready-to-use database of
+covalent organic framework structures and accurate force fields to
+enable high-throughput screenings. Journal of Materials Chemistry A
+2023, 11 (14), 7468−7487.
+(34) Wang, C.; Zhao, Y.-N.; Zhu, C.-Y.; Zhang, M.; Geng, Y.; Li, Y.-
+G.; Su, Z.-M. A two-dimensional conductive Mo-based covalent
+organic framework as an efficient electrocatalyst for nitrogen fixation.
+Journal of Materials Chemistry A 2020, 8 (44), 23599−23606.
+
+(35) Ma, R.; Colón, Y. J.; Luo, T. Transfer Learning Study of Gas
+Adsorption in Metal−Organic Frameworks. ACS Appl. Mater. Interfaces
+2020, 12 (30), 34041−34048.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.5c01307
+
+J. Phys. Chem. C 2025, 129, 7126−7133
+7132
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​129/​14/​7126/​40745894/​jp5c01307.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(36) Park, H.; Kang, Y.; Kim, J. Enhancing Structure−Property
+Relationships in Porous Materials through Transfer Learning and
+Cross-Material Few-Shot Learning. ACS Appl. Mater. Interfaces 2023,
+15 (48), 56375−56385.
+(37) Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.;
+Gomez, A. N.; Kaiser, L.; Polosukhin, I. Attention Is All You Need. Adv.
+Neural Inf. Process Syst. 2017.
+
+(38) Devlin, J.; Ming-Wei, C.; Lee, K.; Toutanova, K. BERT: Pretraining of Deep Bidirectional Transformers for Language Understandin. arXiv 2018, 4171.
+
+(39) Jablonka, K. M.; Ongari, D.; Moosavi, S. M.; Smit, B. Big-Data
+Science in Porous Materials: Materials Genomics and Machine
+Learning. Chem. Rev. 2020, 120 (16), 8066−8129.
+
+(40) Cao, Z.; Magar, R.; Wang, Y.; Barati Farimani, A. MOFormer:
+Self-Supervised Transformer Model for Metal−Organic Framework
+Property Prediction. J. Am. Chem. Soc. 2023, 145 (5), 2958−2967.
+
+(41) Kang, Y.; Park, H.; Smit, B.; Kim, J. A multi-modal pre-training
+transformer for universal transfer learning in metal−organic frameworks. Nature Machine Intelligence 2023, 5 (3), 309−318.
+
+(42) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the structureproperty relationships of covalent organic frameworks for noble gas
+separations. Chem. Eng. Sci. 2017, 168, 456−464.
+
+(43) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a
+consistent and reproducible database for adsorption evaluation in
+Covalent-Organic Frameworks. Mater. Cloud 2023, 1663.
+
+(44) Xie, T.; Grossman, J. C. Crystal Graph Convolutional Neural
+Networks for an Accurate and Interpretable Prediction of Material
+Properties. Phys. Rev. Lett. 2018, 120 (14), No. 145301.
+
+(45) Bucior, B. J.; Bobbitt, N. S.; Islamoglu, T.; Goswami, S.; Gopalan,
+A.; Yildirim, T.; Farha, O. K.; Bagheri, N.; Snurr, R. Q. Energy-based
+descriptors to rapidly predict hydrogen storage in metal−organic
+frameworks. Molecular Systems Design & Engineering 2019, 4 (1), 162−
+174.
+(46) Mercado, R.; Fu, R.-S.; Yakutovich, A. V.; Talirz, L.; Haranczyk,
+M.; Smit, B. In Silico Design of 2D and 3D Covalent Organic
+Frameworks for Methane Storage Applications. Chem. Mater. 2018, 30
+(15), 5069−5086.
+
+(47) Chen, C.; Ye, W.; Zuo, Y.; Zheng, C.; Ong, S. P. Graph Networks
+as a Universal Machine Learning Framework for Molecules and
+Crystals. Chem. Mater. 2019, 31 (9), 3564−3572.
+
+(48) Zhang, Z. Automated Graph Neural Networks Accelerate the
+Screening of Optoelectronic Properties of Metal-Organic Frameworks.
+J. Phys. Chem. Lett. 2023, 14 (5), 1239−1245.
+
+(49) Bian, G.; Yin, J.; Zhu, J. Recent Advances on Conductive 2D
+Covalent Organic Frameworks. Small 2021, 17 (22), 2006043.
+
+(50) Ko, M.; Mendecki, L.; Mirica, K. A. Conductive two-dimensional
+metal-organic frameworks as multifunctional materials. Chem.
+Commun. (Camb) 2018, 54 (57), 7873−7891.
+
+(51) Xie, L. S.; Skorupskii, G.; Dinca, M. Electrically Conductive
+Metal-Organic Frameworks. Chem. Rev. 2020, 120 (16), 8536−8580.
+
+(52) Souto, M.; Perepichka, D. F. Electrically conductive covalent
+organic frameworks: bridging the fields of organic metals and 2D
+materials. Journal of Materials Chemistry C 2021, 9 (33), 10668−10676.
+
+(53) Wang, J.; Hu, H.; Lu, S.; Hu, J.; Zhu, H.; Duan, F.; Du, M.
+Conductive metal and covalent organic frameworks for electrocatalysis:
+design principles, recent progress and perspective. Nanoscale 2022, 14
+(2), 277−288.
+
+(54) Zhu, Y.; Jiang, S.; Jing, X.; Feng, X. Electrically conductive 2D
+covalent organic frameworks. Trends in Chemistry 2022, 4 (2), 128−
+141.
+
+The Journal of Physical Chemistry C
+pubs.acs.org/JPCC
+Article
+
+https://doi.org/10.1021/acs.jpcc.5c01307
+
+J. Phys. Chem. C 2025, 129, 7126−7133
+7133
+
+Downloaded from pubs.​acs.​org/​jpccck/​article-pdf/​129/​14/​7126/​40745894/​jp5c01307.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

@@ -1,0 +1,1096 @@
+Local Structure and Dynamics of Three-Dimensional Covalent Organic
+
+Frameworks
+
+Francesco Tavani1,2,3,*, Saber Mirzaei1, Jian Yin1, Yen-hsu Lin1, Caden Myers4, Cheng-Hung Lin5,
+
+A. M. Milinda Abeykoon5, Simon J. L. Billinge6, Omar M. Yaghi1,7,*
+
+1Department of Chemistry, University of California, Berkeley, California 94720, USA
+2Bakar Institute of Digital Materials for the Planet, Division of Computing, Data Science, and
+Society, University of California, Berkeley, California 94720, USA
+3Dipartimento di Chimica, Universit`a degli Studi di Roma La Sapienza,
+P.le A. Moro 5, I-00185, Rome, Italy
+4Department of Applied Physics and Applied Mathematics, Columbia University, New York, New
+York 10027, USA
+5National Synchrotron Light Source II, Brookhaven National Laboratory, Upton,
+New York 11973, USA
+6Department of Materials, University of California Santa Barbara, Santa Barbara, California
+93106, USA
+7Current address: Departments of Chemistry and Chemical Engineering, and AIMATRY,
+Tsinghua University, Beijing, 100084, China
+
+* Corresponding authors: ftavani@berkeley.edu; yaghi@tsinghua.edu.cn
+
+Abstract
+
+Resolving and controlling the local dynamical properties of covalent organic frameworks (COFs)
+remains a central challenge, particularly when assembled from large, flexible building units. Here,
+we combine synchrotron X-ray pair distribution function (PDF) analyses with machine learningaccelerated molecular dynamics (MD) simulations to resolve the local structure and dynamics of
+two three-dimensional imine-linked COFs, COF-682 [(DHP)(TAM)]imine, assembled from 6,13dihydropentacene (DHP) and tetrakis(4-aminophenyl)methane (TAM), and COF-612 [(HBC-
+LA12)(HAPT)2]imine, assembled from nanographene dodecabenzaldehyde hexakis[3,5-bis(pformylphenyl)-4,6-dimethoxyphenyl]hexabenzocoronene (HBC-LA12) and 2,3,6,7,14,15-hexa(4aminophenyl)triptycene (HAPT). Validated against the experimental PDFs through ensembleaveraged calculations, the simulations show that the exposed π-surface and V-shaped geometry
+of the DHP linker endow COF-682 with enhanced local flexibility through face-to-face and offset
+π-stacking interactions differing in both their average interplanar separation and their ring-plane
+tilt angle. In contrast, the extended nanographene linker rigidifies COF-612 by maintaining the
+planarity of its fused cores, while the linker pendant aryl rings equip both COFs with enhanced
+librational ability. The simulations further provide quantitative measures of the translational
+and reorientational mobility of the linkers, revealing how local COF dynamics may be tuned
+by balancing non-covalent interactions and different degrees of aromatic rigidity. The PDF-MD
+experimental-computational approach holds promise as a general method beyond conventional
+crystallography to gain insights into the local properties of COFs with the aim of directing their
+dynamic function.
+
+1
+
+arXiv:2608.19106v3  [cond-mat.mtrl-sci]  21 Sep 2026
+
+Introduction
+
+Covalent organic frameworks (COFs) are porous
+materials in which organic molecular building units
+are joined by covalent bonds into predesigned,
+tunable structures that exhibit high thermal and
+mechanical stability.1-5 COFs hold promise for gas
+storage,6,7 separation,8 and catalysis,9 among other
+applications, where performance relies on accurate
+knowledge of the framework structure and its
+real-time evolution under operating conditions. The
+strong covalent bonds that underlie their stability,
+however, make COF crystallization difficult10,11 and
+often limit the size and quality of the resulting crystals, posing a significant challenge to molecular-level
+analysis of COF structure and dynamics.12,13 To
+date, the structural characterization of COFs has
+relied mainly on powder X-ray diffraction (PXRD)1
+
+and,
+where crystals allow,
+single-crystal14,15 or
+electron diffraction,11,15 complemented by spectroscopic probes such as Fourier-transform infrared
+and solid-state NMR spectroscopy, used mainly
+to confirm linkage chemistry.5,16,17
+Indeed,
+the
+COF frameworks are composed entirely of light
+elements (C, N, O, B, H) and offer no absorbing
+center to hard X-ray spectroscopic probes, such
+as hard X-ray absorption spectroscopy (XAS) and
+X-ray emission spectroscopy (XES).19-21 However,
+PXRD is of limited diagnostic value for less ordered
+frameworks, since the light-element composition and
+high porosity of COFs limit the resolution of their
+PXRD profiles and Bragg intensities are attenuated,
+broadened, or extinguished as disorder increases,18
+
+while spectroscopy reports local bonding and electronic properties but is insensitive to long-range
+length scales.19-22 As a result, neither approach
+fully captures how framework atoms are arranged,
+or how they move,
+beyond the ideal periodic
+lattice.23 Yet it is precisely the local arrangement of
+atoms and the flexibility of the framework--linker
+libration, ring rotation, and translational freedom-that govern adsorption, diffusion, and mechanical
+response in reticular materials.24,25 Resolving these
+local properties, ideally in situ on a material in its
+working state, remains a longstanding challenge.
+The
+atomic
+pair
+distribution
+function
+(PDF)
+method is well suited to meet this challenge.18,26
+
+In contrast to conventional diffraction, a PDF experiment analyzes the Bragg and diffuse scattering
+simultaneously to yield a real-space histogram,
+
+G(r), of interatomic distances, providing direct
+access
+to
+shortand
+intermediate-range
+order
+in crystalline,
+defective,
+and amorphous solids
+alike.26 Although these attributes have established
+PDF as a powerful probe of materials on the
+nanoscale,27-30 its application to reticular systems
+such as COFs has so far been largely confined to
+tracking structural transitions31 and disorder in
+metal-organic frameworks (MOFs).32-42 Its use to
+study COFs, by contrast, remains limited, with
+only a handful of reports to date.43,44 A central
+reason is that the structural complexity of reticular
+frameworks, and of COFs in particular, makes the
+quantitative assignment of individual G(r) peaks
+to explicit theoretical models difficult, so that the
+molecular-level information encoded in the PDF has
+remained largely out of reach.
+Here, we combine synchrotron X-ray PDF analysis with molecular dynamics (MD) simulations
+based
+on
+machine
+learning
+interatomic
+potentials (MLIPs) to resolve the local structure and
+dynamics of two three-dimensional imine-linked
+COFs,
+COF-6825
+and
+COF-612,45
+deliberately
+chosen to differ in the geometry and rigidity of
+their building units.
+COF-682 is obtained by
+condensing
+the
+V-shaped
+tetratopic
+aldehyde
+6,13-dihydropentacene
+(DHP),
+whose
+exposed
+acene π-surface bears four pendant 4-formylphenyl
+arms, with the tetrahedral tetraamine tetrakis(4aminophenyl)methane (TAM), yielding the (4,4)connected framework [(DHP)(TAM)]imine (Figure
+1a).45 COF-612 is formed by reticulating the twelveconnected,
+dodeca-benzaldehyde-functionalized
+nanographene
+hexakis[3,5-bis(p-formylphenyl)-
+4,6-dimethoxyphenyl]hexabenzocoronene
+(HBC-
+LA12)
+with
+the
+six-connected,
+trigonalprismatic
+hexaamine
+2,3,6,7,14,15-hexa(4aminophenyl)triptycene (HAPT), yielding COF-612,
+[(HBC-LA12)(HAPT)2]imine (Figure 1b).5 Validating the MD models of COF-682 and COF-612
+against the experimental PDFs through ensembleaveraged PDF calculations, and then interrogating
+the MD trajectories, we resolve how the building
+units of each COF dictate its local order and
+motion,
+obtaining quantitative measures of the
+translational freedom of every linker, the plane-tilt
+reorientation of their aromatic rings, and the positional probability density of all framework atoms.
+In doing so, we establish the combined PDF-MD
+approach as a general method for simultaneously
+
+2
+
+probing the local structure and dynamics of COFs,
+with the potential to extend from ex situ to in situ
+conditions and guide the rational design of COFs
+with local flexibility.
+
+Results and Discussion
+
+The two three-dimensional COFs studied here were
+constructed by imine condensation (Figures S1-
+S4, full characterization of samples may be found
+in5,45).
+COF-682 crystallizes in the orthorhombic
+space group Pnnm with pts topology as a noninterpenetrated lattice in which the DHP cores adopt
+a uniform, parallel-displaced π-stacking along the c
+axis. In particular, the π-stacking non-covalent interaction likely directs COF crystallization while the
+acene core retains its characteristic V-shape.45 COF-
+612 adopts the (3,6,6)-connected kez topology in the
+hexagonal space group P6c2.5
+
+To gain atomic-scale insights into the local properties of the COFs, we performed a PDF analysis
+of total X-ray scattering data collected on both
+COF samples at 290 K using synchrotron radiation (λ = 0.1665 ˚A).46,47 The resulting PDFs of
+COF-682 and COF-612, shown in Figures 2a,b
+(red
+curves),
+display
+a
+series
+of
+well-defined
+peaks that persist above ∼12 ˚A, indicating that
+both frameworks retain well-defined short- and
+intermediate-range order. The PDFs can be divided
+into three regions: (i) a low-r region (below ∼3 ˚A)
+dominated by intramolecular bonds and intra-ring
+correlations that are essentially identical for the two
+frameworks, reflecting the common phenylene and
+fused-ring units from which both COFs are built;
+(ii) an intermediate-r region (∼3-7 ˚A) governed
+by intra-linker vectors that span the fused cores
+and the pendant aryl arms; and (iii) a higher-r
+region (>7 ˚A) encoding the inter-linker distances
+that bridge the imine linkage between adjacent
+building units and the distinct connectivity and
+linker geometry of the two COF topologies.
+
+To interpret these correlations, we computed the corresponding PDFs using the DiffPy-CMI program48
+
+as the ensemble average over MD simulations49,50
+
+of each COF at 290 K (Figures 2a,b, blue curves).
+The MD simulations used the universal model for
+atoms (UMA),51 a transferable machine learning interatomic potential (MLIP) trained on large and
+chemically diverse quantum-mechanical datasets in-
+
+cluding periodic materials based on organics. In particular, UMA delivers near-DFT accuracy for energies and forces and enables the exploration of lengthand time-scales inaccessible to ab initio methods (see
+Section S2 of the SI for additional details on the employed MLIP-MD approach).51-53 The PDFs computed from the individual MD snapshots are shown
+as thin gray curves in Figures 2a,b, while their wellconverged ensemble averages (see Figure S5 for convergence tests) are displayed in blue.
+As shown
+in Figure 2, the MD-averaged PDFs reproduce the
+experimental PDFs of both COFs in the position
+and relative intensity of all main peaks, from the
+intramolecular bonds at low r to the inter-linker
+correlations beyond 7 ˚A. This very good level of
+agreement validates the MD-based representation of
+the local and intermediate-range structure of both
+frameworks. Notably, the snapshot PDFs of COF-
+682 differ appreciably from one another (Figure 2a,
+gray lines), reflecting the conformational flexibility
+of the framework, whereas those of COF-612 are
+nearly superimposable, consistent with the rigidity
+imparted by its nanographene core.
+
+We next used the MD results to assign the individual PDF peaks to specific interatomic vectors,
+mapping them onto the respective COF unit cells
+(see Figure 2, bottom panels).
+At low r, the two
+sharp maxima at 1.42 and 2.45 ˚A correspond to
+the nearest-neighbor aromatic C-C bond and the
+second-neighbor C· · · C distance across the aromatic
+rings, respectively.
+In the intermediate-r region,
+maxima at 3.77 and 5.25 ˚A for COF-682 and at
+3.77 and 5.02 ˚A for COF-612 arise from longer intralinker vectors spanning the fused cores and the pendant aryl arms.
+At higher r, the peaks at 8.74
+and 11.75 ˚A for COF-682 encode inter-linker distances across the imine linkage while the peaks at
+7.90 and 9.95 ˚A for COF-612 receive contributions
+from both intra-linker and inter-linker correlations
+across the imine bond. Comparison of the two PDF
+peak assignments (see Figure S6, as well as Tables
+S1 and S2) shows that the frameworks differ most
+clearly between 5 and 12 ˚A. In COF-682, inter-linker
+correlations set in around 7.5 ˚A. In COF-612, the
+same range remains dominated by intra-HBC distances, with inter-linker HBC· · · HAPT correlations
+predominantly contributing to the PDF signal only
+beyond ∼11 ˚A. This difference is a direct consequence of the larger nanographene linker of COF-
+612.
+
+3
+
+Figure 1: Synthesis of COF-682 and COF-612. (a) Condensation of the V-shaped tetratopic aldehyde DHP with the
+tetrahedral tetraamine TAM to obtain COF-682. (b) Condensation of the twelve-connected, dodeca-benzaldehydefunctionalized nanographene HBC-LA12 with the six-connected, trigonal-prismatic hexaamine HAPT to obtain COF-
+612.
+
+We then turned to investigating the dynamic properties of the two COFs, beginning with COF-682
+and the time evolution of the DHP· · · DHP stacking
+along the MD trajectory. As depicted in Figure S7,
+the interacting DHP acene cores populate two distinct π-stacking modes that differ both in their average interplanar separation and in the reorientational
+ring-plane tilt angle θ between the stacked acenes.
+In the first mode, the acene cores remain nearly parallel and stack face-to-face, with a small tilt angle
+(θ ≈10◦, Figure S8) and a mean interplanar distance of ∼4.85 ˚A (Figure 3a, solid blue line). In the
+second, the cores adopt an offset, tilted arrangement
+with a markedly larger tilt angle (θ ≈40◦, Figure
+S8) and a correspondingly shorter interplanar distance of ∼3.6 ˚A (Figure 3a, solid red line). Both tilt
+angles remain centered on these values throughout
+the trajectory, indicating that the two modes coex-
+
+ist as persistent, well-defined stacking motifs.
+Although the mean stacking distances remain stable,
+the instantaneous distances evolve markedly, as evidenced by the widths of the standard-deviation envelopes (Figure 3a, shaded bands), which span ∼4.4-
+5.2 ˚A for the face-to-face mode and ∼3.0-4.3 ˚A for
+the tilted mode. The average face-to-face distance
+also varies more over time whereas the tilted mean
+stays comparatively flat, indicating that the face-toface contact is the more flexible of the two stacking
+modes. Representative snapshots at t = 0, 7, 23,
+and 40 ps illustrate these local rearrangements (Figure 3a, insets), which leave the COF connectivity
+intact even as the acene cores continuously sample
+a range of stacking geometries. This structural variability is encoded in the experimental PDF, broadening the spread among the individual MD-snapshot
+PDFs most visibly in the ∼4-5.2 ˚A range (Figure 2a,
+
+4
+
+2
+4
+6
+8
+10
+12
+
+PDF G(r) (arb. un.)
+
+a
+
+MD theoretical average
+
+Experimental PDF
+
+2
+4
+6
+8
+10
+12
+Interatomic Distance r (Å)
+
+1.42 2.45
+3.77
+5.25
+8.74
+11.75
+
+2
+4
+6
+8
+10
+12
+
+PDF G(r) (arb. un.)
+
+b
+
+MD theoretical average
+
+Experimental PDF
+
+2
+4
+6
+8
+10
+12
+Interatomic Distance r (Å)
+
+1.42 2.45
+3.77
+5.02
+7.90
+9.95
+
+Figure 2: Local structure of COF-682 (a) and COF-612 (b) probed by X-ray PDF. Top: experimental (red) and
+MD ensemble-averaged PDFs (blue). Theoretical PDFs calculated from individual MD snapshots are displayed in
+gray beside the given average PDF curves. Positions of representative PDF peaks are indicated on the distance axes
+below the top panels. Bottom: structural representations of the unit cells of COF-682 and COF-612, where selected
+intra- and inter-linker distances matching the previously selected PDF distances are highlighted. Color code: C,
+dark gray; N, blue; H, light gray.
+
+gray curves).
+
+To resolve how this behaviour influences the translational properties of the individual building units of
+COF-682, we monitored the root-mean-square displacement (RMSD) of the two linkers, separating
+the aromatic from the non-aromatic sp3 carbons.
+For both the DHP (L1) and the TAM linker (L2),
+the RMSD fluctuates about equilibrium values over
+the trajectory (Figure S10).
+As shown in Figures
+3b,c the RMSD distribution for the aromatic carbon
+atoms exhibits larger values than that of the nonaromatic carbons, with values approximating ∼1.1
+versus ∼0.8 ˚A for L1 and ∼0.9 versus ∼0.6 ˚A for
+L2. This result indicates that for both COF link-
+
+ers the peripheral aromatic rings are more mobile
+than the sp3 carbons that anchor the linker cores
+and junctions. The bounded amplitude of these displacements (below ∼1.2 ˚A on average) is consistent
+with the well-defined PDF peaks present in the PDF
+experimental data.
+
+The reorientational freedom of the aromatic rings
+constitutes a second key dynamical mode. It governs
+pore accessibility, guest diffusion, and the electronic
+communication between conjugated units.24,25 To
+quantify it, we computed the equilibrium tilt angle
+of each aromatic ring relative to its reference orientation (Figure 3d). In particular, in the analysis
+we distinguished the fused rings of the DHP core (L1
+
+5
+
+Figure 3: MD analysis of the dynamical properties of COF-682.
+(a) Evolution of the DHP· · · DHP interplanar
+π-stacking distance for the face-to-face (blue) and tilted (red) stacking modes, where the solid lines and shaded
+bands are the MD-averaged distances and the corresponding standard deviations, respectively.
+The insets show
+representative MD snapshots of the framework at t = 0, 7, 23, and 40 ps. (b,c) RMSD distribution of the aromatic
+and non-aromatic carbons of linker L1 (DHP, b) and linker L2 (TAM, c). (d) Box plot distributions of the equilibrium
+tilt angles of the fused core (L1 fused) and of the pendant aryl rings (L1 pendant, L2 pendant). (e,f) Time-averaged
+two-dimensional positional probability densities of representative L1 (e) and L2 linkers (f).
+
+6
+
+fused) from the pendant phenyl rings of the two linkers (L1 pendant and L2 pendant). The fused rings
+of the DHP core reorient by a median of ∼12.1°,
+whereas the pendant aryl rings tilt over a wider
+range, with medians of ∼22.6° for L1 and ∼20.5° for
+L2. Within the DHP acene core the fused rings tilt
+slightly differently, the terminal rings (∼14°) reorienting more than the inner ones (∼11°) (Figure S11).
+The rigid, π-stacked acene cores therefore anchor the
+framework, while the peripheral phenylene rings librate about their connecting bonds. The pendant
+rings are the main source of local reorientational flexibility in COF-682.
+
+To gain insight into the real-space dynamics of the
+COF linkers, we computed their time-averaged positional probability densities (Figures 3e,f). For DHP
+(Figure 3e), the density is diffuse and ring-shaped,
+reflecting the mobility of the linker engaged in π interactions, yet punctuated by sharp maxima at the
+positions of the pendant aromatic rings.
+We attribute these maxima to the libration of the pendant rings between preferred orientations, at which
+their atoms reside longest. The same trend is found
+for TAM (L2, Figure 3f), which lacks a fused core.
+As shown in Figure 3f, the four pendant phenylene
+rings of the TAM linker spread into broad densities
+punctuated by maxima at their preferred orientations. These probability maps locate the conformational flexibility of COF-682 directly in real space,
+and show it to be concentrated in the π-stacked DHP
+units and in the pendant rings of the DHP and TAM
+linkers.
+
+We next applied the same analysis to COF-612. This
+COF lacks the parallel-displaced π-stacking motif
+of COF-682, so we examined its dynamics directly
+through the motion of its building units. The RMSD
+of the two linkers, resolved by carbon environment,
+fluctuates about stable values throughout the trajectory (Figure S14) while the RMSD distributions allow to differentiate the translational behaviour of the
+aromatic and non-aromatic carbon atoms (Figure
+4a). For the nanographene linker HBC-LA12 (L3),
+the aromatic carbons display an RMSD of ∼1.3 ˚A
+while the non-aromatic carbon atoms display an
+RMSD of ∼1.5 ˚A (Figures 4a and S4), reversing the
+ordering found in COF-682. This inversion follows
+from the chemical identity of the non-aromatic carbons: in HBC-LA12 these are the methoxy and imine
+carbons, which are located at the linker periphery,
+whereas in DHP they include the alkene and bridge
+
+carbons of the acene core. For the hexatopic amine
+HAPT (L4), the ordering matches that of COF-682,
+with the aromatic carbons (∼1.3 ˚A) far more mobile than the non-aromatic ones (∼0.55 ˚A), the latter corresponding to the anchored triptycene bridgeheads (Figure 4b).
+The absolute displacements of
+COF-612 exceed those of COF-682 (∼0.6-1.1 ˚A).
+This reflects the larger size of the HBC-based linker,
+whose peripheral atoms lie farther from their anchoring points, so that a given angular motion translates
+into a larger displacement.
+
+The reorientational analysis provides the clearest
+distinction between the two COFs (Figure 4c). In
+COF-612 the fused rings of the HBC core tilt by
+a median of only 6.0°.
+This is less than half the
+12.1° median value found for the fused acene core of
+DHP in COF-682. The nanographene core therefore
+remains essentially planar and locked in orientation
+over the whole MD trajectory. The pendant rings, by
+contrast, librate over a much wider range, with medians of 20.8° for L3 and 28.5° for L4. These values are
+comparable to those of the pendant aromatic rings in
+L1 and L2 within COF-682 (22.6° and 20.5°, respectively). Consequently, the conformational flexibility
+of COF-612 is confined almost entirely to its peripheral rings.
+
+The time-averaged positional probability densities
+give the real-space counterpart of this dynamical
+picture (Figures 4d,e). For HBC-LA12 (Figure 4d),
+the fused nanographene core is resolved into a regular array of discrete, atomically sharp maxima
+that preserve its sixfold symmetry.
+These welldefined maxima persist in both the x-y and x-z
+planes (Figure S5), in line with the conserved quasiplanarity of the core. The probability density of the
+nanographene core therefore exhibits far sharper colored regions than that of the acene core of COF-682,
+mirroring its smaller tilt (6.0° versus 12.1°).
+The
+peripheral methoxyphenyl and formylphenyl arms,
+by contrast, appear as broader, ring-shaped densities, reflecting the greater reorientational freedom of
+these pendant rings.
+For HAPT (Figure 4e), the
+triptycene arms are likewise sharply defined, whereas
+the terminal aminophenyl rings spread into diffuse
+lobes due to their higher librational motion. Taken
+together, the RMSD, ring-tilt and density analyses show that COF-612 combines a rigid, planar
+nanographene core with flexible peripheral rings, in
+contrast to COF-682, where the flexibility extends
+to the π-stacked acene moiety itself.
+
+7
+
+Figure 4: MD-derived dynamics of COF-612. (a,b) RMSD of the aromatic and non-aromatic carbons of linker L3
+(HBC-LA12, a) and linker L4 (HAPT, b).
+(c) Box plot distributions of the equilibrium tilt angles of the fused
+rings of the HBC core (L3 fused) and of the pendant aryl rings (L3 pendant, L4 pendant). (d,e) Time-averaged
+two-dimensional positional probability densities of representative L3 (d) and L4 (e) linkers.
+
+Conclusion
+
+In summary, we have determined the local structure and dynamics of two three-dimensional iminelinked COFs, COF-682 and COF-612, by combining
+synchrotron X-ray PDF analysis with MLIP-based
+MD simulations. The combined PDF and MD approach developed here is widely applicable and may
+be extended to other imine-linked COFs as well as
+to COFs joined by other linkages, because it requires
+only that the sample retain sufficient short and intermediate range order. Our analysis shows that the local dynamics of a COF are set by a balance between
+the rigidity of the fused linker core, its capacity to
+engage in non-covalent interactions, and the mobility of the pendant aromatic groups. In COF-682, the
+exposed π-surface of the V-shaped dihydropentacene
+linker drives parallel-displaced π-stacking that samples two coexisting modes, a face-to-face and a tilted
+arrangement, whose interplanar distances fluctuate
+about 4.85 and 3.6 ˚A at 290 K, so that flexibility ex-
+
+tends to the acene core itself. In COF-612, by contrast, the extended nanographene core remains essentially planar and reorientational flexibility is confined almost entirely to the pendant rings. Taken
+together, these findings define three levers for tuning
+framework dynamics: choosing linkers whose fused
+aromatic core has a targeted size and planarity, balancing the rigidity of these aromatic cores against
+the libration of the pendant aryl arms, and harnessing non-covalent π-stacking between linkers to introduce controlled, local flexibility.
+We believe that the combined PDF and MD strategy
+carries the characterization of COFs beyond the average periodic picture of Bragg crystallography, and
+that extending it from ex situ to in situ conditions
+will aid the precision engineering of reticular frameworks whose function depends on their local dynamics.
+
+8
+
+Data Availability
+
+Experimental and theoretical PDF data are available
+at https://doi.org/10.5281/zenodo.21998650
+
+Supplementary Information
+
+General experimental methods and materials; COF
+syntheses; additional PDF and MD results.
+
+Acknowledgments
+
+F.T. acknowledges funding from the European
+Union's Horizon Europe research and innovation
+program under the Marie Sk lodowska-Curie grant
+agreement No.
+101201413 (AQUAFRAME). Effort of S.J.L.B. and C.M. on PDF analysis, modeling and writing was supported by U.S. Department of Energy, Office of Science, Office of Basic Energy Sciences (DOE-BES) under contract No.
+DESC0024141. This research used beamline 28-ID-
+1 of the National Synchrotron Light Source II, a
+U.S. DOE Office of Science User Facility operated for
+the DOE Office of Science by Brookhaven National
+Laboratory under Contract No.
+DE-SC0012704.
+Claude-Opus4.8 was used for grammar and sentence
+structure checking during the review and editing of
+this manuscript.
+
+References
+
+[1] Cˆot´e, A. P.; Benin, A. I.; Ockwig, N. W.;
+
+O'Keeffe, M.; Matzger, A. J.; Yaghi, O. M.
+Porous, Crystalline, Covalent Organic Frameworks. Science 2005, 310, 1166-1170.
+
+[2] Han, S. S.; Furukawa, H.; Yaghi, O. M.; God-
+
+dard, W. A. I. Covalent Organic Frameworks
+as Exceptional Hydrogen Storage Materials. J.
+Am. Chem. Soc. 2008, 130, 11580-11581.
+
+[3] Waller, P. J.; G´andara, F.; Yaghi, O. M. Chem-
+
+istry of Covalent Organic Frameworks. Acc.
+Chem. Res. 2015, 48, 3053-3063.
+
+[4] Diercks, C. S.; Yaghi, O. M. The Atom, the
+
+Molecule, and the Covalent Organic Framework. Science 2017, 355, eaal1585.
+
+[5] Mirzaei, S.;
+Mirzaei, M. S.;
+Gao, M.-Y.;
+G´andara, F.; Wang, K.; Tavani, F.; Zhu, H.;
+
+Proserpio,
+D.
+M.;
+Yaghi,
+O.
+M.
+Single-
+Crystalline Twelve-Connected Nanographene-
+Based Covalent Organic Frameworks. J. Am.
+Chem. Soc. 2026, 148, 25241-25248.
+
+[6] Lyu, H.;
+Li, H.;
+Hanikel, N.;
+Wang, K.;
+Yaghi, O. M. Covalent Organic Frameworks
+for Carbon Dioxide Capture from Air. J. Am.
+Chem. Soc. 2022, 144, 12989-12995.
+
+[7] Nguyen,
+H.
+L.;
+Dar`u,
+A.;
+Chheda,
+S.;
+Alawadhi, A. H.; Neumann, S. E.; Wang, L.;
+Bai,
+X.;
+Alawad,
+M.
+O.;
+Borgs,
+C.;
+Chayes,
+J.
+T.;
+Sauer,
+J.;
+Gagliardi,
+L.;
+Yaghi, O. M. Pinpointing the Onset of Water
+Harvesting
+in
+Reticular
+Frameworks
+from
+Structure. ACS Cent. Sci. 2025, 11, 665-671.
+
+[8] Jiang, Y.; Ren, J.; Yuan, Y.; Keshta, B. E.;
+
+Zhang, Y.; Guan, X.; He, Y.; Zhao, D.; Chen, B.
+Covalent Organic Frameworks for Gas Storage
+and Separation. Chem. Soc. Rev. 2026, 55,
+4522-4584.
+
+[9] Guo, J.; Jiang, D. Covalent Organic Frame-
+
+works for Heterogeneous Catalysis: Principle,
+Current Status, and Challenges. ACS Cent. Sci.
+2020, 6, 869-879.
+
+[10] Haase, F.; Lotsch, B. V. Solving the COF
+
+trilemma:
+Towards Crystalline, Stable and
+Functional
+Covalent
+Organic
+Frameworks.
+Chem. Soc. Rev. 2020, 49, 8469-8500.
+
+[11] Zhang, X.; Hu, J.; Liu, H.; Sun, T.; Wang, Z.;
+
+Zhao, Y.; Zhang, Y.-B.; Huai, P.; Ma, Y.;
+Jiang, S. Determining Covalent Organic Framework Structures Using Electron Crystallography and Computational Intelligence. J. Am.
+Chem. Soc. 2025, 147, 1709-1720.
+
+[12] Daliran, S.; Blanco, M.; Dhakshinamoorthy, A.;
+
+Oveisi, A. R.; Alem´an, J.; Garc´ıa, H. Defects
+and Disorder in Covalent Organic Frameworks
+for Advanced Applications. Advanced Functional Materials 2024, 34, 2312912.
+
+[13] Zhang, Y.; Poloˇzij, M.; Heine, T. Statistical
+
+Representation of Stacking Disorder in Layered
+Covalent Organic Frameworks. Chem. Mat.
+2022, 34, 2376-2381.
+
+[14] Ma, T.; Kapustin, E. A.; Yin, S. X.; Liang, L.;
+
+Zhou, Z.;
+Niu, J.;
+Li, L.-H.;
+Wang, Y.;
+
+9
+
+Su, J.;
+Li, J.;
+Wang, X.;
+Wang, W. D.;
+Wang, W.; Sun, J.; Yaghi, O. M. Single-crystal
+X-ray Diffraction Structures of Covalent Organic Frameworks. Science 2018, 361, 48-52.
+
+[15] Chen, Y.; Zhang, Z.; Jiang, D. Single Crystal
+
+Covalent Organic Frameworks. Chem. Soc. Rev.
+2026, 55, 6344-6416.
+
+[16] Frimpong, S. O.; McLane, N.; Dietrich, M.;
+
+Bauer, G. A.; Baptiste, M. R.; Dodson, L. G.;
+Taylor, M. K. Temperature-dependent Structural Dynamics in Covalent Organic Frameworks Observed by Cryogenic Infrared Spectroscopy. Phys. Chem. Chem. Phys. 2024, 26,
+22252-22260.
+
+[17] Wang, Z.-P.; Yu, S.-M.; Chen, G.-L.; Zhang, Y.-
+
+J.; Chen, S.; Niu, J.; Liang, L.; Feng, J.;
+Khan, M. A.; Lucier, B. E. G.; Ding, S.-Y.;
+Wang, W. De Novo Structure Determination of
+Covalent Organic Frameworks by NMR Crystallography. J. Am. Chem. Soc. 2025, 147,
+32085-32095.
+
+[18] Billinge, S. J. L.;
+Kanatzidis, M. G. Beyond Crystallography:
+the Study of Disorder, Nanocrystallinity and Crystallographically
+Challenged Materials with Pair Distribution
+Functions. Chem. Commun. 2004, 40, 749-760.
+
+[19] Del
+Giudice,
+D.;
+Tavani,
+F.;
+Di
+Berto
+Mancini,
+M.;
+Frateloreto,
+F.;
+Busato, M.; Oliveira De Souza, D.; Cenesi, F.;
+Lanzalunga, O.; Di Stefano, S.; D'Angelo, P.
+Two Faces of the Same Coin:
+Coupling X-
+Ray Absorption and NMR Spectroscopies to
+Investigate the Exchange Reaction Between
+Prototypical
+Cu
+Coordination
+Complexes.
+Chem. Eur. J. 2022, 28, e202103825.
+
+[20] Tavani, F.; Capocasa, G.; Martini, A.; Sessa, F.;
+
+Di Stefano, S.; Lanzalunga, O.; D'Angelo, P.
+Direct Structural and Mechanistic Insights into
+Fast Bimolecular Chemical Reactions in Solution through a Coupled XAS/UV-Vis Multivariate Statistical Analysis. Dalt. Trans. 2021,
+50, 131-142.
+
+[21] Tavani, F.; Capocasa, G.; Martini, A.; Sessa, F.;
+
+Di Stefano, S.; Lanzalunga, O.; D'Angelo, P.
+Activation
+of
+C-H
+bonds
+by
+a
+nonheme
+iron(iv)-oxo complex:
+mechanistic evidence
+
+through a coupled EDXAS/UV-Vis multivariate analysis. Phys. Chem. Chem. Phys. 2021,
+23, 1188-1196.
+
+[22] Tavani, F.; Tofoni, A.; D'Angelo, P. Explor-
+
+ing the Methane to Methanol Oxidation over
+Iron and Copper Sites in Metal-Organic Frameworks. Catalysts 2023, 13.
+
+[23] Daliran, S.; Oveisi, A. R.; Dhakshinamoor-
+
+thy, A.; Garcia, H. Probing Defects in Covalent
+Organic Frameworks. ACS Appl. Mater. Interf.
+2024, 16, 50096-50114.
+
+[24] Witman,
+M.;
+Ling,
+S.;
+Jawahery,
+S.;
+Boyd,
+P.
+G.;
+Haranczyk,
+M.;
+Slater,
+B.;
+Smit, B. The Influence of Intrinsic Framework
+Flexibility
+on
+Adsorption
+in
+Nanoporous
+Materials. J. Am. Chem. Soc. 2017,
+139,
+5547-5557.
+
+[25] Ji, C.; Kang, C.; Patra, B. C.; Zhao, D. Flexible
+
+Covalent Organic Frameworks: Design, Synthesis, and Applications. CCS Chemistry 2024, 6,
+856-881.
+
+[26] Terban, M. W.; Billinge, S. J. L. Structural
+
+Analysis of Molecular Materials Using the Pair
+Distribution Function. Chem. Rev. 2022, 122,
+1208-1272.
+
+[27] Griffiths,
+J.;
+Suzana,
+A.
+F.;
+Wu,
+L.;
+Marks,
+S.
+D.;
+Esposito,
+V.;
+Boutet,
+S.;
+Evans, P. G.; Mitchell, J. F.; Dean, M. P. M.;
+Keen, D. A.; Robinson, I.; Billinge, S. J. L.;
+Bozin, E. S. Resolving Length-Scale-Dependent
+Transient Disorder through an Ultrafast Phase
+Transition. Nat. Mat. 2024, 23, 1041-1047.
+
+[28] Kløve, M.; Sommer, S.; Iversen, B. B.; Ham-
+
+mer, B.; Dononelli, W. A Machine-Learning-
+Based Approach for Solving Atomic Structures
+of Nanomaterials Combining Pair Distribution
+Functions with Density Functional Theory. Adv.
+Mater. 2023, 35, 2208220.
+
+[29] Young, C. A.; Goodwin, A. L. Applications of
+
+Pair Distribution Function Methods to Contemporary Problems in Materials Chemistry. J.
+Mater. Chem. 2011, 21, 6464-6476.
+
+[30] Zhu, H.; Huang, Y.; Ren, J.; Zhang, B.; Ke, Y.;
+
+Jen, A. K.-Y.; Zhang, Q.; Wang, X.-L.; Liu, Q.
+
+10
+
+Bridging Structural Inhomogeneity to Functionality: Pair Distribution Function Methods
+for Functional Materials Development. Adv. Sci
+2021, 8, 2003534.
+
+[31] Platero-Prats,
+A.
+E.;
+Mavrandonakis,
+A.;
+Gallington, L. C.;
+Liu, Y.;
+Hupp, J. T.;
+Farha, O. K.; Cramer, C. J.; Chapman, K. W.
+Structural
+Transitions
+of
+the
+Metal-Oxide
+Nodes within Metal-Organic Frameworks: On
+the Local Structures of NU-1000 and UiO-66.
+J. Am. Chem. Soc. 2016, 138, 4178-4185.
+
+[32] Cliffe, M. J.; Wan, W.; Zou, X.; Chater, P. A.;
+
+Kleppe, A. K.; Tucker, M. G.; Wilhelm, H.;
+Funnell, N. P.; Coudert, F.-X.; Goodwin, A. L.
+Correlated Defect Nanoregions in a Metal-
+Organic Framework. Nat. Commun. 2014, 5,
+4176.
+
+[33] Romero-Mu˜niz, I.; Loukopoulos, E.; Xiong, Y.;
+
+Zamora, F.; Platero-Prats, A. E. Exploring
+Porous Structures without Crystals: Advancements with Pair Distribution Function in Metaland Covalent Organic Frameworks. Chem. Soc.
+Rev. 2024, 53, 11772-11803.
+
+[34] Bennett, T. D.; Cheetham, A. K. Amorphous
+
+Metal-Organic Frameworks. Acc. Chem. Res.
+2014, 47, 1555-1562.
+
+[35] Bennett, T. D.; Goodwin, A. L.; Dove, M. T.;
+
+Keen, D. A.; Tucker, M. G.; Barney, E. R.;
+Soper, A. K.;
+Bithell, E. G.;
+Tan, J.-C.;
+Cheetham, A. K. Structure and Properties of an
+Amorphous Metal-Organic Framework. Phys.
+Rev. Lett. 2010, 104, 115503.
+
+[36] Cao, S.; Bennett, T. D.; Keen, D. A.; Good-
+
+win, A. L.; Cheetham, A. K. Amorphization
+of the Prototypical Zeolitic Imidazolate Framework ZIF-8 by Ball-Milling. Chem. Commun.
+2012, 48, 7805-7807.
+
+[37] Gaillac, R.; Pullumbi, P.; Beyer, K. A.; Chap-
+
+man, K. W.; Keen, D. A.; Bennett, T. D.; Coudert, F.-X. Liquid Metal-Organic Frameworks.
+Nat. Mat. 2017, 16, 1149-1154.
+
+[38] Keen, D. A.; Bennett, T. D. Structural Inves-
+
+tigations of Amorphous Metal-Organic Frameworks Formed via Different Routes. Phys.
+Chem. Chem. Phys. 2018, 20, 7857-7861.
+
+[39] Terban, M. W.;
+Banerjee, D.;
+Ghose, S.;
+Medasani, B.; Shukla, A.; Legg, B. A.; Zhou, Y.;
+Zhu, Z.; Sushko, M. L.; De Yoreo, J. J.; Liu, J.;
+Thallapally, P. K.;
+Billinge, S. J. L. Early
+Stage Structural Development of Prototypical
+Zeolitic Imidazolate Framework (ZIF) in Solution. Nanoscale 2018, 10, 4291-4300.
+
+[40] Molina, M. A.;
+Manj´on-Sanz, A.;
+S´anchez-
+S´anchez, M. On the Contribution of Pair Distribution Function (PDF) to the Characterization of Nanocrystalline MOFs: The Case of M-
+MOF-74. Micropor. Mesopor. Mat. 2021, 319,
+110973.
+
+[41] Sapnik, A. F.; Bechis, I.; Bumstead, A. M.;
+
+Johnson, T.;
+Chater, P. A.;
+Keen, D. A.;
+Jelfs, K. E.; Bennett, T. D. Multivariate Analysis of Disorder in Metal-Organic Frameworks.
+Nat. Commun. 2022, 13, 2173.
+
+[42] Sapnik, A. F.; Sun, C.; Laulainen, J. E. M.;
+
+Johnstone, D. N.; Brydson, R.; Johnson, T.;
+Midgley, P. A.; Bennett, T. D.; Collins, S. M.
+Mapping Nanocrystalline Disorder within an
+Amorphous Metal-Organic Framework. Commun. Chem. 2023, 6, 92.
+
+[43] P¨utz, A. M.;
+Terban, M. W.;
+Bette, S.;
+Haase, F.; Dinnebier, R. E.; Lotsch, B. V. Total Scattering Reveals the Hidden Stacking Disorder in a 2D Covalent Organic Framework.
+Chem. Sci. 2020, 11, 12647-12654.
+
+[44] Romero-Mu˜niz,
+I.;
+Albacete,
+P.;
+Platero-
+Prats, A. E.;
+Zamora, F. Layered Copper-
+Metallated Covalent Organic Frameworks for
+Huisgen Reactions. ACS Applied Materials &
+Interfaces 2021, 13, 54106-54112.
+
+[45] Mirzaei,
+S.;
+Mirzaei,
+M.
+S.;
+Wang,
+W.;
+Nguyen,
+H.
+L.;
+Wang,
+K.;
+G´andara,
+F.;
+Gao, M.-Y.; Khosropour, A.; Naning, B. L.;
+Zhang,
+Y.-B.;
+Abbaspourradand,
+A.;
+Yaghi,
+O.
+M.
+Single-Crystalline
+Covalent
+Organic Frameworks Directed by π-stacking.
+2026;
+https://chemrxiv.org/doi/pdf/10.
+26434/chemrxiv.10001788/v1.
+
+[46] Juh´as,
+P.;
+Davis,
+T.;
+Farrow,
+C.
+L.;
+Billinge, S. J. L. PDFgetX3:
+a Rapid and
+Highly Automatable Program for Processing
+
+11
+
+Powder
+Diffraction
+Data
+into
+Total
+Scattering Pair Distribution Functions. J. Appl.
+Crystallogr. 2013, 46, 560-566.
+
+[47] Yang, X.; Juh´as, P.; Farrow, C. L.; Billinge, S.
+
+J. L. xPDFsuite: an end-to-end Software Solution for High Throughput Pair Distribution
+Function Transformation,
+Visualization and
+Analysis. preprint on arXiv 2015,
+
+[48] Juh´as, P.; Farrow, C.; Yang, X.; Knox, K.;
+
+Billinge, S. Complex Modeling: a Strategy and
+Software Program for Combining Multiple Information Sources to Solve Ill Posed Structure and Nanostructure Inverse Problems. Acta
+Crystallograph. A 2015, 71, 562-568.
+
+[49] Tavani,
+F.;
+Tofoni,
+A.;
+Pietropaoli,
+E.;
+Stoian, D. C.; van Beek, W.; Marshall, K.; Pettiti, I.; Latini, A.; D'Angelo, P. Decoding the
+Water Harvesting Mechanism of MIL-100(Fe)
+Across Short- and Long-Range Length Scales.
+J. Am. Chem. Soc. 2025, 147, 40507-40518.
+
+[50] Tavani,
+F.;
+Tofoni,
+A.;
+Vandone,
+M.;
+Busato,
+M.;
+Braglia,
+L.;
+Torelli,
+P.;
+Stanzione, M. G.; Armstrong, A. R.; Morris, R. E.;
+Colombo, V.;
+D'Angelo, P. A
+Combined
+Soft
+X-ray
+and
+Theoretical
+Investigation
+Discloses
+the
+Water
+Harvesting
+Behaviour
+of
+Mg-MOF-74
+at
+the
+Crystal
+Surface. Chem. Sci. 2025, 16, 9462-9471.
+
+[51] Wood, B. M. et al. UMA: A Family of Universal
+
+Models for Atoms. 2026; https://arxiv.org/
+abs/2506.23971.
+
+[52] Hjorth Larsen, A. et al. The Atomic Simulation
+
+Environment--a Python Library for Working
+with Atoms. J. Phys. Condens. Matter 2017,
+29, 273002.
+
+[53] Moritz, P.; Nishihara, R.; Jordan, M. I. A
+
+Linearly-Convergent Stochastic L-BFGS Algorithm. 2016; https://arxiv.org/abs/1508.
+02087.
+
+12

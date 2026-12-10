@@ -1,0 +1,1951 @@
+COFFlow: Building-Block-Based Generative Modeling for Two-
+Dimensional Covalent Organic Framework Discovery
+
+Yuanhui Pan, Yunrui Yan, Cheng Zeng, Jirui Jin, and Mingjie Liu*
+
+Cite This: Chem. Mater. 2026, 38, 10036−10049
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Two-dimensional covalent organic frameworks (2D
+COFs) are promising porous materials with vast yet largely
+unexplored design space arising from diverse building blocks (BBs)
+and crystal topologies. Efficient crystal structure prediction (CSP)
+and inverse design of 2D COFs therefore remain highly
+challenging. Here, we develop COFFlow, a flow-matching-based
+generative framework for CSP of 2D COFs. A COF-specific
+deconstruction algorithm is introduced to consistently decompose
+periodic COFs into experimentally relevant BBs across diverse
+topologies, enabling direct generative assembly of periodic
+frameworks from BB representations. Systematic evaluations
+demonstrate that COFFlow can reliably and efficiently generate
+structurally consistent and chemically valid 2D COFs. Beyond the
+commonly used match rate (MR), we further introduce validity rate (VR) to assess the chemical validity of generated structures. The
+models exhibit nontrivial extrapolation capability toward unseen BBs and crystal topologies, although preserving chemical validity
+under strong distribution shifts remains challenging. To demonstrate the practical utility of the framework, we integrated COFFlow
+with data-driven screening and inverse design of 2D COFs for methane storage. Using deliverable capacity as the target metric for
+adsorbed natural gas application, we identified several previously unreported 2D COFs with performance among the highest
+reported to date. More broadly, this work establishes a scalable framework for AI-driven discovery and design of reticular materials.
+■INTRODUCTION
+Covalent organic frameworks (COFs) constitute a rapidly
+expanding class of crystalline porous nanomaterials composed
+of organic building blocks (BBs) linked by strong covalent
+bonds.1−3 Their modular and highly tunable architectures
+enable precise control over pore size, network topology, pore
+chemistry, chemical functionality, and penetration/stacking
+order, leading to exceptional versatility across a wide range of
+applications, including gas adsorption,4,5 separation6,7 and
+storage,8,9 catalysis,10,11 sensing,12,13 drug delivery,14,15 as well
+as energy conversion and storage.16−19 In particular, twodimensional (2D) COFs, owing to their potentially extended
+π-conjugation, structural diversity, directional channels, diverse
+interlayer stacking, and chemical stability, have emerged as a
+promising platform for the aforementioned applications.20−27
+
+Despite these advantages, the exploration of 2D COFs remains
+challenging due to the immense combinatorial design space
+arising from the vast choice of organic BBs, functional group
+substitutions, network topologies, and interlayer arrangements.
+While a few experimental and hypothetical COF databases
+have been reported, such as the CURATED COFs,28 CoRE
+COF,29 ReDD-COFFEE,30 and GCOF database,31 they
+represent only a small subset of all possible structures. This
+limitation hampers efficient and systematic exploration and
+data-driven optimization of 2D COFs. Consequently, there is a
+
+pressing need for efficient and generalizable crystal structure
+prediction (CSP) methods for 2D COFs, which can accelerate
+the exploration of potential candidates for various applications
+in the underlying chemical design space. Such methods are
+essential for enabling efficient downstream high-throughput
+screening and inverse design of 2D COFs, providing a
+foundation for data-driven discovery of functional framework
+materials optimized for real-world applications.
+
+The reticular nature of COFs, assembled from modular BBs
+such as nodes and linkers, enables CSP via piecewise
+construction from constituent BBs. Conventionally, the
+reticular in silico assembly of metal−organic frameworks
+(MOFs) and COFs from BBs was often done by matching
+connection sites using human-designed/hand-crafted algorithms.31−34 While existing assembling algorithms can
+successfully construct certain MOF and COF structures, they
+generally rely on predefined connection sites for each BB,
+
+Received:
+May 26, 2026
+Revised:
+September 11, 2026
+Accepted:
+September 14, 2026
+Published: September 23, 2026
+
+Article
+pubs.acs.org/cm
+
+© 2026 The Authors. Published by
+
+American Chemical Society
+
+10036
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+limiting their applicability to precurated libraries of BBs with
+predefined connection sites. Defining these connection rules
+often requires substantial manual effort. In addition, these
+methods are typically restricted to systems containing only a
+few BBs (typically <5) per unit cell. As the number of BBs
+increases, the complexity of defining connection-site matching
+rules grows rapidly, limiting exploration of the broad design
+space.
+
+In this context, deep generative models offer a powerful
+alternative. Recent advances in diffusion models35,36 and flow
+matching models37,38 have demonstrated strong capabilities in
+generating molecules,39,40 proteins,41,42 and crystalline materials.43,44 Diffusion models iteratively denoise random noise into
+structured outputs, while flow matching models learn
+continuous-time probability flows that map simple prior
+distributions to complex target distributions, often with
+improved stability and efficiency. While the ultimate goal of
+CSP is bottom-up construction of COF materials at the atomby-atom level, the associated design space of COFs remains
+prohibitively large due to the high dimensionality of atomic
+species, positions, and lattice degrees of freedom. State-of-theart atom-by-atom generative approaches are typically limited to
+systems containing up to ∼100−200 atoms per unit cell,43,45
+
+whereas COFs and MOFs often contain a few hundred to over
+a thousand atoms per unit cell, posing significant challenges for
+direct atom-by-atom generation.
+
+This scalability limitation motivates an alternative strategy
+based on BB-level generation, in which these large porous
+crystal structures are constructed from constituent BBs rather
+than generated atom by atom. For example, SmVAE is based
+on a variational autoencoder architecture that embeds reticular
+fragments and lattice topology into a continuous latent space,
+from which new frameworks can be sampled and decoded.46
+
+GHP-MOFassemble uses a diffusion model to generate new
+organic linkers, which are subsequently assembled with
+predefined metal nodes and lattice topologies to construct
+new MOFs.47 MOFDiff uses a coarse-grained diffusion model
+to generate the coordinates and identities of BBs, followed by a
+connection-site matching process and force field relaxation.48
+
+BBA MOF Diffusion predicts individual BBs and crystal
+topologies, which are subsequently assembled into MOF unit
+cells using PORMAKE.49,50 Notably, the MOFFlow series
+directly predict the translations and rotations of BBs, as well as
+the lattice parameters.51,52 Those models eliminate the need to
+predefine connection sites and provide a more flexible and
+scalable framework, enabling the construction of complex unit
+cells with potentially more BBs. These advancements benefit
+from the fact that framework deconstruction has been
+extensively explored for MOFs, where chemically meaningful
+building blocks or reticular fragments are extracted to facilitate
+structural analysis, database construction, and generative
+
+modeling.53−55 However, despite these advances, analogous
+generative models tailored specifically for COFs remain largely
+unexplored. Direct deployment of MOF-based deep generative
+models to COFs is nontrivial because COFs lack metal nodes
+and exhibit distinct bonding motifs, making consistent
+definitions of BBs more difficult. Ensuring reliable and
+chemically valid reassembly of BBs into periodic COF
+structures introduces further complexity due to a much
+broader diversity of organic linkage chemistries, motivating
+the development of COF-specific methodologies.
+
+In this study, we developed a robust deconstruction
+algorithm to consistently decompose COF unit cells into
+constituent BBs, enabling downstream generative modeling.
+Importantly, the algorithm is designed to recover BBs that
+resemble experimentally relevant monomers or precursors,
+thereby facilitating chemical interpretability. Building upon this
+representation, we adapted the MOFFlow architecture51 for
+2D COFs, trained on the GCOF database,31 resulting in the
+COFFlow models. We further designed three different training
+strategies and systematically evaluated their performances. As a
+baseline, COFFlow-base, was trained using a standard random
+train−valid−test split over the full processed dataset.
+Considering COFs are assembled from organic BBs spanning
+diverse crystal topologies, we further constructed two more
+data-splitting strategies by holding out either specific BBs or
+crystal topologies from the training set. The resulting models
+are denoted as COFFlow-BB and COFFlow-Topo, respectively.
+This design enables systematic evaluation of the model's
+extrapolation capability toward unseen BBs and crystal
+topologies. Such distribution shifts have recently been
+recognized as a major challenge for machine learning models,
+yet remain largely unexplored in generative models for large
+crystalline systems such as MOFs and COFs.56,57 In addition,
+existing evaluations of generative models for CSP primarily rely
+on match rate (MR), which quantifies the proportion of
+generated structures that match with reference structures.
+However, we found that structural matching alone does not
+guarantee chemical validity, and unmatched structures may still
+represent chemically reasonable frameworks. We therefore
+proposed the validity rate (VR) as a complementary metric to
+independently assess the structural and chemical validity of the
+generated 2D COFs. To demonstrate the practical utility of
+generative AI for 2D COFs discovery, we integrated COFFlow
+in an application-driven high-throughput screening workflow,
+using methane storage as a case study. Through this workflow,
+we designed and identified several 2D COF structures with
+superior methane-storage performance, demonstrating its
+capability to discover promising materials beyond existing
+databases. Overall, the COFFlow models with the integrated
+closed-loop workflow establish an efficient, scalable, and
+generalizable approach for AI-accelerated structure generation
+
+Figure 1. Inference trajectory of COFFlow. Visualization of the assembly process for an example COF structure from t = 0 to 1. The centroids of
+the building blocks at each time step are shifted to the center of the lattice for visual clarity.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10037
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+and functional design of 2D COFs and other reticular
+materials, for improved real-world applications. To facilitate
+broad adoption and community-involvement, we developed a
+user-friendly graphical web interface for the use of our
+COFFlow models for AI-accelerated assembly of 2D COFs,
+which can be accessed via https://cofflow.vercel.app/.
+■METHODS
+
+Generative Model Architecture
+Our generative model for 2D COF CSP, termed COFFlow, is based
+on the MOFFlow architecture.51 In this framework, each BB is
+represented using graph-based encodings that capture connectivity,
+reactive sites, chemical environments, and geometric constraints.
+COFFlow model is trained to predict relative rotations, translations,
+and lattice parameters required to assemble rigid BBs into periodic
+crystalline frameworks. The inference trajectory, shown in Figure 1,
+provides a visual illustration of the progressive assembly of 2D COF
+crystal structures from constituent BBs by COFFlow model.
+
+Specifically, the MOFFlow framework applies Riemannian flow
+matching to crystal structure generation by leveraging the modular
+representation of crystalline materials in terms of rigid BBs. Instead of
+directly modeling atomic coordinates and generating crystal structures
+in an atom-by-atom manner, MOFFlow represents the crystal
+structure using the BB-level representation,
+=
+S
+B q
+( ,
+,
+, ), where
+B denotes the set of M BBs, q ∈SO(3)M represents rotations,
+
+M
+3
+represents translations, and
+denotes the lattice parameters.
+The generative model is formulated as a conditional continuous
+normalizing flow:37,38
+
+|
+p q
+B
+( ,
+,
+)
+(1)
+
+which maps simple prior distributions over rotations, translations, and
+lattice parameters to the target crystal structure distribution. To
+construct the conditional flow, MOFFlow defines interpolation paths
+for each component along the geodesic path of the corresponding
+Riemannian manifold,
+
+=
+=
++
+=
++
+q
+t
+q
+t
+t
+t
+t
+exp ( log ( )),
+(1
+)
+,
+(1
+)
+t
+q
+q
+t
+t
+1
+0
+1
+0
+1
+0
+0
+(2)
+
+where expq and logq are the exponential and logarithmic maps at point
+q, respectively. The corresponding conditional vector fields can be
+obtained by calculating the time derivatives,
+
+|
+=
+|
+=
+|
+=
+u q q
+
+q
+
+t
+u
+t
+u
+t
+(
+)
+
+log ( )
+
+1
+,
+(
+)
+1
+,
+(
+)
+1
+t
+t
+
+q
+
+t
+t
+
+t
+
+t
+t
+
+t
+1
+
+1
+1
+1
+1
+1
+t
+
+(3)
+
+Instead of learning the vector fields directly, MOFFlow trains a neural
+network Fθ to predict the clean target variables q
+( ,
+, )
+1
+1
+1 , expressed as
+
+=
+q
+F S
+( ,
+,
+)
+( ;
+)
+t
+1
+1
+1
+, from the intermediate MOF structure
+=
+S
+q
+B
+( ,
+,
+,
+)
+t
+t
+t
+t
+. The training objective is defined as
+
+=
++
++
+Ä
+
+Ç
+
+ÅÅÅÅÅÅÅÅÅÅ
+É
+
+Ö
+
+ÑÑÑÑÑÑÑÑÑÑ
+
+t
+
+a
+q
+q
+b
+c
+( )
+1
+(1
+)
+
+(
+log ( )
+log ( )
+
+)
+
+S t
+q
+q
+,
+2
+1
+1
+
+2
+1
+1
+2
+
+1
+1
+2
+
+t
+t
+1
+
+(4)
+
+where S1 is chosen from the target data, t follows the uniform
+distribution along [0,1], and a, b, and c are loss weighting coefficients.
+
+The MOFFlow architecture enables SE(3)-invariant, efficient, and
+scalable crystal structure generation by modeling rigid body
+transformations while significantly reducing the dimensionality of
+the generative problem from atom-wise approaches to BB-wise rototranslations (i.e., from 3N to 6M, where N is the total number of
+atoms and N ≫M), in addition to the 6 lattice parameters (lengths
+and angles). Additional details of the MOFFlow model are provided
+in the Supporting Information (SI) Section S1, while a comprehensive
+description can be found in the original work.51
+
+Structural Refinement
+The selected 2D COF structures for methane storage application were
+geometrically optimized using density functional theory (DFT) prior
+to the final gas uptake calculations. The COF structures that were
+assembled with the COFFlow models could be further refined
+manually with Avogadro if needed,58 depending on the generated
+structural integrity and validity. Geometry optimizations were
+performed using the Vienna Ab initio Simulation Package (VASP),
+version 6.4.3.59,60 The PBE functional61 with the projector-augmented
+wave (PAW) and D3(BJ) dispersion correction were applied.62−66 A
+plane-wave basis set with an energy cutoff of 520 eV was used in all
+calculations. The convergence criteria for the energies and forces were
+set to 1 × 10−5 eV and 0.05 eV Å−1, respectively. Γ-centered k-point
+grids67 with a k-point resolution of 2π × 0.03 Å−1 were used. The Γcentered k-point grids were generated using VASPKIT.68 The atomic
+structures are visualized via VESTA.69 During the geometry
+optimization of periodic systems using one-layer (AA stacking) or
+two-layer (AB stacking) unit cells, the lattice lengths and atomic
+coordinates were relaxed while the lattice angles were fixed to preserve
+the lattice shapes. Idealized AA and AB stacking were adopted to
+systematically compare their effects on methane storage, rather than
+to determine the thermodynamically most favorable stacking of each
+COF. Relaxing the lattice angles may lead to inclined or slipped
+stacking configurations, which are often energetically more favorable
+in 2D COFs,70,71 complicating direct comparison between AA and AB
+stacking. Future studies incorporating variable-cell relaxations,
+thermodynamic effects, and inclined stacking geometries may provide
+a more comprehensive understanding of stacking-dependent
+structure−property relationships.
+Methane Uptake
+To compute the methane (CH4) uptake in COFs, we performed
+grand canonical Monte Carlo (GCMC) simulations with the RASPA2
+simulation code.72 A total of 10,000 and 20,000 cycles were set for
+initialization and subsequent production GCMC simulations,
+respectively. For each COF, the helium void fraction was determined
+by probing the COF with helium using the Widom insertion
+method.73 Since CH4 has negligible electrostatic interactions (the lack
+of monopole, dipole, or quadrupole electric moments) due to its
+neutrality and symmetry, only Lennard-Jones (LJ) interactions were
+considered. The LJ 12−6 parameters for CH4 as a united-atom are
+from the DACNIS united-atom force field,74 as fitted to the
+experimental vapor−liquid coexistence curves of CH4, similar to the
+TraPPE-UA force field.75 The DREIDING force field was used for the
+LJ interactions involving the COF atoms.76 Cross-interactions
+between nonidentical atom types were computed using the standard
+Lorentz−Berthelot mixing rules. The LJ potentials are truncated at a
+cutoff (rcut) of 12 Å and shifted so that the energy at rcut is zero, as
+implemented in both the DREIDING and DACNIS force fields.
+
+The GCMC simulations were performed using rigid framework
+structures, consistent with common practice in high-throughput
+screening studies of porous materials.77,78 Although framework
+flexibility may affect adsorption behavior for some systems, the 2D
+COFs considered here are generally expected to exhibit relatively
+limited large-amplitude structural flexibility due to their highly
+conjugated covalent networks. Consequently, the reported methanestorage performance should be viewed primarily as a screening metric
+for identifying promising candidates, while more rigorous treatment of
+framework flexibility may be considered in future studies.
+
+Adsorbed natural gas performance is commonly evaluated using the
+deliverable capacity (DC), defined as the difference in methane
+uptake between the storage pressure (usually 65 bar) and depletion
+pressure (usually 5.8 or 5 bar).30,79 In this work, the DC of CH4,
+corresponding to a storage pressure at 65 bar and a depletion pressure
+at 5.8 bar, in units of v(STP)/v (i.e., volume of CH4 under standard
+temperature and pressure that can be delivered per volume of host
+materials), is calculated using79
+
+=
+M
+DC
+(
+)
+65bar
+5.8bar
+CH
+
+COF
+
+CH
+4
+
+4
+(5)
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10038
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+where σ represents the total CH4 uptake in units of mol/kg as
+calculated by the GCMC simulations, MCH
+d4 is the molar mass of
+methane in units of kg/mol, ρCOF stands for the COF density, and
+ρCH
+d4 equals 0.717 kg/m3, the density of CH4 at STP. All GCMC
+simulations were done at 298 K. The CH4 fugacity was computed
+from the pressure using its critical properties: Tc = 190.564 K, Pc =
+4599.2 kPa, and acentric factor ω = 0.01142, using the Peng−
+Robinson equation of state,80 as implemented in the RASPA2 package
+and adopted in previous studies.72,81 Unit cells were replicated until
+all the perpendicular cell lengths were larger than twice the rcut.
+■RESULTS AND DISCUSSION
+
+Crystal Structure Deconstruction for COFs
+
+To prepare training data for COFFlow models, we developed a
+robust and chemically consistent deconstruction algorithm that
+systematically disassembles each COF into its constituent BBs
+(Figure 2). Based on the recently reported deCOFpose
+framework,82 we adapted and extended its core concepts to
+accommodate the structural diversity, bonding motifs, and
+periodicity inherent to COFs (See SI Section S2.2 for more
+details). We developed a chemically grounded and periodicityaware deconstruction framework that enables consistent BB
+extraction for downstream generative modeling. Importantly,
+the procedure is designed to recover fragments that resemble
+experimentally relevant monomers or precursors, thereby
+ensuring chemical interpretability. Specifically, the algorithm
+is informed by common synthetic strategies and representative
+linkage chemistries in COFs, such as boroxine, boronate ester,
+imine, imide, azine, triazine, imidazole, and β-ketoenamine
+linkages.83−85
+
+The deconstruction algorithm follows a set of chemically
+intuitive and empirically derived rules, which can be further
+extended as needed. First, candidate bonds for cleavage are
+identified using strict bond-type criteria that are fully periodicboundary-condition (PBC) aware. Only bonds that are not
+part of small rings (typically 4-, 5-, or 6-membered rings) are
+considered for cutting, thereby avoiding disruption of aromatic
+cores and preventing the generation of chemically implausible
+fragments. Second, the algorithm incorporates pattern-based
+matching to identify characteristic linker−node connections,
+including BOO, NOO, NBB, NCC, SiOO, and
+CNN motifs, which are commonly observed in COF linkage
+chemistries.83−85 Third, NN bonds are cleaved only when
+
+they do not belong to small rings, preserving stable diazine or
+diazole motifs. Fourth, selected CN bonds are cleaved when
+the carbon atom resides in a 6-membered aromatic ring and
+the nitrogen atom is neither part of a 5- or 6-membered ring
+nor associated with functional groups such as NHH or 
+NOO. In addition, bond-cutting operations that would result
+in isolated single atoms are explicitly rejected to maintain
+chemical validity.
+
+We employed the GCOF database, which comprises
+166,684 2D COF structures,31 as the foundation for
+constructing the dataset for COFFlow model. Prior to model
+training, the GCOF database was subjected to extensive data
+cleaning, including deduplication and validity checks (SI
+Section S2.1), to minimize potential data leakage arising
+from duplicate or highly similar structures. Although the
+current sequence was optimized using the GCOF database, the
+underlying design principles are expected to be transferable to
+other COF databases. Applying this procedure to the cleaned
+and processed dataset yields 787 unique BBs, with
+representative examples shown in Figure S1, highlighting
+both the diversity of the GCOF database and the vast design
+space of 2D COFs. The deconstructed building blocks
+obtained in this work are chemically consistent with the
+genetic structural units used in the original GCOF
+construction. Both approaches are guided by common COF
+reaction and linkage chemistries, and both preserve characteristic motifs such as BOO, CNN, NBB, NCC, NOO, and SiOO.
+However, unlike the GCOF construction procedure, which
+relies on predefined reactive sites or virtual connection points
+for assembly, our deconstruction algorithm extracts building
+blocks directly from periodic COF structures without requiring
+explicit definition of such connection sites.
+
+Collectively, these rules ensure that the resulting fragments
+(i) preserve chemically meaningful motifs associated with
+linker and node units, (ii) resemble monomeric BBs
+commonly employed in experimental COF synthesis, and
+(iii) remain consistent across diverse COF topologies and
+chemistries within the GCOF database. This systematic and
+chemically grounded deconstruction strategy provides a
+reliable foundation for constructing high-quality training data
+sets for CSP tasks and enables robust fragment-based
+generative modeling of 2D COF structures.
+
+Figure 2. Workflow for deconstructing COF unit cells into the corresponding building blocks.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10039
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Reliable and Efficient Generation of 2D COFs
+
+To evaluate the performance and generalization capability of
+the generative model, COFFlow was trained and evaluated
+under three different data-splitting strategies. In the first
+strategy, denoted as COFFlow-base, the full processed dataset
+was randomly split into training, validation, and test sets. Since
+COFs can be assembled from organic BBs with distinct crystal
+topologies, we further constructed two more challenging
+splitting schemes by holding out either specific BBs or crystal
+topologies from the training set (Figure 3), resulting in the
+COFFlow-BB and COFFlow-Topo models, respectively. Further details can be found in SI Section S1.3.
+
+Following the MOFFlow work,51 we first evaluated model
+performance using match rate (MR) and root-mean-square
+error (RMSE). MR is defined as the proportion of generated
+structures that match reference structures, while RMSE
+quantifies the root mean squared displacement normalized
+by the average free length per atom (See SI Section S2.3 for
+more details). The COFFlow models achieve reliable and
+efficient generation of structurally consistent 2D COF
+structures. As shown in Table 1, for the COFFlow-base
+model, generating each structure in the standard test set once
+(one sample, 12,523 structures) yields a high MR of 69.22%
+with a low RMSE of 0.1077. Consistent with intuitions,
+generating five samples per structure and selecting the best
+results improves the MR to 83.85% and reduces the RMSE to
+0.0926. Similarly, the COFFlow-BB and COFFlow-Topo
+models achieve performance comparable to the COFFlowbase model on the corresponding standard test sets (11,482
+and 11,277 structures, respectively), indicating consistent,
+robust, and reproducible predictive capability. For reference, in
+MOF generation, Kim et al. reported that MOFFlow achieves
+MR and RMSE values of 31.69% and 0.2820 using one
+generated sample, and 44.75% and 0.2694 using five samples,
+respectively.51 These results outperform both traditional
+optimization-based methods as well as the atom-by-atom
+generative framework DiffCSP.45 However, we note that these
+results are not directly comparable due to differences in data
+sets, such as material types, diversity, and structural complexity.
+
+Nevertheless, our high MR values highlight the exceptional
+structural consistency and reliability of the generated structures
+as compared with ground truths. Beyond overall performance
+metrics, we examined the dependence of MR on structural
+complexity, quantified by the number of atoms and the
+number of BBs per unit cell (Figure S5). Consistent with prior
+observations,51 the MR decreases as structural complexity
+increases, reflecting the greater difficulty in generating larger
+and more intricate unit cells.
+
+To further assess model performance, using the COFFlowbase model as an example, we evaluated key geometric and
+structural properties, including largest cavity diameter and pore
+limiting diameter, volumetric and gravimetric surface area,
+gravimetric and volumetric void fraction, and density (details
+are in the SI Section S2.4). Following the original MOFFlow
+protocol, all generated structures were included without
+filtering for matching or validity. Overall, the generated
+structures reproduce the reference property distribution well
+(Figure 4), supporting the quality and reliability of the
+COFFlow model, although some properties, such as gravimetric
+surface area and volumetric void fraction, show somewhat less
+agreement (Figure S4), likely due to their greater sensitivity to
+structural quality.
+
+Notably, we found that the average generation time per
+structure (five samples) for the COFFlow models is ∼0.6 s
+(Table 1), which is approximately an order of magnitude faster
+than the original MOFFlow implementation. This speedup
+arises from the use of the Batch implementation, which is
+more efficient for both training and inference than the
+TimestepBatch implementation, as discussed in the
+MOFFlow study.51 The COFFlow models demonstrate a
+substantial computational advantage over both traditional
+optimization-based CSP methods and atom-by-atom generative models such as DiffCSP.45,51 While conventional CSP
+approaches often require hundreds to thousands of seconds for
+large unit cells, DiffCSP still requires on the order of tens of
+seconds for structure generation. This efficiency largely stems
+
+Figure 3. Structural illustration of the excluded building blocks (one
+node and one linker) for the COFFlow-BB model, and representative
+structures for the corresponding excluded topologies of topo-1 and
+topo-2, respectively, for the COFFlow-Topo model. Color code: green
+for B, red for O, gray for C, pink for H, light blue for F, and dark blue
+for N.
+
+Table 1. Model Performancea
+
+model
+test set
+
+# of
+samples
+
+MR
+(%, ↑)
+
+RMSE
+
+(↓)
+
+VR (%,
+
+↑)
+
+avg.
+time
+
+(s)
+
+COFFlow-
+
+base
+
+standard
+1
+69.22
+0.1077
+24.93
+-
+5
+83.85
+0.0926
+0.61
+COFFlow-
+
+BB
+
+standard
+1
+69.74
+0.0856
+44.90
+5
+84.06
+0.0649
+0.58
+unseen
+
+node
+
+1
+31.36
+0.2585
+0.01
+5
+44.73
+0.2554
+0.63
+unseen
+
+linker
+
+1
+37.36
+0.1201
+20.28
+5
+51.10
+0.1126
+0.74
+COFFlow-
+
+Topo
+
+standard
+1
+71.55
+0.0805
+48.96
+5
+85.48
+0.0591
+0.60
+unseen
+
+topo-1
+
+1
+27.05
+0.2042
+1.62
+5
+41.33
+0.2053
+0.64
+unseen
+
+topo-2
+
+1
+58.95
+0.2398
+0.19
+5
+74.89
+0.2304
+0.40
+aPerformance for the CSP task for 2D COFs in the test sets of the
+COFFlow models. The COFFlow-BB and COFFlow-Topo are trained
+on datasets with specific types of building blocks (BB) and crystal
+topologies (Topo) excluded, respectively, as compared to the
+standard COFFlow-base model. MR is the match rate and RMSE is
+the root mean squared error; VR is the validity rate. The avg. time is
+the average generation time per structure. - indicates not available.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10040
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+from the fact that COFFlow (same as the MOFFlow)
+assembles based on rigid BBs, rather than generating structures
+atom by atom, thereby significantly reducing the complexity of
+the construction process.
+
+Importance of Chemical Validity Metric in Generative
+Models
+
+Beyond the structural matching metric MR, evaluating the
+physical and chemical validity of generated structures is
+essential, as structural matching alone does not guarantee valid
+structures. The validity is also important when targeting novel
+materials where ground truth references are unavailable, which
+is especially common in materials discovery and design
+processes. However, this metric remains largely overlooked
+in deep generative models for large crystalline systems such as
+MOFs.51 Here, we introduce the validity rate (VR), defined as
+the proportion of generated structures that satisfy predefined
+chemical and physical validity criteria and are determined as
+valid. Additional details can be found in the SI Section S2.3.
+
+The COFFlow models are capable of generating chemically
+valid structures. As shown in Table 1, COFFlow-base achieves a
+VR of 24.93% with one sample generation. Since VR was
+evaluated only for single-sample generation in the present
+work, this value should be regarded as a conservative estimate.
+Although not explicitly evaluated here, the corresponding bestof-N VR would be expected to improve under multiple
+independent generations, analogous to the observed trend for
+MR. Interestingly, the COFFlow-BB and COFFlow-Topo
+models show higher VR values of 44.90% and 48.96% on the
+corresponding standard test sets compared to the COFFlowbase model. This trend is likely related to the reduced data
+complexity in the training and testing of the COFFlow-BB and
+COFFlow-Topo models, with portions of the full processed
+dataset excluded. We further analyzed the dependence of VR
+on structural complexity, quantified by the number of atoms
+
+and BBs per unit cell, analogous to MR (Figure S5). Similarly,
+VR decreases as structural complexity increases, reflecting the
+greater difficulty in generating larger and more complex unit
+cells. We also observed that MR is generally higher than VR,
+indicating that commonly used matching tolerances (e.g.,
+normalized site tolerance stol = 0.5) are relatively permissive
+and may classify structures as matched despite limited chemical
+validity (Table 1).
+
+To better understand this relationship, we tightened the
+matching tolerance and evaluated the resulting metrics (Table
+2). Under the stricter criterion of stol = 0.08, the MR of
+
+COFFlow-base decreases to 25.90%, closely aligning with its
+VR. Specifically, the proportion of structures that are both
+matched and valid among all matched structures, (M&V)/M,
+increases from 34.76 to 53.96% as stol is reduced from 0.5 to
+0.08, indicating improved consistency and overlap between
+match and validity. However, a substantial fraction of matched
+structures remains chemically invalid even under tighter
+criteria. At the same time, the (M&V)/V ratio decreases
+from 96.51 to 56.05%, indicating that many chemically valid
+structures fail to satisfy the tighter matching tolerances. Since
+validity is evaluated independently of the structural matching
+
+Figure 4. Property distributions. Comparisons of the distributions of (a) largest cavity diameter, (b) volumetric surface area, (c) gravimetric void
+fraction, and (d) density for ground truth and COFFlow-base model on structures in the standard test set, without filtering for matching or validity.
+The distributions are histograms smoothed by kernel density estimation.
+
+Table 2. Performance Comparison of the COFFlow Models
+Using Different Normalized Site Tolerance (stol) Values in
+the Calculation of MR
+
+COFFlow-base
+COFFlow-BB
+COFFlow-Topo
+
+stol
+0.5
+0.08
+0.5
+0.08
+0.5
+0.08
+MR (%)
+69.22
+25.90
+69.74
+43.51
+71.55
+46.16
+VR (%)
+24.93
+44.90
+48.96
+(M&V)/M
+34.76
+53.96
+60.41
+82.25
+64.53
+86.07
+(M&V)/V
+96.51
+56.05
+93.83
+79.71
+94.31
+81.16
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10041
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+tolerance, tightening the matching criterion primarily reclassifies some chemically valid structures as nonmatching due to
+larger geometric deviations from the reference, while leaving
+their validity unchanged. Consequently, the number of
+matched-and-valid structures decreases whereas the total
+number of valid structures remains essentially unchanged,
+leading to a reduction in the (M&V)/V ratio. Together, these
+observations highlight the complementary nature of MR and
+VR in assessing generative model performance. Similar trends
+are observed for the COFFlow-BB and COFFlow-Topo models
+(Table 2).
+
+The representative examples illustrating the relationships
+between match and validity are shown in Figure 5. Figure 5a
+
+shows a generated structure that both matches the ground
+truth and satisfies all validity criteria. The structure in Figure
+5b is classified as matched but not valid because one building
+block is slightly displaced from its neighboring building blocks,
+resulting in incomplete connectivity (e.g., highlighted by the
+orange circle). Consequently, the framework contains isolated
+building blocks and is classified as a 0D structure by the
+dimensionality analysis, thereby failing the validity criteria.
+This example highlights the limitations of the relatively loose
+matching criteria, which can still consider a structure
+geometrically matched despite local connectivity defects.
+Additional examples are provided in Figure S6. Figure 5c
+demonstrates that chemically valid structures may not
+
+Figure 5. Comparison of representative examples between the ground truth (top) and the generated COF structures by the COFFlow-base model
+(bottom), including (a) matched and valid, (b) matched but not valid, (c) not matched but valid, and (d) not matched nor valid. The orange
+circles highlight the discrepancies. The dashed lines represent the periodic boundaries. Color code: green for B, red for O, gray for C, pink for H,
+light blue for F, cyan for Cl, and dark blue for N.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10042
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+necessarily satisfy the matching criteria. This behavior is
+commonly observed in systems containing BBs with
+asymmetric functionalization, where multiple distinct but
+chemically valid assembly configurations can arise (orange
+circle in Figure 5c). Such variations can lead to large geometric
+deviations from the reference structure, resulting in high
+RMSE values and classification as unmatched structures,
+despite being chemically valid. Additional examples are
+provided in Figure S7. Figure 5d illustrates a failure case in
+which the generated structure is neither matched nor valid due
+to substantial atomic displacements and structural discontinuities.
+
+Collectively, these results indicate that MR and VR are
+correlated but capture distinct aspects of generative model
+performance. MR, which is based on RMSE, reflects the
+average effect and global geometric agreement between
+generated and reference structures, whereas VR evaluates
+chemical validity by assessing both local constraints (e.g.,
+reasonable interatomic distances and valence) and global
+structural integrity (e.g., connectivity and dimensionality). The
+observed discrepancies between these metrics can often be
+interpreted based on the underlying structural differences. For
+example, valid but nonmatching structures may arise from
+alternative chemically reasonable assemblies, such as different
+orientations of asymmetric building blocks, whereas matching
+but invalid structures are commonly associated with local
+connectivity defects, unreasonable interatomic distances,
+violations of chemical valence, or other local geometric
+inconsistencies. These examples illustrate several representative
+categories observed in this work, although a more systematic
+classification of all mismatch cases could provide further
+
+insight into model behavior and remains an interesting
+direction for future study. Therefore, the two metrics are
+complementary and together provide a more comprehensive
+evaluation of generative model performance.
+
+Overall, the COFFlow model is capable of generating
+chemically valid crystalline COF structures directly from
+BBs, satisfying interatomic distance, valence, and connectivity
+constraints. This capability establishes a strong foundation for
+high-throughput screening and property-guided generative
+design of 2D COFs and other functional reticular materials.
+Although some generated structures exhibit larger geometric
+deviations or imperfect assembly, others are very close to
+chemically valid configurations, with invalidity arising from
+only a small number of local distance or connectivity defects
+(e.g., see Figure 5b). Such structures can, in principle, be
+identified by the validity-check module and further refined
+using atomic editing tools such as Avogadro,58 or optimized
+using classical force fields, DFT, or machine learning
+interatomic potentials (MLIPs). In this work, however, we
+intentionally evaluated the generated structures prior to any
+postgeneration correction in order to assess the intrinsic
+performance of the generative model. These observations also
+highlight opportunities for further improving model performance through enhanced model architectures, expanded training
+datasets, and automated postgeneration refinement strategies.
+
+Meaningful Extrapolation Capability on Unseen Building
+Blocks and Topologies
+
+Evaluating extrapolation toward unseen BBs and crystal
+topologies is critical for COF generative models. However,
+such distribution shifts remain particularly challenging for
+
+Figure 6. Overall scheme of the proposed AI-accelerated workflow for the discovery and design of 2D COFs. Building blocks are first curated by
+disassembling existing 2D COF structures from databases such as GCOF and CoRE COF, and are subsequently used to train the COFFlow models
+for structure assembly. The 2D COF structures are then subjected to validity check and refinement, including evaluation of physical and chemical
+validity and refinement via geometry optimization. Finally, validated structures are screened for target real-world applications, exemplified here by
+adsorbed natural gas (ANG) storage. The screening outcomes can provide iterative feedback to guide subsequent selection and design of building
+blocks, enabling a closed-loop, AI-driven discovery process.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10043
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+machine learning approaches and have been largely unexplored
+in deep generative models for large systems such as MOFs and
+COFs.56,57 Our results suggest that, although the models retain
+some extrapolation capability toward unseen BBs and crystal
+topologies, both MR and VR decrease substantially relative to
+those for the standard test sets, highlighting the challenges of
+generative modeling under strong distribution shifts.
+
+The COFFlow-BB model demonstrates nontrivial extrapolation capability toward unseen BBs (Table 1). When
+evaluated on structures containing the unseen node (8,127
+structures), the model achieves MR values of 31.36 and
+44.73% for one and five generated samples, respectively. In
+contrast, performance on the unseen linker (2,184 structures)
+is notably better in both MR and VR. Specifically, VR drops to
+a negligible value (0.01%) for the unseen node, while
+remaining comparatively higher (20.28%) for the unseen
+linker. This difference likely arises from the greater structural
+similarity between the excluded linker and the linkers present
+in the training set, indicating that the unseen linker setting
+represents a less strong extrapolation task than the unseen
+node settings. See SI Section S1.3 for more discussions on the
+structural similarity. Overall, the COFFlow-BB results highlight
+that, the model can extrapolate to unseen BBs with moderate
+structural matching performance, while preserving chemical
+validity under strong distribution shifts remains highly
+challenging. Additional analyses in the SI show trends
+consistent with the COFFlow-base model, including decreasing
+MR and VR with increasing structural complexity and
+consistently lower VR values relative to MR, with representative generated structures included (Figures S8−S18).
+
+In the topology-holdout setting, the COFFlow-Topo model
+shows markedly different performance between the unseen
+topo-1 (8,887 structures) and topo-2 (1569 structures) test
+sets, with substantially better results for topo-2. This
+discrepancy is likely related to differences in structural
+complexity, as structures in topo-1 generally contain more
+atoms and BBs per unit cell than those in topo-2 (Figure S3),
+making accurate generation more difficult. Notably, VR
+decreases sharply to 1.62% for topo-1 and 0.19% for topo-2,
+indicating that preserving chemical validity under strong
+topology extrapolation remains highly challenging, similar to
+observations for the COFFlow-BB model. Overall, the COF-
+Flow-Topo model demonstrates moderate extrapolation
+capability, achieving MR values exceeding 27% on unseen
+topologies. However, the consistently low VR values highlight
+the difficulty of generating chemically valid structures under
+strong distribution shifts, particularly for unseen crystal
+topologies. Additional analyses in the SI show trends similar
+to those observed for COFFlow-BB, including moderate MR
+but negligible VR across increasing structural complexity
+(Figures S19−S29).
+
+Demonstration of AI-Accelerated 2D COFs Design
+
+To demonstrate the potential of COFFlow for AI-driven 2D
+COF discovery, we integrated COFFlow into an AI-accelerated
+closed-loop workflow (Figure 6) that can be adapted to various
+downstream applications, including adsorbed natural gas
+(ANG), gas separation, etc. In this workflow, BBs can be
+first curated by disassembling existing 2D COF structures from
+existing databases and used to train the COFFlow model for
+new 2D COF crystal structure assembly. The 2D COF
+structures, obtained from available databases and/or assembled
+with the COFFlow model, will then undergo the validity check
+
+and optional structural refinement. Validity can be assessed
+using the same criteria as the VR, including valence,
+interatomic distance, connectivity, and dimensionality analyses
+(SI Section S2.3). Structures that pass validity checks can be
+directly used for property evaluation. For invalid structures
+with minor geometric defects, such as incomplete connectivity
+or invalid dimensionality, light structural refinement through
+manual editing (e.g., Avogadro58) or geometry optimization
+using DFT, force fields, and/or MLIPs can be used to recover
+chemically valid structures. Structures with substantial
+structural defects will instead be discarded or regenerated.
+Importantly, property evaluation for real-world applications
+will involve a screening procedure, with the outcomes
+providing iterative feedback to guide subsequent BB selection
+and design, enabling the discovery of high-performance 2D
+COFs via a closed-loop, AI-driven workflow.
+
+In this work, ANG is selected as a representative
+demonstration of the proposed AI-accelerated closed-loop
+workflow. Methane storage is an important application for
+porous materials due to the growing interest in natural gas as a
+cleaner alternative fuel.86 Among existing storage strategies,
+ANG storage offers significant advantages over liquefied
+natural gas (LNG) and compressed natural gas (CNG) by
+enabling methane storage under moderate pressures and
+temperatures.33,87,88 COFs have emerged as promising
+adsorbent materials for ANG application, owing to their
+intrinsic porosity, high surface area, and low density.77−79,89 In
+this study, we evaluate CH4 storage performance using the DC
+between 65 and 5.8 bar, as discussed in the Methods section.
+The U.S. Department of Energy (DOE) has proposed a target
+DC of 180 v(STP)/v for methane storage.89 However, the
+performance of reported top-performing 2D COFs is typically
+limited to ∼160 v(STP)/v. For instance, Mendoza-Cortés et
+al. reported a DC of ∼145 v(STP)/v for COF-8 (5−65 bar),89
+
+while De Vos et al. identified a maximum DC of ∼155
+v(STP)/v within the ReDD-COFFEE database.30 More
+recently, Yu et al. reported a DC of 156 v(STP)/v for GZU-
+1a (5−65 bar), among the highest experimentally reported
+values for 2D COFs.90 Although some computational studies
+predict significantly higher DC values, they often rely on
+unphysically large interlayer spacings. For example, Mercado et
+al. reported 2D COFs with DC values exceeding 180 v(STP)/
+v, meeting the DOE target, with the best one showing 202
+v(STP)/v.79 However, we found that their structures typically
+exhibit high interlayer spacings of ∼10 Å, which are not
+physically realistic under normal conditions. Similarly, Tong et
+al. demonstrated that virtually increasing interlayer spacing can
+significantly enhance DC, yielding values in the range of 200−
+350 v(STP)/v,91 though such spacings exceed the typical range
+of 3−4.5 Å observed in experimentally accessible 2D COFs.
+Therefore, such cases are excluded from the present analysis
+and discussion.
+
+While surface area may often be deemed to be the primary
+design strategy for discovering high-performance COFs for
+ANG, we note that it is not the only important factor.79,91
+
+Established design principles for high-performing COFs in
+ANG suggest a framework density of ∼0.4 g/cm3, a gravimetric
+surface area of 4000−6000 m2/g, and high volumetric surface
+area.79,91 Guided by the aforementioned principles, we
+screened the 2D COFs in the standard test set (12,523
+structures) of the COFFlow-base model. We did not screen the
+full cleaned database (∼125k structures) due to the
+consideration of computational costs. Previous studies suggest
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10044
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+that methane storage performance in 2D COFs is highly
+sensitive to stacking arrangements.92 While many reported
+high-performing 2D COFs adopt AA- or near AA-stacking,
+screening analyses of databases such as CoRE COF (v7.0)
+indicate that structures with exceptionally high DC values are
+often associated with slipped or AB-stacked configurations.29,92
+
+Motivated by these observations, we evaluated both AA- and
+AB-stacked configurations for the screened structures, where
+AB stacking was generated by laterally shifting neighboring
+layers relative to the AA-stacked counterpart. See Section SI
+Section S2.5 for more details. We note that although slipped or
+inclined stacking is often energetically favorable,70,71 alternative stacking configurations such as AB stacking could be
+experimentally realized under suitable conditions.24,93,94
+
+Here an iterative feedback loop was implemented in a
+human-in-the-loop manner: high-performing 2D COFs identified through screening were analyzed to identify promising
+BBs and structural motifs. These insights, together with
+chemical intuition and domain knowledge, were then used to
+select BBs and design new COF candidates for subsequent
+generation and evaluation. The top 2D COF candidates for
+ANG were geometrically optimized using DFT prior to the
+final gas uptake calculations. Through this combined strategy
+of database screening, AI-driven generative design, and
+feedback-guided optimization, we identified several 2D COFs
+with DC values among the highest reported to date (Figure
+7a). We further revealed that pyrene- and porphyrin-based BBs
+are particularly beneficial for achieving high methane DC
+values, providing practical design principles for the development of new COFs (Figures 7 and S30).
+
+Among the top candidates, CF-1 to CF-5 are new structures
+generated by COFFlow, whereas GCOF-1 originates from the
+existing GCOF test set. For comparison, GZU-1a presents one
+of the highest ANG performances for experimentally reported
+2D COFs.90 For a consistent comparison, we recalculated its
+ANG performance using our GCMC protocol, with details
+provided in SI Section S2.6 and Table S1. Under AA stacking,
+three newly generated structures, CF-3, CF-4, and CF-5,
+achieve DC values exceeding 150 v(STP)/v, placing them
+among the top-performing 2D COFs reported to date. These
+structures generally exhibit relatively high framework density
+
+(>0.4 g/cm3) and comparatively lower gravimetric void
+fractions (∼1.5 cm3/g) (Table S2). Representative top and
+side views of CF-5 are shown in Figure 7b. Transitioning from
+AA to AB stacking in general improves methane storage
+performance, consistent with previous studies.92 Notably, three
+AB-stacked structures exhibit DC values approaching the DOE
+target of 180 v(STP)/v. While the top-performing structure,
+GCOF-1, originates from the database, CF-1 and CF-2 are
+newly generated in silico structures assembled by COFFlow.
+Interestingly, the high-performing AB-stacked structures
+exhibit lower framework densities (≲0.4 g/cm3) and larger
+gravimetric void fractions (>1.9 cm3/g), opposite to the trend
+observed in the AA-stacked systems (Table S2). Representative structures are shown in Figure 7c and S30. These results
+suggest that the stacking arrangement strongly influences the
+structure−property relationship governing methane storage,
+likely through changes in pore accessibility and the spatial
+distribution of adsorption sites. Although AB stacking generally
+enhances DC, CF-3 exhibits the opposite trend, with reduced
+DC upon transitioning from AA to AB stacking. Unlike the
+other structures, the high-pressure methane uptake decreases
+after the stacking transition (Figure S31), suggesting that
+subtle changes in adsorption-site distribution alter CH4−CH4
+interactions under high-pressure conditions.77,92 Detailed
+adsorption data are provided in Table S3.
+
+Despite the promising performance of the generated
+structures, the current COFFlow framework has several
+limitations for ANG application using COFs. First, the present
+models are trained exclusively on 2D COFs with AA (eclipsed)
+stacking. Extending generative modeling to alternative stacking
+arrangements, such as slipped AA or AB stacking, will require
+additional training data and potentially modified model
+architectures. More broadly, the current study focuses only
+on 2D COFs, whereas previous studies suggest that 3D COFs
+generally exhibit higher upper limits for methane deliverable
+capacity.30,79,89 For example, COF-102 and COF-103 have
+reported DC values exceeding 180 v(STP)/v,89 and several
+structures in the ReDD-COFFEE database also surpass this
+threshold.30 Although the ARPA-E target of 315 v(STP)/v at
+65 bar remains extremely challenging because of thermodynamic constraints,77,88 the vast design space of 2D and 3D
+
+Figure 7. Top-performing 2D COFs for ANG applications. (a) DC values for studied top 2D COFs under AA (red) and AB (blue) stackings, in
+addition to the DC of the experimental GZU-1a (5−65 bar, slipped AA stacking, in green) as calculated in the original work by Yu et al.90 The
+shaded region indicates typical upper limits for AA- and near-AA-stacked 2D COFs, while the dashed line represents the U.S. DOE target. (b, c)
+Top and side views of representative structures. Color code for the atoms: gray for C, pink for H, dark blue for N, and brown for Br.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10045
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+COFs suggests significant opportunities for future advances
+through large-scale data mining and property-guided generative design.
+
+To promote broader adoption and accelerate 2D COFs
+discovery, we have developed an open-access, user-friendly
+graphical interface for generative COF design. This platform
+enables users to construct 2D COF structures by selecting or
+uploading BBs, followed by CSP using the COFFlow models
+discussed above. The generated structures can be interactively
+visualized in the web interface, evaluated using the chemically
+grounded validity criteria described above, and exported for
+downstream optimization, simulation, or screening. The webbased interface is freely accessible at https://cofflow.vercel.
+app/.
+■CONCLUSIONS
+In this study, we developed COFFlow, a building-block-based
+generative framework for 2D COF crystal structure prediction.
+A COF-specific deconstruction algorithm enables consistent
+decomposition of periodic COF structures into experimentally
+relevant building blocks across diverse topologies. Built upon
+the MOFFlow architecture, COFFlow generates periodic COF
+structures by predicting the relative translations and rotations
+of building blocks together with lattice parameters. Systematic
+evaluations demonstrate efficient generation of structurally
+consistent and chemically valid 2D COFs. Beyond the
+commonly used match rate, we introduced the validity rate
+to explicitly assess chemical validity. The models further
+demonstrate extrapolation to unseen building blocks and
+topologies, although maintaining chemical validity under
+strong distribution shifts remains challenging. To facilitate
+broader use, we provide an open-access web interface for
+COFFlow at https://cofflow.vercel.app/.
+
+By integrating COFFlow with data-driven screening and
+iterative, domain-knowledge-guided design, we established a
+generalizable AI-accelerated workflow for high-performance
+2D COF discovery, using methane storage as a representative
+application. Screening outcomes provide iterative feedback for
+identifying promising building blocks and guiding subsequent
+COF design, leading to several previously unreported
+candidates with methane deliverable capacities among the
+highest reported to date.
+
+Despite these advances, several limitations remain and point
+to directions for future development. Although COFFlow
+eliminates explicit virtual connection sites, connection-site
+matching rules, and topology-specific assembly procedures,
+potential connection sites remain implicitly encoded as open
+valences in the building-block representation; automatic
+identification of chemically meaningful connection sites from
+fully saturated precursors is not yet implemented. Moreover,
+because topology is not explicitly specified and free energies
+are not evaluated, COFFlow does not guarantee the
+thermodynamically preferred polymorph for a given set of
+building blocks. Generated structures may therefore require
+subsequent energetic evaluation and refinement. Similarly,
+DFT optimization of the top-performing candidates supports
+their structural plausibility but does not establish experimental
+synthesizability, which also depends on precursor availability,
+reaction conditions, and crystallization thermodynamics and
+kinetics.
+
+Neither the underlying architecture nor the deconstruction
+workflow is fundamentally restricted to 2D frameworks,
+providing a path toward extension to 3D COFs. The
+
+deconstruction algorithm can also be applied to experimental
+databases such as CoRE COF to construct building-block
+libraries for future AI-assisted design. However, the resulting
+fragments contain open valences and do not necessarily
+correspond directly to experimental precursors, while functional groups, steric effects, and reaction thermodynamics and
+kinetics further complicate assessments of synthesizability.
+
+In summary, future advances in chemical validity, extrapolation capability, stacking diversity, property-conditioned
+generation, and synthetic accessibility will further expand the
+practical application of generative AI to functional reticular
+materials design.
+■ASSOCIATED CONTENT
+Data Availability Statement
+The structure deconstruction algorithm, unique building
+blocks obtained through the deconstruction algorithm, a
+CSV file for the list of unique topologies and the containing
+COFs, the model checkpoints and the generated structures for
+the different test sets together with the ground truths, as well as
+the CIF files for the identified 2D COFs with top DC values
+for methane storage, are available via GitHub at https://
+github.com/Liu-Group-UF/COFFlow and Zenodo at 10.
+5281/zenodo.20314404.
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.chemmater.6c01524.
+
+Additional details about the model details, data
+preparation details, computational details for the
+evaluations of MR and VR, geometry property
+calculations, and additional supporting data, including
+additional geometry property distributions, structural
+illustration of the representative generated structures,
+geometry properties of the representative 2D COFs,
+examples and distributions of the generated building
+blocks and classified topologies, samples of the
+generated 2D COFs compared against the ground
+truth structure for each of the COFFlow models, and
+methane uptake results (PDF)
+■AUTHOR INFORMATION
+Corresponding Author
+
+Mingjie Liu −Department of Chemistry, University of Florida,
+
+Gainesville, Florida 32611, United States; Quantum Theory
+Project, University of Florida, Gainesville, Florida 32611,
+United States;
+orcid.org/0000-0002-5341-4448;
+Email: mingjieliu@ufl.edu
+
+Authors
+
+Yuanhui Pan −Department of Chemistry, University of
+
+Florida, Gainesville, Florida 32611, United States; Quantum
+Theory Project, University of Florida, Gainesville, Florida
+32611, United States
+Yunrui Yan −Department of Chemistry, University of Florida,
+
+Gainesville, Florida 32611, United States; Quantum Theory
+Project, University of Florida, Gainesville, Florida 32611,
+United States
+Cheng Zeng −Department of Chemistry, University of
+
+Florida, Gainesville, Florida 32611, United States; Quantum
+Theory Project, University of Florida, Gainesville, Florida
+32611, United States;
+orcid.org/0000-0002-1296-913X
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10046
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Jirui Jin −Department of Chemistry, University of Florida,
+
+Gainesville, Florida 32611, United States; Quantum Theory
+Project, University of Florida, Gainesville, Florida 32611,
+United States
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.chemmater.6c01524
+
+Author Contributions
+
+Y.P. designed the workflows, performed the calculations,
+analyzed the results, and wrote the manuscript. Y.Y. designed
+and developed the web user interface. Y.Y., C.Z., and J.J.
+provided insights on the workflows, contributed to data
+analysis, and manuscript revisions. M.L. supervised the project,
+contributed to data analysis, and revised the manuscript. M.L.
+conceived and designed the research project and acquired
+funding.
+
+Notes
+
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+
+This work was financially supported by the University of
+Florida's new faculty start-up funding. The authors acknowledge the University of Florida Research Computing for
+providing computational resources and support that have
+contributed to the research results reported in this publication.
+■REFERENCES
+
+(1) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, crystalline, covalent organic frameworks.
+Science 2005, 310, 1166−1170.
+
+(2) Waller, P. J.; Gándara, F.; Yaghi, O. M. Chemistry of covalent
+organic frameworks. Acc. Chem. Res. 2015, 48, 3053−3063.
+
+(3) Geng, K.; He, T.; Liu, R.; Dalapati, S.; Tan, K. T.; Li, Z.; Tao, S.;
+Gong, Y.; Jiang, Q.; Jiang, D. Covalent organic frameworks: design,
+synthesis, and functions. Chem. Rev. 2020, 120, 8814−8933.
+
+(4) Doonan, C. J.; Tranchemontagne, D. J.; Glover, T. G.; Hunt, J.
+R.; Yaghi, O. M. Exceptional ammonia uptake by a covalent organic
+framework. Nat. Chem. 2010, 2, 235−238.
+
+(5) Zhou, Z.; Ma, T.; Zhang, H.; Sabeva, N. S.; Yaghi, O. M. Fast
+and selective CO2 capture from outdoor air by covalent organic
+frameworks. Nat. Sustainability 2026, 9, 431−438.
+
+(6) Wang, Z.; Zhang, S.; Chen, Y.; Zhang, Z.; Ma, S. Covalent
+organic frameworks for separation applications. Chem. Soc. Rev. 2020,
+49, 708−735.
+(7) Fan, H.; Mundstock, A.; Feldhoff, A.; Knebel, A.; Gu, J.; Meng,
+H.; Caro, J. Covalent organic framework-covalent organic framework
+bilayer membranes for highly selective gas separation. J. Am. Chem.
+Soc. 2018, 140, 10094−10098.
+
+(8) Furukawa, H.; Yaghi, O. M. Storage of hydrogen, methane, and
+carbon dioxide in highly porous covalent organic frameworks for clean
+energy applications. J. Am. Chem. Soc. 2009, 131, 8875−8883.
+
+(9) Mow, R. E.; Russell-Parks, G. A.; Redwine, G. E.; Petel, B. E.;
+Gennett, T.; Braunecker, W. A. Polymer-coated covalent organic
+frameworks as porous liquids for gas storage. Chem. Mater. 2024, 36,
+1579−1590.
+(10) Qian, Y.; Jiang, H.-L. Structural regulation of covalent organic
+frameworks for catalysis. Acc. Chem. Res. 2024, 57, 1214−1226.
+
+(11) Zhi, Y.; Wang, Z.; Zhang, H.-L.; Zhang, Q. Recent progress in
+metal-free covalent organic frameworks as heterogeneous catalysts.
+Small 2020, 16, No. 2001070.
+
+(12) Liu, X.; Huang, D.; Lai, C.; Zeng, G.; Qin, L.; Wang, H.; Yi, H.;
+Li, B.; Liu, S.; Zhang, M.; et al. Recent advances in covalent organic
+frameworks (COFs) as a smart sensing material. Chem. Soc. Rev. 2019,
+48, 5266−5302.
+
+(13) Liu, M.; Chen, Y.-J.; Huang, X.; Dong, L.-Z.; Lu, M.; Guo, C.;
+Yuan, D.; Chen, Y.; Xu, G.; Li, S.-L.; et al. Porphyrin-based COF 2D
+materials: variable modification of sensing performances by postmetallization. Angew. Chem., Int. Ed. 2022, 61, No. e202115308.
+
+(14) Guo, H.; Liu, Y.; Wu, N.; Sun, L.; Yang, W. Covalent organic
+frameworks (COFs): a necessary choice for drug delivery.
+ChemistrySelect 2022, 7, No. e202202538.
+
+(15) Zhang, G.; Li, X.; Liao, Q.; Liu, Y.; Xi, K.; Huang, W.; Jia, X.
+Water-dispersible PEG-curcumin/amine-functionalized covalent organic framework nanocomposites as smart carriers for in vivo drug
+delivery. Nat. Commun. 2018, 9, No. 2785.
+
+(16) Zhao, X.; Pachfule, P.; Thomas, A. Covalent organic
+frameworks (COFs) for electrochemical applications. Chem. Soc.
+Rev. 2021, 50, 6871−6913.
+
+(17) Li, J.; Jing, X.; Li, Q.; Li, S.; Gao, X.; Feng, X.; Wang, B. Bulk
+COFs and COF nanosheets for electrochemical energy storage and
+conversion. Chem. Soc. Rev. 2020, 49, 3565−3604.
+
+(18) Pan, Y.; Dasgupta, S.; Ghosh, R.; Paesani, F. Intermolecular
+Interactions Override Chemical Intuition in Tuning Stacking and
+Electronic Properties of Functionalized Two-Dimensional Covalent
+Organic Frameworks. Chem. Mater. 2025, 37, 6881−6891.
+
+(19) Xia, Y.; Zhang, W.; Yang, S.; Wang, L.; Yu, G. Research
+progress in donor-acceptor type covalent organic frameworks. Adv.
+Mater. 2023, 35, No. 2301190.
+
+(20) Zhang, H.; Geng, Y.; Huang, J.; Wang, Z.; Du, K.; Li, H.
+Charge and mass transport mechanisms in two-dimensional covalent
+organic frameworks (2D COFs) for electrochemical energy storage
+devices. Energy Environ. Sci. 2023, 16, 889−951.
+
+(21) Zhang, T.; Zhang, G.; Chen, L. 2D conjugated covalent organic
+frameworks: defined synthesis and tailor-made functions. Acc. Chem.
+Res. 2022, 55, 795−808.
+
+(22) Wang, C.; Zhang, Z.; Zhu, Y.; Yang, C.; Wu, J.; Hu, W. 2D
+covalent organic frameworks: from synthetic strategies to advanced
+optical-electrical-magnetic functionalities. Adv. Mater. 2022, 34,
+No. 2102290.
+
+(23) Pan, Y.; Ho, C.-H.; Paesani, F.; Ghosh, R. Engineering Flat and
+Dispersive Bands in 2D Layered COFs via Interlayer Stacking and
+Donor−Acceptor Strategy. Chem. Mater. 2023, 35, 6235−6245.
+
+(24) Wu, X.; Han, X.; Liu, Y.; Liu, Y.; Cui, Y. Control interlayer
+stacking and chemical stability of two-dimensional covalent organic
+frameworks via steric tuning. J. Am. Chem. Soc. 2018, 140, 16124−
+16133.
+(25) Kuc, A.; Springer, M. A.; Batra, K.; Juarez-Mosqueda, R.; Wöll,
+C.; Heine, T. Proximity effect in crystalline framework materials:
+stacking-induced functionality in MOFs and COFs. Adv. Funct. Mater.
+2020, 30, No. 1908004.
+(26) Bhunia, S.; Deo, K. A.; Gaharwar, A. K. 2D covalent organic
+frameworks for biomedical applications. Adv. Funct. Mater. 2020, 30,
+No. 2002046.
+
+(27) Bian, G.; Yin, J.; Zhu, J. Recent advances on conductive 2D
+covalent organic frameworks. Small 2021, 17, No. 2006043.
+
+(28) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a
+consistent and reproducible database for adsorption evaluation in
+covalent−organic frameworks. ACS Cent. Sci. 2019, 5, 1663−1675.
+
+(29) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the structureproperty relationships of covalent organic frameworks for noble gas
+separations. Chem. Eng. Sci. 2017, 168, 456−464.
+
+(30) De Vos, J. S.; Borgmans, S.; Van Der Voort, P.; Rogge, S. M.;
+Van Speybroeck, V. ReDD-COFFEE: a ready-to-use database of
+covalent organic framework structures and accurate force fields to
+enable high-throughput screenings. J. Mater. Chem. A 2023, 11,
+7468−7487.
+(31) Lan, Y.; Han, X.; Tong, M.; Huang, H.; Yang, Q.; Liu, D.;
+Zhao, X.; Zhong, C. Materials genomics methods for high-throughput
+construction of COFs and targeted synthesis. Nat. Commun. 2018, 9,
+No. 5274.
+
+(32) Wilmer, C. E.; Leaf, M.; Lee, C. Y.; Farha, O. K.; Hauser, B. G.;
+Hupp, J. T.; Snurr, R. Q. Large-scale screening of hypothetical metalorganic frameworks. Nat. Chem. 2012, 4, 83−89.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10047
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(33) Martin, R. L.; Haranczyk, M. Construction and characterization
+of structure models of crystalline porous polymers. Cryst. Growth Des.
+2014, 14, 2431−2440.
+(34) Oliveira, F. L.; Esteves, P. M. pyCOFBuilder: A python package
+for automated creation of Covalent Organic Framework models based
+on the reticular approach. J. Chem. Inf. Model. 2024, 64, 3278−3289.
+
+(35) Ho, J.; Jain, A.; Abbeel, P.Denoising diffusion probabilistic
+models. In Advances in Neural Information Processing Systems 2020; 33,
+pp 6840−6851.
+
+(36) Yang, L.; Zhang, Z.; Song, Y.; Hong, S.; Xu, R.; Zhao, Y.;
+Zhang, W.; Cui, B.; Yang, M.-H. Diffusion models: A comprehensive
+survey of methods and applications. ACM Comput. Surveys 2024, 56,
+1−39.
+(37) Lipman, Y.; Chen, R. T. Q.; Ben-Hamu, H.; Nickel, M.; Le, M.
+Flow Matching for Generative Modeling. In Eleventh International
+Conference on Learning Representations, 2023.
+
+(38) Chen, R. T. Q.; Lipman, Y. Flow Matching on General
+Geometries. In Twelfth International Conference on Learning
+Representations, 2024.
+
+(39) Wang, L.; Song, C.; Liu, Z.; Rong, Y.; Liu, Q.; Wu, S.; Wang, L.
+Diffusion Models for Molecules: A Survey of Methods and Tasks.
+arXiv:2502.09511. arXiv.org e-Print archive. https://arxiv.org/abs/
+2502.09511. 2025.
+(40) Dunn, I.; Koes, D. R. Mixed Continuous and Categorical Flow
+Matching for 3D De Novo Molecule Generation. arXiv:2404.19739.
+arXiv.org e-Print archive. https://arxiv.org/abs/2404.19739. 2024.
+
+(41) Watson, J. L.; Juergens, D.; Bennett, N. R.; Trippe, B. L.; Yim,
+J.; Eisenach, H. E.; Ahern, W.; Borst, A. J.; Ragotte, R. J.; Milles, L. F.;
+et al. De novo design of protein structure and function with
+RFdiffusion. Nature 2023, 620, 1089−1100.
+
+(42) Jing, B.; Berger, B.; Jaakkola, T. AlphaFold Meets Flow
+Matching for Generating Protein Ensembles. arXiv:2402.04845.
+arXiv.org e-Print archive. https://arxiv.org/abs/2402.04845. 2024.
+
+(43) Xie, T.; Fu, X.; Ganea, O.-E.; Barzilay, R.; Jaakkola, T. S.
+Crystal Diffusion Variational Autoencoder for Periodic Material
+Generation. In International Conference on Learning Representations,
+2022.
+(44) Miller, B. K.; Chen, R. T. Q.; Sriram, A.; Wood, B. M.
+FlowMM: generating materials with Riemannian flow matching. In
+Proceedings of the 41st International Conference on Machine Learning,
+2024.
+(45) Jiao, R.; Huang, W.; Lin, P.; Han, J.; Chen, P.; Lu, Y.; Liu, Y.
+Crystal Structure Prediction by Joint Equivariant Diffusion. Thirtyseventh Conference on Neural Information Processing Systems, 2023.
+
+(46) Yao, Z.; Sánchez-Lengeling, B.; Bobbitt, N. S.; Bucior, B. J.;
+Kumar, S. G. H.; Collins, S. P.; Burns, T.; Woo, T. K.; Farha, O. K.;
+Snurr, R. Q.; Aspuru-Guzik, A. Inverse design of nanoporous
+crystalline reticular materials with deep generative models. Nat.
+Mach. Intell. 2021, 3, 76−86.
+
+(47) Park, H.; Yan, X.; Zhu, R.; Huerta, E. A.; Chaudhuri, S.;
+Cooper, D.; Foster, I.; Tajkhorshid, E. A generative artificial
+intelligence framework based on a molecular diffusion model for
+the design of metal-organic frameworks for carbon capture. Commun.
+Chem. 2024, 7, No. 21.
+
+(48) Fu, X.; Xie, T.; Rosen, A.; Jaakkola, T.; Smith, J. MOFDiff:
+Coarse-grained Diffusion for Metal-Organic Framework Design. In
+NeurIPS 2023 AI for Science Workshop, 2023.
+
+(49) Duan, C.; Nandy, A.; Liu, S.; Du, Y.; He, L.; Qu, Y.; Jia, H.;
+Dou, J.-H. Building-Block Aware Generative Modeling for 3D
+Crystals of Metal Organic Frameworks. arXiv:2505.08531. arXiv.org
+e-Print archive https://arxiv.org/abs/2505.08531. 2025.
+
+(50) Lee, S.; Kim, B.; Cho, H.; Lee, H.; Lee, S. Y.; Cho, E. S.; Kim, J.
+Computational screening of trillions of metal-organic frameworks for
+high-performance methane storage. ACS Appl. Mater. Interfaces 2021,
+13, 23647−23654.
+(51) Kim, N.; Kim, S.; Kim, M.; Park, J.; Ahn, S.MOFFlow: Flow
+matching for structure prediction of metal-organic frameworks. In
+International Conference on Learning Representations 2025; pp 98142−
+98162.
+
+(52) Kim, N.; Kim, S.; Ahn, S. Flexible MOF Generation with
+Torsion-Aware Flow Matching. In Thirty-ninth Annual Conference on
+Neural Information Processing Systems 2025.
+
+(53) Bucior, B. J.; Rosen, A. S.; Haranczyk, M.; Yao, Z.; Ziebel, M.
+E.; Farha, O. K.; Hupp, J. T.; Siepmann, J. I.; Aspuru-Guzik, A.; Snurr,
+R. Q. Identification schemes for metal−organic frameworks to enable
+rapid search and cheminformatics analysis. Cryst. Growth Des. 2019,
+19, 6682−6697.
+(54) Jablonka, K. M.; Rosen, A. S.; Krishnapriyan, A. S.; Smit, B. An
+Ecosystem for Digital Reticular Chemistry. ACS Cent. Sci. 2023, 9,
+563−581.
+(55) Nandy, A.; Yue, S.; Oh, C.; Duan, C.; Terrones, G. G.; Chung,
+Y. G.; Kulik, H. J. A database of ultrastable MOFs reassembled from
+stable fragments with machine learning models. Matter 2023, 6,
+1585−1603.
+(56) Li, Q.; Miklaucic, N.; Hu, J. Out-of-distribution material
+property prediction using adversarial learning. J. Phys. Chem. C 2025,
+129, 6372−6385.
+(57) Antoniuk, E.; Zaman, S.; Ben-Nun, T.; Li, P.; Diffenderfer, J.;
+Sahin, B.; Smolenski, O.; Grethel, E.; Hsu, T.; Hiszpanski, A.et al.
+Boom: benchmarking out-of-distribution molecular property predictions of machine learning models. In Advances in Neural
+Information Processing Systems 2026; p 38.
+
+(58) Hanwell, M. D.; Curtis, D. E.; Lonie, D. C.; Vandermeersch, T.;
+Zurek, E.; Hutchison, G. R. Avogadro: an advanced semantic chemical
+editor, visualization, and analysis platform. J. Cheminf. 2012, 4,
+No. 17.
+
+(59) Kresse, G.; Furthmüller, J. Efficient Iterative Schemes for Ab
+Initio Total-Energy Calculations Using a Plane-Wave Basis Set. Phys.
+Rev. B 1996, 54, No. 11169.
+
+(60) Kresse, G.; Furthmüller, J. Efficiency of Ab-Initio Total Energy
+Calculations for Metals and Semiconductors Using a Plane-Wave
+Basis Set. Comput. Mater. Sci. 1996, 6, 15−50.
+
+(61) Perdew, J. P.; Burke, K.; Ernzerhof, M. Generalized Gradient
+Approximation Made Simple. Phys. Rev. Lett. 1996, 77, 3865.
+
+(62) Johnson, E. R.; Becke, A. D. A Post-Hartree-Fock Model of
+Intermolecular Interactions: Inclusion of Higher-Order Corrections. J.
+Chem. Phys. 2006, 124, No. 174104.
+
+(63) Grimme, S.; Antony, J.; Ehrlich, S.; Krieg, H. A Consistent and
+Accurate Ab Initio Parametrization of Density Functional Dispersion
+Correction (DFT-D) for the 94 Elements H-Pu. J. Chem. Phys. 2010,
+132, No. 154104.
+(64) Grimme, S.; Ehrlich, S.; Goerigk, L. Effect of the Damping
+Function in Dispersion Corrected Density Functional Theory. J.
+Comput. Chem. 2011, 32, 1456−1465.
+
+(65) Blöchl, P. E. Projector Augmented-Wave Method. Phys. Rev. B
+1994, 50, No. 17953.
+(66) Kresse, G.; Joubert, D. From Ultrasoft Pseudopotentials to the
+Projector Augmented-Wave Method. Phys. Rev. B 1999, 59, 1758.
+
+(67) Monkhorst, H. J.; Pack, J. D. Special Points for Brillouin-Zone
+Integrations. Phys. Rev. B 1976, 13, 5188.
+
+(68) Wang, V.; Xu, N.; Liu, J.-C.; Tang, G.; Geng, W.-T. VASPKIT:
+A User-Friendly Interface Facilitating High-Throughput Computing
+and Analysis Using VASP Code. Comput. Phys. Commun. 2021, 267,
+No. 108033.
+
+(69) Momma, K.; Izumi, F. VESTA 3 for Three-Dimensional
+Visualization of Crystal Volumetric and Morphology Data. J. Appl.
+Crystallogr. 2011, 44, 1272−1276.
+
+(70) Lukose, B.; Kuc, A.; Heine, T. The structure of layered
+covalent-organic frameworks. Chem. - Eur. J. 2011, 17, 2388−2392.
+
+(71) Spitler, E. L.; Koo, B. T.; Novotney, J. L.; Colson, J. W.; Uribe-
+Romo, F. J.; Gutierrez, G. D.; Clancy, P.; Dichtel, W. R. A 2D
+covalent organic framework with 4.7-nm pores and insight into its
+interlayer stacking. J. Am. Chem. Soc. 2011, 133, 19416−19421.
+
+(72) Dubbeldam, D.; Calero, S.; Ellis, D. E.; Snurr, R. Q. RASPA:
+molecular simulation software for adsorption and diffusion in flexible
+nanoporous materials. Mol. Simul. 2016, 42, 81−101.
+
+(73) Widom, B. Some topics in the theory of fluids. J. Chem. Phys.
+1963, 39, 2808−2812.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10048
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(74) Martin, M. G.; Thompson, A. P.; Nenoff, T. M. Effect of
+pressure, membrane thickness, and placement of control volumes on
+the flux of methane through thin silicalite membranes: A dual control
+volume grand canonical molecular dynamics study. J. Chem. Phys.
+2001, 114, 7174−7181.
+(75) Martin, M. G.; Siepmann, J. I. Transferable potentials for phase
+equilibria. 1. United-atom description of n-alkanes. J. Phys. Chem. B
+1998, 102, 2569−2577.
+(76) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a
+generic force field for molecular simulations. J. Phys. Chem. A 1990,
+94, 8897−8909.
+(77) Martin, R. L.; Simon, C. M.; Smit, B.; Haranczyk, M. In silico
+design of porous polymer networks: high-throughput screening for
+methane storage materials. J. Am. Chem. Soc. 2014, 136, 5006−5022.
+
+(78) Yang, P.; Zhang, H.; Lai, X.; Wang, K.; Yang, Q.; Yu, D.
+Accelerating the selection of covalent organic frameworks with
+automated machine learning. ACS Omega 2021, 6, 17149−17161.
+
+(79) Mercado, R.; Fu, R.-S.; Yakutovich, A. V.; Talirz, L.; Haranczyk,
+M.; Smit, B. In silico design of 2D and 3D covalent organic
+frameworks for methane storage applications. Chem. Mater. 2018, 30,
+5069−5086.
+(80) Peng, D.-Y.; Robinson, D. B. A new two-constant equation of
+state. Ind. Eng. Chem. Fundam. 1976, 15, 59−64.
+
+(81) Dorhauer, A.; Stankiewicz, M.; Mazur, B.; Kuchta, B.; Wexler,
+C. Free Energy Landscapes and Metastability in Methane Adsorption
+within a Representative Metal-Organic Framework. ACS Omega 2025,
+10, 63044−63050.
+(82) Ernst, M.; Fedorov, R.; Calzolari, A.; Mollart, C.; Grieser, F. F.;
+Ber, S.; Gryn'ova, G. Fragment to framework: automatic fragmentation of covalent organic frameworks into building blocks for band gap
+analysis. Mater. Chem. Front. 2026, 10, 617−623.
+
+(83) Guan, Q.; Wang, G.-B.; Zhou, L.-L.; Li, W.-Y.; Dong, Y.-B.
+Nanoscale covalent organic frameworks as theranostic platforms for
+oncotherapy: synthesis, functionalization, and applications. Nanoscale
+Adv. 2020, 2, 3656−3733.
+
+(84) Yusran, Y.; Miao, B.; Qiu, S.; Fang, Q. Functional covalent
+organic frameworks: design principles to potential applications. Acc.
+Mater. Res. 2024, 5, 1263−1278.
+
+(85) Ma, X.; Scott, T. F. Approaches and challenges in the synthesis
+of three-dimensional covalent-organic frameworks. Commun. Chem.
+2018, 1, No. 98.
+(86) Celzard, A.; Fierro, V. Preparing a suitable material designed for
+methane storage: a comprehensive report. Energy Fuels 2005, 19,
+573−583.
+(87) Makal, T. A.; Li, J.-R.; Lu, W.; Zhou, H.-C. Methane storage in
+advanced porous materials. Chem. Soc. Rev. 2012, 41, 7761−7779.
+
+(88) Simon, C. M.; Kim, J.; Gomez-Gualdron, D. A.; Camp, J. S.;
+Chung, Y. G.; Martin, R. L.; Mercado, R.; Deem, M. W.; Gunter, D.;
+Haranczyk, M.; et al. The materials genome in action: identifying the
+performance limits for methane storage. Energy Environ. Sci. 2015, 8,
+1190−1199.
+(89) Mendoza-Cortés, J. L.; Han, S. S.; Furukawa, H.; Yaghi, O. M.;
+Goddard, W. A., III Adsorption mechanism and uptake of methane in
+covalent organic frameworks: theory and experiment. J. Phys. Chem. A
+2010, 114, 10824−10833.
+(90) Yu, B.; Oliveira, F. L.; Li, W.; Xu, Q.; Ding, X.; Yuan, S.; Jin, Y.;
+Liu, H.; Wang, H.; Xiao, X.; et al. Single-crystal 2D covalent organic
+frameworks for high-capacity methane storage. Nat. Commun. 2026,
+17, No. 2740.
+(91) Tong, M.; Lan, Y.; Qin, Z.; Zhong, C. Computation-ready,
+experimental covalent organic framework for methane delivery:
+screening and material design. J. Phys. Chem. C 2018, 122, 13009−
+13016.
+(92) Sharma, A.; Babarao, R.; Medhekar, N. V.; Malani, A. Methane
+adsorption and separation in slipped and functionalized covalent
+organic frameworks. Ind. Eng. Chem. Res. 2018, 57, 4767−4778.
+
+(93) Kang, C.; Zhang, Z.; Wee, V.; Usadi, A. K.; Calabro, D. C.;
+Baugh, L. S.; Wang, S.; Wang, Y.; Zhao, D. Interlayer shifting in two-
+
+dimensional covalent organic frameworks. J. Am. Chem. Soc. 2020,
+142, 12995−13002.
+(94) Yang, H.; Tao, S.; He, S.; Jiang, D. An ethynyl-linked spcarbon-conjugated covalent organic framework through Sonogashira
+cross-coupling reactions. J. Am. Chem. Soc. 2025, 147, 19667−19674.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.6c01524
+
+Chem. Mater. 2026, 38, 10036−10049
+10049
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​38/​19/​10036/​68630130/​acs.​chemmater.​6c01524.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

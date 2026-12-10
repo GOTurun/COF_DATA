@@ -1,0 +1,1203 @@
+Determining Covalent Organic Framework Structures Using Electron
+Crystallography and Computational Intelligence
+Xiangyu Zhang,§ Junyi Hu,§ Huiyu Liu,§ Tu Sun, Zidi Wang, Yingbo Zhao, Yue-Biao Zhang, Ping Huai,
+Yanhang Ma,* and Shan Jiang*
+Cite This: J. Am. Chem. Soc. 2025, 147, 1709−1720
+Read Online
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+ABSTRACT: The structural characterization of new materials often poses
+immense challenges, especially when obtaining single-crystal structures is
+difficult, which is a common difficulty with covalent organic frameworks
+(COFs). Despite this, understanding the atomic structure is crucial as it
+provides insights into the arrangement and connectivity of organic building
+blocks, offering the opportunity to establish the correlation of structure−
+function relationships and unravel material properties. In this study, we
+present an approach for determining the structures of COFs, an integration
+of electron crystallography and computational intelligence (COF+). By
+applying established chemistry knowledge and employing particle swarm
+optimization (PSO) for trial structure generation, we overcome existing
+limitations, thus paving the way for advancements in COF structural
+determination. We have successfully implemented this technique on four
+representative COFs, each with unique characteristics. These examples underline the accuracy and efficacy of our approach in
+addressing the challenges tied to COF structural determination. Furthermore, our approach has revealed new structure candidates
+with different topologies or interpenetrations that are chemically feasible. This discovery demonstrates the capability of our
+algorithm in constructing trial COF structures without being influenced by topological factors. Our new approach to COF structure
+determination represents a significant advancement in the field and opens new avenues for exploring the properties and applications
+of COF materials.
+■INTRODUCTION
+Covalent organic frameworks (COFs) are a class of nano-
+porous materials that have gained significant interest due to
+their exceptional structural and functional properties.1−4 These
+materials are comprised of molecular building blocks
+connected by covalent bonds, resulting in a crystalline
+structure with a high degree of porosity and low density.
+COFs have been used in a wide range of applications,
+including gas adsorption and separation, catalysis, sensing, and
+energy storage.5−15 The successful implementation of these
+applications depends on the specific properties of COFs, which
+are intrinsically tied to their structural characteristics. There-
+fore, determining the COF crystal structure is a fundamental
+and critical step in the comprehensive analysis of material
+properties.
+However, it is challenging to determine the crystal structures
+of COFs. The structural features of COFs are notably complex
+and diverse, owing to the wide range of available building
+blocks, node connectivity, framework architectures, and the
+incorporation of functional groups. Interestingly, even with
+identical building blocks, COFs can exhibit distinct topologies
+and varying degrees of interpenetration.16−18 The main
+obstacle to COF structure determination is the “crystallization
+problem”, which arises from the lack of solubility and
+reversibility of the strong covalent bonds formed between
+organic building blocks.19−23 During COF synthesis, building
+blocks may initially form incorrect or less stable configurations.
+Dynamic Covalent Chemistry (DCC) allows these incorrect
+bonds to break and reform correctly,9,24 ensuring that the final
+structure is both highly ordered and thermodynamically stable,
+similar to natural self-assembly mechanisms as shown in Figure
+1a. This process results in well-defined architectures and
+enhanced crystallinity, which are critical for precise structural
+determination and achieving desired material properties in
+COFs. For crystalline solids, single crystal X-ray diffraction is
+the most widely used technique for accurate structural
+determination.25,26 However, achieving crystallization in the
+synthesis of COF poses several significant challenges that
+hinder the growth of large, high-quality crystals necessary for
+Received:
+September 13, 2024
+Revised:
+November 22, 2024
+Accepted:
+November 26, 2024
+Published: December 2, 2024
+Article
+pubs.acs.org/JACS
+© 2024 American Chemical Society
+1709
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+This article is licensed under CC-BY-NC-ND 4.0
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+detailed structural analysis. Often, COF samples are available
+only as very small crystals, which are not suitable for
+conventional crystallographic techniques. Furthermore, the
+poor crystallinity exhibited by many COF samples degrades
+diffraction data quality, resulting in diffuse and weak diffraction
+patterns that reduce structural resolution. As a result, only a
+limited number of three-dimensional structures have been
+reported in COFs, with approximately 70 known to date.27
+This is in contrast to the over 100,000 structures that have
+been found in the closely related class of materials known as
+metal−organic frameworks (MOFs).28
+To address the aforementioned crystal size challenge,
+powder X-ray diffraction (PXRD) and three-dimensional
+electron diffraction (3D ED) have been applied as innovative
+techniques to the structural determination of COF nanocryst-
+als (Figure 1b).29−45 However, PXRD analysis suffers from the
+compression of 3D crystallographic information into 1D,
+making it difficult to determine even the unit cell and facing
+difficulties in distinguishing between multiple possible
+structural models.46 On the other hand, 3D ED, which utilizes
+the strong interaction of electrons with matter relative to X-
+rays enables the collection of single-crystal diffraction data
+from crystals on the submicron scale. While atomic-level
+structural solutions for some COFs have been reported,39−45
+the crystallinity of most COF samples still limits the quality of
+diffraction data for structure determination using conventional
+structure solution strategies. Manual construction of a
+structure model or the incorporation of additional structure
+information is often necessary. An alternate strategy is to
+determine the crystal structure of COFs using direct space
+methods such as simulated annealing (SA)29,47 and genetic
+algorithm (GA),48 however, they still rely on the match
+between calculated and experimental diffraction data. As a
+result, either diffraction data with a proper resolution or
+additional structure information like a known asymmetric unit
+were required. Currently, a generic and effective method for
+determining the crystal structure of COFs from limited
+resolution 3D ED data remains unavailable.49,50
+Figure 1. Crystallization process for COF synthesis and structural determination methods for COFs. (a) Formation of COFs involves DCC,
+enabling reversible covalent bond formation and error correction during synthesis. This results in well-defined, highly crystalline structures. (b)
+PXRD and 3D ED are used for structural determination of COFs; however, achieving high-quality crystallization is challenging due to small crystal
+sizes and poor crystallinity, which degrade diffraction data quality. (c) Our method integrates electron diffraction with PSO algorithm to generate
+and identify optimal structural models, addressing these challenges and advancing COF chemistry by exploring various configurations and
+identifying unknown topologies.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+1710
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+Here, we develop a strategy that combines electron
+diffraction and computational intelligence, to determine the
+crystal structures of COFs (Figure 1c). The method is named
+“covalent organic framework plus (COF+)”. This methodology
+proves to be particularly advantageous in cases dealing with
+COFs exhibiting low crystallinity or restricted quality of
+experimental data. To efficiently construct COF structures
+with limited input information, we utilize the particle swarm
+optimization (PSO) algorithm. This algorithm generates tens
+of thousands of trial structural models and autonomously
+identifies the global optimum structure, enabling us to explore
+a wide range of potential COF structures. These generated
+structures are then evaluated against predefined criteria derived
+from geometric characteristics observed in previously estab-
+lished COF structures. The analysis of geometric features of
+these COF structures enables us to establish specific criteria
+that a COF model meets to be considered valid. This
+autonomous global search enables us to efficiently investigate a
+range of structural configurations, topologies, and inter-
+penetration numbers. Once the model of the global optimal
+structure is identified, it is further refined using molecular
+simulations and validated against experimental diffraction data
+to ensure accuracy. We have demonstrated its success in
+precisely determining COF structures and investigating a
+diverse array of possible configurations. Notably, this approach
+has even led to the discovery of unknown topology candidates,
+which were not previously reported in the literature. The result
+underscores the effectiveness of the automated and streamlined
+global search methodology in addressing the challenges
+associated with COF structural determination. The aforemen-
+tioned approach signifies a notable advancement in the domain
+of COF structural elucidation. It provides a valuable tool for
+researchers to explore and understand COF structures more
+comprehensively, ultimately facilitating the design and syn-
+thesis of novel COF materials with tailored properties for
+various applications.
+■RESULTS AND DISCUSSION
+Strategy Workflow of COF+. An overview of the strategy
+is presented in Figure 2. The determination of COF structures
+was achieved through a combination of input preparation, the
+generation of global optimum structures using the PSO
+algorithm, and subsequent output analysis. During the input
+preparation phase, unit cell parameters and space group
+information are determined from 3D electron diffraction data.
+In our approach, space group symmetry provides essential
+guidance for the symmetry operations applied to atomic
+coordinates (Figure S1). Structure construction begins by
+placing the building units (BUs) within the defined unit cell,
+with initial variables assigned randomly. Leveraging exper-
+imentally determined space group symmetry operations, we
+generate all symmetry-equivalent molecules within the unit cell
+to establish a complete structural framework. Upon completion
+of iterations, the resulting structures are output with P1
+symmetry and all atomic coordinates of a complete framework,
+Figure 2. Strategy workflow of COF+. The workflow of our strategy includes several key steps. The input data for the method comprises the
+molecular structure, cell parameters, and space group. The utilization of the PSO algorithm involves the following stages: initialization, generation
+of trial COF structures, assessment of these structures, and the updating of variables. These iterative processes continue until the global optimal
+structure is attained after a predetermined number of iterations.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+1711
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+from which the final space group can be retrieved using other
+software by searching for higher space group symmetry.
+A comprehensive statistical analysis of existing COF
+structures is performed to establish criteria for evaluating
+trial structures, focusing on parameters including bond length,
+bond angle, and atomic volume. The core of the method
+utilizes the PSO algorithm to autonomously generate and
+evaluate COF structural models. This algorithm iteratively
+improves the structures based on fitness values that are derived
+from these geometric parameters. The fitness function is
+defined by a specific formula, typically denoted as eq 1
+=
++
++
+fitness
+l
+l
+l
+i
+i
+j
+j
+k
+k
+1,
+1
+1
+2,
+2
+2
+(1)
+l and θ correspond to bond lengths (CN) and bond angles
+(CN−C and NC−C), respectively. The parameters l′, θ1′
+and θ2′ represent the mean values calculated from 325 known
+COF structures containing imine bonds. These mean values
+are as follows: l′ = 1.27 Å, θ1′ = 121° and θ2′ = 122°. The
+fitness function serves as a criterion for assessing the quality of
+each trial structure. It allows for the comparison and ranking of
+different structures based on their adherence to the expected
+bond lengths and angles derived from statistical analysis or
+known structural information. The fitness values provide a
+quantitative measure of how well a trial structure matches the
+desired structural features. This evaluation step helps guide the
+subsequent optimization and refinement processes to obtain
+the most optimal and realistic COF structure. A potential
+limitation of our approach is the use of fitness scores derived
+from geometric parameters, rather than relying on R values, to
+differentiate between models with similar scores and to further
+refine structures. However, we prioritize geometric criteria as
+they are less dependent on experimental diffraction data. By
+focusing on geometric criteria, our approach allows for the
+rapid identification of chemically feasible structures while
+efficiently eliminating implausible ones. We have also included
+a flowchart illustrating the process of COF-300 trial structure
+generation, providing a more detailed explanation of our
+methodology (Figure S2).
+In output analysis, the COF structures undergo relaxation
+and optimization. Final refinement involves restoring correct
+symmetry space group followed by adjusting atomic positions
+against 3D ED data, ensuring accuracy and precision.
+Compared to traditional methods, the approach (COF+)
+here offers several distinct advantages, including (1) pre-
+analysis of the COFs database: before initiating the structure
+determination process, a comprehensive analysis of the COFs
+database is conducted to extract statistically geometric
+properties. This analysis enables the establishment of clear
+assessment criteria for evaluating the quality and validity of the
+COF models. This feature is particularly valuable for structure
+determination from low-quality diffraction data. (2) Minimal
+input for trial structures: the COF+ strategy can generate
+appropriate structural models even without prior knowledge of
+the asymmetric units and topologies. With minimal input
+requirements, it effectively produces a diverse set of structural
+models. (3) Utilization of the PSO algorithm: the PSO
+algorithm generates a vast array of trial structural models and
+autonomously identifies the global optimum structure,
+allowing us to explore a wide range of potential COF
+structures. (4) Validation with experimental diffraction data:
+once the global optimal structure is identified, we validate it
+Figure 3. Results of data mining in CoRE COF database. An investigation of the CoRE COF database was performed before the process of
+structure generation, to explore the statistically geometric properties of imine-linked COF structures. (a) Volume distribution per atom was
+calculated from the number of atoms in one unit cell and the corresponding cell volume, extracting from all 613 reported COF structures in the
+database. (b) Bond length, (c,d) bond angle distribution of imine linkages was calculated from 325 reported COF structures containing imine
+bonds.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+1712
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+using experimental diffraction data to ensure the precision of
+the COF structure determination. This methodology effec-
+tively assesses numerous permutations of building blocks,
+topologies, and interpenetration numbers. In contrast to
+manual structural model construction methods, it enhances
+efficiency and accuracy throughout the determination process.
+Crystal Structure Analysis. The efficient generation of
+COF structures in COF+ necessitates the provision of
+specified inputs. These inputs include the unit cell parameters
+and space group information obtained from low-resolution 3D
+ED data, as well as the molecular structure of the building units
+(BU). Given that the actual characterization data may be
+imperfect, our goal is to minimize the input information
+required to generate the COF structures. In this study, our
+emphasis is on imine-linked COFs. Prior to commencing the
+process of structural generation, a statistical study is performed
+on diverse geometric factors in COF structures. This analysis
+includes the determination of the volume per atom in the cell,
+and the measurement of bond lengths (CN) and angles
+(CN−C and NC−C) for a total of 325 reported COF
+structures containing imine bonds. These structures were
+obtained from the CoRE database.27 The analysis demon-
+strates that these geometric parameters exhibit a narrow
+distribution (Figure 3), providing a criterion for evaluating the
+trial structures generated during the COF+ process. Addition-
+ally, the volumetric measurement per atom was computed for
+all 613 reported COF structures, revealing a range of 15 and 38
+Å3. We used this data, combined with the number of atoms in
+one building block, to ascertain the number of building blocks
+in one unit cell.
+As illustrated in Figure 2, the core of our strategy involves an
+in-house program designed to generate trial structural models
+automatically. It leverages the PSO algorithm to pinpoint the
+global optimum structure. The PSO algorithm is a random
+swarm-based global optimization technique developed by
+Kennedy and Eberhar,51 which is commonly applied to various
+global optimization problems. PSO works by initializing
+particles randomly in a solution space, where they are
+evaluated using a fitness function. Each particle moves based
+on its own best position and the swarm’s best position,
+iteratively updating until they converge on an optimal or near-
+optimal solution, making PSO effective for complex
+optimization tasks. We have included a flowchart illustrating
+the structural generation using PSO algorithm in our approach
+in Figure S2. PSO offers advantages over other optimization
+algorithms such as SA47 and GA.48 While GA relies on
+complex mutation and crossover, PSO uses social sharing
+within the swarm, allowing for simpler and faster convergence.
+Unlike SA, which examines one solution at a time and
+converges gradually, PSO explores multiple solutions simulta-
+neously, enhancing efficiency. This technique has been applied
+to various global optimization challenges and has shown
+success in crystal structure prediction (CSP) for multi-
+component systems, including elemental, binary, and ternary
+compounds.52 This observation showcases the reliability and
+potential of the PSO algorithm as a method for elucidating
+crystal structures.
+The PSO algorithm in our method consists of several
+substeps. The process starts with the initialization of the
+particle swarm, which is then followed by the generation of
+trial COF structures. These structures are created depending
+on the input parameters. The evaluation of these structural
+constructions involves the consideration of several factors,
+including geometric characteristics and other limitations. The
+program iteratively optimizes the variables by updating them
+according to the assessment out-comes. The selected trial
+structures can be further optimized through molecular
+dynamics simulations using the optimized potentials for liquid
+simulations (OPLS) force field within the LAMMPS software,
+followed by refinement against experimental diffraction data.
+The use of this procedure guarantees enhanced precision and
+dependability in the resultant COF structures (see details in
+Supporting Information).
+Structure Determination of COF-300. To validate our
+method, we selected four representative COF structures: COF-
+300, COF-39, 3D-TPB-COF-OMe, and 3D-TPB-COF-Ph.
+COF-300 was an ideal starting point since its single crystal
+structure has been reported, allowing for direct comparison.
+COF-39 was chosen for its distinct topology. Additionally, we
+selected 3D-TPB-COF-OMe and 3D-TPB-COF-Ph structures
+due to their low space group symmetry, which presents a
+greater challenge for structural determination.
+COF-30039 consists of a tetrahedral BU tetra-(p-amino-
+phenol)-methane (TAM) and a linear BU terephthalaldehyde
+(TPA) connected through imine bonds. The space group I41/a
+and unit cell parameters (a = 20.15 Å, c = 8.85 Å) were
+determined from 3D ED data with a resolution of 1.1 Å (Table
+S1).39 Since our method only requires knowledge of BUs
+rather than identifying the asymmetric unit, we first calculated
+the number of each BU and identified any special locations
+where the BUs (Figures S3 and S4) may be located. The
+number of TAM and TPA in one unit cell were determined to
+be 4 and 8, respectively, based on the unit cell volume, space
+group symmetry, and stoichiometric ratio of two BUs. If one
+unit cell includes 8 TAM and 16 TPA, then the average volume
+occupied by each atom is 6.15 Å3, which is ruled out according
+to the statistical results depicted in Figure 3a. Furthermore, the
+space group I41/a has a multiplicity of 16 for a general site,
+suggesting that each BU must be located at specific sites to
+match its chemical compositions. Therefore, we determined
+that the centers of the tetrahedral and linear BUs should be
+located at (0, 0, 1/2) with the inversion 4-fold rotation
+symmetry and the inversion center (0, 1/4, 1/8), respectively.
+This information allowed us to fix the values for all
+translational variables (x, y, z). As a result, only six rotational
+variables (three for each BU) are required to define the
+framework structure of COF-300. During the initialization
+process of our method, six random rotational angles between 0
+and 360° are selected. In this instance, both the tetrahedral and
+linear BUs are rotated around the orthogonal axes that are
+coincident with the crystallographic a-, b- and c-axes. The
+coordinates of each BU were converted into fractional
+coordinates, and then symmetry operations were applied
+according to the chosen space group I41/a to generate a
+complete trial structure of COF-300.
+To evaluate the fitness of each structure generated, we used
+eq 1 (see details in Supporting Information) and applied the
+PSO algorithm to guide the generation of trial structures
+toward the one with the minimum fitness. A total of 2,000,000
+trial structural models were constructed by carrying out 10
+parallel runs. To demonstrate the process and efficiency of the
+PSO algorithm in finding the global optimal structure, we
+employed the principal component analysis (PCA),53 a
+statistical method for dimension reduction of big data sets,
+to reduce the 6-dimensional structure space of COF-300 to 2-
+dimensional (denoted as PC1, PC2). PCA achieves this by
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+1713
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+identifying principal componentsdirections or axes that
+capture the greatest variance within the data, thus enabling a
+more compact representation of complex data sets. Figure 4a
+illustrates the progression of the whole set of all 2000 particles
+in the reduced 2-dimensional space during 100 iterations
+across the 10 runs. The PSO algorithm successfully identified
+several local optimal points (indicated by dark red dots). The
+outcomes of this analysis are presented in Table 1. This
+visualization not only offers insight into convergence patterns
+but also helps identify clusters or trends within the data set,
+aiding in the analysis of structural diversity and stability
+throughout the iterative process.
+To visually showcase the optimization progress of the
+particles, Figure 4b presents the evolutionary pathway of
+particles in run 5. It is evident that as the number of iterations
+increases, the particles gradually converge toward the global
+Figure 4. Process of PSO to find the global optimal structure for COF-300. (a) The trajectories of all particles in the 10 iterations were analyzed in
+order to look for the global optimum structure. (b) The spatial distribution of particles during the nth iteration (where n = 0, 5, 10, 20, 50, 100) in
+run 8 is examined. (c) The iterative trajectories of particles corresponding to the global optimum structure in 3D space. (d) The evolutionary
+progression of the COF structure as the number of iterations increases.
+Table 1. Optimal COF Structure of COF-300 and the Corresponding Rotation Angle as well as the Fitness and R-Value
+Obtained from 10 Runs
+run
+θ1
+φ1
+Ψ1
+θ2
+φ2
+Ψ2
+fitness
+topology
+number of interpenetration
+R (4 Å)
+0
+114.99
+120.36
+176.12
+65.69
+134.02
+356.00
+0.19
+dia
+1
+0.75
+1
+115.22
+120.25
+228.27
+180.00
+89.70
+307.39
+0.20
+dia
+7
+0.55
+2
+115.47
+120.19
+228.37
+94.28
+94.73
+169.00
+0.20
+dia
+7
+0.59
+3
+99.50
+49.75
+307.12
+135.33
+99.10
+82.00
+0.41
+dia
+7
+0.70
+4
+114.59
+120.66
+249.72
+174.97
+95.03
+360.00
+0.24
+dia
+7
+0.52
+5
+115.23
+120.09
+248.71
+113.83
+71.40
+202.00
+0.20
+dia
+7
+0.47
+6
+115.42
+120.11
+68.86
+61.96
+67.39
+198.00
+0.20
+dia
+1
+0.50
+7
+115.26
+119.94
+248.74
+6.61
+81.47
+213.00
+0.20
+dia
+7
+0.51
+8
+114.48
+120.14
+125.51
+130.05
+131.07
+205.59
+0.20
+dia
+7
+0.70
+9
+115.17
+120.21
+48.14
+61.74
+68.92
+317.00
+0.20
+dia
+1
+0.64
+mean
+113.53
+113.17
+192.96
+102.45
+93.28
+241.00
+0.22
+0.59
+std
+4.94
+22.28
+85.75
+54.92
+23.62
+90.33
+0.07
+0.10
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+1714
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+optimum from their initial random distribution. After 100
+iterations, most particles turn red and are positioned at the
+bottom of the space, indicating convergence of the
+optimization process. Additionally, the trajectory of the single
+particle with the globally optimal structure during the 100
+iterations is depicted in Figure 4c. It can be observed that the
+particle made multiple jumps in space, and the fitness value
+experienced repeated fluctuations, effectively avoiding being
+trapped in local optima. Figure 4d displays the COF structures
+from different iteration numbers of the particle. To distinguish
+between different structures that yield similar fitness values, the
+R-factor R1 of these structures were calculated against 3D ED
+data using SHELXL.54 Table 1 provides a summary of the six
+rotation variables, fitness, number of interpenetrations, and R1
+of the optimal COF structure model for each run. The
+structure (Figure 5a) from run 5 showed the minimum fitness
+and R1. The fitness of the COF model was all within 0.5 after
+20 iterations in run 5, indicating the excellent optimization
+efficiency and performance of the PSO algorithm. The R1 of
+the constructed COF model was 0.47, which was larger than
+0.33 calculated by the structure reported in the literature.39
+This discrepancy can be attributed to differences in the
+conformations of the rigid building units between the literature
+and our experiments. The structure model might be further
+improved by optimization with OPLS force field,55 which has
+demonstrated a good agreement with the reported structure
+(Figure S5), yielding an improved R1 of 0.33. The final R1 in
+the structure refinement is 0.27 against 3D ED data with a
+resolution of 1.1 Å and 0.35 against 3D ED data with a
+resolution of 4.0 Å, respectively. These results demonstrate the
+high accuracy of our approach. Despite the limited resolution
+of the data at 4.0 Å, the approach successfully identified likely
+optimal structure among the top 10 structural models. This
+methodology effectively diminishes the need for experimental
+data resolution while simultaneously assuring the efficacy of
+structure determination.
+Furthermore, it is acknowledged that the interpenetration of
+the network poses a prevalent challenge in the determination
+of COF structures. The aforementioned approach addresses
+this challenge by searching the global space using the PSO
+algorithm and generating a diverse set of potential COF
+structures. However, it should be noted that structural models
+derived from several iterations may have comparable costs
+while displaying notable disparities in the R-factor R1. As an
+illustration, it can be observed that run 0 exhibits the lowest
+level of fitness while concurrently displaying the highest value
+of R1. By evaluating the COF model (Figure S6), we find that
+the PSO method ensures that the lengths and angles of these
+optimal structures are close to their ideal values, regardless of
+the interpenetration number. In other words, given the unit
+cell and molecular structures, the algorithm constructs
+structures with all feasible interpenetrations, resulting in all
+chemistry acceptable structures. However, further refinement
+against experimental 3D ED or PXRD data is necessary to
+determine the actual structure model. This discovery under-
+scores the challenge of accurately identifying structural changes
+caused by interpenetration using only bond length and bond
+angle measurements. Experimental data, on the other hand,
+can effectively determine the ideal structure.
+Figure 5. Building units used to construct the COF structures and the comparison between the experimentally reported structures and the global
+optimal structures found by the PSO algorithm. (a) COF-300. (b) COF-39. (c) 3D-TPB-COF-OMe. (d) 3D-TPB-COF-Ph. Overlay of the
+reported structures (green) and global optimal structures (blue and orange). An enlarged picture showing more details can be found in Figure S19.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+1715
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+Structure Determination of COF-39 with Entangled
+2D Square Nets. The structure of COF-39, a recently
+reported material,37 was found to be composed of mutually
+entangled 2D square nets, 4,4′,4″,4‴-(9,9′-spirobi[fluorene]-
+2,2′,7,7′-tetrayl)-tetrabenzaldehhyde (SFTB) and benzidine
+(BZD). The unit cell parameters (a = 39.89 Å, c = 19.26 Å)
+and space group (I4) were identified from the 3D ED data
+with a resolution of 1.9 Å, but the crystal structure was not
+directly solved and was manually constructed in the previous
+study.37 In contrast to COF-300, of which the crystal structure
+can be determined using SA (Figures S7 and S8), the attempts
+to get suitable structural solutions for COF-39 using direct
+methods and SA were unsuccessful (Figures S9 and S10). The
+calculated average volume occupied by one atom was
+approximately 60 Å3 using the same chemical compositions 4
+SFTB and 8 BZD in one unit cell (Figure S11), consistent with
+the previous ref 37. This value is considered to be uncommon,
+as indicated by the statistical findings presented in Figure 3a.
+This is attributed to the unusually large pore size of COF-39
+among the 3D COFs. The central carbon of SFTB is located at
+the 2-fold rotation axes (1/2, 0, z), which means, aside from
+the three rotation variables for each BU, COF-39 also includes
+a translational variable to allow the SFTB to translate along the
+crystallographic c-axis. During the initialization process, each
+rotational variable is assigned to a random value between 0 and
+360° and the translational variable between 0 and 1. By
+applying the PSO algorithm, the most optimal COF-39
+structure (Figure 5b) was obtained through a global search
+within a total of 1,000,000 constructed trial structural models
+after carrying out 10 parallel runs (Table S2). This structure
+underwent additional optimization by the utilization of an
+OPLS force field and subsequent refinement against 3D ED
+data, resulting in R1 of 0.18. The final structure obtained was
+found to be identical to the previously reported structure of
+mutually entangled square nets (Figure S12).
+In addition, we also attempted to construct a structure with
+8 SFTB and 16 BZD molecules in one unit cell (30 Å3 per
+atom). The resulting structure also consists of mutually
+entangled 2D square nets, albeit with three layers in the unit
+cell instead of the two layers reported in the previous structure
+(Figure 6). Even though this structure had a low fitness value,
+subsequent refinement using experimental 3D ED data led to a
+high R1 of 0.7699, suggesting that it does not represent the
+accurate structure of the sample under investigation. Never-
+Figure 6. Structural candidates discovered by COF+. Apart from the structures reported in the literature (shown in the blue column), COF+ has
+introduced new structure candidates (depicted in the orange column). These new candidates are characterized by unique topologies and various
+interpenetration numbers. For instance, in the case of COF-300, COF+ revealed a structural configuration with a dia topology and a single instance
+of interpenetration. Similarly, for COF-39, 3D-TPB-COF-OMe, and 3D-TPB-COF-Ph, COF+ identified potential COF structures with diverse
+structural configurations and topologies. This demonstrates the capability of our algorithm to generate trial COF structures independently of
+topology considerations.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+1716
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+theless, when seen from an alternative standpoint, these
+findings have the potential to offer novel perspectives to
+chemists, indicating that the utilization of identical SFTB and
+BZD building blocks may result in diverse structures when
+subjected to varying synthetic circumstances.
+Structure Determination of COFs with Low Space
+Group Symmetry. In addition to the tetragonal crystal
+system, the method was also applied to the 3D-TPB-COF-
+OMe with low symmetry.56 This COF is composed of a
+tetrahedral building unit (TAPM) and a rectangular building
+unit (TPB-OMe) as shown in Figure 5c. The unit cell
+parameters were extracted from the 3D ED data set,56 with
+values of a = 30.30 Å, b = 7.43 Å, c = 25.46 Å, and β = 96.97°,
+and the space group was determined as C2/c. Using our
+calculation rule described previously, we determined that one
+unit cell contains 4 TAPM and 4 TPB-Ph building units
+(Figure S13). The center of TAPM was positioned at the 4-
+fold rotation axis (0, y, 1/4) with a multiplicity of 4, while the
+center of TPB-OMe was positioned at the inversion center (0,
+0, 0) with a multiplicity of 4. This was due to the b axis being
+too short to allow the two BUs to be placed at the same (0, y,
+1/4) site. The six rotation variables (three for each BU) and
+one translational variable along the c-axis (for tetrahedral BU)
+were searched using the PSO algorithm, with the number of
+iterations, particles, and other parameters remaining un-
+changed. We conducted ten runs, generating a total of
+100,000 structures per run and selecting the structure with
+the minimum fitness from each run (Table S3).
+Interestingly, aside from finding a framework with pts
+topology that is consistent with the reported one in the
+literature56 (Figures 5c and Figure S14), we also disclose a
+structure with sql topology (Figure S15) in one of these runs.
+This finding indicates that our algorithm can generate trial
+structures of different topologies for a given cell parameter and
+building units, demonstrating that the PSO algorithm has
+sufficiently searched the global space to avoid missing potential
+topological networks. Although the bond length and bond
+angle criteria used in this study may not be able to distinguish
+between these two structures, we can screen out the structure
+by calculating R-factors against diffraction data or lattice
+energy. This highlights the strength of our method in that it is
+not limited to a single topology but can explore a variety of
+possibilities.
+Indeed, low-symmetry COFs, such as 3D-TPB-COF-Ph,
+pose significant challenges due to the complexity of their
+structures.56 This COF was synthesized using a similar
+building block as 3D-TPB-COF-OMe by replacing the
+substituents from methoxy to phenyl groups. As a result, the
+new COF (3D-TPB-COF-Ph) shows an unprecedented self-
+penetrated ljh topology that was not present in the RCSR
+database57 before. The space group Cc and unit cell parameters
+(a = 23.519 Å, b = 44.466, c = 18.53 Å, β = 114.564°) were
+determined from 3D ED data.56 The large cell volume of
+17521.8 Å3 and multiplicity of 4 poses a challenge in
+determining the center coordinates of building blocks.
+The inclusion of four independent building blocks within the
+cell is defined by the volume of a single atom. However, the
+determination of the center coordinates of these building
+blocks cannot be purely derived from the information provided
+by the space group. Given the interaction between two
+building blocks inside the COF framework, we employ these
+two building blocks as a basic unit (BU) to construct the COF
+structure (Figure S16). Hence, it can be observed that a single
+unit cell comprises two distinct building units (BUs). The
+determination of the precise position of the central carbon
+atom in a tetrahedral structure was achieved by the analysis of
+experimental three-dimensional electron diffraction (ED) data,
+as reported in the literature.56 Therefore, we fix the tetrahedral
+center, leaving two independent BUs with a total of six rotation
+variables. Due to the lack of experimental data, we determined
+the optimal structure by comparing the bond lengths and bond
+angles as the sole criterion for evaluation. It is important to
+note that the reported structure displays two distinct
+conformations of molecules in the COF (Figure S16). In
+contrast, the BUs we used, which are optimized using the force
+field, exhibit an identical conformation, leading to the
+differences between our final structure and the reported
+structure.56 Even though, the correct topology and con-
+nectivity of building blocks in this COF were successfully
+determined (Figures 5d and S17). The final structure is
+acceptable after structure optimization (Figure S18).
+To evaluate the performance of our method under extremely
+complex conditions, we deliberately reduced reliance on the
+information reported in the literature. Specifically, we
+considered the central coordinates of the tetrahedron as
+unknown information, increasing the number of variables for
+the structure of 3D-TPB-COF-Ph from 6 to 12. As a result, the
+structure space to be explored grew exponentially to an
+astronomical number (>1012). To tackle this challenge, we
+increased the number of particles from 2000 to 50,000. After
+generating over 10 million structures, we successfully
+discovered a COF structure (Figure 6) with a fitness value
+of 0.02. Further analysis of its topology revealed that this
+structure had not been previously included in the RCSR
+database.57 It may represent an unexplored structure in the
+synthesis diagram of 3D-TPB-COF-Ph.
+We would like to add a discussion on the convergence of our
+code for generating COF structures. To assess convergence, we
+use two criteria: within each run, convergence is considered
+achieved when the fitness value remains stable across
+iterations, with the lowest fitness structure representing a
+local minimum. To check for the global minimum, we conduct
+multiple independent runs from randomized starting points,
+interpreting repeated emergence of the same structure with
+similar parameters and fitness values as convergence toward
+the global minimum. For high-symmetry COFs like COF-300
+and COF-39, our default settings (100 iterations per run, 10
+runs per structure) effectively achieve convergence (Figure
+S20). For lower-symmetry structures, such as 3D-TPB-COF-
+OMe and 3D-TPB-COF-Ph, convergence is more challenging,
+with greater variability in fitness values. In these cases, we
+increased iterations to reach a local minimum more
+consistently, though we acknowledge the possibility of multiple
+local minima. Increasing the number of runs could improve the
+possibility of locating the true global minimum, though this
+would require substantially more computation time. Therefore,
+we maintained the default settings for the lower symmetry
+structures and selected the structure with the lowest fitness
+value as the optimal structural model. The current optimal
+structural models generated by our approach showed good
+alignment with the structures reported in the literature,
+underscoring the validity of our method. We will revisit the
+convergence issue for low-symmetry structures in the near
+future, applying more refined criteria to improve the
+consistency and accuracy of our results.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+1717
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+■CONCLUSION
+In summary, we have developed a PSO-assisted method for the
+automated determination of COF crystal structures using low-
+resolution diffraction data. In contrast to existing methods that
+rely on ab initio structure determination or refinement based
+on diffraction data, our approach capitalizes on chemical
+knowledge and preliminary structural data obtained from
+experimental measurements. The PSO explores the global
+space in order to generate experimental structures that exhibit
+possible connection, topology, and interpenetration number.
+The technique has been successfully implemented on four
+imine COFs, each characterized by unique building blocks and
+synthesis methodologies, hence showcasing its adaptability and
+efficacy. Our methodology is versatile and not restricted solely
+to the application in imine-linked COFs. It possesses the
+capability to be extended and employed effectively in the
+investigation and analysis of other types of COF chemistry.
+Moreover, the ability of our methodology to uncover
+previously unknown and credible configurations for specific
+assemblies of constituent units highlights its potential to make
+valuable contributions to the development and production of
+innovative COFs. This is of significant interest, as it allows
+researchers to comprehensively investigate the possibilities
+presented by various synthesis circumstances, potentially
+resulting in the identification of novel COF structures that
+have not been previously observed.
+Our method also aims to assist in establishing a
+comprehensive COF structure database in the future. By
+systematically generating and validating diverse COF struc-
+tures, our methodology can contribute to creating a robust
+resource for the COF research community. This database will
+support the broader adoption of machine learning and
+advanced computational techniques, enhancing efficiency and
+creativity in COF research through data-driven approaches.
+We anticipate that this study will make a significant impact
+in the field of COFs and may facilitate the development and
+exploration of novel functional materials. The proposed
+technique has the potential to serve as an asset in the toolset
+for designing COFs, facilitating the systematic creation and
+advancement of new COFs for diverse applications.
+■ASSOCIATED CONTENT
+Data Availability Statement
+The code for COF-300 in this study is available on GitHub at
+https://github.com/zhangxiangyu6/COF. To evaluate the
+code, use run.py. Detailed descriptions and further information
+can be found in the above GitHub repository. For the other
+three examples, modifications need to be made based on this
+code. The data supporting is also available from the
+corresponding authors upon request.
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/jacs.4c12757.
+Experimental details including the information on
+structure optimization, 3D ED data collection, structure
+analysis and the COF+ method (PDF)
+■AUTHOR INFORMATION
+Corresponding Authors
+Yanhang Ma −School of Physical Science and Technology &
+Shanghai Key Laboratory of High-Resolution Electron
+Microscopy, ShanghaiTech University, Shanghai 201210,
+China;
+orcid.org/0000-0003-4814-3740;
+Email: mayh2@shanghaitech.edu.cn
+Shan Jiang −School of Physical Science and Technology &
+Shanghai Key Laboratory of High-Resolution Electron
+Microscopy, ShanghaiTech University, Shanghai 201210,
+China; Email: jiangshan@shanghaitech.edu.cn
+Authors
+Xiangyu Zhang −School of Physical Science and Technology
+& Shanghai Key Laboratory of High-Resolution Electron
+Microscopy, ShanghaiTech University, Shanghai 201210,
+China
+Junyi Hu −School of Physical Science and Technology &
+Shanghai Key Laboratory of High-Resolution Electron
+Microscopy, ShanghaiTech University, Shanghai 201210,
+China
+Huiyu Liu −School of Physical Science and Technology &
+Shanghai Key Laboratory of High-Resolution Electron
+Microscopy, ShanghaiTech University, Shanghai 201210,
+China
+Tu Sun −School of Physical Science and Technology &
+Shanghai Key Laboratory of High-Resolution Electron
+Microscopy, ShanghaiTech University, Shanghai 201210,
+China
+Zidi Wang −School of Physical Science and Technology &
+Shanghai Key Laboratory of High-Resolution Electron
+Microscopy, ShanghaiTech University, Shanghai 201210,
+China
+Yingbo Zhao −School of Physical Science and Technology &
+Shanghai Key Laboratory of High-Resolution Electron
+Microscopy, ShanghaiTech University, Shanghai 201210,
+China;
+orcid.org/0000-0002-6289-7015
+Yue-Biao Zhang −School of Physical Science and Technology
+& Shanghai Key Laboratory of High-Resolution Electron
+Microscopy, ShanghaiTech University, Shanghai 201210,
+China;
+orcid.org/0000-0002-8270-1067
+Ping Huai −Center for Transformative Science, ShanghaiTech
+University, Shanghai 201210, China
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/jacs.4c12757
+Author Contributions
+§X.Z., J.H. and H.L. contributed equally to this work.
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+H.L., S.J. and Y.M. acknowledge financial support from the
+National Natural Science Foundation of China (22001169,
+22222108 and 22205143). S.J. acknowledges funding from the
+Science and Technology Commission of Shanghai Municipal-
+ity (21JC1401700), and the Shanghai Pujiang Program. This
+work was supported by ShanghaiTech University Startup Fund
+and Double First-Class Initiative Fund of ShanghaiTech
+University. We also thank Dr. Junyan Li and Dr. Yi Zhou for
+their helpful discussions.
+■REFERENCES
+(1) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O’Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, Crystalline, Covalent Organic Frameworks.
+Science 2005, 310, 1166−1170.
+(2) Diercks, C. S.; Yaghi, O. M. The atom, the molecule, and the
+covalent organic framework. Science 2017, 355, No. eaal1585.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+1718
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+(3) Deng, L.; Ding, Z.; Ye, X.; Jiang, D. Covalent Organic
+Frameworks: Chemistry of Pore Interface and Wall Surface
+Perturbation and Impact on Functions. Acc. Mater. Res. 2022, 3,
+879−893.
+(4) Li, Z.; He, T.; Gong, Y.; Jiang, D. Covalent Organic
+Frameworks: Pore Design and Interface Engineering. Acc. Chem.
+Res. 2020, 53, 1672−1685.
+(5) Haase, F.; Banerjee, T.; Savasci, G.; Ochsenfeld, C.; Lotsch, B. V.
+Structure−property−activity relationships in a pyridine containing
+azine-linked covalent organic framework for photocatalytic hydrogen
+evolution. Faraday Discuss. 2017, 201, 247−264.
+(6) Guan, X.; Chen, F.; Fang, Q.; Qiu, S. Design and applications of
+three dimensional covalent organic frameworks. Chem. Soc. Rev. 2020,
+49, 1357−1384.
+(7) Haug, W. K.; Moscarello, E. M.; Wolfson, E. R.; McGrier, P. L.
+The luminescent and photophysical properties of covalent organic
+frameworks. Chem. Soc. Rev. 2020, 49, 839−864.
+(8) Han, X.; Yuan, C.; Hou, B.; Liu, L.; Li, H.; Liu, Y.; Cui, Y. Chiral
+covalent organic frameworks: design, synthesis and property. Chem.
+Soc. Rev. 2020, 49, 6248−6272.
+(9) Geng, K.; He, T.; Liu, R.; Dalapati, S.; Tan, K. T.; Li, Z.; Tao, S.;
+Gong, Y.; Jiang, Q.; Jiang, D. Covalent Organic Frameworks: Design,
+Synthesis, and Functions. Chem. Rev. 2020, 120, 8814−8933.
+(10) Liu, R.; Tan, K. T.; Gong, Y.; Chen, Y.; Li, Z.; Xie, S.; He, T.;
+Lu, Z.; Yang, H.; Jiang, D. Covalent organic frameworks: an ideal
+platform for designing ordered materials and advanced applications.
+Chem. Soc. Rev. 2021, 50, 120−242.
+(11) Rodríguez-San-Miguel, D.; Montoro, C.; Zamora, F. Covalent
+organic framework nanosheets: preparation, properties and applica-
+tions. Chem. Soc. Rev. 2020, 49, 2291−2302.
+(12) Xu, S.; Richter, M.; Feng, X. Vinylene-Linked Two-Dimen-
+sional Covalent Organic Frameworks: Synthesis and Functions. Acc.
+Mater. Res. 2021, 2, 252−265.
+(13) Zhao, S.; Jiang, C.; Fan, J.; Hong, S.; Mei, P.; Yao, R.; Liu, Y.;
+Zhang, S.; Li, H.; Zhang, H.; Sun, C.; Guo, Z.; Shao, P.; Zhu, Y.;
+Zhang, J.; Guo, L.; Ma, Y.; Zhang, J.; Feng, X.; Wang, F.; Wu, H.;
+Wang, B. Hydrophilicity gradient in covalent organic frameworks for
+membrane distillation. Nat. Mater. 2021, 20, 1551−1558.
+(14) Evans, A. M.; Strauss, M. J.; Corcos, A. R.; Hirani, Z.; Ji, W.;
+Hamachi, L. S.; Aguilar-Enriquez, X.; Chavez, A. D.; Smith, B. J.;
+Dichtel, W. R. Two-Dimensional Polymers and Polymerizations.
+Chem. Rev. 2022, 122, 442−564.
+(15) She, P.; Qin, Y.; Wang, X.; Zhang, Q. Recent Progress in
+External-Stimulus-Responsive 2D Covalent Organic Frameworks.
+Adv. Mater. 2022, 34, 2101175.
+(16) Ma, X.; Scott, T. F. Approaches and challenges in the synthesis
+of three-dimensional covalent-organic frameworks. Commun. Chem.
+2018, 1, 98.
+(17) Lan, Y.; Han, X.; Tong, M.; Huang, H.; Yang, Q.; Liu, D.;
+Zhao, X.; Zhong, C. Materials genomics methods for high-throughput
+construction of COFs and targeted synthesis. Nat. Commun. 2018, 9,
+5274.
+(18) Zhang, B.; Mao, H.; Matheu, R.; Reimer, J. A.; Alshmimri, S. A.;
+Alshihri, S.; Yaghi, O. M. Reticular Synthesis of Multinary Covalent
+Organic Frameworks. J. Am. Chem. Soc. 2019, 141, 11420−11424.
+(19) Waller, P. J.; Lyle, S. J.; Osborn Popp, T. M.; Diercks, C. S.;
+Reimer, J. A.; Yaghi, O. M. Chemical Conversion of Linkages in
+Covalent Organic Frameworks. J. Am. Chem. Soc. 2016, 138, 15519−
+15522.
+(20) Sun, T.; Lei, W.; Ma, Y.; Zhang, Y.-B. Unravelling Crystal
+Structures of Covalent Organic Frameworks by Electron Diffraction
+Tomography. Chin. J. Chem. 2020, 38, 1153−1166.
+(21) Nguyen, H. L. Reticular design and crystal structure
+determination of covalent organic frameworks. Chem. Sci. 2021, 12,
+8632−8647.
+(22) Gui, B.; Ding, H.; Cheng, Y.; Mal, A.; Wang, C. Structural
+design and determination of 3D covalent organic frameworks. Trends
+Chem. 2022, 4, 437−450.
+(23) Zhang, W.; Chen, L.; Dai, S.; Zhao, C.; Ma, C.; Wei, L.; Zhu,
+M.; Chong, S. Y.; Yang, H.; Liu, L.; Bai, Y.; Yu, M.; Xu, Y.; Zhu, X.-
+W.; Zhu, Q.; An, S.; Sprick, R. S.; Little, M. A.; Wu, X.; Jiang, S.; Wu,
+Y.; Zhang, Y.-B.; Tian, H.; Zhu, W.-H.; Cooper, A. I. Reconstructed
+covalent organic frameworks. Nature 2022, 604, 72−79.
+(24) Herrmann, A. Dynamic combinatorial/covalent chemistry: a
+tool to read, generate and modulate the bioactivity of compounds and
+compound mixtures. Chem. Soc. Rev. 2014, 43, 1899−1933.
+(25) Ma, T.; Kapustin, E. A.; Yin, S. X.; Liang, L.; Zhou, Z.; Niu, J.;
+Li, L.-H.; Wang, Y.; Su, J.; Li, J.; Wang, X.; Wang, W. D.; Wang, W.;
+Sun, J.; Yaghi, O. M. Single-crystal x-ray diffraction structures of
+covalent organic frameworks. Science 2018, 361, 48−52.
+(26) Han, J.; Feng, J.; Kang, J.; Chen, J. M.; Du, X. Y.; Ding, S. Y.;
+Liang, L.; Wang, W. Fast growth of single-crystal covalent organic
+frameworks for laboratory x-ray diffraction. Science 2024, 383, 1014−
+1019.
+(27) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the structure-
+property relationships of covalent organic frameworks for noble gas
+separations. Chem. Eng. Sci. 2017, 168, 456−464.
+(28) Moghadam, P. Z.; Li, A.; Wiggin, S. B.; Tao, A.; Maloney, A. G.
+P.; Wood, P. A.; Ward, S. C.; Fairen-Jimenez, D. Development of a
+Cambridge Structural Database Subset: A Collection of Metal−
+Organic Frameworks for Past, Present, and Future. Chem. Mater.
+2017, 29, 2618−2625.
+(29) Zhang, Y.-B.; Su, J.; Furukawa, H.; Yun, Y.; Gándara, F.;
+Duong, A.; Zou, X.; Yaghi, O. M. Single-Crystal Structure of a
+Covalent Organic Framework. J. Am. Chem. Soc. 2013, 135, 16336−
+16339.
+(30) Liu, Y.; Ma, Y.; Zhao, Y.; Sun, X.; Gándara, F.; Furukawa, H.;
+Liu, Z.; Zhu, H.; Zhu, C.; Suenaga, K.; Oleynikov, P.; Alshammari, A.
+S.; Zhang, X.; Terasaki, O.; Yaghi, O. M. Weaving of organic threads
+into a crystalline covalent organic framework. Science 2016, 351, 365−
+369.
+(31) Gao, C.; Li, J.; Yin, S.; Sun, J.; Wang, C. Redox-triggered
+switching in three-dimensional covalent organic frameworks. Nat.
+Commun. 2020, 11, 4919.
+(32) Meng, Y.; Luo, Y.; Shi, J.-L.; Ding, H.; Lang, X.; Chen, W.;
+Zheng, A.; Sun, J.; Wang, C. 2D and 3D Porphyrinic Covalent
+Organic Frameworks: The Influence of Dimensionality on Function-
+ality. Angew. Chem., Int. Ed. Engl. 2020, 59, 3624−3629.
+(33) Gao, C.; Li, J.; Yin, S.; Sun, J.; Wang, C. Twist Building Blocks
+from Planar to Tetrahedral for the Synthesis of Covalent Organic
+Frameworks. J. Am. Chem. Soc. 2020, 142, 3718−3723.
+(34) Xu, H.-S.; Luo, Y.; Li, X.; See, P. Z.; Chen, Z.; Ma, T.; Liang,
+L.; Leng, K.; Abdelwahab, I.; Wang, L.; Li, R.; Shi, X.; Zhou, Y.; Lu, X.
+F.; Zhao, X.; Liu, C.; Sun, J.; Loh, K. P. Single crystal of a one-
+dimensional metallo-covalent organic framework. Nat. Commun.
+2020, 11, 1434.
+(35) Liu, X.; Li, J.; Gui, B.; Lin, G.; Fu, Q.; Yin, S.; Liu, X.; Sun, J.;
+Wang, C. A Crystalline Three-Dimensional Covalent Organic
+Framework with Flexible Building Blocks. J. Am. Chem. Soc. 2021,
+143, 2123−2129.
+(36) Ma, T.; Li, J.; Niu, J.; Zhang, L.; Etman, A. S.; Lin, C.; Shi, D.;
+Chen, P.; Li, L.-H.; Du, X.; Sun, J.; Wang, W. Observation of
+Interpenetration Isomerism in Covalent Organic Frameworks. J. Am.
+Chem. Soc. 2018, 140, 6763−6766.
+(37) Jin, F.; Nguyen, H. L.; Zhong, Z.; Han, X.; Zhu, C.; Pei, X.; Ma,
+Y.; Yaghi, O. M. Entanglement of Square Nets in Covalent Organic
+Frameworks. J. Am. Chem. Soc. 2022, 144, 1539−1544.
+(38) Liu, Y.; Chen, P.; Wang, Y.; Suo, J.; Ding, J.; Zhu, L.; Valtchev,
+V.; Yan, Y.; Qiu, S.; Sun, J.; Fang, Q. Design and Synthesis of a
+Zeolitic Organic Framework. Angew. Chem., Int. Ed. Engl. 2022, 61,
+No. e202203584.
+(39) Sun, T.; Wei, L.; Chen, Y.; Ma, Y.; Zhang, Y.-B. Atomic-Level
+Characterization of Dynamics of a 3D Covalent Organic Framework
+by Cryo-Electron Diffraction Tomography. J. Am. Chem. Soc. 2019,
+141, 10962−10966.
+(40) Gui, B.; Xin, J.; Cheng, Y.; Zhang, Y.; Lin, G.; Chen, P.; Ma, J.-
+X.; Zhou, X.; Sun, J.; Wang, C. Crystallization of Dimensional Isomers
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+1719
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+in Covalent Organic Frameworks. J. Am. Chem. Soc. 2023, 145,
+11276−11281.
+(41) Kang, C.; Zhang, Z.; Kusaka, S.; Negita, K.; Usadi, A. K.;
+Calabro, D. C.; Baugh, L. S.; Wang, Y.; Zou, X.; Huang, Z.; Matsuda,
+R.; Zhao, D. Covalent organic framework atropisomers with multiple
+gas-triggered structural flexibilities. Nat. Mater. 2023, 22, 636−643.
+(42) Xiao, Y.; Ling, Y.; Wang, K.; Ren, S.; Ma, Y.; Li, L. Constructing
+a 3D Covalent Organic Framework from 2D hcb Nets through
+Inclined Interpenetration. J. Am. Chem. Soc. 2023, 145, 13537−13541.
+(43) Gao, C.; Li, J.; Yin, S.; Lin, G.; Ma, T.; Meng, Y.; Sun, J.; Wang,
+C. Isostructural Three-Dimensional Covalent Organic Frameworks.
+Angew. Chem., Int. Ed. Engl. 2019, 58, 9770−9775.
+(44) Li, J.; Lin, C.; Ma, T.; Sun, J. Atomic-resolution structures from
+polycrystalline covalent organic frameworks with enhanced cryo-
+cRED. Nat. Commun. 2022, 13, 4016.
+(45) Wei, L.; Sun, T.; Shi, Z.; Xu, Z.; Wen, W.; Jiang, S.; Zhao, Y.;
+Ma, Y.; Zhang, Y.-B. Guest-adaptive molecular sensing in a dynamic
+3D covalent organic framework. Nat. Commun. 2022, 13, 7936.
+(46) Borgmans, S.; Rogge, S. M. J.; De Vos, J. S.; Stevens, C. V.; Van
+Der Voort, P.; Van Speybroeck, V. Quantifying the Likelihood of
+Structural Models through a Dynamically Enhanced Powder X-Ray
+Diffraction Protocol. Angew. Chem., Int. Ed. Engl. 2021, 60, 8913−
+8922.
+(47) Zhou, G.; Yang, T.; Huang, Z. Structure determination of a
+low-crystallinity covalent organic framework by three-dimensional
+electron diffraction. Commun. Chem. 2023, 6, 116.
+(48) Sun, T.; Hughes, C. E.; Guo, L.; Wei, L.; Harris, K. D. M.;
+Zhang, Y.-B.; Ma, Y. Direct-Space Structure Determination of
+Covalent Organic Frameworks from 3D Electron Diffraction Data.
+Angew. Chem., Int. Ed. Engl. 2020, 59, 22638−22644.
+(49) Li, Y.; Yu, J.; Xu, R.; Baerlocher, C.; McCusker, L. B.
+Combining structure modeling and electron microscopy to determine
+complex zeolite framework structures. Angew. Chem., Int. Ed. Engl.
+2008, 47, 4401−4405.
+(50) Li, Y.; Li, X.; Liu, J.; Duan, F.; Yu, J. In silico prediction and
+screening of modular crystal structures via a high-throughput genomic
+approach. Nat. Commun. 2015, 6, 8328.
+(51) Kennedy, J.; Eberhart, R. Particle swarm optimization. Proc. Int.
+Jt. Conf. Neural Netw., 27 Nov.-1 Dec. 1995, 1995; Vol. 4; pp 1942−
+1948.
+(52) Wang, Y.; Lv, J.; Zhu, L.; Ma, Y. Crystal structure prediction via
+particle-swarm optimization. Phys. Rev. B:Condens. Matter Mater. Phys.
+2010, 82, 094116.
+(53) Lever, J.; Krzywinski, M.; Altman, N. Principal component
+analysis. Nat. Mater. 2017, 14, 641−642.
+(54) Sheldrick, G. A. short history of SHELX. Acta Crystallogr., Sect.
+A 2008, 64, 112−122.
+(55) Banks, J. L.; Beard, H. S.; Cao, Y.; Cho, A. E.; Damm, W.;
+Farid, R.; Felts, A. K.; Halgren, T. A.; Mainz, D. T.; Maple, J. R.;
+Murphy, R.; Philipp, D. M.; Repasky, M. P.; Zhang, L. Y.; Berne, B. J.;
+Friesner, R. A.; Gallicchio, E.; Levy, R. M. Integrated Modeling
+Program, Applied Chemical Theory (IMPACT). J. Comput. Chem.
+2005, 26, 1752−1780.
+(56) Xie, Y.; Li, J.; Lin, C.; Gui, B.; Ji, C.; Yuan, D.; Sun, J.; Wang, C.
+Tuning the Topology of Three-Dimensional Covalent Organic
+Frameworks via Steric Control: From pts to Unprecedented ljh. J.
+Am. Chem. Soc. 2021, 143, 7279−7284.
+(57) O’Keeffe, M.; Peskov, M. A.; Ramsden, S. J.; Yaghi, O. M. The
+Reticular Chemistry Structure Resource (RCSR) Database of, and
+Symbols for, Crystal Nets. Acc. Chem. Res. 2008, 41, 1782−1789.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.4c12757
+J. Am. Chem. Soc. 2025, 147, 1709−1720
+1720
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​147/​2/​1709/​41953183/​ja4c12757.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026

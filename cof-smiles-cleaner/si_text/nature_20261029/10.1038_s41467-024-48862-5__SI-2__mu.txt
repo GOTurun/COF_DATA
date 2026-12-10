@@ -1,0 +1,4125 @@
+Open Access This file is licensed under a Creative Commons Attribution 4.0 
+International License, which permits use, sharing, adaptation, distribution and 
+reproduction in any medium or format, as long as you give appropriate credit to 
+the original author(s) and the source, provide a link to the Creative Commons license, and indicate if 
+changes were made. In the cases where the authors are anonymous, such as is the case for the reports of 
+anonymous peer reviewers, author attribution should be to 'Anonymous Referee' followed by a clear 
+attribution to the source work.  The images or other third party material in this file are included in the 
+article's Creative Commons license, unless indicated otherwise in a credit line to the material. If material is 
+not included in the article's Creative Commons license and your intended use is not permitted by statutory 
+regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright 
+holder. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/.
+
+Peer Review File
+
+Multi-resource Dynamic Coordinated Planning of Flexible 
+Distribution Network
+
+REVIEWER COMMENTS
+
+Reviewer #1 (Remarks to the Author):
+
+This paper proposes a planning algorithm for future distribution networks which contain soft-openpoints to enable flexible power transfers. While the work is technically sound, the paper does not make a 
+convincing case for its novelty. The primary innovation seems to be the modified iterative algorithm used 
+to convert chance constraints to deterministic values which can be solved within the optimisation 
+problem. While this is a valuable contribution, it is relatively marginal in the context of the overall field.
+
+Further to this, there were some specific issues in how the paper is presented which currently represent 
+barriers to its publication:
+
+1. From whose perspective is the planning problem solved? The decision variables include the size and 
+location of PV generation and EV charging infrastructure, which are generally outside the control of 
+network companies.
+
+2. Several of the figures, while very well presented, are difficult to interpret. In particular Fig 1 contains 
+an illustration of a city which makes the differences in the network harder to identify and Fig 4 has 
+illegibly small text in the legends.
+
+3. No details are provided on how the electrical network has been modelled nor how the optimal power 
+flow problem has been solved. This is highly unusual within the field, as this aspect of the problem is of 
+high importance. Without this information it is not possible for someone to replicate the study and it is 
+unclear how fast the solution will be, how accurate the model is, and whether a globally optimal solution 
+can be obtained.
+
+Overall I think the work in this paper probably is worthy of publication in a high impact journal, but the 
+current manuscript does not present it well enough to be accepted in the current form.
+
+Reviewer #2 (Remarks to the Author):
+
+A coordinated dynamic plan for flexible distribution networks is described in the study. However, a few 
+aspects are overlooked, which have an influence on the results:
+
+- First, new PVs and EVCSs will be installed by prosumers in many places across the world (as far as I 
+know). The DSO simply monitors these installations and their effects on the grid to determine whether 
+they are feasible. Incentives for prosumers are thus the only tool for controlling the installation of new 
+PVs and EVCSs in the grid. However, the DSO cannot have control over the location of new PVs and
+
+EVCSs. Based on this, the paper's key contribution concerning the coordination of additional resources in 
+FDN appears doubtful.
+
+- Second, the operational penalty factor mentioned on page 5 is critical to the planning strategy. It is set 
+at 100 CNY there. However, there is no reason for this. Furthermore, the mechanism for calculating this 
+factor, which represents the penalty for overloads and overvoltages, is not described in the paper.
+
+- Third, the operating cost due to overvoltage and overload is not stated in the proposed solution 
+provided on page 11 (equation 7). This has the effect that the method is flawed and insufficient detail is 
+supplied for the work to be reproduced.
+
+- Fourth, alternatives to SOP are overlooked. In an FDN, for example, we can consider flexibility provided 
+by storages, PVs, or demand responses. In many circumstances, the flexibility given by these resources 
+will be more cost-effective than installing a SOP.
+
+The paper also does not present what it promises at the end. For example,
+
+- On page 4, it is stated that a cost-benefit analysis is carried out and compared to traditional planning 
+techniques. However, on page 5, two basic cases that do not represent standard planning methodologies 
+are addressed (one adding capacity to congested lines, which is no planning, and one doing nothing). 
+Additional investigations are required to demonstrate the usefulness of the suggested strategy and 
+algorithm for dynamic planning.
+
+- On page 7, it is stated that Tables 2 and 3 present the outcomes of two planning methods. Tables 2 and 
+3 have no information in this respect.
+
+- On page 9, the discussion section concludes that the FDN representation in honeycomb form may be a 
+more sophisticated structure in the future. However, except in the discussion section, the honeycomb 
+form of FDN is not mentioned elsewhere in the study. As a result, the work does not support the 
+conclusion brought up in the discussion section.
+
+Reviewer #3 (Remarks to the Author):
+
+This paper presents a method for planning distribution networks that takes into account multiple 
+resources and allows for long-term allocation strategies. It also addresses uncertainties in source-load 
+relationships to mitigate security risks. However, there are several concerns that need to be addressed 
+by the authors:
+
+1. The paper does not explicitly mention its contributions. It would be helpful to have a dedicated 
+paragraph for this.
+
+2. The descriptions for cases I, II, and III of planning should be grouped together in the same paragraph.
+
+3. It would be beneficial to investigate the simultaneous use of SOP and line reinforcement for cost 
+reduction in planning by creating another case (case IV) and comparing the results.
+
+4. The paper should provide a general description of the Nataf transformation and a reference.
+
+5. In figure 8.a, the violation risk of the lower bound for voltages is shown, but it is unclear what exactly 
+is being displayed. A description is needed to clarify this. The same applies to figures 8.b and 8.c.
+
+6. The 1 percent loss coefficient for SOP seems highly optimistic and its impact on the system's total loss 
+should be considered.
+
+7. The paper should explain the logic behind the location designation for SOP and whether SOP capacity 
+is involved in these schemes. Additionally, the step size for SOP capacity in the schemes should be 
+addressed.
+
+8. There are many symbols that are not introduced or introduced in later equations. For example, 
+equations 5, y, and Ωy are not introduced, and equations 6 and βi,u are not explained. A review and 
+correction of these mistakes is necessary, and a nomenclature table may be useful.
+
+9. The paper does not include the power flow model and related equations. At least a brief explanation 
+of the model and power flow variables is required.
+
+10. More explanation is needed for the method used to obtain equations 13, as it involves a large 
+number of power flow calculations.
+
+11. It may be better to move the solution procedure section to the beginning of the method part so that 
+readers can have a general understanding of the solving procedure.
+
+12. The paper does not mention the type of optimization problem or the solver used. If linearizations or 
+relaxations have been implemented, they should be mentioned.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 1 -
+
+RESPONSES TO REVIEWER 1'S COMMENTS:
+
+This paper proposes a planning algorithm for future distribution networks which contain soft-open-
+
+points to enable flexible power transfers. While the work is technically sound, the paper does not make a
+
+convincing case for its novelty. The primary innovation seems to be the modified iterative algorithm used
+
+to convert chance constraints to deterministic values which can be solved within the optimisation problem.
+
+While this is a valuable contribution, it is relatively marginal in the context of the overall field.
+
+Overall I think the work in this paper probably is worthy of publication in a high impact journal, but
+
+the current manuscript does not present it well enough to be accepted in the current form. Further to this,
+
+there were some specific issues in how the paper is presented which currently represent barriers to its
+
+publication.
+
+Authors' Response & Revision:
+
+The authors wish to express our sincere gratitude for the insightful comments from the reviewer. We
+
+found all the comments and suggestions very helpful for further improving our paper. The authors have
+
+carefully addressed all the concerns raised by the reviewer.
+
+The motivation behind this work is to explore and design a novel architecture of distribution networks
+
+based on soft open points (SOPs) with the integration of high penetration of distributed generators (DGs)
+
+and flexible loads. The paper highlights the flexible regulation and interconnection capabilities of SOPs
+
+in spatial dimension, which enables an interconnected and extensible architecture for distribution
+
+networks. Conventional distribution networks characterised by the radial and unidirectional structure are
+
+expected to evolve into flexible distribution networks (FDNs).
+
+In the FDN, different feeders are flexibly interconnected by SOPs, then the power flow over the entire
+
+system can be controlled in closed-loop operation. With the dynamic planning techniques during a long-
+
+term period, the converter capacity and terminal number of SOP can expand with the coordinated planning
+
+of sources and loads. Thus, the investment cost can be reasonably assigned to each planning stage, which
+
+allows the consistency of FDN planning and avoids investment reset.
+
+Therefore, the specific questions that we aim to address are, how to develop a successive FDN planning
+
+strategy over a long duration, and how to determine the siting and sizing of SOPs, electric vehicle charging
+
+stations (EVCSs) and photovoltaics (PVs) simultaneously, while considering source-load uncertainties.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 2 -
+
+The planning results can provide comprehensive guidance for future distribution network constructions.
+
+The contributions of this paper are summarised and further elaborated as follows.
+
+1) A multi-resource dynamic planning method of FDNs is proposed, in which the configuration of SOPs,
+
+PVs and EVCSs is coordinated over a long-term planning period. The flexible reinforcement of FDN can
+
+be realised by multiple stages, and advantageous cost-benefits can be achieved compared with traditional
+
+planning approach.
+
+2) In the FDN planning model, a probabilistic framework is established to address the strong source-
+
+load uncertainties. The security risks are formulated by chance constraints, and the stochastic nonlinear
+
+optimisation model is effectively solved based on the modified iterative algorithm. By adjusting the
+
+acceptable violation probability in chance constraints, a trade-off between investment efficiency and
+
+operational security can be obtained.
+
+Comment 1.1
+
+From whose perspective is the planning problem solved? The decision variables include the size and
+
+location of PV generation and EV charging infrastructure, which are generally outside the control of
+
+network companies.
+
+Authors' Response & Revision:
+
+Many thanks for the reviewer's suggestion. We agree that the planning and operation of PV generation
+
+and EV charging infrastructure may be outside the concern of power companies. Nevertheless, the
+
+coordinated planning method is proposed to maximise social benefits and achieve the overall economy
+
+efficiency for power companies, energy suppliers and users in distribution networks.
+
+The paper aims to provide comprehensive planning guidance and suggestions for future distribution
+
+network constructions. The users or energy suppliers are not mandatory to follow the allocation result of
+
+sources and loads. But the user-built PVs and EV charging piles may bring operational violations to the
+
+distribution network, resulting in their own inability to plug into the grid. Therefore, it is beneficial to
+
+formulate planning guidance for individual users, especially for the energy suppliers that make profits by
+
+providing public generating and charging services. The PVs and EVCSs that constructed at the suggested
+
+positions will be better regulated and supported by SOPs. On the other hand, the flexible capabilities of
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 3 -
+
+SOPs can be more fully utilised to ensure the safe hosting of renewable generation and charging load for
+
+power companies.
+
+Furthermore, the proposed dynamic planning method enables the configuration of SOPs to adapt to the
+
+changes in source and load by stages. The expected capacities and available positions of household PVs
+
+and EV charging stations in each stage can be estimated, and be incorporated by the FDN coordinated
+
+planning model. With the simultaneous consideration of grid, source and load in a multi-stage planning
+
+framework, the planning guidance exhibits high compatibility for power companies, energy suppliers and
+
+users. As a result, the total investment for distribution network reinforcement can be reduced or delayed.
+
+In summary, the coordinated planning of SOPs, EVCSs and PVs can not only proactively provide a
+
+comprehensive guidance for power companies, energy suppliers and users, but also accommodate the
+
+integrations of user-build PVs and EVCSs in a multi-stage planning framework. In this way, the
+
+construction of distribution networks can cover the interests of multiple parties and offer better power
+
+supply service in practical operations.
+
+The detailed modifications are shown as follows.
+
+“
+
+The coordinated planning of SOPs, EVCSs and PVs to maximise the overall social benefits is
+
+investigated in this paper, which provides comprehensive planning guidance for power companies, energy
+
+suppliers and users in distribution networks. The users or energy suppliers are not mandatory to follow
+
+the allocation result of sources and loads. However, the user-built PVs and EV charging piles may cause
+
+operational violations, resulting in their own inability to plug into the grid [20]. Therefore, it is beneficial
+
+for users and energy suppliers to follow the planning guidance. With the simultaneous consideration of
+
+grid, source and load in a multi-stage planning model, the planning guidance exhibits high compatibility
+
+for all participants in the distribution network. In this way, the construction of distribution network can
+
+cover the interests of multiple parties and offer better power supply service in practical operations.
+
+” (Section 1, page 2, highlighted in blue)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 4 -
+
+Comment 1.2
+
+Several of the figures, while very well presented, are difficult to interpret. In particular Fig 1 contains
+
+an illustration of a city which makes the differences in the network harder to identify and Fig 4 has
+
+illegibly small text in the legends.
+
+Authors' Response & Revision:
+
+The authors would like to appreciate the respectable reviewer for the valuable suggestions. The
+
+illustration of distribution network in Fig.1 is highlighted and the flexible interconnections based on SOPs
+
+are emphasized. In addition, the layout of subgraphs in Fig.4 is optimized and the small texts are enlarged.
+
+The detailed modifications are shown as follows.
+
+“
+
+Fig. 1. Illustration of conventional and flexible distribution networks with highly integrated DGs and EVs.
+
+” (Section 1, page 2, highlighted in blue)
+
+“
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 5 -
+
+Fig. 4. Multi-resource dynamic coordinated planning scheme of FDN.
+
+” (Section 4, page 5, highlighted in blue)
+
+Comment 1.3
+
+No details are provided on how the electrical network has been modelled nor how the optimal power
+
+flow problem has been solved. This is highly unusual within the field, as this aspect of the problem is of
+
+high importance. Without this information it is not possible for someone to replicate the study and it is
+
+unclear how fast the solution will be, how accurate the model is, and whether a globally optimal solution
+
+can be obtained.
+
+Authors' Response & Revision:
+
+We really appreciate the reviewer's comments. We have supplemented the power flow constraints of
+
+distribution network based on DistFlow branch model [40], as shown in (13). The DistFlow branch model
+
+describes the power flow mechanism precisely and has been applied widely in distribution networks [41].
+
+Constraints (13.a) and (13.b) represent the active and reactive power balance of node 𝑖. Ohm's law
+
+over branch 𝑖𝑗 is expressed as (13.c). The current magnitude of each line can be determined by (13.d).
+
+Constraints (13.e) and (13.f) indicate the total active and reactive power injection of node 𝑖.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 6 -
+
+∑
+(𝑃𝑖𝑗,𝑢−𝑅𝑖𝑗𝐼𝑖𝑗,𝑢
+
+2 ) + 𝑃𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑃𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(13.a)
+
+∑
+(𝑄𝑖𝑗,𝑢−𝑋𝑖𝑗𝐼𝑖𝑗,𝑢
+
+2 ) + 𝑄𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑄𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(13.b)
+
+𝑉𝑖,𝑢
+
+2 −𝑉𝑗,𝑢
+2 + (𝑅𝑖𝑗
+2 + 𝑋𝑖𝑗
+2)𝐼𝑖𝑗,𝑢
+2
+−2(𝑅𝑖𝑗𝑃𝑖𝑗,𝑢+ 𝑋𝑖𝑗𝑄𝑖𝑗,𝑢) = 0  
+(13.c)
+
+𝐼𝑖𝑗,𝑢
+
+2 𝑉𝑖,𝑢
+2 −(𝑃𝑖𝑗,𝑢
+2
++ 𝑄𝑖𝑗,𝑢
+
+2 ) = 0 
+(13.d)
+
+𝑃𝑖,𝑢= 𝑃𝑖,𝑢
+
+S + 𝑃𝑖,𝑢
+
+PV + ∑
+𝑃𝑖,𝑘,𝑢
+
+SOP
+𝑘∈ℒ
+−𝑃𝑖,𝑢
+
+LD −𝑃𝑖,𝑢
+
+EV  
+(13.e)
+
+𝑄𝑖,𝑢= 𝑄𝑖,𝑢
+
+S + 𝑄𝑖,𝑢
+
+PV + ∑
+𝑄𝑖,𝑘,𝑢
+
+SOP
+𝑘∈ℒ
+−𝑄𝑖,𝑢
+
+LD  
+(13.f)
+
+where 𝑃𝑖𝑗,𝑢 and 𝑄𝑖𝑗,𝑢 denote the active and reactive power flow of branch 𝑖𝑗 in stage 𝑢, respectively.
+
+𝑅𝑖𝑗 and 𝑋𝑖𝑗 denote the resistance and reactance of branch 𝑖𝑗 , respectively. 𝐼𝑖𝑗,𝑢 denotes the current
+
+magnitude of branch 𝑖𝑗 in stage 𝑢. 𝑉𝑖,𝑢 denotes the voltage magnitude of node 𝑖 in stage 𝑢.
+
+Note that the proposed FDN planning problem is a mixed-integer nonlinear programming (MINLP)
+
+model. A convex relaxation [42] is adopted to convert the MINLP model to a mixed-integer second-order
+
+conic programming (MISOCP) formulation, which can be efficiently computed by commercial solvers.
+
+The convex relaxation of power flow constraints is mathematically described as follows.
+
+∑
+(𝑃𝑖𝑗,𝑢−𝑅𝑖𝑗𝑙𝑖𝑗,𝑢) + 𝑃𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑃𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(14.a)
+
+∑
+(𝑄𝑖𝑗,𝑢−𝑋𝑖𝑗𝑙𝑖𝑗,𝑢) + 𝑄𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑄𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(14.b)
+
+𝑣𝑖,𝑢−𝑣𝑗,𝑢+ (𝑅𝑖𝑗
+
+2 + 𝑋𝑖𝑗
+2)𝑙𝑖𝑗,𝑢−2(𝑅𝑖𝑗𝑃𝑖𝑗,𝑢+ 𝑋𝑖𝑗𝑄𝑖𝑗,𝑢) = 0  
+(14.c)
+
+‖
+
+2𝑃𝑖𝑗,𝑢,
+2𝑄𝑖𝑗,𝑢
+𝑙𝑖𝑗,𝑢−𝑣𝑖,𝑢
+
+‖
+
+2
+
+≤𝑙𝑖𝑗,𝑢+ 𝑣𝑖,𝑢  
+(14.d)
+
+where 𝑙𝑖𝑗,𝑢 denotes the square of current magnitude of branch 𝑖𝑗 in stage 𝑢. 𝑣𝑖,𝑢 denotes the square of
+
+voltage magnitude of node 𝑖 in stage 𝑢. Namely, 𝑙𝑖𝑗,𝑢= 𝐼𝑖𝑗,𝑢
+
+2 and 𝑣𝑖,𝑢= 𝑉𝑖,𝑢
+2 .
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 7 -
+
+As for the solution speed of the MISOCP model, programs are executed is solved using Python 3.7 on
+
+a computer with an Intel Core i7-9700 3 GHz CPU and 64 GB RAM. Based on the investigations in case
+
+study, the model is solved within 49.93 minutes on average in each iteration, which satisfies the solution
+
+time requirements for long-term planning.
+
+As for the solution precision, the convex relaxation in (14.d) is stated to be exact if the optimal solution
+
+obtained by solving the convexified problem is a feasible solution of the original non-convex problem.
+
+To evaluate the accuracy of the convex relaxation for the proposed model, an index [43] is defined to
+
+quantify the relaxation deviation as follows. In case studies, optimal solution is guaranteed with the
+
+maximum gap smaller than tolerance 1e-3, which satisfies the solution accuracy for practical application.
+
+𝐽𝑢= ‖𝑙𝑖𝑗,𝑢𝑣𝑖,𝑢−𝑃𝑖𝑗,𝑢
+
+2
+−𝑄𝑖𝑗,𝑢
+
+2 ‖∞ 
+(15)
+
+where 𝐽𝑢 denotes the index to evaluate the relaxation deviation, indicating whether the SOCP-relaxed
+
+optimal solution is accurate or not. If the gap is smaller than a pre-specified tolerance, the optimal solution
+
+is accepted as exact.
+
+Further considering the uncertainties originating from distributed energy sources and loads, the security
+
+risks of FDN are formulated by chance constraints. As a result, the optimisation model is eventually
+
+extended to a chance-constrained MISOCP formulation. Using the proposed modified iterative algorithm,
+
+the chance constraints can be tractably solved.
+
+The detailed modifications are shown as follows.
+
+“
+
+In each iteration, the deterministic optimisation model is solved within 49.93 minutes on average, and
+
+optimal solution is guaranteed with the maximum gap smaller than tolerance 1e-3.
+
+” (Section 6, page 9, highlighted in blue)
+
+“
+
+Constraints of FDN operation. The power flow constraints of distribution network are formulated
+
+based on DistFlow branch model [40], which describes the power flow mechanism precisely and has been
+
+applied widely in distribution networks [41].
+
+∑
+(𝑃𝑖𝑗,𝑢−𝑅𝑖𝑗𝐼𝑖𝑗,𝑢
+
+2 ) + 𝑃𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑃𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(13.a)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 8 -
+
+∑
+(𝑄𝑖𝑗,𝑢−𝑋𝑖𝑗𝐼𝑖𝑗,𝑢
+
+2 ) + 𝑄𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑄𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(13.b)
+
+𝑉𝑖,𝑢
+
+2 −𝑉𝑗,𝑢
+2 + (𝑅𝑖𝑗
+2 + 𝑋𝑖𝑗
+2)𝐼𝑖𝑗,𝑢
+2
+−2(𝑅𝑖𝑗𝑃𝑖𝑗,𝑢+ 𝑋𝑖𝑗𝑄𝑖𝑗,𝑢) = 0  
+(13.c)
+
+𝐼𝑖𝑗,𝑢
+
+2 𝑉𝑖,𝑢
+2 −(𝑃𝑖𝑗,𝑢
+2
++ 𝑄𝑖𝑗,𝑢
+
+2 ) = 0 
+(13.d)
+
+𝑃𝑖,𝑢= 𝑃𝑖,𝑢
+
+S + 𝑃𝑖,𝑢
+
+PV + ∑
+𝑃𝑖,𝑘,𝑢
+
+SOP
+𝑘∈ℒ
+−𝑃𝑖,𝑢
+
+LD −𝑃𝑖,𝑢
+
+EV  
+(13.e)
+
+𝑄𝑖,𝑢= 𝑄𝑖,𝑢
+
+S + 𝑄𝑖,𝑢
+
+PV + ∑
+𝑄𝑖,𝑘,𝑢
+
+SOP
+𝑘∈ℒ
+−𝑄𝑖,𝑢
+
+LD  
+(13.f)
+
+where Ωb denotes the set of branches. 𝑃𝑖𝑗,𝑢 and 𝑄𝑖𝑗,𝑢 denote the active and reactive power flow of
+
+branch 𝑖𝑗 in stage 𝑢 , respectively. 𝑅𝑖𝑗 and 𝑋𝑖𝑗 denote the resistance and reactance of branch 𝑖𝑗 ,
+
+respectively. 𝑉𝑖,𝑢 denotes the voltage magnitude of node 𝑖 in stage 𝑢. 𝑃𝑖,𝑢 and 𝑄𝑖,𝑢 denote the total
+
+active and reactive power injection at node 𝑖 in stage 𝑢, respectively. 𝑃𝑖,𝑢
+
+S , 𝑄𝑖,𝑢
+
+S , 𝑃𝑖,𝑢
+
+PV, 𝑄𝑖,𝑢
+
+PV, 𝑃𝑖,𝑢
+
+LD and
+
+𝑄𝑖,𝑢
+
+LD denote the active and reactive power injection by substation, PV and load at node 𝑖 in stage 𝑢,
+
+respectively. 𝑃𝑖,𝑘,𝑢
+
+SOP and 𝑄𝑖,𝑘,𝑢
+
+SOP denote the active and reactive power injection by SOP at node 𝑖 in
+
+scheme 𝑘 in stage 𝑢, respectively. 𝑃𝑖,𝑢
+
+EV denote the active power injection by EV at node 𝑖 in stage 𝑢.
+
+Note that the proposed FDN planning problem is a mixed-integer nonlinear programming (MINLP)
+
+model. A convex relaxation [42] is adopted to convert the MINLP model to a mixed-integer second-order
+
+conic programming (MISOCP) formulation, which can be efficiently computed by commercial solvers.
+
+The convex relaxation of power flow constraints is mathematically described as follows.
+
+∑
+(𝑃𝑖𝑗,𝑢−𝑅𝑖𝑗𝑙𝑖𝑗,𝑢) + 𝑃𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑃𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(14.a)
+
+∑
+(𝑄𝑖𝑗,𝑢−𝑋𝑖𝑗𝑙𝑖𝑗,𝑢) + 𝑄𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑄𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(14.b)
+
+𝑣𝑖,𝑢−𝑣𝑗,𝑢+ (𝑅𝑖𝑗
+
+2 + 𝑋𝑖𝑗
+2)𝑙𝑖𝑗,𝑢−2(𝑅𝑖𝑗𝑃𝑖𝑗,𝑢+ 𝑋𝑖𝑗𝑄𝑖𝑗,𝑢) = 0  
+(14.c)
+
+‖
+
+2𝑃𝑖𝑗,𝑢,
+2𝑄𝑖𝑗,𝑢
+𝑙𝑖𝑗,𝑢−𝑣𝑖,𝑢
+
+‖
+
+2
+
+≤𝑙𝑖𝑗,𝑢+ 𝑣𝑖,𝑢  
+(14.d)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 9 -
+
+where 𝑙𝑖𝑗,𝑢 denotes the square of current magnitude of branch 𝑖𝑗 in stage 𝑢. 𝑣𝑖,𝑢 denotes the square of
+
+voltage magnitude of node 𝑖 in stage 𝑢. Namely, 𝑙𝑖𝑗,𝑢= 𝐼𝑖𝑗,𝑢
+
+2 and 𝑣𝑖,𝑢= 𝑉𝑖,𝑢
+2 .
+
+To evaluate the accuracy of the convex relaxation for the proposed model, an index [43] is defined to
+
+quantify the relaxation deviation as follows.
+
+𝐽𝑢= ‖𝑙𝑖𝑗,𝑢𝑣𝑖,𝑢−𝑃𝑖𝑗,𝑢
+
+2
+−𝑄𝑖𝑗,𝑢
+
+2 ‖∞ 
+(15)
+
+where 𝐽𝑢 denotes the index to evaluate the relaxation deviation, indicating whether the SOCP-relaxed
+
+optimal solution is accurate or not. If the gap is smaller than a pre-specified tolerance, the optimal solution
+
+is accepted as exact.
+
+Particularly, the demand of conventional loads and EVCSs, as well as the generation of PVs, are defined
+
+as random variables.
+
+𝑃𝑖,𝑢
+
+𝜅= 𝜉𝑖,𝑢
+
+𝜅∙𝑃𝑖,𝑢
+
+𝜅,rated, 𝜅= {LD, EV, PV} 
+(16)
+
+where 𝜅 denotes the index of different devices. 𝜉𝑖,𝑢
+
+𝜅 denotes the random profiles of device 𝜅 at node 𝑖
+
+in stage 𝑢 . The rated load power at node 𝑖 in stage 𝑢 is determined as 𝑃𝑖,𝑢
+
+LD,rated = 𝑃𝑖,𝑢−1
+
+LD,rated(1 +
+
+𝜌𝑢
+
+LD)𝑌, and 𝜌𝑢
+
+LD denotes the annual increase rate of load in stage 𝑢. Assume the power factors of loads
+
+remain constant.
+
+” (Section 9, page 14, highlighted in blue)
+
+“
+
+[40] Baran, M.E. & Wu, F.F. Optimal capacitor placement on radial distribution systems. IEEE Trans.
+
+Power Deliv. 4(1), 725-734 (1989)
+
+[41] Daniel, K.M., Florian, D., Henrik, S., Steven, H.L., Sambuddha, C., Ross, B. & Javad, L. A survey
+
+of distributed optimization and control algorithms for electric power systems. IEEE Trans. Smart
+
+Grid 8(6), 2941-2962 (2017)
+
+[42] Lavaei, J. & Low, S.H. Zero duality gap in optimal power flow problem. IEEE Trans. Power Syst.
+
+27(1), 92-107 (2012)
+
+[43] Wei, W., Wang, J., Li, N. & Mei, S. Optimal Power flow of radial networks and its variations: a
+
+sequential convex optimization approach. IEEE Trans. Smart Grid 8(6), 2974-2987 (2017)
+
+” (Reference, page 20, highlighted in blue)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 10 -
+
+RESPONSES TO REVIEWER 2'S COMMENTS:
+
+A coordinated dynamic plan for flexible distribution networks is described in the study. However, a
+
+few aspects are overlooked, which have an influence on the results.
+
+Authors' Response & Revision:
+
+The authors would like to appreciate the respectable reviewer for the valuable suggestions. We found
+
+all the comments and suggestions are very helpful for further improving our paper. The authors wish to
+
+express our sincere gratitude for the insightful comments from the reviewer. The authors have addressed
+
+all the reviewer's comments carefully.
+
+Comment 2.1
+
+First, new PVs and EVCSs will be installed by prosumers in many places across the world (as far as I
+
+know). The DSO simply monitors these installations and their effects on the grid to determine whether
+
+they are feasible. Incentives for prosumers are thus the only tool for controlling the installation of new
+
+PVs and EVCSs in the grid. However, the DSO cannot have control over the location of new PVs and
+
+EVCSs. Based on this, the paper's key contribution concerning the coordination of additional resources
+
+in FDN appears doubtful.
+
+Authors' Response & Revision:
+
+Many thanks for the reviewer's suggestion. The coordinated planning method is proposed to maximise
+
+social benefits and achieve the overall economy efficiency for power companies, energy suppliers and
+
+users in distribution networks.
+
+The paper aims to provide comprehensive planning guidance and suggestions for future distribution
+
+network constructions. The users or energy suppliers are not mandatory to follow the allocation result of
+
+sources and loads. But the user-built PVs and EV charging piles may bring operational violations to the
+
+distribution network, resulting in their own inability to plug into the grid. Therefore, it is beneficial to
+
+formulate planning guidance for individual users, especially for the energy suppliers that make profits by
+
+providing public generating and charging services. The PVs and EVCSs that constructed at the suggested
+
+positions will be better regulated and supported by SOPs. On the other hand, the flexible capabilities of
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 11 -
+
+SOPs can be more fully utilised to ensure the safe hosting of renewable generation and charging load for
+
+power companies.
+
+Furthermore, the proposed dynamic planning method enables the configuration of SOPs to adapt to the
+
+changes in source and load by stages. The expected capacities and available positions of household PVs
+
+and EV charging stations in each stage can be estimated, and be incorporated by the FDN coordinated
+
+planning model. With the simultaneous consideration of grid, source and load in a multi-stage planning
+
+framework, the planning guidance exhibits high compatibility for power companies, energy suppliers and
+
+users. As a result, the total investment for distribution network reinforcement can be reduced or delayed.
+
+In summary, the coordinated planning of SOPs, EVCSs and PVs can not only proactively provide a
+
+comprehensive guidance for power companies, energy suppliers and users, but also accommodate the
+
+integrations of user-build PVs and EVCSs in a multi-stage planning framework. In this way, the
+
+construction of distribution networks can cover the interests of multiple parties and offer better power
+
+supply service in practical operations.
+
+The detailed modifications are shown as follows.
+
+“
+
+The coordinated planning of SOPs, EVCSs and PVs to maximise the overall social benefits is
+
+investigated in this paper, which provides comprehensive planning guidance for power companies, energy
+
+suppliers and users in distribution networks. The users or energy suppliers are not mandatory to follow
+
+the allocation result of sources and loads. However, the user-built PVs and EV charging piles may cause
+
+operational violations, resulting in their own inability to plug into the grid [20]. Therefore, it is beneficial
+
+for users and energy suppliers to follow the planning guidance. With the simultaneous consideration of
+
+grid, source and load in a multi-stage planning model, the planning guidance exhibits high compatibility
+
+for all participants in the distribution network. In this way, the construction of distribution network can
+
+cover the interests of multiple parties and offer better power supply service in practical operations.
+
+” (Section 1, page 2, highlighted in blue)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 12 -
+
+Comment 2.2
+
+Second, the operational penalty factor mentioned on page 5 is critical to the planning strategy. It is set
+
+at 100 CNY there. However, there is no reason for this. Furthermore, the mechanism for calculating this
+
+factor, which represents the penalty for overloads and overvoltages, is not described in the paper.
+
+Authors' Response & Revision:
+
+The authors would like to appreciate the respectable reviewer for reasonable concerns. The rationality
+
+of calculating penalty cost has been improved and elaborated as follows.
+
+The penalty cost is attributed to the load loss affected by potential security risks. Especially, the penalty
+
+cost for voltage violation is computed as the sum of the active power of the loads on the nodes where
+
+voltages exceed the safe range. The penalty cost for line overloading is computed as the sum of the active
+
+power of the loads located at the downstream nodes of the overload line. The calculation method is
+
+formulated as follows. Particularly, the penalty price for unit load power is generally assigned as the
+
+electricity price in this paper.
+
+𝜙𝑢
+
+OP,all = 8760 ∙(𝜙𝑢
+
+FDN,LS + 𝜙𝑢
+
+VOLT,VL + 𝜙𝑢
+
+CURT,VL)  
+(19.a)
+
+𝜙𝑢
+
+FDN,LS = 𝑐𝑢
+
+SL𝔼[∑
+𝑅𝑖𝑗𝑙𝑖𝑗,𝑢
+𝑖𝑗∈Ωb
++ ∑
+∑
+𝑃𝑖,𝑘,𝑢
+
+SOP,LS
+𝑖∈Ω𝑘
+𝑘∈ℒ
+]  
+(19.b)
+
+𝜙𝑢
+
+VOLT,VL = 𝑐𝑢
+
+VL𝔼[∑
+𝑃𝑖,𝑢
+
+LD
+𝑖∈Ωn
+: 𝑣𝑖,𝑢< 𝑉min
+
+2 ||𝑣𝑖,𝑢> 𝑉max
+2 ]  
+(19.c)
+
+𝜙𝑢
+
+CURT,VL = 𝑐𝑢
+
+VL𝔼[∑
+∑
+𝑃𝑟,𝑢
+
+LD
+𝑟∈Ωn,𝑖𝑗
+𝑖𝑗∈Ωb
+: 𝑙𝑖𝑗,𝑢> 𝐼max
+
+2
+]  
+(19.d)
+
+where 𝜙𝑢
+
+FDN,LS denotes the cost of FDN loss. 𝜙𝑢
+
+VOLT,VL and 𝜙𝑢
+
+CURT,VL denote the costs of voltage
+
+violation and line overload, respectively. Ωn denotes the set of nodes, and Ωn,𝑖𝑗 denotes the set of the
+
+nodes downstream of branch 𝑖𝑗. 𝑐𝑢
+
+VL denotes the penalty price.
+
+Additionally, the above penalty costs are not included in the objective of planning model, for the reason
+
+that the nodal voltages and line currents are restricted within a safe range in Eq. (18). However, the chance
+
+constrains allow violations within a permitted probability, so the costs of voltage violation and line
+
+overload are involved in the economic estimation of the planning scheme.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 13 -
+
+ℙ{𝑉min
+
+2
+≤𝑣𝑖,𝑢≤𝑉max
+
+2 } ≥1 −𝛾  
+(18.a)
+
+ℙ{𝑙𝑖𝑗,𝑢≤𝐼max
+
+2
+} ≥1 −𝛾  
+(18.b)
+
+where 𝑉min and 𝑉max respectively denote the lower and upper bounds of nodal voltages, and 𝐼max
+
+denotes the upper bound of line currents. 𝛾 denotes the acceptable violation probability.
+
+The detailed modifications are shown as follows.
+
+“
+
+Revised operational cost. After the planning strategy of FDN is determined, a large number of power
+
+flow calculations based on Monte Carlo method is executed to compute the revised operational cost.
+
+The penalty cost is attributed to the load loss affected by potential security risks. Especially, the penalty
+
+cost for voltage violation is computed as the sum of the active power of the loads on the nodes where
+
+voltages exceed the safe range. The penalty cost for line overloading is computed as the sum of the active
+
+power of the loads located at the downstream nodes of the overload line. The calculation method is
+
+formulated as follows.
+
+ϕu
+
+OP,all = 8760 ∙(ϕu
+
+FDN,LS + ϕu
+
+VOLT,VL + ϕu
+
+CURT,VL)  
+(19.a)
+
+𝜙𝑢
+
+FDN,LS = 𝑐𝑢
+
+SL𝔼[∑
+𝑅𝑖𝑗𝑙𝑖𝑗,𝑢
+𝑖𝑗∈Ωb
++ ∑
+∑
+𝑃𝑖,𝑘,𝑢
+
+SOP,LS
+𝑖∈Ω𝑘
+𝑘∈ℒ
+]  
+(19.b)
+
+𝜙𝑢
+
+VOLT,VL = 𝑐𝑢
+
+VL𝔼[∑
+𝑃𝑖,𝑢
+
+LD
+𝑖∈Ωn
+: 𝑣𝑖,𝑢< 𝑉min
+
+2 ||𝑣𝑖,𝑢> 𝑉max
+2 ]  
+(19.c)
+
+𝜙𝑢
+
+CURT,VL = 𝑐𝑢
+
+VL𝔼[∑
+∑
+𝑃𝑟,𝑢
+
+LD
+𝑟∈Ωn,𝑖𝑗
+𝑖𝑗∈Ωb
+: 𝑙𝑖𝑗,𝑢> 𝐼max
+
+2
+]  
+(19.d)
+
+where 𝜙𝑢
+
+FDN,LS denotes the cost of FDN loss. 𝜙𝑢
+
+VOLT,VL and 𝜙𝑢
+
+CURT,VL denote the costs of voltage
+
+violation and line overload, respectively. Ωn denotes the set of nodes, and Ωn,𝑖𝑗 denotes the set of the
+
+nodes downstream of branch 𝑖𝑗 . 𝑐𝑢
+
+VL denotes the penalty price, which is generally assigned as the
+
+electricity price.
+
+Additionally, the above penalty costs are not included in the objective of planning model, for the reason
+
+that the nodal voltages and line currents are restricted within a safe range in Eq. (18). However, the chance
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 14 -
+
+constrains allow violations within a permitted probability, so the costs of voltage violation and line
+
+overload are involved in the economic estimation of the planning scheme.
+
+” (Section 9, page 15, highlighted in blue)
+
+Comment 2.3
+
+Third, the operating cost due to overvoltage and overload is not stated in the proposed solution
+
+provided on page 11 (equation 7). This has the effect that the method is flawed and insufficient detail is
+
+supplied for the work to be reproduced.
+
+Authors' Response & Revision:
+
+The authors would like to thank the reviewer for the valuable comments for further improving the
+
+paper's quality. As elaborated in Response 2.2, the penalty costs are not included in the objective of
+
+planning model, for the reason that the nodal voltages and line currents are restricted within a safe range
+
+in Eq. (18). However, the chance constrains allow violations within a permitted probability, so the costs
+
+of voltage violation and line overload are involved in the operational cost when the planning scheme is
+
+applied in practice.
+
+ℙ{𝑉min
+
+2
+≤𝑣𝑖,𝑢≤𝑉max
+
+2 } ≥1 −𝛾  
+(18.a)
+
+ℙ{𝑙𝑖𝑗,𝑢≤𝐼max
+
+2
+} ≥1 −𝛾  
+(18.b)
+
+where 𝑉min and 𝑉max respectively denote the lower and upper bounds of nodal voltages, and 𝐼max
+
+denotes the upper bound of line currents. 𝛾 denotes the acceptable violation probability.
+
+The detailed modifications are shown as follows.
+
+“
+
+Additionally, the above penalty costs are not included in the objective of planning model, for the reason
+
+that the nodal voltages and line currents are restricted within a safe range in Eq. (18). However, the chance
+
+constrains allow violations within a permitted probability, so the costs of voltage violation and line
+
+overload are involved in the economic estimation of the planning scheme.
+
+” (Section 9, page 15, highlighted in blue)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 15 -
+
+Comment 2.4
+
+Fourth, alternatives to SOP are overlooked. In an FDN, for example, we can consider flexibility
+
+provided by storages, PVs, or demand responses. In many circumstances, the flexibility given by these
+
+resources will be more cost-effective than installing a SOP.
+
+Authors' Response & Revision:
+
+Many thanks for the reviewer's comment. We agree that other controllable resources, such as storages,
+
+distributed generators and demand responses, can also provide flexibility for distribution networks.
+
+This paper highlights the advantage of SOP in spatial interconnections, which enables the radial
+
+conventional distribution network to gradually evolve into a flexibly interconnected and extensible
+
+architecture. The converter capacity of SOPs can be installed in one site, but shared by different feeders,
+
+which is beneficial to save the cost for site occupancy and land construction. Based on multi-terminal
+
+SOPs, power flow over the entire system can be dispatched in closed-loop operation, and the resources
+
+located in different areas can be coordinated more efficiently.
+
+These advantages cannot be realised in traditional distribution networks, and other controllable
+
+resources have little impact and contribution on the structure evolution of power distribution grid.
+
+Therefore, SOP takes part as the key infrastructure for the structure evolution of distribution networks,
+
+which is the priority to be considered in the FDN planning.
+
+In case study, energy storage systems (ESSs) planning is designed as Case III for cost-benefit analysis.
+
+In Case III, ESSs are planned with the coordination of EVCSs and PVs to ensure the safe operation of the
+
+distribution network. The detailed planning result and cost are given as follows. The allowed minimum
+
+and maximum state of charge (SOC) of ESSs are set to 10% and 90%. The storage battery price is set to
+
+1000.0, 800.0, 500.0 and 300.0 CNY/kWh in Stage I-IV, respectively. Other prices, especially the prices
+
+for converter investment and land construction, are consistent with planning SOPs in Case I.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 16 -
+
+Table 1 Planning results of Case III
+
+Stage
+
+ESS allocation: 
+position (capacity /MVA) 
+EVCS allocation: 
+position (capacity /MVA)
+
+PV allocation: 
+position (capacity /MVA) 
+Converter 
+Battery
+
+I 
+- 
+- 
+49(1.65) 
+10(2.87) 24(0.45) 39(0.79)
+
+40(0.04) 55(0.79) 64(0.31)
+
+II 
+7(0.16) 83(0.50) 
+83(0.35) 
+28(2.00) 49(2.00) 68(1.96) 
+10(3.00) 24(1.63) 29(1.92) 39(1.81) 40(0.04)
+
+55(2.54) 60(0.15) 63(0.70) 64(0.55) 76(2.23)
+
+III 
+7(0.31) 72(0.35) 83(0.67) 
+83(0.54) 
+28(2.00) 49(2.00) 68(2.00)
+
+72(0.91) 82(1.96)
+
+10(3.00) 11(3.00) 24(2.78) 29(3.00) 39(2.81)
+
+40(0.04) 55(3.00) 60(1.52) 63(0.74) 64(0.58) 76(2.88)
+
+IV
+
+7(0.40) 39(1.23) 64(3.04)
+
+72(0.79) 83(1.57)
+
+39(1.42) 64(3.60)
+
+72(0.64) 83(1.49)
+
+28(2.00) 49(2.00) 68(2.00)
+
+72(2.00) 82(1.96) 83(1.53)
+
+10(3.00) 11(3.00) 24(3.00) 29(3.00) 39(3.00)
+
+40(3.00) 55(3.00) 60(2.72) 63(3.00) 64(3.00) 76(3.00)
+
+Table 2 Planning cost of Case III
+
+Stage
+
+Investment cost (106CNY) 
+Operational cost (106CNY)
+
+Sum 
+(106CNY) 
+ESS 
+EVCS 
+PV
+
+System
+
+loss
+
+Line 
+overload
+
+Voltage 
+violation 
+Land 
+exploitation 
+Converter 
+Battery 
+Land 
+exploitation 
+Converter 
+Converter
+
+I 
+0.00 
+0.00 
+0.00 
+3.00 
+1.32 
+4.20 
+2.36 
+0.11 
+0.66 
+11.64
+
+II 
+4.35 
+0.25 
+0.17 
+4.35 
+1.61 
+2.73 
+1.36 
+2.20 
+0.72 
+17.72
+
+III 
+1.54 
+0.10 
+0.04 
+3.08 
+0.45 
+1.66 
+0.82 
+2.65 
+0.58 
+10.93
+
+IV 
+2.39 
+0.27 
+0.47 
+1.20 
+0.13 
+0.45 
+0.56 
+1.42 
+0.16 
+7.06
+
+Total 
+9.59 
+15.13 
+9.04 
+5.11 
+6.38 
+2.12 
+47.36
+
+The ESS investment is used to build the site and purchase converters and batteries. To simplify
+
+calculations, assume that the battery of ESS can be charged or discharged by its maximum available
+
+capacity, and the sequential energy constraints are not considered, which will result in a smaller capacity
+
+investment cost of battery. However, confined to the radial structure of distribution network, ESSs need
+
+to be installed independently at each overrunning feeder, thus causing higher site construction cost. The
+
+total cost of planning ESSs is larger than that of planning SOPs in Case I, indicating that the flexible
+
+interconnected structure based on SOPs is economically promising for it offers resource sharing among
+
+feeders.
+
+The descriptions for cases are given as follows, and the costs of all cases are illustrated in Fig. 5.
+
+Case I: The multi-resource dynamic coordinated planning of FDN is performed.
+
+Case II: The coordinated FDN planning is performed without stage division.
+
+Case III: The energy storage systems (ESSs) planning is performed in the distribution network.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 17 -
+
+Case IV: The traditional planning method is performed, where the larger-capacity lines and
+
+transformers are invested for overloaded feeders.
+
+Case V: The distribution network is not reinforced with the increase of sources and loads.
+
+Fig. 5. Costs of different planning cases. Under a moderate investment cost for establishing a flexible
+
+interconnected structure based on SOPs, the operational penalty cost for voltage violations and line
+
+overloads can be reduced. Compared with Case II, the multi-stage planning framework can delay
+
+investment. Compared with Case III, the resource sharing is promising based on the flexible
+
+interconnected structure. Compared with Case IV, the proposed planning method exhibits better flexibility
+
+for expansion. Compared with Case V, the proposed planning method effectively address the security
+
+issue caused by the integration of PVs and EVCSs.
+
+As for the coordinated planning, the siting and sizing of PV generation and EV charging demand are
+
+both optimised. Energy storages and demand responses can be further considered in subsequent research.
+
+Furthermore, SOP is compatible with other resources, for instance, the energy storage can be integrated
+
+into the DC link of SOP, which can be studied in future works.
+
+The detailed modifications are shown as follows.
+
+“
+
+In Case III, ESSs are planned to ensure the safe operation of the distribution network. The ESS
+
+investment is used to build the site and purchase converters and batteries. The allowed minimum and
+
+maximum state of charge (SOC) of ESSs are set to 10% and 90%. Assume that the battery of ESS can be
+
+charged or discharged by its maximum available capacity, and the sequential energy constraints are not
+
+considered, which will result in a smaller capacity investment cost of battery. However, confined to the
+
+radial structure of distribution network, ESSs need to be installed independently at each overrunning
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 18 -
+
+feeder, thus causing higher site construction cost. The total cost of planning ESSs is larger than that of
+
+planning SOPs in Case I, indicating that the flexible interconnected structure based on SOPs is
+
+economically promising for it offers resource sharing among feeders.
+
+” (Section 5, page 6, highlighted in blue)
+
+“
+
+Fig. 5. Costs of different planning cases. Under a moderate investment cost for establishing a flexible
+
+interconnected structure based on SOPs, the operational penalty cost for voltage violations and line
+
+overloads can be reduced. Compared with Case II, the multi-stage planning framework can delay
+
+investment. Compared with Case III, the resource sharing is promising based on the flexible
+
+interconnected structure. Compared with Case IV, the proposed planning method exhibits better flexibility
+
+for expansion. Compared with Case V, the proposed planning method effectively address the security
+
+issue caused by the integration of PVs and EVCSs.
+
+” (Section 5, page 7, highlighted in blue)
+
+“
+
+SOP takes part as the key infrastructure for the structure evolution of distribution networks, which is
+
+the priority to be considered in the FDN planning. Other controllable resources, such as energy storages
+
+and demand responses, can be further considered in subsequent research. In addition, the common DC
+
+bus of SOP is a compatible interface that provides access to DC loads, DC sources, and energy storage
+
+systems. In summary, FDN is both eco-friendly and economical to host emerging elements with diverse
+
+characteristics.
+
+” (Section 8, page 10, highlighted in blue)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 19 -
+
+Comment 2.5
+
+The paper also does not present what it promises at the end. For example, on page 4, it is stated that a
+
+cost-benefit analysis is carried out and compared to traditional planning techniques. However, on page
+
+5, two basic cases that do not represent standard planning methodologies are addressed (one adding
+
+capacity to congested lines, which is no planning, and one doing nothing). Additional investigations are
+
+required to demonstrate the usefulness of the suggested strategy and algorithm for dynamic planning.
+
+Authors' Response & Revision:
+
+Many thanks for the careful review from the reviewer. The conclusion of the paper and the elaboration
+
+of case settings are further provided. In this paper, a multi-resource dynamic planning method of FDNs
+
+is proposed, and a probabilistic framework is established to address source-load uncertainties. Based on
+
+the investigations in case study, the configuration of SOPs, PVs and EVCSs is coordinated over a long-
+
+term planning period. The operational violations are effectively mitigated and advantageous cost-benefits
+
+are achieved compared with traditional planning approach.
+
+To better analyse the cost benefit of the proposed planning method, two additional cases are
+
+supplemented. The detailed descriptions are given as follows.
+
+Case I: The multi-resource dynamic coordinated planning of FDN is performed.
+
+Case II: The coordinated FDN planning is performed without stage division.
+
+Case III: The energy storage systems (ESSs) planning is performed in the distribution network.
+
+Case IV: The traditional planning method is performed, where the larger-capacity lines and
+
+transformers are invested for overloaded feeders.
+
+Case V: The distribution network is not reinforced with the increase of sources and loads.
+
+In Case I, with the coordinated allocation of PVs and EVCSs, an interconnected architecture based on
+
+multi-terminal SOPs is formulated to provide spatial flexibility.
+
+In Case II, the FDN planning is conducted within one stage, where the network evolution and the
+
+gradual growth in equipment capacity are not considered. The costs are calculated at current prices, and
+
+the investments are paid at the initial to meet the needs over the entire planning period. The total cost is
+
+the highest at 90.48×106 CNY.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 20 -
+
+In Case III, ESSs are planned to ensure the safe operation of the distribution network. The ESS
+
+investment is used to build the site and purchase converters and batteries. The allowed minimum and
+
+maximum state of charge (SOC) of ESSs are set to 10% and 90%. Assume that the battery of ESS can be
+
+charged or discharged by its maximum available capacity, and the sequential energy constraints are not
+
+considered, which will result in a smaller capacity investment cost of battery. However, confined to the
+
+radial structure of distribution network, ESSs need to be installed independently at each overrunning
+
+feeder, thus causing higher site construction cost. The detailed planning result are given in Response 2.4.
+
+The total cost of planning ESSs is larger than that of planning SOPs in Case I, indicating that the flexible
+
+interconnected structure based on SOPs is economically promising for it offers resource sharing among
+
+feeders.
+
+In Case IV, the feeders that violate security criterion in each stage are identified to be reinforced. In
+
+this case, Feeders A and I in Stage II, Feeder K in Stage III, and Feeders E and H in Stage IV are reinforced.
+
+Additionally, the transformer capacity of the reinforced feeder needs to be expanded as well. The
+
+operational risk of the distribution network is reduced by planning larger-capacity lines and transformers.
+
+However, inadequate flexibility in capacity allocation leads to higher expansion costs. The total cost
+
+reaches 43.63×106 CNY. The mathematical formulations are given in Eq. (2.1).
+
+𝜙𝑢
+
+Feeder,BR = 𝑐𝑢
+
+RF(∑
+𝐿𝑖𝜎𝑖,𝑢
+𝑖∈Ωf
+−∑
+𝐿𝑖𝜎𝑖,𝑢−1
+𝑖∈Ωf
+)
+
+(2.1) 
+𝜙𝑢
+
+Feeder,TR = 𝑐𝑢
+
+TR(∑
+𝑆𝑖,𝑢
+
+Feeder
+𝑖∈Ωf
+−∑
+𝑆𝑖,𝑢−1
+
+Feeder
+𝑖∈Ωf
+)
+
+𝜎𝑖,𝑢−1 ≤𝜎𝑖,𝑢, 𝑆𝑖,𝑢−1
+
+Feeder ≤𝑆𝑖,𝑢
+
+Feeder
+
+∑
+𝑃𝑗,𝑢
+
+LD
+𝑗∈Ωf,𝑖
+≤𝑆𝑖,𝑢
+
+Feeder, ∀𝑖∈Ωf
+
+where 𝜙𝑢
+
+Feeder,BR and 𝜙𝑢
+
+Feeder,TR denote the line and transformer reinforcement costs in stage 𝑢 ,
+
+respectively. 𝑐𝑢
+
+RF  and 𝑐𝑢
+
+TR  denote the prices of line and transformer reinforcement in stage 𝑢 ,
+
+respectively. Ωf denotes the set of feeders, and Ωf,𝑖 denotes the set of nodes in feeder 𝑖. 𝐿𝑖 denotes the
+
+length of feeder 𝑖 . 𝑆𝑖,𝑢−1
+
+Feeder denotes the transmission capacity of the feeder 𝑖 in stage 𝑢 . 𝜎𝑖,𝑢 is a
+
+binary variable, indicating whether feeder 𝑖 is reinforced in stage 𝑢.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 21 -
+
+In Case V, not implementing planning measures saves the investment cost, but voltage violations and
+
+line overloads severely jeopardise the safe operation of the distribution network, thus resulting in a higher
+
+penalty cost.
+
+In summary, a dynamic coordinated FDN planning method is adopted in Case I, which alleviates
+
+operational risks while maintaining a lower investment cost. The total cost reduces by 55.02%, 14.06%,
+
+6.72%, and 23.08% as compared with those of Case II-V, respectively. The results indicate that the flexible
+
+upgrading based on SOPs in a multi-stage framework offers better economy efficiency for managing
+
+security risks in distribution networks. The costs of different planning schemes are illustrated in Fig. 5.
+
+Fig. 5. Costs of different planning cases. Under a moderate investment cost for establishing a flexible
+
+interconnected structure based on SOPs, the operational penalty cost for voltage violations and line
+
+overloads can be reduced. Compared with Case II, the multi-stage planning framework can delay
+
+investment. Compared with Case III, the resource sharing is promising based on the flexible
+
+interconnected structure. Compared with Case IV, the proposed planning method exhibits better flexibility
+
+for expansion. Compared with Case V, the proposed planning method effectively address the security
+
+issue caused by the integration of PVs and EVCSs.
+
+The detailed modifications are shown as follows.
+
+“
+
+Planning strategy formulation. With the consideration of source-load uncertainties, five cases are
+
+designed for FDN planning, and their planning results and cost-benefits are further analysed.
+
+Case I: The multi-resource dynamic coordinated planning of FDN is performed.
+
+Case II: The coordinated FDN planning is performed without stage division.
+
+Case III: The energy storage systems (ESSs) planning is performed in the distribution network.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 22 -
+
+Case IV: The traditional planning method is performed, where the larger-capacity lines and
+
+transformers are invested for overloaded feeders.
+
+Case V: The distribution network is not reinforced with the increase of sources and loads.
+
+” (Section 4, page 5, highlighted in blue)
+
+“
+
+Cost-benefit analysis. The economic efficiency of above cases in alleviating security risks are further
+
+investigated. The costs of different planning schemes are illustrated in Fig. 5.
+
+In Case II, the FDN planning is conducted within one stage, where the network evolution and the
+
+gradual growth in equipment capacity are not considered. The costs are calculated at current prices, and
+
+the investments are paid at the initial to meet the needs over the entire planning period. The total cost is
+
+the highest at 90.48×106 CNY.
+
+In Case III, ESSs are planned to ensure the safe operation of the distribution network. The ESS
+
+investment is used to build the site and purchase converters and batteries. The allowed minimum and
+
+maximum state of charge (SOC) of ESSs are set to 10% and 90%. Assume that the battery of ESS can be
+
+charged or discharged by its maximum available capacity, and the sequential energy constraints are not
+
+considered, which will result in a smaller capacity investment cost of battery. However, confined to the
+
+radial structure of distribution network, ESSs need to be installed independently at each overrunning
+
+feeder, thus causing higher site construction cost. The total cost of planning ESSs is larger than that of
+
+planning SOPs in Case I, indicating that the flexible interconnected structure based on SOPs is
+
+economically promising for it offers resource sharing among feeders.
+
+In Case IV, the feeders that violate security criterion in each stage are identified to be reinforced. In
+
+this case, Feeders A and I in Stage II, Feeder K in Stage III, and Feeders E and H in Stage IV are reinforced.
+
+The maximum capacity of the expanded line is 1.5 times that of the original line, and the cost of expanding
+
+the line per unit length is thrice that of line construction [32]. Additionally, the transformer capacity of the
+
+reinforced feeder needs to be expanded as well. The operational risk of the distribution network is reduced
+
+by planning larger-capacity lines and transformers. However, inadequate flexibility in capacity allocation
+
+leads to higher expansion costs. The total cost reaches 43.63×106 CNY.
+
+” (Section 5, page 6, highlighted in blue)
+
+“
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 23 -
+
+Fig. 5. Cost-benefit of different planning cases. Under a moderate investment cost for establishing a
+
+flexible interconnected structure based on SOPs, the operational penalty cost for voltage violations and
+
+line overloads can be reduced. Compared with Case II, the multi-stage planning framework can delay
+
+investment. Compared with Case III, the resource sharing is promising based on the flexible
+
+interconnected structure. Compared with Case IV, the proposed planning method exhibits better flexibility
+
+for expansion. Compared with Case V, the proposed planning method effectively address the security
+
+issue caused by the integration of PVs and EVCSs.
+
+” (Section 5, page 7, highlighted in blue)
+
+Comment 2.6
+
+On page 7, it is stated that Tables 2 and 3 present the outcomes of two planning methods. Tables 2 and
+
+3 have no information in this respect.
+
+Authors' Response & Revision:
+
+Many thanks for the reviewer's kind suggestion. The statements related to Tables 2 and 3 in page 7 are
+
+improved to be clearer and more intelligent. Tables 2 and 3 are respectively illustrated to show the
+
+planning scheme and cost of Case I, which are obtained by solving the proposed dynamic planning model
+
+based on the modified iterative algorithm. In Section 6 (on page 7), it is the performance of different
+
+algorithms used to solve the planning model that is compared. Additionally, the outcomes of different
+
+planning methods can be found in Sections 4 and 5.
+
+The detailed modifications are shown as follows.
+
+“
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 24 -
+
+To solve the stochastic optimisation for FDN planning, the modified iterative algorithm is proposed in
+
+the paper. To analyse the performance of the solution algorithm, a comparison between the general and
+
+the modified iterative algorithm is conducted. The solution results obtained by the two algorithms are
+
+almost the same, but the general algorithm necessitates 21 iterations to converge, which requires 57.46
+
+hours. However, using the modified iterative algorithm, only 6 iterations are necessitated to attain
+
+convergence, which requires 9.40 hours.
+
+” (Section 6, page 9, highlighted in blue)
+
+Comment 2.7
+
+On page 9, the discussion section concludes that the FDN representation in honeycomb form may be a
+
+more sophisticated structure in the future. However, except in the discussion section, the honeycomb form
+
+of FDN is not mentioned elsewhere in the study. As a result, the work does not support the conclusion
+
+brought up in the discussion section.
+
+Authors' Response & Revision:
+
+Many thanks for the reviewer's kind suggestion. The elaborations of the relationship between
+
+honeycomb FDN and current study are added, as well as a more detailed description of honeycomb FDN.
+
+The paper mainly studies the method on how to establish a flexibly interconnected and extensible
+
+architecture of distribution network based on multi-terminal SOPs, which has laid the foundation for the
+
+realisation of the honeycomb FDN [34]. As shown in Fig. 9, the power supply areas are abstractly denoted
+
+as a couple of closely packed hexagons, thus representing a primary visualisation of the honeycomb FDN.
+
+With the equipment price of SOP further reducing and the application scope further expanding, the
+
+regional distribution network will establish a more compact topology through flexible interconnections.
+
+The number of honeycomb cells will increase and the flexible of configurations will be further enhanced.
+
+As a result, the characteristics of honeycomb distribution network will gradually come to the fore.
+
+In our prospect, the honeycomb distribution system may be an advanced FDN structure in the future,
+
+which enables a more robust grid, by segmenting it into largely autonomous cells. It can be applied to the
+
+current grid step by step and may contribute to increase the penetration of renewable energy resources.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 25 -
+
+The decision maker will focus on the planning of flexible interconnections and expansions from a global
+
+perspective, whereas the sources, loads, and energy storage systems are self-organised in each local area.
+
+Fig. 9. Planning results of FDN with different acceptable violation probabilities. The stage to begin
+
+flexible reconstruction and the final evolutionary topology of the distribution network differ in terms of
+
+the acceptable violation probabilities.
+
+The detailed modifications are shown as follows.
+
+“
+
+The paper mainly studies the method on how to establish a flexibly interconnected and extensible
+
+architecture of distribution network based on multi-terminal SOPs, which has laid the foundation for the
+
+realisation of the honeycomb FDN [37]. As shown in Fig. 9, the power supply areas are abstractly denoted
+
+as a couple of closely packed hexagons, thus representing a primary visualisation of the honeycomb FDN.
+
+In our prospect, the honeycomb distribution system may be an advanced FDN structure in the future,
+
+which enables a more robust grid, by segmenting it into largely autonomous cells. It can be applied to the
+
+current grid step by step and may contribute to increase the penetration of renewable energy resources.
+
+The decision maker will focus on the planning of flexible interconnections and expansions from a global
+
+perspective, whereas the sources, loads, and energy storage systems are self-organised in each local area.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 26 -
+
+” (Section 8, page 10, highlighted in blue)
+
+“
+
+[37] Ji, H., Wang, C., Li, P., Zhao, J., Song, G., Ding, F. & Wu, J. An enhanced SOCP-based method for
+
+feeder load balancing using the multi-terminal soft open point in active distribution networks. Appl.
+
+Energy 208, 986-995 (2017)
+
+[38] Zhu, N., Jiang, D., Hu, P. & Yang, Y. Honeycomb active distribution network: a novel structure of
+
+distribution network and its stochastic optimization, in 2020 15th IEEE Conference on Industrial
+
+Electronics and Applications (ICIEA), 455-462 (2020).
+
+[39] Wang, L., Zu, G., Xu, W., Zhu, W. & Luo, F. Honeycomb distribution networks: concept and central
+
+features, in 2022 5th International Conference on Energy, Electrical and Power Engineering
+
+(CEEPE), 629-633 (2022).
+
+” (Reference, page 19, highlighted in blue)
+
+Thanks again for your valuable comments!
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 27 -
+
+RESPONSES TO REVIEWER 3'S COMMENTS:
+
+This paper presents a method for planning distribution networks that takes into account multiple
+
+resources and allows for long-term allocation strategies. It also addresses uncertainties in source-load
+
+relationships to mitigate security risks. However, there are several concerns that need to be addressed by
+
+the authors:
+
+Authors' Response & Revision:
+
+We deeply appreciate the reviewer's suggestions. The comments are all valuable and helpful for
+
+improving the quality of our paper. Based on the reviewer's comments, the authors made extensive
+
+modifications and improvements on the manuscript.
+
+Comment 3.1
+
+The paper does not explicitly mention its contributions. It would be helpful to have a dedicated
+
+paragraph for this.
+
+Authors' Response & Revision:
+
+The authors wish to express our sincere gratitude for the insightful comments from the reviewer. We
+
+found all the comments and suggestions very helpful for further improving our paper. The authors have
+
+carefully addressed all the concerns raised by the reviewer.
+
+The motivation behind this work is to explore and design a novel architecture of distribution networks
+
+based on soft open points (SOPs) with the integration of high penetration of distributed generators (DGs)
+
+and flexible loads. The paper highlights the flexible regulation and interconnection capabilities of SOPs
+
+in spatial dimension, which enables an interconnected and extensible architecture for distribution
+
+networks. Conventional distribution networks characterised by the radial and unidirectional structure are
+
+expected to evolve into flexible distribution networks (FDNs).
+
+In the FDN, different feeders are flexibly interconnected by SOPs, then the power flow over the entire
+
+system can be controlled in closed-loop operation. With the dynamic planning techniques during a long-
+
+term period, the converter capacity and terminal number of SOP can expand with the coordinated planning
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 28 -
+
+of sources and loads. Thus, the investment cost can be reasonably assigned to each planning stage, which
+
+allows the consistency of FDN planning and avoids investment reset.
+
+Therefore, the specific questions that we aim to address are, how to develop a successive FDN planning
+
+strategy over a long duration, and how to determine the siting and sizing of SOPs, electric vehicle charging
+
+stations (EVCSs) and photovoltaics (PVs) simultaneously, while considering source-load uncertainties.
+
+The planning results can provide comprehensive guidance for future distribution network constructions.
+
+The contributions of this paper are summarised and further elaborated as follows.
+
+1) A multi-resource dynamic planning method of FDNs is proposed, in which the configuration of SOPs,
+
+PVs and EVCSs is coordinated over a long-term planning period. The flexible reinforcement of FDN can
+
+be realised by multiple stages, and advantageous cost-benefits can be achieved compared with traditional
+
+planning approach.
+
+2) In the FDN planning model, a probabilistic framework is established to address the strong source-
+
+load uncertainties. The security risks are formulated by chance constraints, and the stochastic nonlinear
+
+optimisation model is effectively solved based on the modified iterative algorithm. By adjusting the
+
+acceptable violation probability in chance constraints, a trade-off between investment efficiency and
+
+operational security can be obtained.
+
+The detailed modifications are shown as follows.
+
+“
+
+The contributions of this paper are summarised as follows.
+
+1) A multi-resource dynamic planning method of FDNs is proposed, in which the configuration of SOPs,
+
+PVs and EVCSs is coordinated over a long-term planning period. The flexible reinforcement of FDN can
+
+be realised by multiple stages, and advantageous cost-benefits can be achieved compared with traditional
+
+planning approach.
+
+2) In the FDN planning model, a probabilistic framework is established to address the strong source-
+
+load uncertainties. The security risks are formulated by chance constraints, and the stochastic nonlinear
+
+optimisation model is effectively solved based on the modified iterative algorithm. By adjusting the
+
+acceptable violation probability in chance constraints, a trade-off between investment efficiency and
+
+operational security can be obtained.
+
+” (Section 1, page 3, highlighted in blue)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 29 -
+
+Comment 3.2
+
+The descriptions for cases I, II, and III of planning should be grouped together in the same paragraph.
+
+Authors' Response & Revision:
+
+Many thanks for the reviewer's suggestion. In Section 5, five cases are designed to conduct the cost-
+
+benefit analysis. The descriptions for cases are summarized together in the same paragraph, which are
+
+given as follows.
+
+Case I: The multi-resource dynamic coordinated planning of FDN is performed.
+
+Case II: The coordinated FDN planning is performed without stage division.
+
+Case III: The energy storage systems (ESSs) planning is performed in the distribution network.
+
+Case IV: The traditional planning method is performed, where the larger-capacity lines and
+
+transformers are invested for overloaded feeders.
+
+Case V: The distribution network is not reinforced with the increase of sources and loads.
+
+The detailed modifications are shown as follows.
+
+“
+
+Planning strategy formulation. With the consideration of source-load uncertainties, five cases are
+
+designed for FDN planning, and their planning results and cost-benefits are further analysed.
+
+Case I: The multi-resource dynamic coordinated planning of FDN is performed.
+
+Case II: The coordinated FDN planning is performed without stage division.
+
+Case III: The energy storage systems (ESSs) planning is performed in the distribution network.
+
+Case IV: The traditional planning method is performed, where the larger-capacity lines and
+
+transformers are invested for overloaded feeders.
+
+Case V: The distribution network is not reinforced with the increase of sources and loads.
+
+” (Section 4, page 5, highlighted in blue)
+
+Comment 3.3
+
+It would be beneficial to investigate the simultaneous use of SOP and line reinforcement for cost
+
+reduction in planning by creating another case (case IV) and comparing the results.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 30 -
+
+Authors' Response & Revision:
+
+The authors would like to appreciate the respectable reviewer for reasonable concerns. The
+
+simultaneous consideration of SOP and line reinforcement provides a more comprehensive approach for
+
+FDN planning, which exhibits potential economy efficiency. Therefore, in this paper, the simultaneous
+
+use of SOP and line reinforcement is considered as Case VI in Discussion section, and the planning results
+
+are further compared.
+
+Based on the practical distribution network in case study, the effectiveness of simultaneous use of SOP
+
+and line reinforcement is investigated. For illustration, the planning result and cost of Case VI are given
+
+in Table 3 and Table 4, respectively.
+
+Table 3 Planning results of the simultaneous use of SOP and line reinforcement
+
+Stage 
+Reinforcement 
+SOP allocation: 
+position (capacity /MVA)
+
+EVCS allocation: 
+position (capacity /MVA)
+
+PV allocation: 
+position (capacity /MVA)
+
+I 
+- 
+- 
+49(1.65) 
+10(2.87) 24(0.45) 39(0.79)
+
+40(0.04) 55(0.79) 64(0.31)
+
+II 
+- 
+7-72 (0.16, 0.04) 
+28(2.00) 49(2.00) 68(1.95) 
+10(3.00) 24(1.63) 29(1.92) 39(1.81) 40(0.04)
+
+55(2.54) 60(0.15) 63(0.70) 64(0.55) 76(2.23)
+
+III 
+Feeder K 
+7-72 (0.31, 0.17)
+
+28(2.00) 49(2.00) 68(1.95)
+
+82(2.0) 83(0.91)
+
+10(3.00) 11(3.00) 24(2.78) 29(3.00) 39(2.81)
+
+40(0.04) 55(3.00) 60(1.52) 63(0.74) 64(0.58) 76(2.88)
+
+IV 
+Feeder K 
+7-39-64-72 (1.47, 1.25, 3.15, 3.03)
+
+28(2.00) 49(2.00) 68(2.00)
+
+72(2.00) 82(2.00) 83(1.47)
+
+10(3.00) 11(3.00) 24(3.00) 29(3.00) 39(3.00)
+
+40(2.95) 55(3.00) 60(2.77) 63(3.00) 64(3.00) 76(3.00)
+
+Table 4 Planning cost of the simultaneous use of SOP and line reinforcement
+
+Stage
+
+Investment cost (106CNY) 
+Operational cost (106CNY)
+
+Sum 
+(106CNY) 
+Reinforcement 
+SOP 
+EVCS 
+PV
+
+System
+
+loss
+
+Line 
+overload
+
+Voltage 
+violation 
+Line 
+Transformer 
+Land 
+exploitation Converter 
+Line 
+construction
+
+Land 
+exploitation 
+Converter 
+Converter
+
+I 
+0.00 
+0.00 
+0.00 
+0.00 
+0.00 
+3.00 
+1.32 
+4.20 
+2.36 
+0.11 
+0.66 
+11.64
+
+II 
+0.00 
+0.00 
+2.17 
+0.07 
+0.15 
+4.35 
+1.61 
+2.73 
+1.37 
+1.15 
+1.12 
+14.70
+
+III 
+1.68 
+0.53 
+0.00 
+0.04 
+0.00 
+3.08 
+0.45 
+1.66 
+0.74 
+0.43 
+0.57 
+9.18
+
+IV 
+0.00 
+0.00 
+0.00 
+0.40 
+0.51 
+1.20 
+0.13 
+0.45 
+0.53 
+0.24 
+0.00 
+3.45
+
+Total 
+2.21 
+3.35 
+15.13 
+9.04 
+5.00 
+1.91 
+2.35 
+38.98
+
+In the planning scheme, Feeder K is reinforced at Stage III, and a two-terminal SOP is planned in Stage
+
+II and evolves into a four-terminal structure in the final stage with the coordination planning with EVCSs
+
+and PVs. Compared with Case I, its investment cost (29.72×106 CNY) is larger, but its operational cost
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 31 -
+
+(9.26×106 CNY) is much smaller. As a result, the total cost of Case VI is reduced by 1.71×106 CNY
+
+(reduction of 4.20%), which exhibits potential economy efficiency.
+
+The detailed modifications are shown as follows.
+
+“
+
+The simultaneous use of SOP and line reinforcement is further investigated as Case VI. In a feasible
+
+planning scheme, Feeder K is reinforced in Stage III, and a two-terminal SOP is planned in Stage II and
+
+evolves into a four-terminal structure in the final stage with the coordination planning with EVCSs and
+
+PVs. Compared with Case I, its investment cost (29.72×106 CNY) is larger, but its operational cost
+
+(9.26×106 CNY) is much smaller. As a result, the total cost of Case VI is reduced by 1.71×106 CNY
+
+(reduction of 4.20%), which exhibits potential economy efficiency.
+
+” (Section 8, page 10, highlighted in blue)
+
+Comment 3.4
+
+The paper should provide a general description of the Nataf transformation and a reference.
+
+Authors' Response & Revision:
+
+The authors would like to appreciate the respectable reviewer for reasonable concerns. In this paper,
+
+Nataf transformation [38] is used to tackle the correlation between random variables, namely the output
+
+of PVs and the demands of conventional loads and EVCSs. The mathematical expressions are
+
+supplemented as follows.
+
+Considering a 𝑛-dimensional random vector 𝝃= (𝜉1, ⋯, 𝜉𝑛) with correlation matrix 𝝆 in an actual
+
+probabilistic space, a new random vector 𝝇= (𝜍1, ⋯, 𝜍𝑛) in standard normal space and its correlation
+
+matrix 𝝆𝜙 can be obtained by Nataf transformation.
+
+𝜍𝑖= 𝛷−1(𝐺𝑖(𝜉𝑖))  
+(2.a)
+
+𝜌𝑖𝑗= ∫∫
+
+𝐺𝑖−1(𝛷(𝜍𝑖))−𝜇𝑖
+
+𝜎𝑖
+×
+
+𝐺𝑗−1(𝛷(𝜍𝑗))−𝜇𝑗
+
+𝜎𝑗
+× 𝜙2(𝜍𝑖, 𝜍𝑗, 𝜌𝑖𝑗
+
+𝜙) d𝜍𝑖d𝜍𝑗  
+(2.b)
+
+where 𝐺𝑖(∙) , 𝐺𝑖
+
+−1(∙) , 𝜇𝑖 and 𝜎𝑖 respectively denote the cumulative distribution, inverse cumulative
+
+distribution, mean and standard variance of 𝜉𝑖. 𝛷(∙) and 𝛷−1(∙) respectively denote the cumulative
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 32 -
+
+distribution and inverse cumulative distribution of univariate standard normal distribution. 𝜙2(∙)
+
+denotes the bivariate standard normal distribution. Elements 𝜌𝑖𝑗 and 𝜌𝑖𝑗
+
+𝜙 denote correlation coefficients.
+
+Furthermore, the independent random vector 𝜻 in standard normal space can be obtained.
+
+𝝆𝜙= 𝑳𝑳T  
+(3.a)
+
+𝜻= 𝑳−1𝝇  
+(3.b)
+
+where 𝑳 denotes the lower triangular matrix by Choleskey decomposition.
+
+The detailed modifications are shown as follows.
+
+“
+
+Nataf transformation. Consider a 𝑛 -dimensional random vector 𝝃= (𝜉1, ⋯, 𝜉𝑛) with correlation
+
+matrix 𝝆 , where element 𝜌𝑖𝑗 denotes the correlation coefficient between variables 𝜉𝑖 and 𝜉𝑗 . With
+
+Nataf transformation [38], a new random vector 𝝇= (𝜍1, ⋯, 𝜍𝑛)  in standard normal space and its
+
+correlation matrix 𝝆𝜙 can be obtained.
+
+𝜍𝑖= 𝛷−1(𝐺𝑖(𝜉𝑖))  
+(2.a)
+
+𝜌𝑖𝑗= ∫∫
+
+𝐺𝑖−1(𝛷(𝜍𝑖))−𝜇𝑖
+
+𝜎𝑖
+×
+
+𝐺𝑗−1(𝛷(𝜍𝑗))−𝜇𝑗
+
+𝜎𝑗
+× 𝜙2(𝜍𝑖, 𝜍𝑗, 𝜌𝑖𝑗
+
+𝜙) d𝜍𝑖d𝜍𝑗  
+(2.b)
+
+where 𝐺𝑖(∙) , 𝐺𝑖
+
+−1(∙) , 𝜇𝑖 and 𝜎𝑖 respectively denote the cumulative distribution, inverse cumulative
+
+distribution, mean and standard variance of 𝜉𝑖. 𝛷(∙) and 𝛷−1(∙) respectively denote the cumulative
+
+distribution and inverse cumulative distribution of univariate standard normal distribution. 𝜙2(∙)
+
+denotes the bivariate standard normal distribution. Element 𝜌𝑖𝑗
+
+𝜙  denotes the correlation coefficient
+
+between variables 𝜍𝑖 and 𝜍𝑗.
+
+Furthermore, the independent random vector 𝜻 in standard normal space can be obtained based on
+
+Choleskey decomposition.
+
+𝝆𝜙= 𝑳𝑳T  
+(3.a)
+
+𝜻= 𝑳−1𝝇  
+(3.b)
+
+where 𝑳 denotes the lower triangular matrix.
+
+” (Section 9, page 11, highlighted in blue)
+
+“
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 33 -
+
+[38] Chen, Y., Wen, J. & Cheng, S. Probabilistic load flow method based on Nataf transformation and
+
+Latin hypercube sampling. IEEE Trans. on Sustain. Energy 4(2), 294-301 (2012)
+
+” (Reference, page 19, highlighted in blue)
+
+Comment 3.5
+
+In figure 8.a, the violation risk of the lower bound for voltages is shown, but it is unclear what exactly
+
+is being displayed. A description is needed to clarify this. The same applies to figures 8.b and 8.c.
+
+Authors' Response & Revision:
+
+Many thanks for the reviewer's kind suggestion. Fig .8 shows that FDN violation risks gradually
+
+converge to a predefined level during iterations. In particularly, subfigure (a) shows the violation risk of
+
+the lower bound for voltages, subfigure (b) shows the violation risk of the upper bound for voltages and
+
+subfigure (c) shows the violation risk of the upper bound for currents. The detailed description is added
+
+for clarifications.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 34 -
+
+Fig. 8. Violation risks of FDN during iterations. FDN planning strategy is updated iteratively with the
+
+corrected margins of security constraints, thus ensuring the violation risks converge to the predefined
+
+level. Convergence efficiency is improved using the modified iterative algorithm. The x-axis ticks
+
+represent the indices of stage. At each stage interval (divided by grey dashed lines), the violation risks of
+
+nodal voltages or line currents are illustrated, with labels (A, B, …, K) at the top indicating corresponding
+
+feeder names. The y-axis ticks represent the violation risks. The initial violation risks (blue lines) are
+
+rapidly reduced to the vicinity of 5% (dark red dashed line) only after one iteration (orange lines). Then,
+
+slight reductions of violation risks are conducted during later iterations. The iteration stops (red lines)
+
+when all violation risks are controlled below the acceptable probability. (a) Violation risk of the lower
+
+bound for voltages. (b) Violation risk of the upper bound for voltages. (c) Violation risk of the upper
+
+bound for currents.
+
+The detailed modifications are shown as follows.
+
+“
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 35 -
+
+Fig. 8. Violation risks of FDN during iterations. FDN planning strategy is updated iteratively with the
+
+corrected margins of security constraints, thus ensuring the violation risks converge to the predefined
+
+level. Convergence efficiency is improved using the modified iterative algorithm. The x-axis ticks
+
+represent the indices of stage. At each stage interval (divided by grey dashed lines), the violation risks of
+
+nodal voltages or line currents are illustrated, with labels (A, B, …, K) at the top indicating corresponding
+
+feeder names. The y-axis ticks represent the violation risks. The initial violation risks (blue lines) are
+
+rapidly reduced to the vicinity of 5% (dark red dashed line) only after one iteration (orange lines). Then,
+
+slight reductions of violation risks are conducted during later iterations. The iteration stops (red lines)
+
+when all violation risks are controlled below the acceptable probability. (a) Violation risk of the lower
+
+bound for voltages. (b) Violation risk of the upper bound for voltages. (c) Violation risk of the upper
+
+bound for currents.
+
+” (Section 6, page 8, highlighted in blue)
+
+Comment 3.6
+
+The 1 percent loss coefficient for SOP seems highly optimistic and its impact on the system's total loss
+
+should be considered.
+
+Authors' Response & Revision:
+
+We really appreciate the reviewer's comments. Considering that the efficiency of converter has reached
+
+more than 98% [30], the loss factor of SOP converter is set to 0.02 [31]. The SOP converter loss has been
+
+involved in the system operational cost along with the network loss.
+
+𝜙𝑢
+
+OP = 8760 ∙(𝜙𝑢
+
+NET,LS + 𝜙𝑢
+
+SOP,LS)  
+(9.a)
+
+𝜙𝑢
+
+NET,LS = 𝑐𝑢
+
+SL ∑
+𝑅𝑖𝑗𝐼𝑖𝑗,𝑢
+
+2
+𝑖𝑗∈Ωb
+  
+(9.b)
+
+𝜙𝑢
+
+SOP,LS = 𝑐𝑢
+
+SL ∑
+∑
+𝑃𝑖,𝑘,𝑢
+
+SOP,LS
+𝑖∈Ω𝑘
+𝑘∈ℒ
+  
+(9.c)
+
+where 𝜙𝑢
+
+NET,LS and 𝜙𝑢
+
+SOP,LS denote the network loss and SOP converter loss cost, respectively. 𝑐𝑢
+
+SL
+
+denote the price of power loss in stage 𝑢, which is generally assigned as electricity price. 𝑅𝑖𝑗 denotes
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 36 -
+
+the resistance of branch 𝑖𝑗 . 𝐼𝑖𝑗,𝑢 denotes the current magnitude of branch 𝑖𝑗 in stage 𝑢 . 𝑃𝑖,𝑘,𝑢
+
+SOP,LOS
+
+denotes the active power losses at node 𝑖 in scheme 𝑘 in stage 𝑢.
+
+The detailed modifications are shown as follows.
+
+“
+
+Considering that the efficiency of converter has reached more than 98% [30], the loss factor of SOP
+
+converter is set to 0.02 [31].
+
+” (Section 3, page 4, highlighted in blue)
+
+“
+
+[30] Zhang, S., Fang, Y., Zhang, H., Cheng, H. & Wang, X. Maximum hosting capacity of photovoltaic
+
+generation in sop-based power distribution network integrated with electric vehicles. IEEE Trans.
+
+Industr. Inform. 18(11), 8213-8224 (2022)
+
+[31] Wang, C., Song, G., Li, P., Ji, H., Zhao, J. & Wu, J. Optimal siting and sizing of soft open points in
+
+active electrical distribution networks. Appl. Energy 189, 301-309 (2017)
+
+” (Reference, page 19, highlighted in blue)
+
+Comment 3.7
+
+The paper should explain the logic behind the location designation for SOP and whether SOP capacity
+
+is involved in these schemes. Additionally, the step size for SOP capacity in the schemes should be
+
+addressed.
+
+Authors' Response & Revision:
+
+Many thanks for the reviewer's suggestion. The siting designation for SOP is elaborated as follows.
+
+First, a set of available nodes is determined for SOP connections. In this paper, the terminal nodes of
+
+existing tie lines are selected as the available nodes. Second, the topologies of SOP planning schemes are
+
+generated without exceeding the maximum number of SOP terminals, and the length of the line to be
+
+reconstructed in each scheme is calculated.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 37 -
+
+The evolution of SOP planning schemes is formulated as follows. Eq. (6.a) represents the formation of
+
+the SOP planning scheme set. Eqs. (6.a)-(6.d) respectively instantiate the set of SOP planning schemes
+
+with 𝜏= 2,3,4. Eq. (6.e) represents the set of SOP planning schemes that contain the same terminal node.
+
+ℒ= ⋃
+ℒ(𝑘)
+𝑁f
+𝑘=1
+= ⋃
+⋃
+ℒ(𝑘, 𝜏)
+𝑀f
+𝜏=2
+𝑁f
+𝑘=1
+  
+(6.a)
+
+ℒ(𝑘, 2) = {𝑘|crad(Ω𝑘) = 2}  
+(6.b)
+
+ℒ(𝑘, 3) = {𝑘′|crad(Ω𝑘′) = 3, Ω𝑘′ ⊇Ω𝑘}  
+(6.c)
+
+ℒ(𝑘, 4) = {𝑘′′|crad(Ω𝑘′′) = 4, Ω𝑘′′ ⊇Ω𝑘}  
+(6.d)
+
+ℒ𝑖= {𝑘|Ω𝑘∋𝑖, ∀𝑖∈Ωs}  
+(6.e)
+
+where Ωs denotes the set of available nodes. 𝑘 denotes scheme index. Ω𝑘 denotes the set of nodes in
+
+scheme 𝑘. 𝑁f denotes the number of schemes. 𝑀f denotes the maximum number of SOP terminals. ℒ
+
+denotes the set of total schemes. ℒ𝑖 denotes the set of SOP planning schemes containing node 𝑖. ℒ(𝑘)
+
+denote the set of schemes evolved from scheme 𝑘, and ℒ(𝑘, 𝜏) denotes the 𝜏-terminal SOP planning
+
+schemes in set ℒ(𝑘). crad(∙) denotes the cardinality of a set.
+
+The specific capacity of SOP converter is not predefined for each planning scheme, which is optimised
+
+in the proposed planning model within a maximum capacity, as formulated in Eq. (10).
+
+∑
+𝛼𝑘,𝑢
+𝑘∈ℒ𝑖
+≤1  
+(10.a)
+
+𝛼𝑘,𝑢−1 ≤∑
+𝛼𝑘′,𝑢
+𝑘′∈ℒ(𝑘)
+  
+(10.b)
+
+∑
+𝑆𝑖,𝑘,𝑢−1
+
+SOP
+𝑘∈ℒ𝑖
+≤∑
+𝑆𝑖,𝑘,𝑢
+
+SOP
+𝑘∈ℒ𝑖
+  
+(10.c)
+
+𝑆𝑘,𝑢
+
+SOP = ∑
+𝑆𝑖,𝑘,𝑢
+
+SOP
+𝑖∈Ω𝑘
+  
+(10.d)
+
+𝜋𝛼𝑘,𝑢≤𝑆𝑘,𝑢
+
+SOP ≤𝑆𝑘
+
+SOP,max𝛼𝑘,𝑢  
+(10.e)
+
+where 𝛼𝑘,𝑢 is a binary variable, indicating whether SOP planning scheme 𝑘 is selected in stage 𝑢 .
+
+𝑆𝑘,𝑢
+
+SOP denotes the converter capacity of SOP planning scheme 𝑘 in stage 𝑢. 𝑆𝑖,𝑘,𝑢
+
+SOP denotes the converter
+
+capacity at node 𝑖 in scheme 𝑘 in stage 𝑢. 𝑆𝑘
+
+SOP,max denotes the maximum capacity of SOP in scheme
+
+𝑘. 𝜋 denotes a minimal positive value.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 38 -
+
+In the proposed FDN planning model, the converter capacity of SOP is formulated as continuous
+
+variables for effective solutions. However, considering the modularisation requirements, the converter
+
+capacity of SOP can only be an integral multiple of a unit module. Thus, the indeed installed SOP capacity
+
+is determined by rounding the corresponding variables in the solution. In this paper, the unit module
+
+capacity for SOP converter is set to 10 kVA.
+
+The detailed modifications are shown as follows.
+
+“
+
+The maximum converter capacity of a single SOP is 10 MVA, and the unit module capacity is set to 10
+
+kVA.
+
+” (Section 3, page 4, highlighted in blue)
+
+“
+
+Evolution of FDN planning. The number of terminals, and the siting and sizing of SOP can be flexibly
+
+designed in each stage. First, a set of available nodes is determined for SOP connections. In this paper,
+
+the terminal nodes of existing tie lines are selected as the available nodes. Second, the topologies of SOP
+
+planning schemes are generated without exceeding the maximum number of SOP terminals, and the
+
+length of the line to be reconstructed in each scheme is calculated.
+
+” (Section 9, page 12, highlighted in blue)
+
+Comment 3.8
+
+There are many symbols that are not introduced or introduced in later equations. For example,
+
+equations 5, y, and Ωy are not introduced, and equations 6 and βi,u are not explained. A review and
+
+correction of these mistakes is necessary, and a nomenclature table may be useful.
+
+Authors' Response & Revision:
+
+The authors would like to thank the reviewer for carefully perusing our paper. The explanations of
+
+variables 𝑦 and ΩY in equations (5), and 𝛽𝑖,𝑢 in equations (6) are supplemented. Furthermore, similar
+
+mistakes are checked throughout the entire paper. Remark: Equations (5) are renamed as (7), and
+
+equations (6) are renamed as (8).
+
+The detailed modifications are shown as follows.
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 39 -
+
+“
+
+𝑓= min ∑
+∑
+𝜆𝑦𝑢(𝜀𝜙𝑢
+
+CO + 𝜙𝑢
+
+OP)
+𝑦∈ΩY
+𝑢∈ΩU
+  
+(7.a)
+
+where ΩU and ΩY denote the set of stages and years, respectively. 𝑌 denotes the duration of each
+
+planning stage. 𝑦 denotes the index of years in each planning stage.
+
+” (Section 9, page 12, highlighted in blue)
+
+“
+
+𝜙𝑢
+
+EVCS,ST = 𝑐𝑢
+
+ST(∑
+𝛽𝑖,𝑢
+𝑖∈Ωe
+−∑
+𝛽𝑖,𝑢−1
+𝑖∈Ωe
+)  
+(8.e)
+
+where 𝛽𝑖,𝑢 is a binary variable, indicating whether the EVCS is constructed at node 𝑖 in stage 𝑢.
+
+” (Section 9, page 13, highlighted in blue)
+
+Comment 3.9
+
+The paper does not include the power flow model and related equations. At least a brief explanation of
+
+the model and power flow variables is required.
+
+Authors' Response & Revision:
+
+The authors would like to thank the reviewer for the valuable suggestion. We have provided the power
+
+flow constraints of distribution network based on DistFlow branch model [40], as shown in (13). The
+
+DistFlow branch model describes the power flow mechanism precisely and has been applied widely in
+
+distribution networks [41].
+
+Constraints (13.a) and (13.b) represent the active and reactive power balance of node 𝑖. Ohm's law
+
+over branch 𝑖𝑗 is expressed as (13.c). The current magnitude of each line can be determined by (13.d).
+
+Constraints (13.e) and (13.f) indicate the total active and reactive power injection of node 𝑖.
+
+∑
+(𝑃𝑖𝑗,𝑢−𝑅𝑖𝑗𝐼𝑖𝑗,𝑢
+
+2 ) + 𝑃𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑃𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(13.a)
+
+∑
+(𝑄𝑖𝑗,𝑢−𝑋𝑖𝑗𝐼𝑖𝑗,𝑢
+
+2 ) + 𝑄𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑄𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(13.b)
+
+𝑉𝑖,𝑢
+
+2 −𝑉𝑗,𝑢
+2 + (𝑅𝑖𝑗
+2 + 𝑋𝑖𝑗
+2)𝐼𝑖𝑗,𝑢
+2
+−2(𝑅𝑖𝑗𝑃𝑖𝑗,𝑢+ 𝑋𝑖𝑗𝑄𝑖𝑗,𝑢) = 0  
+(13.c)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 40 -
+
+𝐼𝑖𝑗,𝑢
+
+2 𝑉𝑖,𝑢
+2 −(𝑃𝑖𝑗,𝑢
+2
++ 𝑄𝑖𝑗,𝑢
+
+2 ) = 0 
+(13.d)
+
+𝑃𝑖,𝑢= 𝑃𝑖,𝑢
+
+S + 𝑃𝑖,𝑢
+
+PV + ∑
+𝑃𝑖,𝑘,𝑢
+
+SOP
+𝑘∈ℒ
+−𝑃𝑖,𝑢
+
+LD −𝑃𝑖,𝑢
+
+EV  
+(13.e)
+
+𝑄𝑖,𝑢= 𝑄𝑖,𝑢
+
+S + 𝑄𝑖,𝑢
+
+PV + ∑
+𝑄𝑖,𝑘,𝑢
+
+SOP
+𝑘∈ℒ
+−𝑄𝑖,𝑢
+
+LD  
+(13.f)
+
+where 𝑃𝑖𝑗,𝑢 and 𝑄𝑖𝑗,𝑢 denote the active and reactive power flow of branch 𝑖𝑗 in stage 𝑢, respectively.
+
+𝑅𝑖𝑗 and 𝑋𝑖𝑗 denote the resistance and reactance of branch 𝑖𝑗 , respectively. 𝐼𝑖𝑗,𝑢 denotes the current
+
+magnitude of branch 𝑖𝑗 in stage 𝑢. 𝑉𝑖,𝑢 denotes the voltage magnitude of node 𝑖 in stage 𝑢.
+
+Note that the proposed FDN planning problem is a mixed-integer nonlinear programming (MINLP)
+
+model. A convex relaxation [42] is adopted to convert the MINLP model to a mixed-integer second-order
+
+conic programming (MISOCP) formulation, which can be efficiently computed by commercial solvers.
+
+The convex relaxation of power flow constraints is mathematically described as follows.
+
+∑
+(𝑃𝑖𝑗,𝑢−𝑅𝑖𝑗𝑙𝑖𝑗,𝑢) + 𝑃𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑃𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(14.a)
+
+∑
+(𝑄𝑖𝑗,𝑢−𝑋𝑖𝑗𝑙𝑖𝑗,𝑢) + 𝑄𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑄𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(14.b)
+
+𝑣𝑖,𝑢−𝑣𝑗,𝑢+ (𝑅𝑖𝑗
+
+2 + 𝑋𝑖𝑗
+2)𝑙𝑖𝑗,𝑢−2(𝑅𝑖𝑗𝑃𝑖𝑗,𝑢+ 𝑋𝑖𝑗𝑄𝑖𝑗,𝑢) = 0  
+(14.c)
+
+‖
+
+2𝑃𝑖𝑗,𝑢,
+2𝑄𝑖𝑗,𝑢
+𝑙𝑖𝑗,𝑢−𝑣𝑖,𝑢
+
+‖
+
+2
+
+≤𝑙𝑖𝑗,𝑢+ 𝑣𝑖,𝑢  
+(14.d)
+
+where 𝑙𝑖𝑗,𝑢 denotes the square of current magnitude of branch 𝑖𝑗 in stage 𝑢. 𝑣𝑖,𝑢 denotes the square of
+
+voltage magnitude of node 𝑖 in stage 𝑢. Namely, 𝑙𝑖𝑗,𝑢= 𝐼𝑖𝑗,𝑢
+
+2 and 𝑣𝑖,𝑢= 𝑉𝑖,𝑢
+2 .
+
+The detailed modifications are shown as follows.
+
+“
+
+Constraints of FDN operation. The power flow constraints of distribution network are formulated
+
+based on DistFlow branch model [40], which describes the power flow mechanism precisely and has been
+
+applied widely in distribution networks [41].
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 41 -
+
+∑
+(𝑃𝑖𝑗,𝑢−𝑅𝑖𝑗𝐼𝑖𝑗,𝑢
+
+2 ) + 𝑃𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑃𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(13.a)
+
+∑
+(𝑄𝑖𝑗,𝑢−𝑋𝑖𝑗𝐼𝑖𝑗,𝑢
+
+2 ) + 𝑄𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑄𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(13.b)
+
+𝑉𝑖,𝑢
+
+2 −𝑉𝑗,𝑢
+2 + (𝑅𝑖𝑗
+2 + 𝑋𝑖𝑗
+2)𝐼𝑖𝑗,𝑢
+2
+−2(𝑅𝑖𝑗𝑃𝑖𝑗,𝑢+ 𝑋𝑖𝑗𝑄𝑖𝑗,𝑢) = 0  
+(13.c)
+
+𝐼𝑖𝑗,𝑢
+
+2 𝑉𝑖,𝑢
+2 −(𝑃𝑖𝑗,𝑢
+2
++ 𝑄𝑖𝑗,𝑢
+
+2 ) = 0 
+(13.d)
+
+𝑃𝑖,𝑢= 𝑃𝑖,𝑢
+
+S + 𝑃𝑖,𝑢
+
+PV + ∑
+𝑃𝑖,𝑘,𝑢
+
+SOP
+𝑘∈ℒ
+−𝑃𝑖,𝑢
+
+LD −𝑃𝑖,𝑢
+
+EV  
+(13.e)
+
+𝑄𝑖,𝑢= 𝑄𝑖,𝑢
+
+S + 𝑄𝑖,𝑢
+
+PV + ∑
+𝑄𝑖,𝑘,𝑢
+
+SOP
+𝑘∈ℒ
+−𝑄𝑖,𝑢
+
+LD  
+(13.f)
+
+where Ωb denotes the set of branches. 𝑃𝑖𝑗,𝑢 and 𝑄𝑖𝑗,𝑢 denote the active and reactive power flow of
+
+branch 𝑖𝑗 in stage 𝑢 , respectively. 𝑅𝑖𝑗 and 𝑋𝑖𝑗 denote the resistance and reactance of branch 𝑖𝑗 ,
+
+respectively. 𝑉𝑖,𝑢 denotes the voltage magnitude of node 𝑖 in stage 𝑢. 𝑃𝑖,𝑢 and 𝑄𝑖,𝑢 denote the total
+
+active and reactive power injection at node 𝑖 in stage 𝑢, respectively. 𝑃𝑖,𝑢
+
+S , 𝑄𝑖,𝑢
+
+S , 𝑃𝑖,𝑢
+
+PV, 𝑄𝑖,𝑢
+
+PV, 𝑃𝑖,𝑢
+
+LD and
+
+𝑄𝑖,𝑢
+
+LD denote the active and reactive power injection by substation, PV and load at node 𝑖 in stage 𝑢,
+
+respectively. 𝑃𝑖,𝑘,𝑢
+
+SOP and 𝑄𝑖,𝑘,𝑢
+
+SOP denote the active and reactive power injection by SOP at node 𝑖 in
+
+scheme 𝑘 in stage 𝑢, respectively. 𝑃𝑖,𝑢
+
+EV denote the active power injection by EV at node 𝑖 in stage 𝑢.
+
+Note that the proposed FDN planning problem is a mixed-integer nonlinear programming (MINLP)
+
+model. A convex relaxation [42] is adopted to convert the MINLP model to a mixed-integer second-order
+
+conic programming (MISOCP) formulation, which can be efficiently computed by commercial solvers.
+
+The convex relaxation of power flow constraints is mathematically described as follows.
+
+∑
+(𝑃𝑖𝑗,𝑢−𝑅𝑖𝑗𝑙𝑖𝑗,𝑢) + 𝑃𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑃𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(14.a)
+
+∑
+(𝑄𝑖𝑗,𝑢−𝑋𝑖𝑗𝑙𝑖𝑗,𝑢) + 𝑄𝑗,𝑢
+𝑖𝑗∈Ωb
+= ∑
+𝑄𝑗𝑟,𝑢
+𝑗𝑟∈Ωb
+  
+(14.b)
+
+𝑣𝑖,𝑢−𝑣𝑗,𝑢+ (𝑅𝑖𝑗
+
+2 + 𝑋𝑖𝑗
+2)𝑙𝑖𝑗,𝑢−2(𝑅𝑖𝑗𝑃𝑖𝑗,𝑢+ 𝑋𝑖𝑗𝑄𝑖𝑗,𝑢) = 0  
+(14.c)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 42 -
+
+‖
+
+2𝑃𝑖𝑗,𝑢,
+2𝑄𝑖𝑗,𝑢
+𝑙𝑖𝑗,𝑢−𝑣𝑖,𝑢
+
+‖
+
+2
+
+≤𝑙𝑖𝑗,𝑢+ 𝑣𝑖,𝑢  
+(14.d)
+
+where 𝑙𝑖𝑗,𝑢 denotes the square of current magnitude of branch 𝑖𝑗 in stage 𝑢. 𝑣𝑖,𝑢 denotes the square of
+
+voltage magnitude of node 𝑖 in stage 𝑢. Namely, 𝑙𝑖𝑗,𝑢= 𝐼𝑖𝑗,𝑢
+
+2 and 𝑣𝑖,𝑢= 𝑉𝑖,𝑢
+2 .
+
+” (Section 9, page 14, highlighted in blue)
+
+“
+
+[40] Baran, M.E. & Wu, F.F. Optimal capacitor placement on radial distribution systems. IEEE Trans.
+
+Power Deliv. 4(1), 725-734 (1989)
+
+[41] Daniel, K.M., Florian, D., Henrik, S., Steven, H.L., Sambuddha, C., Ross, B. & Javad, L. A survey
+
+of distributed optimization and control algorithms for electric power systems. IEEE Trans. Smart
+
+Grid 8(6), 2941-2962 (2017)
+
+[42] Lavaei, J. & Low, S.H. Zero duality gap in optimal power flow problem. IEEE Trans. Power Syst.
+
+27(1), 92-107 (2012)
+
+” (Reference, page 20, highlighted in blue)
+
+Comment 3.10
+
+More explanation is needed for the method used to obtain equations 13, as it involves a large number
+
+of power flow calculations.
+
+Authors' Response & Revision:
+
+Many thanks for the careful review from the reviewer. The Eq. (13) is renamed as Eq. (19) and is
+
+reformulated for rationality improvements, which are shown as follows. The operational cost is calculated
+
+for evaluating the operational economy when the planning methods are adopted in practice.
+
+𝜙𝑢
+
+OP,all = 8760 ∙(𝜙𝑢
+
+FDN,LS + 𝜙𝑢
+
+VOLT,VL + 𝜙𝑢
+
+CURT,VL)  
+(19.a)
+
+𝜙𝑢
+
+FDN,LS = 𝑐𝑢
+
+SL𝔼[∑
+𝑅𝑖𝑗𝑙𝑖𝑗,𝑢
+𝑖𝑗∈Ωb
++ ∑
+∑
+𝑃𝑖,𝑘,𝑢
+
+SOP,LS
+𝑖∈Ω𝑘
+𝑘∈ℒ
+]  
+(19.b)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 43 -
+
+𝜙𝑢
+
+VOLT,VL = 𝑐𝑢
+
+VL𝔼[∑
+𝑃𝑖,𝑢
+
+LD
+𝑖∈Ωn
+: 𝑣𝑖,𝑢< 𝑉min
+
+2 ||𝑣𝑖,𝑢> 𝑉max
+2 ]  
+(19.c)
+
+𝜙𝑢
+
+CURT,VL = 𝑐𝑢
+
+VL𝔼[∑
+∑
+𝑃𝑟,𝑢
+
+LD
+𝑟∈Ωn,𝑖𝑗
+𝑖𝑗∈Ωb
+: 𝑙𝑖𝑗,𝑢> 𝐼max
+
+2
+]  
+(19.d)
+
+where 𝜙𝑢
+
+FDN,LS denotes the cost of FDN loss. 𝜙𝑢
+
+VOLT,VL and 𝜙𝑢
+
+CURT,VL denote the costs of voltage
+
+violation and line overload, respectively. Ωn denotes the set of nodes, and Ωn,𝑖𝑗 denotes the set of the
+
+nodes downstream of branch 𝑖𝑗. 𝑐𝑢
+
+VL denotes the penalty price.
+
+As for the involvement of a large number of power flow calculations, the detailed interpretations are
+
+given as follows. First, a sample set of source-load profiles as input is generated from the established
+
+probability distribution functions. Next, based on the determined planning strategies of SOPs, PVs and
+
+EVCSs in the FDN, a number of power flow calculations is executed by Monte Carlo simulations, which
+
+is sound for evaluations. If more computational efficiency is needed, low-rank approximation can be
+
+adopted as an alternative. Finally, the average of network loss and load loss are used to quantify the
+
+operational cost.
+
+The detailed modifications are shown as follows.
+
+“
+
+Revised operational cost. After the planning strategy of FDN is determined, a large number of power
+
+flow calculations based on Monte Carlo method is executed to compute the revised operational cost.
+
+The penalty cost is attributed to the load loss affected by potential security risks. Especially, the penalty
+
+cost for voltage violation is computed as the sum of the active power of the loads on the nodes where
+
+voltages exceed the safe range. The penalty cost for line overloading is computed as the sum of the active
+
+power of the loads located at the downstream nodes of the overload line. The calculation method is
+
+formulated as follows.
+
+𝜙𝑢
+
+OP,all = 8760 ∙(𝜙𝑢
+
+FDN,LS + 𝜙𝑢
+
+VOLT,VL + 𝜙𝑢
+
+CURT,VL)  
+(19.a)
+
+𝜙𝑢
+
+FDN,LS = 𝑐𝑢
+
+SL𝔼[∑
+𝑅𝑖𝑗𝑙𝑖𝑗,𝑢
+𝑖𝑗∈Ωb
++ ∑
+∑
+𝑃𝑖,𝑘,𝑢
+
+SOP,LS
+𝑖∈Ω𝑘
+𝑘∈ℒ
+]  
+(19.b)
+
+𝜙𝑢
+
+VOLT,VL = 𝑐𝑢
+
+VL𝔼[∑
+𝑃𝑖,𝑢
+
+LD
+𝑖∈Ωn
+: 𝑣𝑖,𝑢< 𝑉min
+
+2 ||𝑣𝑖,𝑢> 𝑉max
+2 ]  
+(19.c)
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 44 -
+
+𝜙𝑢
+
+CURT,VL = 𝑐𝑢
+
+VL𝔼[∑
+∑
+𝑃𝑟,𝑢
+
+LD
+𝑟∈Ωn,𝑖𝑗
+𝑖𝑗∈Ωb
+: 𝑙𝑖𝑗,𝑢> 𝐼max
+
+2
+]  
+(19.d)
+
+where 𝜙𝑢
+
+FDN,LS denotes the cost of FDN loss. 𝜙𝑢
+
+VOLT,VL and 𝜙𝑢
+
+CURT,VL denote the costs of voltage
+
+violation and line overload, respectively. Ωn denotes the set of nodes, and Ωn,𝑖𝑗 denotes the set of the
+
+nodes downstream of branch 𝑖𝑗 . 𝑐𝑢
+
+VL denotes the penalty price, which is generally assigned as the
+
+electricity price.
+
+Additionally, the above penalty costs are not included in the objective of planning model, for the reason
+
+that the nodal voltages and line currents are restricted within a safe range in Eq. (18). However, the chance
+
+constrains allow violations within a permitted probability, so the costs of voltage violation and line
+
+overload are involved in the economic estimation of the planning scheme.
+
+” (Section 9, page 15, highlighted in blue)
+
+Comment 3.11
+
+It may be better to move the solution procedure section to the beginning of the method part so that
+
+readers can have a general understanding of the solving procedure.
+
+Authors' Response & Revision:
+
+Many thanks for the reviewer's suggestion. The “Solution procedure” part and is moved at the
+
+beginning of the Methods section. In addition, to make the correspondence clearer, the equation indices
+
+are attached to the models which are used in each step.
+
+The detailed modifications are shown as follows.
+
+“
+
+Solution procedure. The detailed procedure for solving the FDN planning model is given as follows.
+
+1) Input the distribution network parameters, and determine the random variables and correlation
+
+matrix;
+
+2) Quantify the source-load uncertainties based on Gaussian mixture model in Eq. (1) and generate
+
+samples based on Nataf transformation in Eq. (2);
+
+3) Set iteration counter 𝑘=0;
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 45 -
+
+4) Check whether 𝑘 is less than or equal to 𝑘max. If satisfied, continue to Step 5); otherwise, proceed
+
+to Step 9);
+
+5) Solve the deterministic planning model in Eq. (25) to obtain the planning strategy, including the
+
+optimised allocation of SOPs, EVCSs and PVs;
+
+6) Execute uncertainty propagation to obtain the probabilistic characteristics of nodal voltages and line
+
+currents;
+
+7) Check whether all chance constraints satisfy the predefined risk level. If satisfied, proceed to Step
+
+9); otherwise, continue to Step 8);
+
+8) Update the bounds of the security constraints; update 𝑘=𝑘+1 and proceed to Step 4);
+
+9) Record the solved planning strategy and calculate the total cost.
+
+” (Section 9, page 11, highlighted in blue)
+
+Comment 3.12
+
+The paper does not mention the type of optimization problem or the solver used. If linearizations or
+
+relaxations have been implemented, they should be mentioned.
+
+Authors' Response & Revision:
+
+Many thanks for the reviewer's comment. The power flow constraints for distribution networks are
+
+formulated based on DistFlow branch model. Note that the proposed optimization problem for FDN
+
+planning is originally a mixed-integer nonlinear programming (MINLP) model.
+
+For effective solutions, a convex relaxation is implemented. First, variable substitution is used to realize
+
+linearization. Then, Eq. (13c) is further relaxed to a second-order cone constraint. Consequently, the
+
+original MINLP model converted into a mixed-integer second-order conic programming (MISOCP)
+
+formulation, which can be efficiently computed by commercial solvers. In this paper, Gurobi is adopted
+
+for model solutions. Equations (13) and (14) are given in Response 3.9. In addition, to evaluate the
+
+accuracy of the convex relaxation, an index is defined to quantify the relaxation deviation between the
+
+original non-convex problem and the convexified problem.
+
+Further considering the uncertainties originating from distributed sources and loads, the security risks
+
+of FDN are formulated by chance constraints. As a result, the optimisation model is eventually extended
+
+Responses to reviewers on paper: NCOMMS-23-41329
+
+- 46 -
+
+to a chance-constrained MISOCP formulation. Using the proposed modified iterative algorithm, the
+
+chance constraints can be tractably solved.
+
+The detailed modifications are shown as follows.
+
+“
+
+To evaluate the accuracy of the convex relaxation for the proposed model, an index [43] is defined to
+
+quantify the relaxation deviation as follows.
+
+𝐽𝑢= ‖𝑙𝑖𝑗,𝑢𝑣𝑖,𝑢−𝑃𝑖𝑗,𝑢
+
+2
+−𝑄𝑖𝑗,𝑢
+
+2 ‖∞ 
+(15)
+
+where 𝐽𝑢 denotes the index to evaluate the relaxation deviation, indicating whether the SOCP-relaxed
+
+optimal solution is accurate or not. If the gap is smaller than a pre-specified tolerance, the optimal solution
+
+is accepted as exact.
+
+” (Section 9, page 15, highlighted in blue)
+
+“
+
+[43] Wei, W., Wang, J., Li, N. & Mei, S. Optimal Power flow of radial networks and its variations: a
+
+sequential convex optimization approach. IEEE Trans. Smart Grid 8(6), 2974-2987 (2017)
+
+” (Reference, page 20, highlighted in blue)
+
+Thanks again for your valuable comments!
+
+REVIEWER COMMENTS
+
+Reviewer #1 (Remarks to the Author):
+
+The revised paper is an improvement on the first submission, with clearer novelty and more 
+comprehensive results. My comments from the first submission have been thoroughly addressed, but 
+some of the new text has some English language issues, for example on page 2 line 66 mandatory is used 
+instead of mandated, and on line 68 the word piles is used.
+
+I suggest a thorough final English language review prior to publication.
+
+Reviewer #2 (Remarks to the Author):
+
+The paper has undergone significant enhancements, with many of my comments addressed. However, 
+one particular point remains unresolved:
+
+Concerning the paragraph discussing the coordinated planning of SOPs, EVCSs, and PVs to optimize 
+overall social benefits, the paper offers extensive planning guidance for power companies, energy 
+suppliers, and users in distribution networks.
+
+My query pertains to the planning's perspective: "Does the coordinated planning of SOPs, EVCSs, and 
+PVs, as outlined in this paper, fail to identify the Pareto optimal solution, thereby neglecting the interests 
+of multiple parties in practical operations? Whose perspective does the planning problem aim to 
+address?"
+
+Reviewer #3 (Remarks to the Author):
+
+The authors have effectively responded to the issues raised by this reviewer, and I do not have any 
+additional inquiries.
+
+Responses to reviewers on paper: NCOMMS-23-41329A
+
+- 1 -
+
+RESPONSES TO REVIEWER 1'S COMMENTS:
+
+The revised paper is an improvement on the first submission, with clearer novelty and more
+
+comprehensive results. My comments from the first submission have been thoroughly addressed, but some
+
+of the new text has some English language issues, for example on page 2 line 66 mandatory is used instead
+
+of mandated, and on line 68 the word piles is used. I suggest a thorough final English language review
+
+prior to publication.
+
+Authors' Response & Revision:
+
+The authors would like to thank the reviewer for the valuable comments for further improving the
+
+paper's quality. The writing and language are carefully checked and polished in the revised manuscript,
+
+and a thorough proof read is performed to make the paper clearer.
+
+Many thanks for your kind suggestions!
+
+Responses to reviewers on paper: NCOMMS-23-41329A
+
+- 2 -
+
+RESPONSES TO REVIEWER 2'S COMMENTS:
+
+The paper has undergone significant enhancements, with many of my comments addressed. However,
+
+one particular point remains unresolved:
+
+Concerning the paragraph discussing the coordinated planning of SOPs, EVCSs, and PVs to
+
+optimize overall social benefits, the paper offers extensive planning guidance for power companies,
+
+energy suppliers, and users in distribution networks.
+
+My query pertains to the planning's perspective: "Does the coordinated planning of SOPs, EVCSs,
+
+and PVs, as outlined in this paper, fail to identify the Pareto optimal solution, thereby neglecting the
+
+interests of multiple parties in practical operations? Whose perspective does the planning problem aim
+
+to address?"
+
+Authors' Response & Revision:
+
+The authors would like to appreciate the respectable reviewer for the reasonable concern. The planning
+
+perspective and motivation are further clarified. The orientation of planning results is illustrated, while
+
+the handling of multi-objective optimization is elaborated and discussed. We sincerely hope that these
+
+modifications can make our claim clearer and more intelligible.
+
+1) Planning perspective
+
+The planning of flexible distribution network (FDN) is conducted from the perspective of power
+
+companies. The power companies aim to optimize the siting and sizing of soft open points (SOPs) for the
+
+distribution network to improve its hosting capability of electric vehicle charging stations (EVCSs) and
+
+photovoltaics (PVs).
+
+2) Motivation of the coordinated planning
+
+The power companies undertake the investment of SOPs, which belong to the assets of distribution
+
+networks. The increasing EVCSs and PVs will change the power flow of distribution networks, which
+
+affects the location and capacity of SOPs. Thus, the power companies have the motivation to perform a
+
+coordinated planning of SOPs, EVCSs and PVs, and the FDN planning model should accommodate the
+
+allocation strategy of EVCSs and PVs.
+
+Furthermore, the proposed dynamic planning method enables the configuration of SOPs to adapt to the
+
+changes in source and load by stages. The expected capacities and available positions of household PVs
+
+Responses to reviewers on paper: NCOMMS-23-41329A
+
+- 3 -
+
+and EVCSs in each stage can be estimated, and incorporated by the FDN planning model. With the
+
+simultaneous consideration of grid, source and load in a multi-stage planning framework, the planning
+
+guidance exhibits high compatibility. As a result, the total investment for distribution network
+
+reinforcement can be reduced or delayed.
+
+3) Orientation of planning results
+
+The power companies can participate in the construction of EVCSs and PVs based on the coordinated
+
+planning results. On the other hand, as the EVCSs and PVs in distribution networks are invested and built
+
+by public stakeholders, the planning strategy of EVCSs and PVs is provided as guidance and suggestion
+
+for them. The EVCSs and PVs constructed at the suggested locations will be better regulated and
+
+supported by SOPs to ensure the secure hosting of renewable generation and charging load. Therefore, it
+
+is beneficial to formulate planning guidance for individual users, especially for the energy suppliers that
+
+make profits by providing public generating and charging services.
+
+At the same time, note that the energy suppliers and users are not mandated to follow the planning
+
+result of sources and loads. But the user-built EVCSs and PVs may bring operational violations to the
+
+distribution network, resulting in the inability to plug themselves into the grid. Under such conditions,
+
+users have to pay additional costs to dispatch energy storage systems or other controllable resources for
+
+regulations, while wasting the public services provided by configured SOPs.
+
+To further elaborate the effectiveness of the proposed coordinated planning method, a new case is
+
+investigated as Case VI, and its description is given as follows.
+
+Case I: The multi-resource dynamic coordinated planning of FDN is performed.
+
+Case VI: The power companies conduct SOP planning without the consideration of increasing EVCSs
+
+and PVs, while the allocation of EVCSs and PVs is determined and invested by users or energy suppliers.
+
+Based on the practical distribution network in case study, the siting and sizing of SOP in Case VI are
+
+solved and illustrated in Table 1. The result indicates that a two-terminal SOP is built in Stage I-II, and is
+
+extended to a multi-terminal structure in Stage III-IV. However, the number and capacity of SOP in Stage
+
+III-IV are less than those in Case I, due to neglecting the effect of EVCSs and PVs integration.
+
+Responses to reviewers on paper: NCOMMS-23-41329A
+
+- 4 -
+
+Table1 Planning results of SOPs
+
+Stage I 
+Stage II 
+Stage III 
+Stage IV
+
+SOP allocation:
+
+position
+
+(capacity /MVA)
+
+Case I 
+-- 
+7-72(0.16, 0.04) 
+7-72-83(0.81, 0.64, 0.79)
+
+7-64-72-83(0.81, 3.34, 1.06, 1.76)
+
+29-39(0.96, 0.97)
+
+Case VI 
+7-72(0.49, 0.00) 
+7-72(0.74, 0.00) 
+7-72-83(0.90, 0.00, 0.01) 
+7-39-72-83(0.99, 0.24, 0.09, 0.09)
+
+In Case VI, the allocation of EVCSs and PVs is stochastically generated for simulations, and the total
+
+integration capacity of EVCSs and PVs in each stage is consistent with that in Case I. The adapted
+
+allocation scenario of EVCSs and PVs is given in Table 2.
+
+Table 2 The allocation of EVCSs and PVs in Case VI
+
+Stage I 
+Stage II 
+Stage III 
+Stage IV
+
+EVCS allocation:
+
+position (capacity /MVA)
+
+82(0.76)
+
+83(0.90) 
+72(2.06) 82(1.06) 83(2.85) 
+28(0.91) 49(0.45) 68(0.09)
+
+72(2.95) 82(1.26) 83(3.23)
+
+28(0.98) 49(0.79) 68(0.66)
+
+72(3.46) 82(1.78) 83(3.82)
+
+PV allocation:
+
+position (capacity /MVA)
+
+24(2.59)
+
+40(2.60)
+
+64(0.02)
+
+24(2.86) 39(2.21)
+
+40(2.84) 55(1.49)
+
+63(2.03) 64(1.13)
+
+10(1.62) 11(1.73) 24(3.19)
+
+29(1.58) 39(3.10) 40(3.10)
+
+55(2.32) 60(0.88) 63(3.39)
+
+64(2.45)
+
+10(1.88) 11(2.47) 24(4.25)
+
+29(1.63) 39(4.86) 40(4.58)
+
+55(3.99) 60(1.34) 63(3.41)
+
+64(3.11) 76(1.24)
+
+Then, the violation risks of the distribution network over the whole planning period in Case VI are
+
+calculated and illustrated in Table 3. In Case I, the probabilities of voltage violation and line overload in
+
+the distribution network are less than 5%. In Case VI, the risks of voltage violation in Stage II-IV exceed
+
+15%, while the risks of line overload exceed 25%. The notable risks will challenge the secure operation
+
+of distribution networks, and hinder EVCSs and PVs integration into the grid.
+
+Table 3 Violation risks of the distribution network
+
+Stage
+
+Maximum violation risk of  
+the lower bound for voltages
+
+Maximum violation risk of  
+the upper bound for voltages
+
+Maximum violation risk of  
+the upper bound for line load rates
+
+Case I 
+Case VI 
+Case I 
+Case VI 
+Case I 
+Case VI
+
+I 
+3.675% 
+4.625% 
+0.000% 
+0.000% 
+0.120% 
+3.910%
+
+II 
+4.895% 
+26.465% 
+0.000% 
+15.255% 
+1.250% 
+26.025%
+
+III 
+2.000% 
+35.955% 
+0.000% 
+26.150% 
+4.355% 
+35.585%
+
+IV 
+2.420% 
+39.000% 
+2.930% 
+41.330% 
+4.895% 
+41.765%
+
+Furthermore, the cost benefits are compared between Case I and Case VI, which are given in Table 4.
+
+Because of ignoring the hosting demand of EVCSs and PVs, the SOP investment cost in Case VI is
+
+reduced by 9.17% compared with Case I. However, the operational cost for violations increases by 4.70
+
+Responses to reviewers on paper: NCOMMS-23-41329A
+
+- 5 -
+
+times, and the total cost increases by 3.31 times. The result indicates that if FDN planning is not performed
+
+in a coordinated framework, the regulation ability of SOPs cannot be fully utilized, and the randomness
+
+caused by PVs and loads will exacerbate the operation of distribution network. The separate decision-
+
+making leads to worse economic outcomes for the overall benefit of society.
+
+Table 4 Cost-benefit analysis of the distribution network
+
+Stage
+
+SOP investment cost (106CNY) 
+Operational cost (106CNY) 
+Sum (106CNY)
+
+Case I 
+Case VI 
+Case I 
+Case VI 
+Case I 
+Case VI
+
+I 
+0.00 
+3.59 
+3.13 
+7.11 
+3.13 
+10.70
+
+II 
+2.39 
+0.09 
+3.64 
+19.15 
+6.03 
+19.24
+
+III 
+0.66 
+0.38 
+3.12 
+22.40 
+3.78 
+22.78
+
+IV 
+1.75 
+0.30 
+1.86 
+18.26 
+3.61 
+18.56
+
+Total 
+4.80 
+4.36 
+11.75 
+66.92 
+16.55 
+71.28
+
+4) Handling of multi-objective optimization
+
+The coordinated planning method of FDN is essentially a multi-objective optimization model. In this
+
+paper, the multiple interests are formulated and normalized as costs, which can be summed as a single-
+
+objective function in a straightforward way. Then, the FDN planning model can be converted into a
+
+mixed-integer second-order conic programming (MISOCP) problem, which can be solved effectively by
+
+commercial solvers. In this sense, the proposed planning method is to maximise social benefits and
+
+achieve the overall economy efficiency for power companies, energy suppliers, and users.
+
+As for multi-objective optimization problems, the Pareto frontier is also known as a promising approach,
+
+which provides a wide range of alternative solutions for decision-making. In the Pareto frontier, each
+
+objective is considered as equally good. Additionally, game theory is also suited to solving multi-
+
+stakeholder problems based on Nash equilibrium, where the interests of power companies, energy
+
+suppliers, and users are optimized simultaneously. This paper focuses on how to establish a flexible
+
+interconnected architecture of FDN based on SOPs, and the handling of multi-objective optimization will
+
+be further studied in future works due to the limited space.
+
+In summary, by establishing a single-objective optimization model, the coordinated planning method
+
+of FDN can not only formulate SOP allocation schemes for power companies, but also proactively provide
+
+Responses to reviewers on paper: NCOMMS-23-41329A
+
+- 6 -
+
+comprehensive guidance for energy suppliers and users. In this way, the construction of FDNs can cover
+
+the interests of multiple parties and offer better power supply services in practical operations.
+
+The detailed modifications are shown as follows.
+
+“
+
+The FDN planning is conducted from the perspective of power companies, who aim to optimize the
+
+siting and sizing of SOPs for the distribution network to improve its hosting capability of EVCSs and
+
+PVs. The increasing EVCSs and PVs will change the power flow of distribution networks, which affects
+
+the location and capacity of SOPs [20]. Thus, the power companies have the motivation to perform a
+
+coordinated planning of SOPs, EVCSs and PVs, and the FDN planning model should accommodate the
+
+allocation strategy of EVCSs and PVs. On the other hand, as the EVCSs and PVs in distribution networks
+
+are invested and built by public stakeholders, the planning strategy of EVCSs and PVs is provided as
+
+guidance and suggestion for them. Therefore, the coordinated planning of SOPs, EVCSs and PVs to
+
+maximise the overall social benefits is investigated in this paper, which provides comprehensive planning
+
+guidance for power companies, energy suppliers and users in distribution networks.
+
+” (Section 1, page 2, highlighted in blue)
+
+“
+
+With the orientation of coordinated planning results, the EVCSs and PVs constructed at the suggested
+
+positions will be better regulated and supported by SOPs to ensure the secure hosting of renewable
+
+generation and charging load. Therefore, it is beneficial to formulate planning guidance for individual
+
+users, especially for the energy suppliers that make profits by providing public generating and charging
+
+services. With the simultaneous consideration of grid, source and load in a multi-stage planning model,
+
+the planning guidance exhibits high compatibility for all participants in the distribution network. In this
+
+way, the construction of distribution network can cover the interests of multiple parties and offer better
+
+power supply service in practical operations. At the same time, note that the energy suppliers and users
+
+are not mandated to follow the allocation result of sources and loads. But the user-built EVCSs and PVs
+
+may bring operational violations to the distribution network, resulting in the inability to plug themselves
+
+into the grid. Under such conditions, users have to pay additional costs to dispatch energy storage systems
+
+or other controllable resources for regulations, while wasting the public services provided by configured
+
+SOPs.
+
+Responses to reviewers on paper: NCOMMS-23-41329A
+
+- 7 -
+
+An additional case is investigated as Case VI, where the siting and sizing of SOPs are formulated
+
+without the consideration of increasing EVCSs and PVs, while the allocation of EVCSs and PVs is
+
+determined and invested by users. Compared with Case I, the number and capacity of SOP in Stage III-
+
+IV are smaller, and SOP investment cost is reduced by 9.17%. However, for a stochastically generated
+
+allocation of EVCSs and PVs, the voltage violation risk of the distribution network in Stage II-IV exceeds
+
+15%, while the line overload risk exceeds 25%. As a result, the operational cost for violations increases
+
+by 4.70 times, and the total cost increases by 3.31 times. The case indicates that if FDN planning is not
+
+performed in a coordinated framework, the regulation ability of SOPs cannot be fully utilized, and the
+
+randomness caused by sources and loads will exacerbate the operation of distribution network. The
+
+separate decision-making leads to worse economic outcomes for the overall benefit of society.
+
+The coordinated planning method of FDN is essentially a multi-objective optimization model. In this
+
+paper, the multiple interests are formulated and normalized as costs, which can be summed as a single-
+
+objective function in a straightforward way. Then, the FDN planning model can be converted into a
+
+mixed-integer second-order conic programming (MISOCP) problem, which can be solved effectively by
+
+commercial solvers. In this sense, the proposed planning method is to maximise social benefits and
+
+achieve the overall economy efficiency for power companies, energy suppliers, and users. As for multi-
+
+objective optimization problems, the Pareto frontier is also known as a promising approach, which
+
+provides a wide range of alternative solutions for decision-making. In the Pareto frontier, each objective
+
+is considered as equally good. Additionally, game theory is also suited to solving multi-stakeholder
+
+problems based on Nash equilibrium, where the interests of power companies, energy suppliers, and users
+
+are optimized simultaneously. This paper focuses on how to establish a flexible interconnected
+
+architecture of FDN based on SOPs, and the handling of multi-objective optimization will be further
+
+studied in future works due to the limited space.
+
+” (Section 8, page 10, highlighted in blue)
+
+Thanks again for your valuable comments！
+
+Responses to reviewers on paper: NCOMMS-23-41329A
+
+- 8 -
+
+RESPONSES TO REVIEWER 3'S COMMENTS:
+
+The authors have effectively responded to the issues raised by this reviewer, and I do not have any
+
+additional inquiries.
+
+Authors' Response & Revision:
+
+We sincerely appreciate the reviewer's great efforts in reviewing our paper. Thank you again for your
+
+valuable comments and encouragements.

@@ -1,0 +1,657 @@
+               PCCP
+                  PAPER                                                                                                                          Published on 24 August 2023
+                                                                                                                                               Licensed under CC-BY-NC 4.0
+                                                            In silico screening of nanoporous materials for
+                                                            urea removal in hemodialysis applications†
+               Cite this: Phys. Chem. Chem. Phys.,
+               2023, 25, 24069                              Thomas Fabiani,a Eleonora Ricci,                        ‡b Cristiana Boi,             b Simone Dimartino                  c and
+                                                                                                        a
+                                                            Maria Grazia De Angelis                   *
+                                                            The design of miniaturized hemodialysis devices, such as wearable artificial kidneys, requires
+                                                            regeneration of the dialysate stream to remove uremic toxins from water. Adsorption has the potential
+                                                            to capture such molecules, but conventional adsorbents have low urea/water selectivity. In this work,
+                                                            we performed a comprehensive computational study of 560 porous crystalline adsorbents comprising
+                                                            mainly covalent organic frameworks (COFs), as well as some siliceous zeolites, metal organic
+                                                            frameworks (MOFs) and graphitic materials. An initial screening using Widom insertion method assessed
+                                                            the excess chemical potential at infinite dilution for water and urea at 310 K, providing information on
+                                                            the strength and selectivity of urea adsorption. From such analysis it was observed that urea adsorption
+                                                            and urea/water selectivity increased strongly with fluorine content in COFs, while other compositional or
+                                                            structural parameters did not correlate with material performance. Two COFs, namely COF-F6 and Tf-
+               Received 3rd April 2023,                     DHzDPr were explored further through Molecular Dynamics simulations. The results agree with those of
+               Accepted 23rd August 2023                    the Widom method and allow to identify the urea binding sites, the contribution of electrostatic and van
+               DOI: 10.1039/d3cp01510f                      der Waals interactions, and the position of preferential urea–urea and urea–framework interactions. This
+                                                            study paves the way for a well-informed experimental campaign and accelerates the development of
+               rsc.li/pccp                                  novel sorbents for urea removal, ultimately advancing on the path to achieve wearable artificial kidneys.
+               Introduction                                                                                   A significant improvement in the patient’s lifestyle and
+                                                                                                          health could come from home dialysis or through a wearable
+               Hemodialysis (HD) replaces kidney functionality by removing                                device. Thebiggestchallengeliesinthedownsizingofthewater
+               uremic toxins (UTs), rebalancing electrolytes and draining excess                          supply unit by which dialysis water needs to be purified and
+               fluid. The technology relies on the extracorporeal exchange of                             recirculated. In fact, after HD the spent dialysate contains the
+               compounds in the blood stream through a semipermeable                                      UTs removed from the blood stream, mostly low molecular
+               membrane with a buﬀered solution called dialysate. Traditionally,                          weight compounds such as urea, creatinine, uric acid and
+               HDisadministered in hospital, in 4–5 hours sessions, two or three                          others.3 Urea is the hardest compound to be removed from
+                                 1
+               times a week; due to the discontinuous treatment, the patient is                           the spent dialysate, due to its similarity with water, as the two
+               subject to fluctuating concentrations of toxins and fluid accumula-                        molecules have similar size and are both polar and weakly
+               tion, resulting in severe vascular and post-treatment stress. These                        nucleophilic. Furthermore, urea has a very low concentration in
+                                                                                                                             3–5
+               drawbacks are a serious concern, especially for patients with                              the dialysate;          with reference values in many experimental
+               comorbidities (e.g. cardiovascular disease or diabetes), which are                         works ranging between 2 and 41 mM.6–12 For this reason, the
+               generally associated with chronic kidney disease (CKD).2                                   removal of urea from aqueous solutions, as a proxy for spent
+                                                                                                          dialysate fluid, has been investigated by many research
+                                                                                                          groups.13–15
+               aInstitute for Materials and Processes, School of Engineering, University of                   A dialysate regeneration unit that rebalances ions and
+                 Edinburgh, Sanderson Building, Robert Stevenson Road, EH9 3FB, Edinburgh,                captures uremic toxins could solve this problem, enable the
+                 Scotland, UK. E-mail: grazia.deangelis@ed.ac.uk                                                                                                        14
+               bDepartment of Civil, Chemical, Environmental and Materials Engineering,                   design of a wearable artificial kidney (WAK)                      and reduce the
+                 University of Bologna, Via Terracini 28, 40131 Bologna (BO), Italy                       water consumed in the process. Attempts at such portable
+               c Institute for Bioengineering, School of Engineering, University of Edinburgh, King’s     systems have mostly been based on the concept of enzymatic
+                Buildings Colin Maclaurin Road, EH9 3DW, Edinburgh, Scotland, UK                          decomposition of urea, using immobilised urease, such as in
+               † Electronic supplementary information (ESI) available: SI_screening. See DOI:                           s
+               https://doi.org/10.1039/d3cp01510f                                                         the REDY , a commercial device based on a multi-cartridge
+               ‡ Currentaddress:NationalCentreforScientificResearch‘‘Demokritos’’,Athens,                 system.16 Urea was converted by urease into ammonium and
+               Greece.                                                                                    carbon dioxide, activated carbon was used to capture uremic
+               This journal is © the Owner Societies 2023                                                          Phys. Chem. Chem. Phys., 2023, 25, 24069–24080  |  24069
+            Paper                                                                                                                              PCCP
+            toxins such as creatinine, uric acid and part of the urea, while       desired size and chemical environment. Furthermore, the
+            ionexchangersservedtocaptureandrebalancetheammonium                    structure of new hypothetical COFs, which have not yet been
+            ions and CO2 in the dialysate. Due to safety issues related to         synthesised, can be generated through an in silico assembly of
+                                                  s                                rigid blocks.22
+            leaching of aluminium ions, REDY         was withdrawn from the                       This would allow a much broader computational
+            market. Subsequent portable prototypes followed a similar              screening, enabling the design of materials with specific prop-
+            concept of urea decomposition (e.g. the WAKt, NeoKidney,               erties and advancing the understanding of the behaviour of
+            AWAK, Dharmat, Medtronic, Fresenius), using diﬀerent sup-              COFs.23 Despite these features, to the best of our knowledge,
+            ports for urease or other designs, but only few of them reached        only a few works have focused on molecular simulations of
+            the clinical trials so far.1 Other devices relied on electro-          COFsforUTssorption,andtheyrefertothesorptionofureaon
+            oxidation of urea, but the formation of by-products, such as           single COF monolayers, which diﬀer from the nanoporous
+                                                                                 structures object of the present study. Others examined creati-
+            nitrogen oxides (NO      ,NO ), ammonia (NH ), chloramines
+                                  3       2                    3
+            and active chlorine species, is still an open issue.17                 nine and uric acid adsorption on ACA-COF, but no experi-
+               Atechnology based solely on an adsorption mechanism and             mental work has tested COFs for urea removal.24,25
+            without chemical reactions would be intrinsically free of by-             The present work aims to evaluate and classify nanostruc-
+            products generation and thus safer. Indeed, many studies               turedmaterialsfortheselectiveadsorptionofurea,withafocus
+            focused on the removal of urea from diluted solution, such as          on COFs. Similar approaches have been attempted to evaluate
+            dialysate, using adsorption on nanoporous materials, as acti-          the performance of large COF libraries for gas separations.26,27
+            vated carbon (AC), zeolites, metal organic frameworks (MOFs)           No experimental data on urea removal are available for this
+            or inorganic nanosheets, the most relevant results reported in         class of materials, therefore it is believed that a well-informed
+            Table 1. A discussion of the literature on the adsorption of urea      experimental campaign of such a wide set of materials should
+            on porous particles is beyond the scope of this article, as there      start with molecular screening rather than with random,
+            are several reviews dealing with this topic.13–15 Based on a back      expensive, and time-consuming tests. Other materials are also
+            of the envelope calculation, the ideal sorbent should have a           considered in this analysis, such as graphites, siliceous zeolites
+            urea binding capacity of 100 mg g1 for a light wearable device,       andmetalorganicframeworks (MOFs)for a total of 560 porous
+            which could remove the daily urea production with 250 g of             crystals.
+            sorbent. Such a goal still represents a challenge for the materi-         A preliminary screening is carried out with the fast Widom
+            als tested so far.                                                     insertion method to evaluate the interaction energies between
+               Computational tools oﬀer the possibility of testing condi-          individual sorbate molecules (urea or water) and the crystal
+            tions and materials that would require an extensive experi-            frameworks. Such analysis allows to classify materials accord-
+            mental campaign. Erucar et al. performed a computational               ing to preferential interactions for urea over water, in relation
+            screening focusing on bio-MOFs for the separation of                   to their pore diameter, surface area and elemental composi-
+            UTs,18,19 showing that structures based on adenine, dicyana-           tion. Based on these results, two structures were selected and
+            mideandmethioninecouldoutperformconventionalmaterials                  analysed more in detail with molecular dynamics (MD) at
+            suchasACorzeolites.Asimilarapproachwasusedtoselectsix                  diﬀerent urea concentrations.
+            out of 354 MOFs with high uptake of indoxyl sulphate, a
+            protein-bound UT.20
+               Covalentorganicframeworks(COFs)arebasedoncovalently                 Methods
+            bound organic building blocks. The stability of COFs in water
+            under extreme conditions of temperature and pH has been                Database selection
+            demonstrated experimentally.21 COFs represent an interesting           Thedatabaseselectedcomprised26zeolites,34graphitesheets
+            class of nanoporous materials to be simulated at the molecular         and single wall carbon nanotubes (SWCNs), 433 COFs, and 67
+            level. The enormous number of combinations of ligands and              MOFs or COFs coordinating a transition metal. The latter
+            functionalisations allow a free design of nano-cavities with the       materials were treated separately from the other COFs, as the
+            Table 1  Experimental static adsorption urea capacity of nanoporous materials
+                                                                                                      1
+                                                                           Urea binding capacity (mg g  )  Urea equilibrium concentration (mM)    Ref.
+            Activated carbon                       Amorphous carbon        8.8                             10                                     19
+            Silicalite (MFI)                       Zeolite                 28.97                           8.6                                    8
+            Mordenite (MOR)                        Zeolite                 2.49                            8.6                                    8
+            ZSM-5 (Si/Al ratio 400)                Zeolite                 6.36                            20                                     41
+            ZSM-5 (Si/Al ratio 400)                Zeolite                 6.63                            10                                     42
+                                             a
+            PS nanoparticles ninhydrin groups      Functional polymer      126                             20                                     12
+            MXene (Ti C Tx)                        Inorganic nanosheets    13.8                            20                                     6,7
+                      3 2
+            MoS with widened interlayer spacing    Inorganic nanosheets    63.9                            2.3                                    43
+                2
+            Cu-BTC                                 MOF                     128                             2                                      44
+            a PS nanoparticles ninhydrin groups rely on a chemical reaction of urea with functional groups.
+            24070  |  Phys. Chem. Chem. Phys., 2023, 25, 24069–24080                                        This journal is © the Owner Societies 2023
+            PCCP                                                                                                                            Paper
+            presence of a metal could cause potential issues in biomedical       adsorption in zeolites.34,35 Urea was modelled as a rigid mole-
+            application, such as hemodialysis.                                   cule (Table S1, ESI†) using the parameters obtained by Weer-
+               For zeolites, a subset of the database provided by the            asinghe and Smith to match the behaviour of urea in water
+            International Zeolite Association (IZA) was used as a bench-         solution.36,37
+            mark, as these structures were tested in the literature.8 The 26        The excess chemical potential mex was calculated through
+            frameworks (AHT, EON, ERI, ESV, EUO, FAU, FER, ITE, IWV,             the Widom insertion method38,39 in RASPA,29,40 according to
+            LTJ, MEI, MEL,MFI,MON,MOR,MSE,MSO,MTT,MTW,MVY,                       eqn (1).
+            NES, NSI, PTY, SFS, TON, VFI) are zeolites with high silica                        mex ¼k Tlnð expðÞbDU          ds             (1)
+                                                                                                                hi
+            content (Si/Al ratio 4 10), with few or devoid of acid sites. The                            B                    N Nþ1
+            choice was made because experimental evidence showed that
+                                                                                 in which k is the Bolzmann constant and T the absolute
+            hydrophobic zeolites were those with better performance in                       B
+                          28                                                     temperature. The variation in potential energy of the nanopor-
+            urea capture.    In fact, the removal of aluminium from the
+            structure through acid treatment is commonly performed to            ous crystal after the insertion of a penetrant molecule in the
+            augmentthehydrophobicity of the framework.28 Moreover, the           empty lattice, DU, is averaged over the configuration space of
+            presence of aluminium is a concern for its potential release in      N+1-particles system sN+1. 30000 insertions were performed in
+            the patient’s blood stream. The structures chosen may be             each simulation at random positions. The simulations were
+            modelled without any cation pairing or substitution of Si            carried out probing the individual molecules (urea and water)
+                                                                                                                                                  ex
+            atoms, i.e. as purely siliceous structures.                          in the empty framework. The excess chemical potential m
+               Graphite sheets, graphite square channels and SWCNs               represents the average binding energy of molecule i with the
+                                                             29                  framework, at infinite dilution. Free energy profiles were cal-
+            (34 structures) present in the RASPA database       were used as
+                                                                                                                             ex
+            a benchmark for modelling of nanoporous materials with high          culated with RASPA as the projection of m     calculated through
+            hydrophobicity.                                                      Widom method along each crystallographic dimension, with
+                                                                                                                   29,40
+               Although MOFs were not the main focus of this work due to         the toolkit provided in the suite
+                                                                                                                                              ex
+                                                                                    TheHenry’slawconstantsK          canbecomputedfromm as:
+            their instability in water, we included them in the database,                                         H,i                         i
+                                                                                                                      
+            together with COFs coordinating a transition metal as a refer-                                                ex
+                                                                                                                1       Dm
+                                                                                                      K ¼           ln    i                   (2)
+            ence to consider the impact of transition metals in the struc-                              H;i   RTr       RT
+            ture. The list of MOFs studied is reported in the ESI.† Finally,                                       f
+                                               26                                in whichRistheuniversalgasconstantandr istheframework
+            433COFsfromCoreCOFdatabase wereconsidered,excluding                                                                  f
+            all structures containing boron (namely those based on borox-        density. Water is the main competitor for binding of water-
+            ine, borazine and boronic ester) for their susceptibility to         soluble toxins such as urea, as explained above. For this reason,
+                                                                                                                                         ex      ex
+                                                                                 we define an ideal selectivity as the diﬀerence m           m ,
+            hydrolysis in water and for low stability in the final application.                                                          u       w
+                                                                                 equivalent to the ratio between the Henry’s constant for urea
+            Simulation conditions                                                KH,u and for water KH,w in logarithmic scale (eqn (3)).
+            Pore size and available surface area of the frameworks were                                                
+                                                                                                                         K
+                                              30                                                     mex mex ¼ RT ln      H;u                (3)
+            calculatedwithZeo++version0.3        byusingaprobewitha1.4Å                               u     w            K
+            radius, compatible with a water molecule. Crystal frameworks                                                  H;w
+            and penetrant molecules were considered to be rigid, as                 The calculation of infinite dilution excess chemical poten-
+            motivated by the limited degrees of freedom of the crystal           tials required only 1.69  1.3 h per molecule and structure.
+            structures and of the small adsorbates molecules without             After this fast screening, two selected COF structures (COF-F6
+            rotatable bonds. In fact, COFs are based on building blocks          andTf-DHzDPr)werestudiedthrough MDsimulations, carried
+            based on aromatic rings, lacking flexibility, favouring the          out in RASPA. Urea molecules (1, 10, 100) were initially placed
+            stacking during the synthesis. Therefore, the energy functional      randomly in the framework, reaching an equilibrium position
+            form collapses to the inter-molecular contribution alone,            at the end of the simulation. Such loadings of urea correspond
+            according to eqn (S1) (ESI†). Lennard Jones 12–6 (LJ) and Ewald      to, respectively, 0.53, 5.3 and 53 mg g1 in COF-F6 and 0.73,
+                                                                                                 1
+            electrostatic potential were used to model the non-bonded            7.3 and 73 mgg     in Tf-DHzDPr.Simulationboxeswerebuiltto
+            interactions. The van der Waals (VdW) and charge–charge              guarantee a minimum box side length of twice the cut-oﬀ
+            cut-off values was set to 12 Å. Lorentz–Berthelot mixing rule        for both COF-F6 (2  2  12, 48 unit cells, 174123 Å3) and
+            was used. Crystals were parametrized by using the DREIDING           Tf-DHzDPr (2  2  18, 78 unit cells, 185169 Å3) with a similar
+                      31                                                 32
+            force field  andassigning partial charge by EQeq method,        as   total volume. Each canonical ensemble, with constant number
+            reported in Section S1 (ESI†). For zeolites, fixed partial charges   of molecules, volume andtemperature(NVT),wassimulatedfor
+            wereassignedtoSiandO(Si=+2.05andO=1.025)according                   500 ps with 1000 cycles for initialization and up to 500 ps until
+            to the results described in literature33 since the EQeq imple-       equilibration was observed, with a time step to 0.5 fs. Nose–
+            mented in RASPA failed to produce a parametrization in               Hooverthermostatwasusedtokeeptemperatureat310K(time
+            accordancewithliterature. TheTIP5P-Emodelparameterswere              scale parameter 0.15 ps). Two trajectories were analysed for
+            used for the calculation of water excess chemical potential, as      each condition. Radial distribution functions g(r) were calcu-
+            such model proved to be superior in predicting the water             lated in RASPA with the toolkit provided in the suite.29,40 All
+            This journal is © the Owner Societies 2023                                  Phys. Chem. Chem. Phys., 2023, 25, 24069–24080  |  24071
+               Paper                                                                                                                                                                PCCP
+                                                                                                                                                                                2 1
+               simulationswererunonPrecision5820TowerXCTOBase(Intel                                    instance, zeolites surface areas range between 2185 m g                         and
+                                                                                                                 2   1                                      2  1
+               Core i9-10980XE 3.0 GHz, 4.8 GHz Turbo, 18C, 24.75 MB                                   2685 m g          with median value 2541 m g , while COFs has a
+               Cache, HT).                                                                             median surface area of 5529 m2 g1, with a standard deviation
+                                                                                                                      2   1
+                                                                                                       of 664.6 m g .
+               Results and discussion                                                                       The calculated channel sizes ranges from 3.0 Å to 11.2 Å
+                                                                                                       (median6.2Å)forzeolites,whilecarbon-basedmaterialshavea
+               Database analysis and description                                                       broader distribution (between 5.1 and 16.7 Å, median 9.9 Å).
+               The dataset used in our analysis was designed to study the                              For graphite sheets and graphite square channels, pore size
+               COFsavailable on repositories, using other classes of materials                         calculations with Zeo++ agree with the structural features of the
+               as a reference. In the whole dataset of nanoporous crystals,                            materials, namely the interlamellar distance for graphite sheets
+                                                        3                  3                         and the channel size for graphite square channels. (Fig. S1,
+               densities range from 0.10 g cm               to 2.09 g cm       , with a median
+                                          3                                                           ESI†). The whole database spans from 3.0 Å up to 60.8 Å, in the
+               value of 0.58 g cm             (Fig. 1(a)). In particular, zeolites have
+               density comprised between 1.33 and 2.09 g cm3 with a                                   case of COF-122-2. Conversely from the other materials, with a
+               median 1.72 g cm3. The graphites and SWCNs present a                                   limited span of pore size, COFs cover the whole range of pore
+               scattered distribution of densities, ranging from 0.38 g cm3                           sizes of the dataset, with a median value of 18.5 Å (Fig. 1(c)),
+                                 3                                                                    confirming the aforementioned tunability of pore size.
+               to 1.79 g cm . COFs have a lower density with respect to
+               zeolites, with a median density equal to 0.56 g cm3.                                   Urea and water excess chemical potential at infinite dilution
+                   Surface area is a key parameter for the application, repre-
+               senting the area available for adsorption, and it is reported in                        For most of the materials considered, and in particular for
+               Fig. 1(b). The calculated available surface areas of zeolites,                          COFs, no experimental data on urea removal capacity are
+               graphite, and SWCN are in the left side of the histogram, while                         available to verify, even if only qualitatively, the simulation
+               COFs have larger values of surface per gram of materials. For                           results. The only two data available in literature for the materi-
+                                                                                                       als considered refer to two zeolites, silicalite (MFI) (Si/AlN) and
+                                                                                                       mordenite (MOR) (Si/Al equal to 10). Such sorbents experimen-
+                                                                                                       tally adsorb 28.97 mg g1                                   1
+                                                                                                                                              and 2.49 mg g            of urea from a
+                                                                                                       solution of 8.6 mM, respectively.8 Other materials were tested
+                                                                                                       experimentally for urea sorption and they are summarized in
+                                                                                                       Table 1. Interestingly, Cu-BTU, a metal organic framework,
+                                                                                                       showed an adsorption capacity higher than 100 mg g1, with
+                                                                                                       a performance attributable to a chemisorption mechanism.
+                                                                                                       Erucar et al.18 screened a set of Bio-MOFs for urea adsorption,
+                                                                                                       following a similar protocol, but using a diﬀerent model for
+                                                                                                                                                    ex         ex      ex
+                                                                                                       urea. A comparison in term of m                 and m      m , between two
+                                                                                                                                                    u          u       w
+                                                                                                       MOFssimulatedinthisworkandtheonesfromtheliteratureis
+                                                                                                       reported in Table S2 (ESI†). The calculations of the materials
+                                                                                                       density, channel pore size, available surface area, urea and
+                                                                                                       waterexcesschemicalpotentialarereportedintheSIExcelfiles
+                                                                                                       SI_COFs, SI_MOFs, SI_C-materials and SI_Zeolites.
+                                                                                                            The infinite dilution performance of the materials was
+                                                                                                       evaluated with the Widom insertion method, considering the
+                                                                                                                                                         ex
+                                                                                                       excess chemical potential of urea m                   as a measure for urea
+                                                                                                                                                         u
+                                                                                                       binding strength, and the diﬀerence between excess chemical
+                                                                                                                                              ex     ex
+                                                                                                       potential of urea and water m            m ,asameasureofurea/water
+                                                                                                                                              u      w
+                                                                                                       selectivity (Fig. 2). The bisecting line in Fig. 2 represents a
+                                                                                                       condition in which interaction between framework and water is
+                                                                                                                         ex      ex     ex
+                                                                                                       zero, since m        m =m .
+                                                                                                                         u       w      u
+                                                                                                            Carbonaceous materials like graphites and SWCNs (yellow
+                                                                                                       squares in Fig. 2) have no electronic polarization and they
+                                                                                                       interact only through VdW forces with urea and water. The
+                                                                                                       deviation from the bisecting line might be attributed to the
+                                                                                                       VdWinteractions with water. Furthermore, they lay roughly on
+                                                                                                       a straight line, as the variation in interaction is purely given
+                                                          3                                 2   1    by structural reasons. Specifically, graphite sheets with
+               Fig. 1   Distribution of (a) density (g cm    ), (b) available surface area (m g    )   the smallest interlamellar distance have the lowest value of
+               and (c) channel size (Å) on the database. The number between par-                         ex                    1
+                                                                                                       m (32.0 kJ mol ) decreasing monotonically with increasing
+               entheses in the legend represents the number of structures included in                    u
+               every class.                                                                            distance between sheets (Fig. S2, ESI†). A similar trend was
+               24072  |  Phys. Chem. Chem. Phys., 2023, 25, 24069–24080                                                                 This journal is © the Owner Societies 2023
+              PCCP                                                                                                                                                           Paper
+                                                                                                                           1
+                                                                                                    than 22.96 kJ mol          in absolute value but some of them show
+                                                                                                                                                                            1
+                                                                                                    higher absolute values with a maximum of 84.2 kJ mol                       .
+                                                                                                        The key features of the 12 COFs with highest absolute value
+                                                                                                    of urea Excess Chemical Potential are reported in Table 2, while
+                                                                                                    the complete list of values for all materials inspected is
+                                                                                                    reported in the ESI.† These structures (Fig. S3, ESI†) have a
+                                                                                                    channel diameter ranging from 4.1 Å to 26.9 Å and a broad
+                                                                                                    distribution of surface area (2184 to 5932 m2 g1). On the
+                                                                                                    chemical point of view, all of them contain highly electronega-
+                                                                                                    tive atoms, such as fluorine, oxygen, nitrogen and sulphur.
+                                                                                                    Interestingly, the top-5 COFs contain fluorine as a functional
+                                                                                                    group, usually grafted as pre or post-synthetic modification of
+                                                                                                    the linker. Each of the twelve contain nitrogen, as it is required
+                                                                                                    for the building blocks reaction, and 9 of them have oxygen in
+                                                                                                    their structure.
+                                                                                                        Interestingly, some of the structures reported in Table 2
+                                                                                                    have a corresponding COFs structure with a diﬀerent linker
+                                                                                                    functionality. For instance, COF-F6, synthetized to be a proton
+                                                                                                    conductor, is based on the same linkers of Tf-DHz COFs54 (Tf-
+              Fig. 2   Selectivity versus binding strength of purely siliceous zeolites (red        DHzDPr-COF, Tf-DHzDAll-COF, Tf-DHzDM-COF, Tf-DHzDM-
+              down-pointing triangles), COFs (black circles), COFs containing a metal or            COF-1, Tf-DHzDAll-COF-1, Tf-DHzDAll-COF-2) with mex ranging
+              MOFs(violet up-pointing triangles), graphite or SWCNs (yellow squares).                                                                                    u
+                                                                                                    from 27.8 to 6.2 kJ mol1. In this series, the fluorination
+                                                                                                    enhances dramatically the binding strength toward urea with
+                                                                                                    respect to groups like propyl, allyloxyl or methyl.
+                                                                                          ex            Following the same comparison between analogues, TpPa
+              observed with graphite square channels, with lowest m                           of
+                                                                                          u
+                                 1                                                                                  47,55–58
+              63.6 kJ mol           for the structure with the smallest channel                    COFs family,               based on ketoenamine linkage (TpPa-F4,
+              size. The monotonictrendmaybeexplainedbythefactthattwo                                TpPa-NO , TpPa-SO H, TpPa-SO H-Py, TpPA-2, CCOF-TpPa-1,
+                                                                                                                2             3                3
+              layers of carbon atoms interact more with the urea molecule                           TpPa-(OH)2,TpPa-Py,TpPa-1,TpPa-1-2F,TpPa-OMe2inincreas-
+                                                                                                                                              ex
+              when lamellae are closer together.                                                    ing order according with their m ) show an important effect of
+                                                                                                                                              u
+                                                                                                                                                         ex
+                  The excess chemical potential of urea in zeolites (red                            the functionalization of the pore on the m              ranging from 44.7
+                                                                                                                                                         u
+              triangles in Fig. 2) ranges between 74.3 kJ mol1 (PTY) and                          to 7.1 kJ mol1. Specifically, highly electronegative functio-
+              30.15kJmol1(LTJ),withamedianvalueof56.16kJmol1.                                   nalization of the COF, such as fluorine, nitric, sulphonyl groups
+              One structure (MVY) shows a repulsive energy, due to the                              appears to promote the binding strength toward urea.
+              sieving eﬀect related to the size of the pores, as small as                               Similarly, the NUS family,48,59,60 based on ketoenamine
+              3.0 Å (not shown in Fig. 2 and not included in the statistics).                       linkage, have a trend of mex according to heteroatoms on the
+                                                                                                                                       u
+                                                                                                                                                                        1
+              MOFsandCOFscontaining a transition metal (violet triangles                            structure increasing from 37.1 to 6.3 kJ mol                           in the
+              in Fig. 2) do not show preferential binding of urea with respect                      following order: NUS-3, NUS-10, NUS-50, NUS-9, NUS-51, NUS-
+                                                                                ex
+              to COFs(blackcirclesinFig.2).MostCOFsownam notgreater                                 2, NUS-15, NUS-14. Structures NUS-14 and NUS-15 contain only
+                                                                                u
+              Table 2    Features of the 12 COF frameworks with the lowest value of urea excess chemical potential and Tf-DHzDPr COF: density, pore size (as largest
+                                                              ex   ex       ex    ex
+              free sphere), available surface area (ASA), m , m      and m    m andelemental composition in oxygen, nitrogen and fluorine
+                                                              u    w        u     w
+                                                                              ex           ex       ex     ex
+                                     Density     Pore size      ASA         m            m         m m         Oxygen content       Nitrogen content      Fluorine content
+                                                                              u            w        u      w
+                                           3                   2   1           1           1           1
+                                      gcm            Åmg kJmol kJmol kJmol                                              %%%
+              Framework name                                                                                                                                                     Ref.
+              COF-F6                   1.09         10.6       4568        84.2        35.4        48.7             5.9                   5.9                  26.5            45
+              CF3-TFP-TTA              0.59         19.0       5102        49.0        25.6        23.4             0.0                   6.5                   9.7            46
+              CF3-TFP-TAPB             0.52         19.4       5217        47.0        22.4        24.6             0.0                   3.1                   9.4            46
+              TpPa-F4                  1.02         14.9       3979        44.7        18.1        26.6             8.3                   8.3                  16.7            47
+              COF-F                    0.56         26.9       4851        41.1        18.6        22.6             0.0                  10.0                  10.0           N/A
+              NUS-3                    0.69         16.7       5090        37.1        12.0        25.1            13.6                   9.1                   0.0            48
+              DAPH-TFP                 0.54         23.5       5290        33.4        15.4        18.1             5.9                  11.8                   0.0            49
+              NPN-1                    1.05         4.1        4772        31.5        5.9         25.6             8.2                   8.2                   0.0            50
+              PP-TzDa-AB               0.70         7.3        5932        30.3        5.9         24.4             5.1                   5.1                   0.0            51
+              COF-318                  1.14         13.0       2184        29.0        7.8         21.2            14.3                   7.1                   0.0            52
+              COF-316                  1.14         13.0       3091        28.1        7.8         20.3            13.3                   6.7                   0.0            52
+              CCOF-6                   0.89         5.7        5177        27.9        5.0         22.9             6.8                   3.4                    0             53
+              Tf-DHzDPr-COF            0.74         15.8       5651        27.8        9.4         18.5             8.0                   8.0                    0
+              This journal is © the Owner Societies 2023                                                    Phys. Chem. Chem. Phys., 2023, 25, 24069–24080  |  24073
+              Paper                                                                                                                                                          PCCP
+              nitrogen as heteroatom, while NUS-2, NUS-3, NUS-50, NUS-51                                The excess chemical potential and urea/water selectivity of
+              contain also oxygen as hydroxyl, ketonic or ether groups. NUS-9                       COFstructures showed no clear correlation with pore size and
+              and NUS-10 have sulfonic groups in their structure.                                   available surface area (Fig. S5, ESI†). While these parameters
+                  Only few of the materials in this database were tested for                        are traditionally used for the description of nanoporous mate-
+              separation purposes, for instance NUS-3 and NUS-2 were used                           rials, the positioning, orientation, and quality of functional
+              in a MMMfor CO separation,48 while CCOF-6 was synthetized                             groups, as well as the intermolecular interactions formed upon
+                                      2
+              to be used in chromatography of enantiomers. Other applica-                           adsorption of the urea/water species, are hardly described by
+              tions of the COFs in Table 2 are proton conduction, sensing or                        pore size and available surface area. This highlights the need
+              catalysis. Interestingly, most of the TpPa-COF,47 as well as COF-                     for more meaningful descriptors able to capture the properties
+                                  52                                           46             53    of the crystalline structure and the chemical environment of
+              318, COF-316,            CF3-TFP-TAA, CF3-TFP-TAPB,                   CCOF-6
+              proved to be stable in boiling water and extreme acid and basic                       the pore.
+              conditions, retaining their crystalline structure. Furthermore,
+              all of them, excepting NPN-1, showed to retain their structure                        MDsimulation of urea adsorption in COF-F6 and Tf-DHzDPr
+              up to 300 1C during the thermogravimetric analysis. The                               The screening carried out through the chemical potential at
+              12 COFs were obtained through solvothermal synthesis, for                             infinite dilution showed the impact of functionalization on the
+              instance COF-F6 was obtained after 3 days in 1,4-dioxane and                          COFs pores on the promotion of selective interaction toward
+              mesitylene using acetic acid, as a catalyst, at 120 1C.45 The                         urea. To highlight the role played by fluorine atoms, two COF
+                                              ex                                                    materials, COF-F6 and Tf-DHzDPr-COF were comparatively
+              entire list of values of m         calculated is reported in the ESI† in
+                                              u
+              the various spreadsheets.                                                             investigated at higher loading through MD simulations.
+                                                                                                        COF-F6 is the best performing crystal in terms of urea
+              Correlation of structure performance with elemental                                   binding strength at infinite dilution, while Tf-DHzDPr-COF,
+              composition and structural parameters                                                 based on the same building blocks as COF-F6, has a propyl
+              Nitrogen content and oxygen content in COFs did not correlate                         chain connected to the oxygen, instead of the fluorinated tail
+              with the excess chemical potential of urea, as reported in                            (see Fig. 4). In particular, COF-F6 and Tf-DHzDPr share the
+              Fig. S4 (ESI†). The top 12 COF structures, in terms of excess                         same node monomer (benzene-1,3,5-triyltrimethanol) and a
+              chemical potential over urea, reported in Table 2, have molar                         similar linker; the former is based on 2,5-di-(6,6,6,5,5,4,4,3,3-
+              nitrogen content between 3.2% and 11.8% and molar oxygen                              nonafluoro-hexoxy)-terephthalohydrazide (Fig. 4(a)), while the
+              content as high as 14.3%. On the other hand, the fluorine                             latter uses the 2,5-dipropoxyterephthalohydrazide (Fig. 4(b)),
+              content has a clear quantitative impact, as reported in Fig. 3,                       diﬀering from the chain attached to the aromatic ring. The
+              withthehighestvaluesrecordedinCOF-F6containing25%ofF                                  resulting crystal structures are reported in Fig. 4(c) for COF-F6
+              atoms. A similar trend is observed between the urea/water                             andFig.4(d) for Tf-DHzDPr. The presence of a bulky functional
+              selectivity and fluorine content, with increasing selectivity as                      group in COF-F6 results in a reduction of pore size and surface
+              fluorine content increases.                                                           area with respect to Tf-DHzDPr, shifting from to 15.83 Å to
+                                                                                                    10.56 Å and from 5651 m2 1                           2  1
+                                                                                                                                       g     to 4568 m g .
+                                                                                                        Simulations were carried out in the absence of water mole-
+                                                                                                    cules as solvent for urea in the framework. In general, the
+                                                                                                    simultaneous presence of both species would result in water
+                                                                                                    molecules competing with urea for interactions with the adsor-
+                                                                                                    bent. At the same time, water partially hydrates urea in the
+                                                                                                    boundstates, providing favourable intermolecular stabilization
+                                                                                                    of adsorbed urea molecules. The impact of water needs to be
+                                                                                                    thoroughly investigated and will be the object of future study.
+                                                                                                        MDNVTsimulations locate the equilibrium position of the
+                                                                                                    urea molecule in the framework and to calculate the potential
+                                                                                                    energy in that position. The excess chemical potential calcu-
+                                                                                                    lated through the Widom approach, on the other hand, evalu-
+                                                                                                    ates the average value of the potential energy estimated at
+                                                                                                    diﬀerent random positions of one molecule in the crystal.
+                                                                                                        Theequilibrium position of the urea molecule in the frame-
+                                                                                                    work resulting from the MD simulation corresponds to the
+                                                                                                    location of one of the free energy minima obtained with Widom
+                                                                                                    mapping (Fig. 5), indicating the agreement of the two meth-
+                                                                                                    odologies. Multiple minima are evidenced by MD runs and they
+                                                                                                    refer to equivalent binding sites, due to the symmetry of the
+              Fig. 3   Eﬀectoffluorine molar content on the urea binding and selectivity            crystal structure. In particular, the MD simulation yields a
+              of COFs with fluorine atoms in the structure.                                                                                                          1
+                                                                                                    potential energy of the system of 115.0 kJ mol                       (0.01%)
+              24074  |  Phys. Chem. Chem. Phys., 2023, 25, 24069–24080                                                             This journal is © the Owner Societies 2023
+              PCCP                                                                                                                                                        Paper
+              Fig. 4   (a) 2,5-di-(6,6,6,5,5,4,4,3,3-nonafluoro-hexoxy)-terephthalohydrazide, (b) 2,5-dipropoxyterephthalohydrazide, (c) Structure of COF-F6 (z-
+              projection) (d) Structure of Tf-DHzDPr (z-projection).
+              Fig. 5   Superposition of preferential binding site obtained by MD simulations (represented by the molecular structure, MD trajectory snapshot, urea in
+              purple) and the free energy profile over the two crystal dimensions (a) and (b) mapped by Widom insertion method, on Tf-DHzDPr. C atoms in the
+              framework are grey, O atoms are in red, N atoms in blue, H atoms in white.
+              in COF-F6 and 45.9 kJ mol1 (0.50%) in Tf-DHzDPr, versus                          between the two materials may be addressed with the absence
+              values of 84.2 kJ mol1 and 27.8 kJ mol1 evaluated with the                      of strong polar centers in the Tf-DHzDPr defining preferential
+              Widom method. The diﬀerence is due to the fact that MD                              site in terms of position and orientation for the urea molecule.
+              simulation evaluates the energy of the most favourable binding                          The adsorption of a urea molecule in the nanoporous
+              site, while the Widom insertion procedure averages the excess                       materials, at a given concentration in the bulk, requires
+              chemical potential over a uniform sampling of the unit cell,                        chemical (together with thermal and mechanical) equilibrium.
+              according to eqn (1). The sampling of Tf-DHzDPr with the                            This condition implies the equality between the chemical
+              insertion method provided an almost flat trend over the two                         potentials of urea in the external water solution and in the
+              directions of the unit cell (Fig. 5), with values mostly comprised                  nanoporous materials. Kokubo et al. reported chemical
+              between 5 kJ mol1                                    1                           potential for urea in a water solution, equal to 85.57 kJ mol1
+                                              and 15 kJ mol . This diﬀerence
+              This journal is © the Owner Societies 2023                                                   Phys. Chem. Chem. Phys., 2023, 25, 24069–24080  |  24075
+              Paper                                                                                                                                                        PCCP
+              with the model used in this work, at a concentration of                             COF-F6 binds urea molecules primarily through electrostatic
+              42.86 mM (2.71 g L1), considered in many works as an upper                         forces. The urea–urea interactions, also reported in Fig. 6, arise
+              bound for urea concentration in CKD patients’ blood. Particularly,                  onlywhenthereareatleast100moleculesinthesystem.Thisis
+                                                    ex                               1           compatible with a progressive filling of the materials, with urea
+              the excess chemical potential m         is equal to 41.31 kJ mol          (with    molecules occupying the most favourable binding sites first,
+              a contribution from van der Waals and electrostatic terms that are
+                                              1                            1                    and then opting for less favourable interactions on the frame-
+              respectively 2.14 kJ mol            and 46.40kJmol). The ideal
+              chemical potential, due to the urea concentration in water is equal                 work. This concept is corroborated by the slight decrease of the
+                                   137                                                           average interaction of urea molecules with the framework and
+              to 44.26 kJ mol        .                                 ex                        the increasing urea–urea intermolecular interactions. The
+                  The infinite dilution chemical potential mu calculated with
+              the insertion method does not include the stabilization due to                      urea–urea intermolecular interactions are, in both cases,
+              the partial solvation of water in the framework and the ideal                       mostly electrostatic.
+              contribution of the chemical potential, that are by definition                          Intermolecular interactions between 100 urea molecules in
+              negative. Nonetheless, urea in COF-F6, according to the Widom                       COF-F6 are repulsive, while for Tf-DHzDPr they are attractive.
+                                                        ex                                 1     In the latter material, the loss in interaction between urea
+              insertion method reaches a m                 equal to 84.2 kJ mol ,
+                                                        u
+              showing the compatibility of binding strengths in COFs with                         molecules and framework is compensated by attractive inter-
+              the adsorption of urea at the concentration of interest.                            actions of adsorbate molecules which increase with their
+                  To consider the eﬀect of a larger number of urea molecules                      concentration. The urea molecules distribution in the two
+              in the structure we designed systems for COF-F6 and Tf-                             materials can be seen in Fig. S6 and S7 (ESI†).
+              DHzDPr, as explained in the methods sections. Upon increas-                             The eﬀect of increasing urea loading on the resulting inter-
+              ing the number of molecules, a slight decrease of the absolute                      actions can be also studied analysing the radial distribution
+              value of potential energy per molecule is observed for COF-F6,                      functions (RDF), describing the pairwise distance between
+              while Tf-DHzDPr displays a less definite trend.                                     atoms in the system. Interestingly, all individual urea atoms
+                  Fig. 6 shows the diﬀerent contributions to the total potential                  preferentially interact with COF-F6 fluorine, oxygen and hydro-
+              energies. The VdW interaction term is smaller for COF-F6 (less                      gen atoms. For instance, as shown in Fig. 7, hydrogen atoms
+              than 24%), while for Tf-DHzDPr it represents up to 54% of the                       bound to nitrogen in the urea structure interact tightly with
+              total interactions between urea and the framework. Fluorine in                      fluorine atoms in COF-F6 (shown by the peak at a distance of 2
+                                                                                                  Å in Fig. 7(a)). The oxygen atom in the urea molecule seems to
+                                                                                                  privilege the interaction with hydrogen in the COF-F6 structure
+                                                                                                  (shownbythepeakatadistanceof2.5ÅinFig.7(c)).Thus,urea
+                                                                                                  ownsapreferentialorientationwhileadsorbing,supportingthe
+                                                                                                  presenceofabindingsiteonCOF-F6providedbybothatomsof
+                                                                                                  the bone structure (hydrogens) and the tails (fluorines). This is
+                                                                                                  testified by the peaks’ positions of RDFs (reported in Fig. S8,
+                                                                                                  ESI†) between 2 Å and 4 Å, showing relative position of urea
+                                                                                                  atoms with respect to the framework. On the other hand,
+                                                                                                  nitrogen atoms in the framework appear to be more distant
+                                                                                                  from urea with distances higher than 4 Å. The quality and the
+                                                                                                  distance between electronegative atoms of urea and of the
+                                                                                                  framework support the classification of such interactions as
+                                                                                                  hydrogen bonds, in which the urea nitrogen behaves as a
+                                                                                                  hydrogen bonds’ acceptor.
+                                                                                                      The interactions established by the urea N atoms with O
+                                                                                                  atoms in the framework, at increasing number of urea mole-
+                                                                                                  cules, are reported in Fig. 8. Introducing 1 and 10 molecules of
+                                                                                                  urea in COF-F6, oxygen in the framework binds urea nitrogen
+                                                                                                  atoms, testified by the broad peak at 3.70 Å, with soft and wide
+                                                                                                  shape. With 100 molecules, the first peak is slightly shifted
+                                                                                                  increasing its height (with respect to the other peaks) and many
+                                                                                                  peaks emerge between 2.5 and 10 Å. This means that, increas-
+                                                                                                  ing the number of molecules in the framework, urea starts to
+                                                                                                  establish tighter interactions with O atoms therein.
+                                                                                                      In Tf-DHzDPr the behaviour is diﬀerent, as the framework
+                                                                                                  lacks electronegative atoms on the exposed propyl tail. In this
+              Fig. 6   Potential energy of simulated system (per urea molecule) for (a)           case, urea binds through its amine groups with the oxygen
+              COF-F6 and (b) Tf-DHzDPr. The values are average of two simulations.                available on the framework, forming hydrogen bonding, while
+              Relative errors of duplicate is lower than 1.2%.                                    the carbonyl group in urea interacts with hydrogens on the
+              24076  |  Phys. Chem. Chem. Phys., 2023, 25, 24069–24080                                                           This journal is © the Owner Societies 2023
+               PCCP                                                                                                                                                             Paper
+               Fig. 7  RDFforthesystemofCOF-F6with1ureamolecule:(a)ureaHatomswithFatomsonCOF-F6,in(b)ureaHatomswithOatomsofCOF-F6and
+               in (c) urea O atoms with H atoms of COF-F6.
+                                                                                                     in binding urea, when only one molecule is placed in the
+                                                                                                     framework. A sharp peak between 2.5 and 4 Å in the radial
+                                                                                                     distribution function computed between oxygens of the sor-
+                                                                                                     bent, and hydrogens and nitrogens of the urea molecule con-
+                                                                                                     firms the previous statement. Even in this case, nitrogen atoms
+                                                                                                     in the framework appear far from the urea molecules, in fact
+                                                                                                     RDFwith C atoms in urea do not show a peak closer than 4 Å.
+                                                                                                     Also in Tf-DHzDPr, upon increasing the number of urea mole-
+                                                                                                     cules, the RDF undergo a modification (Fig. 8). In this case, the
+                                                                                                     peaksatclosestdistanceremainsunperturbed,withanincreas-
+                                                                                                     ing number of overlapping peaks at the same distance, due to
+                                                                                                     the progressive filling of preferential binding locations. Con-
+                                                                                                     versely from COF-F6,additionalpeaks,overlappingorshiftedat
+                                                                                                     higher distance with respect to the others, appear with 100
+                                                                                                     molecules, showing the interaction of urea in other sites.
+                                                                                                         Therefore, COF-F6 and Tf-DHzDPr bind urea diﬀerently; the
+                                                                                                     former has fluorine atoms providing strong electronegative
+                                                                                                     sites that prevail over the other hydrogen bonding donors
+                                                                                                     andacceptors on the structure. Multiple atoms of urea in these
+                                                                                                     crystals interact with each other, arranging in order to mini-
+                                                                                                     mize repulsion. Specifically, a concentration of 53 mg g1 in
+                                                                                                     COF-F6resultsinureamoleculesinteractingwitheachother,at
+                                                                                                     a distance of 4.8 Å (Fig. S10, ESI†), but there is no specific
+                                                                                                     relative orientation, confirming that the interaction with the
+                                                                                                     framework is strong enough to compensate the energetic pen-
+                                                                                                     alty of repulsion between urea molecules (Fig. 6). Such evidence
+                                                                                                     agrees with the energetic contributions to the potential energy
+                                                                                                                                                                  1
+                                                                                                     reported in Fig. 6. For Tf-DHzDPr at 73 mg g                     of urea in the
+                                                                                                     framework, the molecules are 4.53 Å apart and they orient
+                                                                                                     themselves to maximize their attraction. This is suggested by
+                                                                                                     the defined peaks at 2.08 Å and 3.73 Å in Fig. 9(d), proof of an
+                                                                                                     orientation of urea molecules while they are bound to the
+               Fig. 8  RDF for urea N atom with respect to O atoms in the frameworks.                framework(oxygenatomsinureaareorientedtowardhydrogen
+               COF-F6with 1 molecule (a), 10 molecules in (b), 100 molecules in (c) and              atoms of other urea molecules).
+               Tf-DHzDPr with 1 molecule (d), 10 molecules (in e), 100 molecules in (f).                 Although partial charge parametrisation showed to be a
+               Each curve represents a diﬀerent oxygen in the framework’s structure.                 source of uncertainty in the reproduction of adsorption perfor-
+                                                                                                     mance in organic frameworks,61,62 the chemical pore environ-
+                                                                                                     ment in COFs seems to strongly influence the urea binding
+               framework surface. This is showed by the peaks’ position in                           strength, demonstrating their potential as sorbents for urea
+               Fig. S8 (ESI†): in this case oxygen atoms play a prominent role                       removal.
+               This journal is © the Owner Societies 2023                                                     Phys. Chem. Chem. Phys., 2023, 25, 24069–24080  |  24077
+              Paper                                                                                                                                                        PCCP
+              Fig. 9   RDFforureaOatomsandHureaatoms,inthetwoframeworks,atdiﬀerentconcentrationofurea.COF-F6with10ureamolecules(a)and100
+              urea molecules in (b), Tf-DHzDPr with 10 urea molecules in (c) and 100 urea molecules in (d).
+                  However, functionalisation could reduce the pore space                              Furthermore, the computational method here presented is
+              available for sorption, thus limiting the maximum theoretical                       suitable for a fast preliminary screening of large materials
+              amount of urea molecules in the system.                                             databases and consistent with longer MD simulations. Such
+                                                                                                  procedure can be used to inform and shorten the experimental
+              Conclusions                                                                         campaign and also to explore hypothetical structures, not yet
+                                                                                                  synthesised, assisting the design of new materials with target
+              In this study, a database of 560 porous crystals containing zeolites,               performance. Future work will inspect the competitive eﬀect of
+              graphitic materials, MOFs and COFs was screened to assess their                     water on the urea removal performance of selected materials.
+              potential as urea adsorbents to regenerate dialysate. The focus was
+              put on COF materials which can guarantee high stability in water                    Author contributions
+              and low safety issues. The Widom insertion approach for excess
+              chemical potential at infinite dilution allowed to rank the frame-                  Thomas Fabiani: conceptualization, data curation, investiga-
+              works according to their aﬃnity and selectivity towards urea.                       tion, formal analysis, software, writing – original draft. Eleo-
+              Fluorine content in the COF structures promotes the adsorption                      nora Ricci: supervision, writing – review & editing. Cristiana
+              of urea and favours urea/water selectivity, with the framework COF-                 Boi: writing – review & editing. Simone Dimartino: writing –
+              F6 having the best performance. Other structural parameters (e.g.                   review & editing. Maria Grazia De Angelis: conceptualization,
+              pore size, surface area, etc.) or composition of other elements were                funding acquisition, supervision, writing – review & editing.
+              not correlated to urea removal performance.
+                  The results are consistent with MD simulations carried on                       Conflicts of interest
+              COF-F6 and its non-fluorinated equivalent, Tf-DHzDP. The
+              analysis of the radial distribution functions allowed to under-                     There are no conflicts to declare.
+              stand that electronegative atoms, such as fluorine or nitrogen
+              atoms in the framework structure are crucial in forming
+              hydrogen bonds with the sorbate. However, fluorination                              Acknowledgements
+              reduces the pores volume and the maximum number of urea
+              molecules that can be theoretically loaded in the framework.                        This project was supported by Kidney Research UK through
+                  In conclusion, the screening indicates that the large free-                     the programs Kidney Medtech Competition Award 2022 and
+              dominlinkers’ selection gives space for optimizing and tailor-                      Kidney Research UK – Stoneygate Research Project Grant
+              ing the frameworks on the desired application.                                      KS_RP_012_20221129. We also acknowledge financial support
+              24078  |  Phys. Chem. Chem. Phys., 2023, 25, 24069–24080                                                           This journal is © the Owner Societies 2023
+            PCCP                                                                                                                                Paper
+            from the Royal Society of Edinburgh (RSE) through the Saltire          20 B. Li, S. Gong, P. Cao, W. Gao, W. Zheng, W. Sun, X. Zhang
+            Facilitation Workshop Award 2021 (Funder reference number                  and X. Wu, Ind. Eng. Chem. Res., 2022, 61, 6618–6627.
+            1898), and the RSE Scottish Government SAPHIRE Grant: 2022             21 X. Huang, C. Sun and X. Feng, Sci. China: Chem., 2020, 63,
+            (Funder reference number 2816). The School of Engineering at               1367–1390.
+            theUniversity of Edinburgh has supported the PhD scholarship           22 F. Haase and B. V. Lotsch, Chem. Soc. Rev., 2020, 49,
+            of Mr Thomas Fabiani.                                                      8469–8500.
+                                                                                   23 Y. Lan, X. Han, M. Tong, H. Huang, Q. Yang, D. Liu, X. Zhao
+                                                                                       and C. Zhong, Nat. Commun., 2018, 9, 5274.
+                                                                                   24 A.M.Jahromi,M.Khedri,M.Ghasemi,S.Omrani,R.Maleki
+            Notes and references                                                       and N. Rezaei, Sci. Rep., 2021, 11, 12085.
+                                                                                                                      ´
+                                                                                   25 T. Skorjanc, D. Shetty, F. Gandara, S. Pascal, N. Naleem,
+             1 M. K. van Gelder, S. M. Mihaila, J. Jansen, M. Wester, M. C.            S.Abubakar,L.Ali,A.K.Mohammed,J.Raya,S.Kirmizialtin,
+                Verhaar, J. A. Joles, D. Stamatialis, R. Masereeuw and K. G. F.        O. Siri and A. Trabolsi, ACS Appl. Mater. Interfaces, 2022, 14,
+                Gerritsen, Expert Rev. Med. Devices, 2018, 15, 323–336.                39293–39298.
+             2 W.G.Couser,G.Remuzzi,S.MendisandM.Tonelli,Kidney                    26 M. Tong, Y. Lan, Q. Yang and C. Zhong, Chem. Eng. Sci.,
+                Int., 2011, 80, 1258–1270.                                             2017, 168, 456–464.
+             3 R. A. Pollock, G. Yu Gor, B. R. Walsh, J. Fry, I. T. Ghampson,      27 C. Kessler, J. Eller, J. Gross and N. Hansen, Microporous
+                Y. B. Melnichenko, H. Kaiser, W. J. DeSisto, M. C. Wheeler             Mesoporous Mater., 2021, 324, 111263.
+                and B. G. Frederick, J. Phys. Chem. C, 2012, 116,                  28 H. L. Jamieson, H. Yin, A. Waller, A. Khosravi and
+                22802–22814.                                                           M. L. Lind, Microporous Mesoporous Mater., 2015, 201,
+             4 H. D. Lehmann, R. Marten and C. A. Gullberg, Artif. Organs,             50–60.
+                1981, 5, 278–285.                                                  29 D. Dubbeldam, S. Calero, D. E. Ellis and R. Q. Snurr, Mol.
+             5 J. T. Olesberg, M. A. Arnold and M. J. Flanigan, Clin. Chem.,           Simul., 2016, 42, 81–101.
+                2004, 50, 175–181.                                                 30 T. F. Willems, C. H. Rycroft, M. Kazi, J. C. Meza and
+             6 F. Meng, M. Seredych, C. Chen, V. Gura, S. Mikhalovsky,                 M. Haranczyk, Microporous Mesoporous Mater., 2012, 149,
+                S. Sandeman, G. Ingavle, T. Ozulumba, L. Miao, B. Anasori              134–141.
+                and Y. Gogotsi, ACS Nano, 2018, 12, 10518–10528.                   31 S. L. Mayo, B. D. Olafson and W. A. Goddard, J. Phys. Chem.,
+             7 Q. Zhao, M. Seredych, E. Precetti, C. E. Shuck, M. Harhay,              1990, 94, 8897–8909.
+                R. Pang, C.-X. Shan and Y. Gogotsi, ACS Nano, 2020, 14,            32 C. E. Wilmer, K. C. Kim and R. Q. Snurr, J. Phys. Chem. Lett.,
+                11787–11798.                                                           2012, 3, 2506–2511.
+                                    ¨                                              33 J. M. Castillo, D. Dubbeldam, T. J. H. Vlugt, B. Smit and
+             8 V. Wernert, O. Schaf, H. Ghobarkar and R. Denoyel, Micro-
+                porous Mesoporous Mater., 2005, 83, 101–113.                           S. Calero, Mol. Simul., 2009, 35, 1067–1076.
+             9 M. N. Z. Abidin, P. S. Goh, A. F. Ismail, N. Said, M. H. D.         34 Y. Khalak, B. Baumeier and M. Karttunen, J. Chem. Phys.,
+                Othman,H.Hasbullah,M.S.Abdullah,B.C.Ng,S.H.S.A.                        2018, 149, 224507.
+                Kadir and F. Kamal, Carbohydr. Polym., 2018, 201, 257–263.         35 S. W. Rick, J. Chem. Phys., 2004, 120, 6085–6093.
+            10 W.-K. Cheah, Y.-L. Sim and F.-Y. Yeoh, Mater. Chem. Phys.,          36 S. Weerasinghe and P. E. Smith, J. Phys. Chem. B, 2003, 107,
+                2016, 175, 151–157.                                                    3891–3898.
+                                                                                                       ¨
+            11 C.-H. Ooi, W.-K. Cheah and F.-Y. Yeoh, Adsorption, 2019, 25,        37 H.Kokubo,J.Rosgen,D.W.BolenandB.M.Pettitt,Biophys.
+                1169–1175.                                                             J., 2007, 93, 3392–3407.
+            12 I. Geremia, J. A. W. Jong, C. F. van Nostrum, W. E. Hennink,        38 B. Widom, J. Chem. Phys., 1963, 39, 2808–2812.
+                K. G. F. Gerritsen and D. Stamatialis, Sep. Purif. Technol.,       39 D. Frenkel and B. Smit, Understanding Molecular Simulation,
+                2021, 277, 119408.                                                     Academic Press, Inc., USA, 2nd edn, 2001.
+            13 W.-K. Cheah, K. Ishikawa, R. Othman and F.-Y. Yeoh,                 40 RASPA2 iRASPA 2022.
+                J. Biomed. Mater. Res., Part B, 2017, 105, 1232–1240.              41 M. De Pascale, M. G. De Angelis and C. Boi, Membranes,
+            14 Y. Ma, S. Li, M. Tonelli and L. D. Unsworth, Microporous                2022, 12, 203.
+                Mesoporous Mater., 2021, 319, 111035.                              42 Y.-C. Cheng, C.-C. Fu, Y.-S. Hsiao, C.-C. Chien and R.-S.
+            15 C. Gao, Q. Zhang, Y. Yang, Y. Li and W. Lin, Biomater. Res.,            Juang, J. Mol. Liq., 2018, 252, 203–210.
+                2022, 26,5.                                                        43 H. Zhao, J. Huang, L. Miao, Y. Yang, Z. Xiao, Q. Chen,
+            16 M. Roberts, Nephrology, 1998, 4, 275–278.                               Q. Huang and K. Ai, Chem. Eng. J., 2022, 438, 135583.
+            17 M. K. van Gelder, J. A. W. Jong, L. Folkertsma, Y. Guo,             44 W.Li,S.Chao,Y.Li,F.Bai,Y.Teng,X.Li,L.LiandC.Wang,
+                     ¨                                                                 J. Membr. Sci., 2022, 642, 119964.
+                C. Bluchel, M. C. Verhaar, M. Odijk, C. F. Van Nostrum,
+                W. E. Hennink and K. G. F. Gerritsen, Biomaterials, 2020,          45 X. Wu, Y. Hong, B. Xu, Y. Nishiyama, W. Jiang, J. Zhu,
+                234, 119735.                                                           G.Zhang,S.KitagawaandS.Horike,J.Am.Chem.Soc.,2020,
+            18 B. Akkoca Palabıyık, M. Batyrow and I. Erucar, Sep. Purif.              142, 14357–14364.
+                Technol., 2022, 281, 119852.                                       46 Structural    Engineering     of  Two-Dimensional Covalent
+            19 T. Yıldız and I. Erucar, Chem. Eng. J., 2022, 431, 134263.              Organic Frameworks for Visible-Light-Driven Organic
+            This journal is © the Owner Societies 2023                                    Phys. Chem. Chem. Phys., 2023, 25, 24069–24080  |  24079
+           Paper                                                                                                                   PCCP
+              Transformations|ACS     Applied  Materials   & Interfaces,   54 X. Li, Q. Gao, J. Wang, Y. Chen, Z.-H. Chen, H.-S. Xu,
+              https://pubs.acs.org/doi/10.1021/acsami.0c00013, (accessed       W. Tang, K. Leng, G.-H. Ning, J. Wu, Q.-H. Xu, S. Y. Quek,
+              26 June 2023).                                                   Y. Lu and K. P. Loh, Nat. Commun., 2018, 9, 2335.
+           47 S. Chandra, S. Kandambeth, B. P. Biswal, B. Lukose,          55 J.-B. Liao, J.-S. Chang and D.-J. Lee, Mater. Lett., 2023,
+              S. M. Kunjir, M. Chaudhary, R. Babarao, T. Heine and             338, 134061.
+              R. Banerjee, J. Am. Chem. Soc., 2013, 135, 17853–17861.      56 Q. Sun, B. Aguila and S. Ma, Mater. Chem. Front., 2017, 1,
+           48 Z.Kang,Y.Peng,Y.Qian,D.Yuan,M.A.Addicoat,T.Heine,                1310–1316.
+              Z. Hu, L. Tee, Z. Guo and D. Zhao, Chem. Mater., 2016, 28,   57 S. Kandambeth,A.Mallick,B. Lukose, M. V. Mane, T. Heine
+              1277–1285.                                                       and R. Banerjee, J. Am. Chem. Soc., 2012, 134, 19524–19527.
+           49 E. Vitaku, C. N. Gannett, K. L. Carpenter, L. Shen, H. D.    58 S. Chandra, T. Kundu, K. Dey, M. Addicoat, T. Heine and
+                   ˜                                                           R. Banerjee, Chem. Mater., 2016, 28, 1489–1494.
+              Abruna and W. R. Dichtel, J. Am. Chem. Soc., 2020, 142,
+              16–20.                                                       59 Y. Peng, G. Xu, Z. Hu, Y. Cheng, C. Chi, D. Yuan, H.
+           50 D. Beaudoin, T. Maris and J. D. Wuest, Nat. Chem., 2013, 5,       Cheng and D. Zhao, ACS Appl. Mater. Interfaces, 2016, 8,
+              830–834.                                                         18505–18512.
+           51 M. Huang, J. Chong, C. Hu and Y. Yang, Inorg. Chem.          60 T. Kundu, J. Wang, Y. Cheng, Y. Du, Y. Qian, G. Liu and
+              Commun., 2020, 119, 108094.                                      D. Zhao, Dalton Trans., 2018, 47, 13824–13829.
+           52 B. Zhang, M. Wei, H. Mao, X. Pei, S. A. Alshmimri,           61 D. Ongari, P. G. Boyd, O. Kadioglu, A. K. Mace, S. Keskin
+              J. A. Reimer and O. M. Yaghi, J. Am. Chem. Soc., 2018, 140,      and B. Smit, J. Chem. Theory Comput., 2019, 15, 382–401.
+              12715–12719.                                                 62 C.Cleeton,F.LopesdeOliveira,R.Neumann,A.Farmahini,
+           53 X. Han, J. Huang, C. Yuan, Y. Liu and Y. Cui, J. Am. Chem.       B. Luan, M. Steiner and L. Sarkisov, Chemical Engineering
+              Soc., 2018, 140, 892–895.                                        and Industrial Chemistry.
+           24080  |  Phys. Chem. Chem. Phys., 2023, 25, 24069–24080                                This journal is © the Owner Societies 2023

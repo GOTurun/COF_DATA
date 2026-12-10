@@ -1,0 +1,959 @@
+Machine-Learning-Aided Computational Study of Covalent Organic
+Frameworks for Reversed C2H6/C2H4 Separation
+
+Xiaohao Cao,⊥Zhengqing Zhang,*,⊥Yanjing He, Wenjuan Xue, Hongliang Huang, and Chongli Zhong*
+
+Cite This: Ind. Eng. Chem. Res. 2022, 61, 11116−11123
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: The efficient separation of ethane/ethene (C2H6/
+C2H4) is imperative yet challenging in industrial processes. We
+herein combine machine learning (ML) and molecular simulation
+to predict optimal covalent organic frameworks (COFs) for
+reversed C2H6/C2H4 separation before experimental efforts.
+Using molecular simulations, two out of 601 CoRE COFs were
+identified with excellent separation performance, and eight CoRE
+COFs exhibit high C2H6/C2H4 selectivity surpassing all of the
+reported values, although these COFs have a relatively low working
+capacity. As for ML, we found that the random forest (RF)
+algorithm displays the highest accuracy (R2 = 0.97) among the four
+different models, and the density (ρ) of COFs was identified as the
+key factor that influences the C2H6/C2H4 selectivity. Moreover, the
+10 best hypothetical COFs (hCOFs) with excellent selectivity were further predicted. Ultimately, the competitive adsorption
+behaviors of guests in COF-303 were disclosed, and the adsorption selectivity of COF-303 was enhanced by introducing the fluorine
+group. Results of this work could provide molecular-level insights for future design and synthesis of novel COFs that can directly
+remove low-concentration ethane from the C2H4/C2H6 mixture.
+
+1. INTRODUCTION
+Ethylene (C2H4) is a crucial chemical feedstock for the
+manufacture of polyethylene.1,2 To obtain polymer-grade C2H4
+(≥99.95%) by steam cracking a gas mixture, it is inevitable to
+remove the ethane (C2H6) impurity from the C2H4/C2H6
+binary mixture. However, achieving polymer-grade C2H4 is
+extremely difficult because of the similar boiling points2 and
+molecule kinetic diameters of C2H6 (4.44 Å) and C2H4 (4.16
+Å).3 Up till now, C2H4 purification in industrial separation
+depends primarily on conventional cryogenic distillation,
+which usually operates under harsh conditions (typically,
+temperature and pressure are set to −25 °C and 23 bar,
+respectively, over 100 trays in a distillation tower),4,5 resulting
+in large energy consumption.6 Therefore, it is an urgent
+requirement to develop an alternative technology. Adsorptionbased separation, featuring high energy efficiency, easy
+operation, and low cost, is a potential technology for C2H4
+purification, but it is a challenging task to develop highperformance adsorbents.7
+
+Currently, the development of adsorbents with high
+performance for C2H4 purification can be divided into two
+categories. One comprises C2H4-selective adsorbents, which
+preferentially adsorb C2H4 and have a stronger affinity to C2H4
+molecules than C2H6 due to the open metal sites/clusters or
+highly polar groups in metal−organic frameworks (MOFs).8,9
+
+However, because of the high concentration of C2H4 existing
+in the gas mixture, a large amount of C2H4-selective adsorbents
+
+are consumed during the C2H4 purification process. Moreover,
+multiple adsorption−desorption cycles (more than four times),
+which lead to high energy consumption, are inevitable to
+achieve polymer-grade C2H4.10,11 In contrast, C2H6-selective
+adsorbents, which preferentially adsorb C2H6 by constructing
+ethane-affinity sites with low-polarity/inert pore surfaces,11,12
+
+can solve the above problems.13,14 Beyond this, most of the
+current reports for C2H4/C2H6 separation are on C2H4selective adsorbents, and C2H6-selective adsorbents are still
+very limited. Thus, the development of C2H6-selective
+adsorbents is of great importance and an urgent requirement
+for practical industrial applications, but obtaining them
+remains a challenge because they suffer from either low
+C2H6 uptake or poor selectivity.11,15
+
+Covalent organic frameworks (COFs) are a class of
+nanoporous crystalline materials that consist of lighter
+elements linked via covalent bonds. Compared with MOFs,
+most of the COFs have lower densities, higher porosities, a
+higher fraction of accessible surface area, and better thermal
+
+Received:
+April 20, 2022
+Revised:
+July 14, 2022
+Accepted:
+July 15, 2022
+Published: July 25, 2022
+
+Article
+pubs.acs.org/IECR
+
+© 2022 American Chemical Society
+
+11116
+https://doi.org/10.1021/acs.iecr.2c01385
+Ind. Eng. Chem. Res. 2022, 61, 11116−11123
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​61/​30/​11116/​12100241/​ie2c01385.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+stabilities.16−18 Therefore, COFs can also be considered as
+potential adsorbents for gas separation applications.19,20 More
+importantly, COFs have been proposed as promising
+candidates for one-step C2H6/C2H4 separation.21,22 Although
+some C2H6-selective COFs have been reported, there are very
+few relevant studies and the reported selectivity is very small.
+For example, Baldwin et al. synthesized DBA-3D-COF-1, and
+its adsorption selectivity for reversed C2H6/C2H4 separation is
+1.28 (at 273 K, 0.1 bar).21 He et al. found that COF-1 exhibits
+the largest adsorption selectivity for C2H6/C2H4 separation
+among the eight COFs studied, which is only 1.92 at 298 K
+and 1.0 bar.22 Jin et al. synthesized three-dimensional
+NKCOF-21 using a bottom−up method, and its C2H6/C2H4
+selectivity is 1.60 at room temperature (and 1.0 bar), although
+it has a high working capacity.23 Recently, our experimental
+work has shown that CTF-DCTC-500 with an ultramicropore
+structure exhibits a high adsorption selectivity (of 2.08 at 1.0
+bar) for C2H6/C2H4 separation, exceeding all of the previously
+reported selectivities for COFs.24 However, as the number of
+reported COFs increases, the determination of the optimal
+adsorbents for C2H6/C2H4 separation via the “trial and error”
+method is not practical because of the high cost, long period,
+and a large amount of manpower and material resources
+required. Hence, the machine-learning-aided computational
+study is an ideal and effective tool that not only allows a fast
+assessment of the COF separation performance but also
+determines the key factors that influence their performances,
+providing theoretical guidance for experimental efforts.25
+
+To the best of our knowledge, the reversed C2H6/C2H4
+separation of COFs is still unexplored computationally. In the
+present study, we first utilize molecular simulation to screen
+COFs with a high C2H6/C2H4 separation performance from
+601 computation-ready, experimental COFs (CoRE
+COFs).26,27 The four different ML algorithms were then
+trained and tested using the feature descriptors of COF and
+simulated results. The best predictive model was chosen to
+disclose the key influencing factors of C2H6/C2H4 selectivity
+and to predict the hypothetical COFs (hCOFs)28 with a high
+separation performance. Relationships between adsorption
+performance and structural features, including density (ρ),
+accessible volume (AV), free volume (Vfree), and accessible
+gravimetric surface area (gASA), were further evaluated and
+discussed. Finally, the competitive adsorption behaviors of
+C2H4 and C2H6 at the molecular level were explored for the
+identified COFs with a high efficiency for C2H6/C2H4
+separation.
+
+2. COMPUTATIONAL DETAILS
+2.1. COF Database. To make the evaluation reliable, the
+recent CoRE COF database26,27,29,30 consisting of 601 COFs
+was selected for reversed C2H6/C2H4 separation. To decrease
+the simulation time, the COF database was first reduced to
+only cover materials with a nonzero accessible surface area and
+a pore limiting diameter (PLD) larger than the kinetic
+diameter of C2H6 (4.44 Å) so that C2H6 molecules can be
+adsorbed into COFs via pores. According to the above criteria,
+571 COFs, which consist of 499 two-dimensional (2D) and 72
+three-dimensional (3D) materials with 33 different topological
+types (Figure S1), were screened for further molecular
+simulation and machine-learning studies. The parameters of
+structural properties, such as void fraction (φ), largest cavity
+diameter (LCD), global cavity diameter (GCD), and accessible
+volumetric surface area (vASA), were calculated using the Zeo
+
+++ software.31 The kinetic diameter of N2 (3.68Å) as a probe
+diameter was used for calculating vASA, gASA, and Vfree. All
+calculated structural properties of all reduced COFs were
+found to lie in the range of 0.10−1.58 g·cm−3 for ρ, 0.40−0.95
+for φ, 4.68−56.39 Å for LCD, 4.25−56.25 Å for PLD, 4.78−
+56.40 Å for GCD, 263.27−8538.84 m2·g−1 for gASA, 300.96−
+3457.31 m2·cm−3 for vASA, 347−10 7516 Å3 for Vfree, and
+0.26−9.22 cm3·g−1 for AV.
+2.2. Molecular Simulations. Grand canonical Monte
+Carlo (GCMC) simulations were performed to evaluate the
+C2H6/C2H4 separation performance of 571 CoRE COFs under
+vacuum-swing adsorption (VSA) conditions, the adsorption
+and desorption pressures of which were set at 1.0 and 0.1 bar,
+respectively. The temperature was set to 298 K. Five different
+types of moves (translation 0.15%, rotation 0.15%, reinsertion
+0.15%, swap 0.15%, and identity exchange of gas molecules
+0.40%)30 were considered, and the Peng−Robinson equation
+of state was used for fugacity calculation in the GCMC
+simulation. The chemical potential was directly obtained from
+fugacity.32 The mole fraction of C2H6 to C2H4 in the bulk
+mixture was set to 10:90 to mimic the C2H4/C2H6 mixture in
+steam cracking under industrial conditions.33 During simulation, all atoms in COFs were frozen, and the potential
+parameters were described by the Dreiding force field, which
+can better reproduce the experimental results.34,35 The C2H4
+and C2H6 molecules were modeled through the TraPPE-united
+atom (UA) force field,36,37 and the detailed parameters are
+given in Table 1. In addition, the reliability of the GCMC
+
+simulation was validated by comparing simulated results and
+experimental data (Figure S2).22 The Lorentz−Berthelot
+combination mixing rules were used to describe all of the
+Lennard−Jones (LJ) cross potential parameters. Periodic
+boundary conditions were used in all directions. The cutoff
+was set to 14.0 Å. The number of unit cells in a simulation box
+depending on COF types was set from 1 × 1 × 1 to 3 × 3 × 4
+to avoid finite-size effects. Each system was equilibrated by
+running 2 × 107 steps of simulation and then followed by 2 ×
+107 steps to predict thermodynamic properties. All of the
+GCMC simulations were carried out using our in-house HT-
+CADSS suite.38 All formulas of adsorption-based separation
+performances to identify the most promising adsorbents are
+listed in Table S1.
+
+2.3. Machine Learning. The decision tree (DT), random
+forest (RF), support vector machine (SVM), and artificial
+neural network (ANN) algorithms were implemented using
+the ML package scikit-learn,39 which is an efficient tool for
+analyzing and predicting data. A total of 39 features, which
+consist of six structural features (ρ, PLD, AV, Vfree, gASA, and
+vASA) and 33 topological types, were selected as inputs for
+training and testing, according to the Pearson correlation
+matrix, which is shown in Figure S3. The COFs in the database
+were randomly divided into training (80%) and testing sets
+(20%). The distribution of different properties (such as ρ, AV,
+Vfree, and gASA) between training and testing datasets was
+
+Table 1. TraPPE-UA Parameters for C2H4 and C2H6
+Molecules
+
+atom
+types
+ε/kB (K)
+σ (Å)
+
+charge
+
+(e)
+bond length (Å)
+
+C2H4
+CH2
+85
+3.675
+0.0
+1.33 (CH2 = CH2)
+C2H6
+CH3
+98
+3.75
+0.0
+1.54 (CH3-CH3)
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.2c01385
+Ind. Eng. Chem. Res. 2022, 61, 11116−11123
+11117
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​61/​30/​11116/​12100241/​ie2c01385.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+checked, and a similar distribution indicates that the model
+accuracy will not be significantly reduced by the test data
+distribution (Figure S4). Moreover, fivefold cross-validation
+was adopted to prevent overfitting and to evaluate the
+generalization ability of predictive models. The hyperparameters used for four ML algorithms are listed in Table
+S2. The final accuracy of the model was evaluated by the
+coefficient of determination (R2), mean absolute error (MAE),
+and root mean square error (RMSE). All equations are listed in
+Table S3.
+
+3. RESULTS AND DISCUSSION
+3.1. Computational Prediction of COF Adsorbents.
+GCMC simulations were carried out to assess the C2H6/C2H4
+binary separation performance of the 571 CoRE COFs at room
+temperature under VSA conditions. Figure 1 shows a plot of
+
+the relationship between adsorption selectivity (Sads,C
+d2H
+d6/C
+d2H
+d4)
+and working capacity (ΔNC
+d2H
+d6) of COF adsorbents for C2H6/
+C2H4 separation. Obviously, a trade-off effect exists between
+the adsorption selectivity and working capacity. CTF-FUM
+shows the highest selectivity (∼2.50), but its working capacity
+is inferior (∼4.92 cm3·g−1) to those of others, rendering this
+material useless in practical application.40 Similarly, 3D-HNU5
+exhibits a high working capacity (∼24.05 cm3·g−1), whereas
+the adsorption selectivity is relatively lower (∼1.70) than that
+of CFT-FUM. The trade-off effect observed above is also
+reported in previous studies on gas mixture separation.41 Thus,
+the adsorbent performance score (APS), which is a more
+comprehensive evaluation metric adopted in computational
+screening,42 was further calculated using equation 3, given in
+Table S1. COF materials with a high APS value can be
+considered as potential candidates for C2H6/C2H4 separation.
+As shown in Figure 1, the APS dots were divided intuitively
+arbitrarily into five regions with different colors to provide a
+reference for quantitatively defining a number of promising
+COFs. The blue and cyan regions represent the COFs with
+poor performance (APS < 22.0 cm3·g−1), with a C2H6/C2H4
+
+selectivity of <2.5 and a working capacity of <12.52 cm3·g−1.
+The green region represents the COFs with moderate
+performance (22.0 cm3·g−1≤APS < 32.6 cm3·g−1), with an
+adsorption selectivity of <2.18, and a working capacity of
+<18.02 cm3·g−1. High-performance COFs are shown in both
+yellow and red regions (1.73 ≤Sads,C
+d2H
+d6/C
+d2H
+d4 ≤2.24, 15.56 cm3·
+g−1 ≤ΔNC
+d2H
+d6 ≤25.69 cm3·g−1). In addition, eight COFs
+identified from the CoRE COF database (marked by a star)
+exhibit high C2H6/C2H4 selectivity, exceeding the values of all
+of the reported COFs (Figures 2, S5 and Table S5). Four out
+
+of eight COFs (3D-BMTA-COF, TTCOF-Zn, 2D-BPTA-
+COF, and COF-303) with both high C2H6/C2H4 selectivity
+(≥2.0) and large APS value (≥32.6 cm3·g−1) could be
+considered as promising COFs for C2H4 purification (marked
+by a red filled star in Figure 2). Furthermore, the correlation
+between the topology and the adsorption selectivity
+(Sads,C
+d2H
+d6/C
+d2H
+d4), as well as the working capacity (ΔNC
+d2H
+d6), is
+displayed in Figure S6, as the gas separation performance was
+influenced by the topological types of the COF framework.43 It
+is worth noting that among the 33 topological types, only
+COFs with the hcb, pts, and dia topologies (marked by dashed
+squares) exhibit excellent adsorption selectivity or working
+capacity for removing C2H6 from the C2H4/C2H6 mixture (for
+information on the ranking of the relative importance of
+topological types, see below).
+
+The percent regenerability (Re) is another key index in
+identifying promising adsorbents44 for adsorption-based gas
+separation. Adsorbents with a high Re (≥80%) would be
+suitable for practical cyclic usage.42,45 Figure 3 shows a plot of
+the relationship between Re and APS. Black lines represent
+minimum values (Re = 80% and APS = 32.60) for determining
+high-performance COFs. Regardless of the APS values, 92.6%
+COFs exhibit high Re values (≥80%), which could be
+considered as potential materials for efficient and economic
+gas separation under cyclic operation processes. However, only
+a few COFs located in the upper right corner of Figure 3 have
+both high Re and APS values when both Re and APS were
+considered at the same time (for detailed information, see
+Table S6). Moreover, we also observed that most of the COFs
+with high APS values suffer from low Re, such as 3D-BMTA-
+COF (APS = 34.99, Re = 68.17%) and TTCOF-Zn (APS =
+
+Figure 1. Relationship between ΔNC
+d2H
+d6, Sads,C
+d2H
+d6/C
+d2H
+d4, and APS of
+COF adsorbents for C2H6/C2H4 (10:90) mixture separation under
+VSA conditions. The range of APS was divided into five different
+regions marked with blue, cyan, green, yellow, and red colors,
+respectively. For detailed information on high-performance COFs
+based on APS values, see Table S4.
+
+Figure 2. Survey of the adsorption performance of COFs. The
+performances of present and reported COFs (adsorption selectivity
+and C2H6 capacity) are marked with stars (simulation) and circles
+(experiment), respectively. COFs with high (low) APS values are
+presented as filled (empty) stars. The C2H6 uptake was obtained at
+298k and 1.0 bar. For detailed information, see Table S5.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.2c01385
+Ind. Eng. Chem. Res. 2022, 61, 11116−11123
+11118
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​61/​30/​11116/​12100241/​ie2c01385.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+38.34, Re = 63.59%). By further analyzing the isosteric heat of
+adsorption values (Qst)46 (Figure 3), it was found that the large
+Qst,C
+d2H
+d6 (>25.1 kJ·mol−1), which represents a strong affinity
+between gas molecules and COFs at 0.1 bar, maybe the main
+reason for COFs with low Re values (<80%). Meanwhile, six
+regenerable COFs with high Sads,C
+d2H
+d6/C
+d2H
+d4 (≥2.0) located in the
+upper right corner of Figure S7 (for detailed information, see
+Table S7) were identified. Ultimately, two COFs (2D-BPTA-
+COF and COF-303) with a high Re (≥80%), large selectivity
+(≥2.0), and high APS (≥32.6) were identified as promising
+materials for reversed C2H6/C2H4 separation (Tables S4 and
+S6−S7). Although the computation of APS, Re%, and ΔN
+
+does not provide any new insights compared with previous
+works, these parameters are still considered as important
+evaluation metrics to identify the best-performing adsorbents
+for the target gas separation.47
+
+3.2. Analysis and Prediction by Machine Learning.
+Nowadays, machine learning is being used to predict material
+properties and filter materials with high performances from
+databases.25,48,49 Meanwhile, adsorption selectivity has been
+generally considered as the most critical factor to rank porous
+materials for gas purification.44,50,51 Herein, to discover a better
+ML-based method suitable for predicting selectivity, especially,
+to gain a deep insight into the ranking of the influence of
+various descriptors of COFs on its selectivity, four ML
+algorithms including DT, RF, SVM, and ANN52,53 were
+trained and tested. As shown in Figure 4, the RF algorithm
+shows the highest R2 value (0.970) and the lowest MAE
+(0.674) and RMSE (1.051) values, indicating that the
+predicted Sads,C
+d2H
+d6/C
+d2H
+d4 using the RF algorithm are more
+consistent with the simulated results. The order of algorithms
+in predictive accuracy is RF > SVM > DT > ANN. Moreover,
+to further verify whether the RF model is a more suitable
+model for the current system, we plotted the learning curves
+for all ML models. As shown in Figure S8, the RF model can
+converge faster as the number of training examples increases
+and it exhibits better generalization ability and stronger model
+learning ability than other ML models. To further verify the
+stability of the four ML models, we carried out five repeated
+predictions, and all results are listed in Table S8. The repeated
+prediction results with small fluctuations confirm that RF
+algorithm is the most suitable model for Sads,C
+d2H
+d6/C
+d2H
+d4
+predictions. The relative importance of COF descriptors
+based on the RF model was also explored. As shown in Figure
+
+Figure 3. Relationship between the Re, APS, and Qst,C
+d2H
+d6 of COF
+adsorbents for C2H6/C2H4 (10:90) binary separation under VSA
+conditions. The range of Qst,C
+d2H
+d6 was divided into five different regions
+marked with blue, cyan, green, yellow, and red colors, respectively.
+Black dotted and dashed lines represent Re = 80% and APS = 32.6,
+respectively.
+
+Figure 4. Predicted selectivities using four different ML algorithms, (a) RF, (b) SVM, (c) DT, and (d) ANN, against simulated results from
+GCMC calculations.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.2c01385
+Ind. Eng. Chem. Res. 2022, 61, 11116−11123
+11119
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​61/​30/​11116/​12100241/​ie2c01385.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+5, ρ has the largest relative importance (37.21%) among all of
+the descriptors included, implying that it plays an important
+
+role in determining COFs with high selectivity for reversed
+C2H6/C2H4 separation. The order of the relative importance of
+other descriptors is AV (34.63%), Vfree (9.90%), gASA
+(7.44%), vASA (4.63%), PLD (1.71%), and topological types
+(marked in brown color). Beyond this, we also predict the
+selectivity of hCOFs,28 and the 10 best hCOFs in terms of
+performance were identified. As listed in Table S9, the highest
+selectivity of hCOFs is 45.68, which is almost 20 times larger
+than that of CoRE COFs. This could be attributed to the fact
+that the larger number of N, O, S, and F atoms in hCOFs
+results in strong interactions with gas molecules (for
+verification, see below). All hCOFs can be downloaded from
+
+the
+following
+website
+(https://figshare.com/s/
+c7e3b7610a71b9d64210).
+
+3.3. Analysis of Structure−Performance Relationships. Understanding the correlation between COF separation
+performances and their structural features for target gas
+separation is critical for guiding the design and synthesis of
+novel materials with high separation properties. Figure 6a
+shows that as the ρ of COFs increases, the adsorption
+selectivity monotonically increases, and the ideal ρ value
+should be >0.67 g·cm−3 for the COFs to achieve high
+Sads,C
+d2H
+d6/C
+d2H
+d4 (≥2.0). Figure 6b,c indicates that COF materials
+with higher AV or Vfree are not promising candidates for C2H6/
+C2H4 separation as the Sads,C
+d2H
+d6/C
+d2H
+d4 reduces significantly
+because the large cavity is unfavorable to distinguish the
+interactions between the gas molecules and COFs. A higher
+selectivity (≥2.0) was observed only when AV and Vfree are
+located in the ranges of 0.26−0.90 cm3·g−1 and 346.51−
+6975.55 Å3, respectively. Further, the relation between
+Sads,C
+d2H
+d6/C
+d2H
+d4 and gASA is shown in Figure 6d. As we know, a
+higher gASA is necessary for higher gas uptake. However, while
+removing C2H6 from the C2H4/C2H6 binary gas, COF
+structures with a larger gASA suffer from low adsorption
+selectivity, and similar behaviors were observed in previous
+studies.45 The ideal gASA is in the range of 448.90 to 2984.95
+m2·g−1 for an Sads,C
+d2H
+d6/C
+d2H
+d4 larger than 2.0. Consequently, we
+inferred that COFs with the optimal gASA (448.90−2984.95
+m2·g−1), AV (0.26−0.90 cm3·g−1), Vfree (346.51−6975.55Å3),
+and ρ (> 0.67 g·cm−3) values could be promising COF
+adsorbents that possess high adsorption selectivity.
+
+To further understand the competitive adsorption behaviors
+of C2H4 and C2H6 in CoRE COFs with optimal separation
+performance at the molecular level, COF-303 (3D), which
+possesses a high selectivity, large APS, high Re value, and dia
+topology, was screened for a detailed analysis. The density
+
+Figure 5. Relative importance of COF descriptors predicted using RF
+algorithm. COF descriptors with a relative importance of <1.0% were
+ignored.
+
+Figure 6. Structure−property relationships of the 571 COFs for C2H6/C2H4 separation. Plots of the adsorption selectivity of ethane over ethylene
+as a function of (a) ρ, (b) AV, (c) Vfree, and (d) gASA.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.2c01385
+Ind. Eng. Chem. Res. 2022, 61, 11116−11123
+11120
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​61/​30/​11116/​12100241/​ie2c01385.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+distribution of the center of mass (COM) of C2H4 and C2H6
+molecules coadsorbed on COF-303 is displayed in Figure 7a.
+The C2H4 density is slightly lower than that of C2H6 because
+ethylene (Qst = 27.35 kJ·mol−1) has a lower affinity than ethane
+(Qst = 30.14 kJ·mol−1). It is worth mentioning that a moderate
+Qst
+
+54 entails a lower energy cost for the regeneration of COF-
+303. To verify preferential adsorption sites of guest molecules
+in COF-303, radial distribution functions (RDFs) were
+analyzed after GCMC simulations. On the basis of the
+location and intensity of the peaks in the RDF (Figure 7b),
+N atoms in COF-303 prefer to adsorb C2H6 molecules.
+Moreover, as all of the identified 10 most promising hCOFs
+contain a larger number of fluorine groups (Tables S9), we
+speculate that COF-303 (CoRE COF) with more of these
+atoms could further enhance the C2H6/C2H4 selectivity. To
+verify this, we replaced different numbers of H atoms with
+fluorine (F) atoms in COF-303 to construct a hypothetical
+COF-303-mF (note: m stands for the number of F atoms in a
+unit cell). Figure 8a shows that as the number of fluorine
+groups in COF-303 increases, the C2H6/C2H4 selectivity
+increases in agreement with our speculation. COF-303−75F
+exhibits the highest selectivity due to the large number of F
+atoms in the COF material leading to a strong interaction with
+C2H6 (Qst = 36.21 kJ·mol−1) (Figure 8b).
+
+4. CONCLUSIONS
+
+In this work, two COF materials that combine high selectivity,
+high APS, and large regenerability were screened from the
+CoRE COF database (601 COFs) by a computational study
+under VSA conditions to directly capture ethane from a C2H4
+and C2H6 mixture. The RF (R2 = 0.97, MAE = 0.674, and
+RMSE = 1.051) is the most accurate and stable model to
+predict Sads,C
+d2H
+d6/C
+d2H
+d4 values among the four ML (RF, SVM, DT,
+and ANN) algorithms. The best model (RF) is further used to
+disclose the key factors that influence the C2H6/C2H4
+
+selectivity and to predict the C2H6/C2H4 selectivity of
+hCOFs. The ranking of relative importance is ρ (37.21%) >
+AV (34.63%) > Vfree (9.90%) > gASA (7.44%) > vASA
+(4.63%) > PLD (1.71%) > topological types. The structure−
+performance relationship and the competitive adsorption
+behaviors of the C2H4 and C2H6 gas mixture in COF-303
+(3D, dia topology) were further revealed. By introducing a
+fluorine group, the adsorption selectivity of COF-303 was
+enhanced in agreement with our speculation. Our findings may
+trigger experimental efforts to accelerate the design of novel
+adsorbents with better C2H6/C2H4 separation performance.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.iecr.2c01385.
+
+Distribution of topological types, training and testing of
+datasets, comparison of simulated vs experimental
+results, Pearson correlation matrix of all descriptors,
+snapshots of COFs, relationships between different
+properties, learning curves of various ML models,
+performance metrics of gas separation and the metrics
+of prediction accuracy, high-performance COFs and
+hCOFs, testing of R2 values of adsorption selectivity
+(PDF)
+■AUTHOR INFORMATION
+
+Corresponding Authors
+
+Zhengqing Zhang −State Key Laboratory of Separation
+
+Membranes and Membrane Processes, Tiangong University,
+Tianjin 300387, P. R. China; School of Chemical
+Engineering and Technology, Tiangong University, Tianjin
+300387, P. R. China;
+orcid.org/0000-0003-2403-1461;
+Email: zhangzhengqing@tiangong.edu.cn
+
+Figure 7. (a) COM density distribution of C2H4 and C2H6 molecules in the mixture (1:1) adsorbed on COF-303 at 298 K and 1.0 bar; (b) Radial
+distribution functions (RDFs) between united atoms of gas molecules and atoms of COF-303.
+
+Figure 8. Different numbers of F atoms in COF-303 versus (a) Sads,C
+d2H
+d6/C
+d2H
+d4 and (b) Qst.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.2c01385
+Ind. Eng. Chem. Res. 2022, 61, 11116−11123
+11121
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​61/​30/​11116/​12100241/​ie2c01385.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Chongli Zhong −State Key Laboratory of Separation
+
+Membranes and Membrane Processes, Tiangong University,
+Tianjin 300387, P. R. China; School of Chemical
+Engineering and Technology, Tiangong University, Tianjin
+300387, P. R. China;
+orcid.org/0000-0002-7921-9923;
+Email: zhongchongli@tiangong.edu.cn
+
+Authors
+
+Xiaohao Cao −State Key Laboratory of Separation
+
+Membranes and Membrane Processes, Tiangong University,
+Tianjin 300387, P. R. China; School of Material Science and
+Engineering, Tiangong University, Tianjin 300387, P. R.
+China
+Yanjing He −State Key Laboratory of Separation Membranes
+
+and Membrane Processes, Tiangong University, Tianjin
+300387, P. R. China; School of Textile Science and
+Engineering, Tiangong University, Tianjin 300387, P. R.
+China
+Wenjuan Xue −State Key Laboratory of Separation
+
+Membranes and Membrane Processes, Tiangong University,
+Tianjin 300387, P. R. China; School of Material Science and
+Engineering, Tiangong University, Tianjin 300387, P. R.
+China
+Hongliang Huang −State Key Laboratory of Separation
+
+Membranes and Membrane Processes, Tiangong University,
+Tianjin 300387, P. R. China; School of Chemical
+Engineering and Technology, Tiangong University, Tianjin
+300387, P. R. China;
+orcid.org/0000-0001-9690-9259
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.iecr.2c01385
+
+Author Contributions
+⊥X.C. and Z.Z. contributed equally to this work.
+
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+
+The authors gratefully acknowledge financial support from the
+National Key R&D Program of China (No. 2021YFB3802200)
+and the National Natural Science Foundation of China (Nos.
+22038010, 21878229, and 22108202).
+■REFERENCES
+
+(1) Ren, T.; Patel, M.; Blok, K. Olefins from conventional and heavy
+feedstocks: Energy use in steam cracking and alternative processes.
+Energy 2006, 31, 425−451.
+
+(2) Wu, H.; Chen, Y.; Lv, D.; Shi, R.; Chen, Y.; Li, Z.; Xia, Q. An
+indium-based ethane-trapping MOF for efficient selective separation
+of C2H6/C2H4 mixture. Sep. Purif. Technol. 2019, 212, 51−56.
+
+(3) Yang, L.; Qian, S.; Wang, X.; Cui, X.; Chen, B.; Xing, H. Energyefficient separation alternatives: Metal-organic frameworks and
+membranes for hydrocarbon separation. Chem. Soc. Rev. 2020, 49,
+5359−5406.
+(4) Chen, Y.; Wu, H.; Lv, D.; Shi, R.; Chen, Y.; Xia, Q.; Li, Z. Highly
+adsorptive separation of ethane/ethylene by an ethane-selective MOF
+MIL-142A. Ind. Eng. Chem. Res. 2018, 57, 4063−4069.
+
+(5) Liu, P.; Wang, Y.; Chen, Y.; Yang, J.; Wang, X.; Li, L.; Li, J.
+Construction of saturated coordination titanium-based metal−organic
+framework for one-step C2H2/C2H6/C2H4 separation. Sep. Purif.
+Technol. 2021, 276, 119284.
+
+(6) Sholl, D. S.; Lively, R. P. Seven chemical separations to change
+the world. Nature 2016, 532, 435−437.
+
+(7) Jiang, M.; Cui, X.; Yang, L.; Yang, Q.; Zhang, Z.; Yang, Y.; Xing,
+H. A thermostable anion-pillared metal-organic framework for C2H2/
+C2H4 and C2H2/CO2 separations. Chem. Eng. J. 2018, 352, 803−810.
+
+(8) Bloch, E. D.; Queen Wendy, L.; Krishna, R.; Zadrozny Joseph,
+M.; Brown Craig, M.; Long Jeffrey, R. Hydrocarbon separations in a
+metal-organic framework with open iron(II) coordination sites.
+Science 2012, 335, 1606−1610.
+
+(9) Zhang, X.; Li, L.; Wang, J.-X.; Wen, H.-M.; Krishna, R.; Wu, H.;
+Zhou, W.; Chen, Z.-N.; Li, B.; Qian, G.; Chen, B. Selective ethane/
+ethylene separation in a robust microporous hydrogen-bonded
+organic framework. J. Am. Chem. Soc. 2020, 142, 633−640.
+
+(10) Gücüyener, C.; van den Bergh, J.; Gascon, J.; Kapteijn, F.
+Ethane/ethene separation turned on its head: Selective ethane
+adsorption on the metal−organic framework ZIF-7 through a gateopening mechanism. J. Am. Chem. Soc. 2010, 132, 17704−17706.
+
+(11) Li, L.; Lin, R.-B.; Krishna, R.; Li, H.; Xiang, S.; Wu, H.; Li, J.;
+Zhou, W.; Chen, B. Ethane/ethylene separation in a metal-organic
+framework with iron-peroxo sites. Science 2018, 362, 443−446.
+
+(12) Hao, H. G.; Zhao, Y. F.; Chen, D. M.; Yu, J. M.; Tan, K.; Ma,
+S.; Chabal, Y.; Zhang, Z. M.; Dou, J. M.; Xiao, Z. H.; et al.
+Simultaneous trapping of C2H2 and C2H6 from a ternary mixture of
+C2H2/C2H4/C2H6 in a robust metal−organic framework for the
+purification of C2H4. Angew. Chem. 2018, 130, 16299−16303.
+
+(13) Bereciartua, P. J.; Cantín, Á.; Corma, A.; Jordá, J. L.; Palomino,
+M.; Rey, F.; Valencia, S.; Corcoran, E. W.; Kortunov, P.; Ravikovitch,
+P. I.; et al. Control of zeolite framework flexibility and pore topology
+for separation of ethane and ethylene. Science 2017, 358, 1068−1071.
+
+(14) Chen, K.-J.; Madden David, G.; Mukherjee, S.; Pham, T.;
+Forrest Katherine, A.; Kumar, A.; Space, B.; Kong, J.; Zhang, Q.-Y.;
+Zaworotko Michael, J. Synergistic sorbent separation for one-step
+ethylene purification from a four-component mixture. Science 2019,
+366, 241−246.
+(15) Qazvini, O. T.; Babarao, R.; Shi, Z.-L.; Zhang, Y.-B.; Telfer, S.
+G. A robust ethane-trapping metal−organic framework with a high
+capacity for ethylene purification. J. Am. Chem. Soc. 2019, 141, 5014−
+5020.
+(16) El-Kaderi, H. M.; Hunt Joseph, R.; Mendoza-Cortés José, L.;
+Côté Adrien, P.; Taylor Robert, E.; O'Keeffe, M.; Yaghi Omar, M.
+Designed synthesis of 3D covalent organic frameworks. Science 2007,
+316, 268−272.
+(17) Altundal, O. F.; Altintas, C.; Keskin, S. Can COFs replace
+MOFs in flue gas separation? High-throughput computational
+screening of COFs for CO2/N2 separation. J. Mater. Chem. A 2020,
+8, 14609−14623.
+(18) Song, Y.; Sun, Q.; Aguila, B.; Ma, S. Opportunities of covalent
+organic frameworks for advanced applications. Adv. Sci. 2019, 6,
+1801410.
+(19) Bao, Z.; Alnemrat, S.; Yu, L.; Vasiliev, I.; Ren, Q.; Lu, X.; Deng,
+S. Adsorption of ethane, ethylene, propane, and propylene on a
+magnesium-based metal-organic framework. Langmuir 2011, 27,
+13554−13562.
+(20) Ying, Y.; Peh, S. B.; Yang, H.; Yang, Z.; Zhao, D. Ultrathin
+covalent organic framework membranes via a multi-interfacial
+engineering strategy for gas separation. Adv. Mater. 2021, 2104946.
+
+(21) Baldwin, L. A.; Crowe, J. W.; Pyles, D. A.; McGrier, P. L.
+Metalation of a mesoporous three-dimensional covalent organic
+framework. J. Am. Chem. Soc. 2016, 138, 15134−15137.
+
+(22) He, C.; Wang, Y.; Chen, Y.; Wang, X.; Yang, J.; Li, L.; Li, J.
+Microregulation of pore channels in covalent-organic frameworks
+used for the selective and efficient separation of ethane. ACS Appl.
+Mater. Interfaces 2020, 12, 52819−52825.
+
+(23) Jin, F.; Lin, E.; Wang, T.; Geng, S.; Wang, T.; Liu, W.; Xiong,
+F.; Wang, Z.; Chen, Y.; Cheng, P.; Zhang, Z. Bottom-up synthesis of
+8-connected three-dimensional covalent organic frameworks for
+highly efficient ethylene/ethane separation. J. Am. Chem. Soc. 2022,
+144, 5643−5652.
+(24) Chang, Y.; Huang, H.; Zhu, H.; Zhao, Y.; Wang, L.; Sun, Y.;
+Zhong, C. Robust carbazole-based covalent triazine frameworks with
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.2c01385
+Ind. Eng. Chem. Res. 2022, 61, 11116−11123
+11122
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​61/​30/​11116/​12100241/​ie2c01385.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+defective ultramicropore structure for efficient ethane-selective
+ethane-ethylene separation. Chem. Eng. J. 2022, 427, 131726.
+
+(25) Jablonka, K. M.; Ongari, D.; Moosavi, S. M.; Smit, B. Big-data
+science in porous materials: Materials genomics and machine learning.
+Chem. Rev. 2020, 120, 8066−8129.
+
+(26) Tong, M.; Lan, Y.; Qin, Z.; Zhong, C. Computation-ready,
+experimental covalent organic framework for methane delivery:
+Screening and material design. J. Phys. Chem. C 2018, 122, 13009−
+13016.
+(27) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a
+consistent and reproducible database for adsorption evaluation in
+covalent−organic frameworks. ACS Cent. Sci. 2019, 5, 1663−1675.
+
+(28) Lan, Y.; Han, X.; Tong, M.; Huang, H.; Yang, Q.; Liu, D.;
+Zhao, X.; Zhong, C. Materials genomics methods for high-throughput
+construction of COFs and targeted synthesis. Nat. Commun. 2018, 9,
+5274.
+(29) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the structureproperty relationships of covalent organic frameworks for noble gas
+separations. Chem. Eng. Sci. 2017, 168, 456−464.
+
+(30) Yan, T.; Lan, Y.; Tong, M.; Zhong, C. Screening and design of
+covalent organic framework membranes for CO2/CH4 separation.
+ACS Sustainable Chem. Eng. 2019, 7, 1220−1227.
+
+(31) Willems, T. F.; Rycroft, C. H.; Kazi, M.; Meza, J. C.;
+Haranczyk, M. Algorithms and tools for high-throughput geometrybased analysis of crystalline porous materials. Microporous Mesoporous
+Mater. 2012, 149, 134−141.
+
+(32) Dubbeldam, D.; Calero, S.; Ellis, D. E.; Snurr, R. Q. Raspa:
+Molecular simulation software for adsorption and diffusion in flexible
+nanoporous materials. Mol. Simul. 2016, 42, 81−101.
+
+(33) Zeng, H.; Xie, X. J.; Xie, M.; Huang, Y. L.; Luo, D.; Wang, T.;
+Zhao, Y.; Lu, W.; Li, D. Cage-interconnected metal-organic
+framework with tailored apertures for efficient C2H6/C2H4 separation
+under humid conditions. J. Am. Chem. Soc. 2019, 141, 20390−20396.
+
+(34) Tong, M.; Yang, Q.; Xiao, Y.; Zhong, C. Revealing the
+structure−property relationship of covalent organic frameworks for
+CO2 capture from postcombustion gas: A multi-scale computational
+study. Phys. Chem. Chem. Phys. 2014, 16, 15189−15198.
+
+(35) Tong, M.; Yang, Q.; Ma, Q.; Liu, D.; Zhong, C. Few-layered
+ultrathin covalent organic framework membranes for gas separation: A
+computational study. J. Mater. Chem. A 2016, 4, 124−131.
+
+(36) Wick, C. D.; Martin, M. G.; Siepmann, J. I. Transferable
+potentials for phase equilibria. 4. United-atom description of linear
+and branched alkenes and alkylbenzenes. J. Phys. Chem. B 2000, 104,
+8008−8016.
+(37) Martin, M. G.; Siepmann, J. I. Transferable potentials for phase
+equilibria. 1. United-atom description of n-alkanes. J. Phys. Chem. B
+1998, 102, 2569−2577.
+(38) Yang, Q.; Liu, D.; Zhong, C.; Li, J.-R. Development of
+computational methodologies for metal−organic frameworks and
+their application in gas separations. Chem. Rev. 2013, 113, 8261−
+8323.
+(39) Pedregosa, F.; Varoquaux, G.; Gramfort, A.; Michel, V.;
+Thirion, B.; Grisel, O.; Blondel, M.; Prettenhofer, P.; Weiss, R.;
+Dubourg, V. Scikit-learn: Machine learning in python. J. Mach. Learn.
+Res. 2011, 12, 2825−2830.
+
+(40) Díaz-Gallifa, P.; Fabelo, O.; Pasán, J.; Cañadillas-Delgado, L.;
+Ramírez, M. A.; Gallardo, A. G.; Ruiz-Pérez, C. Synthesis and
+structural characterization of six Cu(II)-based coordination polymers
+using the thermally tunable 1,2,3,4-cyclobutanetetracarboxylic acid.
+CrystEngComm 2015, 17, 5081−5093.
+
+(41) Bae, Y.-S.; Snurr, R. Q. Development and evaluation of porous
+materials for carbon dioxide separation and capture. Angew. Chem.,
+Int. Ed. 2011, 50, 11586−11596.
+
+(42) Gulbalkan, H. C.; Haslak, Z. P.; Altintas, C.; Uzun, A.; Keskin,
+S. Assessing CH4/N2 separation potential of MOFs, COFs, IL/MOF,
+MOF/polymer, and COF/polymer composites. Chem. Eng. J. 2022,
+428, 131239.
+(43) Chen, W.; Li, M.; Peng, W.-L.; Huang, L.; Zhao, C.; Acharya,
+D.; Liu, W.; Zheng, A. Covalent organic framework shows high
+
+isobutene adsorption selectivity from C4 hydrocarbons: Mechanism
+of interpenetration isomerism and pedal motion. Green Energy
+Environ. 2022, 7, 296−306.
+
+(44) Basdogan, Y.; Sezginel, K. B.; Keskin, S. Identifying highly
+selective metal organic frameworks for CH4/H2 separations using
+computational tools. Ind. Eng. Chem. Res. 2015, 54, 8479−8491.
+
+(45) Ponraj, Y. K.; Borah, B. High-throughput computational
+screening of metal−organic frameworks for the separation of methane
+from ethane and propane. J. Phys. Chem. C 2021, 125, 1839−1854.
+
+(46) Karavias, F.; Myers, A. L. Isosteric heats of multicomponent
+adsorption: Thermodynamics and computer simulations. Langmuir
+1991, 7, 3118−3126.
+(47) Altintas, C.; Keskin, S. MOF adsorbents for flue gas separation:
+Comparison of material ranking approaches. Chem. Eng. Res. Des.
+2022, 179, 308−318.
+(48) Deng, X.; Yang, W.; Li, S.; Liang, H.; Shi, Z.; Qiao, Z. Largescale screening and machine learning to predict the computationready, experimental metal-organic frameworks for CO2 capture from
+air. Appl. Sci. 2020, 10, 569.
+
+(49) Yang, P.; Zhang, H.; Lai, X.; Wang, K.; Yang, Q.; Yu, D.
+Accelerating the selection of covalent organic frameworks with
+automated machine learning. ACS Omega 2021, 6, 17149−17161.
+
+(50) Wu, D.; Wang, C.; Liu, B.; Liu, D.; Yang, Q.; Zhong, C. Largescale computational screening of metal-organic frameworks for CH4/
+H2 separation. AlChE J. 2012, 58, 2078−2084.
+
+(51) Yang, Q.; Zhong, C. Molecular simulation of carbon dioxide/
+methane/hydrogen mixture adsorption in metal−organic frameworks.
+J. Phys. Chem. B 2006, 110, 17776−17783.
+
+(52) Yang, W.; Liang, H.; Peng, F.; Liu, Z.; Liu, J.; Qiao, Z.
+Computational screening of metal-organic framework membranes for
+the separation of 15 gas mixtures. Nanomaterials 2019, 9, 467.
+
+(53) Butler, K. T.; Davies, D. W.; Cartwright, H.; Isayev, O.; Walsh,
+A. Machine learning for molecular and materials science. Nature 2018,
+559, 547−555.
+(54) Gao, Q.; Li, A.-L.; Chen, X.; Lu, N.; Zhang, Y.-M.; Chen, L.-Z.
+A microporous metal−organic framework with triangular channels for
+C2H6/C2H4 adsorption separation. Sep. Purif. Technol. 2021, 276,
+119424.
+
+Industrial & Engineering Chemistry Research
+pubs.acs.org/IECR
+Article
+
+https://doi.org/10.1021/acs.iecr.2c01385
+Ind. Eng. Chem. Res. 2022, 61, 11116−11123
+11123
+
+Downloaded from pubs.​acs.​org/​iecred/​article-pdf/​61/​30/​11116/​12100241/​ie2c01385.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

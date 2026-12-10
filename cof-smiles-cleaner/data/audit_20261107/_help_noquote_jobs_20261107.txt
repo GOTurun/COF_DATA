@@ -1,0 +1,59 @@
+usage: noquote_jobs.py [-h] [--cands CANDS] --out OUT [--statuses STATUSES]
+                       [--cut-check] [--cut-dir CUT_DIR] [--no-holds]
+                       [--cut-report CUT_REPORT] [--held HELD]
+                       [--only-rows ONLY_ROWS]
+
+Package the quote-less rows' candidates into gate-1 jobs, optionally cut-
+checked. `noquote_evidence.py` scored the rows with the canonical matcher;
+this turns the statuses it is allowed to sell into the job format
+`apply_body_audit.py` reads (`{"idx", "doi", "src", "quote", "section"}`), one
+job per row, and keeps the rest on the human list. Default `--statuses auto`:
+`review`/`fix`/`conflict`/ `defer` are packaged only when a person says so,
+and when they are, the run tags them so a log never confuses a promoted row
+with an auto one. `--cut-check` is the two-step guard. `cut_si_jobs.py`
+answers a question the scorer does not ask - is this material *made* in this
+document, or is it only the ingredient the next step adds? - and a row whose
+document never makes it must not inherit a recipe. For every DOI in the queue
+the canonical cutter is run as its own process (env `DOI`, `SRC`, `ROWS`,
+`--out`); rows it refuses leave the queue with its reason. Which paragraph it
+cut is reported as `relation` but is *not* a veto: the cutter prefers the
+longest maker-run and often lands on a results sentence, so disagreement with
+the scored window goes to the review table as "两个候选段落", not to the reject
+pile. Four conservative holds are applied to every packaged quote whether or
+not the cutter ran: defer wording ("synthesized following a previous report",
+"studied in literature", "a protocol from Vitaku et al." - the recipe lives in
+another paper, and the canonical DEFER list misses those spellings), a
+publisher download banner, a figure/table label immediately in front of a
+quote that is not itself a procedure heading, and masthead text the two-column
+layout bled into the sentence. Each sends the row to the human list; none can
+ever release one. Read-only: it never writes the DB, and refuses `--apply`.
+python 工作_si_main/noquote_jobs.py --cands
+数据文件/_noquote_candidates_20261029.json --cut-check --out
+数据文件/_noquote_jobs_20261029.json python 工作_si_main/noquote_jobs.py --statuses
+auto,review --cut-check --out 数据文件/_noquote_jobs_probe.json
+
+options:
+  -h, --help            show this help message and exit
+  --cands CANDS
+  --out OUT
+  --statuses STATUSES   comma list of candidate statuses to package
+  --cut-check           drop rows the step-aware cutter will not make
+  --cut-dir CUT_DIR     where the cutter job files go (default: beside --out)
+  --no-holds            DIAGNOSTIC ONLY: package everything the statuses ask
+                        for and skip the cutter/defer/watermark filters, so
+                        gate 1 can be asked what it thinks of candidates that
+                        will never be written. The queue this writes is not a
+                        write queue.
+  --cut-report CUT_REPORT
+                        write the per-row cutter verdicts here so the review
+                        table can cite them instead of re-running the cutter
+  --held HELD           write every row that left the queue - cutter refusal
+                        or one of the conservative holds - with its reason and
+                        its quote. A human task that only exists in a terminal
+                        is not a list.
+  --only-rows ONLY_ROWS
+                        comma list of row indices to package; empty means
+                        every row the statuses ask for. A matcher change re-
+                        scores the whole population at once, but a write is
+                        approved per batch, so the queue has to be narrowable
+                        to the rows actually being written

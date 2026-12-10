@@ -1,0 +1,1249 @@
+Full Length Article
+
+Diffusion explorer for the COF space: Data-driven discovery of 
+high-performing COF membranes for gas separations
+
+Gokhan Onder Aksu , Seda Keskin *
+
+Department of Chemical and Biological Engineering, Koc University, Rumelifeneri Yolu, Sariyer 34450, Istanbul, Turkey
+
+A R T I C L E I N F O
+
+Keywords:
+Covalent organic frameworks
+Machine learning
+Molecular simulation
+Membrane
+Separation
+
+A B S T R A C T
+
+Covalent organic frameworks (COFs) have recently emerged as highly promising candidates for membrane-based 
+gas separations, exhibiting superior performance relative to conventional membrane materials. Nevertheless, the 
+rapidly expanding number of COFs renders the experimental evaluation of each material's membrane perfor­
+mance infeasible. In this study, we investigated the COF space comprising approximately 70,000 synthesized and 
+hypothetical materials using high-throughput molecular dynamics (MD) simulations and machine learning (ML) 
+for computing the diffusivities of CO2, CH4, H2, N2, and O2 gases. We generated an online toolbox by integrating 
+our ML models to estimate gas diffusivities of any given COF material in seconds. Using the ML-predicted dif­
+fusivities, gas permeabilities and selectivities of COF membranes were assessed for seven industrially relevant 
+separations; CO2/CH4, CO2/N2, H2/CO2, H2/N2, H2/CH4, O2/N2, N2/CH4. The performance of COF membranes 
+was compared to traditional membrane materials, and the most promising COFs were identified and analyzed 
+using molecular fingerprinting to reveal the critical structural and chemical features for accelerating the design 
+of next-generation COF membranes.
+
+Introduction
+
+Covalent organic frameworks (COFs) are highly promising materials 
+for membrane-based gas separation applications thanks to their distinct 
+structural features such as various pore sizes, high porosities, large 
+surface areas combined with their chemical diversity (Jones, 2022; Li 
+et al., 2020; Wang and Zhuang, 2019). Previous experimental and 
+computational studies investigating membrane-based gas separation 
+performances of COFs have predominantly focused on single-component 
+permeation of H2, CO2, N2, CH4 gases (Fan et al., 2018a, 2018b; Fu et al., 
+2016; Garberoglio and Vallauri, 2008; Keskin, 2012; Krishna and van 
+Baten, 2011a, b; Lu et al., 2015; Yang and Cao, 2012; Zeng et al., 2018). 
+These studies revealed that COFs can be promising alternatives for 
+membrane-based gas separations by achieving high permeabilities and 
+selectivities (Di et al., 2025).
+
+Since there are 1242 different types of synthesized COFs and several 
+thousands of hypothetical COFs (hypoCOFs) (De Vos et al., 2023; Deeg 
+et al., 2020; Lan et al., 2018; Mercado et al., 2018), experimental 
+fabrication and testing of membranes from each COF structure are 
+simply impossible. High-throughput computational screening (HTCS) 
+approach utilizing Grand Canonical Monte Carlo (GCMC) and Molecular
+
+Dynamics 
+(MD) 
+simulations 
+has 
+been 
+proposed 
+to 
+assess 
+membrane-based gas separation performances of large numbers of COFs 
+with the goal of identifying the most useful membrane candidates for 
+different types of gas separations (Aksu et al., 2020, 2022; Altundal 
+et al., 2020, 2021; Aydin et al., 2022; Boyd et al., 2017; Daglar and 
+Keskin, 2020; Feng et al., 2022; Gao et al., 2025; Gulbalkan et al., 2022; 
+Tong et al., 2018; Yan et al., 2018). For example, 298 CoRE COFs 
+(Computation-Ready Experimental COFs) were studied as membranes 
+for CO2/CH4 separation using GCMC and MD simulations at 10 bar, 298 
+K, and results showed that −F and −Cl functional groups increased the 
+membrane selectivities up to two orders of magnitude (Yan et al., 2018). 
+About 580 synthesized COFs and 120 hypoCOFs were examined for 
+membrane-based H2/N2, H2/CH4, and N2/CH4 separations at 1 bar, 298 
+K using HTCS and the results showed that hypoCOFs achieve compa­
+rable performances with synthesized COFs while both types of COF 
+membranes outperform polymeric membranes by achieving higher 
+permeabilities (Aydin et al., 2022). Our group screened ~300 CoRE 
+COFs for H2/CO2, CO2/N2, and CH4/N2 separations combining GCMC 
+and MD simulations, and reported that the top COF membranes for 
+H2/CO2 separation have large pores (>15 Å) and high porosities, while 
+the top COF membranes for CO2/N2 and CH4/N2 separations have
+
+* Corresponding author.
+E-mail address: skeskin@ku.edu.tr (S. Keskin).
+
+Contents lists available at ScienceDirect
+
+Carbon Capture Science & Technology
+
+journal homepage: www.elsevier.com/locate/ccst
+
+https://doi.org/10.1016/j.ccst.2025.100559
+Received 9 October 2025; Received in revised form 28 November 2025; Accepted 23 December 2025
+
+18 (2026) 100559
+
+Available online 24 December 2025 
+2772-6568/© 2025 The Authors. Published by Elsevier Ltd on behalf of Institution of Chemical Engineers (IChemE). This is an open access article under the CC 
+BY-NC-ND license ( http://creativecommons.org/licenses/by-nc-nd/4.0/ ).
+
+narrow pores (<10 Å) and low porosities (Aksu et al., 2020; Altundal 
+et al., 2020; Gulbalkan et al., 2022). HypoCOFs selected to have large 
+pore sizes were shown to outperform CoRE COFs by exhibiting high 
+H2/CO2 selectivities coupled with high H2 permeabilities at 10 bar and 
+298 K (Aksu et al., 2022).
+Advancing COF membrane applications requires accurate computa­
+tion of gas diffusion in COFs' pores. However, computing diffusion co­
+efficients for each gas and each COF material using brute-force GCMC 
+and MD simulations are computationally very costly and requires sig­
+nificant resources. Recent examples demonstrate the effective use of 
+machine learning (ML) for estimating different types of properties of 
+porous materials, including COFs (Ozcan et al., 2025; Park et al., 2024). 
+For example, i-C4H8 permeabilities and i-C4H8/C4H6 selectivities of 540 
+CoRE COF membranes were predicted by ML models, and results 
+revealed that pore size and porosity are very critical in determining COF 
+membranes' separation performance (Cao et al., 2022). 788 COF
+
+membranes were evaluated by using ML models for H2S/CH4 and 
+CO2/CH4 separations and results showed that structural properties, such 
+as porosity and pore volume, are very critical in determining gas 
+diffusion in COFs (Xin et al., 2024). ML models were developed to 
+predict He purification performance for 1142 CoRE COFs and results 
+revealed that COFs with high heat of adsorption values for He and high 
+surface area tend to achieve high He selectivities (Lang et al., 2025). 
+C3H6 and C3H8 diffusion rates of 1242 CoRE COFs were investigated by 
+ML algorithms and results showed that carbonyl and hydrogenated 
+groups in COFs favour gas diffusion (Pan et al., 2025).
+
+This literature review highlights that HTCS studies using GCMC and 
+MD simulations have been limited to synthesized COFs and a very small 
+subset of hypoCOFs (about 1000 structures) due to the high computa­
+tional cost of simulating thousands of materials. On the other hand, ML- 
+integrated HTCS studies targeted only synthesized COFs for membrane- 
+based separation of alkenes and alkanes. Therefore, the potential of the
+
+Fig. 1. Computational approach: (1) 69,784 different types of COFs were studied. (2) Structural, chemical, and gas-related descriptors were computed for each COF. 
+(3) MD simulations were performed for a subset of 1060 CoRE COFs and 6786 hypoCOFs. (4) ML models were developed to predict the gas diffusivities for the entire 
+COF space. (5) ML-predicted performance metrics were used to identify the top-performing COF membranes.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+2
+
+entire COF space composed of synthesized and hypothetical materials 
+remains still untapped for industrially important membrane-based sep­
+arations involving CO2, CH4, H2, N2, and O2 gases.
+
+Motivated from this gap, in this work, we proposed an ML framework 
+guided by molecular simulations to assess the diffusion and permeation 
+properties of various gases through the entire COF space. Diffusivities of 
+CO2, CH4, H2, N2, and O2 were computed at infinite dilution and 1 bar 
+for 1001 CoRE COFs and 68,404 hypoCOFs to generate the most 
+extensive COF-based gas diffusion dataset reported to date. The result­
+ing data were utilized to develop ML models capable of accurately 
+predicting gas diffusivities based on the structural, chemical, and gas- 
+related descriptors of COF materials. ML-predicted diffusivities were 
+finally used to assess permeabilities and selectivities of COF membranes 
+for seven important gas separations; CO2/CH4, CO2/N2, N2/CH4, H2/ 
+CO2, H2/N2, H2/CH4, O2/N2 corresponding to natural gas purification, 
+flue gas treatment, hydrogen recovery, and air separation. Finally, 
+structural and chemical properties of the most promising COF mem­
+branes, such as pore sizes and pore volumes, and types of linker subunits 
+were analyzed at the molecular level to guide the design of new COF 
+membranes.
+
+Computational details
+
+Fig. 1 presents an overview of our computational approach, which 
+integrates molecular simulations with ML to analyze the gas diffusion 
+properties of CoRE COFs and hypoCOFs. We focused on the latest 
+version of CoRE COF database (7th version) (Pan et al., 2025; Tong 
+et al., 2017) and hypoCOF database (Mercado et al., 2018), consisting of 
+1242 synthesized COFs and 69,840 hypoCOFs. Structural properties of 
+every single material, such as pore limiting diameter (PLD), the largest 
+cavity diameter (LCD), accessible surface area (Sacc), porosity (ϕ), and 
+pore volume (PV) were calculated using the Zeo++ software (version 
+0.3) (Willems et al., 2012) and materials with PLDs smaller than 3.8 Å 
+and Sacc values of zero were excluded to ensure the adsorption of all 
+gases in the pores. CoRE COFs containing metals were omitted to 
+maintain the consistency with the hypoCOF database. As a result of 
+these filtrations, we studied 1081 distinct CoRE COFs and 69,828 
+hypoCOFs. The charge equilibration method (Qeq) (Wilmer and Snurr, 
+2011) was used to assign the partial point charges of COFs before mo­
+lecular simulations and converged charge results were obtained for a 
+final set of 1060 CoRE COFs and 68,724 hypoCOFs. We also computed 
+the heats of adsorption (Qst) values of gas molecules for all COFs by 
+using the Widom insertion method with 50,000 cycles (Frenkel and 
+Smit, 2023).
+
+We first performed MD simulations using the RASPA software 
+(Dubbeldam et al., 2016) for 1060 CoRE COFs and 68,724 hypoCOFs to 
+compute the self-diffusivities of CO2, CH4, H2, N2 and O2 at infinite 
+dilution. For these simulations, we inserted 30 gas molecules into each 
+structure by switching off the gas-gas intermolecular interactions. We 
+then performed MD simulations for 1060 CoRE COFs and 6786 hypo­
+COFs to compute the self-diffusivities of CO2, CH4, H2, N2, and O2 at 1 
+bar, 298 K. These hypoCOFs were randomly selected to closely encom­
+pass all feature combinations of the large hypoCOF database. Figure S1 
+shows that infinite dilution diffusivities, heats of adsorption and surface 
+areas of randomly selected hypoCOFs have very similar distributions 
+compared to hypoCOF database. Additionally, Figure S2 shows the 
+comparison of the feature sets of CoRE COFs and selected hypoCOFs, 
+which will be used in the training of ML models, with the remaining 
+hypoCOFs.
+
+For example, Figure S2(a) shows that CoRE COFs (hypoCOFs) were 
+computed to have infinite dilution diffusivities of 7 × 10-6-4.7 × 10-3
+
+(2.4 × 10-7-9.1 × 10-3) cm2/s for CO2, 1.2 × 10-5-1.1 × 10-2 (1.9 ×
+10-6-1.9 × 10-2) cm2/s for CH4, 3.3 × 10-4-6.6 × 10-2 (2.3 × 10-4-7.7 
+× 10-2) cm2/s for H2, 3.1 × 10-5-1.3 × 10-2 (7.7 × 10-6-1.5 × 10-2) 
+cm2/s for N2, 3.6 × 10-5-1 × 10-2 (1.3 × 10-5-1.6 × 10-2) cm2/s for O2, 
+in agreement with the infinite dilution diffusivities computed for the
+
+unseen hypoCOF space. Figure S2(b) represents that combined range of 
+heat of adsorption values of CoRE COFs and selected hypoCOFs calcu­
+lated for CO2 (1.7-45.8 kJ/mol), CH4 (1-25.3 kJ/mol), H2 (0.1-6.4 kJ/ 
+mol), N2 (0.6-18.2 kJ/mol) and O2 (0.6-18.2 kJ/mol) closely match 
+those calculated for all hypoCOFs (2.9-39 kJ/mol for CO2, 1.7-30.5 kJ/ 
+mol for CH4, 0.2-7.1 kJ/mol for H2, 1-18.7 kJ/mol for N2, and 1-21.3 
+kJ/mol for O2). As shown in Figures S2(c-d), pore sizes (4.4-93 Å) and 
+pore volumes (0.3-41.8 cm3/g) of CoRE COFs and selected hypoCOFs 
+also encompass those of the remaining unseen hypoCOFs (4.8-87 Å and 
+0.4-22.2 cm3/g).
+To start up the MD simulations, the gas loadings corresponding to 
+each pressure, derived from GCMC simulations, were used as the initial 
+conditions. To model the gas-gas and gas-COF interactions, we utilized 
+Lennard-Jones (LJ) 12-6 potential and the Dreiding (Mayo et al., 1990) 
+force field for the framework atoms. CO2 was modeled as a three-site 
+linear, rigid molecule with a C-O bond length of 1.16 Å and partial 
+point charges located at the center of each site (Potoff and Siepmann, 
+2001). CH4 and H2 were modeled as single-site molecules (Buch, 1994; 
+Martin and Siepmann, 1998). N2 and O2 were represented as three-site 
+rigid molecules with N and O atoms at the two sites and the center of 
+mass with partial charges at the third site (Makrodimitris et al., 2001; 
+Mellot and Lignieres, 1997). The dimensions of the simulation box were 
+extended to at least 28 Å to accommodate a cut-off radius of 14 Å. 
+Electrostatic interactions between CO2, N2, O2 molecules and the COF 
+atoms were computed using the Columbic potential and the Ewald 
+summation (Ewald, 1921).
+
+All MD simulations were performed in the NVT ensemble using a 
+time step of 1 fs with 103, 5 × 104, and 5 × 106 cycles (106 cycles for 
+infinite dilution) allocated for initialization, equilibration, and produc­
+tion phases, respectively. COFs were assumed to be rigid during MD 
+simulations to reduce the computational cost and Nos´e-Hoover ther­
+mostat was applied (Evans and Holian, 1985). The mean-square 
+displacement data (MSD) of the gas molecules were obtained at the 
+end of MD simulations using the modified order-N algorithm which 
+utilizes blocking averages to reduce the statistical errors. The 
+self-diffusivities were calculated in each direction by the Einstein's 
+relation (Dubbeldam et al., 2016; Einstein, 1956). MSD profiles were 
+analyzed to identify the linear regions from which diffusivities were 
+extracted based on the slope of the trajectories. Directional trajectories 
+were discarded if their linear fit had a low R2 value (<0.8) or if their 
+diffusivities differed by more than three orders of magnitude from the 
+highest diffusion rate observed among the three directions. Additionally, 
+COFs exhibiting gas diffusivities <10-8 cm2/s, which represents the 
+threshold for accurately determining molecular diffusion using MD, 
+were discarded (Frenkel and Smit, 2023). As a result, we obtained the 
+diffusivities by averaging the values calculated in each direction for 
+1001 CoRE COFs and 6786 hypoCOFs at 1 bar.
+Given the extensive variety within the COF space, performing mo­
+lecular simulations for every material would demand considerable 
+computational costs. To overcome this issue, we developed ML models 
+by leveraging MD simulation data obtained for the gas diffusivities along 
+with structural, chemical, and gas-related descriptors of 1001 CoRE 
+COFs and 6786 hypoCOFs. Table S1 represents six structural features 
+(PLD, LCD, LCD-to-PLD ratio (LCD/PLD), Sacc, ϕ, and PV); seven 
+chemical features (elemental percentages of carbon, hydrogen, nitrogen, 
+oxygen, halogens, nonmetals, and metalloids extracted directly from 
+crystallographic information files (CIFs) of COF structures); and two gas- 
+related descriptors (heats of adsorption (Qst) and infinite dilution dif­
+
+fusivities (D0
+
+i ) for each gas species studied). Pearson correlation co­
+efficients 
+(r) 
+were 
+computed 
+to 
+systematically 
+analyse 
+interdependencies among these 15 descriptors and the target diffusion 
+data at 1 bar for all 1001 CoRE COFs and 6786 hypoCOFs, as shown in 
+Figure S3.
+
+We developed 5 ML models to predict CO2, CH4, H2, N2, and O2 
+diffusivities in COFs at 1 bar, 298 K using the tree-based pipeline
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+3
+
+optimization tool (TPOT) under the automated ML (AutoML) framework 
+(Le et al., 2020). Model selection was performed using regression al­
+gorithms sourced from the scikit-learn library. TPOT initializes and 
+conducts automated model selection and hyperparameter tuning via 
+genetic algorithm (evolutionary search). It selects a population of 50 
+pipelines and iteratively improves them over 10 different generations by 
+applying selection, crossover, and mutation operators to pipeline 
+structures and their hyperparameters. Each candidate pipeline is eval­
+uated exclusively on the training set using 5-fold cross-validation to 
+mitigate overfitting, and the cross-validated score serves as the fitness 
+criterion for evolution and model ranking. The search is performed over 
+TPOT's default library, allowing TPOT to jointly optimize (i) the 
+composition of preprocessing/modeling steps and (ii) hyperparameters 
+within those steps. After the search converges, the best-performing 
+pipeline is refit on the full training set and then assessed on an inde­
+pendent hold-out test set created via an 80 %/20 % split to provide an 
+unbiased estimate of generalization performance, as this test set is not 
+used during the TPOT evolutionary search.
+
+The predictive performance of the generated ML models was 
+assessed using statistical accuracy metrics, namely the coefficient of 
+determination (R2), mean absolute error (MAE), root-mean-square error 
+(RMSE), and Spearman's rank correlation coefficient (SRCC), as detailed 
+in Table S2. Based on these metrics, as shown in Table S3, a variety of 
+regression models were identified to accurately predict diffusivities, 
+which will be discussed in detail in subsequent sections by comparing 
+the ML predictions with the direct simulation results.
+
+Finally, the ML models were used to assess gas diffusivities of all
+
+COFs as an ultra-efficient and highly accurate alternative to direct MD 
+simulations. Using the ML-predicted diffusivity data, membrane-based 
+gas separation performance of COFs, gas permeabilities (P), and selec­
+tivities (Smem) were computed as detailed in Table S4 (Krishna and van 
+Baten, 2010; Wan et al., 2025). We studied CO2/CH4, CO2/N2, H2/CO2, 
+H2/N2, H2/CH4, O2/N2, and N2/CH4 separations and compared the 
+performance of the COFs with other membrane materials, such as 
+metal-organic frameworks (MOFs), zeolites, and polymers. Finally, we 
+identified the top-performing COF membranes exhibiting the highest 
+selectivities for target gas separations and performed a molecular-level 
+fingerprint analysis to unlock their key structural and chemical de­
+scriptors that lead to superior separation performance. For fingerprint 
+analysis, we used the Molecular Access Keys (MACCSKeys) (Durant 
+et al., 2002) substructure search method, implemented through RDKit 
+toolkit (Bento et al., 2020). The MACCSKeys method involves utilizing a 
+predetermined library of 167 distinct substructures, each defined using 
+Simplified Molecular Input Line Entry System (SMILES) Arbitrary Target 
+Specification (SMARTS) notation. For every top COF material examined, 
+we produced a binary output composed of "0″ and "1" digits as a 
+fingerprint, denoting the absence and presence of each MACCSKeys bit.
+
+Results and discussion
+
+Assessment of COF membranes by direct molecular simulations
+
+Fig. 2 presents gas permeabilities and selectivities of 1001 CoRE COF 
+and 6786 hypoCOF membranes directly computed by performing GCMC
+
+Fig. 2. Membrane selectivities and permeabilities of 1001 CoRE COFs (black circles) and 6786 hypoCOFs (colored circles) computed by molecular simulations for (a) 
+CO2/CH4, (b) CO2/N2, (c) H2/CO2, (d) H2/CH4, (e) H2/N2, (f) O2/N2 and (g) N2/CH4 separations. The solid black and blue lines trace the 2008 and 2019 Robeson 
+upper bounds for each separation, respectively.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+4
+
+and MD simulations for CO2/CH4, CO2/N2, H2/CO2, H2/N2, H2/CH4, 
+O2/N2 and N2/CH4 separations at 1 bar, 298 K. Thanks to their very high 
+porosities (0.41-0.99), both CoRE COFs and hypoCOFs offer signifi­
+cantly higher gas permeabilities than the polymer membranes. There­
+fore, we extrapolated the Robeson upper bounds to show that both CoRE 
+COF and hypoCOF membranes can exceed these upper bounds.
+
+For CO2 separations, shown in Figs. 2(a-b), CoRE COFs were 
+computed to have CO2 permeabilities of 2.8 × 104-2.1 × 106 Barrer with 
+CO2/CH4 and CO2/N2 selectivities of 0.2-7.8 and 0.2-9, respectively. 
+HypoCOFs achieve similar CO2 permeabilities of 1.6 × 104-2.1 × 106
+
+Barrer but higher CO2/CH4 and CO2/N2 selectivities of 0.2-19.8 and 
+0.1-26.9, respectively. 230 and 660 CoRE COFs were identified to be 
+CO2 selective for CO2/CH4 and CO2/N2 separations, respectively. 16 and 
+40 of them exceeded corresponding 2008 upper bounds designated for 
+CO2/CH4 and CO2/N2 separations, respectively, while only one CoRE 
+COF exceeded 2019 upper bound for only CO2/CH4 separation. On the 
+other side, 27 and 128 hypoCOFs surpassed 2008 upper bounds for CO2/ 
+CH4 and CO2/N2 separations, respectively, and there are two hypoCOFs 
+that exceed the more stringent 2019 upper bounds for both separations.
+
+To understand the contributions of adsorption and diffusion mech­
+anisms to the membrane performances of COFs, we computed adsorp­
+tion and diffusion selectivities separately for each material and 
+compared them in Figure S4(a). For CO2/CH4 separation, adsorption 
+selectivity (the ratio of gas uptakes computed at 1 bar by GCMC) of COFs 
+are greater than unity (1.2-17.5), demonstrating that adsorption always 
+favors CO2 over CH4, whereas diffusion selectivities are mostly less than 
+unity (0.03-3.9) since CH4 diffuses faster than CO2. Similarly for CO2/ 
+N2 separation, adsorption and diffusion selectivities were computed as 
+1.3-33.2 and 0.03-2, respectively, as shown in Figure S4(b). Because of 
+its stronger molecular interactions with the COF atoms, CO2 demon­
+strates higher adsorption, but reduced diffusivity compared to N2.
+
+Figs. 2(c-e) represent the performance of CoRE and hypoCOF 
+membranes for H2 separations. CoRE COFs have H2 permeabilities of 2.4 
+× 104-5.8 × 106 Barrer with H2/CO2, H2/CH4, H2/N2 selectivities of 
+0.1-19.2, 0.1-9.5, 0.2-12.3, respectively, while hypoCOF membranes 
+have selectivities of 0.1-10.5, 0.1-6.7, 0.2-11.7, respectively in addition 
+to H2 permeabilities of 1.8 × 104-8.9 × 106 Barrer. For all three sepa­
+rations, CoRE COFs outperform hypoCOFs in terms of selectivities, while 
+hypoCOFs achieve higher H2 permeabilities compared to CoRE COFs. An 
+important message from these figures is that the selectivity-permeability 
+trade-off is not observed for COF membranes, as the materials having 
+high H2 permeabilities also offer high H2 selectivities. Almost all COFs 
+exceed the 2008 upper bound thanks to their very high H2 permeabil­
+ities. Figures S4(c-e) show that diffusion is the main determinant of 
+membrane selectivity of COFs for H2 separations. Adsorption selectiv­
+ities of COFs are lower than unity (H2/CO2:6 × 10-3-0.79, H2/CH4: 
+0.01-0.86, H2/N2: 0.06-0.93) due to the weak molecular interactions 
+between H2 and COF atoms, while diffusion selectivities are generally 
+significantly larger than unity (H2/CO2:3.4-228, H2/CH4:1.5-155, H2/ 
+N2:1-69) thanks to low weight and small size of H2 compared to other 
+gases.
+
+O2/N2 separation performances of COF membranes are represented 
+in Fig. 2(f). CoRE COFs and hypoCOFs achieve selectivities of 0.3-3.9 
+and 0.2-11.5, while their O2 permeabilities were calculated in between 
+2.5 × 104-1.8 × 106 and 9.3 × 103-2.4 × 106 Barrer, respectively. About 
+two-third of both CoRE COFs and hypoCOFs are selective towards N2 
+over O2. Figure S4(f) shows that diffusion selectivity of both CoRE COFs 
+and hypoCOFs range in between 0.2-6.9, while adsorption selectivities 
+are generally close to unity (0.9-2.1) due to the very similar kinetic and 
+thermodynamics properties of these two molecules. About 50 COF 
+membranes and 176 hypoCOF membranes exceed the Robeson's upper 
+bound. Fig. 2(g) shows that COF membranes can be N2 or CH4 selective 
+depending on the material with N2/CH4 selectivities of 0.1-2.5 
+(0.02-5.7) for CoRE COFs (hypoCOFs). The adsorption and diffusion 
+selectivities were computed to be in between 0.2-0.9 and 0.1-18, 
+respectively, as shown in Figure S4(g), indicating that N2-selective COF
+
+membranes are governed by diffusion selectivities.
+
+To generate these selectivity-permeability graphs for the entire COF 
+space, diffusion data for the remaining 61,618 hypoCOFs is required. 
+However, producing diffusion data for such a large number of materials 
+through MD simulations is challenging as discussed before. Therefore, 
+we aimed to develop ML models that can efficiently and accurately 
+predict diffusion rates of five gases across the COF space, eliminating the 
+need for computationally intensive molecular simulations for each ma­
+terial. To develop the most accurate ML models, we first investigated the 
+relationships between CO2, CH4, H2, N2, and O2 diffusivities computed 
+by MD and materials' features in Fig. 3. H2, CO2, CH4, N2 and O2 gas 
+diffusivities of CoRE COFs were computed in the ranges of 2.7 ×
+10-4-4.8 × 10-2, 3.5 × 10-6-4.3 × 10-3, 9.4 × 10-6-1 × 10-2, 2.7 × 10-5- 
+1 × 10-2 and 3 × 10-5-7.9 × 10-3 cm2/s, while the ones for hypoCOFs 
+were computed in the ranges of 2 × 10-4-7.3 × 10-2,1.8 × 10-6-9.2 ×
+10-3, 3.3 × 10-6-1.6 × 10-2, 8.5 × 10-6-1.5 × 10-2, and 1 × 10-5-1.5 ×
+10-2 cm2/s, respectively. For both COF families, we observed that H2 is 
+fastest molecule followed by N2, CH4, O2, with CO2 being the slowest.
+
+Since calculating the infinite dilution diffusivity, D0
+
+i by MD is far less 
+computationally demanding than obtaining diffusivity at 1 bar (since 
+the former does not include the interactions between the gas molecules), 
+we adopted this parameter as a readily accessible gas-specific descriptor 
+to train our ML models. Figs. 3(a-b) highlight that D0
+
+i values of all gases 
+consistently show the highest correlations with diffusivities at 1 bar, 
+indicating that D0
+
+i is a key descriptor offering valuable initial insight into 
+gas diffusion in COFs. Figs. 3(c-d) show that heat of adsorption of gases 
+is inversely proportional to the diffusivities since gases having weak 
+interactions with COF atoms (Qst <10 kJ/mol) move easily in the pores 
+reaching high diffusion rates (>10-4 cm2/s). We also observed that CO2 
+molecules tend to interact much strongly with hypoCOFs (Qst up to 50 
+kJ/mol) compared to CoRE COFs (Qst up to 35 kJ/mol).
+
+Figs. 3(e-h) show that pore size and pore volume are the main 
+structural properties determining gas diffusivities as they also have a 
+Pearson correlation value >0.7, compared to other structural properties, 
+as shown in Figure S3. As LCD and pore volume increases to 40 Å and 5 
+cm3/g, there is a very steep increase in gas diffusivities (>10-4 cm2/s). A 
+high pore size and a higher accessible pore volume extend the mean free 
+path of adsorbates, diminishing gas-framework collisions and allowing 
+them to move faster inside the pores. We observed that pore volumes of 
+hypoCOFs are larger compared to the ones of CoRE COFs, leading to a lot 
+of materials with high gas self-diffusivities.
+
+ML models based on XG-Boost, ExtraTrees and RidgeCV algorithms 
+were trained using structural, chemical, and gas-related descriptors of 
+1001 CoRE COFs and 6786 hypoCOFs as input features with the loga­
+rithm of diffusivities simulated at 1 bar serving as the target variables. 
+Since diffusivity values of gases cover several orders of magnitude (10-7
+
+to 10-2 cm2/s), we applied a logarithmic transformation to obtain an 
+uniform target distribution. Fig. 4 compares ML-predicted and simulated 
+diffusivities and shows that for all gases both R2 and SRCC values of the 
+test sets exceed 0.9, indicating the accuracy of our models, as shown in 
+Table S5.
+
+The SHAP feature importance analysis given in Figure S5 shows that 
+the most important features are gas-related features; heat of adsorption 
+and infinite dilution diffusivities for all models. Structural features, pore 
+volume, porosity, surface area, and LCD are also important. For 
+example, high values of pore volumes and porosities combined with low 
+values of heat of adsorption are associated with high diffusivities. This 
+analysis between target data and features aligns with the simulation 
+results we discussed in Fig. 3, confirming that our ML models success­
+fully capture the fundamental relationships between materials' charac­
+teristics and gas diffusion rates.
+
+After showing the ML models' accurate prediction power, we used 
+these models to obtain gas diffusivities for the remaining 61,618 unseen 
+hypoCOFs at 1 bar, 298 K. Fig. 5 shows that ML-predicted diffusivities of 
+unseen hypoCOFs with respect to gas-related and structural features.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+5
+
+The diffusivities of CO2, CH4, H2, N2, and O2 molecules in hypoCOFs 
+were computed to be in the orders of 3.8 × 10-6-4.6 × 10-3, 1.3 ×
+10-5-9.4 × 10-3, 3.6 × 10-4-4.5 × 10-2, 2.2 × 10-5-8.7 × 10-3, and 2.1 
+× 10-5-8.3 × 10-3 cm2/s, respectively. The trends are very similar to 
+what we observed for CoRE COFs and seen hypoCOFs: There is a linear
+
+relationship between infinite dilution diffusivities and diffusivities at 1 
+bar (Fig. 5(a)), an inverse correlation between the isosteric heat of 
+adsorption and the self-diffusion coefficients (Fig. 5(b)), and gases tend 
+to diffuse faster in hypoCOFs with high pore volumes (>5 cm3/g) and 
+large pores (>25 Å) (Figs. 5(c-d)). This highlights that our ML models
+
+Fig. 3. Diffusivities of CO2, CH4, H2, N2, O2 computed at 1 bar (Di) for 1001 CoRE COFs and 6786 hypoCOFs with respect to the most correlated features; (a, b) 
+infinite dilution diffusivity, (c, d) heat of adsorption, (e, f) pore volume and (g, h) the largest cavity diameter.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+6
+
+effectively transferred the knowledge learned from CoRE COFs and seen 
+hypoCOFs to an entirely unseen hypoCOFs. Thus, we used these ML- 
+predicted diffusivities to compute the gas permeabilities and selectiv­
+ities of all COF membranes, composed of 1001 CoRE COFs and 68,404 
+hypoCOFs for CO2/CH4, CO2/N2, H2/CO2, H2/CH4, H2/N2, O2/N2 and 
+N2/CH4 separations.
+
+The mapping of all COF space in Fig. 6 showed that CoRE COF 
+membranes tend to be more selective for H2 separations while hypoCOF 
+membranes achieve higher selectivities for other separations. HypoCOF 
+membranes demonstrate higher CO2 permeabilities and comparable H2, 
+N2 and O2 permeabilities compared to CoRE COFs. Figs. 6(a-b) show 
+that ML-predicted CO2/CH4 and CO2/N2 membrane selectivities of COFs 
+change in between 0.1-6.4 and 0.1-13.8, respectively. 500 (1093) and 
+93 (137) COFs exceed the Robeson's 2008 and 2019 upper bounds for 
+CO2/CH4 (CO2/N2) separation. These results highlight that COFs have 
+the potential to outperform polymeric membranes for CO2 separations.
+
+Figs. 6(c-e) represent that H2/CO2, H2/CH4, H2/N2 selectivities of COF 
+membranes are in between 0.1-11.3, 0.1-6.1, 0.1-8.1, respectively. 
+Compared with the corresponding Robeson's 2008 upper bounds for 
+these three separations, 99.8 %, 99.8 %, and 99.7 % of COFs exceed the 
+selectivity-permeability tradeoff, underlining that COF membranes are 
+very promising for H2 purification applications. Fig. 6(f) shows that 
+25,327 COFs out of 69,405 are O2 selective over N2. Only 437 COFs can 
+surpass Robeson's upper bound due to low O2/N2 selectivities but 
+considering the difficulty of selective air separation, COFs still have 
+promise. Fig. 6(g) demonstrates that only 148 COF membranes achieve 
+N2 selectivity over CH4. On the other hand, 97.6 % of COFs surpassed 
+Robeson's upper bound for N2/CH4 separation thanks to their high N2 
+permeabilities (up to 3 × 106 Barrer) compared to polymers. These re­
+sults show that COFs stand out for their N2 permeabilities compared to 
+polymeric membranes, while they still suffer from low N2/CH4 mem­
+brane selectivities.
+
+Fig. 4. Comparison of ML-predicted and simulated (a) CO2, (b) CH4, (c) H2, (d) N2, (e) O2 diffusivities of 6229 COFs in the training set and 1558 COFs in the test set 
+at 1 bar, 298 K (for a total of 1001 CoRE and 6786 hypoCOFs). Green (red) symbols represent training (test) data.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+7
+
+To better assess the potential of COF membranes for gas separations, 
+we compared our result with the reported membrane performances of 
+MOFs and zeolites. For example, CO2, H2, CH4, N2 and O2 permeabilities 
+of 5599 CoRE MOFs were computed by GCMC and MD simulations as 
+175-1.8 × 106, 4.1 × 103-2.4 × 106, 1.3 × 103-6.2 × 106, 1.58 ×
+104-1.39 × 106, and 2.4 × 103-4 × 106 Barrer at 1 bar, respectively 
+(Daglar et al., 2022). Comparison with our data shows that COFs offer 
+higher gas permeabilities than these MOFs, which can be attributed to 
+their larger pore sizes and pore volumes. Selectivities of MOF mem­
+branes for CO2/CH4, CO2/N2, H2/CO2, H2/CH4, H2/N2, O2/N2 and 
+N2/CH4 separations were reported as 1.8 × 10-3-13, 1.6 × 10-3-14, 2.9 
+× 10-2-27, 5.1 × 10-2-338, 2.1 × 10-2-54.6, 1.7 × 10-2-50, and 
+0.13-22.2, showing that MOFs offer higher selectivities than COFs. >87, 
+000 synthetic and hypothetical zeolite structures were studied by MD 
+simulations and membrane selectivities up to 104 for CO2/CH4 and 107
+
+for CO2/N2 separations were reported with CO2 permeabilities 
+exceeding 106 Barrer (Kim et al., 2013). These findings suggest that 
+COFs can achieve comparable CO2 permeabilities but very low mem­
+brane selectivities relative to zeolites.
+
+We then ranked all COFs' based on their membrane selectivities and 
+identified the materials with the highest selectivities surpassing the 
+upper bounds. A hypothetical COF, linker100_C_linker84_C_tcb, was 
+identified as the top material for CO2/CH4 and N2/CH4 separations, 
+while another hypothetical COF, linker106_C_linker44_C_tcb, was 
+identified as the best candidate for CO2/N2 and O2/N2 separations. For 
+H2/N2, H2/CO2, and H2/CH4 separations, three different CoRE COFs, 
+namely TPB-BMTP-COF, TD-COF-1-AA, and COFTTA-BTPA-AA, were 
+found to offer the highest selectivities. Structural representations, fea­
+tures, and molecular fingerprints that we extracted for these COFs are 
+given in Fig. 7.
+
+Linker100_C_linker84_C_tcb framework consists of nitrogen-rich
+
+linkers (bit-62 and bit-80), which favour polar-adsorption sites that 
+preferentially adsorb CO2 over CH4 (Alenazi et al., 2025). This results in 
+high adsorption selectivity, contributing to overall CO2/CH4 membrane 
+selectivity (19.8). Linker106_C_linker44_C_qtz was identified as the best 
+material for CO2/N2 separation, which includes the same nitrogen-rich 
+linkers (bit-62 and bit-80) with addition of oxygen-bearing motifs 
+(bit-74), enhancing CO2 adsorption over N2 molecules. Overall, 
+adsorption is the main dominant factor in obtaining high membrane 
+selectivities for CO2 over other gas molecules in these two COFs. link­
+er100_C_linker84_C_tcb was also found to be the most selective material 
+for N2/CH4 separation (5.9). The high diffusion selectivity for N2 over 
+CH4, which can be attributed to the relatively narrow-pore structure of 
+this material, mainly contributes to its membrane selectivity. Link­
+er106_C_linker44_C_qtz has a similar narrow-pore structure favoring O2 
+diffusion over N2 leading to high O2/N2 membrane selectivity of 11.5. 
+Thus, we inferred that diffusion selectivity becomes the main determi­
+nant for N2/CH4 and O2/N2 separations for these two COF membranes.
+
+TPB-BMTP-COF, TD-COF-1-AA, and COFTTA-BTPA-AA which all 
+have large-pore structures with high pore volumes exhibited the highest 
+H2/N2, H2/CO2, and H2/CH4 membrane selectivities of 12.4, 19.2, and 
+9.5, respectively. For these separations, the main contributor was 
+diffusion, as large pores can facilitate rapid diffusion of H2 molecules 
+relative to larger and heavier N2, CO2, and CH4 molecules, in agreement 
+with the results of previous studies in the literature (Aksu et al., 2020, 
+2022; Avci et al., 2018). Linkers containing nitrogen and oxygen (bit-38, 
+bit-123, bit-133) favor the strong interactions of CO2 and N2 molecules, 
+limiting their diffusion rates as well in these three COFs.
+
+COFs exhibit comparable permeabilities but lower selectivities 
+compared to MOFs and zeolites. We note that selectivity can often be 
+improved through different strategies such as post-synthetic modifica­
+tion (functionalization of COFs) and making composite membranes that
+
+Fig. 5. ML-predicted diffusivities of CO2, CH4, H2, N2, and O2 computed at 1 bar (Di) for unseen 61,818 hypoCOFs with respect to the most correlated gas-related and 
+structural features; (a) infinite dilution diffusivity, (b) heat of adsorption, (c) pore volume and (d) the largest cavity diameter.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+8
+
+combines COFs with polymers or ionic liquids (Fan et al., 2018a; Li, Z. 
+et al., 2020; Rejali et al., 2023). For example, COFs decorated with 
+halogen groups, such as fluorine and chloride, were reported to achieve 
+high 
+CO2/CH4 
+selectivities 
+(Yan 
+et 
+al., 
+2018). 
+An 
+ionic 
+liquid-functionalized COF membrane was shown to exhibit higher 
+CO2/N2 selectivity than the pristine COF membrane, attributed to the 
+reduced pore size and enhanced electrostatic interactions (Liu et al., 
+2025). These examples support that the moderate membrane selectiv­
+ities of COFs are not a fundamental limitation. Structure-performance 
+relationships uncovered in this study, particularly the enhanced gas 
+selectivity arising from narrow pore sizes and N-enriched linkers in 
+COFs, can guide the rational design of next-generation COF membranes 
+with superior separation selectivities.
+
+Finally, we demonstrated the validation and the efficiency of our 
+computational approach integrating ML models with molecular simu­
+lations to predict gas transport properties through COFs. Fig. 8 shows the 
+comparison of gas diffusivities reported in the previous simulation 
+studies with the ones obtained from our simulations and ML predictions 
+for several COFs. Our simulated gas diffusivities are in a good agreement 
+with the previously reported simulation data, with minor discrepancies 
+attributable to variations in force field parameters, simulation software, 
+and charge assignment methodologies, particularly for CO2, used in 
+different studies. The most significant finding lies in the ML algorithms' 
+ability to maintain the accuracy while dramatically reducing the 
+computational time. For instance, TS-COF-2 material required 0.8 CPU 
+hours (CPUh) for GCMC simulations and 8.5 CPUh for MD calculations
+
+and reported to have CO2 and CH4 diffusivities of 2.9 × 10-4 and 6.8 ×
+10-4 cm2/s, respectively. Our ML models predicted similar values of 2.7 
+× 10-4 cm2/s and 7.2 × 10-4 cm2/s within seconds on using only; one 
+CPU of Intel Core i9-13900H, which is a workstation processor. This 
+time comparison represents a computational efficient improvement of 
+~104 fold. Thus, our ML-integrated methodology enables rapid material 
+screening by substantially reducing the time investment required for 
+material discovery.
+
+For the use of our diffusivity predictor by the COF community, we 
+developed an interactive web-based, publicly available toolbox at 
+https://cofspacediffusion.streamlit.app/, which provides easy access to 
+our ML models for rapid prediction of CO2, CH4, H2, N2 and O2 self- 
+diffusivities in any COF material. It enables the users to input struc­
+tural descriptors of their synthesized COF including pore sizes (PLD and 
+LCD), pore volume, and surface area, and elemental composition, to 
+obtain instantaneous predictions for their gas of interest. Additionally, 
+the toolbox features a batch-processing mode, allowing users to upload 
+comma-separated value (.csv) files containing required features defined 
+in our ML models for hundreds to thousands of COFs, facilitating effi­
+cient, large-scale estimation of gas diffusivities. All the data that we 
+produced in this work, including the details of the ML models are made 
+publicly available at github: https://github.com/gokhanonderaksu 
+/COFSpaceDiffusion
+
+We also compared our ML predictions with an experimentally re­
+ported COF membrane's data. For COF-300 membrane (Fu et al., 2016), 
+H2, CH4, and CO2 permeabilities were reported as 1.1 × 105, 3.2 × 104,
+
+Fig. 6. ML-predicted membrane selectivities and permeabilities of 1001 CoRE COFs (black circles) and 68,404 hypoCOFs (colored circles) for various gas separa­
+tions: (a) CO2/CH4, (b) CO2/N2, (c) H2/CO2, (d) H2/CH4, (e) H2/N2, (f) O2/N2 and (g) N2/CH4. The solid black and blue lines trace the 2008 and 2019 Robeson upper 
+bounds for each separation, respectively.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+9
+
+and 1.7 × 104 Barrer, respectively, while our ML-predicted permeabil­
+ities were calculated as 1.5 × 105, 1.6 × 105, and 3.4 × 105 Barrer. 
+ML-predicted H2 permeability agrees well with experiments; however, 
+CO2 and CH4 permeabilities were overestimated by ML, which may be 
+attributed to the assumptions in our simulations, such as modelling 
+COFs as rigid, defect-free, and perfect crystals which may lead to higher 
+permeabilities (Daglar et al., 2021). It is important to note that our ML 
+predictions showed that almost all CoRE COFs (972, 1001 and 1001) and 
+hypoCOFs (68,189, 68,398, and 68,403) can achieve higher H2, CH4, 
+and CO2 permeabilities than COF-300 membrane. This result highlights 
+the strong potential of both fabricating COF membranes from existing 
+materials and synthesizing hypothetical COFs for membrane applica­
+tions. We note that a key aspect of hypoCOF database is that the un­
+derlying framework-construction workflow was benchmarked against 
+known COFs, such as COF-300, by verifying that simulated X-ray 
+diffraction patterns reproduce the corresponding experimental spectra 
+(Mercado et al., 2018). Therefore, we expect that at least a subset of the 
+computationally identified high performing hypoCOFs can be experi­
+mentally synthesized in the future.
+
+COF-300 was also utilized as a filler in Pebax to make mixed matrix
+
+membranes (MMMs) (Cheng et al., 2019). CO2 and N2 permeabilities of 
+COF-300/Pebax MMM were experimentally measured as 125 and 2.2 
+Barrer, respectively. We used our ML-predicted CO2 and N2 permeabil­
+ities values and applied the Maxwell model (Bouma et al., 1997) to 
+compute the gas permeabilities and selectivity of COF-300/Pebax MMM. 
+The ML-predicted CO2 permeability was 143 Barrer and N2 permeability 
+was 3 Barrer, both in good agreement with experiments. Similarly, 
+ML-predicted CO2/N2 selectivity was 47.7, closely matches the experi­
+mentally reported value of 56.6. These comparisons highlight that our 
+ML models can accurately and efficiently predict the gas separation 
+performance of COF membranes and COF/polymer MMMs.
+
+Finally, we discussed the methodological assumptions that we used 
+in our work: Our molecular simulations were performed using rigid 
+frameworks considering the very large computational expense of 
+including flexibility for thousands of COFs. Molecular simulations 
+showed that flexibility can either enhance or decrease selectivity 
+depending on the material's pore features (Witman et al., 2017). Flex­
+ibility was shown to have more pronounced effect on the transport of 
+large gas molecules in narrow-pored materials (<5 Å) (Chokbunpiam 
+et al., 2013; Haldoupis et al., 2012; Pan et al., 2025; Verploegh et al.,
+
+Fig. 7. Detailed chemical analysis of the top COFs having the highest membrane selectivities and exceeding Robeson's upper bounds. Grey, blue, red and white 
+atoms signify carbon, nitrogen, oxygen and hydrogen atoms in the structures, respectively.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+10
+
+2015; Witman et al., 2017). Such structures constitute only a minor 
+fraction (<1 %) of our COF database (243 materials among 69,405 
+COFs) therefore, we expect that rigid framework assumption is reason­
+able for our material space. We focused on infinite-dilution and 
+single-component gas diffusivities to save computational time, drawing 
+on previous works showing that these descriptors remain informative 
+and correlate well with multicomponent, pressure-driven membrane 
+separation performance (Altintas and Keskin, 2018; Avci et al., 2018; 
+Daglar and Keskin, 2018; Velioglu and Keskin, 2019). We calculated gas 
+diffusion properties for ideal, defect-free, perfect COF crystals. The 
+presence of intra-crystalline defects can create nonselective pathways 
+for gases and cause differences in measured separation performance
+
+compared to idealized molecular simulations (Qian et al., 2020).
+
+Stability and scalability are also critical for utilizing COF membranes 
+in practical applications. Gas feeds may contain impurities such as water 
+vapor or acidic gases that can affect the long-term membrane stability. 
+Chemical stability of COFs is reported to be strong, attributable to their 
+covalent bonds, as they have resistance in boiling water and at strong 
+acid/base conditions (Hao and Jia, 2023). Recent reviews highlighted 
+scalable fabrication routes for producing large-area, mechanically 
+robust COF membranes, which can show sustained performance over 
+prolonged cyclic operations and under chemically harsh conditions 
+(Eliasson et al., 2025; Hao and Jia, 2023; Wang et al., 2025). Overall, we 
+suggest that the membrane candidates identified through our
+
+Fig. 8. Comparison of gas diffusivities computed by molecular simulations reported in the literature (Keskin, 2012; Yang and Cao, 2012; Zeng et al., 2018), our 
+molecular simulations and ML-predictions.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+11
+
+computational screening should undergo further process-level tests and 
+stability assessments.
+
+Conclusion
+
+In this work, we introduced the largest dataset for gas transport 
+properties and membrane-based gas separation performances of the 
+entire COF space composed of 1001 synthesized and 68,404 hypothet­
+ical structures. We generated over 4 million data points for structural, 
+chemical, gas-related features of COF membranes in addition to their gas 
+diffusion rates, permeabilities, and selectivities. Diffusivities of CO2, 
+CH4, H2, N2 and O2 gases were computed using molecular simulations 
+and ML algorithms and then used to evaluate permeabilities and selec­
+tivities of the COF membranes for seven industrially important gas 
+separation processes: CO2/CH4, CO2/N2, H2/CO2, H2/CH4, H2/N2, O2/ 
+N2 and N2/CH4. Hundreds of thousands of COFs were identified to 
+exceed the Robeson's upper bound thanks to their high gas permeabil­
+ities for these separations, outperforming traditional polymeric mem­
+branes. Comparisons with MOFs and zeolites revealed that COFs offer 
+higher gas permeabilities but generally lower membrane selectivities 
+than these porous crystal materials. The top COF membranes were 
+studied at the molecular-level and results showed that materials having 
+bits with nitrogen-rich rings, oxygen-bearing motifs and narrow pore 
+sizes are good candidates for selective CO2 separation whereas materials 
+having large pore sizes are better for selective separation of H2. To 
+facilitate the broader application of our ML models, we provided an 
+interactive, publicly accessible online toolbox, https://cofspacediffu 
+sion.streamlit.app/, allowing accurate prediction of gas diffusivities in 
+COFs. This tool facilitates rapid material screening by significantly 
+shortening the time required for material discovery, not only in gas 
+separation but also in a wide range of COF-based applications where gas 
+transport properties play a critical role, such as catalysis.
+
+CRediT authorship contribution statement
+
+Gokhan Onder Aksu: Writing - review & editing, Writing - original 
+draft, Software, Methodology, Formal analysis, Data curation. Seda 
+Keskin: Writing - review & editing, Writing - original draft, Supervi­
+sion, Project administration, Methodology, Funding acquisition, 
+Conceptualization.
+
+Declaration of competing interest
+
+The authors declare the following financial interests/personal re­
+lationships which may be considered as potential competing interests:
+
+Seda Keskin reports financial support was provided by European 
+Commission. If there are other authors, they declare that they have no 
+known competing financial interests or personal relationships that could 
+have appeared to influence the work reported in this paper.
+
+Acknowledgments
+
+S.K. acknowledges funding by the European Union (ERC, STARLET, 
+101124002). Views and opinions expressed are, however, those of the 
+authors only and do not necessarily reflect those of the European Union 
+or the European Research Council Executive Agency. Neither the Eu­
+ropean Union nor the granting authority can be held responsible for 
+them.
+
+Supplementary materials
+
+Supplementary material associated with this article can be found, in 
+the online version, at doi:10.1016/j.ccst.2025.100559.
+
+Supporting Information: Box plots showing structural and gas- 
+related feature distributions for selected hypoCOFs versus all hypo­
+COFs and CoRE and hypoCOF training subsets versus the remaining
+
+hypoCOFs; correlation matrix for features of CoRE COFs and hypoCOFs; 
+adsorption, membrane, and diffusion selectivities of CoRE COFs and 
+hypoCOFs for related gas separations; SHAP analysis showing feature 
+importance for ML models; list of descriptors used in ML models; sta­
+tistical and performance metrics; ML models, their hyperparameters, 
+and accuracy evaluations.
+
+References
+
+Aksu, G.O., Daglar, H., Altintas, C., Keskin, S., 2020. Computational selection of high-
+
+performing covalent organic frameworks for adsorption and membrane-based CO2/ 
+H2 separation. J. Phys. Chem. C 124, 22577-22590. https://doi.org/10.1021/acs. 
+jpcc.0c07062.
+Aksu, G.O., Erucar, I., Haslak, Z.P., Keskin, S., 2022. Accelerating discovery of COFs for
+
+CO2 capture and H2 purification using structurally guided computational screening. 
+Chem. Eng. J. 427, 131574. https://doi.org/10.1016/j.cej.2021.131574.
+Alenazi, M.H., Helal, A., Khan, M.Y., Khalil, A., Khan, A., Usman, M., Zahir, M.H., 2025.
+
+Covalent organic frameworks (COFs) for CO2 utilizations. Carbon Capture Sci. 
+Technol., 100365 https://doi.org/10.1016/j.ccst.2025.100365.
+Altintas, C., Keskin, S., 2018. Molecular simulations of MOF membranes and
+
+performance predictions of MOF/polymer mixed matrix membranes for CO2/CH4 
+separations. ACS Sustain. Chem. Eng. 7 (2), 2739-2750. https://doi.org/10.1021/ 
+acssuschemeng.8b05832.
+Altundal, O.F., Altintas, C., Keskin, S., 2020. Can COFs replace MOFs in flue gas
+
+separation? High-throughput computational screening of COFs for CO2/N2 
+separation. J. Mater. Chem. A 8, 14609-14623. https://doi.org/10.1039/ 
+D0TA04574H.
+Altundal, O.F., Haslak, Z.P., Keskin, S., 2021. Combined GCMC, MD, and DFT approach
+
+for unlocking the performances of COFs for methane purification. Ind. Eng. Chem. 
+Res. 60, 12999-13012. https://doi.org/10.1021/acs.iecr.1c01742.
+Avci, G., Velioglu, S., Keskin, S., 2018. High-throughput screening of MOF adsorbents
+
+and membranes for H2 purification and CO2 capture. ACS Appl. Mater. Interfaces 10 
+(39), 33693-33706. https://doi.org/10.1021/acsami.8b12746.
+Aydin, S., Altintas, C., Keskin, S., 2022. High-throughput screening of COF membranes
+
+and COF/polymer MMMs for helium separation and hydrogen purification. ACS 
+Appl. Mater. Interfaces 14 (18), 21738-21749. https://doi.org/10.1021/ 
+acsami.2c04016.
+Bento, A.P., Hersey, A., F´elix, E., Landrum, G., Gaulton, A., Atkinson, F., Bellis, L.J., De
+
+Veij, M., Leach, A.R., 2020. An open source chemical structure curation pipeline 
+using RDKit. J. Cheminformat. 12 (1), 51.
+Bouma, R., Checchetti, A., Chidichimo, G., Drioli, E., 1997. Permeation through a
+
+heterogeneous membrane: the effect of the dispersed phase. J. Membr. Sci. 128 (2), 
+141-149. https://doi.org/10.1016/S0376-7388(96)00303-1.
+Boyd, P.G., Lee, Y., Smit, B., 2017. Computational development of the nanoporous
+
+materials genome. Nat. Rev. Mater. 2, 1-15. https://doi.org/10.1038/ 
+natrevmats.2017.37.
+Buch, V., 1994. Path integral simulations of mixed para-D2 and ortho-D2 clusters: the
+
+orientational effects. J. Chem. Phys. 100, 7610-7629. https://doi.org/10.1063/ 
+1.466854.
+Cao, X., He, Y., Zhang, Z., Sun, Y., Han, Q., Guo, Y., Zhong, C., 2022. Predicting of
+
+covalent organic frameworks for membrane-based isobutene/1,3-butadiene 
+separation: combining molecular simulation and machine learning. Chem. Res. Chin. 
+Univ. 38 (2), 421-427. https://doi.org/10.1007/s40242-022-1452-z.
+Cheng, Y., Zhai, L., Ying, Y., Wang, Y., Liu, G., Dong, J., Ng, D.Z., Khan, S.A., Zhao, D.,
+
+2019. Highly efficient CO2 capture by mixed matrix membranes containing three- 
+dimensional covalent organic framework fillers. J. Mater. Chem. A 7 (9), 
+4549-4560. https://doi.org/10.1039/C8TA10333J.
+Chokbunpiam, T., Chanajaree, R., Saengsawang, O., Reimann, S., Chmelik, C.,
+
+Fritzsche, S., Caro, J., Remsungnen, T., Hannongbua, S., 2013. The importance of 
+lattice flexibility for the migration of ethane in ZIF-8: molecular dynamics 
+simulations. Micropor Mesopor Mat 174, 126-134. https://doi.org/10.1016/j. 
+micromeso.2012.12.047.
+Daglar, H., Aydin, S., Keskin, S., 2022. MOF-based MMMs breaking the upper bounds of
+
+polymers for a large variety of gas separations. Sep. Purif. Technol. 281, 119811. 
+https://doi.org/10.1016/j.seppur.2021.119811.
+Daglar, H., Erucar, I., Keskin, S., 2021. Recent advances in simulating gas permeation
+
+through MOF membranes. Mater. Adv. 2 (16), 5300-5317. https://doi.org/10.1039/ 
+D1MA00026H.
+Daglar, H., Keskin, S., 2018. Computational screening of metal-Organic frameworks for
+
+membrane-based CO2/N2/H2O separations: best materials for flue gas separation. 
+J. Phys. Chem. C 122 (30), 17347-17357. https://doi.org/10.1021/acs. 
+jpcc.8b05416.
+Daglar, H., Keskin, S., 2020. Recent advances, opportunities, and challenges in high-
+
+throughput computational screening of MOFs for gas separations. Coord. Chem. Rev. 
+422, 213470. https://doi.org/10.1016/j.ccr.2020.213470.
+De Vos, J.S., Borgmans, S., Van Der Voort, P., Rogge, S.M., Van Speybroeck, V., 2023.
+
+ReDD-COFFEE: a ready-to-use database of covalent organic framework structures 
+and accurate force fields to enable high-throughput screenings. J. Mater. Chem. A 
+11, 7468-7487. https://doi.org/10.1039/D3TA00470H.
+Deeg, K.S., Damasceno Borges, D., Ongari, D., Rampal, N., Talirz, L., Yakutovich, A.V.,
+
+Huck, J.M., Smit, B., 2020. In Silico discovery of covalent organic frameworks for 
+carbon capture. ACS Appl. Mater. Interfaces 12, 21559-21568. https://doi.org/ 
+10.1021/acsami.0c01659.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+12
+
+Di, Z., Su, W., Li, S., Zhong, S., Liu, W., Li, J., 2025. Covalent organic framework
+
+membranes for CO2 separation: recent advances and challenges. Chem. Commun. 61 
+(77), 14795-14813. https://doi.org/10.1039/D5CC03551A.
+Dubbeldam, D., Calero, S., Ellis, D.E., Snurr, R.Q., 2016. RASPA: molecular simulation
+
+software for adsorption and diffusion in flexible nanoporous materials. Mol. Simul. 
+42, 81-101. https://doi.org/10.1080/08927022.2015.1010082.
+Durant, J.L., Leland, B.A., Henry, D.R., Nourse, J.G., 2002. Reoptimization of MDL keys
+
+for use in drug discovery. J. Chem. Inf. Comput. Sci. 42 (6), 1273-1280. https://doi. 
+org/10.1021/ci010132r.
+Einstein, A., 1956. Investigations On the Theory of the Brownian Movement. Courier
+
+Corporation.
+Eliasson, K., Jiang, F., Åhl´en, M., Strømme, M., Xu, C., 2025. Scalable and versatile
+
+fabrication of free-standing covalent organic framework membranes with tunable 
+microstructure for molecular separation. J. Am. Chem. Soc. 147 (32), 29271-29281. 
+https://doi.org/10.1021/jacs.5c08788.
+Evans, D.J., Holian, B.L., 1985. The Nose-Hoover thermostat. J. Chem. Phys. 83 (8),
+
+4069-4074. https://doi.org/10.1063/1.449071.
+Ewald, P.P., 1921. Evaluation of optical and electrostatic lattice potentials. Ann. Phys.
+
+369, 253-287. https://doi.org/10.1002/andp.19213690304.
+Fan, H., Mundstock, A., Feldhoff, A., Knebel, A., Gu, J., Meng, H., Caro, J.r., 2018a.
+
+Covalent organic Framework-Covalent organic framework bilayer membranes for 
+highly selective gas separation. J. Am. Chem. Soc. 140 (32), 10094-10098. https:// 
+doi.org/10.1021/jacs.8b05136.
+Fan, H., Mundstock, A., Gu, J., Meng, H., Caro, J., 2018b. An Azine-linked covalent
+
+organic framework ACOF-1 membrane for highly selective CO2/CH4 separation. 
+J. Mater. Chem. A 6 (35), 16849-16853. https://doi.org/10.1039/C8TA05641B.
+Feng, M., Cheng, M., Deng, J., Ji, X., Zhou, L., Dang, Y., Bi, K., Dai, Z., Dai, Y., 2022.
+
+High-throughput computational screening of covalent−organic framework 
+membranes for helium purification. Results Eng 15, 100538. https://doi.org/ 
+10.1016/j.rineng.2022.100538.
+Frenkel, D., Smit, B., 2023. Understanding Molecular Simulation: From Algorithms to
+
+Applications. Elsevier.
+Fu, J., Das, S., Xing, G., Ben, T., Valtchev, V., Qiu, S., 2016. Fabrication of COF-MOF
+
+composite membranes and their highly selective separation of H2/CO2. J. Am. Chem. 
+Soc. 138 (24), 7673-7680. https://doi.org/10.1021/jacs.6b03348.
+Gao, Z., Wang, H., Qu, Z., Tang, Z., 2025. High-throughput screening of covalent organic
+
+framework membranes separation for hydrogen from hydrogen-blended natural gas. 
+Appl. Therm. Eng. 271, 126333. https://doi.org/10.1016/j. 
+applthermaleng.2025.126333.
+Garberoglio, G., Vallauri, R., 2008. Adsorption and diffusion of hydrogen and methane in
+
+2D covalent organic frameworks. Micropor. Mesopor. Mat. 116 (1-3), 540-547. 
+https://doi.org/10.1016/j.micromeso.2008.05.023.
+Gulbalkan, H.C., Haslak, Z.P., Altintas, C., Uzun, A., Keskin, S., 2022. Assessing CH4/N2
+
+separation potential of MOFs, COFs, IL/MOF, MOF/polymer, and COF/polymer 
+composites. Chem. Eng. J. 428, 131239. https://doi.org/10.1016/j. 
+cej.2021.131239.
+Haldoupis, E., Watanabe, T., Nair, S., Sholl, D.S., 2012. Quantifying large effects of
+
+framework flexibility on diffusion in MOFs: CH4 and CO2 in ZIF-8. ChemPhysChem 
+13 (15), 3449-3452. https://doi.org/10.1002/cphc.201200529.
+Hao, S., Jia, Z., 2023. Covalent organic frameworks membranes: fabrication and
+
+applications. Micropor. Mesopor. Mat. 361, 112742. https://doi.org/10.1016/j. 
+micromeso.2023.112742.
+Jones, C.W., 2022. Metal-Organic frameworks and covalent organic frameworks:
+
+emerging advances and applications. JACS Au 2 (7), 1504-1505. https://doi.org/ 
+10.1021/jacsau.2c00376.
+Keskin, S., 2012. Adsorption, diffusion, and separation of CH4/H2 mixtures in covalent
+
+organic frameworks: molecular simulations and theoretical predictions. J. Phys. 
+Chem. C 116 (2), 1772-1779. https://doi.org/10.1021/jp209804x.
+Kim, J., Abouelnasr, M., Lin, L.-C., Smit, B., 2013. Large-scale screening of zeolite
+
+structures for CO2 membrane separations. J. Am. Chem. Soc. 135 (20), 7545-7552. 
+https://doi.org/10.1021/ja400267g.
+Krishna, R., van Baten, J.M., 2010. In Silico screening of Zeolite membranes for CO2
+
+capture. J. Membr. Sci. 360 (1-2), 323-333. https://doi.org/10.1016/j. 
+memsci.2010.05.032.
+Krishna, R., van Baten, J.M., 2011a. Investigating the validity of the Knudsen
+
+prescription for diffusivities in a mesoporous covalent organic framework. Ind. Eng. 
+Chem. Res. 50 (11), 7083-7087. https://doi.org/10.1021/ie200277z.
+Krishna, R., van Baten, J.M., 2011b. Maxwell-Stefan modeling of slowing-down effects in
+
+mixed gas permeation across porous membranes. J. Membr. Sci. 383 (1-2), 289-300. 
+https://doi.org/10.1016/j.memsci.2011.08.067.
+Lan, Y., Han, X., Tong, M., Huang, H., Yang, Q., Liu, D., Zhao, X., Zhong, C., 2018.
+
+Materials genomics methods for high-throughput construction of COFs and targeted 
+synthesis. Nat. Commun. 9 (1), 5274. https://doi.org/10.1038/s41467-018-07720- 
+x.
+Lang, Y., Sun, L., Pan, Y., Xu, M., Zhai, D., Liu, J., Deng, W., Yang, L., 2025. A universal
+
+model for predicting helium separation in covalent organic frameworks and 
+metal-Organic frameworks. Chem. Eng. Sci. 305, 121175. https://doi.org/10.1016/ 
+j.ces.2024.121175.
+Le, T.T., Fu, W., Moore, J.H., 2020. Scaling tree-based automated machine learning to
+
+biomedical big data with a feature set selector. Bioinformatics 36 (1), 250-256. 
+https://doi.org/10.1093/bioinformatics/btz470.
+Li, X., Cai, S., Sun, B., Yang, C., Zhang, J., Liu, Y., 2020a. Chemically robust covalent
+
+organic frameworks: progress and perspective. Matter 3, 1507-1540. https://doi. 
+org/10.1016/j.matt.2020.09.007.
+Li, Z., He, T., Gong, Y., Jiang, D., 2020b. Covalent organic frameworks: pore design and
+
+interface engineering. Acc. Chem. Res. 53 (8), 1672-1685.
+
+Liu, H., Zeng, S., Li, Z., Zhang, D., Liang, X., Ma, H., Wang, J., Pan, Q., Wang, J., Fu, J.,
+
+2025. Ionic liquid functionalized covalent organic framework membranes for 
+efficient CO2/N2 separation. J. Membr. Sci., 124167 https://doi.org/10.1016/j. 
+memsci.2025.124167.
+Lu, H., Wang, C., Chen, J., Ge, R., Leng, W., Dong, B., Huang, J., Gao, Y., 2015. A novel
+
+3D covalent organic framework membrane grown on a porous α-Al2O3 substrate 
+under solvothermal conditions. ChemComm 51 (85), 15562-15565. https://doi.org/ 
+10.1039/C5CC06742A.
+Makrodimitris, K., Papadopoulos, G.K., Theodorou, D.N., 2001. Prediction of permeation
+
+properties of CO2 and N2 through silicalite via molecular simulations. J. Phys. Chem. 
+B 105, 777-788. https://doi.org/10.1021/jp002866x.
+Martin, M.G., Siepmann, J.I., 1998. Transferable potentials for phase equilibria. 1.
+
+United-atom description of n-alkanes. J. Phys. Chem. B 102, 2569-2577. https://doi. 
+org/10.1021/jp972543. +. 
+Mayo, S.L., Olafson, B.D., Goddard, W.A., 1990. DREIDING: a generic force field for
+
+molecular simulations. J. Phys. Chem. 94, 8897-8909. https://doi.org/10.1021/ 
+j100389a010.
+Mellot, C., Lignieres, J., 1997. Monte Carlo simulations of N2 and O2 adsorption in
+
+Silicalite and CaLSX zeolites. Mol. Simul. 18, 349-365. https://doi.org/10.1080/ 
+08927029708024130.
+Mercado, R., Fu, R.-S., Yakutovich, A.V., Talirz, L., Haranczyk, M., Smit, B., 2018. In
+
+Silico design of 2D and 3D covalent organic frameworks for methane storage 
+applications. Chem. Mater. 30, 5069-5086. https://doi.org/10.1021/acs. 
+chemmater.8b01425.
+Ozcan, A., Coudert, F.-X., Rogge, S.M., Heydenrych, G., Fan, D., Sarikas, A.P., Keskin, S.,
+
+Maurin, G., Froudakis, G.E., Wuttke, S., 2025. Artificial intelligence paradigms for 
+next-generation metal-Organic framework research. J. Am. Chem. Soc. 147 (27), 
+23367-23380. https://doi.org/10.1021/jacs.5c08214.
+Pan, R., Tu, X., Ma, X., Liu, L., Yan, T., Tong, M., 2025. Interpretable machine learning on
+
+C3H6 and C3H8 diffusion in covalent organic frameworks: incorporating the effects of 
+framework flexibility. Chem. Eng. Sci. 310, 121520. https://doi.org/10.1016/j. 
+ces.2025.121520.
+Park, J., Kim, H., Kang, Y., Lim, Y., Kim, J., 2024. From data to discovery: recent trends
+
+of machine learning in metal-Organic frameworks. JACS Au 4 (10), 3727-3743. 
+https://doi.org/10.1021/jacsau.4c00618.
+Potoff, J.J., Siepmann, J.I., 2001. Vapor-Liquid equilibria of mixtures containing
+
+alkanes, carbon dioxide, and nitrogen. AIChE J. 47, 1676-1682. https://doi.org/ 
+10.1002/aic.690470719.
+Qian, Q., Asinger, P.A., Lee, M.J., Han, G., Mizrahi Rodriguez, K., Lin, S., Benedetti, F.M.,
+
+Wu, A.X., Chi, W.S., Smith, Z.P., 2020. MOF-based membranes for gas separations. 
+Chem. Rev. 120 (16), 8161-8266. https://doi.org/10.1021/acs.chemrev.0c00119.
+Rejali, N.A., Dinari, M., Wang, Y., 2023. Post-synthetic modifications of covalent organic
+
+frameworks (COFs) for diverse applications. Chem. Commun. 59 (78), 
+11631-11647. https://doi.org/10.1039/D3CC03091A.
+Tong, M., Lan, Y., Yang, Q., Zhong, C., 2017. Exploring the structure-property
+
+relationships of covalent organic frameworks for noble gas separations. Chem. Eng. 
+Sci. 168, 456-464. https://doi.org/10.1016/j.ces.2017.05.004.
+Tong, M., Lan, Y., Yang, Q., Zhong, C., 2018. High-throughput computational screening
+
+and design of nanoporous materials for methane storage and carbon dioxide capture. 
+Green Energy Environ. 3, 107-119. https://doi.org/10.1016/j.gee.2017.09.004.
+Velioglu, S., Keskin, S., 2019. Simulation of H2/CH4 mixture permeation through MOF
+
+membranes using non-equilibrium molecular dynamics. J. Mater. Chem. A 7 (5), 
+2301-2314. https://doi.org/10.1039/C8TA10167A.
+Verploegh, R.J., Nair, S., Sholl, D.S., 2015. Temperature and loading-dependent diffusion
+
+of light hydrocarbons in ZIF-8 as predicted through fully flexible molecular 
+simulations. J. Am. Chem. Soc. 137 (50), 15760-15771. https://doi.org/10.1021/ 
+jacs.5b08746.
+Wan, H., Fang, Y., Hu, M., Guo, S., Sui, Z., Huang, X., Liu, Z., Zhao, Y., Liang, H., Wu, Y.,
+
+2025. Interpretable machine-learning and big data mining to predict the CO2 
+separation in polymer-MOF mixed matrix membranes. Adv. Sci., 2405905 https:// 
+doi.org/10.1002/advs.202405905.
+Wang, J., Zhuang, S., 2019. Covalent organic frameworks (COFs) for environmental
+
+applications. Coord. Chem. Rev. 400, 213046. https://doi.org/10.1016/j. 
+ccr.2019.213046.
+Wang, R., Ding, L., Xue, J., Fan, H., Caro, J., Wang, H., 2025. Green and large-scale
+
+production of covalent organic framework nanofiltration membranes. Commun. 
+Mater. 6 (1), 61. https://doi.org/10.1038/s43246-025-00780-9.
+Willems, T.F., Rycroft, C.H., Kazi, M., Meza, J.C., Haranczyk, M., 2012. Algorithms and
+
+tools for high-throughput geometry-based analysis of crystalline porous materials. 
+Micropor Mesopor Mat 149, 134-141. https://doi.org/10.1016/j. 
+micromeso.2011.08.020.
+Wilmer, C.E., Snurr, R.Q., 2011. Towards rapid computational screening of metal-
+
+organic frameworks for carbon dioxide capture: calculation of framework charges 
+via charge equilibration. Chem. Eng. J. 171, 775-781. https://doi.org/10.1016/j. 
+cej.2010.10.035.
+Witman, M., Ling, S., Jawahery, S., Boyd, P.G., Haranczyk, M., Slater, B., Smit, B., 2017.
+
+The influence of intrinsic framework flexibility on adsorption in nanoporous 
+materials. J. Am. Chem. Soc. 139 (15), 5547-5557. https://doi.org/10.1021/ 
+jacs.7b01688.
+Xin, B., Feng, M., Cheng, M., Dai, Z., Ye, S., Zhou, L., Dai, Y., Ji, X., 2024. Combining
+
+interpretable machine learning and molecular simulation to advance the discovery 
+of COF-based membranes for acid gas separation. Ind. Eng. Chem. Res. 63 (18), 
+8369-8382. https://doi.org/10.1021/acs.iecr.4c00855.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+13
+
+Yan, T., Lan, Y., Tong, M., Zhong, C., 2018. Screening and design of covalent organic
+
+framework membranes for CO2/CH4 separation. ACS Sustain. Chem. Eng. 7, 
+1220-1227. https://doi.org/10.1021/acssuschemeng.8b04858.
+Yang, Z., Cao, D., 2012. Effect of Li doping on diffusion and separation of hydrogen and
+
+methane in covalent organic frameworks. J. Phys. Chem. C 116 (23), 12591-12598. 
+https://doi.org/10.1021/jp302175d.
+
+Zeng, H., Liu, Y., Liu, H., 2018. Adsorption and diffusion of CO2 and CH4 in covalent
+
+organic frameworks: an MC/MD simulation study. Mol. Simul. 44 (15), 1244-1251. 
+https://doi.org/10.1080/08927022.2018.1481959.
+
+G.O. Aksu and S. Keskin                                                                                                                                                                                                                      
+Carbon Capture Science & Technology 18 (2026) 100559
+
+14

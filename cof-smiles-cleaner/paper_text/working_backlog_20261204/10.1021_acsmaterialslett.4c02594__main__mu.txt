@@ -1,0 +1,630 @@
+The COF Space: Materials Features, Gas
+Adsorption, and Separation Performances
+Assessed by Machine Learning
+Published as part of ACS Materials Letters special issue “Machine Learning for Materials Chemistry”.
+Gokhan Onder Aksu and Seda Keskin*
+Cite This: ACS Materials Lett. 2025, 7, 954−960
+Read Online
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+ABSTRACT: Covalent organic frameworks (COFs) are promising
+materials for gas adsorption; however, only a small number of COFs has
+been studied for a few types of gas separations to date. To unlock the full
+potential of the COF space, composed of 69 784 different types of
+materials, we studied the adsorption of five important gas molecules, CO2,
+CH4, H2, N2, and O2 in COFs at various pressures combining high-
+throughput molecular simulations and machine learning. Adsorbent
+performances of COFs were then explored for industrially critical
+separations, such as CO2/CH4, CO2/H2, CO2/N2, CH4/H2, CH4/N2, and
+O2/N2. The key structural and chemical properties of the most promising
+adsorbents were revealed. Our work offers the most extensive dataset
+produced for COFs in the literature composed of ∼4.3 million data points
+for all synthesized and hypothetical COFs’ structural, chemical, and
+energetic features; gas adsorption properties; and selectivities to facilitate the materials discovery.
+C
+ovalent organic frameworks (COFs) are mechanically,
+thermally, and chemically robust materials that have
+emerged as promising adsorbents for gas adsorption
+and separation thanks to their exceptional structural character-
+istics such as high porosities, large surface areas, and low
+densities.1−5 The number of experimentally synthesized and
+computationally designed COFs is increasing very rapidly.
+Experimentally discovered COFs were collected into two
+databases: the Computation-Ready Experimental (CoRE)
+COF database containing 1,242 structures,6−8 and the Clean,
+Uniform, Refined with Automatic Tracking from Experimental
+(CURATED) COF database, which originally includes 871
+structurally optimized COFs.9,10 Smit’s group constructed the
+first hypothetical COF (hypoCOF) database having 69,840
+computer-generated structures.11,12 Studying this large COF
+space using purely experimental methods to identify the most
+promising materials for the adsorption and separation of
+different gases is simply impossible.
+High-throughput computational screening (HTCS) ap-
+proach, which computes the gas adsorption properties of
+porous materials using molecular simulations, has been
+successful to accurately evaluate and identify the most useful
+candidates.13−15 For example, Tong et al.16 evaluated 46 COFs
+for CO2/CH4, CH4/H2, CO2/H2 separations using grand
+canonical Monte Carlo (GCMC) simulations, and then
+studied 187 CoRE COFs for noble gas separation.6 Lan et
+al.17 investigated 187 CoRE COFs by computing their iodine
+adsorption capacities, whereas 280 CoRE COFs were explored
+for CH4 storage by GCMC simulations.7 Smit’s group
+screened 296 CURATED COFs for CO2/N2 separation.9
+HypoCOF databases were studied for CH4 deliverable
+capacities,12,18 and CO2/N2 separation.11 GCMC simulations
+were also used to compute H2 deliverable capacities of 449
+CoRE COFs and 6,893 hypoCOFs.19 Our group performed
+HTCS of CoRE COFs, CURATED COFs, and hypoCOFs to
+examine CO2/H2,20 and H2S+CO2 separation from a natural
+gas mixture21 in addition to CH4 purification.22 All of these
+HTCS studies showed that COFs and hypoCOFs exhibit good
+separation performances, and many of them even outperform
+well-known zeolites and metal−organic frameworks (MOFs).
+Received:
+December 20, 2024
+Revised:
+January 29, 2025
+Accepted:
+January 30, 2025
+Published: February 11, 2025
+Letter
+www.acsmaterialsletters.org
+© 2025 The Authors. Published by
+American Chemical Society
+954
+https://doi.org/10.1021/acsmaterialslett.4c02594
+ACS Materials Lett. 2025, 7, 954−960
+This article is licensed under CC-BY 4.0
+Downloaded from pubs.​acs.​org/​amlcef/​article-pdf/​7/​3/​954/​42359407/​tz4c02594.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+Studying the entire COF material spectrum consisting of
+thousands of different structures is computationally resource
+and time demanding. Therefore, HTCS has been recently
+combined with machine learning (ML) for accelerating the
+prediction of gas adsorption and separation capabilities of
+COFs.23,24 CH4 storage capacities of 69,839 hypoCOFs was
+explored by ML and using the chemical and structural features
+as inputs led to accurate predictions.25 A self-consistent ML
+approach was adapted to identify the top-performing
+hypoCOFs for CH4 storage.26 Active learning was used to
+screen hypoCOFs for CH4 storage and structures having high
+pore volumes achieved high CH4 delivery.27 HypoCOFs were
+studied by ML for CO2/N2 separation and results showed that
+imide, (keto)enamine hypoCOFs achieve efficient CO2
+capture.28 ML models were developed to study CoRE COFs
+and hypoCOFs for CH4/H2 separation and narrow-pored
+hypoCOFs outperformed MOFs and zeolites in terms of
+selectivities.29 We recently utilized ML models trained on
+molecular fingerprints, digital representations of COFs based
+on their unique chemical properties, to study CO2/CH4
+mixture separation.30
+As this literature review shows, studies to date generally
+focused on either the synthesized or hypoCOF database and
+mostly examined two applications: CO2 separation or CH4
+storage. The full potential of the COF space, composed of both
+synthetic and hypothetic materials, for the adsorption of
+different types of gas molecules is still unknown. Due to the
+lack of this important information, adsorbent performances of
+COFs for separating industrially important gases are also not
+available and are not comparable with other porous materials.
+To fill these critical gaps in the literature, in this work, we
+combined HTCS and ML approaches to assess the adsorption
+properties of both synthesized and hypothetical COFs, 69,784
+different types of materials. We studied five important gas
+molecules CO2, CH4, H2, N2, and O2 at different pressures, 0.1,
+1, 5, and 10 bar, to produce the largest gas adsorption dataset
+of COFs to date. Molecular simulations were performed for
+CoRE COFs and a representative subset of hypoCOFs to
+compute their gas uptakes and then used to train ML models
+that accurately estimate the gas uptake of any COF once the
+structural, chemical, and energetic features of the material are
+given. Uptake predictions were used to evaluate COFs’
+adsorbent performances for six industrially important gas
+separations, CO2/CH4, CO2/H2, CO2/N2, CH4/H2, CH4/N2,
+and O2/N2 which represent natural gas purification, syngas
+separation, flue gas separation, hydrogen purification, natural
+gas upgrading and air separation, respectively.
+Our work offers the most extensive dataset produced for
+COFs to date in the literature, composed of ∼4.3 million data
+points: ∼1.2 million data points for COFs’ chemical, structural,
+and energetic features; ∼1.4 million data points for gas uptakes
+at various pressures; and ∼1.7 million data for selectivities.
+Detailed analysis of this large dataset using ML identified the
+key structural and chemical properties of COFs for achieving
+high uptakes and selectivities. Through comparison with
+MOFs and zeolites, we unlocked the full potential of the
+COF space for various gas adsorption and separation
+applications. These results will significantly accelerate the
+materials’ discovery by directing future experimental efforts
+and time to the most promising materials.
+Figure 1 provides a schematic representation of our
+computational methodology combining molecular simulations
+with ML to evaluate the gas adsorption properties of CoRE
+COFs and hypoCOFs. We worked on the seventh version of
+CoRE COF6 and the latest version of hypoCOF database,12
+comprising 1,242 synthesized COFs and 69,840 hypoCOFs.
+Initial filtering of databases as explained in detail in the
+Supporting Information (SI) resulted in a final set of 1,060
+CoRE COFs and 68,724 hypoCOFs. Using Zeo++ software
+(version 0.3),31 we computed structural properties of COFs;
+pore limiting diameter (PLD), the largest cavity diameter
+(LCD), accessible surface area (Sacc), and porosity (ϕ).
+RASPA software32 was used to compute gas adsorption at
+pressures of 0.1, 1, 5, and 10 bar, at 298 K. All details of
+GCMC simulations are given in the SI.
+Considering the extensive size of the COF space, performing
+molecular simulations for each material would require an
+enormous computational time and resources. To overcome
+this challenge, we developed ML models using the CO2, CH4,
+H2, N2, and O2 adsorption results obtained from molecular
+simulations as the target data and structural, chemical, energy-
+based descriptors of COFs (listed in Table S1) as the input
+data. The feature set included four structural descriptors (PLD,
+LCD, Sacc, and ϕ) calculated by using Zeo++ software (version
+0.3); seven chemical descriptors (percentages of carbon,
+hydrogen, nitrogen, oxygen, halogens, ametals, and metalloids
+in the COFs) extracted from the crystallographic information
+files obtained from the corresponding COF databases; and an
+energy-based descriptor (Henry’s coefficients for CO2, CH4,
+H2, N2, and O2). The tree-based pipeline optimization tool
+(TPOT)33 within the automated ML framework was utilized
+to identify the most appropriate algorithms and optimize their
+hyperparameters. In TPOT, regression algorithms from the
+Figure 1. The computational workflow that we designed to study
+gas adsorption and separation performances of the COF Space.
+ACS Materials Letters
+www.acsmaterialsletters.org
+Letter
+https://doi.org/10.1021/acsmaterialslett.4c02594
+ACS Materials Lett. 2025, 7, 954−960
+955
+Downloaded from pubs.​acs.​org/​amlcef/​article-pdf/​7/​3/​954/​42359407/​tz4c02594.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+scikit-learn library were employed for model selection. A
+stratified sampling approach was adopted to ensure a
+consistent distribution of features across the training and test
+datasets, with 80% of the data allocated for training and 20%
+for testing. To prevent overfitting, a 5-fold cross-validation was
+applied. Twenty ML models were developed to predict CO2,
+CH4, H2, N2, and O2 adsorption of the COF space at four
+different pressures and evaluated by calculating the statistical
+accuracy metrics including the coefficient of determination
+(R2), mean absolute error (MAE), root-mean-square error
+(RMSE), and Spearman’s rank correlation coefficient (SRCC),
+as listed in Table S2. All details of ML models are given in the
+SI, input and target data used in training these models are
+available at https://github.com/gokhanonderaksu/COFSpace.
+We then focused on adsorption-based gas separation
+performances of COFs by computing their ideal selectivities,
+the ratios of the desired gas uptake to the undesired gas uptake,
+for CO2/CH4, CO2/H2, CO2/N2, CH4/H2, CH4/N2, and O2/
+N2 separations. Top-performing adsorbents offering excep-
+tional selectivity for multiple gas separations were identified by
+ranking ML-predicted selectivities of COFs at 1 bar, and these
+materials were examined at the molecular level to reveal their
+key structural and chemical characteristics.
+■UNDERSTANDING CORE COFS
+Figure 2 shows simulated CO2, CH4, H2, N2, and O2
+adsorption data of 1,060 CoRE COFs with respect to their
+correlated features obtained from the Pearson correlation heat
+maps given in Figures S1−S5 at various pressures. The Henry’s
+constants of all gases (KH,i) consistently show the highest
+correlations with the adsorbed gas amounts at 0.1 and 1 bar,
+since KH,i indicates the strength of interactions between gases
+and COFs at low pressures. Figure 2(a) shows that CO2 has
+the highest uptakes (0.02−1.79 mol/kg), followed by CH4
+(0.01−0.52 mol/kg), O2 (3 × 10−3−0.11 mol/kg), N2 (1.6 ×
+10−3−0.11 mol/kg), and H2 (4.8 × 10−4−0.09 mol/kg) at 0.1
+bar. Similarly, uptakes are correlated to KH,i at 1 bar. Figure
+2(b) illustrates that COFs have the highest uptakes for CO2
+(0.18−7.42 mol/kg) thanks to the presence of strong Van der
+Waals and Coulombic interactions, followed by CH4 (0.05−
+3.11 mol/kg), O2 (0.03−1.11 mol/kg), N2 (0.02−1.07 mol/
+kg), and H2 (4.6 × 10−3−0.93 mol/kg). As the pressure
+increases, gas molecules start to fill the available void spaces in
+COFs, and thus, porosity and surface area become critical for
+determining the adsorption amounts.
+Figure 2(c) shows that CO2 uptakes at 5 bar (0.57−16.51
+mol/kg) exhibit a linear relation with porosity for COFs having
+porosities <0.7, while CH4 (0.18−6.60 mol/kg), O2 (0.14−
+5.36 mol/kg), N2 (0.07−5.31 mol/kg), and H2 (0.02−4.57
+mol/kg) uptakes demonstrate strong linear correlations within
+the entire porosity ranges. At 10 bar, in Figure 2(d), uptakes of
+CO2 (0.65−30.62 mol/kg), CH4 (0.26−12.17 mol/kg), O2
+(0.28−10.58 mol/kg), N2 (0.12−10.43 mol/kg), and H2
+(0.05−8.88 mol/kg) and surface areas of COFs are very
+strongly correlated. These results agree with previous findings
+on H2 adsorption in MOFs, where surface area and porosity
+were reported as dominating factors defining the adsorbed
+amounts at intermediate and high pressures.34
+The next step was developing ML models capable of
+accurately and rapidly predicting gas uptakes of the COF space
+without performing computationally demanding molecular
+simulations. For this purpose, we trained ML models, named
+as “CoRE ML models”, using the structural, chemical, energy-
+based descriptors of 1,060 CoRE COFs as the input data and
+simulated gas uptakes as the target data. Details of CoRE ML
+models are listed in Tables S3−S6. The accuracies of these
+models were assessed by comparing ML-predicted gas uptakes
+with the simulated ones in Figure S6−S9 and by calculating the
+accuracy metrics given in Table S7. For all gases, both R2 and
+SRCC values of the test sets generally exceed 0.9 at all
+Figure 2. Simulated CO2, CH4, H2, N2, and O2 uptake data (N) for 1,060 CoRE COFs with respect to the most correlated materials’ features
+at (a) 0.1, (b) 1, (c) 5, and (d) 10 bar.
+ACS Materials Letters
+www.acsmaterialsletters.org
+Letter
+https://doi.org/10.1021/acsmaterialslett.4c02594
+ACS Materials Lett. 2025, 7, 954−960
+956
+Downloaded from pubs.​acs.​org/​amlcef/​article-pdf/​7/​3/​954/​42359407/​tz4c02594.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+conditions, indicating the accuracy of “CoRE ML models” for
+predicting CO2, CH4, H2, N2, and O2 uptakes of CoRE COFs.
+■FROM CORE TO UNIVERSAL: HYPOCOFS
+To confidently use our CoRE ML models for the COF space,
+transferring them to an unseen hypoCOF dataset is critical. To
+do this, we first selected a representative subset of 6,872
+hypoCOFs, 10% of the entire hypoCOFs, that have similar
+feature distributions to hypoCOF space in terms of surface
+area, porosity, and KH,i as shown in Figure S10, so that our
+models can maintain their prediction accuracy across all
+possible feature combinations. However, CoRE ML models
+were unable to accurately predict CO2, CH4, and O2
+adsorption in hypoCOFs at some pressures as discussed in
+detail in SI and represented in Figures S11−S15 and Table S8.
+Therefore, we retrained CoRE ML models using an additional
+dataset of 563 hypoCOFs, named these models as “CoRE
++Hypo” ML models, and showed their transferability to
+hypoCOFs, as we discussed in detail in the SI (Tables S9−S14,
+Figures S16−23).
+These CoRE+Hypo ML models were then used to assess gas
+uptakes of 68,724 previously unexamined hypoCOFs. Figure 3
+presents ML-predicted gas adsorption data as a function of
+KH,i, porosities, and surface areas at different pressures. Figure
+3(a) demonstrates that CO2, CH4, O2, N2, and H2 uptakes in
+hypoCOFs range from 0.03 to 4.48, 0.01 to 1.10, 2.7 × 10−3 to
+0.22, 2.6 × 10−3 to 0.21, and 1 × 10−3 to 0.17 mol/kg,
+respectively, at 0.1 bar. Same with CoRE COFs, KH,i remains
+the primary factor in determining gas uptakes of hypoCOFs.
+There are 42, 36, 343, 319, and 322 hypoCOFs achieving
+higher CO2 (>1.79 mol/kg), CH4 (>0.52 mol/kg), O2 (>0.11
+mol/kg), N2 (>0.11 mol/kg), and H2 (>0.09 mol/kg) uptakes
+compared to CoRE COFs having the highest uptakes. Figure
+3(b) shows that ML-predicted CO2, CH4, O2, N2, and H2
+uptakes range between 0.55 and 12.07, 0.05 and 7.14, 0.04 and
+1.87, 0.02 and 1.91, and 0.01 and 1.73 mol/kg, respectively, at
+1 bar. 89, 54, 325, 340, and 300 hypoCOFs were identified to
+surpass the highest uptakes observed in CoRE COFs for CO2
+(>7.42 mol/kg), CH4 (>3.1 mol/kg), O2 (>1.11 mol/kg), N2
+(>1.07 mol/kg), and H2 (>0.93 mol/kg), respectively.
+Figure 3(c) highlights increased gas uptakes of COFs for
+CO2 (0.50−21.04 mol/kg), CH4 (0.17−13.04 mol/kg), O2
+(0.18−8.71 mol/kg), N2 (0.09−8.60 mol/kg), and H2 (0.04−
+8.48 mol/kg) having high porosities (>0.7). There are 62, 409,
+325, 309, and 299 hypoCOFs surpassing CoRE COF
+benchmarks for CO2 (>16.51 mol/kg), CH4 (>6.60 mol/kg),
+O2 (>5.36 mol/kg), N2 (>5.31 mol/kg), and H2 (>4.57 mol/
+kg) at 5 bar. Figure 3(d) shows that CO2 (0.71−26.1 mol/kg),
+CH4 (0.64−19.94 mol/kg), O2 (0.25−18.44 mol/kg), N2
+(0.21−18.24 mol/kg), and H2 (0.14−17.02 mol/kg) uptakes
+are high in COFs having surface areas >5,000 m2/g. No
+hypoCOF achieved higher uptakes than the highest uptake of
+CoRE COFs for CO2 (>30.62 mol/kg). There are 351, 326,
+340, and 310 hypoCOFs surpassing the highest uptakes of
+CoRE COFs for CH4 (>12.2 mol/kg), O2 (>10.6 mol/kg), N2
+(>10.4 mol/kg), and H2 (>8.9 mol/kg) at 10 bar. Higher gas
+uptakes of hypoCOFs compared to CoRE COFs can be
+attributed to the diversity in their structural characteristics,
+particularly large surface areas and porosities since 89% of
+hypoCOFs have surface areas >5,000 m2/g and pore sizes >50
+Å, whereas only 5% of CoRE COFs exhibit these character-
+istics.
+Overall, hypoCOFs achieve higher gas uptakes than CoRE
+COFs at different pressures except for CO2 uptakes at 10 bar.
+We also observed that structural features of the hypoCOFs
+leading to high gas uptakes can differ based on the gas type.
+For example, 20 hypoCOFs with the highest CO2 uptakes
+(25.4−26.1 mol/kg) at 10 bar have mediocre pores (LCD:
+Figure 3. ML-predicted CO2, CH4, H2, N2, and O2 adsorption data (N) for 68,724 hypoCOFs with respect to the most correlated materials’
+features at (a) 0.1, (b) 1, (c) 5, and (d) 10 bar.
+ACS Materials Letters
+www.acsmaterialsletters.org
+Letter
+https://doi.org/10.1021/acsmaterialslett.4c02594
+ACS Materials Lett. 2025, 7, 954−960
+957
+Downloaded from pubs.​acs.​org/​amlcef/​article-pdf/​7/​3/​954/​42359407/​tz4c02594.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+8.4−11.7 Å), porosities (0.75−0.81) and large surface areas
+(5,148−6,134.6 m2/g). The 20 hypoCOFs with the highest
+CH4 (16.6−19.9 mol/kg), H2 (13.2−17 mol/kg), N2 (14.8−
+18.2 mol/kg), and O2 (15−18.5 mol/kg) uptakes tend to have
+large pores (LCD > 50 Å), and very high porosities (>0.97)
+and surface areas (>8,000 m2/g). We also note that although
+the hypoCOF database was constructed using the linker and
+topology information of the experimental COF structures,
+future efforts to synthesize and test gas adsorption properties
+of these hypothetical materials would be very important.
+■ASSESSING THE COF SPACE FOR GAS
+SEPARATIONS
+The enormous adsorption data of hypoCOFs presented in
+Figure 4 was produced by ML models only in a few minutes as
+an extremely efficient alternative to performing molecular
+simulations that require many months for each COF and gas
+molecule. Since this large adsorption data was produced for the
+first time for the COF space, we compared them with other
+porous materials in the SI and concluded that COFs achieve
+comparable or even superior gas uptakes than MOFs. We then
+assessed the potential of the COF space by computing ideal
+selectivities for different gas separations. Figure 4 illustrates
+COFs’ selectivities of COFs as a function of the materials’
+surface areas and porosities across different pressures. The
+selectivity trends follow CO2/H2 > CH4/H2 > CO2/N2 >
+CO2/CH4 ≈CH4/N2 ≫O2/N2. All COFs were CO2 selective,
+and the highest selectivities were observed for CO2/H2
+separation (up to 863 at 0.1 bar and 29 at 10 bar) since
+CO2 (H2) was the most strongly (weakly) adsorbed
+component. The second application that COFs are promising
+is CH4/H2 separation, with selectivities up to 202 at 0.1 bar
+and 16 at 10 bar. COFs can be promising for CO2/N2 and
+CO2/CH4 separations but not for the O2/N2 separation due to
+Figure 4. Selectivities of the COF space for CO2/CH4, CO2/H2, CO2/N2, CH4/H2, CH4/N2, and O2/N2 separations. Selectivities of 68,724
+hypoCOFs (left panel) and 1,060 CoRE COFs (right panel) were computed at (a) 0.1, (b) 1, (c) 5, and (d) 10 bar.
+Figure 5. Structural and chemical analyses of three hypoCOFs identified as top materials for at least three different gas separations.
+ACS Materials Letters
+www.acsmaterialsletters.org
+Letter
+https://doi.org/10.1021/acsmaterialslett.4c02594
+ACS Materials Lett. 2025, 7, 954−960
+958
+Downloaded from pubs.​acs.​org/​amlcef/​article-pdf/​7/​3/​954/​42359407/​tz4c02594.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+low selectivities of 0.8−2.3 arising from similar molecular
+properties of these gases. As pressure increases, lower
+selectivities were observed since entropic effects favor the
+smaller gas molecules to fill the void spaces.
+Figure 4(b) shows that the selectivities of CO2/H2, CH4/H2,
+CO2/N2, CO2/CH4, CH4/N2, and O2/N2 vary between 1.2−
+171, 1.2−91.9, 1.1−35, 1−17.5, 1.1−5.8, and 0.9−2.3 at 1 bar.
+The decreasing selectivity trend continues at 5 and 10 bar in
+Figures 4(c-d). Selectivities of CoRE and hypoCOFs were
+generally similar for all gas separations. For example, only 6
+hypoCOFs achieved higher selectivities than the maximum
+selectivity observed for CoRE COFs for CO2/H2 separation
+(>135). Overall, at all conditions, we observed that both CoRE
+COFs and hypoCOFs achieving high CO2/H2, CH4/H2, CO2/
+N2, CO2/CH4, and CH4/N2 selectivities have mostly narrow
+pores (LCD < 10 Å), low porosities (<0.7), and mediocre
+surface areas (<2,500 m2/g). Detailed comparison of COF
+adsorbents with MOFs and zeolites is given in the SI and we
+inferred that many COFs outperform zeolites and MOFs in
+terms of selectivity, specifically for CO2/H2 separation.
+Figure 5 highlights the structural and chemical properties of
+the three most promising COFs. These materials have narrow
+pores (PLD: 4.3−7.6, LCD: 5.7−8 Å), and low surface areas
+(<2,000 m2/g) compared to most hypoCOFs. linker108_-
+CH_linker65_N_tcb_interp_2 is the only common top-
+performing material identified for four different separations.
+This COF offers high CO2/H2 and CO2/N2 selectivities since
+it has pyrene-based linkers, symmetrical polycyclic aromatic
+hydrocarbons composed of four benzene rings, which provide
+favorable adsorption sites for CO2.35 linker110_C_lin-
+ker87_C_mdf exhibits high selectivities for CO2/H2, CH4/
+H2, and CH4/N2 separations, while linker110_C_linker86_-
+C_unc was identified as promising for all three CO2
+separations. For both materials, the incorporation of
+adamantane-based linker groups promotes CO2 adsorp-
+tion,11,29 whereas the presence of thiazole groups in linker86
+further enhance CO2 affinity.8,20 This analysis shows that the
+best COF adsorbents have narrow pore structures (<8 Å), low
+porosities (0.48−0.65), and linkers having pyrene, adaman-
+tane, and thiazole groups.
+In this study, we present the COF Space, the most extensive
+adsorption dataset dedicated to both synthesized and hypo-
+thetical COFs. Our results revealed that hypoCOFs demon-
+strate exceptional adsorption capacities, particularly for CO2
+(up to 12.1 mol/kg), CH4 (up to 7.1 mol/kg), and H2 (up to
+1.73 mol/kg) at 1 bar, surpassing the performance of
+synthesized COFs, MOFs, and zeolites. The hypoCOF space
+offers remarkable selectivities for CO2/H2, CH4/H2, CO2/N2,
+and CO2/CH4 separations, often outperforming experimen-
+tally studied COFs and zeolites, though not compatible to
+several MOFs. By unlocking the potential of COFs for selective
+adsorption of several gases and providing molecular insights
+into the key characteristics of the most selective adsorbents,
+our results will accelerate the design of novel COFs and their
+implementation in practical applications.
+■ASSOCIATED CONTENT
+Data Availability Statement
+All simulated and ML-predicted data are available together
+with ML scripts in https://github.com/gokhanonderaksu/
+COFSpace.
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acsmaterialslett.4c02594.
+Computational details of molecular simulations and
+development of ML models; correlation matrix between
+structural, chemical, energy-based properties and gas
+uptakes of trained COF set; comparisons of the
+simulated and ML-predicted CO2, CH4, H2, N2, and
+O2 uptakes of train and test sets used in CoRE and
+CoRE+Hypo ML models; the box plot data distributions
+of unseen subset and whole database of hypoCOFs;
+comparisons of the simulated and ML-predicted CO2,
+CH4, H2, N2, and O2 uptakes of unseen hypoCOFs used
+in CoRE and CoRE+Hypo ML models; comparisons of
+COF space with the literature for gas adsorption and
+separations (PDF)
+■AUTHOR INFORMATION
+Corresponding Author
+Seda Keskin −Department of Chemical and Biological
+Engineering, Koc University, 34450 Istanbul, Turkey;
+orcid.org/0000-0001-5968-0336; Phone: +90 (212)
+338-1362; Email: skeskin@ku.edu.tr
+Author
+Gokhan Onder Aksu −Department of Chemical and
+Biological Engineering, Koc University, 34450 Istanbul,
+Turkey;
+orcid.org/0000-0002-0128-4776
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acsmaterialslett.4c02594
+Author Contributions
+CRediT: Gokhan Onder Aksu data curation, formal analysis,
+investigation, methodology, validation, visualization, writing -
+original draft, writing - review & editing; Seda Keskin
+conceptualization, data curation, formal analysis, funding
+acquisition, investigation, methodology, project administration,
+supervision, writing - original draft, writing - review & editing.
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+S.K. acknowledges funding by the European Union (ERC,
+STARLET, 101124002). Views and opinions expressed are,
+however, those of the authors only and do not necessarily
+reflect those of the European Union or the European Research
+Council Executive Agency. Neither the European Union nor
+the granting authority can be held responsible for them.
+■REFERENCES
+(1) Wang, J.; Zhuang, S. Covalent Organic Frameworks (COFs) for
+Environmental Applications. Coord. Chem. Rev. 2019, 400, 213046.
+(2) Li, X.; Cai, S.; Sun, B.; Yang, C.; Zhang, J.; Liu, Y. Chemically
+Robust Covalent Organic Frameworks: Progress and Perspective.
+Matter 2020, 3, 1507−1540.
+(3) Cote, A. P.; Benin, A. I.; Ockwig, N. W.; O’Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, Crystalline, Covalent Organic Frameworks.
+Science 2005, 310, 1166−1170.
+(4) Han, S. S.; Furukawa, H.; Yaghi, O. M.; Goddard, W. A., III
+Covalent Organic Frameworks as Exceptional Hydrogen Storage
+Materials. J. Am. Chem. Soc. 2008, 130, 11580−11581.
+(5) Mendoza-Cortés, J. L.; Han, S. S.; Furukawa, H.; Yaghi, O. M.;
+Goddard, W. A., III Adsorption Mechanism and Uptake of Methane
+ACS Materials Letters
+www.acsmaterialsletters.org
+Letter
+https://doi.org/10.1021/acsmaterialslett.4c02594
+ACS Materials Lett. 2025, 7, 954−960
+959
+Downloaded from pubs.​acs.​org/​amlcef/​article-pdf/​7/​3/​954/​42359407/​tz4c02594.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+in Covalent Organic Frameworks: Theory and Experiment. J. Phys.
+Chem. A 2010, 114, 10824−10833.
+(6) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. Exploring the Structure-
+Property Relationships of Covalent Organic Frameworks for Noble
+Gas Separations. Chem. Eng. Sci. 2017, 168, 456−464.
+(7) Tong, M.; Lan, Y.; Qin, Z.; Zhong, C. Computation-Ready,
+Experimental Covalent Organic Framework for Methane Delivery:
+Screening and Material Design. J. Phys. Chem. C 2018, 122, 13009−
+13016.
+(8) Yan, T.; Lan, Y.; Tong, M.; Zhong, C. Screening and Design of
+Covalent Organic Framework Membranes for CO2/CH4 Separation.
+ACS Sustain. Chem. Eng. 2019, 7, 1220−1227.
+(9) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a
+Consistent and Reproducible Database for Adsorption Evaluation in
+Covalent-Organic Frameworks. ACS Cent. Sci. 2019, 5, 1663−1675.
+(10) Ongari, D.; Talirz, L.; Smit, B. Too Many Materials and Too
+Many Applications: An Experimental Problem Waiting for A
+Computational Solution. ACS Cent. Sci. 2020, 6, 1890−1900.
+(11) Deeg, K. S.; Damasceno Borges, D.; Ongari, D.; Rampal, N.;
+Talirz, L.; Yakutovich, A. V.; Huck, J. M.; Smit, B. In Silico Discovery
+of Covalent Organic Frameworks for Carbon Capture. ACS Appl.
+Mater. Interfaces 2020, 12, 21559−21568.
+(12) Mercado, R.; Fu, R.-S.; Yakutovich, A. V.; Talirz, L.; Haranczyk,
+M.; Smit, B. In Silico Design of 2D and 3D Covalent Organic
+Frameworks for Methane Storage Applications. Chem. Mater. 2018,
+30, 5069−5086.
+(13) Tong, M.; Lan, Y.; Yang, Q.; Zhong, C. High-Throughput
+Computational Screening and Design of Nanoporous Materials for
+Methane Storage and Carbon Dioxide Capture. Green Energy Environ.
+2018, 3, 107−119.
+(14) Daglar, H.; Keskin, S. Recent Advances, Opportunities, and
+Challenges in High-Throughput Computational Screening of MOFs
+for Gas Separations. Coord. Chem. Rev. 2020, 422, 213470.
+(15) Boyd, P. G.; Lee, Y.; Smit, B. Computational Development of
+the Nanoporous Materials Genome. Nat. Rev. Mater. 2017, 2, 1−15.
+(16) Tong, M.; Yang, Q.; Zhong, C. Computational Screening of
+Covalent Organic Frameworks for CH4/H2, CO2/H2 and CO2/CH4
+Separations. Microporous Mesoporous Mater. 2015, 210, 142−148.
+(17) Lan, Y.; Tong, M.; Yang, Q.; Zhong, C. Computational
+Screening of Covalent Organic Frameworks for the Capture of
+Radioactive Iodine and Methyl Iodide. CrystEngComm 2017, 19,
+4920−4926.
+(18) De Vos, J. S.; Borgmans, S.; Van Der Voort, P.; Rogge, S. M.;
+Van Speybroeck, V. ReDD-COFFEE: A Ready-To-Use Database of
+Covalent Organic Framework Structures and Accurate Force Fields to
+Enable High-Throughput Screenings. J. Mater. Chem. A 2023, 11,
+7468−7487.
+(19) Tong, M.; Zhu, W.; Li, J.; Long, Z.; Zhao, S.; Chen, G.; Lan, Y.
+An Easy Way to Identify High Performing Covalent Organic
+Frameworks for Hydrogen Storage. ChemComm 2020, 56, 6376−
+6379.
+(20) Aksu, G. O.; Erucar, I.; Haslak, Z. P.; Keskin, S. Accelerating
+Discovery of COFs for CO2 Capture and H2 Purification Using
+Structurally Guided Computational Screening. Chem. Eng. J. 2022,
+427, 131574.
+(21) Aksu, G. O.; Erucar, I.; Haslak, Z. P.; Keskin, S. Exploring
+Covalent Organic Frameworks for H2S+CO2 Separation from Natural
+Gas Using Efficient Computational Approaches. J. CO2 Util. 2022, 62,
+102077.
+(22) Gulbalkan, H. C.; Haslak, Z. P.; Altintas, C.; Uzun, A.; Keskin,
+S. Assessing CH4/N2 Separation Potential of MOFs, COFs, IL/MOF,
+MOF/Polymer, and COF/Polymer Composites. Chem. Eng. J. 2022,
+428, 131239.
+(23) Li, W.; Xia, X.; Li, S. Large-Scale Evaluation of Cascaded
+Adsorption Heat Pumps Based on Metal/Covalent-Organic Frame-
+works. J. Mater. Chem. A 2019, 7, 25010−25019.
+(24) Liu, Z.; Li, W.; Cai, S.; Tu, Z.; Luo, X.; Li, S. Large-Scale
+Cascade Cooling Performance Evaluation of Adsorbent/Water
+Working Pairs by Integrated Mathematical Modelling and Machine
+Learning. J. Mater. Chem. A 2022, 10, 9604−9611.
+(25) Pardakhti, M.; Nanda, P.; Srivastava, R. Impact of Chemical
+Features on Methane Adsorption by Porous Materials at Varying
+Pressures. J. Phys. Chem. C 2020, 124, 4534−4544.
+(26) Fanourgakis, G. S.; Gkagkas, K.; Tylianakis, E.; Froudakis, G.
+Fast Screening of Large Databases for Top Performing Nanomaterials
+Using a Self-Consistent, Machine Learning Based Approach. J. Phys.
+Chem. C 2020, 124, 19639−19648.
+(27) Tang, H.; Jiang, J. Active Learning Boosted Computational
+Discovery of Covalent-Organic Frameworks for Ultrahigh CH4
+Storage. AIChE J. 2022, 68, No. e17856.
+(28) De Vos, J. S.; Ravichandran, S.; Borgmans, S.; Vanduyfhuys, L.;
+Van Der Voort, P.; Rogge, S. M.; Van Speybroeck, V. High-
+Throughput Screening of Covalent Organic Frameworks for Carbon
+Capture Using Machine Learning. Chem. Mater. 2024, 36, 4315−
+4330.
+(29) Aksu, G. O.; Keskin, S. Advancing CH4/H2 Separation with
+Covalent Organic Frameworks by Combining Molecular Simulations
+and Machine Learning. J. Mater. Chem. A 2023, 11, 14788−14799.
+(30) Aksu, G. O.; Keskin, S. Rapid and Accurate Screening of the
+COF Space for Natural Gas Purification: COFInformatics. ACS Appl.
+Mater. Interfaces 2024, 16, 19806−19818.
+(31) Willems, T. F.; Rycroft, C. H.; Kazi, M.; Meza, J. C.;
+Haranczyk, M. Algorithms and Tools for High-Throughput
+Geometry-Based Analysis of Crystalline Porous Materials. Micro-
+porous Mesoporous Mater. 2012, 149, 134−141.
+(32) Dubbeldam, D.; Calero, S.; Ellis, D. E.; Snurr, R. Q. RASPA:
+Molecular Simulation Software for Adsorption and Diffusion in
+Flexible Nanoporous Materials. Mol. Simul. 2016, 42, 81−101.
+(33) Le, T. T.; Fu, W.; Moore, J. H. Scaling Tree-Based Automated
+Machine Learning to Biomedical Big Data with a Feature Set Selector.
+Bioinformatics 2020, 36, 250−256.
+(34) Frost, H.; Düren, T.; Snurr, R. Q. Effects of Surface Area, Free
+Volume, and Heat of Adsorption on Hydrogen Uptake in Metal-
+Organic Frameworks. J. Phys. Chem. B 2006, 110, 9565−9570.
+(35) Yang, H.; Peng, S.; Chen, S.; Kang, F.; Fan, J.; Zhang, H.; Yu,
+X.; Li, J.; Zhang, Q. Pyrene-Based Covalent Organic Frameworks
+(PyCOFs): A Review. Nanoscale Horiz. 2024, 9, 2198−2233.
+ACS Materials Letters
+www.acsmaterialsletters.org
+Letter
+https://doi.org/10.1021/acsmaterialslett.4c02594
+ACS Materials Lett. 2025, 7, 954−960
+960
+Downloaded from pubs.​acs.​org/​amlcef/​article-pdf/​7/​3/​954/​42359407/​tz4c02594.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026

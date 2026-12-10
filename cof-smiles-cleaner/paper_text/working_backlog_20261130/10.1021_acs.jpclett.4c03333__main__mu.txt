@@ -1,0 +1,940 @@
+Accelerated Screening of Covalent Organic Frameworks for Ethylene
+Glycol/1,2-Butanediol Separation by Interpretable Machine
+Learning
+
+Yuying Sun,# Mengqian Xu,# Yunjie Lang, Jing Liu, Dong Zhai, Lei Sun,* Weiqiao Deng, Yamin Li,*
+and Li Yang*
+
+Cite This: J. Phys. Chem. Lett. 2025, 16, 1823−1830
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: The separation of ethylene glycol (EG) and 1,2-butanediol (1,2-
+BDO) azeotrope in the synthesis process of EG via coal and biomass is becoming
+increasingly commercial and of environmental importance. Selective adsorption is
+deemed as the most promising method because of energy savings and
+environment favorability. In this study, we developed an interpretable decision
+tree (DT) model to facilitate high-throughput screening of covalent organic
+frameworks (COFs) as adsorbents for the separation of EG/1,2-BDO mixtures,
+achieving an R2 value of 0.96. The interpretable decision tree analysis has shown
+that using the difference in isosteric heat (ΔQst) between EG (Qst‑EG) and 1,2-
+BDO (Qst‑BDO), combined with the largest cavity diameter (LCD), is effective for
+selecting the optimal COFs for EG/1,2-BDO separation. COFs with ΔQst greater
+than 6.5 kcal/mol and an LCD ranging from 3.6 to 4.8 Å typically exhibit superior
+performance and can serve as preselection criteria to accelerate the screening
+process. Six COFs with high EG working capacity and exceptional adsorption selectivity for EG/1,2-BDO were selected using the
+selection principle. All the selected COFs containing strong electronegative groups. The electronegative groups can significantly
+amplify the disparity in adsorption strength between EG and 1,2-BDO, thereby boosting separation efficiency. The principles
+proposed in this work can be used to guide the design of COFs for effective separation of EG and 1,2-BDO.
+
+E
+
+thylene glycol is an essential petrochemical raw material
+widely used in the production of polyester, plasticizers,
+antifreeze, and organic fine chemicals.1−3 However, the
+synthesis of ethylene glycol often results in a mixed waste
+liquid byproduct containing ethylene glycol, propylene glycol,
+and butanediol.4−6 The separation of these mixtures poses a
+significant challenge due to the complex process involved.
+Consequently, most mixed alcohols are discarded as waste,
+leading to not only energy loss but also environmental
+pollution.7,8 Thus, there is a need for developing innovative
+separation methods. Currently, industrial separation techniques such as ordinary distillation, vacuum distillation,
+azeotropic distillation, reaction distillation, and extractive
+distillation are employed.9−11 However, the similar boiling
+points of EG and 1,2-BDO, leading to the formation of an
+azeotrope, complicate the separation process.12,13 Moreover,
+these traditional distillation methods are plagued by issues
+such as low product recovery, high operational costs, and
+substantial energy consumption, necessitating the exploration
+of more efficient and sustainable alternatives.14
+
+Selective adsorption was proposed as an economical
+substitution for the separation of EG and 1,2-BDO, owing to
+its simple equipment, easy operation, and great energy
+efficiency.15 The adsorption process is generally based on the
+
+attraction between porous adsorbents and gas molecules,
+including van der Waals and electrostatic interactions. The
+strength of adsorption is related not only to the size,
+polarizability, dipole moment, and quadrupole moment of
+the adsorbate molecules but also to the surface chemical
+properties and pore structure of the adsorbent. The primary
+factors for separating EG and 1,2-BDO currently are their
+different kinetic diameters and molecular polarities. Therefore,
+choosing adsorbent materials with appropriate pore sizes and
+suitable adsorptive groups can effectively separate EG and 1,2-
+BDO. COFs materials show great potential for gas separation
+and organic solvent nanofiltration due to their ordered pore
+structure and adjustable chemical properties.16,17 To date,
+thousands of COFs have been synthesized, and how to select
+the best performing COFs for a specific use from a large
+number of candidate COFs is also a challenge.18,19 Recently,
+
+Received:
+November 19, 2024
+Revised:
+February 5, 2025
+Accepted:
+February 10, 2025
+Published: February 13, 2025
+
+Letter
+pubs.acs.org/JPCL
+
+© 2025 American Chemical Society
+
+1823
+https://doi.org/10.1021/acs.jpclett.4c03333
+
+J. Phys. Chem. Lett. 2025, 16, 1823−1830
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​16/​8/​1823/​42056469/​jz4c03333.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+the application of high-throughput technology based on
+machine learning (ML) in the prediction of adsorption
+properties of COFs has attracted more and more attention.
+
+ML has been widely used in complex data analysis and is
+becoming a powerful tool in materials science.19 Fully trained
+ML models can accurately predict relevant performance
+metrics.18 Compared with traditional computational methods,
+ML significantly reduces the computational time required. Cao
+et al.20 employed a combination of ML and molecular
+simulation to identify optimal COFs for the reversed
+separation of C2H6/C2H4. In the machine learning analysis,
+the density (ρ) of the COFs was determined to be a crucial
+factor influencing the C2H6/C2H4 selectivity. Additionally, the
+study revealed the competitive adsorption behaviors of guest
+molecules in COF-303 and demonstrated that the introduction
+of a fluorine group could enhance the adsorption selectivity of
+COF-303. Cao et al.21 also developed ML models to estimate
+the i-C4H8 permeability and the selectivity of membranes in
+experimental COFs for i-C4H8/C4H6 mixtures. Their findings
+highlighted that the separation efficiency of these membranes
+is primarily influenced by their pore size and porosity. Keskin
+et al.22 introduced a high-throughput computational screening
+method combined with ML to quickly identify potential COFs
+and hypoCOFs for CH4/H2 separation. ML models were
+developed based on the hypoCOF simulation results to
+accurately predict the CH4/H2 mixture adsorption properties
+of all remaining hypothetical materials when their structural
+and chemical properties are fed into the models. These models
+accurately assessed the CH4/H2 mixture separation performance of any hypoCOF within seconds without performing
+computationally demanding molecular simulations.
+
+In this study, an ML-assisted high-throughput screening
+method was employed to efficiently identify COFs suitable for
+separating EG and 1,2-BDO. The 656 COFs of the
+CURATED COF database served as the source of the
+materials. The adsorption selectivity of EG/1,2-BDO for
+those in the training set was determined through Grand
+Canonical Monte Carlo (GCMC) simulations. To construct
+the selectivity prediction model, 21 features were identified,
+including 6 structural and 15 chemical features. Six machine
+learning algorithms underwent evaluation for their effectiveness. The DT model proved to be the most effective, providing
+an interpretable prediction model. The relationship between
+features and selectivity were explored. We found that the main
+factors influencing the separation were the Qst‑EG and LCD,
+and the optimal COFs possess a ΔQst larger than 6.5 kcal/mol
+and an LCD ranging from 3.6 to 4.8 Å. Six COFs were
+identified as exhibiting superior adsorption selectivity for EG/
+1,2-BDO. By analyzing the structures of these COFs, we found
+that the electronegative groups can significantly amplify the
+disparity in adsorption strength between EG and 1,2-BDO,
+thereby enhancing the separation efficiency.
+
+To develop a high-throughput screening of COFs, we
+demonstrate a machine-learning-supported framework to
+identify high-performance COFs for the separation of EG/
+1,2-BDO, as illustrated in Figure 1. The crystallographic data
+for COF structures in this study were sourced from the
+CURATED COF database. This comprehensive database
+currently encompasses 656 distinct experimentally synthesized
+COF structures. All included structures have undergone
+meticulous cleansing to remove solvent molecules, and they
+exhibit no instances of partial occupation or structural disorder.
+We screened 656 COFs from the CURATED COF database,
+
+focusing specifically on those that have been experimentally
+synthesized to ensure that the materials identified through our
+model are not only theoretically promising but also practically
+feasible for future experimental synthesis. We randomly
+selected 300 out of these 656 COFs to establish a machine
+learning predictive model and chose another 100 from the
+remaining 356 COFs as a validation set to more reliably assess
+the model's accuracy and ensure robustness and reliability. The
+feature selection is carried out based on structural and
+chemical characteristics. Twenty one features including 6
+structure features and 15 chemical features were used in this
+work, and the definitions of these features are listed in Table
+S1. Zeo++23 was used to calculate the structural properties of
+all of the COFs, including global cavity diameter (GCD), pore
+limited diameter (PLD), largest cavity diameter (LCD),
+density (ρ), void fraction (φ), and accessible surface area
+(Sacc). GCMC method simulation is used to determine
+adsorption selectivity. This approach is commonly applied to
+predict separation behaviors in porous materials.24−27 The
+force field used in the GCMC simulation was an accurate van
+der Waals force field (VDW FF) developed based on Morse
+and Coulomb potentials,28−30 which providing greater
+accuracy in simulating adsorption in porous materials such as
+COFs, MOFs, and zeolites compared to UFF and Dreiding.
+Machine learning (ML) models are then trained to predict the
+selectivity between EG/1,2-BDO to identify the optimal ML
+algorithm. Utilizing the best-performing model, the key
+features influencing selectivity are analyzed and the most
+promising COFs are subsequently identified. More details of
+the simulations and modeling can be found in the Supporting
+Information.
+
+First, Pearson's correlation analysis was conducted to
+eliminate redundant features. The correlation heatmap in
+
+Figure 1. Flowchart of the proposed machine-learning-assisted highthroughput screening methodology for EG/1,2-BDO selective
+adsorption.
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.4c03333
+
+J. Phys. Chem. Lett. 2025, 16, 1823−1830
+1824
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​16/​8/​1823/​42056469/​jz4c03333.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Figure S2 shows the Pearson correlations between the 21
+features and the target adsorption selectivity. Features with a
+correlation coefficient greater than 0.9 were considered highly
+correlated. As a result, among GCD, PLD, and LCD, only the
+LCD was retained. Next, RFECV (Recursive Feature
+Elimination with Cross-Validation) was applied to the
+remaining 19 features to further refine the feature set and
+avoid overfitting, particularly considering the small size of the
+data set. RFECV recursively constructs the model and selects
+the optimal number of features, effectively identifying those
+that contribute most to the model performance. Thus, after
+Pearson correlation analysis and RFECV, the final selected
+features for machine learning training were LCD, φ, Qst‑EG, and
+%O_R.
+
+This study evaluated six ML algorithms, including GBR
+(Gradient Boosting Regression), RFR (Random Forest
+Regression), DT (Decision Tree), AdaBoostR (Adaptive
+Boosting), BaggingR (Bootstrap aggregation), and CatBoostR
+(Categorical boosting). The original data obtained from
+GCMC calculations were randomly shuffled and divided into
+the training set and test set with an 80:20 ratio to guarantee
+the generalization and accuracy of the models. The 5-fold
+cross-validation was employed to minimize the risk of
+overfitting. And GridSearchCV was used to systematically
+search through a predefined parameter grid to select the
+optimal hyperparameters for each model. Detailed parameters
+of the six ML models can be found in Table S2.
+
+To select the most suitable ML algorithm to predict the
+adsorption selectivity of CURATED COFs for EG/1,2-BDO,
+we evaluated the prediction outcomes of six ML algorithms, as
+presented in Figures 2 and S3. The performance of the models
+was assessed using R2 (eq S2) and RMSE (eq S1) to identify
+the best model. Figure 2a, c, and e show the outcomes of the
+training set, while Figure 2b, d, and f show the outcomes of the
+testing set. Figure 2a and b exhibit the predictive outcomes of
+DT on the training and testing sets, respectively. According to
+the results, the DT method maintained a more balanced
+accuracy across both the training and test sets, achieving R2
+values of 0.995 and 0.961, respectively, and a lower RMSE of
+0.0185 on the test set, highlighting its effectiveness. The GBR
+algorithm exhibited the best training performance (R2 = 0.999)
+within the training set but was less predictive on the test set,
+with an R2 value of 0.954 (Figure 2c and d). This discrepancy
+suggests that the GBR model overfitted the training data,
+which is a common issue with boosting methods. Boosting
+algorithms excel at fitting the training data; they tend to
+capture noise and overemphasize specific patterns, which
+impairs their ability to generalize effectively to unseen data.
+The RFR model (Figure 2e and f) exhibited consistent
+performance similar to that of the DT model. However, the
+DT model offers superior interpretability, facilitating a more
+profound understanding of the relationship between input
+features and predicted selectivityan essential aspect for
+comprehending the adsorption process. Therefore, the DT
+model, with its robust performance and transparent structure,
+emerges as the most suitable approach for predicting the COF
+adsorption selectivity.
+
+To validate the predictive accuracy of the DT model, we
+conducted separation selectivity calculations using the GCMC
+simulation method on one hundred COFs randomly selected
+from the remaining 356 unseen COFs. As shown in Figure 3,
+there is a strong linear correlation between the predicted and
+simulated values, as evidenced by an R2 value of 0.936. This
+
+robust correlation further confirms the reliability of the
+decision tree prediction model, making it credible to predict
+the separation selectivity of the remaining 356 uncalculated
+COFs using the trained DT model.
+
+To gain insight into the main factors affecting the separation
+of EG/1,2-BDO, we examined the relationship between
+features and selectivity using interpretive techniques. One of
+the significant advantages of the DT model is its openness and
+ease of understanding. Unlike many machine learning models
+used in previous studies,20,31 such as the so-called “black box”
+
+Figure 2. Results of three different models: (a) and (b) are results of
+DT, (c) and (d) are results of GBR, and (e) and (f) are results of
+RFR.
+
+Figure 3. Comparison of the predicted values of one hundred
+randomly selected COFs with their corresponding GCMC simulation
+values.
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.4c03333
+
+J. Phys. Chem. Lett. 2025, 16, 1823−1830
+1825
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​16/​8/​1823/​42056469/​jz4c03333.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+models in neural networks, our DT model offers clear,
+interpretable rules that identify key structural features. A
+well-constructed decision tree can make its prediction
+judgments interpretable and clear through a clear, hierarchical
+query structure.32−34 In order to grasp more deeply how the
+trained DT model works, we show the branch process of the
+nodes in the tree as shown in Figure S4. In the DT model, we
+use information gain as the segmentation criterion; that is, we
+select the feature that can improve the purity of the segmented
+subset the most. Information Gain is a measure of how much
+purity is improved by partitioning a data set using a feature. In
+the process of decision tree construction, the feature with the
+maximum information gain is selected as the partition feature
+of the current node. This approach yields the feature
+importance as depicted in Figure 4a. According to the analysis,
+we can know that the proportion of Qst‑EG and LCD are the
+main factors affecting the adsorption and separation process of
+COFs in EG/1,2-BDO. To better demonstrate the critical role
+of features in this study, we further performed Partial
+Dependence Plot (PDP) analysis (as shown in Figure S5).
+The PDP analysis reveals distinct contributions of the four
+selected features to the model predictions. Qst‑EG demonstrates
+a significant nonlinear impact, with a pronounced decrease in
+prediction values observed near 0.77 (Figure S5a), indicating
+its critical role in adsorption selectivity and suggesting the
+existence of a threshold adsorption energy. LCD, while
+showing a generally stable trend, exhibits minor fluctuations
+at smaller values (Figure S5b), which can be attributed to the
+
+effect of specific pore sizes on the size-matching interaction
+between the target molecules EG and 1,2-BDO. For ϕ, a
+notable increase in selectivity is observed in the range of 0.08−
+0.12 (Figure S5c), emphasizing the importance of porosity in
+enhancing adsorption selectivity within this critical range. In
+contrast, %O_R shows minimal impact on selectivity
+predictions, with only slight fluctuations (Figure S5d),
+suggesting a limited role in influencing adsorption selectivity
+under the studied conditions. These findings are consistent
+with the results of the feature importance analysis. Qst‑EG is the
+most important feature for the selectivity prediction. Qst‑EG
+serves as an indicator of the binding strength between EG and
+the adsorbent. A higher Qst‑EG value signifies stronger binding
+between the adsorbent and EG, resulting in enhanced selective
+adsorption of EG. The structural feature LCD is the second
+most significant characteristic. This significance is attributed to
+the distinct kinetic diameters of EG (about 4 Å) and 1,2-BDO
+(about 6 Å), where an appropriate pore size can restrict the
+adsorption of 1,2-BDO while permitting the unhindered
+passage of EG.31 The use of LCD in conjunction with Qst‑EG
+alone proves insufficient for identifying optimal COFs for EG/
+1,2-BDO separation, as shown in Figure 4b. Significant
+disparities between Qst‑EG and Qst‑BDO reflect substantial
+differences in the binding strengths between EG and 1,2-
+BDO. To address this, we explore the interplay between LCD,
+ΔQst (ΔQst = Qst‑EG −Qst‑BDO), and selectivity, as presented in
+Figure 4c. The findings, illustrated in Figure 4c and 4d,
+demonstrate that the top-performing COFs exhibit a strong
+
+Figure 4. Interpretability of the ML model. (a) Feature importance of the decision tree model. (b) Relation between LCD, Qst‑EG, and Sads. (c)
+Relationship between LCD, Qst, and Sads. (d) Scheme to select the optimal COFs for experimental validation.
+
+Table 1. Top-Performing CURATED COFs for the Adsorption Separation of EG/1,2-BDO
+
+Adsorption capacity (mg/g)
+
+No.
+ID
+Name
+Qst‑EG (kcal/mol)
+LCD (Å)
+φ
+%O_R
+1,2-BDO
+EG
+Sads
+1
+17091N3_ddec
+LZU-301
+15.554
+4.250
+0.175
+0
+0
+166.936
+∞
+2
+17120N2_ddec
+CCOF-MPC
+15.163
+4.426
+0.158
+0
+0
+136.381
+∞
+3
+19150N2_ddec
+TpTt
+16.199
+4.439
+0.210
+0.042
+0
+109.964
+∞
+4
+18131N3_ddec
+COF-300_hydrate
+17.09
+4.172
+0.148
+0
+0
+107.705
+∞
+5
+05000N2_ddec
+COF-1
+14.341
+3.828
+0.261
+0.142
+4.19 × 10−04
+257.047
+891
+6
+18011N3_ddec
+CCOF-6
+15.852
+4.427
+0.239
+0
+2.32 × 10−04
+130.535
+818
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.4c03333
+
+J. Phys. Chem. Lett. 2025, 16, 1823−1830
+1826
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​16/​8/​1823/​42056469/​jz4c03333.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+correlation between ΔQst and LCD. COFs that show superior
+performance typically possess ΔQst exceeding 6.5 kcal/mol and
+LCD ranging from 3.6 to 4.8 Å. If a COF structure meets these
+two criteria, it can be considered a candidate for theoretic or
+experimental validation.
+
+Using the established selection criteria, nine COFs were
+chosen for GCMC validation. Through this process, three
+COFs with a low uptake capacity were identified and excluded.
+Ultimately, six optimal COFs were selected from the
+CURATED COF database. The main structural characteristics
+and adsorption selectivity of these six COFs are shown in
+Table 1. The crystalline cell structures including adsorption
+sites of EG and channel/porosity in the six COFs are
+illustrated in Figure 5 and Figure S6. It noteworthy that EG
+in LZU-301 (Figure 5a), COF-300_hydrate (Figure 5b), TpTt
+(Figure 5c), and CCOF-6 (Figure 5d) tends to be adsorbed in
+the pore, while in CCOF-MPC (Figure 5e) and COF-1
+(Figure 5f) it is adsorbed between layers. TpTt and CCOF-
+MPC both have the same triazine functional group, while a
+significantly different adsorption site is caused by the distance
+between layers. The TpTt features an AA stacking arrangement, resulting in a layer distance of only 3.2 Å, which is
+smaller than the kinetic diameter of 4 Å for EG. In contrast,
+CCOF-MPC exhibits an AB stacking arrangement, where the
+maximum distance between staggered layers is 7.8 Å. This
+
+larger spacing allows EG to reside within the staggered layers
+and be adsorbed by the opposing triazine groups. Similar to
+CCOF-MPC, COF-1 also shows an AB staking, so the EG can
+be trapped between layers. From the analysis, it is evident that
+when COFs have an appropriate LCD and the structure
+features suitable interlayer spacing or secondary pores capable
+of accommodating more EG molecules, the working capacity
+of EG can be enhanced.
+
+To gain a deeper understanding of how the structure of
+COFs impacts their adsorption selectivity performance, we
+further analyzed the channel and porosity of COFs, as
+illustrated in Figures 5 and S6. The connectivity of the pores
+within these COFs is critical for facilitating the diffusion of EG
+molecules, which directly impacts the overall adsorption
+capacity and selectivity. For example, COFs such as LZU-
+301, COF-300_hydrate, and TpTt feature well-connected 1D
+pore channels (as shown in Figures 5a, 5b, 5c, S6a, S6b, and
+S6c) that facilitate rapid diffusion of EG, which is crucial for
+achieving high selectivity. The layered structures of CCOF-
+MPC and COF-1, illustrated in Figures S6d and S6e, create
+additional pathways for EG adsorption through their interlayer
+channels, thus increasing the available adsorption sites. This
+arrangement is especially advantageous for enhancing the
+working capacity of these COFs, as the broader interlayer
+spaces permit EG to be trapped between the layers, enhancing
+
+Figure 5. Six best-performing COFs: (a) LZU-301, (b) COF-300_hydrate, (c) TpTt, (d) CCOF-MPC, (e) COF-1 and (f) CCOF-6 in the
+CURATED COFs database. On the left, the simulated average density (g/cm3) for EG is displayed, color-coded by field, with red dots indicating
+the density of EG within the COFs. On the right, the channel and porosity structure of the COFs are shown. The cyan coloring indicates the
+surface at the boundary between the Connolly probe and the atoms.
+
+Figure 6. Surface electrostatic potential of the (a) LZU-301, (b) CCOF-MPC, (c) COF-1, and (d) CCOF-6 fragments mapped on the 0.001
+isodensity surface. All surface electrostatic potential figures utilize the same color bar displayed on the right.
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.4c03333
+
+J. Phys. Chem. Lett. 2025, 16, 1823−1830
+1827
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​16/​8/​1823/​42056469/​jz4c03333.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+the overall separation performance. Additionally, the optimal
+pore sizeneither too large nor too smallalongside highly
+interconnected pore networks ensures these COFs demonstrate superior adsorption efficiency and diffusion for EG
+relative to 1,2-BDO. This synergistic combination of pore size
+and connectivity equips these COFs with the necessary
+structural features to maximize adsorption while minimizing
+diffusion limitations. Unlike other structures, CCOF-6 features
+3D channels (Figure S6f), resulting in a more dispersed
+distribution of ethylene glycol (EG) as shown in Figure 5f. EG
+can freely move through these pores, but due to the restrictive
+pore size, 1,2-BDO is largely excluded, thereby enhancing the
+separation efficiency.
+
+From a structural perspective, all six preferred COFs contain
+strong polar functional groups such as triazine, imine, pyridine,
+B3O3, and amide structures, which are potent adsorptive
+groups. To gain deeper insight into the relationship between
+structure and selectivity, surface electrostatic potentials of four
+representative COFs, LZU-301, CCOF-MPC, COF-1, and
+CCOF-6, were calculated using Multiwfn software,35,36 based
+on DFT calculations. DFT calculations were performed using
+the Gaussian 16 program.37 The structure optimization
+employed the B3LYP functional along with the Def2TZVP
+basis set, and included Grimme's D3 dispersion correction38 to
+improve the modeling accuracy of van der Waals interactions.
+In Figure 6, the blue regions are indicative of negative
+electrostatic potential, and the red regions are indicative of
+positive electrostatic potential. The EG molecule preferentially
+adsorbs onto the areas with negative electrostatic potential. As
+shown in Figure 6a, the two nitrogen sites on the bipyridine
+structure of LZU-301 act as the primary adsorption sites with
+EG predominantly accumulating at these locations. Figures 5d
+and 6b clearly indicate that the triazine ring in CCOF-MPC is
+the main adsorption site. In Figure 6c, EG is adsorbed between
+the layers, with the adsorption sites located on the oxygen
+atoms of the B3O3 ring, which exhibit notable electronegativity.
+Figure 6d also clearly shows that oxygen in the amide is the
+main adsorption site with negative electronegativity. In
+summary, EG molecules tend to adsorb on groups characterized by strong electronegativity. When a COF structure
+includes such electronegative groups, it significantly enhances
+the disparity in adsorption between EG and 1,2-BDO, thereby
+improving adsorption selectivity.
+
+Currently, the application of COFs for the separation of
+EG/1,2-BDO remains largely unexplored, with NaY zeolite
+being one of the few materials reported for this purpose. NaY
+exhibits an adsorption selectivity of 1.43 for EG/1,2-BDO at
+298 K,15 whereas the theoretical adsorption selectivity values
+for the COFs identified in our study are considerably higher.
+This enhanced selectivity can be attributed to two main
+factors: the optimized pore dimensions of these COFs
+(ranging from 3.6 to 4.8 Å) and the presence of functional
+groups that selectively enhance the adsorption differences
+between EG and 1,2-BDO. Consequently, the COFs identified
+in our study demonstrate significantly higher theoretic
+adsorption selectivity for EG/1,2-BDO than the NaY zeolite,
+as reported by Xiong et al.15
+
+Nevertheless, while these COFs demonstrate promising
+theoretical selectivity for EG/1,2-BDO separation, several
+practical considerations must be addressed when evaluating
+their experimental feasibility. LZU-301, CCOF-MPC, and
+TpTt demonstrate good stability in organic solvents, which is
+essential for practical separation applications. This makes them
+
+particularly well-suited for EG/1,2-BDO separation when
+organic solvents are used as elution agents. COF-300_hydrate
+exhibits high hydrophilicity, which allows the pores to easily
+absorb water molecules. This necessitates the use of organic
+solvents as elution agents to prevent pore blockage and
+material degradation. COF-1, known for its boronate-esterbased functionalization, demonstrates excellent adsorption
+selectivity for EG, but its susceptibility to water-induced
+instability limits its practical use in aqueous environments. The
+inherent flexibility and potential structural defects of certain
+COFs, such as COF-300_hydrate and CCOF-6, present both
+opportunities and challenges. On the one hand, the structural
+flexibility of these materials can confer adaptive behavior,
+enabling them to better accommodate variations in adsorbate
+size and molecular characteristics, which could potentially
+enhance separation selectivity. Such dynamic adaptability
+might contribute to more efficient separation processes. On
+the other hand, this flexibility could undermine the material's
+long-term stability, especially under harsh operating conditions
+or prolonged use, where structural deformation may occur.
+Moreover, although defects in the COF structures may
+introduce additional binding sites, which could improve
+adsorption capacity, they may also induce disorder within
+the framework, potentially leading to decreased performance
+consistency and selectivity. Thus, the impact of flexibility and
+defects on the long-term stability and reliability of the material
+in practical applications requires careful consideration.
+
+In conclusion, high-throughput calculations combined with
+machine learning were used to screen COFs for adsorption and
+separation of EG/1,2-BDO. We found that the DT model
+demonstrated strong generalization capabilities in predicting
+adsorption selectivity. We further assessed the DT model's
+reliability using a new test set previously uninvolved in any
+training or testing sets. The validation achieved an R2 of 0.936,
+affirming the model's robustness, which is crucial for largescale material selection. Features analysis indicated that Qst‑EG
+and LCD are the most significant characteristics for selecting
+COFs for EG/1,2-BDO separation. COFs with optimal
+performance generally feature a ΔQst exceeding 6.5 kcal/mol
+and an LCD that falls within the range of 3.6 to 4.8 Å. Based
+on the interpretable model, six high-performing COFs,
+including LZU-301, COF-300_hydrate, TpTt, CCOF-MPC,
+COF-1, and CCOF-6, were selected from the CURATED
+COFs database. These structures all contain electronegative
+groups. The electronegative groups significantly enhance the
+disparity in adsorption strength between EG and 1,2-BDO.
+These principles can be leveraged to guide the development of
+COFs designed for the efficient separation of EG and 1,2-
+BDO. While these COFs offer significant theoretical
+advantages for the separation of EG/1,2-BDO, their practical
+application will require careful attention to factors such as
+solvent stability, structural integrity, and the potential impact
+of flexibility and defects. Organic solvents, rather than water,
+are likely to be the most effective eluents for these materials.
+Therefore, future experimental investigations should focus on
+optimizing these parameters to fully exploit the separation
+potential of these COFs.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.jpclett.4c03333.
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.4c03333
+
+J. Phys. Chem. Lett. 2025, 16, 1823−1830
+1828
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​16/​8/​1823/​42056469/​jz4c03333.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Guest molecular models; the Pearson correlation
+between 6 structural features, 15 chemical features,
+and the target adsorption selectivity; the results of the
+remaining three different models; visualization path of
+DT model; partial dependence plots of key features in
+the DT model; the channel and porosity structure of the
+six best performed COFs; the 21 features used in the
+ML methods; detailed parameters and performance of
+the six ML models; and comparison of the performance
+of different ML models to predict the EG/1,2-BDO
+mixture adsorption selectivity (PDF)
+Transparent Peer Review report available (PDF)
+■AUTHOR INFORMATION
+Corresponding Authors
+
+Lei Sun −College of Chemistry, Chemical Engineering and
+
+Resource Utilization, Northeast Forestry University, Harbin
+150040, P. R. China; Center for Innovative Research in
+Synthetic Chemistry and Resource Utilization, Northeast
+Forestry University, Harbin 150040, P. R. China;
+
+orcid.org/0000-0001-9960-205X; Email: slei@
+nefu.edu.cn
+Yamin Li −School of Material Science and Engineering,
+
+Dalian Jiaotong University, Dalian 116028, P. R. Chinaa;
+Email: liyaminxs@163.com
+Li Yang −Institute of Frontier Chemistry, School of Chemistry
+
+and Chemical Engineering, Shandong University, Qingdao
+266237, P. R. China;
+orcid.org/0000-0001-6570-5704;
+Email: yangli12@sdu.edu.cn
+
+Authors
+
+Yuying Sun −School of Material Science and Engineering,
+
+Dalian Jiaotong University, Dalian 116028, P. R. Chinaa
+Mengqian Xu −Institute of Frontier Chemistry, School of
+
+Chemistry and Chemical Engineering, Shandong University,
+Qingdao 266237, P. R. China
+Yunjie Lang −Institute of Frontier Chemistry, School of
+
+Chemistry and Chemical Engineering, Shandong University,
+Qingdao 266237, P. R. China
+Jing Liu −School of Material Science and Engineering, Dalian
+
+Jiaotong University, Dalian 116028, P. R. Chinaa
+Dong Zhai −Institute of Frontier Chemistry, School of
+
+Chemistry and Chemical Engineering, Shandong University,
+Qingdao 266237, P. R. China;
+orcid.org/0000-0003-
+3155-4607
+Weiqiao Deng −Institute of Frontier Chemistry, School of
+
+Chemistry and Chemical Engineering, Shandong University,
+Qingdao 266237, P. R. China;
+orcid.org/0000-0002-
+3671-5951
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.jpclett.4c03333
+
+Author Contributions
+#(Y.S. and M.X.) These authors contributed equally. The
+manuscript was written through contributions of all authors.
+All authors have given approval to the final version of the
+manuscript.
+Funding
+The National Key Research and Development Program of
+China (No. 2022YFA1503104), the National Natural Science
+Foundation of China (No. 22403057, No. 22273050), the
+Natural Science Foundation of Shandong Province
+
+(ZR2024MB092, No. ZR2023QB204, No. ZR2022MB098),
+Taishan Scholars Project (No. tspd20230601).
+
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+
+This work was supported by the National Key Research and
+Development Program of China (No. 2022YFA1503104), the
+National Natural Science Foundation of China (No.
+22403057, No. 22273050), the Natural Science Foundation
+of Shandong Province (ZR2024MB092, No. ZR2023QB204,
+No. ZR2022MB098), and the Taishan Scholars Project (No.
+tspd20230601).
+■REFERENCES
+
+(1) Li, A.-Z.; Yuan, B.-J.; Xu, M.; Wang, Y.; Zhang, C.; Wang, X.;
+Wang, X.; Li, J.; Zheng, L.; Li, B.-J.; Duan, H. One-Step
+Electrochemical Ethylene-to-Ethylene Glycol Conversion over a
+Multitasking Molecular Catalyst. J. Am. Chem. Soc. 2024, 146 (8),
+5622−5633.
+(2) Qian, H.; Song, G.; Lv, L.; Cheng, Y.; Zhang, L.; Chen, J. The
+Comparative Life-Cycle Environmental Effects of Chemical Feedstock
+Change Driven by Energy System Transition: A Case Study from
+China's Ethylene Glycol Industry. J. Clean. 2022, 355, 131764.
+
+(3) Xia, C. Nexus Molecule Outputs Pure Ethylene Glycol. Nat.
+Catal. 2023, 6 (7), 559−560.
+
+(4) Ji, N.; Zhang, T.; Zheng, M.; Wang, A.; Wang, H.; Wang, X.;
+Chen, J. G. Direct Catalytic Conversion of Cellulose into Ethylene
+Glycol Using Nickel-Promoted Tungsten Carbide Catalysts. Angew.
+Chem., Int. Ed. 2008, 47 (44), 8510−8513.
+
+(5) Li, G.; Li, K.; Ma, S.; Zhang, Y. Techno-Economic Analysis of a
+Glycerol to Methanol, Ethylene Glycol and 1,2-Propanediol
+Cogeneration Process Integrated with Biomass Chemical Looping
+Hydrogen Generation. J. Clean. 2023, 416, 137988.
+
+(6) Waiba, S.; Maji, K.; Maiti, M.; Maji, B. Sustainable Synthesis of
+α-Hydroxycarboxylic Acids by Manganese Catalyzed Acceptorless
+Dehydrogenative Coupling of Ethylene Glycol and Primary Alcohols.
+Angew. Chem., Int. Ed. 2023, 62 (10), No. e202218329.
+
+(7) Sun, X.; Guo, J.; Pan, C. Energy-Saving Exploration of
+Separation for EG/1,2-BDO Binary Azeotrope Based on Energy,
+Environmental and Economic Analysis. Sep. Purif. Technol. 2024, 340,
+126852.
+(8) Li, X.; Wang, R.; Na, J.; Li, H.; Gao, X. Reversible Reaction-
+Assisted Intensification Process for Separating the Azeotropic Mixture
+of Ethanediol and 1,2-Butanediol: Reactants Screening. Ind. Eng.
+Chem. Res. 2018, 57 (2), 710−717.
+
+(9) Wang, R.; Li, X.; Na, J.; Wu, Y.; Zhao, R.; Yan, Y.; Li, H.; Gao, X.
+Reversible Reaction-Assisted Intensification Process for Separating
+Ethanediol and 1, 2-Butanediol: Competitive Kinetics Study and
+Conceptual Design. Sep. Purif. Technol. 2020, 237, 116323.
+
+(10) Zhao, Z.; Jiang, J.; Zheng, M.; Wang, F. Advancing
+Development of Biochemicals through the Comprehensive Evaluation
+of Bio-Ethylene Glycol. Chem. Eng. J. 2021, 411, 128516.
+
+(11) Yang, Q.; Fan, Y.; Zhou, J.; Zhao, L. Optimal Integration
+Design of Sustainable Ethylene Glycol Production Process Considering Economic Benefit and Environmental Impact. J. Clean. 2023,
+396, 136540.
+(12) Xu, G.; Li, Y.; Li, Z.; Wang, H.-J. Kinetics of the Hydrogenation
+of Diethyl Oxalate to Ethylene Glycol. Ind. Eng. Chem. Res. 1995, 34
+(7), 2371−2378.
+
+(13) Mamedov, M. K.; Piraliev, A. G.; Rasulova, R. A. Synthesis of
+Bicyclo[2.2.1]Heptyl Monoethers of Aliphatic Diols. Russ. J.Appl.-
+Chem. 2009, 82 (3), 518−520.
+
+(14) Wang, J.; Shen, R.; Cao, Y.; Li, W.; Zhou, J. Separation of
+Ethylene Glycol, 1,2-Butanediol and 1,2-Propanediol with Azeotropic
+Distillation. Can. J. Chem. Eng. 2023, 101 (7), 4217−4229.
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.4c03333
+
+J. Phys. Chem. Lett. 2025, 16, 1823−1830
+1829
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​16/​8/​1823/​42056469/​jz4c03333.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(15) Xiong, P.; He, P.; Qu, Y.; Wang, L.; Cao, Y.; Xu, S.; Chen, J.;
+Ammar, M.; Li, H. The Adsorption Properties of NaY Zeolite for
+Separation of Ethylene Glycol and 1,2-Butanediol: Experiment and
+Molecular Modelling. Green Energy Environ. 2021, 6 (1), 102−113.
+
+(16) Shinde, D. B.; Sheng, G.; Li, X.; Ostwal, M.; Emwas, A.-H.;
+Huang, K.-W.; Lai, Z. Crystalline 2D Covalent Organic Framework
+Membranes for High-Flux Organic Solvent Nanofiltration. J. Am.
+Chem. Soc. 2018, 140 (43), 14342−14349.
+
+(17) Li, J.; Zhou, X.; Wang, J.; Li, X. Two-Dimensional Covalent
+Organic Frameworks (COFs) for Membrane Separation: A Mini
+Review. Ind. Eng. Chem. Res. 2019, 58 (34), 15394−15406.
+
+(18) Yang, P.; Lu, G.; Yang, Q.; Liu, L.; Lai, X.; Yu, D. Analyzing
+Acetylene Adsorption of Metal-Organic Frameworks Based on
+Machine Learning. Green Energy Environ. 2022, 7 (5), 1062−1070.
+
+(19) Yang, L.; Sun, L.; Zhao, Y. L.; Sun, J. K.; Deng, Q. W.; Wang,
+H. L.; Deng, W. Q. Digital-Intellectual Design of Microporous
+Organic Polymers. Phys. Chem. Chem. Phys. 2021, 23 (40), 22835−
+22853.
+(20) Cao, X.; Zhang, Z.; He, Y.; Xue, W.; Huang, H.; Zhong, C.
+Machine-Learning-Aided Computational Study of Covalent Organic
+Frameworks for Reversed C2H6/C2H4 Separation. Ind. Eng. Chem.
+Res. 2022, 61 (30), 11116−11123.
+
+(21) Cao, X.; He, Y.; Zhang, Z.; Sun, Y.; Han, Q.; Guo, Y.; Zhong,
+C. Predicting of Covalent Organic Frameworks for Membrane-Based
+Isobutene/1,3-Butadiene Separation: Combining Molecular Simulation and Machine Learning. Chem. Res. Chin. Univ. 2022, 38 (2),
+421−427.
+(22) Aksu, G. O.; Keskin, S. Advancing CH4/H2 Separation with
+Covalent Organic Frameworks by Combining Molecular Simulations
+and Machine Learning. J. Mater. Chem. A 2023, 11 (27), 14788−
+14799.
+(23) Willems, T. F.; Rycroft, C. H.; Kazi, M.; Meza, J. C.;
+Haranczyk, M. Algorithms and Tools for High-Throughput
+Geometry-Based Analysis of Crystalline Porous Materials. Microporous Mesoporous Mater. 2012, 149 (1), 134−141.
+
+(24) Li, C.-N.; Tao, Z.-P.; Liu, L.; Yuan, D.; Han, Z.-B. Cation
+Exchange Strategy of Ellagic Acid-Based Microporous Metal-Organic
+Framework for Efficient CO2/N2 and CO2/CH4 Separation. Chem.
+Eng. J. 2024, 502, 157956.
+
+(25) Li, X.; Zhu, L.; Xue, Q.; Chang, X.; Ling, C.; Xing, W. Superior
+Selective CO2 Adsorption of C3N Pores: GCMC and DFT
+Simulations. ACS Appl.Mater.Interfaces. 2017, 9 (36), 31161−31169.
+
+(26) Kim, S.; Lee, J.-H. Data-driven Discovery of Novel Metal
+Organic Frameworks with Superior Ammonia Adsorption Capacity.
+Mater. Today Adv. 2024, 23, 100510.
+
+(27) Tao, Y. R.; Zhang, G. H.; Xu, H. J. Grand Canonical Monte
+Carlo (GCMC) Study on Adsorption Performance of Metal Organic
+Frameworks (MOFs) for Carbon Capture. Sustainable Mater. Technol.
+2022, 32, No. e00383.
+(28) Sun, L.; Yang, L.; Zhang, Y.; Shi, Q.; Lu, R.; Deng, W. Accurate
+van Der Waals Force Field for Gas Adsorption in Porous Materials. J.
+Comput. Chem. 2017, 38 (23), 1991−1999.
+
+(29) Yang, L.; Sun, L.; Deng, W.-Q. Combination Rules and
+Accurate van Der Waals Force Field for Gas Uptakes in Porous
+Materials. J. Phys. Chem. A 2019, 123 (36), 7847−7854.
+
+(30) Yang, L.; Sun, L.; Deng, W.-Q. Combination Rules for Morse-
+Based van Der Waals Force Fields. J. Phys. Chem. A 2018, 122 (6),
+1672−1677.
+(31) Czajkowski, M.; Jurczuk, K.; Kretowski, M. Steering the
+Interpretability of Decision Trees Using Lasso Regression - an
+Evolutionary Perspective. Inf. Sci. 2023, 638, 118944.
+
+(32) Sagi, O.; Rokach, L. Explainable Decision Forest: Transforming
+a Decision Forest into an Interpretable Tree. Inform. Fusion. 2020, 61,
+124−138.
+(33) Lundberg, S. M.; Lee, S.-I. A Unified Approach to Interpreting
+Model Predictions. In Proceedings of the 31st International Conference
+on Neural Information Processing Systems; NIPS'17; Curran Associates
+Inc.: Red Hook, NY, USA, 2017; pp 4768−4777.
+
+(34) Muscat, J. P.; Newns, D. M. Chemisorption on Metals. Prog.
+Surf. Sci. 1978, 9 (1), 1−43.
+
+(35) Lu, T.; Chen, F. Multiwfn: A Multifunctional Wavefunction
+Analyzer. J. Comput. Chem. 2012, 33 (5), 580−592.
+
+(36) Zhang, J.; Lu, T. Efficient Evaluation of Electrostatic Potential
+with Computerized Optimized Code. Phys. Chem. Chem. Phys. 2021,
+23 (36), 20323−20328.
+(37) Frisch, M. J.; Trucks, G. W.; Schlegel, H. B.; Scuseria, G. E.
+Gaussian 016, revision C.01; Gaussian, Inc.: Wallingford, CT, 2016.
+
+(38) Grimme, S.; Antony, J.; Ehrlich, S.; Krieg, H. A consistent and
+accurate ab initio parametrization of density functional dispersion
+correction (DFT-D) for the 94 elements H-Pu. J. Chem. Phys. 2010,
+132, 154104.
+
+The Journal of Physical Chemistry Letters
+pubs.acs.org/JPCL
+Letter
+
+https://doi.org/10.1021/acs.jpclett.4c03333
+
+J. Phys. Chem. Lett. 2025, 16, 1823−1830
+1830
+
+Downloaded from pubs.​acs.​org/​jpclcd/​article-pdf/​16/​8/​1823/​42056469/​jz4c03333.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

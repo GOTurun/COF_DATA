@@ -1,0 +1,864 @@
+In Silico Design of Covalent Organic Framework-Based
+Electrocatalysts
+
+Wei Zhou,† Li Yang,† Xiao Wang, Wenling Zhao, Junxia Yang, Dong Zhai, Lei Sun,* and Weiqiao Deng*
+
+Cite This: JACS Au 2021, 1, 1497−1505
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Covalent organic frameworks (COFs) are an
+emerging type of porous crystalline material for efficient catalysis
+of the oxygen evolution reaction (OER). However, it remains a
+grand challenge to address the best candidates from thousands of
+possible COFs. Here, we report a methodology for the design of
+the best candidate screened from 100 virtual M−NxOy (M = 3d
+transition metal)-based model catalysts via density functional
+theory (DFT) and machine learning (ML). The intrinsic
+descriptors of OER activity of M−NxOy were addressed by the
+machine learning and used for predicting the best structure with
+OER performances. One of the predicted structures with a Ni−
+N2O2 unit is subsequently employed to synthesize the corresponding Ni−COF. X-ray absorption spectra characterizations, including XANES and EXAFS, validate the successful synthesis of the Ni−
+N2O2 coordination environment. The studies of electrocatalytic activities confirm that Ni−COF is comparable with the best
+reported COF-based OER catalysts. The current density reaches 10 mA cm−2 at a low overpotential of 335 mV. Furthermore, Ni−
+COF is stable for over 65 h during electrochemical testing. This work provides an accelerating strategy for the design of new porous
+crystalline-material-based electrocatalysts.
+KEYWORDS: oxygen evolution reaction, machine learning, intrinsic descriptors, covalent organic frameworks, DFT calculations,
+Ni−N2O2 coordination
+■INTRODUCTION
+
+Exploring highly active electrocatalysts for the oxygen
+evolution reaction (OER) is key to water splitting and
+metal−air batteries. Because the OER has a four-electron
+transfer process, it often suffers from a high overpotential to
+overcome its kinetic barrier.1−3 Numerous novel electrocatalysts have been developed to improve OER activity.
+Because of the high surface area, highly periodic structural
+units, and abundant coordination of unsaturated metal sites,
+many porous crystalline materials, such as metal organic
+frameworks (MOFs) and covalent organic frameworks
+(COFs), have shown high potential in electrocatalytic oxygen
+evolution activity. The demand for excellent OER electrocatalysts drives the rational structural design of porous
+crystalline materials to improve their electrocatalytic performance.4−10
+
+The local structural and metal-coordinated environment of
+active centers plays an important role in catalytic activity and
+stability.11−14 Recently, single-atom catalysts based on typical
+transition metals, including Fe, Co, Ni, and Cu, have been
+regarded as promising candidates for electrocatalysis because
+of their well-defined single atomic site and tunable
+coordination environment.15−17 For example, Duan's group
+reported a general approach to a series of atomic 3d metals
+
+embedded in nitrogen-doped porous graphene frameworks
+with MN4C4 moieties (M = Fe, Co, or Ni). The obtained Ni-
+NHGFs had outstanding OER electrocatalytic activity.18
+
+Because of the introduction of MN4C4 moieties, porphyrinbased COFs have exhibited excellent electrocatalytic activity.
+Yaghi's group incorporated porphyrin units within COFs and
+thus boosted their catalytic activity and selectivity toward
+carbon dioxide reduction.19 Salen (N,-N′-bis(salicylidene)ethylenediamine)-based covalent organic frameworks with
+COF backbones and functional Salen groups could be a useful
+model to explore structure-performance relationships for highactivity electrocatalyst design. Various Salen-based COFs have
+been used as platforms for catalytic applications, such as
+asymmetric catalysis, catalytic antioxidants, and cycloaddition
+reactions.20−23 For example, Wang's group reported the first
+example of Salen-based COFs and explored the catalytic
+activity of the Henry reaction.24 Cui's group has also reported
+
+Received:
+June 9, 2021
+Published: July 22, 2021
+
+Article
+pubs.acs.org/jacsau
+
+© 2021 The Authors. Published by
+
+American Chemical Society
+
+1497
+https://doi.org/10.1021/jacsau.1c00258
+
+JACS Au 2021, 1, 1497−1505
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​1/​9/​1497/​12337057/​au1c00258.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+Salen-derived chiral covalent organic frameworks that exhibited superior chemical stability for several asymmetric
+transformations.20 Salen-based COFs have demonstrated high
+crystallinity and chemical stability, which is beneficial to
+efficient catalytic reactions. Moreover, the metal active center,
+namely, Salen and Salen-derived complexes (Figure 1a), have a
+similar metal-coordinated environment to porphyrin, which
+makes Salen-based COFs demonstrate high catalytic activity.
+Many studies have been dedicated to regulating the
+coordination environment around the metal center. However,
+trial-and-error methodologies are still a time-consuming and
+laborious task. Therefore, computational material design
+combined with the ML algorithm is usually used to accelerate
+the design of COFs or other porous materials.25,26
+
+In this work, various coordination units M−NxOy (M = 3d
+transition metal), with similar geometry to Salen, were first
+designed and screened. The DFT method was applied to
+simulate the free energy of the associative four-electron
+pathways toward the OER. A regression by machine learning
+(ML), based on DFT calculations, was performed to reveal the
+intrinsic descriptors that governed the activity of the simplified
+model catalysts. The ML method is commonly used in
+accelerating the prediction of the overpotential of oxygen
+evolution reactions.27,28 DFT calculations showed that Fe−
+N3O-1, Fe−N4, Co−N2O2, Ni−N2O2, Ni−N3O-1, Ni−N2O2-
+1, and Fe−N2O2 possessed higher OER performances than
+other units, and ML analysis indicated that the electrical
+properties of the active center were the most critical factor for
+catalytic OER performance. Subsequently, we synthesized one
+of the best performed Ni−N2O2 coordination unit COFs. The
+metal-coordinated environment of Ni−COF was characterized
+
+by X-ray absorption near-edge structure (XANES) and
+extended X-ray absorption fine structure (EXAFS), demonstrating the presence of the Ni−N2O2 moieties. The Ni−COF
+electrocatalyst, with an overpotential of 335 mV at 10 mA
+cm−2, a Tafel slope of 55 mV dec−1, and stability that reached
+at least 65 h at a current density of 10 mA cm−2, showed a
+higher OER performance than other metal-based M−COFs
+(M = Zn, Fe, Co, Cu).
+■RESULTS AND DISCUSSION
+
+Calculated Electrocatalytic OER Activity
+
+Figure 1a presents the geometric structure of the simplified
+model catalyst M−NxOy adopted in this work. In the M−NxOy
+moiety, M is bonded with x N and y O atoms. Here, 10 3d
+transition metals (Sc, Ti, V, Cr, Mn, Fe, Co, Ni, Cu, and Zn)
+were chosen to construct Salen and Salen-derived structures.
+As NxOy has 10 possible combinations (O4, NO3, NO3-1,
+N2O2, N2O2-1, N2O2-2, N2O2-3, N3O, N3O-1, and N4, more
+details can be found in Figures S1 and S3−S12), a total of 100
+simplified model catalysts were considered in this work. After
+clarifying the structural properties of M−NxOy, we conducted
+DFT computations to evaluate the catalytic performance of
+these catalysts. The free energy diagram for the 100 simplified
+model catalysts was calculated, and the OER catalytic
+performance of those catalysts could be quantified by the
+theoretical potential of the rate-determining step. The DFT
+computational details and results are provided in the
+Supporting Information Section S4.
+
+Figure 1. Geometric structure of the M−NxOy model catalysts. (a) Four sites are labeled as 1, 2, 3, and 4. These four sites are divided into two
+kinds. Sites 1 and 2 are saturation sites, and sites 3 and 4 are unsaturation sites. (b) Adsorption free energies of *OOH versus that of OH on
+different metal-doped Salen structures. (c) Theoretical overpotential of the OER versus the adsorption free energies ΔG*O −ΔG*OH. (d)
+Definition of the descriptors in e. (e) Relative importance of the descriptors calculated from the GBR model. Only four features are used. (f) ΔG*O
+−ΔG*OH calculated with the DFT method and predicted by the GBR algorithm. The subplot is the convergence of model accuracy.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.1c00258
+
+JACS Au 2021, 1, 1497−1505
+1498
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​1/​9/​1497/​12337057/​au1c00258.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+Adsorption−Activity Relationships
+
+The free energy diagram for the ideal OER catalyst from the
+different simplified model catalysts is shown in Figures S3−
+S12. The free energy of the four associated electron pathways
+is determined by the adsorption free energies of the reaction
+intermediates *OH, *O, and *OOH. As shown in Figure 1b,
+we investigated the relationship between the adsorption free
+energies of the reaction intermediates and found that there was
+a strong linear relationship between ΔG*OH and ΔG*OOH
+
+Δ *
+=
+Δ *
++
+G
+G
+0.89
+3.33
+OOH
+OH
+
+The slope and intercept of the linear relationship were very
+similar to those calculated with the metal or metal oxide
+surface. According to the relationship between ΔG*OH and
+ΔG*OOH, ΔG*O-ΔG*OH could be considered an independent
+variable to describe the Uonset for the OER with the simplified
+model catalysts. Plotting −ηtheory as a function of ΔG*O −
+ΔG*OH for the simplified model catalysts led to a universal
+volcano relationship independent of the catalyst material
+(Figure 1c). As shown in Table S1, the potential-determining
+step can be either the formation of *OH, *O, or *OOH and
+the generation of O2. The right branch of the volcano plot is
+piecewise linear in Figure 1c, indicating that the formation of
+*O is the determining step for these systems. The OER activity
+is enhanced with weaker *O adsorption. When ΔG*O −
+ΔG*OH is less than 1.6 eV, −ηtheory is in the left branch of the
+volcano plot, and the formation of *OH or *OOH is the
+determining step, revealing that weaker *OH may enhance the
+OER performance.
+
+Intrinsic Descriptor from Machine Learning
+
+Although the adsorption free energies of *O and *OH exhibit
+a high correlation with the OER activity, the intrinsic
+characteristics of the active center that dominates the
+adsorbate binding strength are uncertain. In addition, the
+descriptors of ΔG*O and ΔG*OH are unrealistic to experimentally measure and are highly expensive to calculate.
+Therefore, it is important to find intrinsic descriptors that are
+readily accessible in the database laboratory to describe the
+OER activity of the simplified model catalysts. With the
+advantageous help of machine learning in discovering the data
+correlation between chemical and material properties, a data
+set of 100 structures and 23 initial features (the total features
+are summarized in Table S2), such as the ionic radii,
+electronegativity, electron affiliation energy, and first ionization
+energy of the metal, is built. The gradient boosting regression
+(GBR) algorithm has been used to evaluate the initial features
+to understand the relationship between features and the
+relationship between features and the target property ΔG*O −
+ΔG*OH.29 We used the Pearson correlation coefficient matrix
+to explore the data correlation between 23 initial features. The
+GBR algorithm has been used to sort feature importance. As
+shown in Figure S2a, Pearson correlation coefficient matrices
+were calculated to identify the correlations between the chosen
+optimal features. The importance of features sorted by the
+GBR algorithm is shown in Figure S2b. The average charge
+(qave) plays the most important role in ΔG*O −ΔG*OH,
+indicating that the electronic properties of the elements play
+the most important role in determining the adsorption
+properties of ΔG*O −ΔG*OH. To find the best feature set,
+first, we chose the 12 most important features. The features
+with a correlation greater than 0.5 and a lower importance
+
+score were then removed. Finally, four features were selected
+as an optimal feature set.
+
+The optimal feature set contains structural features (bond
+length and ionic radius) and elemental properties (electron
+affinity and Mulliken charge). The definitions of the four
+features are shown in Figure 1d. For example, d2 is the bond
+length between the metal ion and atom 2, while qave is the
+average charge of the active site. The active sites include atoms
+1, 2, 3, and 4; the metal ions; and atom x. Atom x is used to
+simulate metal ions in different valence states. Eaffi is the first
+electron affinity for the metal center. Furthermore, rion is the
+ionic radius of the active site atom. The atomic properties of
+saturation sites 1 and 2 are different from the properties of
+unsaturation sites 3 and 4. A more detailed definition of
+information can be found in Table S2. According to the feature
+importance analysis (Figure 1e), the electrical property,
+average charge, is the most important factor. The average
+charge of the active site directly determines the electrostatic
+interaction between intermediates and active site and affects
+the adsorption energy of intermediates. This result may
+demonstrate that the electrostatic interaction is the main
+component of the interaction between the active center and
+intermediates. The bond length and ionic radius of active site
+atoms determine the configuration of the active center, which
+may affect the combination between the intermediates and
+active center through steric hindrance. The fourth optimal
+feature, electron affinity, is a feature related to both size and
+electronic properties, and it is affected by atomic size and
+nuclear charge. Therefore, it may affect the adsorption energy
+of the intermediate in terms of space or electrical properties. In
+this work, we employ GBR regression algorithms to build the
+machine learning model. We performed 10-fold crossvalidation instead of randomly splitting the data into one
+training and one test set. This method provides better
+estimates of the “out-of-sample” error than randomly train/
+test splitting for small data set training.30 We use the coefficient
+of determination (R2) and root-mean-square error (RMSE) to
+evaluate the performance of the ML model. Figure 1f shows
+that the data trained with the GBR algorithm very closely
+straddles the perfect correlation line. The RMSE is 0.08, and
+the coefficient of determination is 0.994. The subplot clearly
+shows that the training/test set deviance decreases gradually
+with an increase in the boosting iteration numbers. Then,
+plotting −ηtheory as a function of the predicted ΔG*O −ΔG*OH
+leads to a universal volcano relationship. This result indicates
+that ML methodologies can be implemented in the catalyst
+design pipeline to automatically discover and rank the
+importance of elemental property descriptors for the OER.
+
+Preparation of M−COFs (M = Zn, Fe, Co, Ni, Cu)
+
+From the free energy diagram calculation, we found that the 11
+best performing metals with overpotentials smaller than 0.6 eV
+were Fe−N3O-1, Co−N2O2-2, Sc−N2O2-3, Fe−N4, Co−
+N2O2, Ni−N2O2, Ni−N3O-1, Ni−O4, Ni−N2O2-1, Fe−
+N2O2, and Cu−N2O2-1. We further incorporated the Fe−
+N2O2, Co−N2O2, and Ni−N2O2 moieties into COFs to
+prepare COF-based electrocatalysts for evaluating the DFT
+predictions of OER performance. Fe−N2O2, Co−N2O2, and
+Ni−N2O2 moieties are introduced into the COF structure as a
+linear connecting unit also as the main active center. According
+to previous electrochemical tests, the stability of 2D COFs is
+worse than 3D COFs. In addition, 3D COF can expose more
+metal active sites. Thus, we use THPM ligand and linear
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.1c00258
+
+JACS Au 2021, 1, 1497−1505
+1499
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​1/​9/​1497/​12337057/​au1c00258.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+connect M−N2O2 to construct the 3D Salen−COF structure.
+M−COFs (M = Zn, Fe, Co, Ni, Cu) were synthesized via a
+Schiff-base condensation reaction of the corresponding metal
+acetate and ethylenediamine (EDA) with the ligand (THPM)
+in a solvothermal method (Figure 2a, for more details, see the
+Supporting Information). To analyze the covalent construction
+of COFs, we confirmed M−COFs by Fourier transform
+infrared (FT-IR) spectroscopy (Figure S13) and 13C crosspolarization magic-angle spinning (13C CP/MAS NMR, Figure
+S14). As shown in Figure S13, the apparent peak at 1621 cm−1
+exhibits the formation of CN stretching bands and the
+disappearance of aldehyde groups. According to the solid-state
+13C CP/MAS NMR spectra of Zn−COF, the characteristic
+resonance peaks of imine carbons at 166 ppm are also
+observed. Transmission electron microscopy (TEM) images
+demonstrate that most of the M−COFs show a block-like
+morphology, although some show a sphere-like morphology
+(Figures 2 and Figure S15). Moreover, their energy-dispersive
+spectroscopy (EDS) mappings show that the distribution of
+metal elements is more uniform, which provides a guarantee
+for the subsequent electrocatalytic performance. According to
+the inductively coupled plasma (ICP) emission spectrometry
+results, the metal contents of M−COF (M = Zn, Fe, Co, Ni,
+Cu) are 4.2, 6.6, 4.1, 5.6, and 8.1 wt %, respectively.
+
+To further confirm the crystallinity of the resulting covalent
+frameworks, we conducted powder X-ray diffraction (PXRD)
+with the M−COFs. As shown in Figure 2c, d. All samples
+exhibit strong diffraction peaks in their XRD patterns and no
+residual peaks characteristic of the ligands, indicating that the
+resulting covalent frameworks have high crystallinity with a 3-
+
+fold interpenetration dia topology (Figure 2b).31 Moreover,
+the obtained Zn−COF shows good stability in different
+organic solvents, such as 1,4-dioxane, acetone, THF, CH2Cl2,
+mesitylene, EtOH, DMF, and H2O (Figure S16). Thermogravimetric analysis (TGA) of the M−COFs was performed in a
+N2 atmosphere. As shown in Figure S17, the TGA curves
+reveal that the M−COFs (M = Zn, Fe, Co, Ni, Cu) are stable
+up to at least 200 °C. Nitrogen sorption isotherms were
+measured at 77 K to explore the porosity of the M−COFs (M
+= Zn, Fe, Co, Ni, Cu). As shown in Figure S18, the nitrogen
+sorption isotherms display an increase below P/P0 < 0.05, and
+they all show typical type I isotherms, revealing their
+microporous characteristics. The Brunauer−Emmett−Teller
+(BET) surface area was obtained by the 0.05 < P/P0 < 0.30
+range of their isotherms. The BET surface areas are 642, 542,
+636, 514, and 566 m2 g−1 for the M−COFs (M = Zn, Fe, Co,
+Ni, and Cu, respectively). According to the nonlocal density
+functional theory (NLDFT) calculation, the pore size
+distributions of the M−COFs in the experiment mainly
+exhibited pore size distributions of 6 and 13 Å (Figure S18 and
+Table S3). According to Table S3, Ni−COF shows the highest
+total pore volume, which may benefit mass transport during
+the OER process.
+
+To explore the metal-coordination environment and
+electronic structure of the best OER electrocatalyst (Ni−
+COF), we performed X-ray absorption near-edge structure
+(XANES) and extended X-ray absorption fine structure
+(EXAFS) analysis of Ni−COF. From the XANES analysis
+(Figure 3a), the pre-edge of the sample shifts toward low
+energy by ∼0.5 eV compared to standard NiO, and the arising
+
+Figure 2. Design and synthesis of M−COFs (M = Zn, Fe, Co, Ni, Cu). (a, b) Synthesis routes of M−COF. (c) Experimental and calculated PXRD
+patterns of Zn−COF based on no interpenetration, 2-, 3-, 4-, 5-, 6-, 7- and 8-fold interpenetration with dia topology. (d) Experimental PXRD
+patterns of M−COF and TEM images of M−COFs.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.1c00258
+
+JACS Au 2021, 1, 1497−1505
+1500
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​1/​9/​1497/​12337057/​au1c00258.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+edge of the main adsorption peak (∼8340 eV) of Ni−COF
+shifts toward low energy compared to NiO, suggesting the
+positive charge state of Ni in Ni−COF. In the survey spectrum
+of Ni−COF (Figure S21), apparent peaks appear at 285, 400,
+532, and 855 eV, which could be assigned to C 1s, N 1s, O 1s,
+and Ni 2p regions. The C 1s spectrum was further fitted into
+two components, corresponding to −C−C/−CC at 284.7
+eV and −C−N/−C−O at 287.4 eV. In the following N 1s
+spectrum, apparent graphitic nitrogen region appeared at 401.1
+eV and N−Ni region at 399.5 eV. In the O 1s spectrum, Ni−
+COF exhibits two regions, which can be assigned to Ni−O at
+531.8 eV and −C−O at 532.4 eV. The Ni 2p XPS spectrum of
+Ni−COF shows characteristic peaks at 869.9 and 852.7 eV,
+which can be assigned to Ni 2p1/2 and Ni 2p3/2 signals,
+respectively (Figure S21). The XPS results are also consistent
+with Ni2+ in a Ni−N2O2 coordination environment and the Ni
+K-edge XAS conclusions. According to the Fourier transform
+(FT) EXAFS of Ni−COF shown in Figure 3b, Ni−COF
+exhibits one main peak at 1.56 Å, which can be assigned to the
+coordination bonds of Ni−N or Ni−O. Clearly, no obvious
+peaks appearing at approximately 2.5−3 Å in the FT-EXAFS
+spectrum are observed, revealing the absence of Ni−Ni bonds
+
+in Ni−COF. As shown in Figures 3c, d and Figure S20, the
+corresponding EXAFS fitting curves of Ni−COF in the Kspace and R-space show that the Ni atom is coordinated with
+two N atoms and two O atoms in the Ni−COF sample
+(detailed fitting parameters are shown in Table S4). Additionally, because of the small difference between the bond lengths
+of Ni−N and Ni−O, NiO is fitted. The fitting results show that
+the Ni−O bond length is 1.98 Å, whereas the Ni−O bond
+length is shortened because of the low coordination number of
+the Ni−COF sample, which is consistent with the fitting result.
+Wavelet transform (WT) was used to further confirm the
+coordination forms of Ni−N2O2 in the samples. In Figure 3e,
+the WT maximum at 7.5 Å−1 (x-axis: 2 Å) for Ni foil can be
+assigned to the Ni−Ni bonds. Moreover, a red-like position
+can be seen in NiO. Ni−O bonds exist in the orange-red
+position where the x-axis is 2 Å and the x-axis is approximately
+4 Å. The red position in the sample is clearly in the range of
+approximately 1.8 Å, which indicates that there may be Ni−N
+and Ni−O bonds in Ni−COF. Furthermore, because of the
+wide x-axis distribution of this position, there are two shells in
+one peak, that is, two different coordination. This result is
+consistent with the fitting result. Additionally, there is no Ni−
+
+Figure 3. Structural analysis of Ni−COF. (a) XANES spectra of N−−COF. (b) Fourier transforms of the EXAFS spectra for Ni−COF, Ni foil, and
+NiO. (c, d) EXAFS fitting curves of Ni−COF at R-space and K-space. (e) Wavelet transform (WT) of Ni foil, NiO, and Ni−COF.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.1c00258
+
+JACS Au 2021, 1, 1497−1505
+1501
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​1/​9/​1497/​12337057/​au1c00258.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+Ni bond at the position of the x-axis greater than 5 Å, which
+indicates that there are only Ni−O and Ni−N bonds around
+the Ni atom in the sample. The above data confirm that the
+Ni-Salen unit exists in Ni−COF. It is worth mentioning that
+the materials containing the Ni−N2O2 catalytic center exhibit
+excellent electrocatalytic performance. For example, Zhang's
+group reported excellent carbon-supported NiII single-atom
+catalysts and demonstrated that precise Ni−N2O2/C coordination was key to its oxygen reduction performance.17
+
+Electrochemical Experiments for the OER
+
+Oxygen evolution reaction (OER) activities of the M−COFs
+(M = Zn, Fe, Co, Ni, Cu) were investigated by steady-state
+linear sweep voltammetry (LSV) using a typical threeelectrode system in O2-saturated 0.1 M KOH. To improve
+the conductivity of the electrocatalysts, a certain amount of
+acetylene black was mixed with COF powder. As shown in
+Figure 4a, the LSV of Ni−COF exhibits the best electrocatalytic activity toward the OER, having the lowest overpotential of 335 mV to achieve a 10 mA cm−2 current density
+
+(Co−COF: 347 mV; Fe−COF: 369 mV; Zn−COF: 359 mV;
+and Cu−COF: 384 mV; E0 H2O/O2 = 1.229 V is chosen as
+the reference). The catalytic OER kinetics of the M−COFs
+were investigated from the Tafel plots that were calculated
+from the polarization curves in Figure 4a. As shown in Figure
+4b, Ni−COF exhibits a lower Tafel slope (55 mV dec−1) than
+Zn−COF (103 mV dec−1), Fe (78 mV dec−1), Co−COF (69
+mV dec−1), and Cu−COF (72 mV dec−1), revealing the much
+faster reaction kinetics of Ni−COF. The electrochemical
+impedance spectroscopy plots were fitted in Figure 4c to
+calculate the charge transfer resistance (Rct) of the OER
+process. The Rct value of Ni−COF is 72 Ω, which is smaller
+than that of Zn−COF (188 Ω), Fe−COF (128 Ω), Co−COF
+(92 Ω), and Cu−COF (142 Ω). This result indicates that Ni−
+COF has the fastest charge transfer rate among the tested M−
+COFs (M = Zn, Fe, Co, Ni, Cu). These results also show that
+the addition of a certain amount of acetylene black can
+effectively improve the conductivity of the electrocatalysts,
+thereby improving OER performance.32,33
+
+Figure 4. OER performances of the M−COFs (M= Zn, Fe, Co, Ni, Cu). (a) LSV curves, (b) Tafel plots, (c) EIS curves, and (d) ECSA evaluation
+of the M−COFs. (e) i−t curve for Ni−COF at 10 mA cm−2. (f) Free energy profiles of the OER pathway with the M−COF. (g) Catalytic cycles of
+oxygen evolution reaction. (h) Relationship between the overpotential and Abs(ΔGA −ΔGC). The inset shows the optimal structures for OER
+catalyst under the screening criteria η < 0.6 eV, and Abs (ΔGA −ΔGC) < 0.2 eV.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.1c00258
+
+JACS Au 2021, 1, 1497−1505
+1502
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​1/​9/​1497/​12337057/​au1c00258.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+The electrochemical active surface area (ECSA) was
+evaluated by calculating the electrochemical double-layer
+capacitance (Cdl, Figure 4d and Figure S17). As shown in
+Figure 4d, Ni−COF has the highest Cdl value of 3.79 mF cm−2,
+which is superior to that of Co−COF (2.39 mF cm−2), Fe−
+COF (2.24 mF cm−2), Cu−COF (1.02 mF cm−2), and Zn−
+COF (0.48 mF cm−2). The best electrocatalytic OER activity
+of Ni−COF might be related to it having the largest Cdl value,
+which leads to better effective accessibility of the active sites,
+resulting in outstanding OER performance. To evaluate the
+stability of the Ni−COF, cyclic voltammetry (CV) curves were
+first tested for 1000 cycles at a scan rate of 100 mV s−1. The
+LSV polarization curve after 1000 cycles is comparable to the
+initial curve and shows little attenuation in current density.
+The long-term durability of Ni−COF was also confirmed by
+chronoamperometry technology at a current density of 10 mA
+cm−2. The i−T curve of Ni−COF, as shown in Figure 4e,
+demonstrates varying degrees of variation over 65 h, further
+revealing its good stability during electrochemical testing.
+■PERSPECTIVES AND CONCLUSION
+In this work, DFT calculations show that the order of the ΔG
+value for the determining step of M−Salen (M = Zn, Fe, Co,
+Ni, Cu) follows Zn < Cu < Fe < Ni ≈Co (Figure 4f), which is
+consistent with the experimental results except for the order of
+the catalytic OER activities of Co−COF and Ni−COF. The
+DFT calculations predict that the OER activities of Co and Ni
+are similar according to their overpotentials (the difference in
+ΔG for the determining step is only 7 meV, which is within the
+calculation error range), but the experimental results show that
+Ni is better than Co. This difference indicates that it is not
+enough to use only the Gibbs free energy change of the
+determining step to evaluate the catalytic OER activity of the
+catalyst. We need to introduce other features to evaluate the
+catalytic OER activity of the catalysts. According to Qiao's
+work,34 the ideal catalyst should bind the reaction
+intermediates neither too strongly nor too weakly. Therefore,
+at U = 0, the optimal overall reaction pathway-way should
+follow the ideal relationship of ΔGA = ΔGC (Figure 4g). Thus,
+an ideal OER catalyst should not only have a low overpotential
+but should possess similar ΔGA and ΔGC values. We define the
+deviation value as Abs(ΔGA −ΔGC). Therefore, an ideal OER
+catalyst should minimize the overpotential and Abs(ΔGA −
+ΔGC). Figure 4h shows the relationship between the
+overpotential and Abs(ΔGA −ΔGC). Although the Sc−
+N2O2-3 system possesses a lower overpotential (0.39 eV), the
+Abs(ΔGA −ΔGC) of Sc−N2O2-3 is as large as 0.70 eV, which
+corresponds to lower catalytic OER activity. We redefine the
+screening criteria as an overpotential lower than 0.6 eV, and
+the difference in Gibbs free energy Abs (ΔGA −ΔGC) lower
+than 0.2 eV. On the basis of this standard, seven topperforming materials for the OER are obtained: Fe−N3O-1,
+Fe−N4, Co−N2O2, Ni−N2O2, Ni−N3O-1, Ni−N2O2-1, and
+Fe−N2O2. Notably, although Ni−N2O2 and Co−N2O2 possess
+close overpotentials, the Abs(ΔGA −ΔGC) of Ni−N2O2 is
+significantly lower than that of Co−N2O2, which promotes its
+better OER performance. The new criterion predicts that the
+best material for the OER is still Fe−N3O-1 with an
+overpotential of 0.35 eV and Abs(ΔGA −ΔGC) of 0.06 eV.
+However, under the current experimental conditions, we have
+not been able to synthesize Fe−N3O-1. With the development
+of experimental science, we believe it will be synthesized in the
+future.
+
+To conclude, we systematically examined the OER activity
+of a series of simplified model catalysts by means of
+comprehensive DFT calculations and a ML method. The
+results showed that several experimentally unexplored Fe−
+N3O and Co−N2O2 model catalysts showed better OER
+catalytic performance. The ML study showed that the OER
+activity of the simplified model catalysts (NxOy−C) could be
+well described by the combination of four intrinsic factors.
+More importantly, we incorporated the M−N2O2 (M = Zn, Fe,
+Co, Ni, Cu) moiety into covalent organic frameworks to
+prepare electrocatalysts and conducted electrocatalytic OER
+measurements. The experimental results highly agreed with the
+DFT predictions. The Ni−COF catalyst for the OER had high
+activity and stability with a current density of 10 mA cm−2 at a
+low overpotential of 335 mV and a small Tafel slope of 55 mV
+dec−1. The experimental studies show that Ni−COF is among
+the best of COF-based OER catalysts reported to date (Figure
+S19). The findings not only suggest an effective method for the
+synthesis of metal-containing COF-based electrocatalysts but
+also provide a deep understanding of material design by
+combining the theoretical and experimental results regarding
+the OER.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/jacsau.1c00258.
+
+Chemicals and physical characterizations of Salen−
+COFs; synthesis process of Salen−COFs; electrochemical characterizations; density functional theory
+calculation details; free energy diagram for OER on M−
+NxOy; calculated Gibbs free energy changes and
+adsorption free energy changes for intermediates of
+OER; 23 initial features with description; figures and
+tables for chemicals and physical characterizations and
+OER catalytic activity test (PDF)
+■AUTHOR INFORMATION
+Corresponding Authors
+
+Lei Sun −Institute of Molecular Sciences and Engineering,
+
+Institute of Frontier and Interdisciplinary Science, Shandong
+University, Qingdao 266237, China;
+orcid.org/0000-
+0001-9960-205X; Email: slei@sdu.edu.cn
+Weiqiao Deng −Institute of Molecular Sciences and
+
+Engineering, Institute of Frontier and Interdisciplinary
+Science, Shandong University, Qingdao 266237, China; State
+Key Laboratory of Molecular Reaction Dynamics, Dalian
+National Laboratory for Clean Energy, Dalian Institute of
+Chemical Physics, Chinese Academy of Sciences, Dalian
+116023, China;
+orcid.org/0000-0002-3671-5951;
+Email: dengwq@sdu.edu.cn
+
+Authors
+
+Wei Zhou −Institute of Molecular Sciences and Engineering,
+
+Institute of Frontier and Interdisciplinary Science, Shandong
+University, Qingdao 266237, China
+Li Yang −Institute of Molecular Sciences and Engineering,
+
+Institute of Frontier and Interdisciplinary Science, Shandong
+University, Qingdao 266237, China
+Xiao Wang −Institute of Molecular Sciences and Engineering,
+
+Institute of Frontier and Interdisciplinary Science, Shandong
+University, Qingdao 266237, China
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.1c00258
+
+JACS Au 2021, 1, 1497−1505
+1503
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​1/​9/​1497/​12337057/​au1c00258.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+Wenling Zhao −Institute of Molecular Sciences and
+
+Engineering, Institute of Frontier and Interdisciplinary
+Science, Shandong University, Qingdao 266237, China
+Junxia Yang −Institute of Molecular Sciences and Engineering,
+
+Institute of Frontier and Interdisciplinary Science, Shandong
+University, Qingdao 266237, China
+Dong Zhai −Institute of Molecular Sciences and Engineering,
+
+Institute of Frontier and Interdisciplinary Science, Shandong
+University, Qingdao 266237, China;
+orcid.org/0000-
+0003-3155-4607
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/jacsau.1c00258
+
+Author Contributions
+
+†W.Z. and L.Y. contributed equally to this work. L.S. and
+W.Q.D. planned and designed the project. L.Y. and D.Z.
+executed the theoretical screening. W.Z. and L.Y. built COFs
+structure. W.Z. executed the syntheses and sample activation of
+COFs. W.Z., W.L.Z., J.X.Y., and W.X. conducted the catalytic
+activity evaluation, adsorption characterization, and spectroscopy. All authors were involved in the writing of the
+manuscript.
+
+Notes
+
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+
+This work was supported by the National Key Research and
+Development Program of China (2017YFA0204800), the
+National Natural Science Foundation of China (21525315),
+and the Fundamental Research Funds of Shandong University
+(2019HW016 to L.S., 2019GN023 to D.Z.). We thank Xiaoju
+Li and Haiyan Sui from Shandong University Core Facilities
+for Life and Environmental Sciences for their help with the
+TEM analysis
+■REFERENCES
+
+(1) Jiang, W. J.; Tang, T.; Zhang, Y.; Hu, J. S. Synergistic
+Modulation of Non-Precious-Metal Electrocatalysts for Advanced
+Water Splitting. Acc. Chem. Res. 2020, 53, 1111−1123.
+
+(2) Li, L. G.; Wang, P. T.; Shao, Q.; Huang, X. Q. Metallic
+nanostructures with low dimensionality for electrochemical water
+splitting. Chem. Soc. Rev. 2020, 49, 3072−3106.
+
+(3) Song, J. J.; Wei, C.; Huang, Z. F.; Liu, C. T.; Zeng, L.; Wang, X.;
+Xu, Z. C. A review on fundamentals for designing oxygen evolution
+electrocatalysts. Chem. Soc. Rev. 2020, 49, 2196−2214.
+
+(4) Jin, H.; Guo, C.; Liu, X.; Liu, J.; Vasileff, A.; Jiao, Y.; Zheng, Y.;
+Qiao, S.-Z. Emerging Two-Dimensional Nanomaterials for Electrocatalysis. Chem. Rev. 2018, 118, 6337−6408.
+
+(5) Liao, P. Q.; Shen, J. Q.; Zhang, J. P. Metal-organic frameworks
+for electrocatalysis. Coord. Chem. Rev. 2018, 373, 22−48.
+
+(6) Wang, H. F.; Chen, L. Y.; Pang, H.; Kaskel, S.; Xu, Q. MOFderived electrocatalysts for oxygen reduction, oxygen evolution and
+hydrogen evolution reactions. Chem. Soc. Rev. 2020, 49, 1414−1448.
+
+(7) Du, J.; Li, F.; Sun, L. C. Metal-organic frameworks and their
+derivatives as electrocatalysts for the oxygen evolution reaction. Chem.
+Soc. Rev. 2021, 50, 2663−2695.
+
+(8) Li, S. S.; Gao, Y. Q.; Li, N.; Ge, L.; Bu, X. H.; Feng, P. Y.
+Transition metal-based bimetallic MOFs and MOF-derived catalysts
+for electrochemical oxygen evolution reaction. Energy Environ. Sci.
+2021, 14, 1897−1927.
+(9) Cui, X.; Lei, S.; Wang, A. C.; Gao, L. K.; Zhang, Q.; Yang, Y. K.;
+Lin, Z. Q. Emerging covalent organic frameworks tailored materials
+for electrocatalysis. Nano Energy 2020, 70, 104525.
+
+(10) Liang, Z. B.; Qu, C.; Xia, D. G.; Zou, R. Q.; Xu, Q. Atomically
+Dispersed Metal Sites in MOF-Based Materials for Electrocatalytic
+and Photocatalytic Energy Conversion. Angew. Chem., Int. Ed. 2018,
+57, 9604−9633.
+(11) Zheng, W. R.; Liu, M. J.; Lee, L. Y. S. Electrochemical
+Instability of Metal-Organic Frameworks: In Situ Spectroelectrochemical Investigation of the Real Active Sites. ACS Catal. 2020, 10,
+81−92.
+(12) Geiger, S.; Kasian, O.; Ledendecker, M.; Pizzutilo, E.; Mingers,
+A. M.; Fu, W. T.; Diaz-Morales, O.; Li, Z.; Oellers, T.; Fruchter, L.;
+et al. The stability number as a metric for electrocatalyst stability
+benchmarking. Nat. Catal. 2018, 1, 508−515.
+
+(13) Zitolo, A.; Goellner, V.; Armel, V.; Sougrati, M. T.; Mineva, T.;
+Stievano, L.; Fonda, E.; Jaouen, F. Identification of catalytic sites for
+oxygen reduction in iron-and nitrogen-doped graphene materials. Nat.
+Mater. 2015, 14, 937−942.
+
+(14) Xu, H. X.; Cheng, D. J.; Cao, D.; Zeng, X. C. A universal
+principle for a rational design of single-atom electrocatalysts. Nat.
+Catal. 2018, 1, 339−348.
+
+(15) Pan, Y.; Liu, S. J.; Sun, K.; Chen, X.; Wang, B.; Wu, K. L.; Cao,
+X.; Cheong, W. C.; Shen, R. G.; Han, A. J.; Chen, Z.; Zheng, L. R.;
+Luo, J.; Lin, Y.; Liu, Y. Q.; Wang, D. S.; Peng, Q.; Zhang, Q.; Chen,
+C.; Li, Y. D. A Bimetallic Zn/Fe Polyphthalocyanine-Derived Single-
+Atom Fe-N4 Catalytic Site: A Superior Trifunctional Catalyst for
+Overall Water Splitting and Zn-Air Batteries. Angew. Chem., Int. Ed.
+2018, 57, 8614−8618.
+(16) Jiao, L.; Yang, W. J.; Wan, G.; Zhang, R.; Zheng, X. S.; Zhou,
+H.; Yu, S. H.; Jiang, H. L. Single-Atom Electrocatalysts from
+Multivariate Metal-Organic Frameworks for Highly Selective Reduction of CO2 at Low Pressures. Angew. Chem., Int. Ed. 2020, 59,
+20589−20595.
+(17) Wang, Y. L.; Shi, R.; Shang, L.; Waterhouse, G. I. N.; Zhao, J.
+Q.; Zhang, Q. H.; Gu, L.; Zhang, T. R. High-Efficiency Oxygen
+Reduction to Hydrogen Peroxide Catalyzed by Nickel Single-Atom
+Catalysts with Tetradentate N2O2 Coordination in a Three-Phase
+Flow Cell. Angew. Chem., Int. Ed. 2020, 59, 13057−13062.
+
+(18) Fei, H. L.; Dong, J. C.; Feng, Y. X.; Allen, C. S.; Wan, C. Z.;
+Volosskiy, B.; Li, M. F.; Zhao, Z. P.; Wang, Y. L.; Sun, H. T.; An, P.
+F.; Chen, W. X.; Guo, Z. Y.; Lee, C.; Chen, D. L.; Shakir, I.; Liu, M. J.;
+Hu, T. D.; Li, Y. D.; Kirkland, A. I.; Duan, X. F.; Huang, Y. General
+synthesis and definitive structural identification of MN4C4 single-atom
+catalysts with tunableelectrocatalytic activities. Nat. Catal. 2018, 1,
+63−72.
+(19) Lin, S.; Diercks, C. S.; Zhang, Y. B.; Kornienko, N.; Nichols, E.
+M.; Zhao, Y. B.; Paris, A. R.; Kim, D.; Yang, P. D.; Yaghi, O. M.;
+Chang, C. J. Covalent organic frameworks comprising cobalt
+porphyrins for catalytic CO2 reduction in water. Science 2015, 349,
+1208−1213.
+(20) Han, X.; Xia, Q. C.; Huang, J. J.; Liu, Y.; Tan, C. X.; Cui, Y.
+Chiral Covalent Organic Frameworks with High Chemical Stability
+for Heterogeneous Asymmetric Catalysis. J. Am. Chem. Soc. 2017,
+139, 8693−8697.
+(21) Yan, S. C.; Guan, X. Y.; Li, H.; Li, D. H.; Xue, M.; Yan, Y. S.;
+Valtchev, C.; Qiu, S. L.; Fang, Q. R. Three-dimensional Salphen-based
+Covalent-Organic Frameworks as Catalytic Antioxidants. J. Am. Chem.
+Soc. 2019, 141, 2920−2924.
+
+(22) Yuan, G. Z.; Jiang, H.; Zhang, L. Y.; Liu, Y.; Cui, Y.
+Metallosalen-based crystalline porous materials: Synthesis and
+property. Coord. Chem. Rev. 2019, 378, 483−499.
+
+(23) Zhou, W.; Deng, Q. W.; Ren, G. Q.; Sun, L.; Yang, L.; Li, Y.
+M.; Zhai, D.; Zhou, Y. H.; Deng, W. Q. Enhanced carbon dioxide
+conversion at ambient conditions via a pore enrichment effect. Nat.
+Commun. 2020, 11, 4481.
+
+(24) Li, L. H.; Feng, X. L.; Cui, X. H.; Ma, Y. X.; Ding, S. Y.; Wang,
+W. Salen-Based Covalent Organic Framework. J. Am. Chem. Soc.
+2017, 139, 6042−6045.
+(25) Jablonka, K. M.; Ongari, D.; Moosavi, S. M.; Smit, B. Big-Data
+Science in Porous Materials: Materials Genomics and Machine
+Learning. Chem. Rev. 2020, 120 (16), 8066−8129.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.1c00258
+
+JACS Au 2021, 1, 1497−1505
+1504
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​1/​9/​1497/​12337057/​au1c00258.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+(26) Li, W.; Xia, X.; Li, S. Screening of Covalent-Organic
+Frameworks for Adsorption Heat Pumps. ACS Appl. Mater. Interfaces
+2020, 12 (2), 3265−3273.
+(27) Niu, H.; Wan, X.; Wang, X.; Shao, C.; Robertson, J.; Zhang, Z.;
+Guo, Y. Single-Atom Rhodium on Defective g-C3N4: A Promising
+Bifunctional Oxygen Electrocatalyst. ACS Sustainable Chem. Eng.
+2021, 9 (9), 3590−3599.
+(28) Wu, L.; Guo, T.; Li, T. Machine learning-accelerated prediction
+of overpotential of oxygen evolution reaction of single-atom catalysts.
+Iscience 2021, 24 (5), 102398.
+
+(29) Friedman, J. H. Greedy function approximation: a gradient
+boosting machine. Ann. Stat. 2001, 29, 1189−1232.
+
+(30) Wexler, R. B.; Martirez, J. M. P.; Rappe, A. M. Chemical
+pressure-driven enhancement of the hydrogen evolving activity of
+Ni2P from nonmetal surface doping interpreted via machine learning.
+J. Am. Chem. Soc. 2018, 140, 4678−4683.
+
+(31) Huang, J. J.; Han, X.; Yang, S.; Cao, Y. Y.; Yuan, C.; Liu, Y.;
+Wang, J. G.; Cui, Y. Microporous 3D Covalent Organic Frameworks
+for LiquidChromatographic Separation of Xylene Isomers and
+Ethylbenzene. J. Am. Chem. Soc. 2019, 141, 8996−9003.
+
+(32) Hai, G. H.; Tao, Z. P.; Gao, H. Y.; Zhao, J.; Jia, D. D.; Huang,
+X. B.; Chen, X. X.; Xue, D.; Feng, S. H.; Wang, G. Targeted synthesis
+of covalently linked Ni-MOFs nanosheets/graphene for oxygen
+evolution reaction by computational screening of anchoring primers.
+Nano Energy 2021, 79, 105418.
+
+(33) Nandi, S.; Singh, S. K.; Mullangi, D.; Illathvalappil, R.; George,
+L.; Vinod, C. P.; Kurungot, S.; Vaidhyanathan, R. Low Band Gap
+Benzimidazole COF Supported Ni3N as Highly Active OER Catalyst.
+Adv. Energy Mater. 2016, 6, 1601189.
+
+(34) Jiao, Y.; Zheng, Y.; Jaroniec, M.; Qiao, S. Z. Origin of the
+Electrocatalytic Oxygen Reduction Activity of Graphene-Based
+Catalysts: A Roadmap to Achieve the Best Performance. J. Am.
+Chem. Soc. 2014, 136, 4394−4403.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.1c00258
+
+JACS Au 2021, 1, 1497−1505
+1505
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​1/​9/​1497/​12337057/​au1c00258.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026

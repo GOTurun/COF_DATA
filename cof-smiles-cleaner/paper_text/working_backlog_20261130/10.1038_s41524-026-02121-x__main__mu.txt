@@ -1,0 +1,1257 @@
+npj | computational materials
+Article
+
+Published in partnership with the Shanghai Institute of Ceramics of the Chinese Academy of Sciences
+
+https://doi.org/10.1038/s41524-026-02121-x
+Unlocking stable iodine capture in 2D
+COFs: insights from DFT combined with
+multiscale−descriptors−driven machine
+learning
+
+Check for updates
+
+Mingyang Shi1,2, Jinde Liu2, Jingying Wei2, Kunyang Cheng2, Jiahao Deng2, Gang Jiang2 & Jiguang Du1
+
+As the reliance on nuclear energy increases, so does the need to address the environmental risks
+posed by radioactive iodine isotopes, making the development of efficient adsorbents critical. This
+study systematically investigates the adsorption mechanisms of radioactive iodine on two
+−dimensional covalent organic frameworks (2D COFs) using a combined approach of density
+functional theory (DFT) and machine learning (ML). We successfully predicted adsorption energies
+across a diverse range of COF structures and identified important electronic and structural factors that
+influence adsorption strength. The random forest model proved to be the most reliable predictor, while
+equations derived from the sure independence screening and sparsifying operator (SISSO) provided
+clear and interpretable structure-energy relationships. Our results indicate that strong adsorption is
+associated with reduced molecular orbital levels and activation of I2 molecule, which is facilitated by
+orbital hybridization and charge transfer. Additionally, we clarified the layer−dependent effects and
+the transition from physical to chemical adsorption through detailed analyses of electronic structures
+and ab initio molecular dynamics (AIMD). These results not only enhance our fundamental
+understanding of COF-iodine interactions but also establish a predictive framework to accelerate the
+discovery and design of highly efficient COF-based adsorbents for nuclear waste management.
+
+Nuclear energy, as a low−carbon and high−density power source, has
+become indispensable in the global transition towards carbon neutrality,
+offering a viable solution to mitigate climate change while meeting soaring
+energy demands1-3. However, the rapid expansion of nuclear power generation and the inevitable risks of nuclear accidents and spent fuel reprocessing have underscored the critical challenge of managing radioactive
+contaminants, among which radioactive iodine isotopes (131I and 129I) stand
+out as particularly hazardous4-7. 131I, with a half−life of 8 days, exhibits
+intense radioactivity and poses acute threats to human health through
+inhalation or food chain accumulation, primarily targeting the thyroid
+gland and increasing the risk of cancer8-11. In contrast, 129I, with an extraordinarily long half−life of ~1.57 × 107 years, persists in the biosphere for
+geological timescales, infiltrating groundwater and ecosystems to cause
+sustained environmental risks, making it a key contributor to long−term
+dose in geological repository assessments. The Chernobyl and Fukushima
+disasters starkly demonstrated the catastrophic consequences of radioactive
+
+iodine release, contaminating air, water, and soil, and necessitating the
+development of efficient capture and immobilization strategies12-15.
+
+Solid−phase adsorption has emerged as the most promising
+approach for radioactive iodine remediation, owing to its operational
+simplicity, low cost, and minimal secondary pollution. Traditional
+adsorbents, such as silver−doped zeolites4,16-18, activated carbon19,20,
+and metal−organic frameworks (MOFs)21-23, have been widely
+explored but suffer from inherent limitations. Activated carbon, while
+cost−effective, exhibits low selectivity and stability under humid
+conditions, with risks of ignition and desorption over time24-27. MOFs,
+despite their high porosity and tunable structures, often show poor
+stability in aqueous or high−humidity environments due to labile
+metal−ligand bonds, restricting their practical applicability in nuclear
+industry scenarios28,29. In recent years, covalent organic frameworks
+(COFs) have garnered significant attention as next−generation
+adsorbents, thanks to their unique combination of crystalline order,
+
+1College of Physics, Sichuan University, Chengdu, China. 2Institute of Atomic and Molecular Physics, Sichuan University, Chengdu, China.
+e-mail: dujg@scu.edu.cn
+
+npj Computational Materials |
+(2026) 12:262
+1
+
+1234567890():,;
+
+1234567890():,;
+
+permanent porosity, and exceptional chemical/thermal stability30-32.
+Assembled via strong covalent bonds between organic building blocks,
+COFs avoid the metal−related instability issues of MOFs, while their
+uniformly ordered pores and tunable functional groups enable precise
+control over adsorption interactions. Among COF variants, two
+−dimensional (2D) COFs--characterized by layered structures with
+open, straight one−dimensional (1D) channels--are particularly
+advantageous for iodine capture: their periodic π−conjugated skeletons facilitate charge transfer with iodine molecule, while their
+unobstructed channels minimize mass transfer resistance, enhancing
+both adsorption capacity and kinetics33-36. These features make 2D
+COFs ideal candidates for efficiently trapping and stabilizing radioactive iodine.
+
+Despite the promise of COFs, existing research on their iodine
+adsorption performance remains fragmented and incomplete. Experimental studies have primarily focused on a limited number of synthesized
+COFs, reporting high iodine uptake capacities (e.g., 6.26 g/g for TPB −
+DMTP COF) but failing to establish systematic structure−property
+relationships34,37,38. Theoretical investigations, while advancing, have largely
+relied on grand canonical Monte Carlo (GCMC) simulations to predict
+adsorption capacities, with less emphasis on the adsorption energy, a critical
+parameter governing the strength of iodine binding6,39,40. Adsorption energy
+(Eads) is a thermodynamic quantity that measures the intrinsic binding
+strengthbetweenanI2moleculeand theCOF surface.Itreflectstheinherent
+affinity of the surface for I2, thereby indicating the strength of their interaction and the stability of the adsorbed state, rather than serving as a direct
+proxy for experimentally measured uptake capacity or adsorption isotherms. In contrast, the uptake capacity (e.g., in g/g) is governed by a
+combination of factors, including surface area, pore volume, pore accessibility,temperature,pressure,andconcentration.Therefore,whileahighEads
+does not automatically translate to a high uptake capacity, it is a critical
+descriptor for strong binding and long-term immobilization. This is particularly important for radioactive isotopes like 129I, which require stable
+containment over geological timescales. Density functional theory (DFT)
+calculations, which can elucidate atomic−level interaction mechanisms
+(e.g., charge transfer, halogen bonding, and π −π stacking), have been
+applied toindividual COF systems but lackthe breadth needed to generalize
+trends across diverse structures41-44. High−throughput computational
+screening, coupled with machine learning (ML), has emerged as a powerful
+tool for accelerating material discovery, but existing ML models for COF
+−iodine interactions have predominantly focused on geometric and elemental composition features (e.g., pore size, surface area) while neglecting
+electronic features that influence adsorption energy45-47.
+
+To address these limitations, this study presents a comprehensive
+theoretical investigation of radioactive iodine adsorption on 2D COFs
+using DFT calculations, complemented by ML and symbolic regression
+(see Fig. 1). A large database of experimentally synthesized COFs is
+leveraged by our approach, enabling a systematic evaluation of iodine
+adsorptionacrossdiversestructures.First,we performDFT calculations
+to quantify adsorption energy for each COF. Second, multi−dimensional descriptors encompassing geometric features, elemental composition, and electronic properties are extracted to characterize the
+COFs. These descriptors are fed into a suite of ML algorithms to unravel
+potentially non−linear relationships between COF structures and
+adsorption energy, overcoming the limitations of traditional univariate
+analysis. The Shapley additive explanations (SHAP) method analysis
+identified significant features influencing adsorption, and the sure
+independence screening and sparsifying operator (SISSO) method further yielded an interpretable mathematical expression linking these
+descriptors to adsorption energy. Additionally, DFT analysis also indicated a transition from physical to chemical adsorption as energy
+increases, supported by charge density differences (CDD) and the
+independent gradient model (IGM) analyses. Ab initio molecular
+dynamics (AIMD) simulations were used to evaluate the adsorption
+kinetics of I2 molecule.
+
+Results and discussion
+Preparation of a dataset for iodine adsorption with COFs
+In this study, we utilized the CORE_COF database, which contains 1242
+COF structures48,49. The maximum kinetic diameter of the I2 molecule was
+determined to be 6.8 Å through DFT calculations, as illustrated in Fig. 2a.
+Consequently, we concentrated on pore-limiting diameter (PLD) values
+that are smaller than 6.8 Å to ensure the adsorption of I2 molecule. The
+research was primarily focused on monolayer COF structures, resulting in
+the screening of 771 2D COF structures with AA stacking (as shown in Fig.
+2b) for further DFT calculations. To balance computational requirements
+with effective physicochemical insights, we constructed a monolayer
+2 × 2 × 1 supercell with a 15 Å vacuum layer for each COF model, as
+depicted in Fig. 2c.
+
+We conducted geometric optimization on 771 COF structures. After
+excluding 34 COFs that failed to converge during the optimization process,
+737 monolayer COFs were identified as having successfully achieved a
+reasonable geometrical configuration for subsequent study. These selected
+COFs were then optimized for iodine adsorption, and their corresponding
+adsorption energies (Eads) were calculated, as summarized in Fig. 2d. Out of
+the results, we identified 723 structures with negative Eads, indicating an
+exothermic adsorption process, while 14 structures with positive Eads were
+found to be unfavorable hosts for I2. The strongest adsorption of iodine on
+monolayer COFs was observed to occur at an Eads approximately -0.6 eV as
+shown in Fig. 2d, involving a total of six distinct structures (see Fig. S1).
+Among these structures, some have smaller PLD of 7.68 and 8.11 Å, while
+others exhibit larger PLD ranging from 20.04 to 24.69 Å. Therefore, the Eads
+of I2 molecule on COFs does not show a significant size effect.
+
+To investigate the factors influencing the iodine adsorption strength of
+COFs, we focus on Eads as the primary target for our ML dataset. We have
+selected 24 input features, which encompass geometric, chemical, and
+electronic structure characteristics (see Table S1). These features are mainly
+derived from the CURATED database and through basic DFT calculations.
+Next, we perform feature engineering on these 24 features to accelerate
+model training, enhance robustness, improve generalization capability, and
+increase prediction accuracy. The Pearson correlation coefficient was utilized for feature screening, as it effectively measures the linear correlation
+between two variables. The coefficient ranges from −1 to 1; the greater the
+absolute value, the stronger the correlation. Positive values indicate a direct
+correlation, negative values suggest an inverse correlation, and a value of 0
+implies that no linear correlation exists between the variables. A plot of the
+Pearson correlation coefficients between pairs of variables (Fig. 3) shows
+that some of the 24 selected features exhibit strong correlations, as indicated
+by darker colors in the heatmap. We found a strong correlation between
+E0
+
+LUMO and Eads (P = 0.71), as well as moderate correlations between E0
+
+gap,
+qH, ΔdII, d1, and d2 with Eads, with values ranging from 0.4 to 0.6.
+
+Performance evaluation of tree-based regression models
+To establish robust predictive models for the Eads, we evaluated four
+machine learning algorithms: Random Forest (RF), ExtraTrees (ET), Gradient Boosting Regression (GBR), and eXtreme Gradient Boosting
+(XGBoost). All models were trained on the same dataset comprising 723
+COF structures with negative Eads. The dataset was randomly split into 80%
+training and 20% test sets, and five-fold cross-validation was performed to
+assess model stability and generalization. Model performance was quantified using the MAE, RMSE, and R2. A comprehensive set of parameters for
+each model is provided in Table S2.
+
+To address the sensitivity of model performance to the choice of train/
+test split, we analyzed the variance across all five folds. Table 1 summarizes
+the mean and standard deviation (mean ± std) of the evaluation metrics for
+each model on both training and test sets. All models exhibit very low
+variance in training metrics (standard deviations near zero), indicating
+stable fitting. On the test sets, the standard deviations for R2 range from
+±0.05 to ±0.07, and for RMSE and MAE are approximately ±0.01 eV. This
+level of variance is expected given our dataset size (723 data points) and
+suggeststhatwhilethemodelsaregenerallyrobust,theirperformanceshows
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+2
+
+moderate sensitivity to the specific composition of the training and test sets.
+The Random Forest model, which we selected as our primary model,
+demonstrates test set performance (R2 = 0.80 ± 0.07) that is comparable to
+other ensemble methods, confirming that its selection is not an artifact of a
+single,favorabledatasplit.Detailedper-foldresultsareprovidedinTableS3.
+
+Toprovidereaderswithanintuitiveillustrationofthemodels'abilityto
+predict Eads, Fig. 4 displays scatter plots of predicted versus DFT‑calculated
+values for one representative fold (Fold 1) of the five‑fold cross‑validation.
+Fold 1 was selected because it represents a typical high‑performance scenario that clearly demonstrates the models' predictive trends without the
+visual clutter of aggregated data. The performance metrics for this specific
+fold (e.g., R2 = 0.91 for the Random Forest model) are slightly higher than
+the five‑fold averages, reflecting the inherent variability across different data
+splits, a variability already quantified in Table 1. Notably, the relative
+ranking of the models remains consistent across all folds, with Random
+Forest showing the most balanced performance. The evaluation metrics
+corresponding to Fold 1 are annotated directly on each subplot of Fig. 4.
+
+In summary, all models achieve reasonable predictive accuracy, with
+Random Forest delivering the best trade‑off between training fit and test
+
+generalization.Itslow riskof overfittingand stable performance across folds
+make it the most reliable model for predicting iodine adsorption energies in
+2D COFs.
+
+Interpretation of feature importance via SHAP
+TocalculateandvisualizethecontributionofeachfeatureintheRFmodelto
+the prediction results, the SHAP method was utilized to analyze the
+importance of different features. SHAP is a powerful tool for interpreting
+ML models, as it assesses the significance of each feature in model predictions by calculating the SHAP value associated with each feature. The SHAP
+value is derived by considering all possible combinations of features in the
+model'spredictions.Foreachfeature,theSHAPvaluerepresentstheaverage
+marginal contribution of that feature to the prediction results, taking into
+account the values of other features. This method encompasses not only the
+main effects of the features but also their interactions, providing a more
+comprehensive and accurate interpretation of the model. The calculation
+results are presented in Fig. 5. The pie charts in Fig. 5a highlight the key
+values of each feature. In contrast, Fig. 5b not only ranks the importance of
+different features but also illustrates the distribution of feature values,
+
+Fig. 1 | Workflow of the combined DFT and machine learning approach for
+investigating iodine adsorption on 2D COFs. The schematic illustrates the four
+main stages: (1) high-throughput DFT calculations of I2 adsorption on 723 monolayer COFs, (2) extraction of 24 multi-dimensional descriptors (geometric, chemical,
+
+and electronic), (3) machine learning model training (RF, ET, GBR, XGBoost) and
+interpretation via SHAP and SISSO, and (4) detailed DFT analyses (CDD, IGM,
+AIMD) on representative COFs across the adsorption energy range. (5) DFT
+combined with machine learning model reveals adsorption mechanisms.
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+3
+
+showcasingthetop20values.Thehorizontalaxisofthefigurerepresentsthe
+SHAP value for each feature, with red indicating a higher feature value and
+blue indicating a lower feature value. This color coding reflects the positive
+and negative correlations of the respective features. From the analysis, we
+found that ΔdII is the core feature, contributing the largest proportion of
+42.29%, and it has the greatest influence on the model's decision−making.
+ItsSHAPvalueismainlydistributedinthenegativerange(centeredbetween
+−0.25 and 0), indicating that increases in ΔdII values significantly reduce
+the model's prediction output. This feature emerges as the most critical
+negative factor influencing the model's decisions. Moreover, both E0
+
+LUMO
+(18.17%) and E0
+
+gap (10.41%) are equally significant characteristics and act as
+key synergistic factors. In Fig. 3, the Pearson correlation analysis indicated
+that the absolute correlation coefficients between E0
+
+LUMO, ΔdII, E0
+
+gap, and
+Eadswere 0.71,0.52, and 0.53, respectively, making them some of the highest
+values among all 24 input features. From a physicochemical perspective,
+stronger adsorption is associated with greater activation of the I2 molecule
+through charge transfer and orbital hybridization, which explains the significant role of ΔdII. Likewise, E0
+
+LUMO reflects the availability of low-energy
+vacant states in the COF-I2 system, facilitating electron back-donation, a
+crucial mechanism for halogen bonding and chemical adsorption. Additionally, the synergistic contribution of E0
+
+gap further encapsulates the system's overall electronic response during the adsorption process. In
+summary, key features such as ΔdII、E0
+
+LUMO and E0
+
+gap that influence the
+RF model have been clearly identified through SHAP value analysis. These
+findings highlight the unique roles of these features, which can help clarify
+theadsorptionresponsemechanismandexplainthestrongresultspredicted
+by the RF model.
+
+Constructed explicit mathematical expressions through SISSO
+ML models demonstrate impressive performance in establishing
+intrinsic correlations between structure and property, thereby accelerating the discovery of key factors that affect Eads. However, the
+
+ensemble nature of the RF model results in less transparency compared to simpler linear models, making it difficult to achieve direct
+physical interpretations. To tackle this issue and gain deeper insights
+into the mathematical relationships between important features and
+Eads, the SISSO method was utilized. The SISSO is an ML approach
+that integrates symbolic regression with compressed sensing. This
+method reduces the dimensionality of a high−dimensional space by
+applying the sure independence screening (SIS) technique. It identifies
+a subset of highly correlated features by evaluating the relationships
+between target attributes and the features. Subsequently, the optimal n
+−dimensional descriptor is determined through a sparsifying operator
+(SO) method. In SISSO, the operators were chosen to be “(+), (−), (*),
+(/), (exp), (exp −), (^−1), (^2), (^3), (sqrt), and (log)”. To determine
+the optimal descriptor dimension and assess model robustness, we
+performed five‑fold cross‑validation for SISSO models with dimensions ranging from 1 to 5. Table 2 summarizes the mean and standard
+deviation (mean ± std) of the performance metrics (R2, RMSE, MAE)
+on the test sets across all five folds. Detailed per‑fold results are provided in Table S4.
+
+As shown in Table 2, all models exhibit excellent fitting on the training
+set, with R2 values exceeding 0.93even for the 1Dmodel and stabilizing near
+0.97 for higher dimensions. The training errors (RMSE and MAE) are
+consistently low, indicating that the SISSO method successfully capturesthe
+underlying patterns in the data. On the test sets, the 4‑dimensional model
+achieves a substantial improvement in R2 (from 0.76 to 0.78) compared to
+the 3D model, while the 5D model yields no further gain (R2 = 0.78). Following the principle of parsimony to avoid overfitting, we selected the 4D
+descriptor as the optimal balance between complexityand predictive power.
+The standard deviations across folds (approximately 0.05 for test R2) indicatethatthemodelperformanceismoderatelysensitiveto data partitioning,
+consistent with the variability observed in the machine learning models
+discussed earlier.
+
+Fig. 2 | I2 adsorption on COFs: molecular size, structural models, and energy distribution. a The maximum kinetic diameter of the I2 molecule is 6.8 Å, as determined by
+DFT. bRepresentative AA-stacked 2D COFstructure.c Monolayer COFmodel with a 2 × 2 × 1supercelland a 15 Å vacuum layer. d Distribution of Eads for the 737 COFs; the
+histogram shows the number of COFs in each 0.1 eV interval.
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+4
+
+The explicit equations for dimensions 1-5, obtained by training SISSO
+on the full dataset, are listed in Table 3. The optimal 4D model yields the
+following expression:
+
+Eads ¼ 8:2 × eE0
+
+LUMO þ 3:7 × ΔdII
+
+d2
+
+þ 0:57 × ΔdII
+
+E0
+
+HOMO
+
+þ 5:2 × ELUMO
+
+d1
+
+þ 6:9
+
+ð1Þ
+
+The two variables in the regression equation (E0
+
+LUMO and ΔdII), align
+with the most significant features of the RF model. It is evident from this
+expression that strong adsorption is often accompanied by substantial
+orbital hybridization. This hybridization reduces the LUMO level of the
+system and facilitates electron transfer. Additionally, the change in bond
+
+lengthofthegastypicallyindicatesthatthegasmoleculeisactivated,making
+it more favorable for adsorption. To provide a visual representation of the
+SISSO model's predictive capability, Fig. 6 shows the correlation between
+SISSO-predicted and DFT-calculated Eads for Fold 1 of the five-fold crossvalidation using the optimal 4D descriptor. This fold achieves a test R2 of
+0.86, RMSE of 0.06 eV, and MAE of 0.04 eV, which are slightly above the
+five-fold
+averages
+(R2 = 0.78 ± 0.05,
+RMSE = 0.07 ± 0.01 eV,
+MAE = 0.04 ± 0.01 eV) but remain representative of the model's overall
+behavior.
+
+Impact of bilayer structure on adsorption energy
+A total of 723 COF structures with negative Eads were identified, spanning a
+range from 0 to −0.7 eV. To systematically investigate the transition from
+physisorptiontochemisorptionwhilemaintainingcomputationalfeasibility
+
+Fig. 3 | Pearson correlation coefficient matrix for the 24 input features; darker colors indicate stronger correlations (scale bar on the right). Key features showing |
+P | > 0.4 with Eads are annotated.
+
+Table 1 | Five-fold cross-validation performance metrics (mean ± standard deviation)
+
+Model
+train
+test
+
+R2
+RMSE
+MAE
+R2
+RMSE
+MAE
+
+RF
+0.97 ± 0.00
+0.03 ± 0.00
+0.02 ± 0.00
+0.80 ± 0.07
+0.07 ± 0.01
+0.04 ± 0.01
+
+ET
+0.99 ± 0.00
+0.01 ± 0.00
+0.01 ± 0.00
+0.80 ± 0.05
+0.07 ± 0.01
+0.04 ± 0.01
+
+GBR
+0.94 ± 0.00
+0.04 ± 0.00
+0.03 ± 0.00
+0.80 ± 0.07
+0.07 ± 0.01
+0.04 ± 0.01
+
+XGBoost
+0.93 ± 0.01
+0.04 ± 0.00
+0.03 ± 0.00
+0.80 ± 0.06
+0.07 ± 0.01
+0.04 ± 0.01
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+5
+
+for expensive downstream analyses (CDD, IGM, and AIMD), we employed
+a stratified random sampling strategy. The entire Eads spectrum was divided
+intosevencontiguousintervalsof0.1 eVwidth(0to-0.1 eV,-0.1to-0.2 eV,
+-0.2 to -0.3 eV, -0.3 to -0.4 eV, -0.4 to -0.5 eV, -0.5 to -0.6 eV, and -0.6 to
+-0.7 eV). From each interval, one structure was randomly selected, yielding
+seven representative COFs labeled as COF_group1 to COF_group7 (see Fig. S2
+for structures and Table 4 for their Eads). This sampling method covers the
+entire range of Eads, ensuring that our DFT analysis conclusions are
+applicable to a broad spectrum of COF materials and highlight universal
+patterns within the COF−iodine adsorption system.
+
+To verify that the randomly selected structures are indeed
+representative of their respective intervals, we performed a statistical
+validation using four key descriptors identified as important in our
+machine learning analysis: the change in I-I bond length (ΔdI-I), the
+LUMO energy after adsorption (E'LUMO), the closest I-COF distance
+(d1), and the farthest I-COF distance (d2). For each 0.1 eV interval, we
+calculated the first quartile (Q1), median, and third quartile (Q3) of
+these descriptors across all COFs in that interval. As summarized in
+Table S5, all seven selected structures fall within the interquartile
+range (Q1-Q3) of their respective intervals and lie close to the median,
+confirming their typicality. This validation ensures that the mechanistic insights derived from subsequent analyses are generalizable to the
+broader population of COFs within each energy regime, rather than
+being artifacts of outlier selection.
+
+We first investigated the impact of bilayer COF structures on the
+Eads,asillustratedinFig.7andTable4.TheabsolutedifferenceΔEserves
+as a direct measure of the enhancement due to the bilayer structure.
+Negative values indicate stronger adsorption on the bilayer. For
+COF_group1 and COF_group2, the bilayer structures show significantly
+enhanced adsorption, with ΔE values of -0.05 eV and -0.15 eV,
+respectively. This increase suggests that van der Waals interactions
+between both the upper and lower COF layers primarily facilitate the
+physical adsorption of I2 molecule. In the case of COF_group3, where
+Eads is in the range of -0.2 to -0.3 eV, the bilayer enhancement is less
+significant (ΔE = -0.07 eV). Here, the nature of the adsorption shifts
+fromphysicaltochemical,asthesecondlayercontributesprimarilyweak
+electrostatic interactions. In COF_group4 and COF_group5, the adsorption
+energies for bilayer structures are nearly identical to those of the
+monolayers,indicatingthatchemisorptionisdominatedbythefirstlayer
+with a negligible contribution from the second. For COF_group6 and
+COF_group7,theabsoluteenhancementfrombilayerstackingismeasured
+at ΔE = -0.15 eV and -0.09 eV, respectively. Although these values
+indicate notable strengthening, the relative enhancement is modest
+compared to the already strong adsorption observed in the monolayer.
+Thisisbecausetherobustbonds formed betweenthe I2 moleculeand the
+first layer mean that the second layer can only provide distant van der
+Waals forces or electrostatic effects, resulting in limited additional
+contributions.
+
+Fig. 4 | Performance of four ML models in predicting Eads. Scatter plots comparing
+DFT-calculated Eads (x-axis) with ML-predicted values (y-axis) for the training
+(blue) and test (red) sets. a RF, b ET, c GBR, d XGBoost. The results shown are from
+
+Fold 1 of the five‑fold cross‑validation. The dashed diagonal line represents perfect
+prediction. Evaluation metrics (R2, RMSE, MAE) for this specific fold are displayed
+on each subplot.
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+6
+
+Binding natures between I2 molecule and COFs
+To reveal the binding interaction between the I2 molecule and COFs, the
+CDD and IGM analyses were performed. The CDD plots (Fig. S3 for
+COF_group1 to COF_group4 and Fig. 8 for COF_group5 to COF_group7)
+visualize the electron redistribution upon I2 binding, where yellow (accumulation) and blue (reduction) isosurfaces correspond to regions gaining
+and losing electron density, respectively. This analysis reveals that the
+increased Eads in both monolayer and bilayer configurations correlate with
+more extensive electron redistribution. For the bilayer species of COF_group1
+to COF_group4 (Fig. S3), the widespread electron density changes between I2
+
+and host adsorbents, spanning both layers, suggest substantial interlayer
+charge transfer, rationalizing the significantly enhanced Eads. Conversely,
+the interaction with other groups (COF_group5 to COF_group7) is characterized by highly localized electron density changes, predominantly within the
+first layer as shown in Fig. 8. The limited spatial extent of this redistribution
+implies only minimal charge transfer from the second layer, which is consistent with the modest increase in Eads. The Hirshfeld charge populations
+shown in Table S6 further confirm the results. When physical adsorption is
+dominant, charge redistribution is minimal, indicating that van der Waals
+forces are the primary interaction. As the adsorption energy increases,
+
+Fig. 5 | SHAP analysis of feature importance in the RF model. a Pie chart showing
+the relative contribution of each feature to the model's predictions, calculated as the
+percentage of total absolute SHAP values. The top three features (ΔdII、E0
+
+LUMO and
+E0
+
+gap) account for over 70% of the total importance. b Beeswarm plot of SHAP values
+
+for the top 20 features. Each point represents a single COF; color indicates the feature
+value (red high, blue low). Positive SHAP values increase the predicted Eads (weaker
+adsorption), while negative values decrease it (stronger adsorption).
+
+Table 2 | Five-fold cross-validation performance (mean ± standard deviation) of SISSO models for dimensions 1-5
+
+Dimension
+train
+test
+
+R2
+RMSE
+MAE
+R2
+RMSE
+MAE
+
+1D
+0.94 ± 0.00
+0.04 ± 0.00
+0.03 ± 0.00
+0.55 ± 0.03
+0.10 ± 0.01
+0.07 ± 0.00
+
+2D
+0.96 ± 0.01
+0.03 ± 0.00
+0.02 ± 0.00
+0.67 ± 0.07
+0.09 ± 0.01
+0.06 ± 0.01
+
+3D
+0.97 ± 0.00
+0.03 ± 0.00
+0.02 ± 0.00
+0.76 ± 0.03
+0.08 ± 0.01
+0.05 ± 0.00
+
+4D
+0.97 ± 0.00
+0.03 ± 0.00
+0.02 ± 0.00
+0.78 ± 0.05
+0.07 ± 0.01
+0.05 ± 0.01
+
+5D
+0.97 ± 0.00
+0.03 ± 0.00
+0.02 ± 0.00
+0.78 ± 0.05
+0.07 ± 0.01
+0.05 ± 0.01
+
+Table 3 | The regression equation of SISSO models with dimensions ranging from 1 to 5
+
+Model
+Dimension
+Equation for Eads predicted on SISSO analysis
+
+SISSO
+1D
+Eads ¼ 4:5 × ðE0
+
+LUMO þ E0
+
+gapÞ  0:68
+(2)
+
+2D
+Eads ¼ 3:1 × E0
+
+LUMO þ E0
+
+gap
+
+
+
+ 0:35 × qM  qH
+
+
+
+
+ 0:44
+(3)
+
+3D
+Eads ¼ 3:6 × E0
+
+LUMO þ E0
+
+gap
+
+
+
+ 0:35 × ΔdII × d1
+
+
+
+
+þ 0:32 × Egap × d2
+
+
+
+
+ 0:83
+(4)
+
+4D
+Eads ¼ 8:2 × eE0
+
+LUMO þ 3:7 × ΔdII
+
+d2 þ 0:57 ×
+ΔdII
+E0
+
+HOMO þ 5:2 × ELUMO
+
+d1
+þ 6:9
+(5)
+
+5D
+Eads ¼ 4:5 × EHUMO þ E0
+
+gap
+
+
+
+ 8:2 ×
+
+E0
+
+gap
+d2  0:88 × ΔdII
+
+d2 þ 5:2 × ELUMO
+
+d1
+þ 0:07 × ΔdII  d2
+
+
+
+
+ 0:66
+(6)
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+7
+
+significant charge redistribution occurs between the two, at which point
+electrostatic forces become crucial.
+
+In the analysis of the IGM isosurface, different colors are used to
+represent various types of interactions. Specifically, blue indicates attractive
+interactions, green signifies van der Waals interactions, and red represents
+repulsive interactions. The 3D isosurface of δg
+
+inter versus sign (λ2)ρ, along
+
+with2DscatterplotsofclusterswiththeI2moleculeadsorbed,areillustrated
+in Figure S4 for COF_group1 to COF_group4 and Fig. 9 for COF_group5 to
+COF_group7. The exhibitions of the green isosurface indicate that the interaction between the I2 molecule and host adsorbent in COF_group1 to
+COF_group4 is primarily dominated by van der Waals forces. In contrast,
+when the I2 molecule adsorbs onto the cluster at COF_group5 to COF_group7,
+there are numerous blue scattered points with values below −0.03 for the
+sign (λ2)ρ. This reflects the strongest attractive interaction between the I2
+molecule and host adsorbent for COF_group5 to COF_group7, signaling the
+presence of a chemical bond between them.
+
+AIMD simulations
+The AIMD simulations were conducted for 10 ps at 300 K to investigate the
+adsorption kinetics of the I2 molecule in a periodic bilayer COF. The
+potential energy and temperature of the entire system as a function of
+simulation time are presented in Figs. S5-11. The results indicate that the
+system remains relatively stable at the ambient temperature of 300 K. The
+motiontrajectoriesoftheI2moleculewithintheCOFat300 Kareillustrated
+in Figs. 10, 11 and S12. During the simulation, it was observed that I2
+moleculesinCOF_group1to COF_group4 weremorelikelytodepart fromtheir
+adsorption sites and exhibited greatermobility. In contrast, in COF_group5 to
+COF_group7, the I2 molecules only rotated within a limited range at the
+adsorption sites. This finding suggests that as the Eads of the COF towards I2
+molecule increases, the higher steric hindrance within the COF channels
+facilitates the stronger adsorption of I2 molecule onto the inner walls of the
+COF. We conducted root mean square deviation (RMSD) analysis on the
+host absorbents (Fig. S13) and the adsorbed I2 molecule within the COFs
+(Fig. 12). As illustrated in Fig. S13, the RMSD for all structures remained
+below 3.5 Å during iodine adsorption, which indicates the structural stability of the host absorbents. When the RMSD of the adsorbed I2 molecule
+within the framework was examined, we found that the I2 molecule in
+COF_group1 to COF_group4 exhibited RMSD greater than 7 Å, indicating
+significantmobility.Incontrast,theI2moleculeinCOF_group5toCOF_group7
+displayed RMSD below 4.5 Å, suggesting they are more strongly fixed at
+their adsorption sites. This trend is consistent with the observed trajectories
+of I2 molecule within the COF frameworks. Therefore, it is suggested that a
+COF adsorbate with an Eads lower than -0.4 eV could effectively bind to
+iodine molecule.
+
+In summary, this study conducted an extensive computational
+investigation into the adsorption of radioactive iodine on 2D COFs. We
+combined DFT calculations with ML techniques. A large dataset of 771
+experimentally derived COF structures was screened and the Eads were
+systematically evaluated to establish structure-property relationships.
+Several ML models were trained to predict Eads based on geometric, chemical, and electronic descriptors. The RF model demonstrated excellent
+performance, achieving a strong predictive accuracy (R2 = 0.91 on the test
+set) and showing robustness against overfitting. Through SHAP analysis,
+we identified key features influencing I2 adsorption, with the change in I-I
+bond length (ΔdII) and the LUMO energy level (E0
+
+LUMO) emerging as the
+most critical descriptors. Additionally, the SISSO method produced an
+interpretable mathematical expression for Eads, emphasizing the significanceof electronic structure andbond activation in iodine capture. DFT
+analysis across different Eads intervals revealed a transition from physical to
+chemical adsorption around -0.2 to -0.3 eV, with bilayer COFs enhancing
+adsorption only in the physisorption regime. Charge density difference and
+IGM analyses confirmed the roles of van der Waals and chemical interactions, consistent with AIMD simulations that showed greater iodine
+mobility in low-adsorption-energy COFs. A COF adsorbate with an
+adsorption energy lower than -0.4 eV can effectively bind to the iodine
+molecule. This study not only provides a robust predictive model for iodine
+uptake but also offers valuable insights into binding mechanisms, highlighting the importance of electronic properties and structural parameters.
+These findings pave the way for the rational design of high-performance
+COFs aimedat the safe andlong-termimmobilization of radioactive iodine
+isotopes.
+
+Fig. 6 | Correlation between SISSO‑predicted and DFT‑calculated Eads for Fold 1 of
+the five‑fold cross‑validation using the optimal 4D descriptor.
+
+Table 4 | The Eads of I2 molecule in monolayer and bilayer COFs
+and the absolute difference (ΔE = |Eads,monolayer | - |Eads,bilayer | )
+at the 0.1 eV intervals from 0 to −0.7 eV
+
+COF_name
+Interval range
+Eads (eV)
+ΔE (eV)
+
+monolayer
+bilayer
+
+COF_group1
+(0.0 to −0.1 eV)
+−0.04
+−0.09
+−0.05
+
+COF_group2
+(−0.1 to −0.2 eV)
+−0.12
+−0.27
+−0.15
+
+COF_group3
+(−0.2 to −0.3 eV)
+−0.21
+−0.28
+−0.07
+
+COF_group4
+(−0.3 to −0.4 eV)
+−0.35
+−0.34
++0.01
+
+COF_group5
+(−0.4 to −0.5 eV)
+−0.42
+−0.42
+0.00
+
+COF_group6
+(−0.5 to −0.6 eV)
+−0.52
+−0.67
+−0.15
+
+COF_group7
+(−0.6 to −0.7 eV)
+−0.63
+−0.72
+−0.09
+
+Negative ΔE indicates stronger adsorption on the bilayer
+
+Fig. 7 | The Eads of I2 molecule in monolayer and bilayer COFs in different groups.
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+8
+
+Methods
+Details of DFT calculations
+Theperiodicboundarycondition(PBC)DFTcalculationswereperformedby
+CP2K/QUICKSTEP software package50 with the PBE functional. Inaddition,
+the van der Waals interaction was included by semi-empirical Grimme's
+dispersion correction (DFT-D3)51. The Goedecker-Teter-Hutter (GTH)52
+
+pseudopotentialsandmolecularoptimizeddoublezeta-valencebasissetwith
+a polarization function (DZVP-MOLOPT-SR-GTH)53 were employed in
+our study.
+
+Due to its large size, all period DFT calculations are performed at
+Γ-point, and the cut-off of 600 and 55 Ry was employed for plane wave and
+basis set, respectively. The basis set superposition errors (BSSE) were considered in the energy calculations.
+
+The adsorption energy (Eads) was assessed by the following equation,
+
+Eads ¼ ECOFþI2  ðECOF þ EI2Þ
+ð7Þ
+
+Fig. 8 | I2 adsorption sites: the CDD and local integral curves. The CDD graph combined with local integral curve of I2 molecule adsorption at the most stable site on
+monolayer a COF_group5, b COF_group6, c COF_group7, and bilayer d COF_group5, e COF_group6, f COF_group7.
+
+Fig. 9 | IGM analysis of I2 adsorption: 3D δginter versus sign (λ2)ρ isosurfaces and 2D scatter plots. The 3D δg
+
+inter versus sign (λ2)ρ isosurface and 2D scatter plots of
+monolayer a COF_group5, b COF_group6, c COF_group7, and bilayer d COF_group5, e COF_group6, f COF_group7 with I2 molecule adsorbed based on the IGM method.
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+9
+
+where ECOFþI2 is the total energy of COF with I2 molecule absorbed. ECOF
+and EI2 are the energies of the isolated COF and I2 molecule. Herein, the
+morenegativeEads valuesuggestsa strongerinteractionbetweenI2molecule
+and COF.
+
+The CDD is defined as follows:
+
+CDD ¼ ρCOFþI2  ρCOF  ρI2
+ð8Þ
+
+where ρCOFþI2, ρCOF, ρI2 are the electron density of COF with I2 molecule,
+COF, and I2 molecule, respectively. The analyses of CDD and IGM were
+performed using Multiwfn 3.854. The AIMD simulations were performed in
+the NVT ensemble employing a canonical sampling through velocity
+rescaling(CSVR)55 chainthermostatsetto300 K. Thetotalsimulationtimes
+were setto10 pswith atime stepof1.0 fs.Thepreparationofmoviesand the
+visualization of the atom trajectory were conducted using the OVITO56
+
+software.
+
+Details of ML
+All computed results from DFT calculations were utilized for training and
+testing various ML models, including Random Forest (RF)57, ExtraTrees
+(ET)58, Gradient Boosting regression (GBR)59, and eXtreme Gradient
+Boosting (XGBoost)60. All ML models were implemented by the scikit
+−learn (sklearn)61 module in Python. To ensure a fair comparison and
+reproducibility, a consistent configuration was maintained across all treebasedmodels.Thisprimarilyinvolvedsettingthenumberofbaseestimators
+(n_estimators) to50andfixingtherandomstateto 42. Specific adjustments,
+such as the maximum depth for ET and XGBoost, were made based on
+preliminary experiments. In the end, ML models were trained and tested
+using 24 features. These 24 descriptors used in this work can be categorized
+into three groups: structural, compositional, and electronic features. The
+structural features include density, pore limiting diameter (PLD), largest
+cavity diameter (LCD), volume surface area (VSA), porosity (ϕ), free
+volume (Vfree), the changes in the bond length of I2 (ΔdI-I), the closest
+distance between an iodine atom to the inner wall of the COF (d1), and the
+
+Fig. 10 | AIMD trajectories of I2 in monolayer
+COF_groups1-4 at 300 K (blue solid lines). The 3D
+motion trajectory of I2 molecule in a COF_group1,
+b COF_group2 c COF_group3 and d COF_group4
+observed in the 10 ps AIMD simulations at 300 K,
+which are represented by blue solid lines.
+
+Fig. 11 | AIMD trajectories of I2 in monolayer COF_groups5-7 at 300 K (red solid lines). The 3D motion trajectory of I2 molecule in a COF_group5, b COF_group6, and
+c COF_group7 observed in the 10 ps AIMD simulations at 300 K, which are represented by red solid lines.
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+10
+
+farthest distance between an iodine atom and the inner wall of a COF (d2).
+The compositional features correspond to the atomic percentages of carbon
+(C%), hydrogen (H%), nitrogen (N%), oxygen (O%), boron (B%), sulfur (S
+%), and halogen elements(Halogen%). The electronic features comprise the
+energy levels of the highest occupied molecular orbital (HOMO) and lowest
+unoccupied molecular orbital (LUMO), as well as the HOMO-LUMO gap
+of the system before adsorption (denoted as EHOMO, ELUMO, and Egap), their
+counterparts after adsorption (E'HOMO, E'LUMO, and E'gap), and the Mulliken(qM)andHirshfeld(qH)chargesoftheI2molecule.Geometricalfeatures
+(density, PLD, LCD, VSA, ϕ, Vfree) and chemical composition (elemental
+percentages) were obtained directly from the CoRE COF database. Electronic features (EHOMO, E'HOMO, ELUMO, E'LUMO, Egap, E'gap, qM, and qH)
+and adsorption-specific geometric features (ΔdI-I, d1, and d2) were derived
+from DFT calculations. These descriptors were chosen based on their
+potential physicochemical relevance to iodine adsorption, such as electron
+donor and acceptor ability, steric effects, and van der Waals interactions. All
+featureswerestandardized(Z-scorenormalization)beforebeingfedintothe
+machine learning models to ensure they were on a comparable scale. The
+database was randomly divided into an 80% training set and 20% testing set.
+Fivefold cross−validation was employed to further get the average performance of the model. The accuracy of the models was assessed using the
+coefficient of determination (R2), root mean square error (RMSE), and
+mean absolute error (MAE). The SISSO62,63 training was also performed to
+locatethelow−dimensionaldescriptorstoexplicitlydescribetheadsorption
+performance of COF. A compressed−sensing−based procedure was used
+to select one or more most relevant candidate features and construct a linear
+model of the target property.
+
+Supplementary information
+The online version contains supplementary material available at XXX for
+detailed parameters were tuned in the model training and testing process of
+the ML models, the list of descriptors used to construct ML models, the six
+monolayer COF materials with adsorption energy ranging from -0.6 to
+-0.7 eV,averagefivefoldcross-validationperformanceofMLmodelsonthe
+prediction of adsorption energy, the representative structure from each
+group, the CDD and IGM analysis of monolayer and bilayer COF_group1 to
+COF_group4, the charge transfers of I2 molecule in monolayer and bilayer
+COF_group1 to COF_group7, the temperature and potential energy of
+COF_group1 to COF_group7 adsorption of I2 molecule as a function of time at
+300 K, the motion trajectory of I2 molecule in COF_group1 to COF_group7, the
+RMSD of host adsorbent for COF_group1 to COF_group7observed in the 10 ps
+AIMD simulations at 300 K.
+
+Data availability
+The authors declare that the data supporting the findings of this work are
+available within the article and its Supplementary Information files. The
+datasetsgenerated and/oranalyzed duringthecurrentstudyarenotpublicly
+available due to this manuscript is currently under peer review and has not
+yet been accepted, but are available from the corresponding author on
+reasonable request.
+
+Code availability
+The code that supports the findings of this study is available on GitHub
+(https://github.com/SMY-827/Unlocking-stable-iodine-capture-in-
+2D-COFs).
+
+Received: 2 December 2025; Accepted: 29 April 2026;
+
+References
+1.
+Fell, H., Gilbert, A., Jenkins, J. D. & Mildenberger, M. Nuclear power
+and renewable energy are both associated with national
+decarbonization. Nat. Energy 7, 25-29 (2022).
+2.
+Hassan, A. et al. Ultrafast removal of thorium and uranium from
+radioactive waste and groundwater using highly efficient and
+radiation-resistant functionalized triptycene-based porous organic
+polymers. ACS Appl. Mater. Interfaces 16, 24547-24561 (2024).
+3.
+Liu, C. et al. Designing a high Si reduced activation ferritic/martensitic
+steelfor nuclear power generationbyusingCalphadmethod.J. Mater.
+Sci. Technol. 35, 266-274 (2019).
+4.
+Chapman, K. W., Chupas, P. J. & Nenoff, T. M. Radioactive iodine
+capture in silver-containing mordenites through nanoscale silver
+iodide formation. J. Am. Chem. Soc. 132, 8897-8899 (2010).
+5.
+Choi, M. H. et al. Gold-nanoparticle-immobilized desalting columns
+for highly efficient and specific removal of radioactive iodine in
+aqueous media. ACS Appl. Mater. Interfaces 8, 29227-29231 (2016).
+6.
+Pan, T., Yang, K., Dong, X. & Han, Y. Adsorption-based capture of
+iodine and organic iodides: status and challenges. J. Mater. Chem. A
+11, 5460-5475 (2023).
+7.
+Hou, X. et al. Iodine-129 in seawater offshore Fukushima: distribution,
+inorganic speciation, sources, and budget. Environ. Sci. Technol. 47,
+3091-3098 (2013).
+8.
+Kim, Y. H. et al. Tumor targeting and imaging using cyclic RGD-
+PEGylated gold nanoparticle probes with directly conjugated iodine-
+125. Small 7, 2052-2060 (2011).
+
+Fig. 12 | The RMSD of I2 molecule observed in the 10 ps AIMD simulations at 300 K.
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+11
+
+9.
+Hou, Z. K. et al. Preoperative identification of papillary thyroid
+carcinoma subtypes and lymph node metastasis via deep learningassisted surface-enhanced Raman spectroscopy. ACS Nano 19,
+21807-21819 (2025).
+10. Dai, X. J. et al. Removal performance and mechanism of Bi2O3 for
+radioactive iodine in water: The role of crystal forms and oxygen
+vacancy. Chem. Eng. J. 516, 164184 (2025).
+11. Yang, D. et al. Capture of radioactive cesium and iodide ions from
+water by using titanate nanofibers and nanotubes. Angew. Chem. Int.
+Ed. 50, 10594-10598 (2011).
+12. Lee, Y. R., Do, X. H., Cho, K. Y., Jeong, K. & Baek, K. Y. Aminefunctionalized zeolitic imidazolate framework-8 (ZIF-8) nanocrystals
+for adsorption of radioactive iodine. ACS Appl. Nano Mater. 3,
+9852-9861 (2020).
+13. Bigdeli, F., Fetzer, M. N. A., Nis, B., Morsali, A. & Janiak, C.
+Coordination modulation: a way to improve the properties of
+metal-organic frameworks. J. Mater. Chem. A 11, 22105-22131
+(2023).
+14. Lu, Y. et al. A Cucurbit[8]uril-based supramolecular framework
+material for reversible iodine capture in the vapor phase and solution.
+Small 20, 2308175 (2024).
+15. Hoeve, J. E. T. & Jacobson, M. Z. Worldwide health effects of the
+Fukushima Daiichi nuclear accident. Energy Environ. Sci. 5,
+8743-8757 (2012).
+16. Pham, T. C. T. et al. Capture of iodine and organic iodides using silica
+zeolites and the semiconductor behaviour of iodine in a silica zeolite.
+Energy Environ. Sci. 9, 1050-1062 (2016).
+17. Riley, B. J. et al. Role of zeolite structural properties toward iodine
+capture: a head-to-head evaluation of framework type and chemical
+composition. ACS Appl. Mater. Interfaces 14, 18439-18452 (2022).
+18. Pan, T., Dong, X. & Han, Y. Efficient capture of iodine and methyl
+iodide using all-silica EMM-17 zeolite. Nano Res. 16, 6308-6315
+(2023).
+19. Li, S. et al. High-performance nanofiber-activated carbon composite
+for nuclear air purification: Synergistic iodine capture and particulate
+filtration. Chem. Eng. J. 522, 168231 (2025).
+20. Yang, X. et al. An activated carbon from walnut shell for dynamic
+capture of high concentration gaseous iodine. Chem. Eng. J. 454,
+140365 (2023).
+21. Robson, R. The historical development of the concepts underlying the
+design and construction of targeted coordination polymers/MOFs: a
+personal account. Chem. Rec. 24, e202400038 (2024).
+22. Kitao, T., Zhang, Y., Kitagawa, S., Wang, B. & Uemura, T.
+Hybridization of MOFsand polymers.Chem.Soc. Rev.46, 3108-3133
+(2017).
+23. Furukawa, H., Cordova, K. E., O'Keeffe, M. & Yaghi, O. M. The
+chemistry and applications of metal-organic frameworks. Science
+341, 1230444 (2013).
+24. Deitz, V. R. Interaction of radioactive iodine gaseous species with
+nuclear-grade activated carbons. Carbon 25, 31-38 (1987).
+25. Zhou, J., Hao, S., Gao, L. & Zhang, Y. Study on adsorption
+performance of coal based activated carbon to radioactive iodine and
+stable iodine. Ann. Nucl. Energy 72, 237-241 (2014).
+26. Chibani, S., Chiter, F., Cantrel, L. & Paul, J. F. Capture of iodine
+species in MIL-53(Al), MIL-120(Al), and HKUST-1(Cu) periodic DFT
+and ab-initio molecular dynamics studies. J. Phys. Chem. C. 121,
+25283-25291 (2017).
+27. Chen, P. et al. Iodine capture using Zr-based metal-organic
+frameworks (Zr-MOFs): adsorption performance and mechanism.
+ACS Appl. Mater. Interfaces 12, 20429-20439 (2020).
+28. Small, L. J. & Nenoff, T. M. Direct electrical detection of iodine gas by a
+novel metal-organic-framework-based sensor. ACS Appl. Mater.
+Interfaces 9, 44649-44655 (2017).
+29. Yu, Y. et al. Polyphenylene sulfide ultrafine fibrous membrane
+modified by nanoscale ZIF-8 for highly effective adsorption,
+
+interception, and recycling of iodine vapor. ACS Appl. Mater.
+Interfaces 11, 31291-31301 (2019).
+30. Synergistic of nitrogen cross-linking modification, fiber body
+preparation, and the incorporation of covalent organic framework
+(COF) result in a considerable enhancement of iodine capture by
+lignin. Biomacromolecules 26, 4477-4489 (2025).
+31. Mishra, B. et al. Diketopyrrolopyrrole-based donor-acceptor covalent
+organic frameworks for iodine capture. Small 21, 2411199 (2025).
+32. Ali, H. et al. Advanced porous aromatic frameworks: a comprehensive
+overview of emerging functional strategies and potential applications.
+ACS Nano 19, 7482-7545 (2025).
+33. Yin, Y. et al. Ultrafast solid-phase synthesis of 2D pyrene-alkadiyne
+frameworks towards efficient capture of radioactive iodine. Chem.
+Eng. J. 441, 135996 (2022).
+34. Wang, P. et al. Exceptional iodine capture in 2D covalent organic
+frameworks. Adv. Mater. 30, 1801991 (2018).
+35. Zhang, Q. et al. Insights into high conductivity of the two-dimensional
+iodine-oxidized sp2-c-COF. ACS Appl. Mater. Interfaces 10,
+43595-43602 (2018).
+36. Zhao, Z. et al. Two-dimensional hydrazone-linked covalent organic
+frameworks for iodine capture. Colloids Surf. Physicochem. Eng. Asp.
+712, 136417 (2025).
+37. Chang, J. et al. Tetrathiafulvalene-based covalent organic
+frameworks for ultrahigh iodine capture. Chem. Sci. 12, 8452-8457
+(2021).
+38. Xu, H., Gao, J. & Jiang, D. Stable, crystalline, porous, covalent organic
+frameworks as a platform for chiral organocatalysts. Nat. Chem. 7,
+905-912 (2015).
+39. Liu, C. et al. Porous organic cages for efficient gas selective
+separation and iodine capture. Chem. Eng. J. 428, 131129 (2022).
+40. Zhang, X. et al. Adsorption of iodine in metal-organic framework
+materials. Chem. Soc. Rev. 51, 3243-3262 (2022).
+41. Luo, Y. et al. Electron-rich COFswith a bis-triphenylamine structureas
+the main chain: ultrafast and ultrahigh iodine capture. Chem. Eng. J.
+497, 154941 (2024).
+42. Li, Y. et al. Amino functionalization of covalent organic frameworks for
+enhancing adsorption capacity of radioactive iodine. Chem. Eng. J.
+513, 163043 (2025).
+43. Zhang, Z. et al. Chemically stable guanidinium covalent organic
+framework for the efficient capture of low-concentration iodine at high
+temperatures. J. Am. Chem. Soc. 144, 6821-6829 (2022).
+44. Qi, D. et al. Design strategies, challenges, and prospects of
+nanomaterials for aqueous Zn-iodine batteries. ACS Nano 19,
+24592-24620 (2025).
+45. Tan, H., Teng,Y. & Shan, G. High throughput computational screening
+and interpretable machine learning for iodine capture of metal-organic
+frameworks. Npj Comput. Mater. 11, 115 (2025).
+46. Wu, X. et al. Accurate and interpretable machine learning with pore+
+descriptors for iodide capture in metal-organic frameworks. Sep.
+Purif. Technol. 360, 130933 (2025).
+47. Qiu, Y. et al. Virtual database construction and machine-learningassisted high-throughput evaluation of amorphous porous carbon
+materials as iodine sorbents. ACS Appl. Mater. Interfaces 17,
+15868-15876 (2025).
+48. Aksu, G. O. & Keskin, S. The COF space: materials features, gas
+adsorption, and separation performances assessed by machine
+learning. ACS Mater. Lett. 7, 954-960 (2025).
+49. Yan, T., Lan, Y., Tong, M. & Zhong, C. Screening and design of
+covalent organic framework membranes for CO2/CH4 separation.
+ACS Sustain. Chem. Eng. 7, 1220-1227 (2019).
+50. VandeVondele, J. et al. Quickstep: Fast and accurate density
+functional calculations using a mixed Gaussian and plane waves
+approach. Comput. Phys. Commun. 167, 103-128 (2005).
+51. Grimme, S., Antony, J., Ehrlich, S. & Krieg, H. A consistent and
+accurate ab initio parametrization of density functional dispersion
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+12
+
+correction (DFT-D) for the 94 elements H-Pu. J. Chem. Phys. 132,
+154104 (2010).
+52. Goedecker, S., Teter, M. & Hutter, J. Separable dual-space Gaussian
+pseudopotentials. Phys. Rev. B 54, 1703-1710 (1996).
+53. VandeVondele, J. & Hutter, J. Gaussian basis sets for accurate
+calculations on molecular systems in gas and condensed phases. J.
+Chem. Phys. 127, 114105 (2007).
+54. Lu, T. & Chen, F. Multiwfn: a multifunctional wavefunction analyzer. J.
+Comput. Chem. 33, 580-592 (2012).
+55. Bussi, G., Donadio, D. & Parrinello, M. Canonical sampling through
+velocity rescaling. J. Chem. Phys. 126, 014101 (2007).
+56. Stukowski, A. Visualization and analysis of atomistic simulation data
+with OVITO-the open visualization tool. Model.Simul. Mater. Sci. Eng.
+18, 015012 (2010).
+57. Biau, G. & Scornet, E. A random forest guided tour. TEST 25, 197-227
+(2016).
+58. Meduri, S. & Nandanavanam, J. Prediction of hydrogen uptake of
+metalorganicframeworksusingexplainablemachinelearning.Energy
+AI 12, 100230 (2023).
+59. Dureckova, H., Krykunov, M., Aghaji, M. Z. & Woo, T. K. Robust
+machine learning models for predicting high CO2 working capacity
+andCO2/H2 selectivityof gas adsorption in metalorganic frameworks
+for precombustion carbon capture. J. Phys. Chem. C. 123, 4133-4139
+(2019).
+60. Liang, H., Jiang, K., Yan, T. A. & Chen, G. H. XGBoost: an optimal
+machine learning model with just structural features to discover MOF
+adsorbents of Xe/Kr. ACS Omega 6, 9066-9076 (2021).
+61. Martinsson, P. G., Rokhlin, V. & Tygert, M. A randomized algorithm for
+the decomposition of matrices. Appl. Comput. Harmon. Anal. 30,
+47-68 (2011).
+62. Ouyang, R., Curtarolo, S., Ahmetcik, E., Scheffler, M. & Ghiringhelli, L.
+M. SISSO: A compressed-sensing method for identifying the best
+low-dimensional descriptor in an immensity of offered candidates.
+Phys. Rev. Mater. 2, 083802 (2018).
+63. Wang, X. et al. Quantitatively determining surface-adsorbate
+properties from vibrational spectroscopy with interpretable machine
+learning. J. Am. Chem. Soc. 144, 16069-16076 (2022).
+
+Acknowledgements
+This work was supported by the National Natural Science Foundation of
+China (NO.12274306).
+
+Author contributions
+Mingyang Shi: Formal analysis, Software, Writing-original draft. Jinde Liu:
+Formal analysis. Jingying Wei: Validation. Kunyang Cheng: Validation.
+Jiahao Deng: Software. Gang Jiang: Supervision. Jiguang Du:
+Conceptualization, Writing-review & editing, Supervision.
+
+Competing interests
+The authors declare no competing interests.
+
+Additional information
+Supplementary information The online version contains
+supplementary material available at
+https://doi.org/10.1038/s41524-026-02121-x.
+
+Correspondence and requests for materials should be addressed to
+Jiguang Du.
+
+Reprints and permissions information is available at
+http://www.nature.com/reprints
+
+Publisher's note Springer Nature remains neutral with regard to
+jurisdictional claims in published maps and institutional affiliations.
+
+Open Access This article is licensed under a Creative Commons
+Attribution-NonCommercial-NoDerivatives 4.0 International License,
+which permits any non-commercial use, sharing, distribution and
+reproduction in any medium or format, as long as you give appropriate
+credit to the original author(s) and the source, provide a link to the Creative
+Commons licence, and indicate if you modified the licensed material. You
+do not have permission under this licence to share adapted material
+derived from this article or parts of it. The images or other third party
+material in this article are included in the article's Creative Commons
+licence, unless indicated otherwise in a credit line to the material. If material
+isnot includedin thearticle's CreativeCommons licenceandyour intended
+use is not permitted by statutory regulation or exceeds the permitted use,
+you will need to obtain permission directly from the copyright holder. To
+view a copy of this licence, visit http://creativecommons.org/licenses/bync-nd/4.0/.
+
+© The Author(s) 2026
+
+https://doi.org/10.1038/s41524-026-02121-x
+Article
+
+npj Computational Materials |
+(2026) 12:262
+13

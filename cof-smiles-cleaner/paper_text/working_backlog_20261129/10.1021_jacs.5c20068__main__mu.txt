@@ -1,0 +1,984 @@
+Chemist-Guided Human−AI Workflow for Covalent Organic
+Framework Synthesis
+
+Lihan Chen,§ Zhen Lu,§ Lin Chen, Linxi Hou,* and Dong Zhang*
+
+Cite This: J. Am. Chem. Soc. 2026, 148, 7440−7449
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: The synthesis of covalent organic frameworks
+(COFs) is still largely driven by chemists' literature-informed
+intuition and iterative trial-and-error, which can be difficult to scale
+and reproduce. Here we present a chemist-guided human−AI
+workflow that digitizes this reasoning loopsearch, hypothesis
+formation, and iterationby coupling a structured literature
+knowledge base with retrieval-augmented large language models
+and experiment-aware updates. We first construct a COF synthesis
+knowledge base containing 2709 protocols extracted from over 800
+publications. Given an unseen linker combination, the workflow
+retrieves a Top-K neighborhood and assembles evidence through
+stratified sampling and context permutation, generating a rangetype synthesis prior over solvent system, catalyst, temperature,
+time, and stoichiometry. A diagnosis module then interprets macroscopic observations together with powder X-ray diffraction
+(PXRD) files using a failure taxonomy and proposes targeted updates and next-round experiments. In leave-one-out benchmarks on
+60 held-out COFs, the best context-assembly and self-consensus settings improve solvent−catalyst hit rates from baseline levels to
+up to 0.83, supporting robust transfer beyond individual case studies. We demonstrate the workflow by synthesizing two fluorinated
+COFs, TAPPy-4F and TAPPy-8F, both exhibiting crystallinity and permanent porosity. By simulating the chemist's reasoning loop,
+this human-AI system integrates expert knowledge with model-driven exploration, offering a generalizable and scalable paradigm for
+the rational design of complex reticular materials.
+■INTRODUCTION
+Covalent organic frameworks (COFs) are crystalline, permanently porous polymers that integrate organic building blocks
+into extended lattices and enable applications from gas storage
+and separations to catalysis and sensing.1−12 Since the first
+COFs were reported,1 the field has progressed from concept to
+broadly useful platform materials, including recent advances in
+single-crystal growth that enable routine laboratory singlecrystal X-ray diffraction.13
+
+Yet identifying the synthesis window for a new COF remains
+nontrivial: successful crystallization typically emerges from a
+high-dimensional space of solvents, acid strength, temperature
+and time, under dynamic-covalent error-correction and
+thermodynamic control.14−16 Beyond classical views, in situ
+scattering now suggests nonclassical, particle-fusion growth
+pathways for micrometer-scale single crystals,17 and continuousflow methods have begun to deliver gram-per-hour production
+of faceted, single-crystalline COFs,18 while community reports
+continue to highlight activation fragility and reproducibility
+challenges.19,20
+
+In parallel, digital reticular chemistry argues for structuring
+community knowledge and workflows to traverse the vast
+composition-structure−property space more efficiently; early
+ecosystems and text-mined synthesis databases support this
+
+direction.21−23 Currently, large language models (LLMs) and
+multiagent frameworks are entering chemical research, from
+autonomous laboratory orchestration to tool-augmented agents
+and domain LLMs. Representative efforts include the
+autonomous “Coscientist”,24 the tool-integrated agent Chem-
+Crow,25 and, in reticular chemistry specifically, a GPT-4
+“Reticular Chemist” and a ChatGPT-based research group
+that improved MOF/COF crystallinity via human−AI cooperation; recent reviews survey this rapidly evolving landscape.26−28
+
+However, two gaps limit the use of LLMs for from-scratch,
+auditable guidance on unreported COFs. First, while retrievalaugmented generation (RAG) grounds outputs on precedents,29,30 naive Top-K concatenation suffers from contextorder and coverage sensitivity: LLMs often under-use
+information in the middle of long contexts (“lost-in-themiddle”),31 and ranking by similarity can overprivilege a few
+
+Received:
+November 17, 2025
+Revised:
+January 29, 2026
+Accepted:
+February 2, 2026
+Published: February 11, 2026
+
+Article
+pubs.acs.org/JACS
+
+© 2026 American Chemical Society
+
+7440
+https://doi.org/10.1021/jacs.5c20068
+J. Am. Chem. Soc. 2026, 148, 7440−7449
+
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​7/​7440/​63378732/​ja5c20068.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+near neighbors. Second, most prior demonstrations emphasize
+point recipes or fine-tuning known systems, rather than
+delivering a range-type prior-a parameter space that is explicitly
+measurable and amenable to posterior updates with experiment.
+
+Herein, we present a chemist-guided human−AI workflow
+designed to address these challenges by emulating the chemist's
+logical loop of search, hypothesis, iteration within a reproducible
+and auditable pipeline. Built upon the LlamaIndex framework32−35 to coordinate a large language model (LLM, Gemini
+2.5 Pro), the workflow comprises three coordinated modules:
+(i) Knowledge-base construction, which compiles a structured
+COF synthesis knowledge base containing 2709 protocols
+extracted from >800 publications. (ii) Prior generation, which
+retrieves a Top-K neighborhood for a query linker combination
+and assembles evidence via stratified sampling and context
+permutation. Subsequently, the workflow prompts the LLM to
+generate a range-type synthesis prior covering solvent systems,
+catalyst identity, temperature/time windows, and stoichiometry.
+Crucially, we evaluate this module using a leave-one-out
+benchmark on 60 held-out COFs, incorporating multiple
+baselines and controls (no-RAG, keyword retrieval, randomized
+retrieval, and Top-K head-only context) to quantify the
+measurable gains provided by retrieval and context assembly.
+(iii) Diagnosis-driven iteration, which maps macroscopic
+experimental outcomes and powder X-ray diffraction (PXRD)
+patterns onto a compact failure taxonomy. This module
+proposes targeted updates and next-round experimental plans,
+thereby enabling posterior refinement rather than relying on
+one-shot recipe guessing.
+
+We validate the full workflow by synthesizing and characterizing two fluorinated targets, TAPPy-4F and TAPPy-8F.
+TAPPy-4F achieves high crystallinity in the initial round,
+while TAPPy-8F is recovered after one diagnosis-guided update,
+illustrating how a range-type prior supports efficient exploration
+and correction. By emulating a chemist's search−reason−iterate
+process, the framework minimizes manual curation, enhances
+
+reproducibility, and provides a portable template for data-driven
+exploration across reticular materials.
+■RESULTS AND DISCUSSION
+
+The synthesis of COF remains difficult to generalize because the
+crystallization window depends on a coupled, high-dimensional
+reaction condition spaceincluding solvent systems, catalyst
+strength and concentration, temperature, time, and stoichiometry. Successful conditions are often discovered through an
+experience-based reasoning loop of literature search, hypothesis
+formation, and iterative experimentation. Motivated by this
+practical reality, we developed a chemist-guided human−AI
+workflow that digitally emulates and systematizes this reasoning
+process. By injecting expert domain knowledge into the AI
+system, the workflow automates the retrieval and reasoning
+components, while the chemist remains responsible for
+executing physical experiments and providing feedback
+creating a controllable and complementary partnership where
+human judgment guides AI automation.
+
+As summarized in Figure 1, we abstract the chemist's
+workflow into three conceptual stages: (Stage 1) Search,
+(Stage 2) Planning, and (Stage 3) Synthesis and Iteration.
+Stage 1 corresponds to long-term knowledge accumulation from
+the literature. Stage 2 represents an “educated guess” step, where
+precedent cases are distilled into a parameter space. Stage 3
+closes the loop by interpreting experimental outcomes and
+updating the hypothesis in a targeted manner. The system
+automates precedent retrieval, context assembly, scoring, and
+recommendation, but all physical experiments are executed by a
+human chemist.
+
+Figure 2 translates these conceptual stages into an executable,
+end-to-end pipeline. The implementation is realized as a
+orchestrated workflowbased on LlamaIndex Workflows
+that coordinates Gemini 2.5 Pro, a vector-based retrieval
+backend, and a diagnosis-driven iteration loop (Supporting
+
+Figure 1. Conceptual schematic of a chemist-guided, three-stage human−AI framework for COF synthesis. The framework digitally emulates a
+chemist's reasoning loop when synthesizing a new, unreported COF, comprising three conceptual stages: (Stage 1) Search, (Stage 2) Planning, and
+(Stage 3) Synthesis and Iteration. In Stage 1 (Search), prior synthesis knowledge is accumulated by systematically parsing the COF literature and
+organizing protocol-level information into a structured knowledge base, mimicking the chemist's long-term experience and memory. Stage 2
+(Planning) corresponds to an “educated guess” step, where analogous precedents are consulted to infer a plausible range-type synthesis prior for a new
+linker combination. Stage 3 (Synthesis and Iteration) reflects experimental execution and diagnostic reasoning, in which experimental outcomes are
+interpreted and fed back to refine the synthesis hypothesis through iterative human−AI interaction.
+
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+
+https://doi.org/10.1021/jacs.5c20068
+J. Am. Chem. Soc. 2026, 148, 7440−7449
+7441
+
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​7/​7440/​63378732/​ja5c20068.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+Information S2). The workflow is initialized with a minimal
+input: the chemist specifies a target linker combination.
+Importantly, the chemical feasibility of the initial linker pair
+(whether they can react under typical COF-forming conditions)
+must be preassessed by the chemist. It is intended to optimize
+the crystallization condition space for plausibly reactive
+precursors, not to predict fundamental reactivity between
+arbitrary linkers.
+
+Once initialized, the workflow proceeds through three
+modules. Module 1 (offline) constructs a protocol-level COF
+synthesis knowledge base (CS-KB) by parsing publications and
+Supporting Information, then encodes these records into
+semantic embeddings and builds an index for similarity-aware
+retrieval. Module 2 (online) retrieves a Top-K neighborhood
+for a query linker combination and assembles evidence into
+range-type synthesis priors via multistrategy context construction and self-consensus. Module 3 (online, human-in-theloop) converts the prior into an initial 10-experiment plan. If the
+first round fails, experimental observations and PXRD data are
+mapped to a compact failure taxonomy, which guides targeted
+posterior updates and next-round suggestions.
+
+This study makes three concrete contributions. First, we
+digitize literature precedents into a structured CS-KB containing
+2,709 synthesis protocols extracted from over 800 COF
+publications. Second, we introduce and validate a robust priorgeneration module that mitigates context-order and coverage
+sensitivity using stratified sampling, context permutation, and
+strategy evaluation. We benchmark this module on a 60-COFs
+leave-one-out test set with four controls: no-RAG, keyword
+retrieval, randomized retrieval, and head-only Top-K contexts.
+
+Third, we demonstrate how diagnosis-driven iteration operationalizes “search−plan−iterate” in practice, by synthesizing
+two fluorinated COFsTAPPy-4F and TAPPy-8Fwhere
+the latter succeeds after a single diagnosis-guided update.
+
+The following sections describe each module in turn: Module
+1 (CS-KB construction), Module 2 (Prior generation and
+benchmarks/ablations), and Module 3 (prospective synthesis
+and diagnosis-driven iteration).
+
+Module 1: CS-KB Construction
+
+A chemist's ability to propose plausible COF synthesis
+conditions is largely grounded in accumulated knowledge
+from prior procedures dispersed across the literature. To make
+such precedents computable and queryable, we first constructed
+a structured COF Synthesis Knowledge Base (CS-KB) that
+serves as the workflow's long-term memory. This module is
+responsible for automatically extracting key synthesis parameters from a vast corpus of COF literature and transforming this
+information into a Retrieval-Augmented Generation (RAG)ready knowledge base (Supporting Information S3).
+
+In Module 1, we employed Gemini 2.5 Proan advanced
+multimodal large language model possessing strong contextual
+reasoning and structured data capabilities. Operating in a strictly
+schema-constrained extraction mode, the module systematically
+parsed over 800 COF research articles alongside their
+Supporting Information. Notably, this process transcended
+simple text extraction: we leveraged the multimodal capabilities
+of Gemini 2.5 Pro to identify and verify essential data embedded
+within figures and schemes (e.g., reaction diagrams and PXRD
+patterns). This capability enabled the direct upload of raw PDF
+
+Figure 2. End-to-end implementation of the chemist-guided workflow shown in Figure 1. This figure translates the three conceptual stages into a
+modular, executable pipeline. Stage 1 (Knowledge-base construction; offline) corresponds to Module 1, where COF publications and Supporting
+Information are parsed into structured protocol-level records. These records are embedded and indexed to build a retrieval-ready COF synthesis
+knowledge base (CS-KB), enabling fast and similarity-aware access to precedents. Stage 2 (Prior generation via multistrategy reasoning; online)
+corresponds to Module 2. Given a query ligands, the system retrieves a Top-K neighborhood from the CS-KB. Based on these K precedents, four
+distinct strategies (A−D) are used to assemble m-sized context blocks, differing in ordering and stratification schemes. Each strategy is applied n times
+to simulate different chemists' reasoning, prompting a large language model to generate n range-type synthesis priors. These priors are scored based on
+statistical criteria (e.g., entropy, overlap, variance), and the best-performing strategy is selected. Its n priors are then integrated into a consolidated prior
+space spanning solvent systems, types of catalysts, temperature/time windows, and stoichiometry. Stage 3 (Diagnosis-driven synthesis and iteration;
+online, human-in-the-loop) corresponds to Module 3. Candidate experiments are sampled from the consolidated prior and executed by the chemist.
+The experimental outcomeconsisting of macroscopic observations and PXRD datais interpreted and mapped to a compact failure taxonomy.
+Based on the diagnosed failure class, the prior is updated in a targeted manner to generate new experimental suggestions.
+
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+
+https://doi.org/10.1021/jacs.5c20068
+J. Am. Chem. Soc. 2026, 148, 7440−7449
+7442
+
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​7/​7440/​63378732/​ja5c20068.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+files and the extraction of structured data via prompting,
+significantly streamlining the data preprocessing workflow
+(Supporting Information S3.5).
+
+To ensure consistency and utility, we predefined a detailed
+schema and JSON output format. For each reported COF, the
+module was instructed to extract and record the following core
+elements:
+
+• Identifiers: The name of each distinct COF and the full
+chemical names, precise quantities, and molar ratios of all
+involved ligands.
+• Synthesis Parameters: Solvent systems (types and
+volumes), reaction temperature and time, catalysts/
+acids (names and amounts/concentrations), and specific
+method descriptions.
+• Characterization Descriptors: 2θ values of major PXRD
+peaks, (hkl) indices, relative intensities, qualitative
+crystallinity assessments, unit cell parameters, and
+stability data.
+
+Missing fields were explicitly marked as “NA” to preserve
+provenance and avoid implicit imputation. Through this
+automated pipeline, we successfully extracted 2709 unique
+protocol records. Subsequently, we converted these structured
+records into compact textual representations, computed their
+semantic embeddings, and indexed the resulting vectors using
+FAISS to construct a RAG-ready vectorized CS-KB (Supporting
+Information S3.6).
+
+As a quality control measure, we performed a random manual
+audit on 15% of the records, yielding an overall accuracy of
+98.8% (Supporting Information S3.8).
+This literature-to-CS-KB conversion serves as the cornerstone
+of the entire human−AI collaborative framework. The RAG
+mechanism enables subsequent modules to retrieve highly
+relevant synthesis precedents from the CS-KB as contextual
+grounding before generating a response. This significantly
+
+reduces hallucinations and enhances chemical plausibility. For
+instance, compared to a standalone LLM relying on unconstrained memory recall, the workflow grounded by this module
+performs more accurate and reliable reasoning based on
+verifiable literature precedents (Supporting Information S3.9).
+This not only provides chemists with an efficient query interface
+to reduce the literature search burden but, more importantly,
+establishes a robust and verifiable data foundation for the
+predictive capabilities of downstream modules.
+
+Module 2: Prior Generation
+
+Module 2 operationalizes the Stage 2 step in Figure 1: given a
+target COF defined by a set of linker(s), it converts literature
+precedents in the CS-KB (Module 1) into a range-type synthesis
+priora structured parameter space that can be directly
+consumed and refined by the experiment-and-update loop
+(Module 3).
+
+As illustrated in Figure 3a, Module 2 proceeds in three steps:
+(i) Retrieve a Top-K neighborhood of precedent protocols from
+the CS-KB using embedding-based similarity search; (ii)
+Assemble a compact evidence context of size m from the Top-
+K set using controlled context-assembly strategies (A−D); (iii)
+Infer and merge repeated LLM runs into a consolidated, auditable prior card covering solvent system, types of catalysts, and
+plausible ranges for temperature, time, and stoichiometry.
+
+To support commutative linker input (e.g., A + B and B + A)
+and both 2- and 3-component cases, we encode the linker set
+using a permutation-invariant set embedding(mean and standard deviation pooling over individual linker embeddings;
+Supporting Information S4.2).
+
+We retrieve a Top-K neighborhood with an adaptive budget
+(Kinit = 100; doubled on demand up to Kmax = 500) to ensure
+sufficient usable precedents for context assembly. For controlled
+ablation, K is fixed to 200 (Supporting Information S4.2).
+
+Figure 3. Module 2 (Prior generation): retrieval-grounded workflow and retrospective ablation benchmark. (a) Pipeline schematic: a linker set is
+embedded (permutation-invariant set embedding) and used to retrieve a Top-K neighborhood from the CS-KB. A compact evidence context of size m
+is assembled using controlled strategies (A−D), and an LLM generates a structured range-type prior card (solvent system, catalyst, and ranges for
+temperature, time, and stoichiometry). Multiple repeats are merged into a consensus prior. (b) Effect of ensemble size (repeats) at m = 50: diversityaware strategies (M6/M7) benefit most from repeated runs and prior merging. (c) Retrospective leave-one-out benchmark on N = 60 held-out COF
+protocols (bootstrap 95% CIs). We report Hit(S+C)simultaneous correctness of solvent and catalyst/acid systemsfor eight ablation variants
+(M0−M7) under three context budgets (m = 20, 30, 50) with fixed Top-K retrieval (K = 200).
+
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+
+https://doi.org/10.1021/jacs.5c20068
+J. Am. Chem. Soc. 2026, 148, 7440−7449
+7443
+
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​7/​7440/​63378732/​ja5c20068.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+Because the embedding is derived from linker names/
+descriptors (text semantics) rather than explicit 3D geometry,
+the similarity signal should be interpreted as a precedent
+proximity measure in the COF literature, instead of a guaranteed
+measure of spatial/topological compatibility.
+
+Accordingly, the chemist remains responsible for prescreening linker reactivity feasibility, while Module 2 focuses on the
+crystallization condition space for plausibly reactive precursors
+(Supporting Information S4.1-S4.2).
+
+While naïvely concatenating the first m nearest neighbors can
+introduce head bias and underutilize mid/tail-ranked evidence,
+especially for long contexts. We therefore implement four
+controlled context-assembly strategies: (A) head-m in fixed
+similarity order; (B) head-m with shuffling; (C) stratified
+sampling across similarity strata followed by global shuffling;
+(D) tail-weighted stratified sampling to amplify diversity.
+
+For each strategy, the workflow performs repeated LLM
+inference and merges multiple prior cards into a consensus prior
+(self-consensus). In the end-to-end workflow used for
+prospective synthesis, the strategy choice is automated based
+on stability/plausibility scores computed from the repeated
+priors (Supporting Information 4.5).
+
+To quantify the utility of Module 2 beyond the two
+prospective fluorinated case studies, we performed a retrospective leave-one-out (LOO) benchmark on N = 60 held-out
+COF synthesis records sampled from the CS-KB. For each target
+record, we removed the corresponding entry from the CS-KB,
+ran Module 2 under different ablations, and evaluated whether
+the literature conditions were recovered by the generated prior.
+
+We report a primary metric Hit(S+C), defined as
+simultaneous correctness of the solvent system and the catalyst.
+We focus on Hit(S+C) because solvent/catalyst jointly
+dominate solubility, reversibility, and crystallization outcomes
+in typical solvothermal COF synthesis, whereas temperature/
+time/stoichiometry can be more method-dependent and are
+further optimized in Module 3 (additional hits reported in
+Supporting Information S4.7).
+
+We evaluated eight variants (Table 1) by varying the context
+budget m ∈{20, 30, 50} at a fixed K = 200. Figure 3b reports the
+
+bootstrap 95% confidence intervals, and three key trends emerge
+from Figure 3b−c.
+
+(i) Retrieval quality becomes decisive as context grows. At m
+
+= 20, M0−M2 yields a comparable Hit(S+C), consistent
+with the fact that the main solvent/catalyst in COF
+synthesis can often be recovered from the LLM prior or
+simple aggregation when only the most obvious
+precedents are visible. However, when expanding the
+context budget, the keyword baseline (M1) degrades,
+
+whereas embedding-based retrieval (M2) is more robust
+and peaks at intermediate m (Figure 3b), supporting that
+embedding neighborhoods better preserve chemically
+meaningful precedent proximity than lexical matching.
+(ii) LLM reasoning over retrieved evidence adds measurable
+
+information gain. Comparing M5 and M0 reveals that the
+gains yielded by random retrieval versus no retrieval are
+minimal and virtually indistinguishable, thereby validating
+the value of the method. Across m, the LLM-grounded
+variants (M3/M4/M6/M7) outperform statistics-only
+aggregation (M1/M2), indicating that the model is not
+merely counting frequencies but can infer patterns and
+suppress outliers when grounded by coherent precedents.
+Ordering effects (M3 vs M4) remain modest at small m
+but become more relevant as contexts grow and noise
+accumulates.
+(iii) Diversity-aware context assembly benefits most from self-
+
+consensus. At m = 50 (the default operating point for
+prospective synthesis), stratified sampling (M6/M7)
+outperforms head-only assembly (M3/M4), and increasing the number of repeats particularly strengthens the
+diversity-aware strategies (Figure 3c). With 5 repeats and
+prior merging, the best setting improves Hit(S+C) up to
+∼0.83, whereas head-based strategies largely saturate,
+consistent with an ensemble effect: repeated stratified
+sampling exposes complementary mid/tail evidence
+across runs, and merging reduces both stochastic LLM
+variance and single-context idiosyncrasies.
+Priors for the fluorinated case studies: Applying Module 2 to
+TAPPy-4F and TAPPy-8F yielded consolidated prior cards that
+addressed distinct chemical challenges identified by the Decider
+(Supporting Information S4.8).
+
+For TAPPy-4F, the strategy focused on the low solubility of
+the large, planar TAPPy linker. To ensure sufficient dissolution
+and error correction, the Decider prioritized high-boiling solvent
+mixtures with diverse polaritiesspecifically o-dichlorobenzene/n-butanol and 1,4-dioxane/mesityleneand a broad
+catalyst range (3−9 M aqueous acetic acid) to fine-tune reaction
+reversibility.
+
+In contrast, the rationale for TAPPy-8F was driven by the high
+electrophilicity of the perfluorinated aldehyde, which risks rapid,
+amorphous polymerization. To modulate these fast kinetics, the
+prior card not only retained standard high-boiling solvents (e.g.,
+mesitylene/1,4-dioxane) but also deliberately included Trifluoroacetic Acid (TFA). Despite being flagged as a “high-risk/
+high-reward” candidate that could lead to irreversible reaction,
+TFA was included alongside standard acetic acid (3 M, 6 M) to
+explore alternative kinetic landscapes. Both profiles converged
+on a consensus temperature of 120 °C and a 1:2 stoichiometry
+(with a 1.8−2.2 range) to maximize defect healing.
+Module 3: Experiment Planning
+Module 2 outputs a consolidated, range-type synthesis prior
+with provenance, describing plausible solvent systems, catalyst
+options and loading ranges, and recommended temperature/
+time and stoichiometry windows. Module 3 operationalizes this
+prior into executable laboratory actions by generating a
+structured, 10-experiment Round-1 design-of-experiments
+(DoE) matrix under realistic batch-screening constraints.
+
+Concretely, the workflow invokes an Exploration Designer
+prompt (Supporting Information, Section S5.1), which encodes
+expert heuristics that practicing COF chemists routinely apply.
+In Round 1, reaction temperature and time are locked to the
+
+Table 1. Overview of the Eight Evaluated Variants
+
+ID
+description
+
+M0
+no retrieval (LLM-only prior)
+M1
+keyword retrieval + statistics-only aggregation
+M2
+embedding retrieval + statistics-only aggregation
+M3
+embedding retrieval + LLM inference with fixed-order head-m context
+
+(strategy A)
+M4
+same as M3 but shuffled (strategy B)
+M5
+random retrieval + LLM inference (null baseline)
+M6
+embedding retrieval + LLM inference with stratified+shuffle context
+
+(strategy C)
+M7
+embedding retrieval + LLM inference with tail-weighted stratified
+
+context (strategy D)
+
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+
+https://doi.org/10.1021/jacs.5c20068
+J. Am. Chem. Soc. 2026, 148, 7440−7449
+7444
+
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​7/​7440/​63378732/​ja5c20068.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+most recommended values from the consolidated prior, and all
+
+10 experimental slots are dedicated to systematically exploring
+
+solvent polarity and catalyst loading.
+
+This design explicitly targets the binary question of nucleation
+and non-nucleation: a solvent system is treated as viable only if it
+produces solid powders; clear solutions or gel-like outcomes
+trigger solvent-focused exploration rather than temperature/
+
+Figure 4. Chemist-guided solution-space search and the knowledge-injection loop that enables closed-loop synthesis optimization. (a) Solution-space
+perspective. The crystallization window of a new COF resides in a coupled, high-dimensional condition space. A chemist typically explores a narrow
+but efficient region shaped by experience and literature familiarity, whereas an unguided LLM spans a broad but diffuse region. Our workflow combines
+these strengths: retrieval-grounded reasoning expands the accessible evidence space, while chemist-imposed constraints and experimental truth guide
+the search toward productive regions. (b) Knowledge injection and closed-loop refinement. The workflow converts a general-purpose LLM into a taskeffective synthesis partner by repeatedly injecting domain knowledge and evaluative signals: (i) the chemist specifies feasible precursors and provides
+domain rules (e.g., Round-1 lever prioritization and failure taxonomy), (ii) the system produces structured plans and hypotheses grounded by retrieved
+precedents, (iii) the chemist executes experiments and returns observations + PXRD evidence, (iv) the system diagnoses failure modes and proposes
+targeted posterior updates and next-round plans. Stopping decisions remain with the chemist based on PXRD and practical constraints.
+
+Figure 5. Monomers of COFs and the topological structure diagrams.
+
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+
+https://doi.org/10.1021/jacs.5c20068
+J. Am. Chem. Soc. 2026, 148, 7440−7449
+7445
+
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​7/​7440/​63378732/​ja5c20068.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+time tuning. To improve reproducibility, the DoE is emitted as a
+strict JSON plan with standardized laboratory conventions.
+
+After generating the Round-1 plan, the orchestrated workflow
+persists the plan and enters an await state, at which point the
+human chemist executes a subset or all experiments in the
+physical laboratory and returns two forms of feedback(if
+needed): (i) macroscopic observations (e.g., clear solution,
+gel/oil, powder formation and qualitative kinetics), and (ii)
+PXRD data (file/path). The human chemist remains the final
+arbiter of success based on PXRD and practical judgment; the
+software is designed to automate planning and diagnosis while
+keeping experimental control and stopping criteria with the
+chemist.
+
+When Round 1 does not yield a crystalline product, Module 3
+performs diagnosis by mapping each experiment to a compact
+failure taxonomy (Class A−D; Supporting Information 5.3).
+
+In our implementation, diagnosis uses the paired observation
+text and PXRD as multimodal evidence, producing both a class
+label and rationale (Supporting Information 5.4).
+
+Following diagnosis, Module 3 invokes a Strategic Diagnostician prompt (Supporting Information 5.5) to propose a
+targeted posterior update and generate the next 10-experiment
+plan. A key design principle is data-driven boundary crossing:
+while priors are treated as strong expert reference points, the
+workflow explicitly permits exploration beyond the initial prior
+space when experimental evidence indicates it, and requires
+updating the prior accordingly once out-of-prior conditions
+succeed. This mechanism turns Module 2 priors into posteriors
+through evidence, thereby implementing a reproducible search−
+plan−iterate loop.
+
+For TAPPy-4F, the Round-1 DoE produced a highly
+crystalline sample in the first round, validating that a rangetype prior can be converted into a compact DoE that rapidly
+locates a productive solvent/catalyst region (Supporting
+Information S5.6).
+
+For TAPPy-8F, Round 1 consistently yielded solid powders,
+confirming the validity of the prior space. These outcomes were
+predominantly Class C, with a notable emergence of a weakly
+crystalline phase (Class D).
+
+Using the diagnosed class distribution and the near-crystalline
+condition as an anchor, the workflow generated a targeted
+Round 2 plan that yielded a crystalline product after a single
+diagnosis-guided update (Supporting Information S5.7).
+
+Workflow can be interpreted as a chemist-guided solutionspace search (Figure 4). A chemist's intuition is efficient but
+localized, because it is built on personal experience and limited
+time for exhaustive literature traversal. In contrast, retrievalgrounded LLMs can expose a broader evidence space, but
+require chemist-provided constraints, heuristics, and evaluative
+signals to become operationally useful in synthesis optimization.
+Our workflow therefore emphasizes a knowledge-injection loop:
+the chemist encodes domain rules (e.g., what constitutes a viable
+solvent regime, how to prioritize levers, and how to label failure
+modes), the software uses these rules to plan and interpret
+experiments, and the chemist supplies the only irreplaceable
+resourcephysical experimental truth. This division of labor
+accelerates navigation of the high-dimensional crystallization
+condition space while preserving human control, auditability,
+and reproducibility.
+
+TAPPy-4F and TAPPy-8F were synthesized by Schiff-base
+condensation between 4,4,4,4-(pyrene-1,3,6,8-tetrayl) tetraaniline (TAPPy) and 2,3,5,6-Tetrafluoro-[1,1′-biphenyl]-4,4′dicarbaldehyde (4F-CHO), 2,2′,3,3′,5,5′,6,6'-Octafluoro-[1,1′biphenyl]-4,4′-dicarbaldehyde (8F-CHO) by solvothermal
+method, respectively (Figure 5). As illustrated in Figure 6,
+both COFs show high crystallinity based on powder X-ray
+diffraction (P-XRD) patterns, and the main diffraction peaks
+were identified for COFs at 3.2° and 6.3°, which can be assigned
+to the (110) and (220) facets (Figure 6a,d). Pawley refinements
+of the P-XRD patterns present unit cell parameters of (a =
+
+Figure 6. Experimental, pawley refined and simulated P-XRD patterns, the N2 adsorption isotherm and pore-size distribution profile (Inset) and TEM
+images of (a−c) TAPPy-4F and (d−f) TAPPy-8F.
+
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+
+https://doi.org/10.1021/jacs.5c20068
+J. Am. Chem. Soc. 2026, 148, 7440−7449
+7446
+
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​7/​7440/​63378732/​ja5c20068.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+38.5765 Å), (b = 41.3056 Å), and (c = 7.56491 Å), and α = β = γ
+= 90° with Rwp = 5.09% and Rp = 4.11% for TAPPy-4F and Rwp =
+4.62% and Rp = 3.43% for TAPPy-8F. Furthermore, according to
+N2 adsorption−desorption isothermal plots, the Brunauer-
+Emmett−Teller (BET) surface areas of TAPPy-4F and
+TAPPy-8F were calculated to be 1979.34 m2/g and 923.32
+m2/g, and the main pore size distribution of two COFs was 2.16
+nm (Figure 6b,e). From the transmission electron microscopy
+(TEM) images, it can also be observed that the COFs have a
+clear lattice stripe structure, which proves the formation of a
+highly crystalline form. To verify the successful Schiff-base
+condensation reaction, Fourier transform infrared spectroscopy
+(FT-IR) was employed to observe the concurrent disappearance
+of the CO stretching vibration band at 1716 cm−1 and the
+amino NH2 vibration band at 3348 cm−1, along with the
+emergence of a CN stretching vibration at approximately
+1610 cm−1 in TAPPy-4F and TAPPy-8F, demonstrating the
+successful synthesis of the target covalent organic framework
+(Supporting Information Figure S6.1).
+
+This work demonstrates the potential of deeply integrated
+human-AI collaboration in experimental chemistry. The framework offers several natural directions for extension. First, the
+three-module workflow is general in design and could be
+adapted to other exploratory materials systems, such as metal−
+organic frameworks (MOFs), porous organic cages (POCs), or
+functional polymers, where synthesis proceeds through
+precedent-guided iteration rather than deterministic design.
+
+Second, the diagnostic capability of the iterative module could
+be further enhanced by incorporating richer experimental
+feedback into the decision loop. Beyond macroscopic
+observations and PXRD, additional characterization signals
+including spectroscopic or electrochemical datacould support
+more fine-grained interpretation of experimental outcomes and
+enable more targeted updates across successive rounds.
+
+Finally, we envision a longer-term trajectory in which AI plays
+an increasingly active role in materials discovery. Building on the
+present synthesis-guidance workflow, future systems may
+propose novel molecular building blocks or linkage motifs
+based on target properties and anticipated synthetic accessibility, and evaluate them through similar prior-to-posterior
+reasoning loops. We view the present work as a concrete and
+auditable step toward such human-aligned, AI-assisted materials
+creation.
+■CONCLUSION
+We introduce a chemist-guided human-AI workflow for COF
+synthesis that (i) distills literature into a RAG-ready synthesis
+knowledge base; (ii) converts neighborhood retrieval into a
+range-type, auditable prior with quantified stability; and (iii)
+implements a diagnosis-driven, dialogue-based optimization
+loop. Applied to two previously unreported fluorinated COFs
+(TAPPy-4F and TAPPy-8F), the workflow yielded highly
+crystalline products in one and two experimental rounds,
+respectively, demonstrating that early stage synthesis exploration can be materially accelerated without sacrificing chemical
+interpretability.
+
+Beyond these specific syntheses, this work reframes the role of
+large language models in laboratory practice. Rather than acting
+as standalone predictors, LLMs operate within a structured
+workflow that provides evidence-grounded priors and experimental guidance, while chemists retain strategic agency over
+target selection, experimental execution, and termination
+decisions. While performance is influenced by corpus coverage,
+
+long-context reasoning fidelity, and practical experimental
+constraints, which together define the current scope of the
+framework. Future integration of richer multimodal feedback
+(e.g., PXRD traces or adsorption spectra), as well as robotic
+execution with formal posterior updates, could further
+strengthen the coupling between reasoning and experimentation.
+
+Because the framework encodes chemists' knowledge and
+intuition into a structured reasoning workflowrather than
+system-specific heuristicsit is readily portable to other
+reticular or dynamic-covalent materials systems. By translating
+precedent selection, bounded exploration, and diagnostic
+judgment into forms that can be executed by LLMs and
+updated through experiment, the workflow enables efficient
+synthesis planning while keeping chemists' judgment central to
+discovery.
+■EXPERIMENTAL SECTION
+
+Materials and Methods
+All commercial reagents and solvents were used as received. Powder Xray diffraction (PXRD) data were collected on an Empyrean DY1602
+diffractometer (Cu Kα radiation) to determine crystallinity. Porosity
+was evaluated via N2 adsorption isotherms at 77 K using the BET
+method and QSDFT pore-size analysis. Full details on instrument
+parameters and characterization protocols are provided in Supporting
+Information Section S1.
+Chemist-Guided AI Workflow Implementation
+The three-stage workflow was built using the LlamaIndex framework
+and the Gemini 2.5 Pro Large Language Model.
+
+• Knowledge Base (Module 1): Constructed by parsing 800+
+publications into structured protocols using a schema-constrained extraction pipeline (Supporting Information Section
+S3).
+• Prior Generation (Module 2): Utilized a retrieval-augmented
+generation (RAG) approach with permutation-invariant set
+embeddings. The context assembly involved stratified sampling
+strategies (A−D) to generate range-type synthesis priors
+(Supporting Information Section S4).
+• Experiment Planning (Module 3): Converted priors into
+executable Round-1 DoE matrices. Posterior updates were
+driven by a diagnosis module mapping PXRD outcomes to a
+failure taxonomy (Supporting Information Section S5).
+
+Source code and data sets are accessible via the provided GitHub
+repository:https://github.com/Hans-12138/Chemist-Guided-
+Human-AI-Workflow-for-Covalent-Organic-Framework-Synthesis.
+Synthesis of TAPPy-4F and TAPPy-8F
+Both COFs were synthesized under solvothermal conditions optimized
+by the AI workflow.
+
+• TAPPy-4F: Synthesized using TAPPy (0.026 mmol) and 4F-
+CHO (0.052 mmol) in a mixture of o-dichlorobenzene/nbutanol (1:1, 1.0 mL) with 6 M aqueous acetic acid (0.1 mL) as
+the catalyst at 120 °C for 3 days.
+• TAPPy-8F: Synthesized using TAPPy (0.026 mmol) and 8F-
+CHO (0.052 mmol) in o-dichlorobenzene/n-butanol (1:1, 1.0
+mL) with 1 M trifluoroacetic acid (0.2 mL) at 120 °C for 3 days.
+
+Detailed procedures for washing, activation, and yield calculations are
+comprehensively described in Supporting Information Section S6.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/jacs.5c20068.
+
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+
+https://doi.org/10.1021/jacs.5c20068
+J. Am. Chem. Soc. 2026, 148, 7440−7449
+7447
+
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​7/​7440/​63378732/​ja5c20068.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+Detailed descriptions of the human-AI workflow,
+algorithms, and associated source code (PDF)
+■AUTHOR INFORMATION
+Corresponding Authors
+
+Linxi Hou −State Key Laboratory of Fluorine & Nitrogen
+
+Chemicals, College of Chemical Engineering, Fuzhou
+University, Fuzhou 350108, China;
+orcid.org/0000-0002-
+7962-0936; Email: lxhou@fzu.edu.cn
+Dong Zhang −College of Computer and Data Science, Fuzhou
+
+University, Fuzhou 350108, China;
+orcid.org/0000-0002-
+6379-0244; Email: zhangdong@fzu.edu.cn
+
+Authors
+
+Lihan Chen −College of Computer and Data Science, Fuzhou
+
+University, Fuzhou 350108, China
+Zhen Lu −State Key Laboratory of Fluorine & Nitrogen
+
+Chemicals, College of Chemical Engineering, Fuzhou
+University, Fuzhou 350108, China
+Lin Chen −State Key Laboratory of Fluorine & Nitrogen
+
+Chemicals, College of Chemical Engineering, Fuzhou
+University, Fuzhou 350108, China
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/jacs.5c20068
+
+Author Contributions
+§L.C. and Z.L. contributed equally to this work.
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+This work were supported by the National Key R&D Program of
+China (2023YFB2904005) and financially supported by National Natural Science Foundation of China (U21A20313,
+22308059).
+■REFERENCES
+
+(1) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger, A.
+J.; Yaghi, O. M. Porous, Crystalline, Covalent Organic Frameworks.
+Science 2005, 310, 1166−1170.
+
+(2) Diercks, C. S.; Yaghi, O. M. The atom, the molecule, and the
+covalent organic framework. Science 2017, 355, No. eaal1585.
+
+(3) Geng, K.; He, T.; Liu, R.; Dalapati, S.; Tan, K. T.; Li, Z.; Tao, S.;
+Gong, Y.; Jiang, Q.; Jiang, D. Covalent Organic Frameworks: Design,
+Synthesis, and Functions. Chem. Rev. 2020, 120, 8814−8933.
+
+(4) Ge, S.; Wei, K.; Peng, W.; Huang, R.; Akinlabi, E.; Xia, H.;
+Shahzad, M. W.; Zhang, X.; Xu, B. B.; Jiang, J. A comprehensive review
+of covalent organic frameworks (COFs) and their derivatives in
+environmental pollution control. Chem. Soc. Rev. 2024, 53, 11259−
+11302.
+(5) Asif, M. B.; Kim, S.; Nguyen, T. S.; Mahmood, J.; Yavuz, C. T.
+Covalent Organic Framework Membranes and Water Treatment. J. Am.
+Chem. Soc. 2024, 146, 3567−3584.
+
+(6) Khalil, I. E.; Das, P.; Thomas, A. Two-Dimensional Covalent
+Organic Frameworks: Structural Insights across Different Length Scales
+and Their Impact on Photocatalytic Efficiency. Acc. Chem. Res. 2024,
+57, 3138−3150.
+(7) Ding, S.-Y.; Gao, J.; Wang, Q.; Zhang, Y.; Song, W.-G.; Su, C.-Y.;
+Wang, W. Construction of Covalent Organic Framework for Catalysis:
+Pd/COF-LZU1 in Suzuki-Miyaura Coupling Reaction. J. Am. Chem.
+Soc. 2011, 133, 19816−19822.
+
+(8) Vyas, V. S.; Haase, F.; Stegbauer, L.; Savasci, G.; Podjaski, F.;
+Ochsenfeld, C.; Lotsch, B. V. A Tunable Azine Covalent Organic
+
+Framework Platform for Visible Light-Induced Hydrogen Generation.
+Nat. Commun. 2015, 6, No. 8508.
+
+(9) Zhang, J.; Han, X.; Wu, X.; Liu, Y.; Cui, Y. Multivariate Chiral
+Covalent Organic Frameworks with Controlled Crystallinity and
+Stability for Asymmetric Catalysis. J. Am. Chem. Soc. 2017, 139,
+8277−8285.
+(10) Qian, Y.; Jiang, H.-L. Structural Regulation of Covalent Organic
+Frameworks for Catalysis. Acc. Chem. Res. 2024, 57, 1214−1226.
+
+(11) Yang, M.-Y.; Zhang, S.-B.; Zhang, M.; Li, Z.-H.; Liu, Y.-F.; Liao,
+X.; Lu, M.; Li, S.-L.; Lan, Y.-Q. Three-Motif Molecular Junction Type
+Covalent Organic Frameworks for Efficient Photocatalytic Aerobic
+Oxidation. J. Am. Chem. Soc. 2024, 146, 3396−3404.
+
+(12) Liu, J.; Tuo, C.; Xiao, W.-Y.; Qi, M.-Y.; Yusran, Y.; Wang, Z.; Li,
+H.; Guo, C.; Song, J.; Qiu, S.; Xu, Y.-J.; Fang, Q. Qianrong Constructing
+Donor-Acceptor Covalent Organic Frameworks for Highly Efficient
+H2O2 Photosynthesis Coupled with Oxidative Organic Transformations. Angew. Chem., Int. Ed. 2025, 64, No. e202416240.
+
+(13) Han, J.; Feng, J.; Kang, J.; Chen, J.-M.; Du, X.-Y.; Ding, S.-Y.;
+Liang, L.; Wang, W. Fast growth of single-crystal covalent organic
+frameworks for laboratory x-ray diffraction. Science 2024, 383, 1014−
+1019.
+(14) Rowan, S. J.; Cantrill, S. J.; Cousins, G. R. L.; Sanders, J. K. M.;
+Stoddart, J. F. Dynamic Covalent Chemistry. Angew. Chem., Int. Ed.
+2002, 41, 898−952.
+(15) Belowich, M. E.; Stoddart, J. F. Dynamic imine chemistry. Chem.
+Soc. Rev. 2012, 41, 2003−2024.
+
+(16) Gropp, C.; Canossa, S.; Wuttke, S.; Gándara, F.; Li, Q.; Gagliardi,
+L.; Yaghi, O. M. Standard Practices of Reticular Chemistry. ACS Cent.
+Sci. 2020, 6, 1255−1273.
+
+(17) Natraj, A.; Landman, I. R.; Pelkowski, C. E.; Burke, D. W.;
+Kewalramani, S.; Dichtel, W. R. Nonclassical Crystallization Processes
+of Single-Crystalline Two-Dimensional Covalent Organic Frameworks.
+J. Am. Chem. Soc. 2024, 146, 16775−16786.
+
+(18) Traxler, M.; Dichtel, W. R. Continuous flow synthesis and postsynthetic conversion of single-crystalline covalent organic frameworks.
+Chem. Sci. 2024, 15, 7545−7551.
+
+(19) Roy, R.; Evans, A. M. Reproducibility challenges in activating
+two-dimensional polymers and three-dimensional covalent organic
+frameworks. Commun. Mater. 2024, 5, No. 102.
+
+(20) Bhagwandin, D. D.; Dunlap, J. H.; Tran, L. D.; Reidell, A.; Austin,
+D.; Putnam-Neeb, A. A.; Loveday, M.; Rao, R.; Baldwin, L. A.; Glavin,
+N. R. Covalent organic framework crystallization using a continuous
+flow packed-bed reactor. CrystEngComm 2023, 26, 27−31.
+
+(21) Lyu, H.; Ji, Z.; Wuttke, S.; Yaghi, O. M. Digital Reticular
+Chemistry. Chem 2020, 6, 2219−2241.
+
+(22) Glasby, L. T.; Gubsch, K.; Bence, R.; et al. DigiMOF: A Database
+of Metal−Organic Framework Synthesis Information Generated via
+Text Mining. Chem. Mater. 2023, 35, 4510−4524.
+
+(23) Luo, Y.; Bag, S.; Zaremba, O.; et al. MOF Synthesis Prediction
+Enabled by Automatic Data Mining and Machine Learning. Angew.
+Chem., Int. Ed. 2022, 61, No. e202200242.
+
+(24) Boiko, D. A.; MacKnight, R.; Kline, B.; et al. Autonomous
+chemical research with large language models. Nature 2023, 624, 113−
+120.
+(25) Bran, A. M.; Cox, S.; Schilter, O.; Baldassari, C.; White, A. D.;
+Schwaller, P. Augmenting large language models with chemistry tools.
+Nat. Mach. Intell. 2024, 6, 1234−1245.
+
+(26) Zheng, Z.; Rong, Z.; Rampal, N.; Borgs, C.; Chayes, J. T.; Yaghi,
+O. M. A GPT-4 Reticular Chemist for Guiding MOF Discovery. Angew.
+Chem., Int. Ed. 2023, 62, No. e202311983.
+
+(27) Zheng, Z.; Zhang, O.; Nguyen, H. L.; et al. ChatGPT Research
+Group for Optimizing the Crystallinity of MOFs and COFs. ACS Cent.
+Sci. 2023, 9, 2161−2170.
+
+(28) Ramos, M. C.; Collison, C. J.; White, A. D. A review of large
+language models and autonomous agents in chemistry. Chem. Sci. 2025,
+16, 2514−2572.
+(29) Lewis, P.; Perez, E.; Piktus, A.; Petroni, F.; Karpukhin, V.; Goyal,
+N.; Küttler, H.; Lewis, M.; Yih, W.-t.; Rocktäschel, T.; Riedel, S.; Kiela,
+D. In Retrieval-Augmented Generation for Knowledge-Intensive NLP
+
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+
+https://doi.org/10.1021/jacs.5c20068
+J. Am. Chem. Soc. 2026, 148, 7440−7449
+7448
+
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​7/​7440/​63378732/​ja5c20068.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026
+
+Tasks, Advances in Neural Information Processing Systems; NeurIPS,
+2020; pp 9459−9474.
+(30) Wu, S.; Xiong, Y.; Cui, Y.; Wu, H.; Chen, C.; Yuan, Y.; Huang, L.;
+Liu, X.; Kuo, T.-W.; Guan, N.; Xue, C. J. Retrieval-Augmented
+Generation for Natural Language Processing: A Survey 2024,
+arXiv:2407.13193v3. arXiv.org e-Print archive. https://doi.org/10.
+48550/arXiv.2407.13193.
+(31) Liu, N. F.; Lin, K.; Hewitt, J.; Paranjape, A.; Bevilacqua, M.;
+Petroni, F.; Liang, P. Lost in the Middle: How Language Models Use
+Long Contexts. Trans. Assoc. Comput. Linguist. 2024, 12, 157−173.
+
+(32) Fink, A.; Nattenmüller, J.; Rau, S.; Rau, A.; Tran, H.; Bamberg, F.;
+Reisert, M.; Kotter, E.; Diallo, T.; Russe, M. F. Retrieval-augmented
+generation improves precision and trust of a GPT-4 model for
+emergency radiology diagnosis and classification: a proof-of-concept
+study. Eur. Radiol. 2025, 35, 5091−5098.
+
+(33) Berman, E.; Sundberg Malek, H.; Bitzer, M.; Malek, N.; Eickhoff,
+C. Retrieval Augmented Therapy Suggestion for Molecular Tumor
+Boards: Algorithmic Development and Validation Study. J. Med.
+Internet Res. 2025, 27, No. e64364.
+
+(34) Trad, F.; Yammine, R.; Charafeddine, J.; Chakhtoura, M.;
+Rahme, M.; Fuleihan, G. E.-H.; Chehab, A. Streamlining systematic
+reviews with large language models using prompt engineering and
+retrieval augmented generation. BMC Med. Res. Methodol. 2025, 25,
+No. 130.
+
+(35) Schinckus, M.; Simonofski, A.; Rosselló, N. B. Large Language
+Models for Process Knowledge Acquisition: Designing and Evaluating a
+Multi-agent System. Bus. Inf. Syst. Eng. 2025, 1−26, DOI: 10.1007/
+s12599-025-00976-w.
+
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+
+https://doi.org/10.1021/jacs.5c20068
+J. Am. Chem. Soc. 2026, 148, 7440−7449
+7449
+
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​7/​7440/​63378732/​ja5c20068.​pdf by HONG KONG POLYTECHNIC UNIV user on 29 November 2026

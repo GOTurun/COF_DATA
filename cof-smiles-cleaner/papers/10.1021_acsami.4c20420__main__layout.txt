@@ -1,0 +1,781 @@
+                                                                                                                                            This article is licensed under CC-BY 4.0
+                  www.acsami.org                                                                                                                                           Research Article
+                  Harnessing Pore Size in COF Membranes: A Concentration Gradient-
+                  Driven Molecular Dynamics Study on Enhanced H /CH Separation
+                                                                                                                                                   2           4
+                  Parivash Jamshidi Ghaleh, Zeynep Pinar Haslak, Merdan Batyrow, and Ilknur Erucar*
+                          Cite This: ACS Appl. Mater. Interfaces 2025, 17, 15372−15384                               Read Online
+                                                                                                                                                                                                          Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+                                                                                                                                                      sı
+                                                       Metrics & More                                Article Recommendations                         *Supporting Information
+                  ACCESS
+                  ABSTRACT: This work presents a novel approach for accurately predicting the gas
+                  transport properties of covalent organic framework (COF) membranes using a
+                  nonequilibrium molecular dynamics (NEMD) methodology called concentration
+                  gradient-driven molecular dynamics (CGD-MD). We first simulated the flux of
+                  hydrogen (H ) and methane (CH ) across two distinct COF membranes, COF-300
+                                    2                          4
+                  and COF-320, for which experimental data are available in the literature. Our CGD-
+                  MD simulation results aligned closely with the experimentally measured gas
+                  permeability and selectivity of these COF membranes. Leveraging the same
+                  methodology, we discovered promising COF candidates for H /CH separation,
+                                                                                                         2       4
+                  including NPN-1, NPN-2, NPN-3, TPE-COF-I, COF-303, DMTA-TPB2, 3D-Por-
+                  COF, COF-921, COF-IM AA, TfpBDH, and PCOF-2. We then compared our findings with simulations utilizing the well-known
+                  approach that merges grand canonical Monte Carlo (GCMC) and equilibrium molecular dynamics (EMD) to predict gas adsorption
+                  and diffusion parameters in COFs. Our results showed that when the pore sizes of COF membranes are below 10 Å, the choice of
+                  the method plays a significant role in determining the performance of the membranes. The GCMC+EMD approach suggested that
+                  COFs tend to exhibit CH4 selectivity when their pore limiting diameters are below 10 Å, whereas the CGD-MD results reveal a
+                  preference for H . Density functional theory calculations indicate that H has a lower afÏnity for three promising COFs, NPN-1,
+                                         2                                                                          2
+                  NPN-2, and NPN-3, compared to CH , which results in H remaining unbound, while CH occupies all of the adsorption sites,
+                                                                      4                           2                                           4
+                  thereby facilitating the selective recovery of H2 at the end of the separation process. We proposed a relationship between adsorption
+                  time and diffusion time, highlighting the critical role of selecting an appropriate simulation method. This relationship underscores
+                  how adsorption and diffusion processes interplay, impacting material performance. Overall, these insights not only improve the
+                  accuracy of predictive models but also guide the development of more efÏcient COF-based membrane applications for future
+                  research and industrial applications.
+                  KEYWORDS: concentration gradient-driven molecular dynamics, COF membrane, equilibrium molecular dynamics, methane, hydrogen
+                  1. INTRODUCTION                                                                            crucial by considering the highly set bar of energy transitioning
+                  Hydrogen (H ) is known as a crucial energy storage medium                                  targets of the next coming decades.
+                                     2                                                                          Membrane-basedH /CH separationis widely recognized as
+                  in fuel cell systems and as an environmentally friendly                                                                 2       4
+                  substitute for fossil fuels in new generation energy applications.                         a practical technology and offers a promising solution with
+                  It plays an important role in achieving carbon neutrality and                              economic and environmental benefits, e.g., convenient
+                  the sustainable development target of future societies by                                  fabrication with compact design, low energy consumption,
+                                                                                                                                                                                      4,5
+                  enabling electricity generation using merely water as a                                    easy operation, and reduced level of waste products.                         The
+                  byproduct when utilized in fuel cells.1                                                    development of a membrane-based gas separation system
+                     Among various H production techniques, approximately                                    requires careful material selection, as the high gas permeability
+                                              2                                                              and selectivity of the material are significant for efÏcient
+                  96% of H2 is generated from fossil fuels, with the steam                                   separation. In addition to these properties, the membrane
+                  methane reforming (SMR) method being the most preva-                                       materials should be stable under operating conditions, which
+                  lent.2,3 The product of the SMR process contains not only H
+                                                                                                    2        requires considerable mechanical strength.6 Various mem-
+                  but also a considerable amount of unreacted methane (CH ),
+                                                                                                  4
+                  indicating the urgent need for the efÏcient industrial-scale
+                  separation of H and CH . The separation of CH and H is                                     Received:      November 21, 2024
+                                       2             4                                4          2           Revised:       January 6, 2025
+                  indeed a significant challenge due to the chemical and physical
+                  resemblance of these gas molecules. Therefore, the industry                                Accepted: February 24, 2025
+                  piles up huge sums of investment to discover new materials                                 Published: March 1, 2025
+                  that can efÏciently and cost-effectively separate these two
+                  gases, especially by keeping in mind that H2 becomes more
+                                                                 © 2025 The Authors. Published by                                                            https://doi.org/10.1021/acsami.4c20420
+                                                                        American Chemical Society     15372                                        ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+              ACS Applied Materials & Interfaces                                   www.acsami.org                               Research Article
+              branes, including polymeric materials such as polysulfones and      commonly used zeolites and MOFs in terms of CH /H
+                                                                                                                    18                     4   2
+              polyimides, inorganic materials such as zeolites, and carbon        adsorption selectivity. Yang et al.  demonstrated that COF-
+                                                                        4,7,8
+              molecular sieves, have been used for H /CH separation.              102, -103, -105, and -108 exhibited superior selectivities (11.7,
+                                                      2     4
+              Among these materials, the performance of polymeric                 14, 28.8, and 33.2, respectively) in membrane-based H /CH
+                                                                                                                                          2    4
+              membranes is usually hampered by permeability−selectivity           separation at 10 bar and 298 K, outperforming widely studied
+                                                        9                         MOFs, IRMOF-1, and Cu-BTC. Keskin’s group27 showed the
+              trade-off called the Robeson upper bound, where an increase
+              in gas permeability leads to a decrease in selectivity and vice     potential of COFs as promising membrane materials for
+              versa. On the other hand, inorganic membranes can have              separation of H from CH , and by analyzing 572 COFs, they
+                                                                                                  2          4
+              superior separation properties; however, they can be                revealed that several COFs with large porosities showed a good
+              considerably expensive and difÏcult to produce, which limits        combination of H permeability (>105 Barrer) and H /CH
+                                                                                                     2                       28           2    4
+              their practical use.                                                selectivities up to 4.6 at 1 bar and 298 K.   The same group
+                Amongtheemerging materials, covalent organic frameworks           also investigated 589 experimentally synthesized COFs and
+              (COFs)�porous crystalline substances composed of light                                                                                    Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+                                                                                  120 hypothetical (computer-generated) COFs to assess their
+              elements such as boron, silicon, carbon, nitrogen, and oxygen       potential in He/CH , He/N , H /CH , and H /N separa-
+                                               10−13                                   29              4        2   2     4        2   2
+              linked by strong covalent bonds       �are promising mem-           tions.   COFs with high pore limiting diameters (PLDs)
+              brane materials thanks to their stability, diverse chemical         (ranging from 18 to 45 Å) were shown to be the most
+              compositions, large surface areas, and high porosities.14−17 Gas    promising for H /CH       separation, achieving a maximum
+                                                                                                    2     4
+              separation benefits from COFs’ low density in a number of           selectivity of 6.3. In all these studies, the gas permeability data
+              ways, including increased surface area, storage capacity, gas       were obtained from the results of equilibrium molecular
+              permeability, and energy efÏciency; COFs are also cost-             dynamics (EMD) simulations in conjunction with grand
+              effective due to the fact that high gas permeability reduces the    canonical Monte Carlo (GCMC) simulations. However, recent
+              membrane area and associated capital cost. These properties         studies have shown that the use of self-diffusion coefÏcients
+              make COFs promising materials for practical gas separation          derived from EMD simulations to calculate gas transport
+              applications.18 For example, COF-300 was shown to have a            properties can lead to inaccurate values for permselectivity30
+              high H permeability of 1.1 × 105 Barrer and an ideal H /CH          due to inherent assumptions within this approach. When gas
+                     2          19                                   2     4
+              selectivity of 3.25. The COF-320 membrane on porous α-              molecules do not interact strongly, as they do at low pressures,
+              Al O exhibited a H permeability of 6.77 × 103 Barrer and an         the GCMC+EMD method, which is based on the solution−
+                2  3              2            20           21                                                                             30
+              ideal H /CH selectivity of 2.83.    Fan et al.   synthesized a      diffusion model, is anticipated to be more reliable.        In
+                     2     4
+              bilayer COF membrane with a cross-linked pore network,              addition, the GCMC+EMD method ignores the possibility of
+              COF-LZU1-ACOF-1, with a very high H /CH selectivity of              mass transfer resistance at the membrane surface in favor of
+                                                        2     4
+              105, outperforming many zeolite imidazolate framework (ZIF)         simulations of crystal structures performed under periodic
+              membranes. The same group22 later suggested inserting a             boundary conditions (PBCs).
+              metal organic framework (MOF) structure inside the COF’s              The nonequilibrium molecular dynamics (NEMD) method
+              pores via a MOF-in-COF technique to control the size of the         offers a unique advantage in predicting gas transport through
+              COFmembrane’spores.Onanα-Al O substrate,they created                nanoporous membranes, as gas permeabilities are calculated
+                                                  2 3                             directly from the simulation setup. In contrast to EMD
+              a ZIF-67-in-TPPA-1 membrane, which is made up of TPPA-1,
+              1,3,5-triformylbenzene, and p-phenylenediamine. The H /CH           simulations, NEMD simulations take into account the mass
+                                                                     2     4      transfer resistance and the pore entrance resistance, which
+              selectivity was 33.3, and the MOF-in-COF membrane showed
+              a H2 permeability of up to 3.9 × 103 Barrer, indicating that the    enables a more accurate representation of the actual mass
+              MOF-in-COF membrane is one of the best membrane                     transfer phenomena. This approach enables accurate assess-
+              materials for hydrogen separation. They recently synthesized        ment of gas permeation through membranes under various
+              an LA-α-CD-in-TpPa-1 membrane that allows the passage of            conditions, including concentration gradients, and provides
+              H2 molecules through the transport pathways but limits the          valuable insight into membrane performance and design
+                                                                                               31,32                                     33
+              diffusion of CH4 molecules, boosting the H2 permeability            optimization.      For example, Velioglu and Keskin       con-
+              (4615.95 Barrer) and H /CH           ideal selectivity (39.4)       ducted a comparative study between a conventional NEMD
+                                          2     4               23                approach and the GCMC+EMD method, focusing on the
+              compared to many zeolites, MOFs, and graphenes.      Recently,
+              composite membranes, COF (TpPa-a) and MXene (Ti C T ),              permeation of H and CH in several well-known MOF
+                                                                    3  2  x                         2           4
+              were fabricated, and a H2 permeability of 136.64 Barrer and an      membranes. Their analysis showed that the GCMC+EMD
+              ideal H /CH selectivity of 7.34 were reported.24 Using the          method consistently overestimates the permeability of H and
+                     2     4                                              25                                                               2
+              “MOF-in/on-COF” pore modification strategy, Qi et al.               CH4 compared to experimental measurements. While the
+              fabricated ZIF-67-in-Schiff base-based COF membrane                 NEMD simulations showed good agreement with the
+              (named the PBD membrane), with a high H /CH selectivity             experimental data for H /CH permeability and selectivity,
+                                                           2     4                                          2    4
+              of 33.48. These experiments have demonstrated that COF              for certain membranes such as ZIF-8, the GCMC+EMD
+              membranes can improve H /CH separation technologies,                method was observed to have an inverse selectivity in favor of
+                                           2     4                                CH over H , as the estimated permeability is higher for CH .
+              which is promising for their future development.                        4       2                                                4
+                Given the impracticality of evaluating the performance of a       This method uses an impermeable, movable wall on one side
+              large number of COFs through experimental methods,                  of the membrane to create a pressure gradient and drive the
+              computational studies are crucial for identifying promising         molecular motion. However, it proved to be unsuitable for
+              membrane materials. In recent years, computational studies          steady-state membrane transport and mixture gas separation
+              have significantly expanded the literature on the potential of      simulations, as it leads to feed depletion, and the composition
+                                                                          26
+              COFs as membrane materials. For example, Tong et al.                of the feed cannot be controlled during the simulation. A
+              computationally demonstrated that COFs, particularly the            further investigation of NEMD was later carried out to
+              NPNs (nitroso polymer networks) and COF-1, outperform               investigate the potential of MOF membranes in separation of
+                                                                            15373                                     https://doi.org/10.1021/acsami.4c20420
+                                                                                                               ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+              ACS Applied Materials & Interfaces                                  www.acsami.org                                Research Article
+                                                                                                                                                       Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+              Figure 1. Schematic representation of the computational methodology used in this work.
+              Figure 2. Representation of the simulation system in the CGD-MD method, where fluid molecules exhibit unrestricted movement between
+              opposing sides, owing to the PBC. The dashed lines represent the simulation box. Within the COF membrane, carbon, nitrogen, and hydrogen
+              atoms are depicted in gray, blue, and white, respectively. H2 and CH4 molecules are colored orange and black, respectively.
+              H/CH gases, in which a dual-force zone nonequilibrium MD            time in the literature, providing realistic insight into their gas
+                2    4
+              technique (DFZ-NEMD) was used for both functionalized and           transport behavior. By applying the CGD-MD method to
+                                                    34                            several COF membranes, we aim to gain a comprehensive
+              unfunctionalized IRMOF-1 structures.     The results obtained
+              from single-component DFZ-NEMD simulations of H2 and                understanding of the complicated diffusion and separation
+              CH with permeability values of 2.59 × 105 Barrer and 0.69 ×         mechanisms of H /CH gas mixtures. Initially, we focused on
+                54                                                                                 2     4
+              10   Barrer, respectively, showed good agreement with               the validation of our method using existing experimental data
+                                                35                                with COF-300 and COF-320, which have already been
+              experimental results. Ozcan et al.   introduced an enhanced                                 19,20
+              simulation approach, termed concentration gradient-driven           fabricated and tested.        The permeation selectivities
+              molecular dynamics (CGD-MD), which provides higher                  predicted with the CGD-MD method were systematically
+              precision by regulating the fluid concentrations through the        compared with those obtained with the widely used GCMC
+              application of self-regulating bias forces on both the feed and     +EMDapproach28,29 for 13 different COF membranes for H /
+                                                                                                                                             2
+              permeate sides of the membrane. In contrast to other NEMD           CH4 separation. Finally, we performed density functional
+              methods, in which the fluid molecules are forced to diffuse         theory (DFT) calculations on three promising COF
+              through the membrane, molecular diffusion is not forced by          membranes with high H /CH selectivity to better understand
+                                                                                                          2    4
+              external forces on individual molecules in this approach. The       the gas transport mechanism.
+              CGD-MDmethodhasbeensuccessfully used in evaluating the
+              permselectivity of ZIF-830 and MOF-polymer mixed matrix             2. COMPUTATIONAL METHODS AND DETAILS
+              membranes.36 In a recent work,37 the gas transport through
+              MXene nanopores was examined using NEMD simulations.                Figure 1 depicts our computational procedure to systematically assess
+              The results demonstrated that the mechanism of transport of         the gas permeation and separation performance of the COF
+                                                                                  membranes. We used the concentration gradient-driven molecular
+              CH through MXene nanopores changes when the pore size               dynamics (CGD-MD) method to accurately represent an exper-
+                 4
+              increases above a threshold value, which is 3−4 Å for CH .          imental membrane system and simulate the steady-state mass flow of
+                                                                          4       H and CH through 13 distinct COF membranes. Detailed
+              There are primarily two ways, in which gas molecules can pass        2          4
+              through MXene nanopores, depending on the pore size: first,         information on simulation box sizes and physical and chemical
+              when pore size of the MXene ≤ pore size of the gas, the gas         properties of the COF structures used in this study is provided in
+              molecules pass through via molecular sieving; second, when          Table S1 of the Supporting Information (SI).
+                                                                                    Zeo++ software (version 0.3)38 was used to compute geometry-
+              pore size of the MXene > pore size of the gas, the gas              based characteristics of COFs, including PLDs, the largest cavity
+              molecules pass through via Knudsen diffusion.                       diameter (LCD), accessible surface area (ASA), and accessible pore
+                Motivated by this work, we performed NEMD simulations             volume fraction. A probe radius equivalent to 1.86 Å, representing the
+                                                                                                               3
+              to analyze gas transport through COF membranes for the first        kinetic radius of N , and 2 × 10 Monte Carlo steps were used for
+                                                                                                   2
+                                                                            15374                                     https://doi.org/10.1021/acsami.4c20420
+                                                                                                              ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+                ACS Applied Materials & Interfaces                                             www.acsami.org                                      Research Article
+                predicting the surface area. The accessible volume fraction was               the z-direction, specifically confined to a region spanning 0−90 Å
+                                                                  4
+                determined by setting a ghost probe and 5 × 10 Monte Carlo steps.             while occupying the full dimensions of the simulation box in the x and
+                  We first computed single-component H and CH flux on COF-                    y directions. Following this initial configuration, an NVT ensemble
+                                                            2          4
+                300 and COF-320 to validate the method with experimental results.             simulation was performed to equilibrate the system, promoting a
+                We used the CURATED-COF39 database to obtain the crystallo-                   uniform distribution of the gas molecules throughout the simulation
+                graphic coordinates of COFs, including original and optimized                 box.
+                structures. To model the supercells, the unit cells of COF structures            CGD-MD simulations were conducted using the Large-scale
+                                                                       40                                                                                     49
+                were expanded using the LAMMPS-interface package.         For example,        Atomic/Molecular Massively Parallel Simulator (LAMMPS)             soft-
+                COF-300wasreplicated in a 2 × 2 × 5 configuration in the x, y, and z          ware with the NVT ensemble framework. To account for short-range
+                directions, respectively. This was done to achieve a reasonable size          van der Waals interactions, the LJ potential was used, employing a
+                and ensure that enough particles were present to accommodate the              cutoff distance of 12.5 Å. The temperature was adjusted using the
+                                                                                                   ́
+                guest molecules responsible for creating pressure on the surface of the       Nose−Hoover thermostat to hold constant at 298 K, and two
+                                                                                41 for
+                membrane. We employed the universal force field (UFF)                         separate thermostats were used for each gas in the mixture simulations
+                Lennard-Jones (LJ) 12-6 potential parameters of COF atoms. A test             to prevent asymmetric thermalization due to hot solute−cold solvent             Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+                                                                    42                              50
+                run was conducted with the DREIDING force field        for COF-300 to         effect.  PBCs were applied in all directions. A time step of 1 fs was
+                validate the findings obtained with the UFF.                                  used, and simulations were equilibrated for 2 ns, followed by a
+                  Figure 2 shows a schematic representation of the membrane system            production run for a duration of 20 ns. Each simulation was repeated
+                used in CGD-MD simulations. The membrane was positioned at the                three times to calculate the error bars. Atomistic trajectories were
+                center of a simulation box, with dimensions matching the membrane             recorded at 1 ps intervals for subsequent analysis of the flux and
+                size in the x and y directions, while extending 100 Å in the z-direction      density profiles. The biased forces were applied using a modified
+                from each side. In NEMD simulations, external forces allow for the            version of the PLUMED 2.9.0 plugin.51 In the ICR, we aimed to
+                creation of controlled concentration gradients, which are essential for       achieve a concentration corresponding to the total feed pressure of 1
+                studying diffusion and transport mechanisms under nonequilibrium              bar, derived from the pressure/density data of the NIST database.52
+                behavior. The inlet control region (ICR) and outlet control region            For the OCR, we aimed to achieve a concentration of 0 to create a
+                (OCR) are located at the feed and permeate sides of the membrane,             vacuum effect on the permeate side in all our simulations. The widths
+                respectively. These control regions are separated from the membrane           of the ICR, the OCR, the ITR, and the OTR were maintained at 20 Å,
+                by two transition zones: the ITR and the OTR. To regulate the                 while the widths of the IFR and OFR were set at 2.5 Å. More details
+                concentrations within the ICR and the OCR, two different external             of the computational approach to bias forces and the classification of
+                forces, which are defined in eqs 1 and 2, were applied to the fluid           pressure/concentration difference control region are provided by
+                molecules within the separate inlet force region (IFR) and outlet force       Ozcan et al.35
+                region (OFR), situated adjacent to the ICR and the OCR,                          The measurement of H and CH flux through a COF membrane
+                                                                                                                         2         4
+                respectively. These forces act perpendicular to the membrane surface,         was determined by counting the net number of gas molecules (H or
+                                                                                                                                                                 2
+                adjusting the continuous molecular flux through the IFR (and OFR)             CH4)thatcrossaxy-plane within the membrane. This plane is aligned
+                to maintain the concentration within the ICR (and OCR) at                     orthogonally to the z-direction and located at the center of the
+                predetermined target values. This configuration enables the establish-        membrane. By dividing this net molecule count by the product of the
+                ment of different concentrations in the inlet and outlet control              cross-sectional area (A ) and the time interval (t), we obtain the gas
+                        35,43,44                                                                                     xy
+                regions.                                                                      flux (J ). The formula for gas flux is expressed as
+                                                                                                     z
+                     I     I  T,I    ICR   I        I                                                  N+     N
+                   F = k (n         n   )G(z      Z , w)                            (1)                  z      z
+                     i    i  i       i             F                                              J =
+                                                                                                  z       tAxy                                                    (3)
+                     O     O T,O       OCR    O        O
+                   F =k (n            n    )G (z     Z , w)                         (2)                +        −
+                     i     i   i       i               F                                      where N and N represent the number of molecules (H or CH )
+                                                                                                       z        z                                         2        4
+                                    I      O                                                  crossing the xy-plane in the positive and negative z-direction,
+                  In eqs 1 and 2, k and k stand for the force constants (15,000 and
+                                    i      i
+                              3     −1                                                        respectively. As an example, the molecule passage as a function of
+                50,000 kJ·nm ·mol , respectively), which ensure that the fluid                time during a simulation is presented in Figure S1.
+                concentration in the ICR and OCR remains close to the target values
+                  T, I      T, O                                              I       O          The permeability (Π) of H2 and CH4 was calculated by the
+                (n    and n    ) by adjusting the magnitude of the force F and F
+                  i         i                                                 i       i
+                                                                          ICR      OCR        equation
+                based on the deviation from the target concentrations. n      and n
+                                                                          i        i
+                are the instantaneous concentrations in the ICR and OCR,                                  J
+                               I       O                                                            =      z
+                respectively. G and G    are bell-shaped functions characterized by a
+                                          I       O                                                      P/lm                                                     (4)
+                width w and centered at Z and Z , which represent the z-coordinates
+                                          F       F35
+                of the IFR and OFR, respectively.                                             where ΔP is the fluid’s pressure difference between ICR and OCR
+                  The initial determination of the number of gas molecules required                                                                                52
+                for the simulation setup was carried out using an estimation process          regions, which was estimated through the NIST database,
+                based on the Grand Canonical Monte Carlo (GCMC) ensemble                      corresponding to the concentration difference of these two regions,
+                                                                                              and l   denotes membrane thickness in the z-direction.
+                applied to the COF structures. To apply this procedure, we performed               m
+                                                                                                 Selectivity of H    over CH was calculated according to the
+                GCMCsimulations at 298 K and a pressure equivalent to the average             following formula: 2             4
+                of the target pressures within the ICR and OCR, using the RASPA2
+                simulation package.45 The number of molecules was incrementally                  S         =    H2
+                adjusted to achieve the desired pressure within the specified control              H2/CH4                                                         (5)
+                regions. The CH and H molecules were modeled using the united                                   CH4
+                                 4        2
+                atom representation from the LJ potential using the TraPPE force                 This formula was applied to both single and mixed gases to
+                fields with CH (ε = 0.294 kcal/mol, σ = 3.73 Å)46 and H (ε = 0.068            determine the ideal selectivity and the mixture selectivity.
+                               4      47                                   2
+                kcal/mol, σ = 2.96 Å).   TraPPEisaspecialized and transferable force             For further investigation of the interactions of CH4 and H2 with
+                field meticulously parametrized to accurately describe the thermo-            three selected COFs (NPN-1, NPN-2, NPN-3), DFT calculations
+                physical properties of gas molecules. The combination of UFF and              were performed on cluster models, as shown in Figure S2, which
+                TraPPE force fields has demonstrated strong agreement between                 represent the linkers of the COFs. The connecting carbon atoms of
+                simulated and experimental isotherms of COFs for various adsorbate            phenyl groups on linkers were kept frozen in their crystalline positions
+                          29,39                               48
+                molecules.      Packmol simulation package        version 20.14.2 was         during the geometry optimization procedure to mimic the constrained
+                then used to generate the initial positions of gas molecules in the           COF environment, while the rest of the atoms were fully optimized.
+                simulation box. The gas molecules were randomly distributed along             Geometry optimization of all possible COF−gas pair conformations
+                                                                                        15375                                           https://doi.org/10.1021/acsami.4c20420
+                                                                                                                               ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+              ACS Applied Materials & Interfaces                                 www.acsami.org                               Research Article
+                                                                                                                                                     Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+              Figure 3. Inlet and outlet concentrations for (a) H in COF-300, (b) CH in COF-300, (c) H in COF-320, and (d) CH in COF-320 as a
+                                                            2                    4                  2                        4
+              function of time in production runs. The momentary values of ICR and OCR concentration are depicted in light orange and light green,
+              respectively, while their moving averages, calculated with a smoothing time of 0.2 ns, are represented by solid lines of the same colors.
+              Figure 4. Comparison of (a) ideal selectivities of experimental and simulated COF-300 and COF-320 and (b) permeabilities of COF-300 and
+              COF-320 by GCMC+EMD and CGD-MD methods.
+              was performed using the Becke three-parameter Lee−Yang−Parr
+                      53,54                                                                                56
+              (B3LYP)     functional with D2 correction scheme proposed by       Gaussian16 program package.  Vibrational frequency analysis was
+                           55
+              Grimme et al.    and all-electron 6-31+G* basis set using the      performed to ensure that there is no imaginary frequency. The
+                                                                           15376                                    https://doi.org/10.1021/acsami.4c20420
+                                                                                                             ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+               ACS Applied Materials & Interfaces                                      www.acsami.org                                   Research Article
+                                                                                                                                                                Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+               Figure 5. CGD-MD simulation results of 13 different COF membranes (top) and schematic of the best H /CH selective COF membranes
+                                                                                                                        2    4
+               (bottom). The colors representing carbon, nitrogen, hydrogen, oxygen, and silicon atoms are gray, blue, white, red, and yellow, respectively.
+               binding energies (ΔE    ) between CH /H and the COFs were               303, DMTA-TPB2, 3D-Por-COF, COF-921, COF-IM AA,
+                                    bind              4   2
+               calculated by using eq 6:                                               TfpBDH, and PCOF-2, as shown in Figures S3−S6, remained
+                   E     =E            (E     +E )+ E           +            (6)       stable during the entire simulations. Figure S7 presents the z-
+                     bind    COF+Gas      COF     Gas       ZPC    BSSE                direction density profiles of CH and H across the membrane
+                                                                                                                        4       2
+                 in which the energy of the COF−gas complex is represented by          in the simulation box, illustrating the concentration gradient
+               E      , the energies of COF and gas are represented by E     and       through the membrane. These profiles were computed by
+                COF+Gas                                                  COF
+               E , the zero-point energy correction term of the system is denoted      averaging the number of gas molecules in 0.1 nm bins along
+                Gas
+               by ΔEZPC, and δBSSE is the basis set superposition error correction     the z-direction and dividing the 20 ns production run into five
+               employed by the Counter Poise approach.                                 equal time intervals to calculate error bars. Statistical analysis
+               3. RESULTS AND DISCUSSION                                               revealed negligible deviations, further confirming the equili-
+                                                                                       brium conditions and enabling accurate flux calculations. The
+               Figure 3 illustrates the concentration profiles in both the ICR         observed density peaks correspond to adsorbed gas molecules
+               and the OCR during the production run for pure H and CH                 within the COF membrane pores, with higher peaks for CH ,
+                                                                     2         4                                                                       4
+               as a function of simulation time for the COF-300 and COF-               indicating a preferential adsorption of CH4 over H2 in the
+               320 membranes. The gas concentrations in both regions                   COF membranes. Overall, the consistency of the gas
+               remained stable throughout the simulation, fluctuating only             concentration profiles and the small fluctuations in density
+               around their average values, confirming that the system had             profiles confirm that the system reached equilibrium, providing
+               reached an equilibrium condition.                                       a reliable foundation for interpreting the computational results.
+                 Similarly, the concentration profiles of NPN-1, NPN-2,                  We compared the results from our CGD-MD simulations
+               NPN-3, TPE-COF-I, COF-300 (mixture gas profile), COF-                   with the available experimental data for the synthesis of COF-
+                                                                                 15377                                       https://doi.org/10.1021/acsami.4c20420
+                                                                                                                     ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+                ACS Applied Materials & Interfaces                                             www.acsami.org                                      Research Article
+                                                                                                                                                                              Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+                Figure 6. Comparison of the CGD-MD and GCMC+EMD methods for structures with various PLD ranges. Values above the x-axis represent the
+                H/CH idealselectivity for simulations with a higher H permeability than CH . Values below the x-axis represent the CH /H ideal selectivity for
+                  2     4                                                2                       4                                           4   2
+                simulations indicating higher CH permeability than H .
+                                                  4                      2
+                30019 and COF-32020 at 298 K and 1 bar. Figure 4a presents a                     In addition to the single-component gas membrane system,
+                comparison of the ideal permselectivities of COF-300 and                      we performed simulations of COF-300 for a H /CH mixture
+                                                                                                                                                    2      4
+                COF-320, computed by using both the CGD-MD and GCMC                           with a composition of 20 H2 and 45 CH4 molecules. The
+                +EMD methods, against experimental measurements for H /                       predicted permeability values of COF-300 for single-
+                                                                                     2
+                CH separation.                                                                component H and CH were 2.6 ± 0.14 × 105 and 1.32 ±
+                    4                                                                                         2           4
+                  As shown in Figure 4a, the GCMC+EMD results reveal that                     0.02 × 105 Barrer, respectively. The higher permeability of H2
+                both COF-300 and COF-320 exhibit CH selectivity over H ,                      compared to CH is expected since the molecules with smaller
+                                                               4                     2                           4
+                with ideal selectivity values of 0.78 and 0.29, respectively.                 kinetic diameters and molar masses tend to diffuse faster
+                Conversely, the H /CH ideal permselectivities derived from
+                                     2      4                                                 through the membrane compared to ones with larger kinetic
+                the CGD-MD simulations were 1.97 ± 0.12 for COF-300 and                       diameters and molar masses (d             = 2.9 vs d        = 3.8 Å).
+                                                                                                                                    Hd               CHd
+                2.15 ± 0.28 for COF-320, demonstrating good agreement with                                                           2                 4
+                the experimental values of 3.2519 and 2.52,20 respectively. To                However, when the gases were present together in the mixture,
+                                                                                              the permeabilities slightly decreased to 2.26 ± 0.09 × 105
+                assess the sensitivity of our results to different force-field                                                            5
+                                                                                              Barrer for H and 1.17 ± 0.12 × 10 Barrer for CH . This
+                parameters, we also performed three independent CGD-MD                                       2                                               4
+                simulations for COF-300 using the DREIDING force field.                       reduction was attributed to competitive adsorption between
+                The computed concentration profiles for the ICR and OCR                       the molecules and spatial hindrance within the membrane
+                are presented in Figure S8. The calculated H /CH ideal                        pores. Notably, the decrease in H2 permeability is more
+                                                                         2     4              pronounced than that of CH , which can be explained by the
+                permselectivities are found to be 2.25 ± 0.02, as presented in                                                 4
+                                                                                              pore blockage caused by competitively adsorbed CH
+                Table S2, which is also in harmony with the experimental                                                                                            4
+                findings. These findings underscore the reliability of the CGD-               molecules, as shown in Figure S9. During single-component
+                MD method in generating accurate data for qualitative                         gas simulations, the pores are exclusively accessible to H2
+                                                                                              molecules.36 However, the presence of H molecules in the
+                analyses.                                                                                                                      2
+                  Figure 4b further clarifies the reverse selectivity for CH4 over            mixture disrupts the efÏcient packing of CH4 within the pores,
+                H2observed in the GCMC+EMDmethod. The overprediction                          slightly reducing the CH4 permeability. Figure S10 represents
+                of CH4 permeability in this method may be attributed to the                   the mean residence time analyses for both single-component
+                use of the self-diffusion coefÏcient, which is typically higher               and mixture gas simulations through the COF-300 membrane.
+                                                31,57                                         As shown in Figure S10, the mean residence time of both gases
+                than the transport diffusivity.       Theself-diffusion coefÏcients
+                                                             −4     2                         decreases slightly in the mixture compared to single-
+                of CH have been reported as 1.5 × 10            cm /s for COF-300
+                       4         −4     2                                                     component gas simulations. Unlike H , the residence time
+                and 1.48 × 10       cm /s for COF-320, while the CH4 uptake                                                                 2
+                values were 1.51 and 1.37 mol/kg, respectively. Additionally,                 profile of CH in the membrane exhibits large variations due to
+                                                                                                             4
+                the GCMC+EMD method does not consider bulk gas-phase                          its relatively stronger adsorption in the structure. Conse-
+                transport and surface resistance effects on the feed side of the              quently, CH spends more time in the membrane than H ,
+                                                                                                             4                                                      2
+                membrane, which could explain the discrepancy in the                          further emphasizing the competitive interactions between the
+                selectivity results.                                                          two gases.
+                                                                                        15378                                           https://doi.org/10.1021/acsami.4c20420
+                                                                                                                               ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+               ACS Applied Materials & Interfaces                                         www.acsami.org                                    Research Article
+                                                                                                                                                                     Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+               Figure 7. Comparative analysis of (a) H permeability and (b) H /CH ideal selectivity of 13 COFs based on our CGD-MD simulations and the
+                                  29                  2                        2    4
+               previously reported   GCMC+EMD method. (c) H permeabilities and H /CH selectivities of 13 COFs, along with experimentally reported
+                                                                   2                     2     4       22,59−63                         64
+               promising MOFs (ZIF-62, ZIF-100, ZIF-8, ZIF-67, JUC-150, UiO-66, and MOF-in-COF)                and a zeolite (SAPO-34),   at 1 bar and 298 K,
+               plotted against Robeson’s upper bound.9
+                  To further investigate the discrepancies observed in the               over CH4 in the COF structures, even with smaller pore sizes.
+               GCM+EMD method, we examined the potential of 11                           This suggests that the GCMC+EMD method may under-
+               additional COF membranes (excluding COF-320 and COF-                      estimate the performance of COFs for H /CH separation,
+                                                                                                                                         2     4
+               320) with PLDs ranging from 4 to 26 Å. As shown in Figure 5,              likely due to limitations in accounting for collective transport,
+               we applied the CGD-MD method to a total of 13 COF                         surface resistance, and respective filling of gas molecules inside
+               structures to assess their H2 and CH4 permeation selectivities            pores. Our method that we implement in this study, in
+               at 298 K and 1 bar. The results indicated that all 13 COF                 contrast, appears to offer a more accurate understanding of gas
+               structures exhibited H permeation higher than that of CH , as             permeation behavior across a wider range of pore sizes.
+                                       2                                      4
+               expected. The COF structures, arranged by increasing the PLD                 The comparison of H permeabilities (Figure 7a) and H /
+                                                                                                                    2                                      2
+               from left to right in Figure 5, reveal a trend of increasing H2           CH4 permeation selectivities (Figure 7b) of the CGD-MD
+               permeability with larger PLDs. However, H /CH selectivity                 method as a function of the GCMC+EMD method of the 13
+                                                                2     4
+               did not show a corresponding increase with larger pore sizes.             COF membranes is presented. For comparison, Robeson’s
+                  Figure 6 provides a comparative analysis of our findings with          upper bound,9 representing the performance limit of polymeric
+               those from GCMC+EMD simulations reported by Keskin and                    membranes, is included in Figure 7c, alongside promising
+                           29
+               co-workers.    Their results suggested that COF structures with           MOFmembranes (ZIF-62, ZIF-100, ZIF-8, ZIF-67, JUC-150,
+               PLDssmaller than approximately 10 Å are more likely to favor              Uio-66, MOF-in-COF) and a Zeolite named SAPO-34 under
+               CH selectivity over H , which contrasts with both our                     the same pressure and temperature conditions. Notably, TPE-
+                   4                       2                19,20
+               predictions and the experimental findings         in the literature.      COF-I, which was previously found to be below the
+               These studies consistently demonstrate higher H2 selectivity              performance limit using GCMC+EMD, surpassed the upper
+                                                                                   15379                                         https://doi.org/10.1021/acsami.4c20420
+                                                                                                                         ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+               ACS Applied Materials & Interfaces                                      www.acsami.org                                   Research Article
+                                                                                                                                                                Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+               Figure 8. Calculated binding energies (ΔE   , kJ/mol) of the COF−gas pairs with respect to the positions of the gases.
+                                                        bind
+               bound with CGD-MD, achieving a selectivity of 2.56 ± 0.06               help of ESPs, the most favorable adsorption sites were
+               and a H2 permeability of 2.79 ± 0.13 × 105 Barrer. Among the            identified by placing CH4 and H2 molecules in various
+               COFs examined, NPN-3 emerged as the best performer for                  positions relative to the COFs and optimizing the COF−gas
+               H/CH separation, with a selectivity of 5.06 ± 0.73 and a H              pairs at the DFT level. Eight adsorption sites were determined
+                 2     4                          5                            2       for NPN-1, NPN-2, and NPN-3: aromatic phenyl rings (P1,
+               permeability of 1.3 ± 0.08 × 10 Barrer. To investigate the
+               performance of NPN-3 at higher pressure, we also performed              P2, P3, P4, P7, and P8) and azodioxy connections (P5, P6) on
+               our CGD-MD simulations at 10 bar (as a feed pressure) and               the linkers. ESPs reveal that these eight regions are rich in
+               298 K, for which the concentration profiles for the ICR and             electrons and function as effective electron-donor sites. The
+               OCRare displayed in Figure S11. Under these conditions, the             binding energies (ΔEbind) between the three COFs and the
+               H/CH selectivity of NPN-3 significantly increased to 201,               gases were calculated to assess the afÏnities of the gases for the
+                 2     4                                                       5       COFsandarepresented in Figure 8. While CH binds to three
+               while the H2 permeability decreased slightly to 0.94 × 10                                                                4
+               Barrer. Tong et al. simulated the H /CH selectivity of various          COFs with favorable interactions (negative values indicate
+                                                   2     4
+               restacked COF-6 membranes and found a maximum selectivity               attractive interactions) at eight regions determined, in most of
+               of 81.1 at 10 bar, which is almost three times lower than that of       the regions, H2 exhibits mostly nonfavorable or no interactions
+                       58
+               NPN-3.                                                                  (positive values indicate repulsive interactions), which is
+                 All the COFs in this study demonstrated superior perform-             attributed to the weaker polarizability of H2 (α = 0.787
+               ance compared to polymeric membranes, as indicated by their              3 65                                    3 65
+                                                               9                       Å )   compared to CH4 (α = 2.448 Å ).         Thus, the average
+               positioning above the Robeson’s upper bound. The large pore             ΔEbind values of H2 were calculated based on the attractive
+               sizes of the COFs enable them to achieve significantly higher           interactions.
+               H permeabilities. However, H /CH selectivities were lower                 As a representation, the interactions between CH            and
+                 2                              2     4                                                                                           4
+               compared to those of MOFs, indicating that while COFs                   NPN-3 in eight identified adsorption sites are presented in
+               exhibit exceptional permeability, their selectivity for H over          Figure S12. In P1 and P2, CH forms C−H···π interactions
+                                                                          2                                              4
+               CH remains limited. This trade-off between permeability and             with the center of masses of aromatic phenyl rings of
+                  4
+               selectivity is particularly evident when compared with MOFs,            tetraphenylmethane (NPN-1), tetraphenylsilane (NPN-2),
+               which offer a more balanced performance for H /CH                       and tetraphenyladamantane (NPN-3) scaffolds (Figure
+                                                                         2     4       S12a,b) with similar ΔE         (7.91−8.64 kJ/mol, Figure 8),
+               separation. Consequently, while COFs show great promise                                            bind
+               for gas separation applications, further optimization is needed         which are driven by the dispersion forces between two
+               to improve their selectivity in order to rival the overall              components. In P3, CH4 interacts with the center of mass of
+               separation efÏciency of MOFs.                                           the phenyl ring, which is attached to azodioxy moieties as in P1
+                 Weperformed DFT calculations to gain deeper insights into             and P2, but slightly stronger (ΔEbind = 8.61−9.17 kJ/mol) due
+               the gas adsorption and diffusion mechanisms in three selected           to the more dispersed nature of the electrons of this fragment
+               COFs: NPN-1, NPN-2, and NPN-3. These COFs are                           because of the electronegative azodioxy linkage (Figure S12c).
+               composed of azodioxy-linked tetraphenylmethane (NPN-1),                 In P4, in addition to the C−H···π interactions between CH
+                                                                                                                                                        4
+               tetraphenylsilane (NPN-2), and tetraphenyladamantane                    and phenyl ring, a H-bond is observed between C−H···O-
+               (NPN-3) as building blocks. To determine the interaction                NNO(azodioxy) with bond lengths of 2.53, 2.55, and 2.65 Å
+               energies between COFs and CH &H , cluster models were                   and bond angles of 168.5°, 168.2°, and 160.7° for NPN-1,
+                                                   4    2
+               generated for each COF to represent the gas binding sites               NPN-2, and NPN-3 (Figure S12d), respectively, which
+               (shown in Figure S2). DFT-level calculations provide a more             strengthen the adsorption of CH4 (ΔEbind = 9.50−10.52 kJ/
+               accurate description of the electronic structure, particularly for      mol). CH4 is stabilized at the top face of the azodioxy linkage
+               interactions that govern binding energies, which are not fully          at P5 through a H-bond formed with an O atom with bond
+               captured by classical MD simulations. Electrostatic potential           lengths of 2.66 and 2.51 Å in NPN-1 and NPN-2, with
+               maps (ESPs) were then created for these optimized cluster               calculated ΔE     values of 7.93 and 9.14 kJ/mol, respectively.
+                                                                                                     bind
+               models to visualize the electrostatic interactions between the          On the other hand, in NPN-3, two O atoms of azodioxy
+               adsorbents and adsorbates, as depicted in Figure 8. With the            linkage are involved in H-bonds, with bond lengths of 2.68 and
+                                                                                 15380                                       https://doi.org/10.1021/acsami.4c20420
+                                                                                                                     ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+                                  ACS Applied Materials & Interfaces                                                                                                                                         www.acsami.org                                                                                                   Research Article
+                                  2.72 Å (Figure S12e) presenting a ΔE                                                                             of 9.43 kJ/mol.                                         NPN-2, and NPN-3 were also used to compute diffusion time
+                                                                                                                                         bind
+                                  When CH binds to the COFs at the P6 region, from the                                                                                                                          D
+                                                            4                                                                                                                                                     self      .    Figure S14 compares the adsorption time versus
+                                                                                                                                                                                                          (           2 )
+                                  bottom face of the azodioxy linkage, two H-bonds are formed                                                                                                                 PLD
+                                  between CH and NPN-1/NPN-2/NPN-3 with bond lengths                                                                                                                       diffusion time for these three COF membranes. As shown in
+                                                                 4                                                                                                                                         Table S3, as the PLD decreases, the adsorption time and
+                                  of 2.57 and 2.57 Å/2.61 and 2.57 Å/2.68 and 2.72 Å (Figure                                                                                                               diffusion time become comparable. However, in NPN-3, these
+                                  S12f), respectively, with ΔE                                                     ranging between 8.23−10.12
+                                                                                                         bind                                                                                              two times are more distinctly separated. This analysis may
+                                  kJ/mol. In P7 and P8, the interactions of CH with the
+                                                                                                                                                                4                                          highlight the necessity of applying the NEMD method in cases
+                                  aromatic phenyl rings of three COFs are mainly driven by the                                                                                                             where adsorption and diffusion times closely overlap. In our
+                                  dispersion forces, as observed in P1 and P2 (Figure S12f,g) for                                                                                                          future work, we aim to focus on this aspect through detailed
+                                  which ΔEbind ranges between 7.46 and 8.78 kJ/mol. These                                                                                                                  DFT calculations and provide a more comprehensive
+                                  results point out that azodioxy linkages in these COFs enhance                                                                                                           comparison.
+                                  the binding afÏnity of CH4 molecules since they can form H-                                                                                                                                                                                                                                                                                           Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+                                  bonds.                                                                                                                                                                   4. CONCLUSIONS
+                                       As can be seen from Figure S13, in which the interactions                                                                                                           Ourresults showed that the impact of pore size is pivotal in the
+                                  between H2 and NPN-3 are displayed, H2 makes poor contacts                                                                                                               computational assessment of COF membranes. Variations in
+                                  with the COFs through weak van der Waals interactions in P1,                                                                                                             the pore size influence adsorption and diffusion behaviors,
+                                  P2, P3, P4, P7, and P8, with ΔE                                                         < 1 kJ/mol (Figure S13a−
+                                                                                                                 bind                                                                                      directly affecting the gas permeation and selectivity of these
+                                  d,g−h). Although weak H-bonds are observed in P5 and P6                                                                                                                  materials. Understanding this relationship allows for optimized
+                                  with bond lengths of 2.48, 2.49, 2.44 Å and bond angles of                                                                                                               computational models, enhancing our ability to predict the
+                                  159.98°, 163.46°, 171.37° for NPN-1, NPN-2, NPN-3 (Figure                                                                                                                performance of COF membranes and tailor their properties for
+                                  S13e,f), respectively, the calculated ΔEbind presented in Figure                                                                                                         gas separation applications. Our CGD-MD simulations
+                                  8indicate the presence of slightly repulsive interactions (ΔE
+                                                                                                                                                                                    bind                   consistently demonstrated that the investigated COF mem-
+                                  = 0.70−1.63 kJ/mol) due to the small and mobile nature of                                                                                                                branes are selective for H over CH , in harmony with the
+                                  H. Overall, P3 and P4 are the only possible binding sites for                                                                                                                                                                               2                           4
+                                      2                                                                                                                                                                    results obtained from experimental measurements and DFT
+                                  H, which present negative ΔE                                                          , since these aromatic sites
+                                      2                                                                         bind                                                                                       calculations. Conversely, the GCMC+EMD approach incor-
+                                  are more polarized due to the azodioxy linkages, as explained                                                                                                            rectly indicated reverse selectivity for H , especially for COFs
+                                  above.                                                                                                                                                                   with narrow pore dimensions. We2finally proposed a
+                                       The results indicate that CH binds to the three COFs with
+                                                                                                              4                                                                                            relationship between the adsorption time and diffusion time,
+                                  similar average ΔE                                     values of 8.55, 8.54, and 8.97 kJ/mol for
+                                                                                bind                                                                                                                       highlighting the critical role of selecting an appropriate
+                                  NPN-1, NPN-2, and NPN-3, respectively (Figure 8). H2 also                                                                                                                simulation method.
+                                  exhibits similar ΔE                                    values, excluding the positive quantities,
+                                                                                bind                                                                                                                             Our findings suggest that for accurate prediction of
+                                  with average values of 0.55, 0.27, and 0.86 kJ/mol for NPN-1,                                                                                                            membrane permselectivity in H /CH separations, using the
+                                  NPN-2, and NPN-3, respectively (Figure 8).                                                                                                                                                                                                                2             4
+                                       The weaker afÏnity of H for COFs compared to that of                                                                                                                CGD-MD approach will be a good strategy. The equilibrium
+                                                                                                        2                                                                                                  concentration profiles and minimal errors in z-density profiles
+                                  CH suggests that CH binds more strongly to the COFs,
+                                           4                                                 4                                                                                                             underscore the robustness of the simulation methodology,
+                                  occupying all available adsorption sites and leaving H2                                                                                                                  paving the way for future experimental validation and potential
+                                  unbound within the pores. Thus, as a result of the cooperative                                                                                                           applications of COF membranes in gas separation technolo-
+                                  effect between the smaller kinetic diameter of H2 and its poor                                                                                                           gies.
+                                  adsorption strength, the passage of H2 molecules is facilitated
+                                  through the membrane, while CH4 molecules are captured by                                                                                                                ■ ASSOCIATED CONTENT
+                                  the COF linkers. This behavior indicates that H                                                                                                       is
+                                                                                                                                                                                 2                            sı
+                                  preferentially obtained at the end of the separation process,                                                                                                            *Supporting Information
+                                  aligning with the results from the CGD-MD simulations. The                                                                                                               The data set can be found on https://zenodo.org/
+                                  H/CH selectivities for NPN-1 and NPN-2 were calculated to                                                                                                                (DOI:10.5281/zenodo.14055573). The Supporting Informa-
+                                      2             4                                                                                                                                                      tion is available free of charge at https://pubs.acs.org/doi/
+                                  be similar at 3.7 and 3.8, respectively, while the selectivity for                                                                                                       10.1021/acsami.4c20420.
+                                  NPN-3 was slightly higher at 6.1. This increased selectivity for                                                                                                                         Structural properties of 13 COFs studied in this work
+                                  NPN-3 can be attributed to the larger linker surface area of                                                                                                                             (Table S1); number of CH and H molecules passed
+                                  NPN-3duetothebigger adamantane cage it bears (thus larger                                                                                                                                                                                                      4                    2
+                                  PLD)comparedtothatofNPN-1andNPN-2,allowingforthe                                                                                                                                         through the COF-300 membrane during a 20 ns
+                                  binding of more CH4 molecules. As a result, a greater number                                                                                                                             simulation at room temperature and 1 bar (Figure
+                                  of H2 molecules can pass through the membrane, enhancing                                                                                                                                 S1); 3D representations of the frameworks (up) and
+                                  the H2 selectivity of NPN-3.                                                                                                                                                             cluster models generated for DFT calculations (down)
+                                       We then used a crude transition state theory approach                                                                                                                               for NPN-1 (a), NPN-2 (b), and NPN-3 (c) (Figure S2);
+                                                         k             E/RT 66                                                                                                                                             concentration profiles for the ICR and OCR for COF
+                                 (k(T) = Be                                       )          to understand the diffusion barrier                                                                                           membranes (Figures S3−S6); density profile of single-
+                                                          h
+                                  triggered by adsorption time or diffusion time in these COF                                                                                                                              component CH (black) and single-component H
+                                  membranes. Here, k(T) is the hopping rate of the gas                                                                                                                                                                              4                                                                                              2
+                                  molecules, ΔE is the gas binding energies of NPN-1, NPN-2,                                                                                                                               (orange) as a function of z coordinate for COF-300
+                                                                                                                                                                                                                           and COF-320 membranes (Figure S7); concentration
+                                  and NPN-3 calculated from DFT calculations, kB is the                                                                                                                                    profiles for ICR and OCR of COF-300 membrane
+                                                                                                                       −23
+                                  Boltzmann constant (1.38 × 10                                                                  J/K), h is the Planck                                                                     obtained from NEMD simulations using DREIDING
+                                  constant (6.63 × 10−34 J·K), T is the temperature (298 K), and                                                                                                                           force field parameters (Figure S8); comparison of H2
+                                  R is the ideal gas constant (8.314 J/mol·K). Self-diffusion                                                                                                                              permeabilities and H /CH selectivities of the COF-300
+                                                                                                                                                                                                                                                                              2             4
+                                  coefÏcients computed from EMD simulations of NPN-1,                                                                                                                                      membrane obtained from NEMD simulations using
+                                                                                                                                                                                             15381                                                                                                   https://doi.org/10.1021/acsami.4c20420
+                                                                                                                                                                                                                                                                                   ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+               ACS Applied Materials & Interfaces                                        www.acsami.org                                    Research Article
+                      DREIDING and UFF force field parameters at 298 K                   ■ REFERENCES
+                      and 1 bar (Table S2); density profile of the CH4 and H2             (1) Liu, K.; Song, C.; Subramani, V. Hydrogen and syngas production
+                      mixture as a function of the z coordinate for the COF-             and purification technologies; John Wiley & Sons, 2010.
+                      300 membrane during the production run (Figure S9);                 (2) Huang, L.; Xing, Z.; Zhuang, X.; Wei, J.; Ma, Y.; Wang, B.; Jiang,
+                      mean residence time profile of single-component and                X.; He, X.; Deng, L.; Dai, Z. Polymeric membranes and their
+                                                                                         derivatives for H /CH separation: State of the art. Sep. Purif. Technol.
+                      mixture of CH (black) and H (orange) in the z-                                     2    4
+                                       4                  2                              2022, 297, No. 121504.
+                      direction for COF-300 (Figure S10); concentration                   (3) Nazir, H.; Louis, C.; Jose, S.; Prakash, J.; Muthuswamy, N.;
+                      profiles for the ICR and OCR of NPN-3 at 10 bar                    Buan, M. E.; Flox, C.; Chavan, S.; Shi, X.; Kauranen, P. Is the H
+                      (Figure S11); interactions of CH          with NPN-3 at                                                                              2
+                                                             4                           economy realizable in the foreseeable future? Part I: H2 production
+                      identified regions P1 (a), P2 (b), P3 (c), P4 (d), P5 (e),         methods. Int. J. Hydrogen Energy 2020, 45 (27), 13777−13788.
+                      P6 (f), P7 (g), and P8 (h) (Figure S12); interactions of            (4) Zhou, R.; Pan, Y.; Xing, W.; Xu, N. Advanced microporous
+                      H2 with NPN-3 at identified regions P1 (a), P2 (b), P3             membranes for H /CH separation: challenges and perspectives. Adv.          Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+                                                                                                          2     4
+                      (c), P4 (d), P5 (e), P6 (f), P7 (g), and P8 (h) (Figure            Membr. 2021, 1, No. 100011.
+                      S13); adsorption time for H2 and CH4 as a function of               (5) Castel, C.; Favre, E. Membrane separations and energy
+                      their diffusion time within NPN-1, NPN-2, and NPN-3                efficiency. J. Membr. Sci. 2018, 548, 345−357.
+                      membranes (Figure S14); and diffusion and adsorption                (6) Yuan, H.; Liu, J.; Zhang, X.; Chen, L.; Zhang, Q.; Ma, L. Recent
+                      times for H and CH in three COFs (NPN-1, NPN-2,                    advances in membrane-based materials for desalination and gas
+                                  2          4                                           separation. J. Cleaner Prod. 2023, 387, No. 135845.
+                      NPN-3) with their respective PLDs (Table S3) (PDF)                  (7) Aldhawi, Z. A.; BinSharfan, I. I.; Abdulhamid, M. A. Polyimide-
+                                                                                         based membranes for gas separation applications. Polymer Membranes:
+                    AUTHOR INFORMATION                                                   Increasing Energy Efficiency 2024, 1.
+               ■                                                                          (8) Shao, P.; Yao, R.; Li, G.; Zhang, M.; Yuan, S.; Wang, X.; Zhu, Y.;
+               Corresponding Author                                                      Zhang, X.; Zhang, L.; Feng, X. Molecular-Sieving Membrane by
+                  Ilknur Erucar − Department of Natural and Mathematical                 Partitioning the Channels in Ultrafiltration Membrane by In Situ
+                    Sciences, Faculty of Engineering, Ozyegin University, Istanbul       Polymerization. Angew. Chem., Int. Ed. 2020, 59 (11), 4401−4405.
+                    34794, Turkey;      orcid.org/0000-0002-6059-6067;                    (9) Robeson, L. M. The upper bound revisited. J. Membr. Sci. 2008,
+                    Email: ilknur.erucar@ozyegin.edu.tr                                  320 (1−2), 390−400.
+                                                                                          (10) Feng, X.; Ding, X.; Jiang, D. Covalent organic frameworks.
+               Authors                                                                   Chem. Soc. Rev. 2012, 41 (18), 6010−6022.
+                                                                                          (11) Uribe-Romo, F. J.; Hunt, J. R.; Furukawa, H.; Klock, C.;
+                  Parivash Jamshidi Ghaleh − Department of Mechanical                    O’Keeffe, M.; Yaghi, O. M. A crystalline imine-linked 3-D porous
+                    Engineering, Faculty of Engineering, Ozyegin University,             covalent organic framework. J. Am. Chem. Soc. 2009, 131 (13), 4570−
+                    Istanbul 34794, Turkey                                               4571.
+                  Zeynep Pinar Haslak − Department of Natural and                         (12) Waller, P. J.; Gándara, F.; Yaghi, O. M. Chemistry of covalent
+                    Mathematical Sciences, Faculty of Engineering, Ozyegin               organic frameworks. Acc. Chem. Res. 2015, 48 (12), 3053−3063.
+                    University, Istanbul 34794, Turkey                                    (13) Ding, S.-Y.; Wang, W. Covalent organic frameworks (COFs):
+                  Merdan Batyrow − Department of Mechanical Engineering,                 from design to applications. Chem. Soc. Rev. 2013, 42 (2), 548−568.
+                    Faculty of Engineering, Ozyegin University, Istanbul 34794,           (14) Hosseini Monjezi, B.; Kutonova, K.; Tsotsalas, M.; Henke, S.;
+                    Turkey;     orcid.org/0000-0002-0443-0804                            Knebel, A. Current trends in metal−organic and covalent organic
+                                                                                         framework membrane materials. Angew. Chem., Int. Ed. 2021, 60 (28),
+               Complete contact information is available at:                             15153−15164.
+               https://pubs.acs.org/10.1021/acsami.4c20420                                (15) Cote, A. P.; Benin, A. I.; Ockwig, N. W.; O’Keeffe, M.; Matzger,
+                                                                                         A. J.; Yaghi, O. M. Porous, crystalline, covalent organic frameworks.
+               Author Contributions                                                      Science 2005, 310 (5751), 1166−1170.
+               This manuscript was written through contributions of all                   (16) Song, Y.; Sun, Q.; Aguila, B.; Ma, S. Opportunities of covalent
+                                                                                         organic frameworks for advanced applications. Adv. Sci. 2019, 6 (2),
+               authors. P.J.G. designed and conducted all NEMD simulations.              No. 1801410.
+               Z.P.H. performed DFT simulations and contributed to the                    (17) Díaz, U.; Corma, A. Ordered covalent organic frameworks,
+               discussions of results. M.B. assisted with NEMD simulations.              COFs and PAFs. From preparation to application. Coord. Chem. Rev.
+               I.E. supervised the research project, analyzed the data, and              2016, 311, 85−124.
+               provided feedback on methodology. All authors have given                   (18) Yang, Z.; Cao, D. Effect of Li doping on diffusion and
+               approval to the final version of the manuscript.                          separation of hydrogen and methane in covalent organic frameworks.
+               Notes                                                                     J. Phys. Chem. C 2012, 116 (23), 12591−12598.
+                                                                                          (19) Fu, J.; Das, S.; Xing, G.; Ben, T.; Valtchev, V.; Qiu, S.
+               The authors declare no competing financial interest.                      Fabrication of COF-MOF composite membranes and their highly
+                                                                                         selective separation of H /CO . J. Am. Chem. Soc. 2016, 138 (24),
+                                                                                         7673−7680.               2    2
+               ■ ACKNOWLEDGMENTS                                                          (20) Lu, H.; Wang, C.; Chen, J.; Ge, R.; Leng, W.; Dong, B.; Huang,
+               P.J.G., Z.P.H., and I.E. acknowledge the financial support                J.; Gao, Y. A novel 3D covalent organic framework membrane grown
+                                                                                         on a porous α-Al O substrate under solvothermal conditions. Chem.
+               provided by the Scientific and Technological Research Council                              2 3
+                               ̈  ̇                                                      Commun. 2015, 51 (85), 15562−15565.
+               of Turkey (TUBITAK) under Project-1001 No. 222Z077. The                    (21) Fan, H.; Mundstock, A.; Feldhoff, A.; Knebel, A.; Gu, J.; Meng,
+                                                      ̈  ̇
+               simulations were partially run at TUBITAK ULAKBIM, High                   H.; Caro, J. Covalent organic framework−covalent organic framework
+               Performance and Grid Computing Center (ARF resources).                    bilayer membranes for highly selective gas separation. J. Am. Chem.
+               Wesincerely thank Büsra̧   Palabıyık for her valuable comments           Soc. 2018, 140 (32), 10094−10098.
+               on this work. We also extend our deep gratitude to Dr. Aydın               (22) Fan, H.; Peng, M.; Strauss, I.; Mundstock, A.; Meng, H.; Caro,
+                 ̈                  ̈   ̇
+               Ozcan from the TUBITAK Marmara Research Center for his                    J. MOF-in-COF molecular sieving membrane for selective hydrogen
+               insightful discussions and contributions.                                 separation. Nat. Commun. 2021, 12 (1), 38.
+                                                                                   15382                                        https://doi.org/10.1021/acsami.4c20420
+                                                                                                                        ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+                ACS Applied Materials & Interfaces                                                 www.acsami.org                                         Research Article
+                  (23) Fan, H.; Wang, H.; Peng, M.; Meng, H.; Mundstock, A.;                      mechanics and molecular dynamics simulations. J. Am. Chem. Soc.
+                Knebel, A.; Caro, J. Pore-in-pore engineering in a covalent organic               1992, 114 (25), 10024−10035.
+                framework membrane for gas separation. ACS Nano 2023, 17 (8),                      (42) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a
+                7584−7594.                                                                        generic force field for molecular simulations. J. Phys. Chem. B 1990, 94
+                  (24) Xu, D.; Jin, Y.; Li, C.; Fan, Y.; Kawi, S.; Meng, X.; Song, J.;            (26), 8897−8909.
+                Yang, N. COF/MXene composite membranes compact assembled by                        (43) Ramírez-Hinestrosa, S.; Frenkel, D. Challenges in modelling
+                electrostatic interactions: A strategy for H /CO separation. J. Membr.            diffusiophoretic transport. Eur. Phys. J. B 2021, 94, 199.
+                                                             2     2                               (44) Ozcan, A.; Fan, D.; Datta, S. J.; Diaz-Marquez, A.; Semino, R.;
+                Sci. 2024, 700, No. 122678.
+                  (25) Qi, K.; Yu, J.; Gao, Y.; Shi, L.; Yi, Q.; Li, X.; Zeng, J.; Gao, L.;       Cheng, Y.; Joarder, B.; Eddaoudi, M.; Maurin, G. Tuning MOF/
+                Gao, L. Ultrathin and Self-Supporting MOF/COF-Based Composite                     polymer interfacial pore geometry in mixed matrix membrane for
+                Membranes for Hydrogen Separation and Purification from Coke                      upgrading CO separation performance. Sci. Adv. 2024, 10 (28),
+                                                                                                                  2
+                Oven Gas. Langmuir 2024, 40 (24), 12755−12766.                                    No. eadk5846.
+                  (26) Tong, M.; Yang, Q.; Zhong, C. Computational screening of                    (45) Dubbeldam, D.; Calero, S.; Ellis, D. E.; Snurr, R. Q. RASPA:
+                                                                                                  molecular simulation software for adsorption and diffusion in flexible             Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+                covalent organic frameworks for CH /H , CO /H and CO /CH
+                                                         4    2     2    2          2     4       nanoporous materials. Mol. Simul. 2016, 42 (2), 81−101.
+                separations. Microporous Mesoporous Mater. 2015, 210, 142−148.                     (46) Martin, M. G.; Siepmann, J. I. Transferable potentials for phase
+                  (27) Keskin, S. Adsorption, diffusion, and separation of CH /H
+                                                                                      4   2       equilibria. 1. United-atom description of n-alkanes. J. Phys. Chem. B
+                mixtures in covalent organic frameworks: molecular simulations and                1998, 102 (14), 2569−2577.
+                theoretical predictions. J. Phys. Chem. C 2012, 116 (2), 1772−1779.                (47) Buch, V. Path integral simulations of mixed para-D2 and ortho-
+                  (28) Altundal, O. F.; Haslak, Z. P.; Keskin, S. Combined GCMC,                  D2 clusters: The orientational effects. J. Chem. Phys. 1994, 100 (10),
+                MD,andDFTapproach for unlocking the performances of COFs for                      7610−7629.
+                methane purification. Ind. Eng. Chem. Res. 2021, 60 (35), 12999−                   (48) Martínez, L.; Andrade, R.; Birgin, E. G.; Martínez, J. M.
+                13012.                                                                            PACKMOL: A package for building initial configurations for
+                  (29) Aydin, S.; Altintas, C.; Keskin, S. High-throughput screening of           molecular dynamics simulations. J. Comput. Chem. 2009, 30 (13),
+                COF membranes and COF/Polymer MMMs for helium separation                          2157−2164.
+                and hydrogen purification. ACS Appl. Mater. Interfaces 2022, 14 (18),              (49) Thompson, A. P.; Aktulga, H. M.; Berger, R.; Bolintineanu, D.
+                21738−21749.                                       ̈                              S.; Brown, W. M.; Crozier, P. S.; In't Veld, P. J.; Kohlmeyer, A.;
+                  (30) Namsani, S.; Ozcan, A.; Yazaydın, A. O. Direct Simulation of               Moore, S. G.; Nguyen, T. D. LAMMPS-a flexible simulation tool for
+                Ternary Mixture Separation in a ZIF-8 Membrane at Molecular Scale.                particle-based materials modeling at the atomic, meso, and continuum
+                Adv. Theory Simul. 2019, 2 (11), No. 1900120.          ̈                          scales. Comput. Phys. Commun. 2022, 271, No. 108171.
+                  (31) Frentrup, H.; Hart, K. E.; Colina, C. M.; Muller, E. A. In silico           (50) Basconi, J. E.; Shirts, M. R. Effects of temperature control
+                determination of gas permeabilities by non-equilibrium molecular                  algorithms on transport properties and kinetics in molecular dynamics
+                dynamics: CO2 and He through PIM-1. Membranes 2015, 5 (1), 99−                    simulations. J. Chem. Theory Comput. 2013, 9 (7), 2887−2899.
+                119.                                                                               (51) Tribello, G. A.; Bonomi, M.; Branduardi, D.; Camilloni, C.;
+                  (32) Arya, G.; Chang, H.-C.; Maginn, E. J. A critical comparison of             Bussi, G. PLUMED 2: New feathers for an old bird. Comput. Phys.
+                equilibrium, non-equilibrium and boundary-driven molecular dynam-                 Commun. 2014, 185 (2), 604−613.
+                ics techniques for studying transport in microporous materials. J.                 (52) Lemmon, E.; McLinden, M.; Friend, D. G. NIST Chemistry
+                Chem. Phys. 2001, 115 (17), 8112−8124.                                            webbook, NIST Standard reference database. In NIST Chemistry
+                  (33) Velioglu, S.; Keskin, S. Simulation of H /CH                mixture
+                                                                          2     4                 WebBook; NIST, 2017; vol 69, p 20899.
+                permeation through MOF membranes using non-equilibrium                             (53) Becke, A. D. Density-functional thermochemistry. I. The effect
+                molecular dynamics. J. Mater. Chem. A 2019, 7 (5), 2301−2314.                     of the exchange-only gradient correction. J. Chem. Phys. 1992, 96 (3),
+                  (34) Wang, F.; Sose, A. T.; Singh, S. K.; Deshmukh, S. A. Dual-force            2155−2160.
+                zone nonequilibrium molecular dynamics simulations on nanoporous                   (54) Lee, C.; Yang, W.; Parr, R. G. Development of the Colle-
+                metal−organic framework membranes for separation of H /CH
+                mixtures. ACS Appl. Nano Mater. 2022, 5 (3), 4048−4061.             2     4       Salvetti correlation-energy formula into a functional of the electron
+                  (35) Ozcan, A.; Perego, C.; Salvalaglio, M.; Parrinello, M.; Yazaydin,          density. Phys. Rev. B 1988, 37 (2), 785.
+                O. Concentration gradient driven molecular dynamics: a new method                  (55) Grimme, S.; Antony, J.; Ehrlich, S.; Krieg, H. A consistent and
+                for simulations of membrane permeation and separation. Chem. Sci.                 accurate ab initio parametrization of density functional dispersion
+                2017, 8 (5), 3858−3865.                                                           correction (DFT-D) for the 94 elements H-Pu. J. Chem. Phys. 2010,
+                  (36) Ozcan, A.; Semino, R.; Maurin, G.; Yazaydin, A. O. Modeling                132 (15), 154104.
+                of gas transport through polymer/MOF interfaces: a microsecond-                    (56) Frisch, M.; Trucks, G.; Schlegel, H.; Scuseria, G.; Robb, M.;
+                scale concentration gradient-driven molecular dynamics study. Chem.               Cheeseman, J.; Scalmani, G.; Barone, V.; Petersson, G.; Nakatsuji, H.
+                Mater. 2020, 32 (3), 1288−1296.                                                   Gaussian 16 Revision C. 01; Gaussian Inc.: Wallingford, CT, 2016; p
+                  (37) Shi, Z.; Liao, S.; Wei, Y.; Li, L. Theoretical insights into He/           572.                           ̃                                 ̈
+                CH separation by MXene nanopore. Chem. Eng. Sci. 2024, 287,                        (57) Frentrup, H.; Avendano, C.; Horsch, M.; Salih, A.; Muller, E. A.
+                    4                                                                             Transport diffusivities of fluids in nanopores by non-equilibrium
+                No. 119781.                                                                       molecular dynamics simulation. Mol. Simul. 2012, 38 (7), 540−553.
+                  (38) Willems, T. F.; Rycroft, C. H.; Kazi, M.; Meza, J. C.;                      (58) Tong, M.; Zhang, Y.; Yan, T.; Chen, G.; Long, Z.; Qin, Z.;
+                Haranczyk, M. Algorithms and tools for high-throughput geometry-                  Yang, Q.; Zhong, C. Computational insights on the role of
+                based analysis of crystalline porous materials. Microporous Mesoporous            nanochannel environment in the CO /CH and H /CH separation
+                Mater. 2012, 149 (1), 134−141.                                                                                             2     4        2     4
+                                                                                                  using restacked covalent organic framework membranes. J. Phys.
+                  (39) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a             Chem. C 2019, 123 (37), 22949−22958.
+                consistent and reproducible database for adsorption evaluation in                  (59) Kang, Z.; Xue, M.; Fan, L.; Huang, L.; Guo, L.; Wei, G.; Chen,
+                covalent−organic frameworks. ACS Cent. Sci. 2019, 5 (10), 1663−                   B.; Qiu, S. Highly selective sieving of small gas molecules by using an
+                1675.                                                                             ultra-microporous metal−organic framework membrane. Energy
+                  (40) Boyd, P. G.; Moosavi, S. M.; Witman, M.; Smit, B. Force-field              Environ. Sci. 2014, 7 (12), 4053−4060.
+                prediction of materials properties in metal-organic frameworks. J.                 (60) Friebe, S.; Geppert, B.; Steinbach, F.; Caro, J. r. Metal−organic
+                Phys. Chem. Lett. 2017, 8 (2), 357−363.                                           framework UiO-66 layer: a highly oriented membrane with good
+                  (41) Rappé, A. K.; Casewit, C. J.; Colwell, K. S.; Goddard, W. A., Iii;         selectivity and hydrogen permeance. ACS Appl. Mater. Interfaces 2017,
+                Skiff, W. M. UFF, a full periodic table force field for molecular                 9 (14), 12878−12885.
+                                                                                           15383                                              https://doi.org/10.1021/acsami.4c20420
+                                                                                                                                     ACS Appl. Mater. Interfaces 2025, 17, 15372−15384
+              ACS Applied Materials & Interfaces                                    www.acsami.org                                Research Article
+               (61) Wang, N.; Liu, Y.; Qiao, Z.; Diestel, L.; Zhou, J.; Huang, A.;
+              Caro, J. Polydopamine-based synthesis of a zeolite imidazolate
+              framework ZIF-100 membrane with high H /CO selectivity. J.
+              Mater. Chem. A 2015, 3 (8), 4722−4728.      2    2
+               (62) Nian, P.; Li, Y.; Zhang, X.; Cao, Y.; Liu, H.; Zhang, X. ZnO
+              nanorod-induced heteroepitaxial growth of SOD type Co-based
+              zeolitic imidazolate framework membranes for H2 separation. ACS
+              Appl. Mater. Interfaces 2018, 10 (4), 4151−4160.
+               (63) Zhang, S.; Wang, Z.; Ren, H.; Zhang, F.; Jin, J. Nanoporous
+              film-mediated growth of ultrathin and continuous metal−organic
+              framework membranes for high-performance hydrogen separation. J.
+              Mater. Chem. A 2017, 5 (5), 1962−1966.
+               (64) Zhou, L.; Yang, J.; Li, G.; Wang, J.; Zhang, Y.; Lu, J.; Yin, D.
+              Highly H permeable SAPO-34 membranes by steam-assisted                                                                                      Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​17/​10/​15372/​40511282/​am4c20420.​pdf by HONG KONG POLYTECHNIC UNIV user on 07 September 2026
+                        2
+              conversion seeding. Int. J. Hydrogen Energy 2014, 39 (27), 14949−
+              14954.
+               (65) Olney, T. N.; Cann, N.; Cooper, G.; Brion, C. Absolute scale
+              determination for photoabsorption spectra and the calculation of
+              molecular properties using dipole sum-rules. Chem. Phys. 1997, 223
+              (1), 59−98.
+               (66) Zhang, C.; Han, C.; Sholl, D. S.; Schmidt, J. Computational
+              characterization of defects in metal−organic frameworks: Sponta-
+              neous and water-induced point defects in ZIF-8. J. Phys. Chem. Lett.
+              2016, 7 (3), 459−464.
+                                                                             15384                                      https://doi.org/10.1021/acsami.4c20420
+                                                                                                                ACS Appl. Mater. Interfaces 2025, 17, 15372−15384

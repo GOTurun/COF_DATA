@@ -1,0 +1,873 @@
+Integrating Multiscale Simulation with Machine Learning to Screen
+and Design FIL@COFs for Ethane-Selective Separation
+Xiaohao Cao, Qi Han, Rongmei Han, Shitong Zhang,* Min Wang, Zhengqing Zhang,*
+and Chongli Zhong
+Cite This: ACS Appl. Mater. Interfaces 2024, 16, 27360−27367
+Read Online
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+ABSTRACT: Efficient and economical separation of C2H6/C2H4 is an
+imperative and extremely challenging process in the petrochemical
+industry. The C2H6-selective adsorbents with high working capacity and
+high selectivity are highly desirable from a practical application standpoint.
+In this study, we constructed a database of fluorinated ionic liquid@
+covalent organic frameworks (FIL@COFs) and screened out the high-
+performing FIL@COFs for C2H6-selective separation. Utilizing the
+optimal machine learning (ML) algorithm (XGBoost) and hyper-
+parameters, we further revealed the key factors influencing the separation
+performance. The multiscale simulation not only validated the prediction
+accuracy of ML but also demonstrated that adjusting the largest cavity
+diameter of COFs with FILs could yield FIL@COFs with high
+performance for C2H6-selective separation. Our work provides essential
+guidance for designing new FIL@COF adsorbents for value-added gas purification.
+KEYWORDS: FIL@COFs, ethane-selective, adsorption separation, multiscale simulation, machine learning
+1. INTRODUCTION
+Ethylene (C2H4), one of the most crucial chemical raw
+materials, is widely used in the petrochemical industry.
+Typically, it is produced through the steam cracking of
+naphtha and short-chain alkanes.1,2 However, this process does
+not directly obtain the polymer-grade C2H4 (≥99.95%), so the
+removal of C2H6 byproduct is inevitable.3−5 In contrast to the
+energy-intensive cryogenic distillation method, C2H6-selective
+adsorption technology emerges as a highly promising
+alternative for C2H6/C2H4 separation due to various
+advantages, including energy efficiency, ease of operation,
+and cost-effectiveness.6−8 Nevertheless, the development of
+C2H6-selective adsorbents still poses a challenge.6,9
+Covalent organic frameworks (COFs) represent a novel
+class of porous materials connected by covalent bonds,
+demonstrating significant potential for C2H6/C2H4 separation.
+This potential arises from their large accessible surface areas,
+unique porosity, adjustable pore environment, and exceptional
+chemical/thermal stability. For example, Baldwin et al.
+synthesized the C2H6-selective COF (DBA-3D-COF-1),
+exhibiting a C2H6/C2H4 selectivity of 1.24 at 295 K and 100
+kPa.10 Li’s group identified COF-1 as having the highest C2H6/
+C2H4 selectivity (1.92 at 298 K and 100 kPa) among eight
+COFs, attributed to its suitable pore size and environment.11
+In our previous study, two C2H6-selective COFs (CTF-
+DCTC-400 and CTF-DCTC-500) were prepared for C2H6/
+C2H4 separation. Notably, CTF-DCTC-500, featuring defec-
+tive ultramicropores, not only improves C2H6 uptake (3.10
+mmol/g) but also exhibits high C2H6/C2H4 selectivity (2.08 at
+298 K and 100 kPa), surpassing all reported COFs.12 While
+several C2H6-selective COFs have been reported, some exhibit
+poor selectivity or uptake due to pore size limitations or
+insufficient adsorption sites. Further modifications are deemed
+necessary to enhance the C2H6/C2H4 separation performance
+(selectivity and working capacity) for industrial applications.
+The rational modification of COFs using ionic liquids (ILs),
+which can not only adjust the pore size but also regulate the
+pore environments, emerges as an effective strategy to enhance
+separation performance.13,14 However, identifying suitable
+IL@COF composites for C2H6-selective separation via
+experimental means is practically unfeasible due to the vast
+number of possible IL@COFs that result from incorporation
+of ILs into COFs. Therefore, computational prediction and
+design were necessary before conducting experiments.
+In this work, we initially constructed a database of
+fluorinated ILs and COFs (FIL@COFs) using the configura-
+tional-bias Monte Carlo (CBMC) method. Subsequently, the
+Received:
+February 23, 2024
+Revised:
+May 3, 2024
+Accepted:
+May 10, 2024
+Published: May 17, 2024
+Research Article
+www.acsami.org
+© 2024 American Chemical Society
+27360
+https://doi.org/10.1021/acsami.4c03089
+ACS Appl. Mater. Interfaces 2024, 16, 27360−27367
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​21/​27360/​1242269/​am4c03089.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+high-performing FIL@COFs for C2H6-selective separation
+were identified through Grand Canonical Monte Carlo
+(GCMC) simulations. We then elucidated that the pore size
+and chemistry of FIL@COFs were crucial factors for achieving
+C2H6-selective separation by utilizing a high-accuracy XGBoost
+algorithm. The identified COFs were further modified with
+varying numbers of FILs to adjust the pore size and C2H6
+binding site, resulting in 2FIL@COF outperforming all the
+reported COFs. This study introduces a novel approach for
+designing FIL@COF materials for efficient C2H6/C2H4
+separation.
+2. DETAILS OF MULTISCALE SIMULATION AND
+MACHINE LEARNING
+2.1. Fluorinated Ionic Liquid@Covalent Organic
+Frameworks. As reported previously, the enhancement of
+C2H6/C2H4 separation performance can be achieved by
+introducing the fluorine (F) sites.5,6 Additionally, the physical
+and chemical properties of imidazolium-based ILs exhibit
+relative stability.15 Therefore, we select the commonly and
+chemically stable FILs including 1-ethyl-3-methylimidazolium
+tetrafluoroborate ([EMIM][BF4]), 1-ethyl-3-methylimidazo-
+lium hexafluorophosphate ([EMIM][PF6]), 1-ethyl-3-methyl-
+imidazolium trifluoromethanesulfonate ([EMIM][TF]), and 1-
+ethyl-3-methylimidazolium bis(trifluoromethylsulfonyl)imine
+([EMIM][Tf2N]) as modifiers to enhance the gas separation
+performance. The FIL was incorporated into each COF as
+anion/cation pairs within the CoRE COF database, employing
+the CBMC method under NVT ensemble at 298.0 K.16 The
+number of FILs is set as one FIL per unit cell of the COFs.
+During CBMC simulation, COFs, cations (EMIM), and anions
+(BF4, BF6, and TF) were handled as rigid models, while Tf2N
+was set to be flexible. The Lennard-Jones (LJ) parameters of
+COFs and FILs were obtained from the Deriding force field
+and previous reports, respectively.17−21 The density-derived
+electrostatic and chemical (DDEC) approach was applied to
+calculate the net atomic charges of each COF.22 Coulomb
+potential was applied to compute the electrostatic interactions
+between FIL and COF atoms, and long-range electrostatic
+interactions were calculated using the Ewald sum method.
+Each CBMC simulation, we run 1 × 106 steps. A total number
+of 2244 FIL@COF composites were successfully assembled,
+and final conformations were collected as a data set for
+adsorption-based C2H6-selective separation.
+The Zeo++ software23−25 was utilized to acquire the
+structural features of all FIL@COFs, including pore limiting
+diameter (PLD), largest cavity diameter (LCD), accessible
+surface area (Sa), density (ρ), accessible volume (AV), and
+free volume (Vf). Additional and comprehensive calculations
+are outlined in our previous work.6,21 To improve screening
+efficiency, the 2244 FIL@COF composites exclusively
+encompass materials with nonzero Sa and PLD > 4.44 Å
+(C2H6 kinetic diameter). This criterion ensures that gas
+molecules can be adsorbed to FIL@COF composites through
+the pore.26 A total of 2153 of FIL@COF composites,
+constituting 95.94% of the data set, were selected as input
+for GCMC simulations and machine learning (ML).
+2.2. GCMC Simulations. The GCMC simulations were
+conducted to assess the C2H6/C2H4 separation performance of
+FIL@COFs under vacuum-swing adsorption conditions at 298
+K.6 The adsorption (desorption) pressure was set to 1 (0.1)
+bar. Five different types of moves were employed,6,27
+encompassing translation 0.15%, rotation 0.15%, reinsertion
+0.15%, swap 0.5%, and identity exchange of gas molecules
+0.05%. The C2H6/C2H4 gas mixture, with a ratio of 10/90, was
+utilized to replicate the gas composition in steam cracking.4 To
+improve the simulation efficiency, all atoms within FIL@COFs
+were fixed in accordance with two published studies. First,
+Gulbalkan et al. noted that maintaining fixed atomic position
+during simulation preserved the separation performance of IL/
+COF, consistent with prior investigation on CO2/N2
+separation.28 Second, Lan et al. indicated that configurations
+obtained from CBMC, as utilized in our study, closely
+resembled those derived from the computationally intensive
+flexible molecular dynamics simulations of IL/MOF compo-
+sites. Furthermore, the CO2/CH4 selectivity and CO2
+adsorption capacity demonstrated close agreement between
+rigid and flexible models during simulation.18 Additionally, in
+our previous work, employing the same methodology
+combining CBMC with GCMC to assess membrane-based
+CO2/N2 separation in IL@MOF systems resulted in
+simulation results consistent with experimental data.21 The
+gas molecules (C2H4 and C2H6) are described using the
+TraPPE model, and the detailed parameters were listed in our
+previous work.6 A total of 4 × 107 steps were run, and the
+initial 2 × 107 steps were discarded for equilibrating the
+simulation system. The most promising FIL@COF adsorbents
+were evaluated using various metrics, including C2H6/C2H4
+selectivity (
+=
+S
+/
+N
+N
+y
+y
+ads,C H /C H
+2
+6
+2
+4
+ads,C2H6
+ads,C2H4
+C2H6
+C2H4
+), working capacity
+(ΔNC
+d2H
+d6 = Nads,C
+d2H
+d6 −Ndes,C
+d2H
+d6), and adsorbent performance
+score (APS = Sads,C
+d2H
+d6/C
+d2H
+d4 × ΔNC
+d2H
+d6). Nads,i and Ndes,i represent
+the gas uptake under the adsorption and desorption
+conditions, respectively. yi denotes the mole fraction of the
+gas component in the mixture, where i is the gas species.
+All molecular simulations including CBMC and GCMC
+simulations were implemented using HT-CADSS (our in-
+house code).21,29 The LJ potential was used to define
+intermolecular interactions between FILs (gas molecules)
+and COFs (FIL@COFs). Lorentz−Berthelot mixing rules
+were adopted to describe the pair potentials. Periodic
+boundary conditions were employed in all three directions
+(x-, y-, and z-axis). Both LJ and Coulomb interactions were
+truncated at a distance of 12.0 Å.
+2.3. DFT Calculation. The FIL@COF composites
+obtained from CBMC simulations underwent further opti-
+mization using the QUICKSTEP program within the CP2K
+code.30 The Goedecker−Teter−Hutter pseudopotentials31
+were employed with the DZVP-MOLOPT-SR basis set,32
+and Grimme’s dispersion correction33 was applied. The cutoff
+and relative cutoff were set to 350 and 60 Ry, respectively. To
+evaluate the nonlocal exchange correlation energy, the Perdew,
+Burke, and Ernzerhof34 functional was applied. Each FIL@
+COF was optimized with the Broyden−Fletcher−Goldfarb−
+Shanno algorithm.35 The binding energies between host and
+guest were calculated by the following equation
+=
+[
+]
+[
+]
+[
+]
+E
+E
+E
+E
+(
+host
+host
+gas )
+bind
+gas
+where E[hostgas] is the total energy of the optimized hostgas
+structure and E[host] and E[gas] are the total energies of the
+optimized host and gas molecules, respectively. The host
+presents the COF or FIL@COF.
+2.4. Machine Learning. Various features consisting of
+structural (ρ, LCD, Sa, etc.), chemical (N %, O %, F %, etc.),
+and FIL % were selected as input for training and testing ML
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c03089
+ACS Appl. Mater. Interfaces 2024, 16, 27360−27367
+27361
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​21/​27360/​1242269/​am4c03089.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+models (Table S1). To avoid the multicollinearity problem of
+the ML algorithm, we retained only the descriptors whose
+Pearson correlation coefficient was less than 0.9 for any pair of
+them (Figure S1). Calculated adsorption properties of FIL@
+COF composites were used as the output to develop ML
+models with a training set of 80% and a testing set of 20%. For
+finding an ML algorithm with high predicting accuracy, ten
+different algorithms including Ridge, Lasso, Elastic Net,
+Bayesian Ridge, support vector machine (SVM), decision
+tree (DT), artificial neural network (ANN), random forest
+(RF), K nearest neighbors (KNN), and XGBoost were applied.
+Their hyperparameters were optimized using the GridSearch
+CV function (Table S2). The 5-fold cross-validation was
+applied to prevent overfitting. The optimal model was then
+used to reveal the key influencing factors on gas separation
+performance. The ML-predicted properties of FIL@COF
+composites were compared with the calculated results (from
+GCMC simulation) using metrics such as the coefficient of
+determination (R2), mean absolute error (MAE), and root-
+mean-square error (RMSE), with the formulas available in our
+previous work.21
+3. RESULTS AND DISCUSSION
+3.1. High-Performing FIL@COF Absorbent Screening.
+The incorporation of fluorine species into COFs can
+substantially enhance the separation performance of C2H6/
+C2H4.5,6 FILs present a potential solution as modifiers to
+regulate the F-site of the COF pore environment for ethane-
+selective separation. Nevertheless, the vast number of FIL@
+COF composites constructed from selected FILs and COFs
+makes it quite challenging to directly determine the optimal
+structure. In this context, the high-performance adsorbents
+were screened out via GCMC simulation from a total of 2153
+FIL@COFs (for detailed information on FIL@COF con-
+struction, see Section 2.1). Figure 1a illustrates the relationship
+between C2H6/C2H4 selectivity (Sads,C
+d2H
+d6/C
+d2H
+d4) and the C2H6
+working capacity (ΔNC
+d2H
+d6) for C2H6-selective separation. The
+orange dashed line serves to distinguish the gas preference of
+the adsorbents, with all adsorbents positioned above the line
+identified as C2H6 selective rather than C2H4 selective. The gas
+separation performance of COFs has been significantly
+improved after embedding FIL in COF cages, particularly for
+C2H6 working capacity and APS. These values of FIL@COFs
+are more than ten times that of COFs, such as those of
+[EMIM][BF4]@TAT-COF-2, [EMIM][PF6]@JUC-522, and
+[EMIM][Tf2N]@3D-HNU5 (Table S3). The main reason for
+this improvement can be attributed to the introduction of
+[PF6]−, which enhances the binding energy from 12.60 to
+19.74 kcal/mol (Figure S2). The high binding energies are
+reasonable, given that the gas molecules interact with the COF
+through a combination of van der Waals and Coulomb forces,
+as well as hydrogen bonding, as discussed in a recent
+publication.36 In addition, a trade-off effect is observed
+between Sads,C
+d2H
+d6/C
+d2H
+d4 and ΔNC
+d2H
+d6. For instance, [EMIM]-
+[Tf2N]@COF-320 displays the highest Sads,C
+d2H
+d6/C
+d2H
+d4 (∼2.47),
+whereas ΔNC
+d2H
+d6 is lower than 1.12 mmol·g−1. Conversely,
+[EMIM][BF4]@JUC-522 exhibits the largest ΔNC
+d2H
+d6 (∼10.03
+mmol·g−1), but its Sads,C
+d2H
+d6/C
+d2H
+d4 is inferior (∼1.75) compared to
+others. To balance Sads,C
+d2H
+d6/C
+d2H
+d4 and ΔNC
+d2H
+d6, APS6 was adopted
+as the new performance metric for FIL@COF composites. The
+FIL@COFs with a high APS value could be considered as
+promising adsorbents for C2H4 purification in practical
+applications. To quantitatively identify the potential candidates
+of FIL@COFs, a color-coded map of APS was created to
+separate low (blue)-, middle (green)-, and high (red)-
+performance regions. The 0.6% of FIL@COF composites
+with high APS values (≥12.0 mmol·g−1), such as [EMIM]-
+[BF4]@TAT-COF-2, [EMIM][PF6]@JUC-522, [EMIM]-
+[Tf2N]@3D-HNU5, [EMIM][BF4]@TPE-COF-I, etc., were
+highlighted (Table S3). Furthermore, the APS values of the
+top 3 FIL@COF composites ([EMIM][TF]@TAT-COF-2,
+[EMIM][PF6]@TAT-COF-2, and [EMIM][BF4]@TAT-
+COF-2) are nearly three times higher than those of the
+reported COFs (Figure 1b).
+3.2. Univariate Analysis. After identifying the high-
+performing FIL@COFs, the correlation between material
+features (structural, chemical, and FIL %) and the separation
+Figure 1. (a) Relationship among ΔNC
+d2H
+d6, Sads,C
+d2H
+d6/C
+d2H
+d4 and APS of
+FIL@COFs for ethane-selective separation. The range of APS is
+partitioned into three distinct regions denoted by blue, green, and red
+colors, respectively. The detailed information for top performance
+FIL@COFs categorized by APS values can be found in Table S3. (b)
+Survey of the adsorption performance for C2H4 purification is
+presented in Table S4.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c03089
+ACS Appl. Mater. Interfaces 2024, 16, 27360−27367
+27362
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​21/​27360/​1242269/​am4c03089.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+performance of FIL@COFs were examined, as it is crucial in
+the development of new materials.6,37
+We focused solely on the pore size (LCD and PLD), pore
+geometry (density, AV), chemical features (C %, F %), and
+mixed features (Sa, FIL %). Figure 2 illustrates the relation-
+ships between these features and APS for the C2H6-selective
+separation. Figure 2a shows that APS increases as ρ increases
+up to 19.08 mmol·g−1 and generally decreases in denser FIL@
+COFs (ρ > 0.78 g·cm−3). An inverse relation between the AV
+and APS values is found. These imply that the suitable ρ and
+AV result in high APS. The optimal range of ρ and AV is 0.53−
+0.94 g·cm−3 and 0.54−1.38 cm3·g−1, respectively.
+The APS values in FIL@COF composites decrease as the
+LCD and PLD expand, as displayed in Figure 2b. Narrow pore
+sizes are favorable for high APS values. Figure 2c shows that
+APS values are typically favored in the FIL@COFs having
+medial C % and low F % values. As Sa increases, APS values
+generally decrease. Similar behaviors are observed with PLD
+and LCD, and a small FIL % is favorable for high APS values
+(Figure 2d). Despite the correlation of several features with the
+APS of FIL@COFs, numerous exceptions complicate the
+explanation of the structure−performance relations. Therefore,
+conducting multivariate analysis using the ML method is
+essential to gain a deeper insight into these correlations.
+3.3. ML Model Evaluation. Before applying ML, it is
+important to select appropriate features (descriptors) to avoid
+multicollinearity or overtraining of ML models. Figure S1
+displays the heatmap with Pearson correlations (r) across
+different features of the FIL@COF composites. A very strong
+correlation (r > 0.90) exists between the PLD and LCD (r =
+0.98), suggesting that one of them should be removed.
+Furthermore, the gas molecule is randomly inserted into the
+cavity in GCMC calculation rather than passing via the
+aperture (PLD), so we will use LCD as a descriptor.25
+Eventually, a total of 18 features, consisting of 5 structural
+features (ρ, PLD, Sa, Vf, and AV), 12 chemical features, and
+FIL %, were utilized as input variables for training the ML
+model. All ML models were called from the Scikit-learn library.
+The prediction accuracy of the models was evaluated by R2,
+RMSE, and MAE. The higher R2 and lower RMSE and MAE
+values represent better prediction in a given ML method. The
+evaluation of 10 ML algorithms for predicting APS is plotted in
+Figure 3. The XGBoost is the most accurate model for
+predicting APS values, possessing the highest R2 value (0.82)
+and lowest RMSE (1.011) and MAE values (0.546). SVM is
+the least accurate among the ten algorithms (R2 = 0.51, RMSE
+= 1.664, and MAE = 0.957). Although Bayesian Ridge and
+Ridge have the same R2 and MAE (0.56 and 1.024), the RMSE
+values of Ridge (RMSE = 1.589) are smaller than those of
+Bayesian Ridge (RMSE = 1.590). Therefore, the qualities of
+Figure 2. Effect of FIL@COF features on APS as a function of (a) pore geometry (ρ, AV), (b) pore size (LCD, PLD), (c) chemical features (C %,
+F %), and (d) mixed features (Sa, FIL %).
+Figure 3. Evaluation of ten ML algorithms based on (a) R2 and (b)
+RMSE and MAE values for the APS.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c03089
+ACS Appl. Mater. Interfaces 2024, 16, 27360−27367
+27363
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​21/​27360/​1242269/​am4c03089.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+different models for predicting APS are XGBoost > ANN >
+KNN > RF > Bayesian Ridge > Ridge > Elastic Net > Lasso >
+DT > SVM.
+3.4. Multivariate Analysis. As mentioned earlier,
+XGBoost demonstrated the best prediction accuracy for
+predicting APS. XGBoost was thus employed for multivariate
+analysis to further explore the hidden structure−performance
+relationships. Figure 4a shows the importance of FIL %,
+structural, and chemical features with various subsets of FIL@
+COFs for APS. For the analysis of the total FIL@COFs, the
+importance of structural features is about 53.6%, which is
+larger than the importance of FIL % (7.8%) and chemical
+(38.6%) descriptors of FIL@COFs. As the number of FIL@
+COFs in the subset gradually decreased, the importance of
+chemical and FIL % features increased for determining the
+APS, in contrast to that of the structural features. In the subset
+of the top 20 FIL@COFs, the importance of chemical features
+and FIL % reaches the highest values (51.9 and 8.4%),
+indicating that chemical features and FIL % have a significant
+influence on the C2H6/C2H4 separation performance. APS is
+defined as the product of adsorption selectivity and working
+capacity. To guide and design the novel materials that possess
+high selectivity and working capacity, the structure−perform-
+ance relationships for selectivity and working capacity are
+further investigated using the XGBoost model, and its
+prediction accuracy is plotted in Figure S3. The majority of
+data points are along diagonal lines, signifying a strong
+agreement between the predicted Sads,C
+d2H
+d6/C
+d2H
+d4 and ΔNC
+d2H
+d6
+values with the corresponding calculated results. As shown in
+Figure 4b, with the number of FIL@COFs in the subset
+gradually decreasing, the importance of chemical and structural
+(FIL %) features for predicting the selectivity of C2H6/C2H4
+gradually decreases and increases (increases), respectively. For
+the top 20 FIL@COFs, the importance of structural features
+and FIL % reaches the highest values (59.3 and 10.2%),
+indicating that structural features and FIL % have a significant
+influence on Sads,C
+d2H
+d6/C
+d2H
+d4. Despite the inverse trend in feature
+importance as the structure number in the subset increases, it
+is noteworthy that chemical features (48.5%) and FIL %
+(8.6%) remain crucial factors in determining the C2H6 working
+capacity of the Top 20 FIL@COFs (Figure 4c).
+Figure 4. Relative importance of FIL %, structural, and chemical features of FIL@COFs determined by XGBoost using various data sets for
+prediction of (a) APS, (b) Sads,C
+d2H
+d6/C
+d2H
+d4, and (c) ΔNC
+d2H
+d6.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c03089
+ACS Appl. Mater. Interfaces 2024, 16, 27360−27367
+27364
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​21/​27360/​1242269/​am4c03089.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+To further mine effective information for identifying target
+properties and to facilitate the discovery/rational design of new
+materials with high performance, the contribution of features
+for the top 20 FIL@COFs is presented in Figure 5. The feature
+importance of FIL@COFs varied remarkably among the
+different separation metrics. For Sads,C
+d2H
+d6/C
+d2H
+d4, the highest
+proportion of LCD is 15.8%, followed by ρ at 14.1%, and Vf
+(13.6%) as the most third important. LCD is identified as the
+most important one among the 13 features. The result is
+similar to the conclusion of previous literature,38,39 and LCD in
+FIL@COFs can play a dominant role in determining the
+C2H6/C2H4 selectivity. The low B % (0.3%) and P % (0.8%)
+values imply that they do not have a significant influence on
+Sads,C
+d2H6/C
+d2H
+d4. For C2H6 working capacity, ρ (15.5%), F %
+(14.6%), and Vf (14.3%) become the most three important
+features in governing C2H6 working capacity. FIL@COFs with
+better C2H6 working capacity are often related to the pore
+geometries and binding sites in agreement with previous
+reports.40,41 For APS as a metric combining Sads,C
+d2H6/C
+d2H
+d4 and
+C2H6 working capacity, it is not surprising to observe F %
+(36.0%) and LCD (18.0%) as the most important features,
+especially F %. According to these findings, pore size and
+chemistry are critical factors contributing to the performance
+of FIL@COFs, implying that adjusting pore size with FILs
+could yield exceptional FIL@COFs for C2H6-selective
+separation.
+3.5. ML-Guided Generation of Novel FIL@COFs.
+According to the ML results above, it is speculated that the
+gas separation performance of FIL@COFs could be further
+enhanced by adjusting the environment of the COF cavity
+(LCD and F %) with various numbers of FILs. To verify this,
+different numbers of FILs were first inserted into the JUC-522
+with the CBMC method (nFIL@JUC-522, where n is the
+number of FILs). FIL@COFs were then further optimized
+using the QUICKSTEP program (for detailed information, see
+Section 2.3). As the FIL incorporation changes the electronic
+environment,28 charges for FIL@COF composites were
+reassigned using the DDEC approach42 for more accurate
+electrostatic interactions between the adsorbates and atoms of
+FIL@COFs. As shown in Figure 6a, with a decrease in LCD
+values from 9.072 (0[EMIM][PF6]@JUC-522), the APS
+increases and culminates at 8.792 (2[EMIM][PF6]@JUC-
+522). With a further increase in LCD values, the APS values
+decrease to 3.33 mmol/g. This behavior can be ascribed to the
+trade-off effect between LCD and F %, suggesting that FIL@
+COFs with high APS should pose the moderate LCD and F %
+(Figure 6b). Additionally, it was found that Sads,C
+d2H
+d6/C
+d2H
+d4
+increased as the LCD reduced, verifying the conclusion that
+LCD plays a critical role in C2H6/C2H4 selectivity. Similar
+behaviors were also found for n[EMIM][Tf2N]@JUC-522
+(Figure S4). Therefore, these results not only confirm that
+LCD and F % are useful features for designing optimal
+materials but also further validate the prediction accuracy of
+ML.
+4. CONCLUSIONS
+In this study, a total of 2244 FIL@COF composites were
+successfully constructed, and the high-performing FIL@COFs
+were identified for C2H6-selective separation. The correlation
+between material features and the separation performance
+(APS) of FIL@COFs was thoroughly examined. Ten different
+ML algorithms with FIL % and structural and chemical
+descriptors as input features are trained and tested. Multi-
+variate analysis based on the ML results unveiled the hidden
+importance of several features in determining the C2H6/C2H4
+Figure 5. Feature importance analysis for the gas separation
+performance of the top 20 FIL@COFs. The width range of each
+color signifies the importance of the corresponding feature.
+Consistent color palettes are employed for each gas adsorption
+property.
+Figure 6. (a) Effect of FIL@COF features on APS, ΔNC
+d2H
+d6, and Sads,C
+d2H
+d6/C
+d2H
+d4 as a function of LCD by introducing various numbers of
+[EMIM][PF6] into JUC-522. (b) Correlation among LCD, F %, and APS of FIL@COFs for ethane-selective separation.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c03089
+ACS Appl. Mater. Interfaces 2024, 16, 27360−27367
+27365
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​21/​27360/​1242269/​am4c03089.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+separation performances. Furthermore, the results from the
+optimal ML model (XGBoost) were verified by designing new
+FIL@COFs, with the separation performance of 2FIL@COF
+surpassing that of all the reported COFs. This study not only
+provides molecular-level insights for designing new FIL@
+COFs but also paves the way for accelerating the development
+of C2H6-selective adsorbents.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acsami.4c03089.
+Pearson correlation matrix of the descriptors, including 6
+structural features, 12 chemical features, and FIL %;
+calculated binding energies and structures of C2H6 in
+JUC-522 and [EMIM][PF6]@JUC-522; comparison of
+the XGBoost-predicted C2H6/C2H4 separation property
+results and the calculated ones from GCMC simulation;
+effect of FIL@COF features on separation performance
+as a function of LCD; descriptors considered for ML;
+parameters of various ML models; top performance
+FIL@COF adsorbents for C2H6/C2H4 separation based
+on APS values; and comparison of the APS of ethane-
+selective separation in our results with previously
+reported COFs (PDF)
+■AUTHOR INFORMATION
+Corresponding Authors
+Shitong Zhang −State Key Laboratory of Separation
+Membranes and Membrane Processes, Tiangong University,
+Tianjin 300387, P. R. China; School of Chemical
+Engineering and Technology, Tiangong University, Tianjin
+300387, P. R. China;
+orcid.org/0000-0002-7747-2036;
+Email: zhangshitong@tiangong.edu.cn
+Zhengqing Zhang −State Key Laboratory of Separation
+Membranes and Membrane Processes, Tiangong University,
+Tianjin 300387, P. R. China; School of Chemical
+Engineering and Technology, Tiangong University, Tianjin
+300387, P. R. China;
+orcid.org/0000-0003-2403-1461;
+Email: zhangzhengqing@tiangong.edu.cn
+Authors
+Xiaohao Cao −State Key Laboratory of Separation
+Membranes and Membrane Processes, Tiangong University,
+Tianjin 300387, P. R. China; School of Material Science and
+Engineering, Tiangong University, Tianjin 300387, P. R.
+China
+Qi Han −State Key Laboratory of Separation Membranes and
+Membrane Processes, Tiangong University, Tianjin 300387,
+P. R. China; School of Chemical Engineering and Technology,
+Tiangong University, Tianjin 300387, P. R. China
+Rongmei Han −State Key Laboratory of Separation
+Membranes and Membrane Processes, Tiangong University,
+Tianjin 300387, P. R. China; School of Chemical
+Engineering and Technology, Tiangong University, Tianjin
+300387, P. R. China
+Min Wang −State Key Laboratory of Separation Membranes
+and Membrane Processes, Tiangong University, Tianjin
+300387, P. R. China; School of Chemical Engineering and
+Technology, Tiangong University, Tianjin 300387, P. R.
+China
+Chongli Zhong −State Key Laboratory of Separation
+Membranes and Membrane Processes, Tiangong University,
+Tianjin 300387, P. R. China; School of Chemical
+Engineering and Technology, Tiangong University, Tianjin
+300387, P. R. China;
+orcid.org/0000-0002-7921-9923
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acsami.4c03089
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+The authors gratefully acknowledge the financial support from
+the
+National
+Key
+R&D
+Program
+of
+China
+(no.
+2021YFB3802200) and the National Natural Science Founda-
+tion of China (no. 22108202).
+■REFERENCES
+(1) Gu, X.-W.; Wang, J.-X.; Wu, E.; Wu, H.; Zhou, W.; Qian, G.;
+Chen, B.; Li, B. Immobilization of Lewis Basic Sites into a Stable
+Ethane-Selective MOF Enabling One-Step Separation of Ethylene
+from a Ternary Mixture. J. Am. Chem. Soc. 2022, 144, 2614−2623.
+(2) Wang, R.; Gao, Q.; Zhong, Y.; Wang, X.; Xu, D. Molecular
+Insights into the Role of O2 in Reversed C2H6/C2H4 Separation on
+Metal-Organic Frameworks. Sep. Purif. Technol. 2023, 304, 122332.
+(3) Wang, Y.; Yuan, S.; Hu, Z.; Kundu, T.; Zhang, J.; Peh, S. B.;
+Cheng, Y.; Dong, J.; Yuan, D.; Zhou, H.-C.; Zhao, D. Pore Size
+Reduction in Zirconium Metal-Organic Frameworks for Ethylene/
+Ethane Separation. ACS Sustain. Chem. Eng. 2019, 7, 7118−7126.
+(4) Zeng, H.; Xie, X.-J.; Xie, M.; Huang, Y.-L.; Luo, D.; Wang, T.;
+Zhao, Y.; Lu, W.; Li, D. Cage-Interconnected Metal-Organic
+Framework with Tailored Apertures for Efficient C2H6/C2H4
+Separation under Humid Conditions. J. Am. Chem. Soc. 2019, 141,
+20390−20396.
+(5) Lv, D.; Zhou, P.; Xu, J.; Tu, S.; Xu, F.; Yan, J.; Xi, H.; Yuan, W.;
+Fu, Q.; Chen, X.; Xia, Q. Recent Advances in Adsorptive Separation
+of Ethane and Ethylene by C2H6-Selective MOFs and Other
+Adsorbents. Chem. Eng. J. 2022, 431, 133208.
+(6) Cao, X.; Zhang, Z.; He, Y.; Xue, W.; Huang, H.; Zhong, C.
+Machine-Learning-Aided Computational Study of Covalent Organic
+Frameworks for Reversed C2H6/C2H4 Separation. Ind. Eng. Chem.
+Res. 2022, 61, 11116−11123.
+(7) Jiang, M.; Cui, X.; Yang, L.; Yang, Q.; Zhang, Z.; Yang, Y.; Xing,
+H. A Thermostable Anion-Pillared Metal-Organic Framework for
+C2H2/C2H4 and C2H2/CO2 Separations. Chem. Eng. J. 2018, 352,
+803−810.
+(8) Li, L.; Lin, R.-B.; Krishna, R.; Li, H.; Xiang, S.; Wu, H.; Li, J.;
+Zhou, W.; Chen, B. Ethane/Ethylene Separation in a Metal-Organic
+Framework with Iron-Peroxo Sites. Science 2018, 362, 443−446.
+(9) Kumar, N.; Mukherjee, S.; Harvey-Reid, N. C.; Bezrukov, A. A.;
+Tan, K.; Martins, V.; Vandichel, M.; Pham, T.; van Wyk, L. M.;
+Oyekan, K.; Kumar, A.; Forrest, K. A.; Patil, K. M.; Barbour, L. J.;
+Space, B.; Huang, Y.; Kruger, P. E.; Zaworotko, M. J. Breaking the
+Trade-Off between Selectivity and Adsorption Capacity for Gas
+Separation. Chem 2021, 7, 3085−3098.
+(10) Baldwin, L. A.; Crowe, J. W.; Pyles, D. A.; McGrier, P. L.
+Metalation of a Mesoporous Three-Dimensional Covalent Organic
+Framework. J. Am. Chem. Soc. 2016, 138, 15134−15137.
+(11) He, C.; Wang, Y.; Chen, Y.; Wang, X.; Yang, J.; Li, L.; Li, J.
+Microregulation of Pore Channels in Covalent-Organic Frameworks
+Used for the Selective and Efficient Separation of Ethane. ACS Appl.
+Mater. Interfaces 2020, 12, 52819−52825.
+(12) Chang, Y.; Huang, H.; Zhu, H.; Zhao, Y.; Wang, L.; Sun, Y.;
+Zhong, C. Robust Carbazole-Based Covalent Triazine Frameworks
+with Defective Ultramicropore Structure for Efficient Ethane-Selective
+Ethane-Ethylene Separation. Chem. Eng. J. 2022, 427, 131726.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c03089
+ACS Appl. Mater. Interfaces 2024, 16, 27360−27367
+27366
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​21/​27360/​1242269/​am4c03089.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+(13) Zhang, Y.; Wu, M.-X.; Zhou, G.; Wang, X.-H.; Liu, X. A Rising
+Star from Two Worlds: Collaboration of COFs and ILs. Adv. Funct.
+Mater. 2021, 31, 2104996.
+(14) Guan, X.; Ma, Y.; Li, H.; Yusran, Y.; Xue, M.; Fang, Q.; Yan, Y.;
+Valtchev, V.; Qiu, S. Fast, Ambient Temperature and Pressure
+Ionothermal Synthesis of Three-Dimensional Covalent Organic
+Frameworks. J. Am. Chem. Soc. 2018, 140, 4494−4498.
+(15) Luo, R.; Liu, X.; Chen, M.; Liu, B.; Fang, Y. Recent Advances
+on Imidazolium-Functionalized Organic Cationic Polymers for CO2
+Adsorption and Simultaneous Conversion into Cyclic Carbonates.
+ChemSusChem 2020, 13, 3945−3966.
+(16) Tong, M.; Lan, Y.; Qin, Z.; Zhong, C. Computation-Ready,
+Experimental Covalent Organic Framework for Methane Delivery:
+Screening and Material Design. J. Phys. Chem. C 2018, 122, 13009−
+13016.
+(17) Roos, E.; Brehm, M. A Force Field for Bio-Polymers in Ionic
+Liquids (BILFF) - Part 1: [EMIm] [OAc]/Water Mixtures. Phys.
+Chem. Chem. Phys. 2021, 23, 1242−1253.
+(18) Lan, Y.; Yan, T.; Tong, M.; Zhong, C. Large-Scale
+Computational Assembly of Ionic Liquid/MOF Composites:
+Synergistic Effect in the Wire-Tube Conformation for Efficient
+CO2/CH4 Separation. J. Mater. Chem. A 2019, 7, 12556−12564.
+(19) Sambasivarao, S. V.; Acevedo, O. Development of OPLS-AA
+Force Field Parameters for 68 Unique Ionic Liquids. J. Chem. Theory
+Comput. 2009, 5, 1038−1050.
+(20) Gouveia, A. S. L.; Bernardes, C. E. S.; Tomé, L. C.; Lozinskaya,
+E. I.; Vygodskii, Y. S.; Shaplov, A. S.; Lopes, J. N. C.; Marrucho, I. M.
+Ionic Liquids with Anions Based on Fluorosulfonyl Derivatives: From
+Asymmetrical Substitutions to a Consistent Force Field Model. Phys.
+Chem. Chem. Phys. 2017, 19, 29617−29624.
+(21) Zhang, Z.; Cao, X.; Geng, C.; Sun, Y.; He, Y.; Qiao, Z.; Zhong,
+C. Machine Learning Aided High-Throughput Prediction of Ionic
+Liquid@MOF Composites for Membrane-Based CO2 Capture. J.
+Membr. Sci. 2022, 650, 120399.
+(22) Chen, T.; Manz, T. A. A Collection of Forcefield Precursors for
+Metal-Organic Frameworks. RSC Adv. 2019, 9, 36492−36507.
+(23) Willems, T. F.; Rycroft, C. H.; Kazi, M.; Meza, J. C.;
+Haranczyk, M. Algorithms and Tools for High-Throughput
+Geometry-Based Analysis of Crystalline Porous Materials. Micro-
+porous Mesoporous Mater. 2012, 149, 134−141.
+(24) Liu, L.; Wang, L.; Liu, D.; Yang, Q.; Zhong, C. High-
+Throughput Computational Screening of Cu-MOFs with Open Metal
+Sites for Efficient C2H2/C2H4 Separation. Green Energy Environ. 2020,
+5, 333−340.
+(25) Yang, P.; Lu, G.; Yang, Q.; Liu, L.; Lai, X.; Yu, D. Analyzing
+Acetylene Adsorption of Metal-Organic Frameworks Based on
+Machine Learning. Green Energy Environ. 2022, 7, 1062−1070.
+(26) Yang, L.; Qian, S.; Wang, X.; Cui, X.; Chen, B.; Xing, H.
+Energy-Efficient Separation Alternatives: Metal-Organic Frameworks
+and Membranes for Hydrocarbon Separation. Chem. Soc. Rev. 2020,
+49, 5359−5406.
+(27) Yan, T.; Lan, Y.; Tong, M.; Zhong, C. Screening and Design of
+Covalent Organic Framework Membranes for CO2/CH4 Separation.
+ACS Sustain. Chem. Eng. 2019, 7, 1220−1227.
+(28) Gulbalkan, H. C.; Haslak, Z. P.; Altintas, C.; Uzun, A.; Keskin,
+S. Multi-Scale Computational Screening to Accelerate Discovery of
+IL/COF Composites for CO2/N2 Separation. Sep. Purif. Technol.
+2022, 287, 120578.
+(29) Yang, Q.; Liu, D.; Zhong, C.; Li, J.-R. Development of
+Computational Methodologies for Metal-Organic Frameworks and
+Their Application in Gas Separations. Chem. Rev. 2013, 113, 8261−
+8323.
+(30) VandeVondele, J.; Krack, M.; Mohamed, F.; Parrinello, M.;
+Chassaing, T.; Hutter, J. Quickstep: Fast and Accurate Density
+Functional Calculations Using a Mixed Gaussian and Plane Waves
+Approach. Comput. Phys. Commun. 2005, 167, 103−128.
+(31) Goedecker, S.; Teter, M.; Hutter, J. Separable Dual-Space
+Gaussian Pseudopotentials. Phys. Rev. B: Condens. Matter Mater. Phys.
+1996, 54, 1703−1710.
+(32) VandeVondele, J.; Hutter, J. Gaussian Basis Sets for Accurate
+Calculations on Molecular Systems in Gas and Condensed Phases. J.
+Chem. Phys. 2007, 127, 114105.
+(33) Grimme, S.; Antony, J.; Ehrlich, S.; Krieg, H. A Consistent and
+Accurate Ab Initio Parametrization of Density Functional Dispersion
+Correction (DFT-D) for the 94 Elements H-Pu. J. Chem. Phys. 2010,
+132, 154104.
+(34) Perdew, J. P.; Burke, K.; Ernzerhof, M. Generalized Gradient
+Approximation Made Simple. Phys. Rev. Lett. 1996, 77, 3865−3868.
+(35) Liu, D. C.; Nocedal, J. On the Limited Memory Bfgs Method
+for Large Scale Optimization. Math. Program. 1989, 45, 503−528.
+(36) Sun, Y.; Yu, Q.; Geng, C.; Zhang, G.-R.; Zhang, Z.; Qiao, Z.;
+Zhong, C. Ethane-Selective Permeation in Mixed Matrix Membranes
+Containing Fluorinated Carboxylic Acid Functionalized Metal-
+Organic Frameworks. Chem. Eng. J. 2024, 479, 147656.
+(37) Durak, O.; Zeeshan, M.; Habib, N.; Gulbalkan, H. C.; Alsuhile,
+A. A. A. M.; Caglayan, H. P.; Kurtoğlu-Öztulum, S. F.; Zhao, Y.;
+Haslak, Z. P.; Uzun, A.; Keskin, S. Composites of Porous Materials
+with Ionic Liquids: Synthesis, Characterization, Applications, and
+Beyond. Microporous Mesoporous Mater. 2022, 332, 111703.
+(38) Sikora, B. J.; Wilmer, C. E.; Greenfield, M. L.; Snurr, R. Q.
+Thermodynamic Analysis of Xe/Kr Selectivity in over 137 000
+Hypothetical Metal-Organic Frameworks. Chem. Sci. 2012, 3, 2217−
+2223.
+(39) Anderson, R.; Rodgers, J.; Argueta, E.; Biong, A.; Gómez-
+Gualdrón, D. A. Role of Pore Chemistry and Topology in the CO2
+Capture Capabilities of MOFs: From Molecular Simulation to
+Machine Learning. Chem. Mater. 2018, 30, 6325−6337.
+(40) Lin, J.-M.; He, C.-T.; Liu, Y.; Liao, P.-Q.; Zhou, D.-D.; Zhang,
+J.-P.; Chen, X.-M. A Metal-Organic Framework with a Pore Size/
+Shape Suitable for Strong Binding and Close Packing of Methane.
+Angew. Chem., Int. Ed. 2016, 55, 4674−4678.
+(41) Li, J.-H.; Chen, J.-X.; Lin, R.-B.; Chen, X.-M. Recent Progress
+in Metal-Organic Frameworks for the Separation of Gaseous
+Hydrocarbons. Mater. Chem. Front. 2023, 7, 5693−5730.
+(42) Manz, T. A.; Limas, N. G. Introducing Ddec6 Atomic
+Population Analysis: Part 1. Charge Partitioning Theory and
+Methodology. RSC Adv. 2016, 6, 47771−47801.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c03089
+ACS Appl. Mater. Interfaces 2024, 16, 27360−27367
+27367
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​21/​27360/​1242269/​am4c03089.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026

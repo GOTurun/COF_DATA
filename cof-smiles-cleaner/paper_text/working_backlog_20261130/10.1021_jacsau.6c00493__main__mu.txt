@@ -1,0 +1,1414 @@
+Data-Driven Synthesis of Covalent Organic Frameworks via Machine
+Learning with Integrated Success−Failure Data
+
+Bing Ma,+ Qianqian Yan,+ Wei Zhou,* Junhao Wu, Lipiao Bao, Xinhui Lu, Jixia Qiu, Yuanyuan Zhu,
+Xiao Wang, Dong Zhai,* Chengcheng Liu, Sheng Zhang, Weiqiao Deng,* and Xing Lu*
+
+Cite This: JACS Au 2026, 6, 3939−3951
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Covalent organic frameworks (COFs) have emerged as
+a versatile class of porous materials with promising applications in
+catalysis, energy storage, and gas adsorption. However, their synthesis
+remains a major bottleneck primarily due to the widespread reliance on
+inefficient trial-and-error approaches that waste resources and delay
+discovery. Herein, we address this challenge by integrating success and
+failure data: we curated 1822 in-house failed synthesis records and
+extracted 2603 successful cases from the literature. A random forest
+machine learning (ML) model, selected for its robustness with complex
+experimental data sets, achieved 91% accuracy in solvent prediction
+and demonstrated strong predictive performance for reaction temperature (R2 = 0.9129) and reaction time (R2 = 0.9596), significantly
+outperforming models trained solely on success-only or trial-and-error
+data sets. Building on this model, we developed the ML-COF toolkit, which automates the retrieval of known COF synthesis routes
+and accurately predicts conditions for novel frameworks. Experimental validation, conducted across eight structurally complex and
+synthetically challenging COFs, including six M(salen)-COFs and two M(Rabson)-COFs, confirmed the toolkit's high predictive
+accuracy, with all targets successfully synthesized under predicted conditions. This work establishes a data-driven paradigm for COF
+synthesis, offering a practical alternative to trial-and-error methods and paving the way for accelerated discovery and future robotassisted synthesis.
+KEYWORDS: data-driven synthesis, covalent organic frameworks, machine learning, success and failure data, random forest model,
+SHAP analysis
+
+1. INTRODUCTION
+
+Covalent organic frameworks (COFs) are crystalline porous
+polymers composed of covalently linked organic units. They
+possess a high specific surface area, multiple active sites,
+remarkable chemical stability, and excellent biocompatibility,
+which have garnered considerable attention.1,2 These outstanding characteristics make COFs highly promising for
+applications in catalysis, energy storage,3,4 gas adsorption,5
+
+sensing,6 and biomedicine.7 However, the quality of COFs is
+heavily influenced by their synthesis conditions,8 which are
+governed by the complex kinetic processes of covalent
+chemistry. Among these factors, solvent polarity, temperature,
+and time significantly impact the reversible formation of imine
+and borate bonds.9,10 In particular, the synthesis of COFs with
+complex structures (e.g., multidimensional, chiral) and
+functionalization11,12 remains a core challenge, as it is difficult
+to achieve the controllable and predictable synthesis that yields
+high crystallinity and stability.13 Therefore, the traditional
+“trial-and-error” synthesis approach faces numerous challenges,
+including low success rates, difficulties in controlling
+crystallinity, and poor reproducibility. These issues not only
+
+complicate the synthesis process but also consume substantial
+time and resources. This problem is especially prevalent in the
+synthesis of complex COFs, such as those containing metal
+nodes or metal−organic units. Consequently, there is an
+pressing need to leverage artificial intelligence to rapidly and
+efficiently identify optimal synthesis parameters, a crucial step
+for improving the efficiency and success rate of COF synthesis.
+
+In recent years, computer-aided methods, particularly in
+biological and chemical synthesis and prediction, has garnered
+significant interest.13,14 Meanwhile, machine learning (ML) is
+accelerating the design and synthesis optimization of sulfur
+compounds, single-atom catalysts (SACs), and metal−organic
+frameworks (MOFs) to enhance efficiency.13 Specifically, in
+the screening and prediction of synthesis conditions, ML can
+
+Received:
+March 31, 2026
+Revised:
+April 29, 2026
+Accepted:
+May 12, 2026
+Published: May 20, 2026
+
+Article
+pubs.acs.org/jacsau
+
+© 2026 The Authors. Published by
+
+American Chemical Society
+
+3939
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+
+This article is licensed under CC-BY-NC-ND 4.0
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+manage large-scale, multidimensional data and effectively
+address the challenges faced by traditional methods.14 For
+instance, traditional synthesis methods are often constrained
+by the diversity of conditions and lack of comprehensive data,
+making it difficult for researchers to select appropriate reaction
+parameters. In contrast, ML can automatically identify and
+integrate vast amounts of experimental data to uncover
+potential patterns and correlations, thus overcoming the
+limitations of traditional methods when handling complex
+data sets.15 This approach not only improves predictive
+accuracy but also swiftly identifies optimal synthesis conditions, significantly accelerating the material design and
+synthesis process.
+
+Despite the success of ML in other materials synthesis
+fields,16,17 the synthesis of COFs still faces significant
+challenges.18 COF synthesis conditions are complex and
+highly variable, and existing data sets are often incomplete
+and small, much smaller than those available for perovskites or
+metal−organic frameworks (MOFs). These data sets lack
+standardized management and suffer from limited long-term
+tracking or iterative updates, all of which constrain the
+accuracy of ML model predictions.19,20
+
+Additionally, the multidimensional nature of COF synthesis
+parameters, such as over 50 solvent types, temperatures
+
+ranging from 80 to 200 °C, and reaction times spanning 12 to
+168 h, results in significant data sparsity, with data
+completeness typically below 15%. The inconsistent reporting
+of synthesis parameters in the literature, for example, the term
+“room temperature reaction” may refer to a broad temperature
+range of 20−30 °C, introduces substantial noise, resulting in a
+signal-to-noise ratio below 3:1.21−24
+
+Herein, we employed ML algorithms trained on reaction
+data to predict successful synthesis conditions for COFs. We
+gathered 1,822 “dark reaction” data points, for example, failed
+or unsuccessful COF synthesis attempts, from laboratory
+notebooks archived over the past five years. In addition, 2603
+successful synthesis records were curated and enriched with
+physicochemical descriptors, including pH, pKa, logP (wateroctanol partition coefficient), hydrogen bond donor and
+acceptor counts, maximum absolute partial charge, and boiling
+point, using cheminformatics tools such as RDKit and Morgan
+fingerprints. A decision tree model was implemented in Python
+and trained on these data to enhance the accuracy and
+efficiency of synthesis condition prediction. The trained model
+enabled the identification of key factors influencing COF
+synthesis success. Furthermore, a conversational toolkit was
+developed and validated using COFs synthesized to date. This
+toolkit allows users to query the synthesis protocols of known
+
+Figure 1. Flowchart and examples of COF synthesis data extraction, screening, and experimental data retrieval from literature and laboratory
+notebooks.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3940
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+representative COFs and predict conditions for previously
+unreported structures. This ML-COFs toolkit not only
+facilitates the discovery of COFs with enhanced crystallinity
+but also has the potential to accelerate the precise synthesis of
+novel COFs, thereby advancing the field from traditional trialand-error methods to intelligent, robot-assisted synthesis
+
+2. RESULTS AND DISCUSSION
+
+2.1. Extraction and Screening of COF Synthesis Data from
+Literature and Lab Notebooks
+
+As shown in Figure 1, we collected and standardized COFs
+synthesis data from two sources: in-house trial-and-error
+experiments (1,822 failed records over five years, Appendix
+
+1) and literature (2,603 successful records extracted from more
+than 10,000 Web of Science publications, Appendix 2). A rulebased matching method filtered synthesis-relevant paragraphs,
+requiring text segments to contain at least one primary
+keyword (e.g., “COF”, “synthesis”, “covalent organic framework”) and two secondary keywords (experimental verbs like
+“heat” or units like “°C”, “hour” and “K”).10,12 After screening
+4876 potential paragraphs, regular expressions were used to
+extract key experimental parameters, such as reactant names,
+masses, solvent volumes, temperatures, reaction times. A
+decision tree model was then applied to remove redundant
+content, ultimately retaining 2603 valid records (Figure S19).
+This rigorous screening ensures the accuracy and reliability of
+
+Figure 2. (a,b) Solvent-pairing frequency in failed (a) and successful (b) COF synthesis. (c,e) Temperature−time distributions for failed (c) and
+successful (e) cases. (d,f) Additive type and concentration distributions for failed (d) and successful (f) synthesis. AR denotes analytical reagent
+grade.Notes:AR refers to analytical reagent grade..
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3941
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+the data presented in Figure S21, which visualizes the
+distribution characteristics of the failure data set.
+
+Among the 2,603 valid literature-derived synthesis records,
+26 entries (1.00%) lacked explicit reports of reaction
+temperature. These records, distributed across 8 COF linkage
+types and 12 solvent systems, show no concentration in
+specific reaction categories (see Table S1 for details). To
+maintain consistency with conventional organic synthesis
+practices, a default temperature of 25 °C (298.15 K) was
+assigned to these entries.
+
+We then systematically analyzed the dominant linker types,
+bonding chemistries, and solvent systems in the failure data set.
+The analysis reveals that the data set encompasses a range of
+common COF linkage, including imine, boronate ester, and
+hydrazone. Specifically, the distribution of these linkage
+(Figure S21a) and the diversity of solvent systems (Figure
+S21c,d) in the failure data set are clearly shown in Figure S21,
+confirming the data set's representation of typical synthetic
+conditions in the COF field.
+
+Figure 1 illustrates the overall process of data extraction
+from both literature and laboratory notebooks. The literaturebased extraction starts with data crawling and paragraph
+segmentation. These textual data are processed using a
+decision tree model combined with eigenvector representations, and further refined through natural language processing
+(NLP) tools to identify relevant synthesis information.
+Simultaneously, laboratory notebook records are analyzed to
+extract key experimental parameters, including additives,
+reaction temperature, time, linkers, solvents, and material
+quantities, aided by visual cues such as equipment and
+microscope icons. For instance, a typical entry include an
+additive (3 M HOAc, 0.2 mL), a temperature setting of 60 °C,
+and a reaction duration of 72 h. The extracted information
+from both sources are combined and visualized in chart form
+to facilitate subsequent analysis.
+
+2.2. Interpretation and Analysis of COFs Synthesis Data
+from Literature and Lab Notebooks
+
+To better understand how solvent systems influence COF
+synthesis, we introduced solvent physicochemical parameters,
+including the octanol−water partition coefficient (log P), the
+number of hydrogen bond donors (HBD) and acceptors
+(HBA), maximum positive and negative partial charges, boiling
+point, viscosity, and polarity index. These indices are crucial for
+understanding the mechanisms by which solvents affect
+monomer solubility, reaction kinetics, and the microenvironment governing framework growth during COF synthesis.12,13
+
+2.2.1. Analysis of Solvent Systems in COF Synthesis.
+We first analyzed several representative solvent systems to
+clarify how individual solvent properties affect COF synthesis
+outcomes. For example, the dioxane-ethanol mixture system
+(411 failures) exhibits a high failure rate, primarily due to
+differences in hydrophilicity and excessive hydrogen bonding
+network formation, which hinder monomer diffusion and affect
+COF synthesis. Both solvents are moderately hydrophilic
+(dioxane logP = −1.23; EtOH logP = −0.18), but ethanol has
+a higher HBD/HBA count (1/2 vs 0/1), leading to excessive
+hydrogen bonding, which suppresses monomer diffusion. Its
+higher polarity index (5.2 vs 4.8) and +0.282 maximum
+positive partial charge disrupt the assembly interface, affecting
+COF synthesis. Ethanol's proton transfer effect depends on its
+concentration: less than 10% results in insufficient proton
+supply, while more than 62% inhibits π-π stacking (optimal
+
+range: 15−25%). Therefore, when synthesizing COFs using
+the dioxane-ethanol mixture system, it is recommended to
+adjust the ethanol content to between 15 and 25% and ensure
+that the reaction vessel is sealed. This will balance the proton
+transfer effect of ethanol and the volatility of the solvent,
+thereby optimizing monomer diffusion and crystal quality.
+
+In addition, the dioxane/o-DCB mixture system (162
+failures) is limited by the strong nonpolarity of o-DCB (logP
+= 3.41, HBD/HBA = 0/0), which hinders the dispersion of
+polar organic ligands. Its high viscosity (1.33 cP) restricts
+ligands mobility, leading to disordered stacking, while the large
+boiling point difference o-DCB: (180 °C) and dioxane (101
+°C) causes local concentration fluctuations that compromise
+crystal quality. Under such conditions, ultrasonication or
+programmed heating can enhance monomer diffusion in this
+high-viscosity system during COF synthesis.
+
+Low-frequency solvents also show distinct effects in COF
+synthesis. DEF (logP = −0.32, HBA = 1, bp 184 °C) exhibits
+limited solvent-exchange dynamics and is therefore more
+suitable for high-temperature, slow COF synthesis, although 8
+failed cases were still recorded. Benzaldehyde (logP ≈1.48)
+tends to undergo self-condensation under alkaline conditions
+during COF synthesis, which may interfere with framework
+formation; this side reaction can be alleviated by adding
+antioxidants such as BHT,24 and 2 failed cases were associated
+with this solvent. In contrast, the dioxane-water system (47
+failures) is prone to inducing interfacial aggregation of
+monomers during COF synthesis, often requiring surfactants
+or biphasic systems to improve the synthesis outcome.15,25,26
+
+Notably, statistical analysis of the standardized solvent data
+(Figure 2a,b and Figure S21c,d) revealed a significant
+correlation between solvent ratios and failure rates, indicating
+that solvent composition and ratio are key factors influencing
+COF synthesis. Figures S4−S7 and Table S1 show the failurerate distributions of common solvent combinations, such as
+dioxane-EtOH and dioxane/o-DCB, at different volume ratios,
+demonstrating that solvent ratio is an important determinant of
+synthetic success. Table S12 further quantitatively reveal the
+intrinsic relationships between solvent physicochemical
+parameters, such as logP, HBD/HBA counts, and polarity
+index, and COF crystallinity, indicating that the intrinsic
+properties of solvents play an important role in regulating
+ordered framework growth and crystalline quality. Figures S20
+and S21a compare solvent performance in successful and failed
+cases across different linkage types, further confirming that
+solvent effects are important across different COF systems.
+Meanwhile, Figure S21c,d further illustrates the diversity of
+solvent systems in the failure data set, indicating that the data
+set analyzed in this study provides relatively comprehensive
+coverage of common solvent conditions used in COF
+synthesis. Particularly noteworthy is that although dioxane is
+widely used in COF single-crystal synthesis, its use alone still
+resulted in 42 failed cases, indicating that even commonly used
+solvents remain highly dependent on precise control of
+reaction conditions. Overall, these results demonstrate that
+solvent composition and physicochemical properties are not
+merely background factors, but key variables that determine
+the success rate and crystalline quality of COF synthesis
+(Figures S22 and S23).
+
+2.2.2. Solvent Synergies and Advanced Screening in
+COF Synthesis. Building on the above analysis of individual
+solvent effects, we next examined how solvent combinations
+cooperatively influence COF synthesis. As shown in Figure 2b,
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3942
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+statistical analysis of solvent combinations in successful
+synthesis cases reveals that high-frequency pairings tend to
+exhibit effective synergistic mechanisms. For instance, dioxane
+was the most frequently employed solvent (762 occurrences)
+in systems involving mesitylene. Its low viscosity and moderate
+polarity facilitated rapid precursor diffusion and orderly
+assembly, making it particularly suitable for synthesizing
+large-size COF single crystals. Additionally, combinations of
+mesitylene with EtOH (56 instances), H2O (19 instances), and
+other solvents effectively modulated solubility through polarity
+gradients, thereby achieving a dynamic balance between
+reaction kinetics and crystallinity (Figure S20).
+
+Notably, the o-DCB/n-BuOH mixture, with a total of 661
+reported uses, demonstrates an effective mechanism of polar
+complementarity. o-DCB provides a nonpolar environment
+that enhances the solubility of hydrophobic monomers, while
+n-BuOH, through its moderate polarity and hydrogen-bonding
+capability, reduces diffusion barriers and facilitates the orderly
+assembly of the framework (Figure S24). This synergistic
+interaction has been validated in the synthesis of various threedimensional COFs and shows strong potential for broader
+applicability in related systems.27,28,29−31
+
+2.2.3. Temperature−Time Effects on COF Synthesis.
+Temperature and reaction time are interdependent parameters
+in COF synthesis, governing both the kinetics and thermodynamics of the reaction process.12,32 A systematic analysis of
+failure cases from experimental records (Figure S1) and
+successful cases reported in the literature (Figures S8−S12)
+indicates that the temperature and reaction time combination
+critically determines both the crystallization of the products
+and the overall success of the synthesis.
+
+As shown in Figure 2c,e, frequent synthesis failures at
+elevated temperatures are primarily attributed to the thermal
+decomposition of dynamic covalent bonds above 473 K, as
+well as system instability caused by increased solvent
+volatilization. Under these conditions, reaction rates become
+difficult to control, often resulting in amorphous products. In
+contrast, successful synthesis are are mainly concentrated
+within the temperature range of 373−473 K, where enhanced
+reversibility of dynamic covalent bonding facilitates defect
+correction and promotes the self-assembly of ordered frameworks.33 For example, imine-based COFs synthesized at 423 K
+exhibit improved crystallinity due to reversible bond cleavage
+and reorganization, while boronate esters-based COFs shown
+enhanced cross-linking efficiency and structural stability at
+approximately 443 K.
+
+Reaction time distributions also differ markedly between
+failed and successful cases. In failed experiments, short reaction
+time (less than 24 h) often lead to incomplete condensation,
+resulting in oligomers or disordered structures. Conversely,
+excessively long reaction times (more than 120 h) increased
+the probability of side reactions, such as oxidation and
+hydrolysis. Successful synthesis are predominantly observed
+within the 48−120 h range, with an optimal window between
+72 and 96 h, where dynamic bond exchange and framework
+stabilization are effectively balanced. This trend is further
+supported by in situ characterization techniques, such as
+powder X-ray diffraction (PXRD), which show that structural
+ordering initially improves but gradually deteriorates with
+prolonged reaction time. These observations indicate that
+terminating the reaction at peak crystallinity is critical for
+achieving high-quality COFs.34
+
+Further analysis of the temperature and time distribution in
+failed experiments revealed a bimodal failure pattern, In the
+lower temperature range (353−373 K), reaction times are
+approximately 2.5 times longer than typical value, resulting in
+limited reaction kinetics and insufficient polymerization, which
+favor the formation of amorphous products. In contrast, at the
+higher temperatures (403−423 K), structural collapse becomes
+more likely due to solvent volatilization and reduced bond
+stability. In addition, failures are most frequently observed at
+specific reaction times, particularly around 72, 96, and 120 h.
+Notably, a reaction time of 72 h is often insufficient for
+complete structural ordering, whereas prolonged reaction time
+(120 h) increase the probability of side reactions, ultimately
+reducing crystalline quality for COFs.
+
+Further systematic analysis indicates that two extreme
+condition combinations, high temperature with short reaction
+time (e.g., 423 K and 72 h) and low temperature with long
+reaction time (e.g., 353 K and 120 h), are significantly more
+prone to failure than moderate combinations. In contrast,
+successful synthesis is most frequently observed at moderate
+temperatures (∼393 K) combined with shorter reaction times
+(∼72 h), where a balance between imine bond reversibility and
+reaction kinetics is achieved, this balance facilitates ordered
+polymerization and crystal nucleation while minimizing
+structural defects, thereby improving reaction controllability
+and crystallinity.
+
+Under these optimized conditions, imine-linked COFs
+typically reach optimal crystallinity at ∼393 K, whereas
+boronate esters-linked COFs exhibit efficient condensation and
+enhanced structural stability at slightly higher temperatures
+(403 K). Notably, some cases have also identified a lowtemperature synthesis window for boronate ester-linked COFs,
+suggesting a broader adaptability of imine linkage chemistry.
+
+In addition, a segmented heating strategy, consisting of lowtemperature nucleation followed by high-temperature growth
+(e.g., 373 K for 72 h, then 403 K for 24 h), has been shown to
+effectively balance kinetic and thermodynamic factors, thereby
+significantly improving improving crystallinity and structural
+order.
+
+Based on the above analysis, a preferred reaction temperature range of 383−403 K is recommended, with 393 K as a
+representative standard synthesis temperature. A reaction time
+of approximately 72 h is suggested to balance thermodynamic
+and kinetic factors effectively. In addition, a segmented heating
+strategy, involving low-temperature nucleation followed by
+high-temperature growth, can be employed to regulate crystal
+formation and avoid extreme or unfavorable reaction
+conditions. Under low-temperature constraints, the introduction of acidic catalysts, such as p-toluenesulfonic acid, can
+further enhance condensation efficiency and shorten the
+overall reaction time.35,36
+
+2.2.4. Effects of Additives on COF Synthesis. To
+elucidate the critical roles of additive type and concentration in
+COF synthesis, we compared experimental failure cases
+(Figure 2d and Figures S2 and S3) with successful cases
+reported in the literature (Figure 2f and Figures S13−S18).
+The results indicate that synthesis success strongly depends on
+avoiding strong acids or bases at uncontrolled concentrations,
+which are primary contributors to failure. In contrast, the use
+of mild additives at moderate concentrations enables fine
+regulation of reaction kinetics and promotes improved
+crystallinity of the resulting COFs.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3943
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Strong acid and base additives are frequently associated with
+synthesis failure. For example, EtONa (68 failures, pH > 12)
+induces irreversible degradation of dynamic covalent bonds,
+promoting imine-to-amide conversion and facilitating the
+decomposition of DMSO into thioether impurities.16 Similarly,
+trifluoroacetic acid (TFA, 26 failures, pKa ≈0.5) accelerates
+imine hydrolysis, thereby disrupting the condensation process.2
+
+These effects collectively disrupt the dynamic equilibrium of
+the reaction, ultimately hindering the formation of the desired
+COFs.37
+
+In contrast, mild additives at optimized concentrations
+enable successful COF synthesis by balancing reaction kinetics
+
+and dynamic covalent reversibility. For example, Cs2CO3 (18
+successful cases, pH ≈9−10) facilitates controlled deprotonation, promoting ordered framework assembly and enhancing
+crystallinity by approximately 30%.38 while acetic acid (HOAc)
+exhibits a strong concentration-dependent effect: at high
+concentrations (10 mol L−1, pH ≈2), excessive precursor
+protonation (particle size >200 nm) suppresses imine
+reversibility, leading to amorphous products.41 In contrast,
+moderate concentrations (1−3 mol L−1, pH ≈4−5) accelerate
+condensation by approximately 20% while preserving defect
+correction processes.16,38
+
+Figure 3. (a, b) Scatter plots of the model's predicted values versus actual values from training samples in laboratory notebooks and (d, e) Scatter
+plots of the model's predicted values versus actual values from training samples in literature data sets of synthesized covalent organic frameworks
+(COFs). (c, f) Bar charts showing the accuracy of the top - m predictions for solvent combination selection. (g, h) Line plots showing the mean
+absolute error (MAE) of different models on the test set under varying training set sizes. (i) Classification plot showing the relationship between
+predicted categories and true categories.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3944
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Similarly, triethylamine (Et3N) at concentrations above 2
+mol L−1 (pH > 10) deactivates metal catalysts and promotes
+hydrolysis,19 whereas an optimized range of 0.5−1.5 mol L−1
+
+(pH ≈8−9) effectively balances reaction kinetics and
+reversibility, enabling the formation of high-quality COFs. In
+addition, scandium triflate (0.1−0.3 mol L−1) lowers
+condensation barriers and facilitates framework formation.
+however, excessive concentrations (>0.5 mol L−1) lead to
+metal residue accumulation and a reduction in BET surface
+area (below 800 m2 g−1).39
+
+Based on the above mechanistic insights into the effects of
+additive type and concentration, several optimization strategies
+can be proposed. These include prioritizing mild additives
+(e.g., Cs2CO3 and HOAc) over strong acids or bases,
+employing gradient addition or molecular sieve-assisted slowrelease methods to maintain stable pH conditions, designing
+synergistic additive systems (e.g., Cs2CO3−HOAc and Sc-
+(OTf)3-EDTA) to balance reaction kinetics and minimize
+residual impurities, and integrating in situ monitoring
+techniques, such as pH electrodes and in situ FTIR, for realtime regulation of additive concentration.23,40−42
+
+2.3. Machine Learning processes
+
+Following data preprocessing and statistical analysis, a ML
+approach was employed to capture latent patterns and predict
+experimental protocols for COFs synthesis using novel organic
+ligands, thereby improving both efficiency and accuracy (more
+details are provided in Appendix 3).
+
+As shown in Figure 3, the model achieved Top-1, Top-3,
+and Top-5 prediction accuracies for solvent combination
+prediction (i.e., whether the correct solvent system appears
+within the top N candidates) of approximately 28%, 65%, and
+82%, respectively, on the base data set (comprising 1,822
+failure cases and 9 success cases). After incorporating an
+extended data set containing 2,603 successful cases, the Top-1
+accuracy improved significantly to 53%, while the Top-3 and
+Top-5 accuracies increased to 87% and 94%, respectively,
+demonstrating the substantial performance gain enabled by
+data set expansion.
+
+Here, Top-N accuracy (N = 1 to 5) is defined as the
+probability that the correct solvent combination appears
+among the model's top N predicted candidates. A prediction
+
+Figure 4. (a) Bar chart of mean absolute SHAP values, showing the global importance of features grouped by ligand structure, solvent properties,
+and reaction conditions. (b) SHAP summary plot (beeswarm plot) for local feature impact. (c) Scatter plot of temperature values, showing the
+distribution of experimental reaction temperatures.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3945
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+is considered successful if any of the top N recommended
+combinations matches the experimentally solvent system.
+
+These results confirm the effectiveness of the model and
+highlight its strong potential for real-world applications in
+COF synthesis.
+
+2.3.1. Optimization of the Random Forest Model.
+From a technical perspective, the random forest model was
+optimized through several key strategies, particularly in feature
+engineering. Both solvent physicochemical properties (e.g.,
+pH, pKa, logP, hydrogen-bonding capacity, maximum partial
+charge, and boiling point) and reaction condition variables
+(e.g., temperature and reaction time) were incorporated as
+input features.
+
+To quantify the contribution of each feature and enhance
+model interpretability, Shapley Additive Explanations (SHAP)
+analysis was performed (Figure 4). The results revealed a
+hierarchical importance of features: among ligand properties,
+symmetry (+0.13) and hydroxyl groups (+0.06) showed strong
+positive contributions; among solvent properties, maximum
+absolute partial charge (+0.04) and logP (+0.02) were
+dominant factors; and among reaction conditions, ligand
+dosage (+0.02) and temperature also contributed positively to
+successful COF synthesis. In contrast, aldehyde groups
+exhibited negative SHAP values, consistent with their tendency
+to undergo self-condensation side reactions.
+
+Furthermore, SHAP analysis across different COF linkage
+types revealed that distinct feature importance patterns,
+providing guidance for linkage-specific optimization of synthesis conditions. To further improve predictive performance,
+an exploratory neural network ensemble model incorporating
+an attention mechanism was developed. This approach enables
+adaptive weighting of subnetwork outputs, effectively capturing
+the synergistic interactions between solvent properties and
+reaction conditions (including hydrogen bond acceptors and
+amine groups). In addition, a transfer learning strategy was
+adopted to mitigate data scarcity, and adversarial training was
+introduced to enhance model robustness and generalization for
+previously unseen solvent combinations (see Figures S39 and
+S40 and Section 4.1 in the Supporting Information for details).
+
+From an application perspective, the model demonstrates
+strong predictive performance for solvent selection. The
+reported 91% accuracy corresponds to the Top-3 accuracy
+for solvent combination prediction (consistent with the Top-N
+definition in Section 4.1 in the Supporting Information), while
+the Top-1 accuracy for single-solvent prediction is 53.0%
+(Tables S8−S10). To provide a more transparent and
+quantitative evaluation, we no longer use a binary correct/
+incorrect criterion. Instead, we employ the relative percentage
+error (RPE) as a continuous metric to quantify deviations
+between predicted and experimental solvent properties:
+
+RPE
+PredictedValue
+experimentalValue
+experimentalValue
+100%
+= |
+| ×
+
+Prediction performance was evaluated using key solvent
+properties including logP, boiling point, and Hansen solubility
+parameters. The average and maximum RPE values are
+summarized in Table S27. This continuous metric avoids
+ambiguity from threshold-based classification and better
+reflects the reliability of predicted solvent systems for synthesis
+(Table S11).
+
+The Top-3 metric is emphasized because COF synthesis
+typically tolerates moderate variations in solvent ratios, and the
+
+primary objective of the model is to reduce experimental rather
+than achieve exact one-shot predictions. Under this criterion,
+the model achieves a Top-3 accuracy of 87% for successful
+solvent combinations, which could reduce approximately 75%
+of trial-and-error experiments, thereby significantly improving
+experimental efficiency.
+
+This model has been integrated into the ML-COFs platform,
+enabling users to predict suitable solvent systems for COF
+synthesis following the operational procedures described in the
+Supporting Information. The source code is publicly available
+at: https://github.com/wchou93/ML-COFs_interactive.
+
+2.3.2. Model Limitations and Future Perspectives.
+Despite the strong performance of the model in solvent
+prediction, several limitations remain. In particular, the
+prediction accuracy for novel or counterintuitive solvent
+combinations, those not present in the training data set,
+remains limited, as such predictions rely on extrapolation from
+existing data. In addition, when applied to complex mixedsolvent systems, the model's accuracy decreases by approximately 15% compared to single solvent systems (see Figure
+S38 for a comprehensive performance comparison).
+
+More fundamentally, two challenges persist. First, the
+current data set is largely retrospective, consisting of
+literature-reported successful cases and in-house failed experiments, and lacks systematic evaluation of untested solvent
+combinations through standardized high-throughput experiments. As a result, data bias cannot be fully eliminated. Second,
+low-frequency solvent combinations (with fewer than five
+reported cases) have not been experimentally validated, and
+their feasibility is only indirectly inferred through model
+weighting strategies and the exploration risk index. These
+limitations highlight the need for more comprehensive and
+unbiased data sets.
+
+To address these issues, future work will focus on
+constructing high-quality data sets via high-throughput
+experimentation, performing targeted validation of lowfrequency solvent combinations, and enhancing the model's
+ability to explore untested chemical space. In addition,
+integrating in situ characterization data as input features may
+further improve prediction accuracy under realistic reaction
+conditions.
+
+In addition to solvent prediction, temperature and reaction
+time were modeled using regression approaches. Synthesis
+temperatures and reaction times were extracted from the
+literature, and multiple regression models were developed for
+these parameters. Initial training was performed using 1,822
+failure records and a limited number of successful cases from
+laboratory experiments (Figures S25−S30). Despite the
+scarcity of successful samples, nonlinear ensemble methods,
+such as XGBoost and Random Forest, demonstrated superior
+predictive performance for both temperature and reaction
+time.
+
+For temperature prediction, nonlinear ensemble models
+exhibited superior performance. On the base data set, Random
+Forest achieved an R2 of 0.808 (RMSE = 7.19, MSE = 51.7;
+Table S4), outperforming other algorithms, while KNN and
+neural networks also performed competitively (R2 = 0.797 and
+0.793, respectively; Table S4). In contrast, linear models such
+as Bayesian Ridge and decision tree models showed limited
+predictive capability (R2 = 0.442 and 0.394), indicating the
+strong nonlinear dependence of temperature on reaction
+features.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3946
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+For reaction time prediction, KNN achieved the best
+performance (R2 = 0.694, RMSE = 13.48; Table S5), followed
+by Random Forest and XGBoost (R2 = 0.679 and 0.674,
+respectively). Although neural networks were slightly affected
+by limited sample size, they still achieved competitive
+performance (R2 = 0.659; Table S5), further confirming the
+effectiveness of nonlinear modeling approaches.
+
+After incorporating 2,603 additional successful experimental
+records, model performance improved significantly (Tables S6
+and S7 and Figures S31−S36). For temperature prediction,
+Random Forest achieved the best performance (R2 = 0.960,
+RMSE = 7.49; Table S7), with XGBoost and neural networks
+also exceeding R2 values of 0.93. These results highlight the
+importance of both nonlinear models and sufficient highquality data for accurate prediction.
+
+Notably, temperature predictions were consistently more
+accurate than reaction time predictions, likely due to the more
+standardized control of temperature in experiments, whereas
+reaction time is influenced by diverse experimental strategies.
+
+The reported R2 values for reaction temperature (0.9129)
+and reaction time (0.9596) were obtained using an 80:20 traintest split with outlier exclusion (e.g., temperature >473 K,
+reaction time >200 h). In contrast, the results in Tables S6 and
+S7 (temperature: 0.9095, reaction time: 0.9604) were derived
+from a 70:15:15 train-validation-test split without outlier
+removal. All preprocessing parameters are provided in Table
+S13 to ensure reproducibility.
+
+Overall, nonlinear models consistently outperform linear
+models, particularly in capturing the complex relationships
+underlying COF synthesis conditions. In addition, increasing
+the volume of high-quality experimental data significantly
+enhances predictive performance; for example, the R2 value of
+the Random Forest model for temperature prediction
+improved from 0.808 to 0.910 (Table S6). These findings
+highlight the importance of both nonlinear modeling and data
+quality, as well as the need for improved standardization,
+especially for reaction time data, to further enhance model
+reliability.
+
+For additive prediction, additives were categorized into three
+classes: acidic, basic, and additive-free (Figure 3). To address
+data set imbalance, class weights were applied during model
+training. The model achieved high accuracy for additive-free
+(100%) and basic conditions (96.9%), while performance for
+acidic additives was lower (86.2%), likely due to their limited
+representation (12.5%) and less distinctive feature characteristics (Figure S37).43
+
+Based on these results, a differentiated experimental strategy
+is proposed. For additive-free and basic conditions, model
+predictions can directly guide experimental design, significantly
+reducing trial-and-error efforts. In contrast, for acidic systems,
+a stepwise validation approach combining theoretical prediction with controlled experimental exploration is recommended to ensure reliability.21,44
+
+Analysis of experimental data further indicates that additivefree conditions generally yield higher success rates, while basic
+conditions are more suitable for donor−acceptor-type
+monomer systems. Acidic environments may benefit sterically
+hindered systems but require stricter control of temperature
+and water content to prevent side reactions.
+
+Overall, ensemble learning methods such as Random Forest
+and XGBoost demonstrate strong robustness in predicting
+COF synthesis conditions. Their ability to handle imbalanced
+data sets and capture complex nonlinear relationships makes
+
+them highly effective tools for data-driven optimization of
+COF synthesis.
+
+2.3.3. Data Preprocessing Pipeline. To ensure the rigor
+and reproducibility of the ML workflow, all raw data were
+systematically preprocessed using a standardized pipeline with
+strict controls to prevent data leakage.
+
+Data cleaning was first performed. For continuous features
+(e.g., temperature and reaction time), outliers were removed
+based on chemical feasibility criteria (e.g., temperature
+exceeding the solvent boiling point by >20 K, or reaction
+times outside the range of 12−200 h). Missing values in
+continuous variables (e.g., solvent logP) were imputed using
+the median of the training set, while missing categorical values
+(e.g., linkage type) were treated as a separate “Unknown”
+category. Ambiguous conditions were standardized; for
+example, room temperature was uniformly assigned as 298.15
+K, affecting 26 literature records (∼1.00% of the data set).
+
+Feature engineering was subsequently conducted using
+domain knowledge. Derived descriptors included solvent
+polarity difference (ΔlogP = |logP1 −logP2|), the average
+boiling point of mixed solvents, and a ligand symmetry index
+calculated via RDKit. Ligand structures were further encoded
+using 512-bit Morgan fingerprints (radius = 2), which were
+reduced to 8 dimensions via principal component analysis
+(PCA) to improve computational efficiency.
+
+Feature encoding and scaling were then applied. Categorical
+variables (e.g., linkage types such as imine, boronate ester, and
+hydrazone) were encoded using one-hot encoding, while
+ordinal variables (e.g., additive concentration levels: low,
+medium, high) were mapped to discrete values [1, 2, 3].
+Continuous variables (e.g., temperature, solvent logP, and
+ligand molecular weight) were standardized using Z-score
+normalization (z = (x −μtrain)/σtrain), where μtrain and σtrain
+were calculated exclusively from the training set (see Table
+12).
+All preprocessing steps were implemented using scikitlearn's Pipeline and ColumnTransformer, ensuring that
+transformations were fitted only on the training data and
+consistently applied to validation and test sets. In addition,
+stratified sampling (70% training, 15% validation, 15% test)
+was employed to preserve the distribution of COF linkage
+types and solvent systems across subsets (Tables S2 and S3),
+thereby minimizing bias in model evaluation.
+
+2.4. Tool Development, Validation, and Screening
+Strategy
+
+Analysis of failure mechanisms reveals that reaction failures
+under alkaline conditions are primarily associated with
+excessive cross-linking caused by prolonged reaction times
+and inappropriate solvent polarity, whereas failures under
+acidic conditions mainly arise from hydrolysis reactions
+induced by deviations from the optimal temperature range or
+the presence of trace water. These observations highlight the
+importance of integrating model predictions with chemical
+knowledge to guide experimental design.15
+
+Based on these insights, we propose a three-step screening
+strategy. First, a baseline experiment is conducted without
+additives to establish reference conditions. Second, additives
+are selected according to the structural characteristics of the
+monomers. Finally, reaction conditions are optimized by finetuning key parameters, including temperature, reaction time,
+and solvent system.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3947
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+2.4.1. ML-Driven Interactive System: Functional
+Design, Core Modules, and Predictive Capabilities. To
+enhance experimental efficiency and enable the intelligence
+condition screening, we developed an interactive system by
+integrating ML prediction models into a user-oriented
+platform. This system is designed to assist in solvent and
+ligand selection, thereby facilitating data-driven COF synthesis.
+
+The system consists of two core modules. In the organic
+ligand input module, users can provide ligand information in
+multiple formats, including chemical name (e.g., 1, 4phenylenedicarboxaldehyde), CAS number (e.g., 623−27−8),
+and SMILES strings (e.g., O = Cc1ccc(C = O)cc1). These
+inputs are automatically converted into 512-bit Morgan
+fingerprint representations in real time. When two ligands
+are entered, permutation operations are performed to eliminate
+order dependence and ensure consistency in feature
+representation.
+
+For solvent prediction, the ML-COFs toolkit employs
+regression models based on key physicochemical properties
+to recommend three to five optimal solvent combinations
+along with their corresponding mixing ratios. In addition, A
+
+built-in safety alert module highlights potential hazards such as
+flammability and toxicity, providing practical guidance for
+experimental operation.
+
+Despite these advantages, the current system has limited
+coverage of specialized solvent systems, such as ionic liquids
+and supercritical CO2, which account for only 2.3% of the
+database and reduce prediction reliability in these cases.
+
+To improve usability, the interface of the ML-COFs Toolkit
+has been further optimized to integrate prediction outputs with
+confidence indicators and automatically generate structured
+result files (output_schemes.xlsx). These features enable users
+to rapidly assess prediction reliability and directly implement
+recommended synthesis conditions. Detailed interface descriptions and operational guidelines are provided in the Supporting
+Information.
+
+2.4.2. Validation of the Interactive System. The query
+functionality was validated using a representative TAPB-
+PMDA-COF system. The system returned an optimized
+synthesis protocol (equimolar TAPB and PMDA, mesitylene/NMP (1:1, v/v), 0.05 mL isoquinoline, 200 °C, 72 h),
+yielding a product with good crystallinity consistent with
+
+Figure 5. Experimental and simulated PXRD patterns and structural models of ML-COFs: (a) Schematic diagram of the intelligent interactive
+system architecture and functions for COFs synthesis, (b) ML-COF-1, (c) ML-COF-2, (d) ML-COF-3, (e) ML-COF-4, (f) ML-COF-5, (g) ML-
+COF-6, (h) ML-COF-7 and (i) ML-COF-8.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3948
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+literature.45,46,47 The system also provides direct access to
+source literature for detailed procedures. Beyond query
+functions, the prediction module can recommend conditions
+for unreported COFs (see Section 4.2 in the Supporting
+Information for details).
+
+To systematically evaluate the predictive performance of the
+ML-COFs toolkit, we performed two independent external
+validations.
+
+First, the predicted conditions for eight in-house COFs were
+experimentally validated. Based on ten predicted schemes, all
+eight COFs (ML-COF-1 to ML-COF-8) were successfully
+synthesized (Tables S13−S20 and Figures S41−S48).
+
+Finally, six metal-containing COFs reported by other groups
+in recent literature were selected as validation targets.48,49
+
+These COFs were published after our training data collection
+and thus were completely excluded from the training process.
+The model successfully predicted the synthesis conditions for
+all six COFs, with predictions matching the literature-reported
+values (Figures S49−54 and Tables S21−S26). The model
+showed high predictive accuracy, with temperature deviations
+of +11.2%, reaction time deviations within ± 5%, and ligand
+ratio closely matching experimental values. Notably, for solvent
+systems (e.g., o-DCB/n-BuOH), the predicted ratios exhibited
+relative errors below 10%, significantly outperforming traditional trial-and-error approaches (>20%). However, additive
+dosage predictions showed larger deviations (±15%), due to
+limited additive-related training data for metal-containing
+COFs. Together, these validations confirm the strong generalization capability of the ML-COFs toolkit
+
+2.4.3. Structural Characterization. To further confirm
+the successful synthesis of the eight in-house COFs (ML-COF-
+1 to ML-COF-8) predicted by the system, the eight
+successfully synthesized COFs (ML-COF-1 to ML-COF-8)
+were characterized by PXRD and Fourier transform infrared
+spectroscopy (FT-IR) after supercritical CO2 activation. The
+corresponding diffraction patterns are shown in Figures S41−
+S48. PXRD analysis confirms that all eight COFs exhibit sharp
+and well-defined diffraction peaks, indicating high crystallinity.
+The experimental peak positions are in excellent agreement
+with the simulated patterns. Weak additional peaks observed
+around 26° (intensity <5% of the main peak) arise from trace
+impurities and local stacking variations, indicating high phase
+purity of the synthesized products (Figure 5b−i).
+
+Furthermore, FT-IR spectra further support the successfully
+formation of the framework. The disappearance of characteristic aldehyde and amine characteristic peaks, together with the
+emergence of the C = N bond stretching vibration, confirms
+the formation of imine linkages (Figures S41−S48b).
+
+These results collectively demonstrate that the synthesized
+COFs possess the expected structural features and high
+crystallinity. Notably, despite variations in metal centers and
+organic building blocks, the ML-COF toolkit successfully
+predicted viable synthetic conditions for structurally diverse
+COF systems. This performance highlights the reliability of the
+model in guiding COF synthesis and underscores its potential
+as a practical tool for the design and screening of novel COF
+materials.
+
+2.4.4. Outlook and Future Updates of the Tool. It is
+important to clarify that the current experimental validation
+focusing on imine-based COFs not due to methodological
+limitations, but as a rational choice based on data availability
+and experimental feasibility. Imine-based COFs represent the
+most extensively studied class, with abundant successful and
+
+failed records that enable robust model training. In addition,
+our current experimental platform is optimized for imine
+condensation reactions, while the synthesis and characterization of other linkage types (e.g., β-ketoenamine, hydrazone,
+and olefin-linked COFs) require specialized conditions that are
+not yet fully established in this work.
+
+Importantly, the generality of the proposed framework
+remains unaffected by this limitation. The core methodology,
+integrating success and failure data, feature engineering, and
+ML modeling, is independent of specific linkage chemistries.
+As long as sufficient structured data are available, the existing
+data processing pipeline and modeling strategies can be readily
+extended to other COF systems. For example, extending the
+framework to β-ketoenamine or hydrazone COFs would
+require incorporating additional descriptors tailored to their
+reaction mechanisms.
+
+Moreover, developing a high-throughput synthesis workflow
+to ensure balanced distribution of reaction parameters would
+complement the current retrospective data collection and
+further enhance model reliability.
+
+The current ML-COFs Toolkit (v1.0) operates as a static
+prediction system based on the curated data set from this
+study. While it provides reliable recommendations for synthesis
+conditions, it does not yet support real-time learning or online
+updates. To address this, a clear upgrade pathway has been
+designed. First, a user feedback mechanism will enable the
+collection of experimental outcomes (both successful and
+failed cases) into a structured community database. Second,
+periodic model retraining and version updates will be
+implemented to continuously expand the knowledge base.
+
+In the longer term, the toolkit can be enhanced with
+adaptive learning capabilities through the integration of active
+learning strategies. In this framework, the model can evaluate
+prediction uncertainty and guide users toward high-value
+experimental conditions, thereby accelerating the exploration
+of chemical space.
+
+Overall, the ML-COFs Toolkit is intended as a foundation
+for a data-driven synthesis paradigm. With continued
+community participation and data accumulation, it has the
+potential to evolve into a continuously improving platform for
+intelligent COF design and discovery.
+
+3. CONCLUSION
+In summary, we constructed a comprehensive data set
+comprising 1,822 in-house documented COF synthesis failures
+and 2,603 literature-reported successful cases. Through
+systematic data normalization and ML analysis, key factors
+governing COF synthesis outcomes were identified. The
+developed models significantly outperform traditional trialand-error approaches, achieving high predictive performance in
+solvent selection (Top-3 accuracy of 91%) and in reaction
+condition prediction (R2 = 0.9129 for temperature and 0.9596
+for reaction time), demonstrating strong reliability and
+robustness. Building upon these results, we developed an
+interactive ML-COFs toolkit that enables both protocol
+retrieval for known COFs and predictive design of synthesis
+conditions for novel structures. Experimental validation using
+eight structurally complex COFs confirmed the high accuracy
+and practical applicability of the proposed approach.
+
+Overall, this work establishes a data-driven framework that
+integrates failure-success knowledge with ML to guide COF
+synthesis. Beyond providing a valuable data resource, it offers a
+transferable strategy for rational condition design, reduces
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3949
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+reliance on empirical trial-and-error, and advances the
+development of intelligent and automated synthesis platforms
+for functional materials.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/jacsau.6c00493.
+
+The data of different reaction conditions are summarized
+in the lab notebook and literature for synthesized COFs
+(PDF)
+The code for extracting synthetic protocol paragraphs
+from relevant literature and classifying literature paragraphs using a decision tree model (XLSX)
+The code for extracting synthetic protocol paragraphs
+from relevant literature and classifying literature paragraphs using a decision tree model (XLSX)
+Predicted and listed the top eight ML-COFs synthesis
+schemes and the successful synthesis plan in the
+laboratory(PDF)
+■AUTHOR INFORMATION
+Corresponding Authors
+
+Wei Zhou −School of Chemistry and Chemical Engineering,
+
+Hainan University, Haikou 570228 Hainan;
+orcid.org/
+0000-0003-0006-0671; Email: weichou2023@
+hainanu.edu.cn
+Dong Zhai −Institute of Frontier Chemistry, School of
+
+Chemistry and Chemical Engineering, Shandong University,
+Qingdao 266237, P. R. China;
+orcid.org/0000-0003-
+3155-4607; Email: zhaidong@sdu.edu.cn
+Weiqiao Deng −Institute of Frontier Chemistry, School of
+
+Chemistry and Chemical Engineering, Shandong University,
+Qingdao 266237, P. R. China;
+orcid.org/0000-0002-
+3671-5951; Email: dengwq@sdu.edu.cn
+Xing Lu −School of Chemistry and Chemical Engineering,
+
+Hainan University, Haikou 570228 Hainan; Email: lux@
+hainanu.edu.cn
+
+Authors
+
+Bing Ma −School of Chemistry and Chemical Engineering,
+
+Hainan University, Haikou 570228 Hainan
+Qianqian Yan −School of Chemistry and Chemical
+
+Engineering, Hainan University, Haikou 570228 Hainan
+Junhao Wu −School of Chemistry and Chemical Engineering,
+
+Hainan University, Haikou 570228 Hainan
+Lipiao Bao −School of Chemistry and Chemical Engineering,
+
+Hainan University, Haikou 570228 Hainan;
+orcid.org/
+0000-0002-6308-1181
+Xinhui Lu −School of Chemistry and Chemical Engineering,
+
+Hainan University, Haikou 570228 Hainan
+Jixia Qiu −School of Chemistry and Chemical Engineering,
+
+Hainan University, Haikou 570228 Hainan
+Yuanyuan Zhu −School of Chemistry and Chemical
+
+Engineering, Hainan University, Haikou 570228 Hainan
+Xiao Wang −School of Chemistry and Chemical Engineering,
+
+Hainan University, Haikou 570228 Hainan
+Chengcheng Liu −Institute of Frontier Chemistry, School of
+
+Chemistry and Chemical Engineering, Shandong University,
+Qingdao 266237, P. R. China;
+orcid.org/0000-0003-
+2504-4627
+
+Sheng Zhang −School of Chemistry and Chemical
+
+Engineering, Hainan University, Haikou 570228 Hainan;
+
+orcid.org/0000-0001-9370-0548
+
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/jacsau.6c00493
+
+Author Contributions
+
++B.M. and Q.Y. contributed equally to this work.
+
+Notes
+
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+
+This work was financially supported by the National Key R&D
+Program of China (No. 2022YFA1503102), the National
+Natural Science Foundation of China (Grant Nos. 22401062,
+92261204, 22431005, and 22363004), the Innovational Fund
+for Scientific and Technological Personnel of Hainan Province
+(KJRC2023C10), the Hainan Provincial Natural Science
+Foundation of China (Grant Nos. 225QN212 and
+123RC396), and the Shandong Provincial Natural Science
+Foundation (No. ZR2025MS189). Additionally, we gratefully
+acknowledge the support from the Scientific Research Starting
+Foundation of Hainan University (Nos. KYQD(ZR)23171,
+KYQD(ZR)21141, and KYQD(ZR)23137). W.Q.D. gratefully
+acknowledge the support from Taishan Scholars Project (No.
+tspd20230601).
+■REFERENCES
+
+(1) Zhang, Z.; Jiang, Y.; Du, Y.; et al. Synergistic improvement in
+performance: recent advances and applications in hybrid MOF/COF
+materials. Coord. Chem. Rev. 2025, 544, No. 216970.
+
+(2) Zhu, Y.; Ai, Q.; Fang, Q.; et al. Photoinduced synthesis of
+polymer-coated covalent organic framework microspheres for highly
+efficient lithium recovery. Nano Energy 2024, 130, No. 110111.
+
+(3) Zhu, Y.; Liu, Y.; Ai, Q.; et al. In situ synthesis of lead-free halide
+perovskite−COF nanocomposites as photocatalysts for photoinduced
+polymerization in both organic and aqueous phases. ACS Mater. Lett.
+2022, 4, 464−471.
+(4) Jin, Y. H.; Li, M. H.; Yang, Y. W. Covalent organic frameworks
+for membrane separation. Adv. Sci. 2025, 12, No. 2412600.
+
+(5) Zhang, Y.; Yuan, X.; Zhu, X.; Zhang, D.; Liu, H.; Sun, B.
+Dandelion-like covalent organic frameworks with high-efficiency
+fluorescence for ratiometric sensing and visual tracking-by-detection
+of Fe3+. Anal. Chim. Acta 2023, 1239, No. 340671.
+
+(6) Lei, D.; Liao, L.; Qin, T.; et al. Reprogramming lung redox
+homeostasis by NIR driven ultra-small Pd loaded covalent organic
+framework inhibits NF-κB pathway for acute lung injury immunotherapy. Adv. Sci. 2025, 12, No. 2413697.
+
+(7) Tao, X.; Fang, Z. J.; Shao, R.; et al. Covalent organic framework
+nanohydrogel-based oxidase-mimicking nanozyme for photocatalytic
+antibacterial therapy. Angew. Chem. 2025, 137, No. e202513754.
+
+(8) Gruber, C. G.; Frey, L.; Guntermann, R.; Medina, D. D.; Cortés,
+E. Early stages of covalent organic framework formation imaged in
+operando. Nature 2024, 630, 872−877.
+
+(9) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, crystalline, covalent organic frameworks.
+Science 2005, 310, 1166−1170.
+
+(10) Qian, C.; Feng, L. L.; Teo, W. L.; et al. Imine and imine-derived
+linkages in two-dimensional covalent organic frameworks. Nat. Rev.
+Chem. 2022, 6, 881−898.
+
+(11) Jiang, C.; Jin, C.; Lv, Y.; et al. Topology-controlled chirality and
+spin selectivity in two-dimensional covalent organic frameworks. J.
+Am. Chem. Soc. 2026, 148, 2551−2562.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3950
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(12) Zhang, K.; Zheng, Y.; Chen, H.; et al. Dimensionality control of
+chiral covalent organic frameworks for enhanced asymmetric catalysis.
+Chem. Eng. J. 2025, 515, No. 163613.
+
+(13) Yang, L.; Sun, L.; Zhao, Y. L.; et al. Digital-intellectual design of
+microporous organic polymers. Phys. Chem. Chem. Phys. 2021, 23,
+22835−22853.
+(14) Pramudya, Y.; Mendoza-Cortes, J. L. Design principles for high
+H2 storage using chelation of abundant transition metals in covalent
+organic frameworks for 0−700 bar at 298 K. J. Am. Chem. Soc. 2016,
+138, 15204−15213.
+(15) Guan, Q.; Zhou, L.-L.; Dong, Y.-B. Metalated covalent organic
+frameworks: from synthetic strategies to diverse applications. Chem.
+Soc. Rev. 2022, 51, 6307−6416.
+
+(16) Liu, H.; Yu, M.; Xie, Z.; et al. Data-driven discovery of polar
+organic cocrystals: integration of machine learning and automated
+screening. J. Am. Chem. Soc. 2025, 147, 45523−45535.
+
+(17) Formalik, F.; Shi, K.; Joodaki, F.; Wang, X.; Snurr, R. Q.
+Exploring the structural, dynamic, and functional properties of metalorganic frameworks through molecular modeling. Adv. Funct. Mater.
+2024, 34, No. 2308130.
+(18) Luo, Y.; Bag, S.; Zaremba, O.; et al. MOF synthesis prediction
+enabled by automatic data mining and machine learning. Angew.
+Chem., Int. Ed. 2022, 61, No. e202200242.
+
+(19) Zhong, M.; Tran, K.; Min, Y. M.; et al. Accelerated discovery of
+CO2 electrocatalysts using active machine learning. Nature 2020, 581,
+178−183.
+(20) Liu, R. Y.; Tan, K. T.; Gong, Y. F.; et al. Covalent organic
+frameworks: an ideal platform for designing ordered materials and
+advanced applications. Chem. Soc. Rev. 2021, 50, 120−242.
+
+(21) David, N.; Sun, W. H.; Coley, C. W. The promise and pitfalls of
+AI for molecular and materials synthesis. Nat. Comput. Sci. 2023, 3,
+362−364.
+(22) Raccuglia, P.; Elbert, K. C.; Adler, P. D. F.; et al. Machinelearning-assisted materials discovery using failed experiments. Nature
+2016, 533, 73−76.
+(23) Wang, A. Y.-T.; Murdock, R. J.; Kauwe, S. K.; et al. Machine
+learning for materials scientists: an introductory guide toward best
+practices. Chem. Mater. 2020, 32, 4954−4965.
+
+(24) Liu, X. G.; Huang, D. L.; Lai, C.; et al. Recent advances in
+covalent organic frameworks (COFs) as a smart sensing material.
+Chem. Soc. Rev. 2019, 48, 5266−5302.
+
+(25) Ding, S.-Y.; Gao, J.; Wang, Q.; et al. Construction of covalent
+organic framework for catalysis: pd/COF-LZU1 in suzuki−miyaura
+coupling reaction. J. Am. Chem. Soc. 2011, 133, 19816−19822.
+
+(26) Fang, Q. R.; Wang, J. H.; Gu, S.; et al. 3D porous crystalline
+polyimide covalent organic frameworks for drug delivery. J. Am. Chem.
+Soc. 2015, 137, 8352−8355.
+
+(27) Li, Z. L.; Sheng, L.; Wang, H. C.; et al. Three-dimensional
+covalent organic framework with ceq topology. J. Am. Chem. Soc.
+2021, 143, 92−96.
+(28) Lin, G. Q.; Ding, H. M.; Chen, R. F.; Peng, Z. K.; Wang, B. S.;
+Wang, C. 3D porphyrin-based covalent organic frameworks. J. Am.
+Chem. Soc. 2017, 139, 8705−8709.
+
+(29) Mehr, S. H. M.; Craven, M.; Leonov, A. I.; Keenan, G.; Cronin,
+L. A universal system for digitization and automatic execution of the
+chemical synthesis literature. Science. 2020, 370, 101−108.
+
+(30) Hawizy, L.; Jessop, D. M.; Adams, N.; Murray-Rust, P.
+ChemicalTagger: a tool for semantic text-mining in chemistry. J.
+Cheminf. 2011, 3, 17.
+
+(31) Wan, S.; Gándara, F.; Asano, A.; et al. Covalent organic
+frameworks with high charge carrier mobility. Chem. Mater. 2011, 23,
+4094−4097.
+(32) Boyd, P. G.; Chidambaram, A.; García-Díez, E.; et al. Datadriven design of metal−organic frameworks for wet flue gas CO2
+capture. Nature. 2019, 576, 253−256.
+
+(33) Zhao, X. J.; Pachfule, P.; Thomas, A. Covalent organic
+frameworks (COFs) for electrochemical applications. Chem. Soc. Rev.
+2021, 50, 6871−6913.
+
+(34) Huang, X.; Sun, C.; Feng, X. Crystallinity and stability of
+covalent organic frameworks. Sci. China: Chem. 2020, 63, 1367−1390.
+
+(35) Wang, X.; Sun, L.; Zhou, W.; et al. Iron single-atom catalysts
+confined in covalent organic frameworks for efficient oxygen
+evolution reaction. Cell Rep. Phys. Sci. 2022, 3, No. 100804.
+
+(36) Zhang, Q.; Gao, S.; Guo, Y.; et al. Designing covalent organic
+frameworks with Co-O4 atomic sites for efficient CO2 photoreduction. Nat. Commun. 2023, 14, 1147.
+
+(37) Zhang, Z. H.; Schott, J. A.; Liu, M. M.; et al. Prediction of
+carbon dioxide adsorption via deep learning. Angew. Chem. 2019, 131,
+265−269.
+(38) Li, Z. J.; Xiao, G.; Yang, Q. Y.; Xiao, Y. L.; Zhong, C. L.
+Computational exploration of metal−organic frameworks for CO2/
+CH4 separation via temperature swing adsorption. Chem. Eng. Sci.
+2014, 120, 59−66.
+(39) Dong, J. Q.; Han, X.; Liu, Y.; Li, H. Y.; Cui, Y. Metal−covalent
+organic frameworks (MCOFs): a bridge between metal−organic
+frameworks and covalent organic frameworks. Angew. Chem., Int. Ed.
+2020, 59, 13722−13733.
+(40) Wang, X. T.; Lin, X. F.; Yu, D. S. Metal-containing covalent
+organic framework: a new type of photo/electrocatalyst. Rare Met.
+2022, 41, 1160−1175.
+(41) Li, P.; Zhang, N. X.; Li, X.; Tang, S. K. Silk nanofibril as
+nanobinder for preparing COF nanosheet-based proton exchange
+membrane. Green Energy Environ. 2023, 8, 915−926.
+
+(42) Pu, Y.; Zhao, M.; Liang, X.; et al. Growing ZIF-8 seeds on
+charged COF substrates toward efficient propylene-propane separation membranes. Angew. Chem., Int. Ed. 2023, 62, No. e202302355.
+
+(43) Xu, F. H.; Liang, B.; Liu, L. Q.; Hu, X. D.; Weng, B. C. Pd
+nanoparticle-decorated covalent organic frameworks for enhanced
+photocatalytic tetracycline hydrochloride degradation and hydrogen
+evolution. Chem. Commun. 2023, 59, 6387−6390.
+
+(44) Song, Y.; Chen, M.; Zhong, Z.; Liu, Z.; Liang, S.; Fang, G.
+Bilateral in-situ functionalization towards ah-scale aqueous zinc metal
+batteries. Nat. Commun. 2025, 16, 3142.
+
+(45) Gao, M.; Kou, J.; Xu, M.; Yuan, K.; Li, M.; Dong, Z. Electronrich Pt anchored on covalent triazine frameworks for the selective
+hydrogenation of halogenated nitrobenzenes. Green Chem. 2024, 26,
+3884−3902.
+(46) Xu, M.; Yu, S. S.; Li, W. R.; Li, C. Y.; Peng, Y. K.; Yu, F. T.
+Molecular engineering of donor−acceptor sp 2-carbon-linked
+covalent organic frameworks for enhancing photocatalytic hydrogen
+production. Polym. Chem. 2023, 14, 5133−5139.
+
+(47) Wang, R. T.; Yang, X. K.; Zhang, J. P.; et al. In-situ
+characterization technologies and theoretical calculations in carbon
+dioxide reduction: In-depth understanding of reaction mechanisms
+and rational design of electrocatalysts. Coord. Chem. Rev. 2025, 533,
+No. 216541.
+
+(48) He, M.; Wang, Y.; Ma, Y.; et al. Tailored metalloporphyrinbased three-dimensional covalent organic frameworks for enhanced
+photocatalytic CO2 reduction. J. Am. Chem. Soc. 2026, 148, 2511−
+2518.
+(49) Zhan, X.; Jin, Y.; Li, M.; et al. Precision reticular synthesis of
+anisotropic 2D metal−covalent organic frameworks as high-performance photocatalysts for CO2 reduction. Adv. Funct. Mater. 2026, 36
+(33), No. e30367.
+
+JACS Au
+pubs.acs.org/jacsau
+Article
+
+https://doi.org/10.1021/jacsau.6c00493
+
+JACS Au 2026, 6, 3939−3951
+3951
+
+Downloaded from pubs.​acs.​org/​jaaucr/​article-pdf/​6/​7/​3939/​66281270/​jacsau.​6c00493.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

@@ -1,0 +1,2592 @@
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1242
+
+nature synthesis
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+Machine learning-accelerated discovery of 
+covalent organic frameworks for hydrogen 
+peroxide photosynthesis
+
+Xiaoke Jia1,4, Li Chen1,4, Kun Xiong1, Yujie Wang1, Linjie Zhou1, Xiaohui Xu 
+  1, 
+Shuang Li 
+  1 
+, Mao Wang 
+  1 
+, Arne Thomas 
+  2 
+ & Chong Cheng 
+  1,3
+
+Covalent organic frameworks (COFs) are promising photocatalysts for 
+hydrogen peroxide (H2O2) production, yet their rational design remains 
+challenging. Although machine learning has advanced the prediction of 
+properties of porous materials, its application to COF-based photocatalysis 
+faces two major challenges: the representation of multilevel structural 
+features and the limited availability of training datasets. Here we present 
+a comprehensive computational framework, termed ‘information 
+co-evolution', that accelerates the discovery of efficient COF structures for 
+H2O2 photosynthesis. This framework integrates two pathways: to mitigate 
+data limitations, we introduce data augmentation techniques and ensemble 
+modelling; concurrently, to address the structural encoding challenge, 
+we introduce a cross-level feature fusion strategy that integrates these 
+fragment descriptors with mechanism-driven physical descriptors. These 
+strategies collectively reduced the validation root mean square error from 
+4.70 to 3.31. Among over 10,000 candidates, our framework can successfully 
+identify high-performance COFs for H2O2 photosynthesis, for example, 
+COF-343 achieves a H2O2 photosynthetic rate o­f 1­2,­97­8.7 μmol h−1 g−1. 
+The model interpretation further unveiled critical structural motifs, 
+offering information for the rational design of COF photocatalysts beyond 
+traditional trial-and-error methods.
+
+Hydrogen peroxide (H2O2) serves as both an environmentally benign 
+oxidant and an energy carrier, with broad applications ranging from 
+chemical manufacturing to energy technologies1-4 and an expected 
+value of US$15.4 billion by 20305,6. While current industrial production 
+via the anthraquinone process is energy-intensive and environmentally 
+taxing7-9, photocatalytic synthesis using only H2O, O2 and sunlight presents an attractive and sustainable alternative10-12. However, conventional 
+photocatalysts based on metal oxides, sulfides or carbon nitrides remain 
+constrained for H2O2 photosynthesis by narrow optical absorption
+
+profiles and inefficient charge separation13,14. Covalent organic frameworks (COFs) present a compelling solution through their precisely engineered π-conjugated systems, donor-acceptor (D-A) architectures and 
+exceptional chemical stability. The structural tunability of COFs enables 
+systematic optimization of photophysical properties and active sites for 
+enhanced photocatalytic performance15-18. Nevertheless, our analysis of 
+recently published studies reveals a pronounced performance gap (Fig. 1a 
+and Supplementary Table 1); about 77% of reported COF photocatalysts 
+demonstrate modest H2O2 production rates below 2,000 μmol h−1 g−1, and
+
+Received: 22 April 2025
+
+Accepted: 24 February 2026
+
+Published online: 25 March 2026
+
+Check for updates
+
+1College of Polymer Science and Engineering, State Key Laboratory of Advanced Polymer Materials, Sichuan University, Chengdu, China. 2Functional 
+Materials, Department of Chemistry, Technische Universität Berlin, Berlin, Germany. 3Department of Endodontics, State Key Laboratory of Oral 
+Diseases, National Clinical Research Center for Oral Diseases, West China Hospital of Stomatology, Sichuan University, Chengdu, China. 4These authors 
+contributed equally: Xiaoke Jia, Li Chen. 
+ e-mail: shuang.li@scu.edu.cn; wangmao@scu.edu.cn; arne.thomas@tu-berlin.de; chong.cheng@scu.edu.cn
+
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1243
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+
+largely reliant on trial-and-error synthesis23, limiting exploration to 
+only a fraction of the possible chemical space (Fig. 1b). Machine learning (ML) offers a promising method to navigate this complex design 
+landscape. By extracting hidden patterns from high-dimensional feature 
+spaces, ML can establish quantitative correlations between structural 
+descriptors and photocatalytic performance24-27. Recent advances 
+demonstrate ML's capability in predicting key properties of diverse 
+porous materials, including adsorption characteristics, optoelectronic 
+behaviour and framework stability28-33. These successes suggest that 
+ML may similarly accelerate the discovery of efficient COF structures 
+for H2O2 photosynthesis.
+
+However, despite these advancements, several challenges arise 
+when developing ML models for COF photocatalysts. A critical challenge
+
+only 4% exceed 6,000 μmol h−1 g−1. This striking disparity underscores the 
+critical challenge and urgent need to develop innovative COF materials 
+capable of achieving efficient H2O2 photosynthesis.
+
+The development of high-performance COF photocatalysts 
+faces fundamental challenges rooted in both mechanistic complexity and structural diversity. Photocatalytic H2O2 generation involves 
+intricate photophysical processes, including light harvesting, charge 
+separation and competing redox pathways. These nonlinear photonicelectronic-chemical couplings have hindered the establishment of 
+quantitative structure-performance relationships to guide rational 
+material design19,20. Furthermore, the vast combinatorial space of possible COF structures, with numerous linker and node variations, creates an enormous design challenge21,22. Current approaches remain
+
+Literature review
+
+a
+
+COF for H2O2 photosynthesis
+
+0
+
+2,000
+
+4,000
+
+6,000
+
+8,000
+
+10,000
+
+12,000
+
+14,000
+
+16,000
+
+18,000
+
+0
+
+30
+
+60
+
+90
+
+120
+
+150
+
+180
+161
+
+70
+
+27
+14 13
+2
+4
+3
+0
+2
+0
+1
+1
+0
+0
+0
+0
+1
+
+Count
+
+H2O2 yield (µmol h-1 g-1)
+
+<2,000
+<4,000
+<6,000
+>6,000
+77.3%
+
+13.7%
+
+5%
+4%
+
+×  Time-consuming
+
+×   High cost
+
+Trial-and-error approach
+
+√  Time-saving
+
+√  Cost-effective
+
+ML-assisted approach
+
+Exploration of chemical space
+
+Data 
+collection
+
+Performance
+
+evaluation
+
+Unexplored (>10,000)
+
+Explored (<200)
+
+×
+√
+
+b
+
+Limited dataset
+
+√   Data augmentation
+
+Multilevel encoding difficulty
+
+√   Cross-level feature fusion
+
+c
+d
+e
+Experimental noise
+
+Ref.38
+
+Ref.39
+
+0
+
+300
+
+600
+
+900
+
+1,200
+
+1,500
+
+Ref.38
+
+Ref.39
+
+Ref.38
+
+Ref.40
+
+H2O2 yield (µmol h-1 g-1)
+
+√   Ensemble model
+
+…
+…
+
+…
+
+y1
+
+…
+
+…
+
+y2
+
+…
+
+…
+
+y10
+
+¯y
+
+P D F
+P D F
+P D F
+
+Increased processing efficiency
+Enhanced model stability
+Enhanced predictive accuracy
+
+Unfavourable
+ Favourable
+
+Tertiary structure
+Secondary structure
+
+Primary structure
+
+Physics-informed descriptors
+
+10
+2
+10
+3
+10
+4
+10
+5
+
+Database type
+
+Collected COFs
+
+Curated COFs
+
+CoRE COFs
+
+Hypo COFs
+
+ReDD-COFFEE
+268,687
+
+69,840
+
+1,242
+
+871
+
+165
+
++
+
+N
+OH
+
+OH
+
+HO
+
+N
+
+OH
+
+OH
+
+HO
+
+N
+
+OH
+
+OH
+
+HO
+
+N
+
+N
+N
+
+Structure 1
+Structure 2
+Structure 3
+
+Fig. 1 | Design and implementation of the ML methodology for designing COF 
+photocatalysts. a, Data collection and performance statistical analysis of COF 
+for H2O2 photosynthesis. b, Comparison of ML-assisted approach with traditional 
+experimental trial-and-error approaches. c-e, Key challenges and proposed 
+solutions in applying ML to accelerate the discovery of innovative and efficient
+
+COF structures for superior H2O2 photosynthesis, multilevel encoding difficulty 
+(c), limited dataset (d), experimental noise (e). In d, the data were obtained from 
+several established COF databases, including: Curated COFs (last updated 1 July 
+2022)68, CoRE COFs (2024 version)52, hypo COFs69 and ReDD-COFFEE70. Update 
+dates are provided where available.
+
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1244
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+
+lies in effectively encoding the multilevel structural features of COFs, 
+namely, the primary structure (intramolecular atomic arrangement), 
+secondary structure (in-plane covalent bonding structure) and tertiary structure (three-dimensional (3D) stacking configurations), into 
+machine-readable numerical descriptors34,35 (Fig. 1c). While sophisticated 3D-equivariant models have emerged as a frontier approach 
+by learning multilevel representations from explicit geometries36, 
+these state-of-the-art methods still fundamentally rely on 3D inputs 
+that are precisely the bottleneck for extended systems like COFs. For 
+COFs, this challenge is particularly acute: the diversity of 3D stacking 
+conformations, such as interlayer slippage and distortions, renders 
+high-fidelity tertiary structure modelling computationally intensive37. 
+Second, regarding the data input used to train ML models, we conducted 
+a systematic review of literature-reported datasets and identified two 
+primary limitations as illustrated by Fig. 1d,e: (1) the limited number 
+of experimental data samples poses substantial challenges to model 
+accuracy and generalizability; (2) variability in reported photocatalytic 
+performance for identical COF structures introduces noise, compromising model reliability38-40. These data constraints may fundamentally limit the predictive accuracy of current ML approaches for COF 
+photocatalyst discovery.
+
+Here, to address the above two critical challenges and fully leverage the potential of ML, we developed a comprehensive computational 
+framework to accelerate the discovery of innovative and efficient COF 
+structures for superior H2O2 photosynthesis (Fig. 1c-e). Our approach 
+introduces a cross-level feature fusion strategy that efficiently encodes 
+the multilevel structural features of COFs without computationally 
+expensive tertiary structure modelling. By focusing on representative molecular fragments and incorporating carefully selected, 
+physics-informed descriptors relevant to photocatalysis (for example, 
+charge disparity, MolLogP, bandgap and band positions), we capture 
+essential physicochemical features that partially reflect tertiary structural effects, thereby enhancing model accuracy while ensuring both 
+computational efficiency and interpretability. This strategy leverages 
+physicochemical information closely aligned with key photocatalytic 
+processes, including light absorption, charge separation and surface 
+reactions, to compensate for the lack of chemical intuition in isolated 
+molecular fragment descriptors. In parallel, data-level enhancements 
+are implemented through data augmentation and ensemble modelling. 
+Augmentation addresses data scarcity, while ensemble methods reduce 
+the impact of experimental noise, collectively improving generalization. These iterative, feedback-driven adjustments enrich the features 
+and optimize the data and models, thereby enhancing both predictive 
+accuracy and interpretability, which forms a cycle we term ‘information 
+co-evolution'. In fact, the concept of co-evolution has been adopted in 
+artificial intelligence and information science to describe the evolution 
+of different information sources or model components through mutual 
+feedback41. Applying this framework reduced validation errors sequentially from 4.70 to 3.85, and finally to 3.31. Our model successfully 
+identified high-performing COFs from over 10,000 candidates, including COF-343 (12,978.7 μmol h−1 g−1), COF-2835 (11,767.9 μmol h−1 g−1), 
+COF-2449 (9,058.5 μmol h−1 g−1) and COF-8484 (6,431.9 μmol h−1 g−1). 
+Interpretability analysis further revealed key structural motifs that 
+govern photocatalytic efficiency. This ML-guided strategy marks a shift 
+away from conventional trial-and-error approaches, offering rational 
+design for advanced COF photocatalysts.
+
+Results
+ML-driven workflow
+To construct the ML model, we first compiled a database from 55 
+manually screened research papers, including COF descriptors and 
+their corresponding photocatalytic yields (μmol h−1 g−1) (Fig. 2a). Due 
+to the skewed distribution of photocatalytic yields, normalization 
+was used before data training (Supplementary Fig. 1). The descriptor 
+framework integrates three core components: structural information,
+
+reaction conditions and physics-informed descriptors. As for structural information, the structures of COFs were transformed into small 
+molecular structures composed of their repeat units. These molecular 
+structures were encoded using the Simplified Molecular Input Line 
+Entry System (SMILES)42 and further converted into count Morgan 
+fingerprinting43, implemented in RDKit44 (Supplementary Fig. 2). For 
+reaction conditions, three key parameters were considered: types of 
+sacrificial agent (one-hot encoding), sacrificial agent ratio and oxygen 
+gas ratio. Similarly, for physics-informed descriptors, three physicochemical properties, band structures (quantified by bandgap), charge 
+separation (quantified by charge disparity) and hydrophilicity (quantified by MolLogP), were carefully selected.
+
+Based on this dataset, we conducted a systematic quantitative 
+benchmark comparison with several advanced architectures, including a standard deep neural network (DNN), a graph neural network, a 
+Transformer-based model and a self-supervised pretraining framework 
+(ChemBERTa)45. The results indicate that the baseline DNN (model 1, test 
+root mean square error (RMSE) 3.99) achieved the best initial performance on this small-sample COF dataset, substantially outperforming 
+the graph neural network (test RMSE 4.32), Transformer (test RMSE 4.21) 
+and ChemBERTa framework (test RMSE 5.61) (Supplementary Fig. 3 and 
+Supplementary Tables 2-5). Building upon the DNN, we further developed a unified computational framework (Fig. 2b) that integrates structural information, reaction conditions and physicochemical descriptors 
+as input features for predicting H2O2 yield, achieving an RMSE of 3.52 on 
+the test set (model 3; Supplementary Fig. 4). However, the model's applicability can be constrained by the lack of direct bandgap information 
+for new input structures, as experimental acquisition requires material 
+synthesis, which is impractical for large-scale screening.
+
+To address this limitation, we further trained a surrogate random 
+forest (RF) model using the existing dataset (Fig. 2c). This model predicts the conduction band (CB) and valence band (VB) positions based 
+on COF structures and subsequently calculates the corresponding 
+bandgap values. The bandgap predictions demonstrate strong agreement with experimental measurements, with the CB model achieving 
+an RMSE of 0.29 and the VB model an RMSE of 0.36 on the test set 
+(Supplementary Fig. 5). By integrating the performance prediction 
+model (Fig. 2b) with the bandgap generation model (Fig. 2c), we established a unified framework (Fig. 2d) capable of predicting H2O2 yield for 
+any newly screened COF structures. To enhance the model's robustness, 
+an ensemble approach was adopted by integrating ten independently 
+trained models. The training process is described in detail in the Methods. Finally, the top-ranked COF structures, selected on the basis of 
+predefined screening criteria, were experimentally validated to assess 
+their actual H2O2 production performance.
+
+Model optimization for model improvement
+To address challenges in ML model development and enhance prediction accuracy, we implemented an optimization framework composed 
+of complementary data-level and feature-level enhancement strategies 
+(Fig. 3). In the data-level pathway, given the limited availability of COF 
+structures in reported studies, structural augmentation was used to 
+expand the dataset. Specifically, we generated multiple chemically 
+equivalent structures with varied representations. Feature vectors were 
+constructed for several equivalent structures, increasing the original 
+molecular samples to around 1,000 (Fig. 3a and Supplementary Figs. 6 
+and 7). This strategy enhanced the diversity of the training set, enabling the model to better capture underlying molecular patterns and 
+features, even with a limited dataset (Supplementary Fig. 8).
+
+However, model feedback showed that, although this data-level 
+optimization (data augmentation and ensemble methods) improved 
+accuracy and robustness, it provided limited gains in mechanistic 
+interpretability. To address this, we introduced a feature-level optimization via a cross-level feature fusion strategy. Current COF descriptors 
+depend on primary molecular fragment information, lacking accurate
+
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1245
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+
+modelling of tertiary structure, which limits their applicability in predicting photocatalytic performance. To compensate for the absence 
+of explicit tertiary-structure representation without resorting to computationally expensive 3D modelling, we selectively integrated representative molecular-fragment features with photocatalysis-relevant 
+physics-informed descriptors, such as bandgap, band positions, charge 
+disparity and MolLogP (Supplementary Fig. 9). These descriptors partially capture properties associated with the tertiary structures of COFs. 
+All these physicochemically meaningful descriptors are intrinsically 
+linked to the key photocatalytic processes, including light absorption, 
+charge separation and surface reactions. This targeted fragmentdescriptor fusion constitutes the feature-level optimization in our 
+framework and underpins the proposed ‘information co-evolution' 
+mechanism, resulting in concurrent improvements in predictive accuracy and mechanistic interpretability.
+
+The bandgap (Fig. 3b) represents the energy difference between 
+the CB and the VB of a COF photocatalyst, determining the range of the 
+light spectrum the photocatalyst can absorb, and plays a crucial role 
+in determining the performance of photocatalysts46-48. The collected 
+bandgap data (Fig. 3e) indicate that the CB positions of all structures 
+are above 0.68 eV, suggesting that H2O2 photosynthesis is kinetically 
+feasible. In addition, most CB positions are above −0.33 eV, indicating 
+the potential for a two-step oxygen reduction reaction pathway: photoexcited electrons initially reduce oxygen to superoxide (O2⋅−), which 
+subsequently reacts further to form H2O2. Moreover, the intramolecular
+
+polarity of COFs, which facilitates free charge separation, is strongly 
+associated with the presence of D-A structures. These structures play 
+a crucial role in influencing H2O2 photosynthesis49. Inspired by this, we 
+define charge disparity as the difference between the maximum partial 
+charge (MaxPartialCharge) and the minimum partial charge (MinPartialCharge), as computed using RDKit (Fig. 3c). The photocatalytic 
+performance versus charge disparity fitting curve reveals a positive 
+correlation between the H2O2 generation rate and charge disparity 
+(Fig. 3f). In addition, the MolLogP value, computed via RDKit, provides 
+molecular-level hydrophobicity information. A lower MolLogP value 
+suggests a reduced hydrophobicity, which may contribute to improved 
+dispersion of the COF in aqueous media50, thereby enhancing H2O2 
+photosynthesis (Fig. 3d). The fitting data show a negative correlation 
+between photocatalytic performance and MolLogP (Fig. 3g), consistent 
+with our previous analysis.
+
+Comparison of learning curves before and after these enhancements shows a progressive optimization of model performance as 
+information co-evolved across data-level (data augmentation and 
+ensemble optimization) and feature-level (descriptor-fragment 
+fusion) pathways (Fig. 3h and Supplementary Fig. 10). Following this 
+co-evolution process, the final validation error decreased from 4.70 to 
+3.85, and further to 3.31 (Fig. 3i). These results confirm that integrating 
+data-level and feature-level enhancements outperforms models relying 
+solely on primary structural information, quantitatively validating the 
+effectiveness of the underlying information co-evolution mechanism.
+
+...
+
+Structure
+Reaction conditions
+Physics-informed descriptors
+Performance
+
+...
+
+1
+
+299
+
+...
+
+BA
+H2O fraction
+
+(v/v)
+EA
+Gas
+
+1
+0
+0
+0.7
+O2
+
+0
+0
+1
+0.9
+Air
+
+0
+0
+0
+1
+O2
+
+Sacrificial agent
+
+Potential
+
+(V versus NHE pH = 0)
+
+CB
+
+O2/·O2
+
+-  -0.33 eV
+
+H2O/O2 1.23 eV
+
+O2/H2O2 0.68 eV
+VB
+
+MolLogP
+
+Charge
+disparity
+
+e-
+
+h+
+
+H2O2 yield
+
+Time
+
+H2O2 yield
+(µmol h-1 g-1)
+
+Structure
+
+Reaction conditions
+
+Prediction
+
+model
+(training)
+
+H2O2 yield
+(µmol h-1 g-1)
+
+Structure
+
+Generation
+
+model
+(trained)
+
+Reaction
+conditions
+
+Performance
+
+prediction 
+and screening
+
+Experimental evaluation
+
+Xenon lamp
+
+Oxygen input
+
+COF and solvent
+
+a
+
+b
+c
+
+d
+
+Structure
+...
+
+CB
+
+VB
+
+Result 1
+Result 2
+Result N
+
+Voting or averaging
+
+Generation
+
+model
+(training)
+
+Prediction
+
+model
+(training)
+
+Physics-informed descriptors
+
+Physics-informed
+
+descriptors
+
+Fig. 2 | Overview of the ML-assisted de novo design of photocatalytic COF 
+structures. a, Database construction: structural and physics-informed 
+descriptors of 165 COFs, along with their corresponding photocatalytic H2O2 
+yields under various reaction conditions. BA, benzyl alcohol; EA, ethanol; NHE, 
+normal hydrogen electrode. b, The prediction model integrates structural
+
+information, reaction conditions and physics-informed properties as inputs 
+to predict H2O2 yield. c, Bandgap information generation model based on 
+COF structures. d, The combined model is used to predict the constructed 
+database and synthesize the predicted COF with optimal structure, followed by 
+experimental evaluation.
+
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1246
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+
+Understanding the key factors for photocatalysis
+Identifying the critical factors governing photocatalysis is fundamental for developing high-performance COF photocatalysts. By 
+combining multiscale model interpretation (spanning monomer-level 
+structures to physics-informed descriptors), we demonstrate how 
+specific molecular features and key descriptors collectively enhance 
+photocatalytic activity, establishing design principles for targeted 
+COF synthesis. To elucidate the underlying ML models targeted for
+
+these materials, we performed a model explanation at both the monomer and descriptor scales (Fig. 4). On the monomer scale, due to 
+the abundant dataset, our primary focus was on imine-linked COFs51 
+(Supplementary Figs. 11 and 12). By combining amine and aldehyde 
+monomers sourced from literature and the CoRE COF database52, we 
+constructed a prediction database containing 10,881 potential COF 
+structures (Fig. 4a). The monomers used in the dataset are illustrated 
+in Supplementary Figs. 13 and 14.
+
+Structure
+Representation
+Augmentation
+
+Small molecules
+Mogan fingerprint
+Structural equivalents
+
+a
+
+Periodic structure
+
+b
+
+CB
+
+VB
+
+Eg
+
+eee-
+
+h+
+h+
+h+
+
+ORR
+
+WOR
+
+Excitation
+
+Ehv > Eg
+
+Band structure
+i
+
+c
+
+Charge separation
+ii
+
+Strong coupling effect
+
+Strong separation
+
+Weak separation
++
+-
+
+++
+--
+
+e-
+
+e-
+
+e-
+
+h+
+
+h+
+
+h+
+
+MaxPC (+)
+MinPC (-) = charge disparity
+
+d
+
+WOR
+
+ORR
+
+Water/O2
+
+COFs
+
+Aggregate
+
+Disperse
+
+High MolLogp
+Low MolLogp
+
+Hydrophilicity
+iii
+
+e
+f
+
+3
+
+2
+
+1
+
+0
+
+-1
+
+-2
+
+-3
+CB
+VB
+
+Potential (V versus NHE, pH 0)
+
+O2/H2O2  0.68 eV
+H2O/O2  1.23 eV
+.O2
+
+-/H2O2  1.44 eV
+H2O/H2O2 1.76 eV
+H2O/.OH   2.73 eV
+
+O2/.O2
+
+-  -0.33 eV
+
+H2O2 yield (µmol h-1 g-1)
+
+<0.43
+0.43-0.56 0.56-0.69
+>0.69
+
+0
+
+1,000
+
+2,000
+
+3,000
+
+4,000
+
+5,000
+
+COF index
+
+H2O2 yield (µmol h-1 g-1)
+
+<7
+7-14
+>21
+14-21
+
+0
+
+1,000
+
+2,000
+
+3,000
+
+4,000
+
+5,000
+
+0
+3,000
+6,000
+9,000
+12,000
+15,000
+
+14
+
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+RMSE loss
+
+Epoch
+
+4.0
+
+5.0
+
+3.0
+
+Model 1
+
+Model 3
+
+Model 2
+
+RMSE loss
+
+Model 1
+Model 2
+Model 3
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+Train
+
+Validation
+h
+
+Model 1: S
+S: structure 
+SA: structure augmentation 
+PD: physical descriptors 
+Model 2: S + SA
+Model 3: S + SA + PD
+
+Model validation
+Model train
+
+1
+2
+3
+1
+2
+3
+
+4.70
+
+2.35
+1.90
+
+3.85
+
+3.31
+
+0.88
+
+i
+
+g
+
+Fig. 3 | Model optimization for model improvement. a, Schematic diagram 
+of data augmentation via chemically equivalent structures. b-d, Schematic 
+illustrations of the physical meanings of the bandgap (b), charge separation 
+descriptor (c) and hydrophilicity descriptor (d). Eg, band gap energy; Ehv, photon 
+energy of incident light; ORR, oxygen reduction reaction; WOR. water oxidation 
+reaction. e, Distribution of COF CB and VB positions. f,g, Correlation between
+
+charge disparity, MolLogP and experimental H2O2 yield. The centre line indicates 
+the mean; box limits denote the upper (Q3) and lower (Q1) quartiles; whiskers 
+extend to 1.5× the interquartile range (IQR); and all data points are shown 
+(n numbers from left to right for f: 161, 31, 73 and 34; for g: 125, 159, 11 and 4). 
+h, Comparison of learning curves for different models. i, RMSE loss for models 
+trained with different processing methods.
+
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1247
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+
+Collection
+Reaction
+
+Amino monomer
+
+Aldehyde monomer
+
+= -NH2
+= -CHO
+
+A
+
+B
+
+...
+
+...
+
+...
+
+...
+
+...
+
+...
+
+......
+
+B1
+
+B2
+
+B117
+
+A1
+A2
+A93
+a
+
+P D F
+P D F
+P D F
+
+CoRE COFs
+
++
+
+Literature
+
+b
+A73
+A68
+A35
+A52
+A46
+A2
+A39
+A82
+A45
+A13
+B109
+
+B117
+
+B67
+
+B29
+
+B50
+
+B20
+
+B92
+
+B96
+
+B112
+
+B18
+
+B113
+
+B17
+
+c
+A73
+A25
+A26
+A5
+A34
+A87
+A33
+A21
+A30
+A68
+
+B117
+
+B3
+
+B70
+
+B106
+
+B101
+
+B115
+
+B57
+
+B16
+
+B73
+
+B109
+
+d
+
+e
+
+High
+
+Feature value
+
+Low
+0
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+1.2
+
+1.4
+
+1.6
+
+SHAP value
+
+Gas
+
+Ratio
+
+750
+
+Band gap
+
+H2O/BA
+
+H2O/EA
+
+H2O/IPA
+
+683
+
+CB
+
+1308
+
+1142
+
+1775
+
+725
+
+-6
+-4
+-2
+0
+2
+4
+6
+8
+10
+SHAP value (impact on model output)
+
+-8
+12
+
+H2O/EA
+
+H2O/BA
+
+683
+
+H2O/IPA
+
+1,308
+
+1,142
+
+725
+
+1,775
+
+Band gap
+
+Gas
+
+Ratio
+
+750
+
+CB
+
+750
+
+1,142
+
+1,308
+
+725
+1,775
+
+683
+
+f
+g
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+log of yield rate
+
+S
+
+S
+
+S
+
+O
+
+O
+O
+
+S
+
+O
+
+O
+
+O
+
+S
+S
+
+O
+
+O
+
+S
+
+N
+
+O
+
+O
+
+N
+
+S
+
+O
+
+O
+
+N
+
+N
+
+S
+
+S
+
+O
+
+S
+
+S
+
+O
+
+O
+
+O
+
+N
+S
+
+N
+
+O
+
+O
+
+O
+
+O
+
+O
+
+O
+O
+
+O
+
+O
+
+O
+
+O
+
+O
+
+N
+
+N
+
+O
+
+O
+
+O
+
+O
+
+N
+N
+O
+O
+
+B109
+B16
+B57
+B101
+B73
+
+B70
+B117
+B106
+B3
+B115
+
+N N
+
+NH2
+H2N
+
+N
+
+N
+
+NH2
+H2N
+N
+
+N
+
+N
+
+N
+
+N
+N
+
+N
+
+NH2
+
+NH2
+H2N
+
+N
+N
+
+NH2
+
+H2N
+NH2
+N
+
+H2N
+NH2
+
+NH2
+
+N
+
+N
+
+N
+
+NH2
+
+H2N
+NH2
+
+S
+
+S
+H2N
+
+NH2
+
+O O
+
+O
+
+O
+
+S
+
+O
+
+O
+H2N
+
+NH2
+
+O
+O
+
+O
+O
+
+H2N
+NH2
+
+NH2
+
+NH2
+H2N
+
+F
+F
+
+F
+
+F
+F
+
+F
+
+A25
+A26
+A5
+A87
+A21
+
+A30
+A34
+A33
+A68
+A73
+
+N
+
+N
+
+N
+
+S
+
+S
+
+S
+
+O
+
+O
+
+O
+
+Fig. 4 | Model analysis to reveal key factors for photocatalysis. a, Construction 
+of the prediction database through a free combination of amine and aldehyde 
+monomers. b,c, Heatmaps of predicted performance for the entire database 
+(b) and top ten monomers (c). Each cell represents the average performance of ten 
+models; rows and columns are ranked by the overall average performance of each
+
+monomer across all combinations. d,e, Structures of the top ten amine (d) and 
+aldehyde (e) monomers. f, SHAP summary plot showing descriptor importance 
+ranking (vertical axis) versus impact magnitude (horizontal axis), with point colours 
+representing feature values. g, Corresponding SHAP bar plot quantifying mean 
+absolute contributions, with top-ranking molecular fragment structures annotated.
+
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1248
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+
+We then applied the previously trained model to predict the 
+photocatalytic performance of these structures. As shown in Fig. 4b, 
+each pixel represents a unique COF structure formed by a specific 
+combination of amine and aldehyde monomers, with all monomers 
+ranked according to their average H2O2 production rates. Figure 4c 
+provides an enlarged view displaying the top ten amine monomers 
+and top ten aldehyde monomers in the ranking, along with their corresponding structural labels. The top ten high-performance amine and 
+aldehyde structures are shown in Fig. 4d,e. Among amine monomers, 
+nitrogen-doped aromatic rings (A25, A26, A5, A21, A30 and A87) exhibit 
+excellent performances in H2O2 photosynthesis. The high electronegativity and lone electron pairs of nitrogen atoms modulate the COF band 
+structure, creating local asymmetry in electron density and enhancing 
+material polarity, thereby promoting electron-hole pair separation53-55. 
+Sulfonamide compounds (A34 and A33) with sulfone groups improve 
+electron-hole pair separation and protonation, thereby increasing 
+H2O2 production efficiency56. Quinone compounds (A68) feature highly 
+conjugated π-electron systems that enhance light absorption, with 
+quinone groups (C=O) acting as strong redox functional groups in 
+photocatalytic reactions57. Fluorinated aromatic amines (A73) combine 
+the functionalities of amine and fluorine atoms, optimizing band structures, enhancing light absorption and promoting charge separation58.
+
+Aldehyde monomers include thiophene-based (B109, B16, B57 
+and B101), thiazole-based (B73, B70 and B117), long ether-chain-based 
+(B106), pyridine-based (B3) and phenanthroline-based (B115). 
+Thiophene-based monomers (B109, B16, B57 and B101) enhance light 
+absorption through electron aggregation, aided by lone-pair electrons 
+on sulfur atoms49, and triazine nitrogen atoms in B101 achieve similar 
+effects. Thiazole-based monomers, such as B70 and B73, feature oxygen 
+adsorption capabilities, reducing energy barriers and facilitating mass 
+transfer59, while the benzothiazole group in B117 promotes electronhole pair separation through its electron-withdrawing effect60. B106's 
+long ether-chain structure improves charge separation and transport by 
+reducing interlayer stacking distances and forming a hydrogen-bonding 
+network61. B3 and B115 contribute to the formation of ionic COFs, thus 
+enhancing reaction kinetics62. Bipyridine-based COFs, including B3, 
+show promise as photocatalysts through pyridine nitrogen protonation, 
+accelerating reactions39,63. Similarly, the ionization of nitrogen atoms 
+in B115 promotes the photosynthesis of H2O2 (ref. 39).
+
+To analyse the impact of descriptors on the photocatalytic performances of COF structures in more detail, we used the Shapley Additive 
+Explanations (SHAP)64 method to seek out the effect of structural, 
+physics-informed information and reaction conditions descriptors. 
+Figure 4f,g shows the SHAP summary plot and SHAP values of the model 
+trained on the initial dataset split, revealing the influence of the top key 
+descriptors on the model's performance predictions. Results highlight 
+the substantial influence of gas and sacrificial agent ratios and types, 
+which are closely tied to the chemical principles of photocatalysis. 
+Oxygen, a key reactant in H2O2 production, notably impacts photocatalytic performance, while sacrificial agents affect the efficiency of 
+electron-hole pair transfer and determine reaction pathways and rates. 
+The CB and VB positions are highly ranked, consistent with prior analyses, emphasizing the importance of physics-informed descriptors.
+
+Among the structural features, the 750-bit molecular fragment, 
+which consists of a benzene ring connected to a nitrogen-containing 
+heterocycle, has the highest absolute SHAP value. This structure 
+reduces the bandgap, enhances visible light absorption and promotes 
+electron-hole pair separation while optimizing the adsorption and activation of target molecules. The 1,308-bit, 1,775-bit, 725-bit and 750-bit 
+fragments consistently demonstrate the beneficial effects of nitrogen 
+atom doping on the overall photocatalytic performance. Moreover, 
+the 1,142-bit fragment represents a common trihydroxy trialdehyde 
+structure, where the hydroxyl units may facilitate electron transfer, 
+reduce electron-hole recombination and thereby enhance photocatalytic efficiency. By contrast, two connected benzene rings (a 683-bit 
+fragment) exhibit symmetrical charge distribution, which hinders electron-hole pair separation and oxygen molecule adsorption, thereby 
+limiting photocatalytic performance. Models trained on other dataset 
+splits produced similar SHAP impact plots (Supplementary Fig. 15), 
+further confirming the model's stability and the relevance of selected 
+descriptors in photocatalytic performance prediction.
+
+High-throughput screening and experimental validation
+Model prediction and validation were performed using a previously 
+constructed COF dataset consisting of approximately 10,000 COF 
+structures. Dimensionality reduction via t-distributed stochastic neighbour embedding (t-SNE) enabled us to visualize the structural diversity 
+landscape of the constructed dataset in comparison with the collected 
+experimental data. A broader distribution was observed for the constructed dataset. Most COFs exhibited relatively low predicted H2O2 
+yields, highlighting the challenges in designing high-performance COFs 
+in this field (Fig. 5a). However, several promising regions were identified where potential COFs may exist. Our ensemble model not only 
+makes precise predictions of H2O2 yield but also quantifies the associated prediction uncertainty (denoted as the standard deviation of ten 
+separate models). A clear positive correlation was observed between 
+the average predicted photocatalytic performance and the standard 
+deviation (Fig. 5b,c), suggesting that COFs with higher predicted performance tend to exhibit greater uncertainty. This trend is plausible, as 
+high-performance COFs often occupy sparsely populated regions of the 
+design space, where the lack of similar structures inherently increases 
+the uncertainty of their predictions. To balance predictive photocatalytic activity, diversity and availability, we selected and synthesized 
+eight COF structures to validate our model (Supplementary Fig. 16). 
+In particular, COF-343, COF-2449, COF-2835 and COF-8484 exhibited 
+excellent performance that closely matched the model's predictions, 
+demonstrating its outstanding generalization capability in uncharted 
+chemical space (Supplementary Fig. 17).
+
+Scanning electron microscopy (SEM) images show that COF-343 
+and COF-8484 adopt a rod-like morphology, whereas COF-2449 and 
+COF-2835 form spherical structures (Fig. 5d and Supplementary Fig. 18). 
+Powder X-ray diffraction (XRD) patterns exhibit sharp, intense peaks, 
+indicative of high crystallinity (Fig. 5e and Supplementary Fig. 18), 
+which is further examined by the high-resolution transmission electron 
+microscopy (Supplementary Fig. 19). Brunauer-Emmett-Teller measurements indicate that these COF structures exhibit porous structure
+
+Fig. 5 | COF structure prediction and experimental validation on H2O2 
+photosynthesis. a, t-SNE distributions of the prediction database and literature 
+database were obtained through dimensionality reduction using molecular 
+fragment representations. b, The performance of the final prediction model 
+was evaluated through 10-fold validation, and the average performance and 
+corresponding standard deviation (s.d.) were calculated. c, The structures 
+corresponding to the indices highlighted in b. d,e, Experimentally obtained 
+and Pawley-refined XRD patterns, along with corresponding SEM images 
+and structural schematics, for COF-343 and COF-8484. f, Comparison of 
+photocatalytic H2O2 yield of COF-343, COF-2449, COF-2835 and COF-8484 
+with the state-of-the-art photocatalysts; the detailed structure and material
+
+information is listed in Supplementary Table 8. g, Comparison of predicted and 
+experimental performances, illustrating the structure-activity relationship 
+based on D-A pairing mechanisms. Predicted values are shown as mean ± s.d. 
+(n = 10 independent predictions); experimental values are single measurements 
+(shown without error bars). h, Comparison of prediction results from different 
+models and experimental (Exp) results. Box plots summarize n = 10 independent 
+predictions (centre line, mean; box, Q1-Q3; whiskers extend to 1.5× the 
+interquartile range); points indicate individual predictions. The experimental 
+result is presented as a single value. i,j, The SHAP force analysis plots for COF-343 
+(i) and COF-2450 (j).
+
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1249
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+
+a
+
+s.d. (µmol h-1 g-1)
+
+b
+
+c
+
+g
+h
+
+i
+5
+10
+15
+20
+25
+30
+40
+35
+
+Morgan 1,620 = 3
+Morgan 103 = 3
+Morgan 1,123 = 3
+Morgan 1,645 = 3
+Morgan 1,259 = 3 Morgan 1,076 = 2
+
+Base value
+f(x) = 35.19
+
+Experimental
+
+Refinement
+
+Difference
+
+Bragg positions
+
+Intensity (a.u.)
+
+1 µm
+
+2.3 nm
+
+100
+
+110
+210
+001
+
+COF-343
+
+2θ (degree)
+
+1 µm
+
+5
+10
+15
+20
+25
+30
+35
+40
+
+TFPA-TAPT-COF-Q
+
+PyIm-COF
+
+macro-TpBpy
+
+TAPT-FTPB
+
+COF-TpHt
+
+COF-COOH
+
+PMCR-1
+
+Bpy-TAPT
+
+TTA-TTTA
+
+TTA-TA
+
+TPB-TP
+CHF-DPDA
+
+CHF-DPA
+
+CTF-BDDBN
+CTF-BPDCN
+
+OCN-500
+
+COF-343
+
+COF-2,449
+
+COF-8,484
+
+COF-2,835
+
+g-C3N4-PDIrGO0.05
+
+g-C3N4/MTI49
+TAPD-(Me)2
+
+2016
+2018
+2020
+2022
+2024
+
+Year
+
+3,000
+
+6,000
+
+9,000
+
+12,000
+
+15,000
+
+0
+
+d
+e
+f
+
+O2
+
+H2O2
+
+H2O
+
+0
+
+5,000
+
+10,000
+
+15,000
+
+20,000
+
+25,000
+
+3,000
+0
+6,000
+9,000
+12,000
+15,000
+18,000
+21,000
+
+Index: 343
+
+Index: 2,449
+
+Index: 460
+
+Index: 2,835
+Index: 8,484
+
+Index: 2,385
+
+Index: 2,341
+
+Index: 2,450
+
+Experimental
+
+Predicted
+
+Synthetic validation
+
+Feature analysis
+
+2θ (degree)
+
+5
+10
+15
+20
+25
+30
+35
+40
+
+Experimental
+
+Refinement
+
+Difference
+
+Bragg positions
+5 µm
+
+COF-8,484
+
+100
+
+200
+110
+210
+001
+
+Intensity (a.u.)
+
+10
+12
+14
+16
+18
+20
+22
+24
+Base value
+f(x) = 16.84
+
+Morgan 1,583 = 1
+Morgan 1,977 = 1
+Morgan 273 = 1
+Morgan 1,164 = 3
+Morgan 1,888 = 3
+Morgan 1,971 = 3
+
+j
+
+Feature analysis
+
+0
+
+10,000
+
+20,000
+
+30,000
+
+40,000
+
+50,000
+
+60,000
+
+70,000
+
+H2O2 yield (µmol h-1 g-1)
+
+Model 1
+
+Model 2
+
+Model 3
+
+Exp
+
+Model 1
+
+Model 2
+
+Model 3
+
+Exp
+
+Model 1
+
+Model 2
+
+Model 3
+
+Exp
+
+COF-343
+COF-2,449
+COF-460
+D-A match (change acceptor 'A')
+
+A-A mismatch (no donor 'D')
+
+Predicted
+
+Experimental
+
+COF-343
+
+COF-2,449
+
+COF-460
+
+COF-2,385
+
+COF-2,341
+
+COF-2,450
+
+0
+
+5,000
+
+10,000
+
+15,000
+
+20,000
+
+25,000
+
+30,000
+
+t-SNE 2
+
+-100
+-50
+0
+50
+100
+
+-100
+
+-50
+
+0
+
+50
+
+100
+
+t-SNE 1
+
+<1,000
+
+6,000
+
+11,000
+
+>16,000
+
+H2O2 yield (µmol h-1 g-1)
+
+H2O2 yield (µmol h-1 g-1)
+
+H2O2 yield (µmol h-1 g-1)
+
+H2O2 yield (µmol h-1 g-1)
+
+S
+
+S
+
+S
+N
+N
+
+N
+N
+
+S
+
+S
+
+S
+N
+
+N
+O
+
+HN
+
+O
+
+N
+N
+
+F
+
+F
+
+F
+
+F
+
+F
+
+F
+
+NH
+
+O
+
+OH
+
+HO
+
+COF-343
+COF-2,449
+COF-2,835
+COF-8,484
+
+S
+
+S
+
+S
+N
+
+N
+
+NH2
+
+NH2
+
+COF-343
+
+O
+
+O
+
+O
+
+O
+
+N
+
+N
+
+NH2
+
+NH2
+
+COF-2,450
+
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1250
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+
+with large specific surface areas (Supplementary Fig. 20). The formation of imine linkages is confirmed by Fourier-transform infrared 
+(FT-IR) and 13C solid-state nuclear magnetic resonance spectroscopy 
+(Supplementary Figs. 21-23). X-ray photoelectron spectroscopy (XPS) 
+validates the detailed elemental ratios and well-defined chemical 
+structures of these COFs (Supplementary Fig. 24). Under standard testing conditions (Supplementary Fig. 25), COF-343 delivered a remarkable H2O2 production rate of 12,978.7 μmol h−1 g−1, exceeding nearly 
+all COFs in the training set. COF-2835 (11,767.9 μmol h−1 g−1), COF-2449 
+(9,058.5 μmol h−1 g−1) and COF-8484 (6,431.9 μmol h−1 g−1) also exhibited 
+excellent photocatalytic performance compared with the production 
+rate of other COFs (Fig. 5f and Supplementary Figs. 26 and 27).
+
+Notably, the COF-343 and COF-2449 retained approximately 90% 
+of their initial photocatalytic activity over five consecutive reaction 
+cycles (Supplementary Fig. 28). Their exceptional operational durability was further indicated by a long-term test (120 h), during which H2O2 
+was generated at a consistent rate (Supplementary Fig. 29). To assess 
+structural integrity post-reaction, we characterized the recovered 
+catalysts using XRD, FT-IR and XPS. The XRD patterns confirmed that 
+the crystalline frameworks remained largely intact after photocatalysis (Supplementary Fig. 30). FT-IR and XPS analyses showed no 
+substantial alteration in chemical states or bonding environments 
+(Supplementary Figs. 31-34 and Supplementary Tables 6 and 7). 
+Moreover, after 12-h immersion in H2O2 solutions of varying concentrations, both materials maintained their characteristic diffraction 
+peaks, underscoring their inherent stability under oxidative conditions 
+(Supplementary Fig. 35).
+
+To further evaluate the accuracy and robustness of our model, we 
+selected three structures from the high-performance (COF-343, COF-
+2449 and COF-460) and low-performance (COF-2385, COF-2341 and 
+COF-2450) regions, respectively, for experimental testing on H2O2 photosynthesis. The strong agreement between the predicted yields and 
+experimental validation demonstrates that our model exhibits superior 
+capability in predicting both high- and low-performance photocatalytic 
+COFs (Fig. 5g). As illustrated in the figure, these materials can be categorized into two distinct systems based on their D-A pairing mechanisms. 
+(1) The D-A system (orange area) features COFs with a functional donor 
+(aldehyde) and acceptor (amine) pair. Within this system, performance 
+is effectively tuned by the acceptor strength, following the following 
+trend: triazine (COF-343) > pyridine (COF-2449) > benzene (COF-460). 
+(2) The A-A mismatch system (blue area) includes low-performance 
+COFs that lack an effective donor. These materials pair an acceptor-type 
+amine (A = pyridine) with an acceptor-type aldehyde (A′ = F-phenyl or 
+pyridine). This A-A mismatch inhibits the D-A charge transfer pathway, 
+resulting in consistently low photocatalytic activity.
+
+Furthermore, we compared the predictions from three different 
+models with the final experimental results (Fig. 5h). As the model 
+improved, the predicted values gradually aligned with the experimental 
+values. This trend further indicates that the cross-level feature fusion 
+strategy has effectively improved predictive accuracy. The SHAP force 
+analysis for COF-343 and COF-2450 (Fig. 5i,j) reveals how descriptors 
+influence the increase or decrease of the dataset's base value relative 
+to the predicted values for each catalyst. The results indicate that the 
+high-performance COF-343 exhibits a higher ratio of positive fragments in the thiophene group, while the low-performance COF-2450 
+displays a lower ratio of positive fragments in its nitrogen-containing 
+groups, thus indicating that the ratio of positive fragments plays an 
+essential role in determining their photocatalytic performances.
+
+Discussion
+Here, we developed a comprehensive computational framework to 
+accelerate the discovery of innovative and efficient COF structures for 
+superior H2O2 photosynthesis, guided by an information co-evolution 
+mechanism driven by model feedback. The framework integrates two 
+complementary optimization pathways. In the data-level pathway,
+
+data augmentation was utilized to expand the training dataset, and 
+ensemble learning across ten data splits was used to mitigate experimental noise and enhance model robustness. In the feature-level pathway, a cross-level feature fusion strategy was introduced to combine 
+representative molecular fragment features with a set of carefully 
+selected, photocatalysis-relevant physicochemical descriptors. These 
+descriptors do not explicitly model tertiary structures but indirectly 
+capture key physicochemical effects, thereby compensating for the 
+absence of explicit tertiary-structure modelling while maintaining 
+computational efficiency. Descriptor selection was based on correlations within the training set to avoid data leakage and to ensure 
+mechanistic relevance. The iterative interplay between data-level 
+(data and ensemble optimization) and feature-level (feature fusion) 
+enhancements forms the basis of the information co-evolution process, through which both predictive accuracy and interpretability were 
+progressively improved. Guided by this ML framework, we successfully 
+screened several state-of-the-art COFs for H2O2 photosynthesis from 
+over 10,000 hypothetical COFs.
+
+The presented ML-guided framework offers a robust and effective 
+platform for accelerating the discovery of high-performance COF 
+photocatalysts. The current descriptor set, which combines molecular 
+fingerprints with essential electronic parameters, provides a solid predictive foundation. Future enhancements could further improve accuracy and mechanistic insight. Integrating more physically grounded 
+descriptors, such as exciton binding energies and absorption coefficients derived from high-accuracy quantum simulations or transfer 
+learning, would enhance the model's interpretability. Implementing a closed-loop workflow that dynamically couples prediction with 
+experimental validation would also promote continuous data-model 
+co-evolution, progressively expanding the accessible chemical space. 
+Ultimately, shifting towards performance-driven inverse design could 
+systematically accelerate the discovery of efficient COFs, paving the 
+way for a more mechanism-aware design paradigm.
+
+Methods
+Training of supervised ML models
+Throughout this work, we used RF and DNN models to predict bandgap 
+structure information and H2O2 production yield, respectively. The 
+training datasets for both models were split using stratified sampling, 
+with nearly 10% of the data reserved as the test set. The RF ensemble 
+model enhances predictive accuracy and generalization capability 
+through bootstrap aggregation with decision trees based on majority voting. Individual regressors were trained on randomized subsets, 
+ensuring tree independence to reduce the risk of overfitting. Hyperparameter optimization for the RF models was performed through 
+Bayesian optimization with mean squared error as the objective metric. 
+A stratified 5-fold cross-validation scheme was implemented, with the 
+training set divided into five complementary subsets. For each fold, 
+four subsets were used for model training, and the remaining subset 
+was used as the validation set for mean squared error computation.
+
+In addition, we further developed DNNs with four hidden layers, 
+each containing 512, 256, 128 and 64 nodes, respectively, with ReLU 
+activation and a dropout rate of 0.2. The DNN models were optimized 
+using SGD with mini-batch gradient descent (batch size 30), using RMSE 
+as the loss function, while early stopping regularization monitored 
+the validation loss to prevent overfitting. Once both ML models were 
+trained and achieved satisfactory performance, they were applied to 
+predict different performance metrics. The trained RF models were 
+used to predict band structure information, with these descriptors 
+serving as key components of the feature vector for the DNN models. In 
+parallel, the trained DNN models were used to predict H2O2 production 
+yields across a database of over 10,000 COF structures. This predictive 
+framework enabled the efficient screening of promising candidates 
+with high H2O2 production potential. The code and datasets for our 
+ML implementation are available via Zenodo65.
+
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1251
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+
+Ensemble models
+When training ML models, discrepancies or inconsistencies in the 
+observed performance of the same COF structures under identical 
+experimental conditions have been reported in different studies. In 
+addition, when training neural network models on small datasets, the 
+inherent randomness introduced by network initialization and data 
+processing can lead to high variance, which negatively affects the 
+model's stability and performance. In our work, we adopt an ensemble model approach to enhance predictive accuracy. During the preprocessing phase, we randomly partition the training dataset into ten 
+stratified subsets, with a distribution ratio of 10:1:1 for the training, 
+validation and test sets, respectively. This results in ten distinct DNN 
+models ε = (M1, M2, …, M10), and the final prediction is obtained by 
+averaging the outputs of these ten ensemble models:
+
+M (x) = ∑
+
+M∈ε
+
+M(x)
+
+n
+.
+
+Materials
+5,5′,5″-(Benzene-1,3,5-triyl)tris(thiophene-2-carbaldehyde) (BTC), 
+5′-(4-aminophenyl)-[1,1′:3′,1″-terphenyl]-4,4”-diamine (ATD), 
+4,4′,4″-(2,4,6-pyridinetriyl)tris[benzenamine] (PTT) and 4,4′,4″-(1,3,5-tri
+azine-2,4,6-triyl)tris[benzenamine] (TTT) were supplied by Jilin Chinese Academy of Sciences-Yanshen Technology. 1,2-Dichlorobenzene 
+(o-DCB), 1-butanol (n-BuOH), acetic acid, tert-butyl alcohol and methanol were purchased from Aladdin reagents. All reagents and solvents 
+were of analytical grade and used without further purification.
+
+Characterization
+XRD measurements were performed using a Haoyuan Instrument 
+with Cu radiation at a voltage of 40 kV for a 2θ range of 2-40°. All FT-IR 
+spectra were collected using an infrared spectrometer (Nicolet IS50, 
+Thermo Fisher Scientific) equipped with a liquid-nitrogen-cooled MCT 
+detector, and 13C solid-state nuclear magnetic resonance (CP/MAS) 
+spectra were acquired on a Bruker Avance III 500 MHz spectrometer 
+operating at 100.6 MHz. Field-emission SEM was performed using 
+a Hitachi Regulus 8220 microscope. Transmission electron microscopy and aberration-corrected high-angle annular dark-field scanning 
+transmission electron microscopy images were obtained on FEI Talos 
+F200X and Titan Themis G2 300 microscopes operated at 200 kV. 
+Nitrogen adsorption-desorption isotherms were measured using a 
+Quantachrome Autosorb analyser, and surface areas and pore size distributions were calculated using the Brunauer-Emmett-Teller method. 
+XPS was carried out on a Thermo Scientific K-Alpha+ spectrometer.
+
+Synthesis of COF-343
+BTC (0.05 mmol, 20.4 mg), TTT (0.05 mmol, 17.7 mg), o-DCB (2 ml) 
+and n-BuOH (2 ml) were added to a 10-ml ampoule tube and sonicated 
+to achieve a homogeneous mixture. Subsequently, 0.2 ml of acetic 
+acid (HAc, 9 M) was added to the mixture, and the ampoule tube was 
+sealed after three freeze-pump-thaw cycles to remove air. The sealed 
+ampoule was heated at 120 °C for 3 days. After the reaction, the yellow precipitate was collected by centrifugation and washed sequentially with tetrahydrofuran (THF) and ethanol. The product was then 
+Soxhlet-extracted with THF overnight to remove unreacted monomers 
+and impurities. Finally, the solid was dried under vacuum at 60 °C for 
+24 h, yielding a yellow powder with a yield of 82.7%.
+
+Synthesis of COF-2449
+BTC (0.05 mmol, 20.4 mg), PTT (0.05 mmol, 17.7 mg), o-DCB (1 ml) and 
+n-BuOH (1 ml) were added to a 10-ml ampoule tube and sonicated to 
+achieve a homogeneous mixture. Subsequently, 0.2 ml of HAc (9 M) 
+was added to the mixture, and the ampoule tube was sealed after three 
+freeze-pump-thaw cycles to remove air. The sealed ampoule was heated 
+at 120 °C for 5 days. After the reaction, the yellow precipitate was collected
+
+by centrifugation and washed sequentially with THF and ethanol. The 
+product was then Soxhlet-extracted with THF overnight to remove 
+unreacted monomers and impurities. Finally, the solid was dried under 
+vacuum at 60 °C for 24 h, yielding a yellow powder with a yield of 84.4%.
+
+H2O2 detection method
+The amount of H2O2 was determined by iodometry, as described in a 
+previously reported method66. Typically, 0.5 ml of 0.4 M KI aqueous 
+solution was mixed with 0.5 ml of 0.1 M C8H5KO4 aqueous solution. 
+Then, 0.1 ml of the sample solution was added to the mixture and 
+allowed to stand for 30 min. Under acidic conditions, H2O2 reacts with I− 
+to form I3
+
+− (H2O2 + 3I− + 2H+ → I3
+
+− + 2H2O), which exhibits a strong absorption peak at approximately 350 nm in ultraviolet-visible spectroscopy. 
+The total amount of H2O2 produced during the reaction was calculated 
+on the basis of the absorbance measured by ultraviolet-visible spectroscopy. Supplementary Fig. 25 displays the absorption spectra of 
+H2O2 at various concentrations (0.5 mM, 1.0 mM, 1.5 mM, 2.0 mM and 
+2.5 mM) within the wavelength range of 300-500 nm, along with the 
+standard curve of H2O2 concentration versus absorbance.
+
+Photocatalytic H2O2 production
+The experimental procedures for H2O2 photosynthesis were conducted 
+following the method described in the literature67. In brief, the photocatalyst (3 mg) was added to deionized water (20 ml) in a 100-ml quartz 
+beaker (maximum diameter, φ = 60 mm; capacity 100 ml) with the top 
+open. The photocatalyst was dispersed by ultrasonication for 10 min 
+and then stirred in the dark for 30 min to achieve adsorption-desorption equilibrium under ambient air. The quartz beaker was irradiated 
+using a 300 W Xe lamp (CEL-HXF300, China Education Au-light) with a 
+cut-off filter (λ > 420 nm) under magnetic stirring at 25 ± 1 °C. Samples 
+were collected every 15 min and subjected to solid-liquid separation 
+using a 0.22-μm filter. The concentration of H2O2 in the filtrate was 
+determined by iodometry.
+
+Data availability
+Data supporting the findings of this study can be found in the Article 
+and its Supplementary Information. All experimental data used for 
+ML are available in CSV format via Zenodo at https://doi.org/10.5281/
+zenodo.17549107 (ref. 65) and are freely accessible. Source data are 
+provided with this paper.
+
+Code availability
+All ML codes used in this study are available via Zenodo at https://doi.org/ 
+10.5281/zenodo.17549107 (ref. 65).
+
+References
+1.	
+Ciriminna, R., Albanese, L., Meneguzzo, F. & Pagliaro, M. 
+Hydrogen peroxide: a key chemical for today's sustainable 
+development. ChemSusChem 9, 3374-3381 (2016).
+2.	
+Gu, Y. et al. Industrial electrosynthesis of hydrogen peroxide over 
+p-block metal single sites. Nat. Synth 4, 614-621 (2025).
+3.	
+Lewis, R. J. et al. Highly efficient catalytic production of oximes 
+from ketones using in situ-generated H2O2. Science 376, 615-620 
+(2022).
+4.	
+Li, Z. et al. Pyridyl-imine-functionalized donor-acceptor covalent 
+organic frameworks for optimal photosynthesis of hydrogen 
+peroxide. Adv. Energy Mater 15, 2500341 (2025).
+5.	
+Tan, D. et al. Covalent organic frameworks enable sustainable 
+solar to hydrogen peroxide. Adv. Funct. Mater. 34, 2311655 (2024).
+6.	
+Zhang, Q. et al. Direct insights into the role of epoxy groups on 
+cobalt sites for acidic H2O2 production. Nat. Commun. 11, 4181 
+(2020).
+7.	
+Campos-Martin, J. M., Blanco-Brieva, G. & Fierro, J. L. G. Hydrogen 
+peroxide synthesis: an outlook beyond the anthraquinone 
+process. Angew. Chem. Int. Ed. 45, 6962-6984 (2006).
+
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1252
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+
+8.	
+Wang, L., Han, C., Gao, S., Jiang, J.-X. & Zhang, Y. Covalent 
+organic frameworks enhance photocatalytic hydrogen peroxide 
+production through synergistic effects. ACS Catal. 15, 5683-5693 
+(2025).
+9.	
+Xia, C., Xia, Y., Zhu, P., Fan, L. & Wang, H. Direct electrosynthesis 
+of pure aqueous H2O2 solutions up to 20% by weight using a solid 
+electrolyte. Science 366, 226-231 (2019).
+10.	 Dong, P. et al. Stepwise protonation of three-dimensional 
+covalent organic frameworks for enhancing hydrogen peroxide 
+photosynthesis. Angew. Chem. Int. Ed. 63, e202405313 (2024).
+11.	
+Yang, J. et al. Constitutional isomerism of the linkages in 
+donor-acceptor covalent organic frameworks and its impact on 
+photocatalysis. Nat. Commun. 13, 6317 (2022).
+12.	 Li, L. et al. Custom-design of strong electron/proton extractor on 
+COFs for efficient photocatalytic H2O2 production. Angew. Chem. 
+Int. Ed. 63, e202320218 (2024).
+13.	 Lyu, L., Yu, G., Zhang, L., Hu, C. & Sun, Y. 
+4-Phenoxyphenol-functionalized reduced graphene oxide 
+nanosheets: a metal-free fenton-like catalyst for pollutant 
+destruction. Environ. Sci. Technol. 52, 747-756 (2017).
+14.	 Deng, Y., Xing, M. & Zhang, J. An advanced TiO2/Fe2TiO5/
+Fe2O3 triple-heterojunction with enhanced and stable 
+visible-light-driven Fenton reaction for the removal of organic 
+pollutants. App. Catal. B 211, 157-166 (2017).
+15.	 Diercks, C. S. & Yaghi, O. M. The atom, the molecule, and the 
+covalent organic framework. Science 355, eaal1585 (2017).
+16.	 Fu, G. et al. Edge-engineering of donor-acceptor 
+sp2-carbon-conjugated covalent organic frameworks for 
+high-performance photocatalysts. Mater. Today Energy 40, 101477 
+(2024).
+17.	 Zhang, Z. et al. Hexatopic vertex-directed approach to 
+vinylene-linked covalent organic frameworks with heteroporous 
+topologies. J. Am. Chem. Soc. 145, 16704-16710 (2023).
+18.	 Luo, Z. et al. Side-chain molecular engineering of triazole-based 
+donor-acceptor polymeric photocatalysts with strong electron 
+push-pull interactions. Angew. Chem. Int. Ed. 62, e202304875 
+(2023).
+19.	 Chen, D. Covalent organic frameworks containing dual O2 
+reduction centers for overall photosynthetic hydrogen peroxide 
+production. Angew. Chem. Int. Ed. 62, e202217479 (2023).
+20.	 Feng, B. et al. Isomeric dual-pore two-dimensional covalent 
+organic frameworks. J. Am. Chem. Soc. 145, 26871-26882 (2023).
+21.	 Wang, Z. et al. Flux synthesis of two-dimensional covalent organic 
+frameworks. Nat. Protoc. 19, 3489-3519 (2024).
+22.	 Qian, Y. & Jiang, H.-L. Structural regulation of covalent organic 
+frameworks for catalysis. Acc. Chem. Res. 57, 1214-1226 (2024).
+23.	 Pandey, R. K., Kanakati, A. K., Tripathi, S. S. & Rajagopala Rao, T. 
+Vibronic interactions in the photoelectron spectra of CAl3Ge-: a 
+theoretical study. J. Phys. Chem. A 129, 14-27 (2024).
+24.	 Zhang, S. et al. Deep learning-assisted design of novel donoracceptor combinations for organic photovoltaic materials with 
+enhanced efficiency. Adv. Mater. 37, 2407613 (2025).
+25.	 Wang, M. & Jiang, J. Accelerating discovery of high fractional free 
+volume polymers from a data-driven approach. ACS Appl. Mater. 
+Interfaces 14, 31203-31215 (2022).
+26.	 Wan, Z. et al. XRDMatch: a semi-supervised learning framework 
+to efficiently discover room temperature lithium superionic 
+conductors. Energy Environ. Sci. 17, 9487-9498 (2024).
+27.	 Zheng, Z. et al. Large language models for reticular chemistry. 
+Nat. Rev. Mater. https://doi.org/10.1038/s41578-41025-00772-
+41578 (2025).
+28.	 Wang, M., Xu, Q., Tang, H. & Jiang, J. Machine learning-enabled 
+prediction and high-throughput screening of polymer 
+membranes for pervaporation separation. ACS Appl. Mater. 
+Interfaces 14, 8427-8436 (2022).
+
+29.	 Dai, T. et al. Autonomous mobile robots for exploratory synthetic 
+chemistry. Nature 635, 890-897 (2024).
+30.	 Wang, M. & Jiang, J. Accelerating discovery of polyimides with 
+intrinsic microporosity for membrane-based gas separation: 
+synergizing physics-informed performance metrics and active 
+learning. Adv. Funct. Mater. 34, 2314683 (2024).
+31.	 Zheng, Z., Zhang, O., Borgs, C., Chayes, J. T. & Yaghi, O. M. 
+ChatGPT chemistry assistant for text mining and the  
+prediction of MOF synthesis. J. Am. Chem. Soc. 145,  
+18048-18062 (2023).
+32.	 Wang, M., Shi, G. M., Zhao, D., Liu, X. & Jiang, J. Machine 
+learning-assisted design of thin-film composite membranes  
+for solvent recovery. Environ. Sci. Technol. 57, 15914-15924 
+(2023).
+33.	 Mashhadimoslem, H. et al. Development of the CO2 adsorption 
+model on porous adsorbent materials using machine learning 
+algorithms. ACS Appl. Energy Mater. 7, 8596-8609 (2024).
+34.	 Weng, W. & Guo, J. Chiral covalent organic framework films with 
+enhanced photoelectrical performances. J. Am. Chem. Soc. 146, 
+13201-13209 (2024).
+35.	 Yi, L., Gao, Y., Luo, S., Wang, T. & Deng, H. Structure evolution of 
+2D covalent organic frameworks unveiled by single-crystal X-ray 
+diffraction. J. Am. Chem. Soc. 146, 19643-19648 (2024).
+36.	 Xu, Y. et al. Pretrained E(3)-equivariant message-passing neural 
+networks with multi-level representations for organic molecule 
+spectra prediction. npj Comput. Mater. 11, 203 (2025).
+37.	 Tan, J. et al. A phosphine-amine-linked covalent organic 
+framework with staggered stacking structure for lithium-ion 
+conduction. Angew. Chem. Int. Ed. 62, e202310972 (2023).
+38.	 Zhao, W. et al. Accelerated synthesis and discovery of covalent 
+organic framework photocatalysts for hydrogen peroxide 
+production. J. Am. Chem. Soc. 144, 9902-9909 (2022).
+39.	 Kou, M. et al. Molecularly engineered covalent organic frameworks 
+for hydrogen peroxide photosynthesis. Angew. Chem. Int. Ed. 61, 
+e202200413 (2022).
+40.	 Xia, G. et al. Electron-deficient covalent organic frameworks 
+anchored on melamine sponges for visible-light-driven HO 
+evolution. AIChE J. 69, e18192 (2023).
+41.	 Ma, X. et al. A survey on cooperative co-evolutionary algorithms. 
+IEEE Trans. Evol. Comput. 23, 421-441 (2019).
+42.	 Weininger, D. SMILES, a chemical language and information 
+system. 1. Introduction to methodology and encoding rules.  
+J. Chem. Inf. Comput. Sci. 28, 31-36 (1998).
+43.	 Rogers, D. & Hahn, M. Extended-connectivity fingerprints.  
+J. Chem. Inf. Model. 50, 742-754 (2010).
+44.	 Landrum, G. RDKit. Q2 (RDKit, 2010); https://www.rdkit.org/
+45.	 Chithrananda, S., Grand, G. & Ramsundar, B. ChemBERTa: 
+large-scale self-supervised pretraining for molecular property 
+prediction. Preprint at https://arxiv.org/abs/2010.09885  
+(2020).
+46.	 Wang, C. et al. Revealing the untapped potential of photocatalytic 
+overall water splitting in metal organic frameworks. Adv. Funct. 
+Mater. 34, 2313596 (2024).
+47.	 Wan, Y. et al. A data-driven search of two-dimensional covalent 
+organic frameworks for visible-light-driven overall water splitting. 
+J. Phys. Chem. Lett. 14, 7421-7432 (2023).
+48.	 Wan, Y., Wang, L., Xu, H., Wu, X. & Yang, J. A simple molecular 
+design strategy for two-dimensional covalent organic framework 
+capable of visible-light-driven water splitting. J. Am. Chem. Soc. 
+142, 4508-4516 (2020).
+49.	 Liu, Y. et al. Enhanced hydrogen peroxide photosynthesis in 
+covalent organic frameworks through induced asymmetric 
+electron distribution. Nat. Synth. 4, 134-141 (2024).
+50.	 Zhou, Z. et al. Carbon dioxide capture from open air using 
+covalent organic frameworks. Nature 635, 96-101 (2024).
+
+Nature Synthesis | Volume 5 | August 2026 | 1242-1253
+1253
+
+Article
+https://doi.org/10.1038/s44160-026-01037-0
+
+51.	 Laemont, A., Matthys, G., Lavendomme, R. & Van Der Voort, P. 
+Mild and scalable conditions for the solvothermal synthesis of 
+imine-linked covalent organic frameworks. Angew. Chem. Int. Ed. 
+63, e202412420 (2024).
+52.	 Tong, M., Lan, Y., Yang, Q. & Zhong, C. Exploring the structureproperty relationships of covalent organic frameworks for noble 
+gas separations. Chem. Eng. Sci. 168, 456-464 (2017).
+53.	 Tong, L. et al. Atomically precise regulation of the N-heterocyclic 
+microenvironment in triazine covalent organic frameworks for 
+coenzyme photocatalytic regeneration. J. Am. Chem. Soc. 146, 
+21025-21033 (2024).
+54.	 Khan, R. et al. Super-oxidizing covalent triazine framework 
+electrocatalyst for two-electron water oxidation to H2O2. Angew. 
+Chem. Int. Ed. 62, e202313836 (2023).
+55.	 Vyas, V. S. et al. A tunable azine covalent organic framework 
+platform for visible light-induced hydrogen generation. Nat. 
+Commun. 6, 8508 (2015).
+56.	 Luo, Y. et al. Sulfone-modified covalent organic frameworks 
+enabling efficient photocatalytic hydrogen peroxide generation 
+via one-step two-electron O2 reduction. Angew. Chem. Int. Ed. 62, 
+e202305355 (2023).
+57.	 Zhang, X. et al. Keto-anthraquinone covalent organic framework 
+for H2O2 photosynthesis with oxygen and alkaline water. Nat. 
+Commun. 15, 2649 (2024).
+58.	 Wang, H., Yang, C., Chen, F., Zheng, G. & Han, Q. A crystalline 
+partially fluorinated triazine covalent organic framework for 
+efficient photosynthesis of hydrogen peroxide. Angew. Chem. Int. 
+Ed. 61, e202202328 (2022).
+59.	 Hou, Y. et al. Rigid covalent organic frameworks with thiazole 
+linkage to boost oxygen activation for photocatalytic water 
+purification. Nat. Commun. 15, 7350 (2024).
+60.	 Zhao, Z. et al. Fabrication of robust covalent organic frameworks 
+for enhanced visible-light-driven H2 evolution. ACS Catal. 11, 
+2098-2107 (2021).
+61.	 Chen, Y. et al. Hierarchical assembly of donor-acceptor covalent 
+organic frameworks for photosynthesis of hydrogen peroxide 
+from water and air. Nat. Synth. 3, 998-1010 (2024).
+62.	 Hao, F. et al. Photo-driven quasi-topological transformation 
+exposing highly active nitrogen cation sites for enhanced 
+photocatalytic H2O2 production. Angew. Chem. Int. Ed. 62, 
+e202315456 (2023).
+63.	 Sun, J. et al. Pyrene-based covalent organic frameworks for 
+photocatalytic hydrogen peroxide production. Angew. Chem. Int. 
+Ed. 62, e202216719 (2023).
+64.	 Huang, W. et al. AI-powered mining of highly customized and 
+superior ESIPT-based fluorescent probes. Adv. Sci. 11, 2405596 
+(2024).
+65.	 Jia, X. & Chen, L. Machine learning-accelerated discovery of 
+covalent organic frameworks for hydrogen peroxide photosynthesis. 
+Zenodo https://doi.org/10.5281/zenodo.17549107 (2025).
+66.	 Wei, Z. et al. Efficient visible-light-driven selective oxygen 
+reduction to hydrogen peroxide by oxygen-enriched graphitic 
+carbon nitride polymers. Energy Environ. Sci. 11, 2581-2589 
+(2018).
+67.	 Teng, Z. et al. Atomically dispersed antimony on carbon nitride for 
+the artificial photosynthesis of hydrogen peroxide. Nat. Catal. 4, 
+374-384 (2021).
+68.	 Ongari, D., Yakutovich, A. V., Talirz, L. & Smit, B. Building a 
+consistent and reproducible database for adsorption evaluation 
+in covalent-organic frameworks. ACS Cent. Sci. 5, 1663-1675 
+(2019).
+69.	 Aksu, G. O., Erucar, I., Haslak, Z. P. & Keskin, S. Accelerating 
+discovery of COFs for CO2 capture and H2 purification using 
+structurally guided computational screening. Chem. Eng. J. 427, 
+131574 (2022).
+
+70.	 De Vos, J. S., Borgmans, S., Van Der Voort, P., Rogge, S. M. J. & Van 
+Speybroeck, V. ReDD-COFFEE: a ready-to-use database of covalent 
+organic framework structures and accurate force fields to enable 
+high-throughput screenings. J. Mater. Chem. A 11, 7468-7487 (2023).
+
+Acknowledgements
+This work was financially sponsored by the National Natural Science 
+Foundation of China (grant nos. 52525311 (C.C.), 52403195 (M.W.), 
+52473278 (S.L.), 52273269 (S.L.), 52373148 (C.C.) and 82561160101 
+(C.C.)), the National Key Research and Development Program of 
+China (grant no. 2024YFE0201200 (C.C.)), the Sichuan Science 
+and Technology Program (grant no. 2024YFHZ0263 (M.W.)) and the 
+Support from State Key Laboratory of Synergistic Chem-Bio Synthesis 
+(sklscbs202576). We acknowledge the financial support from the 
+Fundamental Research Funds for the Central Universities. We also 
+appreciate H. Wang from the Analytical & Testing Center of Sichuan 
+University for her help with SEM characterization.
+
+Author contributions
+X.J., L.C., M.W., S.L., A.T. and C.C. conceived the idea and designed the 
+overall study together. X.J. and L.C. conducted data collection, model 
+training and result analysis, while Y.W., K.X., L.Z. and X.X. assisted in 
+the experimental validation and characterization of the materials. X.J., 
+L.C., M.W., S.L., A.T. and C.C. drafted and revised the manuscript. M.W., 
+S.L., A.T. and C.C. supervised the entire project. All authors discussed 
+the results and commented on the manuscript.
+
+Funding
+Open access funding provided by Technische Universität Berlin.
+
+Competing interests
+The authors declare no competing interests.
+
+Additional information
+Supplementary information The online version contains supplementary 
+material available at https://doi.org/10.1038/s44160-026-01037-0.
+
+Correspondence and requests for materials should be addressed to 
+Shuang Li, Mao Wang, Arne Thomas or Chong Cheng.
+
+Peer review information Nature Synthesis thanks Jorge Rodriguez 
+Navarro, Yangyang Wan and Teng Zhou for their contribution to the 
+peer review of this work. Primary Handling Editor: Peter Seavill, in 
+collaboration with the Nature Synthesis team.
+
+Reprints and permissions information is available at  
+www.nature.com/reprints.
+
+Publisher's note Springer Nature remains neutral with regard to 
+jurisdictional claims in published maps and institutional affiliations.
+
+Open Access This article is licensed under a Creative Commons 
+Attribution 4.0 International License, which permits use, sharing, 
+adaptation, distribution and reproduction in any medium or format, 
+as long as you give appropriate credit to the original author(s) and the 
+source, provide a link to the Creative Commons licence, and indicate 
+if changes were made. The images or other third party material in this 
+article are included in the article's Creative Commons licence, unless 
+indicated otherwise in a credit line to the material. If material is not 
+included in the article's Creative Commons licence and your intended use 
+is not permitted by statutory regulation or exceeds the permitted use, you 
+will need to obtain permission directly from the copyright holder. To view 
+a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+
+© The Author(s) 2026

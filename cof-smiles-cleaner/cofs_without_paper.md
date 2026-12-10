@@ -1,0 +1,1907 @@
+# 没有对应论文的 COF
+
+数据库共 2709 条。其中已有 DOI 且 PDF 在库：812 条；
+已有 DOI 但 PDF 仍缺：9 条；完全没有 `paper_doi`：1888 条。
+
+## 有 DOI、PDF 仍缺
+
+- TzBA — `10.1166/jctn.2020.8971`
+- BrCOF-2 — `10.26434/chemrxiv.12948638.v1`
+- JUC-564 — `10.26434/chemrxiv.12479075.v1`
+- JUC-568, JUC-569 — `10.26434/chemrxiv.13311602.v1`
+- DAPH-TFP COF — `10.26434/chemrxiv.9185948.v1`
+- ECOF-3 — `10.1118/1.4735800`
+- COF-hcb — `10.1016/bs.amb.2018.09.004`
+
+## 没有 paper_doi
+
+- Kf-AQ
+- LZUAQ
+- TTA-BPY-COF
+- Co-Fe-COF
+- AP-TfpBpy
+- COF-TfpDaaq
+- COF-TfpBd
+- AP-TfbBpy
+- COF-TfpPa
+- linear bipyridine non-porous polymer
+- TpPz
+- Ni-PCD@TD-COF
+- Co-PCD@TD-COF
+- Fe-PCD@TD-COF
+- CTF-2
+- mp-CTF-2
+- 2D D-A COF
+- M-TpBD
+- M-TpBD-OMe2
+- M-TpBD-Me2
+- M-TpAQ
+- M-TpAzo
+- M-TpTD
+- JUC-510
+- JUC-511
+- JUC-512
+- COF-QA-2 membrane
+- COF-QA-4 membrane
+- COF-QA-6 membrane
+- COF-QA-EO membrane
+- COF-QA-2 powder
+- COF-QA-4 powder
+- COF-QA-6 powder
+- COF-QA-EO powder
+- AZO-2
+- AZO-3
+- AZO-1
+- AZO-2@CNT
+- AZO-1@CNT
+- TF50-COF
+- TTF-pT-COF
+- TPE-BT-COF
+- DCB network (Monomer/ZnCl2 = 0.1)
+- DCBP network (Monomer/ZnCl2 = 0.1)
+- DCT network (Monomer/ZnCl2 = 0.1)
+- DCP network (Monomer/ZnCl2 = 0.1)
+- TCT network (Monomer/ZnCl2 = 0.033)
+- H2P-COF
+- ZnPc-Py COF
+- ZnPc-DPB COF
+- ZnPc-NDI COF
+- ZnPc-PPE COF
+- CuP-SQ COF
+- surface COF BTA-PDA
+- [HO]100%-H2P-COF
+- [HO]75%-H2P-COF
+- [HO]50%-H2P-COF
+- [HO]25%-H2P-COF
+- [HO2C]100%-H2P-COF
+- [HO2C]75%-H2P-COF
+- [HO2C]50%-H2P-COF
+- [HO2C]25%-H2P-COF
+- ICOF-1
+- ICOF-2
+- Fe3O4@COF(TpBD)
+- COF(TpBD)-Pyrrolidine (Bulk)
+- COF(TpBD)-HOAc (Bulk)
+- DaTp
+- PyTTA-BFBIm-iCOF
+- PyTTA-TPhA-COF
+- Por-sp²c-COF
+- MH-CCOF1
+- MH-CCOF2
+- MH-CCOF3
+- MH-CCOF4
+- TAH-CCOF1
+- TAH-CCOF2
+- SAH-CCOF1-Boc
+- G-CCOF1
+- 3D-TPB-COF-Me
+- 3D-TPB-COF-F
+- g-C34N6-COF
+- TTCOF-2H
+- TTCOF-Ni
+- TTCOF-Cu
+- COF366-Zn
+- 4PE-2P
+- COF-616-CON(CH3)R1
+- COF-616-COOR2
+- COF-616-COSR2
+- COF-616-NS4'
+- COF-616-CY
+- COF-616-IMD
+- COF-616-MTE
+- COF-616-DTT
+- TFPPY-PDA-COF
+- sp2c-COF@TFPPy-PDA-COF
+- sp2c-COF
+- sp2c-COF-4@TPB-DMTP-COF
+- sp2c-COF-4
+- sp2c-CMP-4
+- ETTF-DABP-COF
+- sp2c-COF-5@ETTF-DABP-COF
+- sp2c-COF-5
+- sp2c-CMP-5
+- CoPc-PDQ-COF
+- JUC-530
+- JUC-531
+- Py-CITP-BT-COF
+- LZU-306 (200 nm)
+- LZU-306 (500 nm)
+- LZU-306 (1 µm)
+- LZU-306 (5 µm)
+- LZU-306 (10 µm)
+- LZU-306 (20 µm)
+- LZU-306 (50 µm)
+- d-LZU-306
+- BDA-TN
+- BDA-TN-AO
+- 2D-PPV1
+- QTD-COF-1
+- QTD-COF-2
+- QTD-COF-3
+- QTD-COF-4
+- QTD-COF-V
+- QTD-COF-V (Gram scale)
+- g-C54N6-COF
+- g-C52N6-COF
+- BrCOF-1
+- BrPOP-2
+- BrCOF-1-SCH3
+- BrCOF-2-SCH3
+- BrPOP-2-SCH3
+- BrCOF-2-CHO
+- BrCOF-2-COOCH3
+- BrCOF-2-CN
+- BrCOF-2-CF3
+- NKCOF-6
+- NKCOF-7
+- CCOF 15
+- CCOF 16
+- PyTz-amp
+- p-TetPB-COF-K
+- p-TetPB-COF-M
+- m-TetPB-COF-K
+- m-TetPB-COF-M
+- o-TetPB-COF
+- TetPB-TetPB-COF
+- COFTPDA-PDA
+- TPB-DABI-COF
+- TPB-DABI-POP
+- Amorphous TAPT-PA membrane
+- Amorphous TAPT-DHTA membrane
+- Crystalline TAPT-DHTA membrane
+- TAPT-DHNDA
+- ivCOF-1-Br
+- ivCOF-2-Br
+- ivCOF-2-I
+- TMHzcB-TFB-COF
+- TMHzcB-TFPB-COF
+- TMHzcB-TA-COF
+- TMHzcB-DCTA-COF
+- TMHzcB-DMeTA-COF
+- TMHzcB-DMeOTA-COF
+- TMHzcB-DHTA-COF
+- TMHzcB-DMeOTA2/DHTA1-COF
+- TMHzcB-DMeOTA1/DHTA1-COF
+- TMHzcB-DMeOTA1/DHTA2-COF
+- TMHzcB-TA2/DHTA1-COF
+- TMHzcB-TA3/DMeOTA1/DHTA2-COF
+- TMHzcB-TA2/DMeOTA1/DHTA2-COF
+- TMHzcB-TA4/DMeOTA1/DHTA4-COF
+- 2D-PN-1
+- 2D-PN-2-H
+- 2D-PN-2-Me
+- 2D-PN-2-OMe
+- 2D-PN-3
+- 2D-PN-4
+- 3D-PN-1
+- COF-OH-0
+- COF-OH-33
+- COF-OH-50
+- COF-OH-67
+- COF-OH-100
+- iCOF-AB-33
+- iCOF-AB-67
+- iCOF-AB-100
+- TAPT-DATA-DMTA-50
+- COF-C4
+- COF-C8
+- COF-C16
+- AP-TfpBpy
+- COF-TfpDaaq
+- COF-TfpBd
+- COF-TfpPa
+- COF-TfpBpy-Mo
+- AP-TfbBpy
+- Linear bipyridine non-porous polymer
+- Py-TAPD-COF
+- Py-TPh-COF
+- TFPT-TAPT-COF
+- TFPB-TAPT-COF
+- HEP-TPA-COF
+- HEP-HEP-Polymer
+- Cu3-BT-COF
+- Cu3-pT-COF
+- TpPz
+- PD2+-COF16.7
+- PD2+-COF33.3
+- Poly-PD-TTA
+- SDD-COF-1
+- control COF-1
+- SDD-COF-2
+- control COF-2
+- SDD-COF-3
+- control COF-3
+- TBTN-COF
+- FS-OH-COF
+- FS-OMe-COF
+- o-COF-TpBda
+- o-COF-TpPda
+- o-COF-TpPzda
+- p-COF-TpBda
+- p-COF-TpPda
+- p-COF-TpPzda
+- COF (Tfa-Tta)
+- TACOF-2
+- TACOF-3
+- TACOF-4
+- TACOF-2-COOH
+- TACOF-3-COOH
+- TACOF-4-COOH
+- COF-JLU16
+- COF-JLU20
+- ECUT-COF-50
+- ECUT-COF-51
+- JUC-676
+- CTF-TT
+- CTF-TTB
+- AN-COF
+- g-COF-DMDP-1
+- g-COF-DMDP-2
+- COF-DH-OMe
+- COF-DH-Br
+- COF-DH-F
+- COF-TAPB-PD
+- TPT-DAHQ COF
+- IISERP-COF15
+- TTF-Ph-COF
+- TTF-Py-COF
+- SIOC-COF-3
+- SIOC-COF-4
+- TFPPy-PDA-COF
+- TFPPy-PDA-COF
+- OMe-TPBP-COF
+- TPB-DBBA-COF
+- TPB-TP-COF
+- P-COF-1
+- P-COF-2
+- DBD-COF
+- Ox-BD-COF
+- Ox-DBD-COF
+- Ox-BD-COF-SO3H
+- Ox-DBD-COF-SO3H
+- COF-HNU6
+- COF-HNU7
+- Phos-polymers
+- [(BPyDC)]0%-ETTA COF
+- [(BPyDC)]25%-ETTA COF
+- [(BPyDC)]50%-ETTA COF
+- [(BPyDC)]75%-ETTA COF
+- [(BPyDC)]100%-ETTA COF
+- Py-2,2'-BPyPh COF
+- Bd-DBD
+- Tb-DBD
+- JUC-556-[HZ]0.25 (E)
+- JUC-556-[HZ]0.50 (E)
+- JUC-556-[HZ]0.75 (E)
+- JUC-556-[HZ]1.00 (E)
+- COP (Covalent Organic Polymer)
+- COF-C4
+- COF-C8
+- COF-C16
+- KUF-2
+- COF-C4
+- COF-C8
+- COF-C16
+- KUF-2
+- TAPT-COF
+- TpTt-COF/MS
+- SBFdiyne-COF
+- D-PT-PB-COF
+- TAPT-PDA-COF
+- TAPT-PA-COF
+- TAPB-PA-COF
+- TAPT-PDA-COF
+- TAPT-PA-COF
+- TAPB-PA-COF
+- NUS-55
+- NUS-55(Co)
+- NUS-55/[Co(bpy)3]Cl2
+- Py-N-DBT-COF
+- Py-C-DBT-COF
+- BTT-Ph-COF
+- BTT-PD-COF
+- BTT-MD-COF
+- TAPT-PDA-COF
+- TAPT-PA-COF
+- TAPB-PA-COF
+- Bpy-TAPT
+- Bpy-TAPB
+- Bpy-TAPT-CN
+- COF-IM-1
+- COF-IM-2
+- COF-TZ-1
+- COF-TZ-2
+- T1H1-COF
+- T1H1.2-COF
+- T1H1.5-COF
+- T1H1.8-COF
+- T1H2-COF
+- T1.2H1-COF
+- I-COF-T
+- I-COF-B
+- Q-COF-T
+- Q-COF-B
+- COF-SDU2
+- COF-SDU3
+- COF-TpHt
+- COF-TpPh
+- TDB-COF
+- TTD-COF
+- Py-TD-COF
+- Py-TD-COF-NH
+- TPMA
+- COF-Olefin-2
+- COF-Olefin-1
+- COF-Olefin-0
+- TpPa-Cl(H)
+- CN-COF
+- CN90-COF
+- CN83.3-COF
+- TpAQ-COF-6
+- TpAQ-COF-12
+- TpAQ-COF-24
+- DATb-COFs
+- COF-BTT-TAB
+- COF-BTT-DAB
+- COF-BTT-DADP
+- TT-DTDA-COF
+- TB-DTDA-COF
+- NIES-COF-1
+- NIES-COF-2
+- NIES-COF-3
+- Tz-Dha
+- Tz-Dha-H
+- TAPT-BTA-COF
+- TAPT-THTA-COF
+- CNTD-0.02
+- TTO-COF
+- TpPaCl2
+- MeO-COF
+- COF-CH2OH
+- TpPa-SO3H
+- TpPa-(SO3H-Py)
+- JUC-518
+- JUC-519
+- COF-HTBD
+- COF-HCoTBD
+- COF-HCuTBD
+- COF-HFeTBD
+- POP-MTBD (M = Co, Cu, Fe)
+- BABE-TFPY COF
+- PIA
+- PIB
+- PIC
+- PID
+- PyBBT-COF
+- Amorphous Poly(Py-BBT)
+- COF-NUST-7
+- COF-NUST-8
+- COF-NUST-9
+- 3D-hea-COF
+- Ni-Salphen-COF
+- Cu-Salphen-COF
+- Zn-Salphen-COF
+- Ni-Salphen-COF
+- Cu-Salphen-COF
+- Zn-Salphen-COF
+- Ni-Salphen-COF
+- Cu-Salphen-COF
+- Zn-Salphen-COF
+- EBA-COF
+- EBA-COF
+- EBA-COF
+- COF-FD1
+- COF-FD1
+- NP5-AM-COF
+- NP5-DM-COF
+- NP5-TM-COF
+- DTP-TF-COF
+- NP5-TF-CMP
+- NUS-3
+- TpBD(NH2)2
+- TpBD(NHCOCH3)2
+- COF-LZU1 (SSA)
+- TpPa-1 (SSA)
+- N3-COF (SSA)
+- NUS-14 (SSA)
+- NUS-15 (SSA)
+- TFPB-HZ (SSA)
+- TFB-HZ (SSA)
+- TFP-HZ (SSA)
+- COF-LZU1 (FS)
+- CCOF-MPC (1)
+- TPE-COF-II
+- TPE-COF-III
+- DPP2-HHTP-COF (amorphous)
+- TBICOF
+- A2B2-Por-COFDCM
+- A2B2-Por-COFCHCl3
+- A2B2-Por-COFDCE
+- CTF-FUM-400
+- CTF-FUM-500
+- CTF-DCN-400
+- CTF-DCN-500
+- Fe3O4@TpTta COF
+- Fe3O4@DhTta COF
+- Fe3O4@DmTta COF
+- DhTta COF
+- DmTta COF
+- COF-DM (Gram-Level)
+- Cu(II)@polymer-DM
+- COF-PI-1
+- (S)-NHC-Au-SA-COF
+- (R)-NHC-Au-SA-COF
+- DaTp
+- COF-IM-SO3H
+- COFTTA-BTPA
+- COFTAPB-BTPA
+- COFTAPA-BTPA
+- Tx-COF-2
+- TPP-HTD COF
+- CCLSM-1
+- COF-PEG-B1
+- COF-PEG-B3
+- COF-PEG-B6
+- COF-Im+-SO3-
+- OH-TFP-TTA
+- CF3-TFP-TTA
+- CF3-TFP-TAPB
+- TFP-TTA
+- TFP-TAPB
+- OH-TFP-TAPB
+- COF-ETTA-ETTCA
+- PI-NT COF powder
+- PI-NT COF film
+- CON
+- CONN
+- CONNCO
+- VCOF-PyrBpy
+- VCOF-PyrBpy-KOH
+- VCOF-PyrBpy-Cs2CO3
+- VCOF-PyrBpy-Piperidine
+- VCOF-PyrBpy-TBAH
+- VCOF-PyrBph
+- ICOF-PyrBpy
+- DBD-BTT
+- ETTA-Td COF
+- COF-TAPB-BPDA
+- COF-TAPT-BPDA
+- COF-TAPP-BPDA
+- BDOH-Tb-IM
+- BDOH-Tb-BO-a
+- BDOH-Tb-BO-b
+- TThPP film
+- NUS-9(G)
+- NUS-10(G)
+- NUS-9(R)
+- NUS-10(R)
+- Pd@TpBpy
+- [OH]x%-TD-COFs (x = 0, 25, 50, 75, 100)
+- [BE]x%-TD-COFs (x = 25, 50, 75, 100)
+- BTZ-BCA-COF
+- BTZ-TPA-COF
+- TPPDA-TPPyr COF
+- TPPDA-TPTPE COF
+- Hydrazone-MTH-TFPB COF
+- Hydrazide-MTH-TFPB COF
+- NKCOF-108
+- NKCOF-109
+- NKCOF-110
+- NKCOF-111
+- amorphous NKCOF-108
+- NKCOF-118(H)
+- NKCOF-118(Cu)
+- NKCOF-118(Ni)
+- NKCOF-118(Zn)
+- Amorphous-118(H)
+- TPE-COF-OH
+- TPB-COF-OH
+- TPP-COF-OH
+- BTT-OH
+- BTT-Me
+- C4-SHz COF
+- TAPP(H2)-B18C6-COF
+- TAPP(Co)-B18C6-COF
+- NH2-Th-Bta COF
+- BBO-COF 1
+- BBO-COF 2
+- NUS-3
+- CPTPA-COF
+- TFP-DP-COF
+- TFP-DB-COF
+- TTD-COF
+- BIT6
+- TpMA
+- TTB-TTA-Ph-F
+- TTB-TTA-Ph-3F
+- TAPT-2,3-DHTA COF
+- PyTTA-2,3-DHTA COF
+- VO-TAPT-2,3-DHTA COF
+- VO-PyTTA-2,3-DHTA COF
+- TPB2-COF
+- Tfp2-COF
+- CTF-0-400-10-0.5
+- CTF-0-400-10-1
+- CTF-0-400-10-1.5
+- CTF-0-400-40-0.5
+- CTF-0-400-40-1
+- CTF-0-400-40-1.5
+- CTF-0-400-40-5
+- CTF-0-400-80-1
+- CTF-0-400/600-20/20-5
+- HHTP-DPB COF
+- CuP-Ph COF
+- CuP-TFPh25 COF
+- CuP-TFPh50 COF
+- CuP-TFPh75 COF
+- CuP-TFPh COF
+- TpPa-1 (MC)
+- TpBD (ST)
+- TpPa-1 (MC) (Ball Mill)
+- TpPa-2 (MC) (Ball Mill)
+- TpBD (MC) (Ball Mill)
+- COF-320 (p-Xylene synthesis)
+- DAB-TFP COF
+- Py-Azine COF
+- TP-Por COF
+- NTU-COF-1
+- NTU-COF-2
+- PDA-FPBA-HHTP COF
+- NTU-BDA-HTA
+- NTU-BDA-DHTA
+- Amorphous NTU-BDA-THTA
+- ATNT-4
+- ATNT-2-HB
+- COF-Tp-BDDA/NT
+- COF-Tp-TAT/NT
+- FS-COF/NT
+- COF-Tp-Tt/NT
+- JUC-550
+- JUC-551
+- JUC-552
+- B-COF-1
+- S-TmTaDm-COF (1)
+- P-StTaDm-COF (2)
+- S-TmTaDm-COF (1) via PSM
+- P-StTaDm-COF (2) via PSM
+- S-TmTaTp-COF (3)
+- P-StTaTp-COF (4)
+- S-TmPtDm-COF (5)
+- P-StPtDm-COF (6)
+- S-TmPtTp-COF (7)
+- P-StPtTp-COF (8)
+- S-TmTtDm-COF (9)
+- P-StTtDm-COF (10)
+- S-DpTaDm-COF (11)
+- P-DpTaDm-COF (12)
+- JUC-527
+- JUC-528
+- TAPB-OMeTA COF
+- TAPT-BTCA COF
+- EB-COF-1
+- EB-COF-1 (5 kGy synthesis)
+- EB-COF-1 (300 kGy synthesis)
+- EB-COF-1 (500 kGy synthesis)
+- COF-p-3Ph
+- COF-p-2Ph
+- COF-m-3Ph
+- OB-POP-3
+- OB-POP-2
+- OB-POP-4
+- COF-p-3Ph
+- COF-p-2Ph
+- COF-m-3Ph
+- TPE-COF-OH
+- TPE-COF-OMe
+- TPE-COF-BF2
+- GS-COF-1
+- GS-COF-2
+- COF-F8
+- COF-F10
+- COF-121
+- (R)-DTP-COF
+- Racemic DTP-COF
+- (S)-DTM-COF
+- (R)-DTM-COF
+- (S)-TTP-COF
+- (R)-TTP-COF
+- LZU-561
+- LZU-562
+- LZU-563
+- LZU-564
+- LZU-565
+- LZU-566
+- LZU-567
+- LZU-568
+- CCOF 17
+- CCOF 18
+- CCOF 17-R
+- CCOF 18-R
+- COF-NUST-1
+- COF-NUST-2
+- TAPFY-COF-P
+- TAPB-COF-P
+- TAPP-COF-P
+- TAPP-COF-film
+- CoTAPP-COF
+- [HC≡C]50-TPB-BPTA-COF
+- [HC≡C]100-TPB-BPTA-COF
+- [PF6-]50-TPB-BPTA-COF
+- [PF6-]100-TPB-BPTA-COF
+- [OH-]50-TPB-BPTA-COF
+- [OH-]100-TPB-BPTA-COF
+- [OH-]100-TPB-BPTA-COF
+- [OD-]100-TPB-BPTA-COF
+- CuPcF8-CoPc-COF
+- CuPcF8-CoNPc-COF
+- NiPcF8-NiPc-COF
+- NiPcF8-NiNPc-COF
+- CuPcF8-CuNPc-COF
+- CoPcF8-CoNPc-COF
+- CuPcF8-H2NPc-COF
+- H2PcF8-CoNPc-COF
+- ECOF
+- TCOF-MnMo6
+- ECOF-MnMo6
+- MnMo6@TCOF
+- Am-COF-QPTA-PDA
+- Am-COF-QPTA-PDA (gram-scale)
+- Am-COF-TFPPy-PDA
+- Am-COF-TFPPy-BD
+- Am-COF-PTTA-TPA
+- Am-COF-ETTA-TPA
+- Am-COF-BTCA-TATTA
+- Am-COF-BFTPD-MDA
+- NiPc-NH-CoPcF8
+- NiPc-NH-CuPcF8
+- c-HBC-COF
+- TDCOF-1
+- TDCOF-2
+- TDCOF-3
+- NUST-5
+- NUST-6
+- DUT-177
+- NKCOF-21
+- NKCOF-22
+- NKCOF-23
+- PFPP-COF-1a
+- PFPP-COF-1b
+- PFPP-COF-2
+- (R)-DTP-COF-QA
+- (S)-DTP-COF-QA
+- (R)-DTP-COF
+- Ni-PDA-COF
+- LZU-600
+- LZU-601
+- LZU-602
+- LZU-603
+- LZU-600-imine
+- PT-COF10
+- PT-COF30
+- DUT-177
+- S-DUT-177
+- COF-609-Im-13C
+- COF-609-THQ,Im
+- COF-609-Im-13C
+- COF-609-THQ,Im-13C
+- COF-609-13C
+- COF-609-15N
+- DCuPc-ApyrDI-COF
+- DNiPc-ApyrDI-COF
+- DCuPc-ANDI-COF
+- DNiPc-ANDI-COF
+- DCuPc-APDI-COF
+- DZnPc-APDI-COF
+- PI-COF-4
+- PI-COF-5
+- [HC≡C]0-H2P-COF
+- [HC≡C]25-H2P-COF
+- [HC≡C]50-H2P-COF
+- [HC≡C]75-H2P-COF
+- [HC≡C]100-H2P-COF
+- TpTGcı
+- TpTGBr
+- TpTGI
+- TPE-Ph COF
+- LZU-70
+- LZU-72-Boc
+- LZU-76-Boc
+- 4PE-1P-COF (2)
+- Amide TPB-TP-COF (1')
+- Amide 4PE-1P-COF (2')
+- DL-COF-1
+- DL-COF-2
+- Py-1PF COF
+- Py-2P COF
+- Py-2PE COF
+- Py-3PE COF
+- Py-3PEBTD COF
+- COF-V
+- COF-S-Ph-SH
+- COF-S-Et
+- LZU-301
+- LZU-101
+- Co/Salen-COF (one-pot)
+- TP-COF-DAB (via transformation from TP-COF-BZ)
+- DMTA-TPB3
+- DMTA-TPB4
+- DMTA-TPB1/2
+- DMTA-TPB1/3
+- DMTA-TPB1/4
+- DMTA-TPB1/5
+- DMTA-TPB1/2'
+- DMTA-TPB1/3'
+- DMTA-TPB1/4'
+- DMTA-TPB1/5'
+- DMTA-TPB10.75/20.25
+- DMTA-TPB10.25/20.75
+- amorphous1/3'
+- amorphous1/4'
+- amorphous1/5'
+- TPA-COF-2
+- FLT-COF-1
+- FLT-COP-2
+- FLT-COP-3
+- Tp-Ttba
+- LZU-1 nanocrystals
+- LZU-1 thin film
+- COF-112-Fe
+- Por-COF nanocrystals
+- TFPB-NBPDA COF nanocrystals
+- TP-BDDA COF
+- TP-DTP COF
+- COF-366-(OMe)2-Co
+- COF-366-F-Co
+- COF-366-(F)4-Co
+- (R,R)-CCOF 5
+- (R,R)-CCOF 6
+- 3D-IL-COF-3
+- 3D-COF-1a
+- 3D-IL-COF-1b
+- JUC-508
+- JUC-509
+- JUC-509-Cu
+- JUC-509-Mn
+- JUC-509-Eu
+- TpPa-SO3H
+- TpPa-SO3Li
+- TpTt-Poly
+- CCOF 7
+- CCOF 8
+- H-ImCOF
+- CH3-ImCOF
+- CF3-ImCOF
+- H-Li-ImCOF
+- CH3-Li-ImCOF
+- CF3-Li-ImCOF
+- TA TAPB-COF
+- TT TAPB-COF
+- BDT TAPB-COF
+- BDT-OMe TAPB-COF
+- BDT-OEt TAPB-COF
+- BDT-OPr TAPB-COF
+- Pyrene-2,7 TAPB-COF
+- COF 1-Zn
+- Py-COFo-DCB/n-BuOH
+- Py-COFDCM
+- Py-COFTHF
+- Py-COF6M AcOH
+- Py-COF12M HCl
+- BFBAEB-COFTHF
+- BFBAEPy-COFTHF
+- TAEPy-COF
+- COF-170 (1)
+- COF-170-OH (2)
+- Amine COF-170-OH (3)
+- Carbamide COF-170 (4)
+- Thiocarbamide COF-170 (5)
+- COF-170-OH (2')
+- Amine COF-170-OH (3')
+- Carbamide COF-170 (4')
+- Thiocarbamide COF-170 (5')
+- Reduced COF-170 (15)
+- Re-Oxidized COF-170 (16)
+- Reduced ILCOF-1 (17)
+- Re-Oxidized ILCOF-1 (18)
+- g-C18N3-COF
+- g-C33N3-COF
+- g-C18N3-COF-Low
+- ZnPc-pz COF
+- CuPc-pz COF
+- Aminal-COF-1
+- Aminal-COF-2
+- Per-1P COF (Bulk)
+- Per-1P COF (Film)
+- Per-N COF (Bulk)
+- Per-N COF (Film)
+- Per-Py COF (Bulk)
+- Per-Py COF (Film)
+- Py-TT COF (Film)
+- Py-1P COF (Film)
+- Py-1POH COF (Bulk)
+- Py-1POH COF (Film)
+- Py-Py COF (Film)
+- 4PE-TT COF (Film)
+- Tz-TT COF (Bulk)
+- Tz-TT COF (Film)
+- CD-COF-1
+- CD-COF-2
+- CD-COF-1'
+- LZU-501
+- LZU-506
+- LZU-508
+- LZU-512
+- COF-OAI
+- COF-OAI-CR
+- 3D-BMTA-COF (modified with aniline)
+- COF-76-P2
+- N-TAPB-OMeTA
+- TAPB-MeTA
+- N-TAPB-MeTA
+- TAPB-OMeTA-H
+- TAPB-OMeTA-M
+- TAPB-OMeTA-A
+- sonoCOF-A1
+- sonoCOF-B1
+- sonoCOF-C1
+- sonoCOF-D1
+- sonoCOF-E1
+- sonoCOF-F1
+- sonoCOF-G1
+- sonoCOF-H1
+- sonoCOF-I1
+- sonoCOF-J1
+- sonoCOF-K1
+- NPN-1 (mesitylene solvate)
+- NPN-1 (benzene/ethanol solvate)
+- NPN-2 (mesitylene solvate)
+- NPN-3 (mesitylene/tetrahydrofuran solvate)
+- TPB-TP-COF
+- TPB-DHTP-COF
+- [HC≡C]0.17-TPB-DMTP-COF
+- [HC≡C]0.34-TPB-DMTP-COF
+- [HC≡C]0.50-TPB-DMTP-COF
+- [HC≡C]1.0-TPB-DMTP-COF
+- 4PE-2P COF
+- 4PE-3P COF
+- 4PE-TT COF
+- 3PA-2P COF
+- 3PA-TT COF
+- 3PB-TT COF
+- MC-COF-TP-E11E72
+- MC-COF-TP-E12E71
+- MC-COF-TP-E1E3E7
+- MC-COF-NiPc-E1E7
+- COF-DhaBad
+- COF-TpPa-F4
+- Tf-DHzDM COF
+- Tf-DHzDPr COF
+- Tf-DHzDAll COF
+- TFPB-DHzDM COF
+- TFPB-DHzDPr COF
+- TFPB-DHzDAll COF
+- TFPB-DHzDS COF
+- TFPB-THz COF
+- DFDM-THz COF
+- Tf-DHz2DAll1DPr COF
+- Tf-DHz1DAll1DPr COF
+- Tf-DHz1DAll2DPr COF
+- TFPB-DHz2DAll1DPr COF
+- TFPB-DHz1DAll2DPr COF
+- TFPB-DHz2DAII1DS COF
+- TFPB-DHz1DAII2DS COF
+- rs-TTI-COF (Randomly stacked TTI-COF)
+- TTT-COF (Triazine triphenyl thiazole COF)
+- PBT-COF (Pyrene tetra(phenyl) biphenyl thiazole COF)
+- 3D-ETTA-TFPB
+- 3D-ETTA-TFPA
+- 2D-TTFB-TAPB
+- 2D-TTFB-TAPA
+- PT2B-COF
+- PY2B-COF
+- PY-NCS-COF
+- FS-COF (Solvothermal)
+- FS-COF (Reflux)
+- FS-P
+- JUC-506
+- JUC-505-NH2
+- PI-COF-s
+- PI-COF-m
+- PI-COF-m20
+- PI-COF-m40
+- PI-COF-m60
+- AF-COF 10
+- AF-COF 20
+- NPN-1
+- NPN-2
+- NPN-3
+- BT-PyDioxane
+- BT-PyBuOH
+- BT-PyEtOH
+- BT-CzDioxane
+- BT-CzBuOH
+- BT-CzEtOH
+- TBPB-based 2D covalent network on Au(111)
+- Star-COF-1
+- Star-COF-2
+- Star-COF-3
+- TDCOF-5
+- PCTF-2
+- CoPc-BPDA COF
+- FCTF-1
+- FCTF-1-600
+- DTP-ANDI-COF
+- DTP-ApyrDI-COF
+- Py-DHPh COF
+- Py-2,3-DHPh COF
+- Py-2,2'-BPyPh COF
+- Py-3,3'-BPyPh COF
+- VO@Py-2,3-DHPh COF
+- 2,3-DmaTph
+- CPF-1
+- Mn-CPF-1
+- CPF-2
+- Mn-CPF-2
+- TFPT-COF (from protected TFPT)
+- Py-An COF
+- TAPB-PDA amorphous network
+- TAPB-PDA COF (from amorphous network)
+- AEM-COF-1
+- AEM-COF-2
+- AEM-COF-2 (Microwave)
+- 2,5-DhaTph
+- iPrTAPB-TFPB
+- iPrTAPB-TFP
+- TAT-COF-1
+- TAT-COF-2
+- poly(p-phenylene)-Cu/Au(111)
+- BCCTP-COF-Cu/Au(111)
+- BCCTP-COF-Cu(111)
+- SIOC-COF-5
+- SIOC-COF-6
+- HAT-NTBA-COF
+- HAT-NTBCA-COF
+- BDT-OEt COF
+- BDT:BDT-OEt 3:1 COF
+- BDT:BDT-OEt 1:1 COF
+- BDT:BDT-OEt 1:3 COF
+- PC-COF-2
+- TBI-COF
+- TRIPTA
+- [HO]25%-TAPH-COF
+- [HO]50%-TAPH-COF
+- [HO]75%-TAPH-COF
+- [HO]100%-TAPH-COF
+- [N=N]25%-TAPH-COF
+- Tp-DANT-COF
+- Tb-DANT-COF
+- SIOC-COF-7
+- CAA-COF-1
+- CAA-COF-2
+- PZ-COF-1
+- PZ-COF-2
+- TPE-TAP-COF
+- BITA-PDA COF
+- TABTA-COF-1
+- TABTA-COF-2
+- 12C4-COF
+- 15C5-COF
+- TPPDA-TPPyr COF
+- TPPDA-TPTPE COF
+- PCOF-1
+- PCOF-1-Fe
+- PCOF-2-Fe
+- PCOF-1-Co
+- PCOF-2-Co
+- TA DBC-COF
+- Im-COF-Br
+- TPFB-BZ-COF
+- TTT-DTDA COF
+- TTT-BTDA COF
+- JUC-520
+- JUC-521
+- JUC-522
+- JUC-523
+- JUC-521-Fe
+- Zn-PV-COF
+- Red-PV-COF
+- TJNU-201
+- TJNU-202
+- Tp-PaSO3Li-COF
+- Tp-PaSO3Na-COF
+- Tp-PaSO3K-COF
+- COF-TVBT-PA
+- TTF-COF2
+- BT-TAPT-COF (1)
+- COF-C2v-NH2
+- COF-C3-NH2
+- COF-C3-NH2 (from COF-C2v-NH2)
+- COF-C2v-CHO
+- COF-C3-CHO
+- COF-C3-CHO (from COF-C2v-CHO)
+- TpPa-Gly
+- TpPa-EG
+- TpPa-U
+- TpAzo-Gly
+- TpBpy-Gly
+- TpPa-CH3-Gly
+- TpHa-Gly
+- TpDTPH-Gly
+- 3D-COF-HNU10
+- TAPB-PDA COF (0 eq benzaldehyde)
+- TAPB-PDA COF (1 eq benzaldehyde)
+- TAPB-PDA COF (3 eq benzaldehyde)
+- TAPB-PDA COF (6 eq benzaldehyde)
+- TAPB-PDA COF (9 eq benzaldehyde)
+- TAPB-TFPA COF (0 eq benzaldehyde)
+- TAPB-TFPA COF (1 eq benzaldehyde)
+- TAPB-TFPA COF (2 eq benzaldehyde)
+- TAPB-TFPA COF (3 eq benzaldehyde)
+- TAPB-TFPA COF (4 eq benzaldehyde)
+- PI-COF-TT
+- WTA
+- TFPT-TGcl-iCOF
+- TFPB-TGcl-iCOF
+- TFPA-TGcl-iCOF
+- Car-ETTA COF
+- TFPPy-ETTA COF
+- BFTB-PyTA COF
+- BFTB-BFTB COF
+- BFTB-BCTA COF
+- DAPO-TFB-COF
+- DAPO-TpOMe-COF
+- DAPO-TFB-COF
+- DAPO-TpOMe-COF
+- BCTB-PD COF
+- BCTA-TP COF
+- BCTB-BCTA COF
+- BDF-TAPT-COF
+- HFH-COF-1
+- HFH-COF-2
+- HFH-COF-3
+- HFH-COF-4
+- HFH-COF-5
+- HFH-COF-6
+- HFH-COF-7
+- HFH-COF-8
+- HFH-COF-9
+- COF-NUST-11
+- COF-NUST-12
+- COF-NUST-13
+- COF2OMe
+- COF15C5
+- COF18C6
+- COF21C7
+- PCP-COF
+- Ni-Salphen-COF
+- NiFe-Salphen-COF
+- TFB-BD(Me)2
+- H-TP-COF
+- Co-TP-COF
+- Ni-TP-COF
+- Mn-TP-COF
+- TPPy-PBT-COF
+- chiral DA-TD COF
+- amorphous DA-TD
+- TAPB-DMTP-PA-COF
+- TAPB-TFPB-PA-COF
+- TAPT-TFPB-PA-COF
+- TAPB-TP-PA-COF
+- TAPT-TP-PA-COF
+- Tfpa-Mth COF
+- TTPE-COF
+- TP-TU-COF
+- TP-DMTU-COF
+- TP-DMPTU-COF
+- COF-IHEP10
+- COF-IHEP11
+- TpPa-DC
+- TpPa-PC
+- TpPa-GBL
+- TpPa-ES
+- TpPa-PS
+- TpPa-Cyr
+- TpPa-IDE
+- TpPa-DF
+- TpPa-MP
+- TpPa-Tn
+- TpPa-Cym
+- TpPa-PCI
+- TpBD-PC
+- TpBD-GBL
+- TpBD-IDE
+- TpBD-Tn
+- TpBD-PCI
+- TpAzo-DC
+- TpAzo-PC
+- TpAzo-GBL
+- TpAzo-IDE
+- TpAzo-DF
+- TpAzo-MP
+- TpAzo-Tn
+- TpAzo-Cym
+- TpAzo-PCI
+- TpAnq-PC
+- TpAnq-IDE
+- TpAnq-DF
+- TpAnq-Cym
+- TpAnq-PCI
+- TpTab-DC
+- TpTab-PC
+- TpTab-GBL
+- TpTab-ES
+- TpTab-PS
+- TpTab-Cyr
+- TpTab-IDE
+- TpTab-DF
+- TpTab-MP
+- TpTab-Tn
+- TpTab-Cym
+- TpTab-PCI
+- TpPa2-PCI
+- TpPa2-GBL
+- TpTta-PCI
+- TpTta-GBL
+- TFPB-DHTH COF
+- BABN-DP COF (DCM, 50 mM)
+- BABN-SP COF (Mesitylene, 50 mM)
+- BABF-SP COF (Mesitylene, 75 mM)
+- BABF-SP COF (DCM, 75 mM)
+- BABF-DP COF (DCM, 50 mM)
+- BABN-DP COF (DCM, 75 mM)
+- BABN-SP COF (Mesitylene, 75 mM)
+- BABN-SP COF (Mesitylene, 25 mM)
+- BABF-DP COF (THF, 50 mM)
+- BABF-DP COF (DCE, 50 mM)
+- BABF-DP COF (Benzyl Alcohol, 50 mM)
+- Pythz-COF
+- Pyurea-COF
+- PT-N-COF
+- PT-B-COF
+- TpFH
+- JUC-560
+- JUC-561
+- TPHAT-P
+- BPTp-1
+- RICE-2
+- P-CON
+- T-CON
+- Tp-P-CON
+- Tp-T-CON
+- (R)-CuTAPBP-COF
+- (S)-CuTAPBP-COF
+- Tp-Sa
+- Tb-Sa
+- Tp-Da
+- NKCOF-14
+- NKCOF-15
+- Amorphous-14
+- DhaTph-COOH
+- F-TBT-COF
+- MeO-TBT-COF
+- MeO-TBT-POP
+- TJU-1
+- TFB-DAB COF (COF 1)
+- TAPB-PDA COF (COF 2)
+- TAPB-BPDA COF (COF 3) (0.12 equiv catalyst)
+- TAPB-BPDA COF (COF 3) (0.06 equiv catalyst)
+- TAPB-BPDA COF (COF 3) (0.02 equiv catalyst)
+- TAPB-BPDA COF (COF 3) (0.005 equiv catalyst)
+- TAPB-TPDA COF (COF 4)
+- TAPOB-PDA COF (COF 5)
+- CZ-DHZ-COF
+- Sb-POP
+- AnPD-COF
+- Poly-AnPD
+- TFB-Bp-COF
+- Fe-COFTTA-BPA
+- Fe-COFTAPB-BPA
+- Fe-COFTTA-PDA
+- Fe-COFTAPB-PDA
+- P(TTA-BPA)
+- COFTTA-BPDA
+- COFTTA-iso-BPDA
+- RE-COF-1
+- RE-COF-2
+- TRITER-2
+- TAPA-PCBA
+- 3D-COF-PEG2
+- 3D-COF-PEG3
+- 3D-COF-PEG6
+- PTz-TPB-COF
+- PTz-BTA-COF
+- PTz-Py-COF
+- OPTz-BTA-COF
+- JLNU-301
+- JLNU-302
+- PETZ-COF
+- PEBP-COF
+- T-COF 3
+- T-COF 4
+- TpFn
+- COF-300 (polycrystalline)
+- COF-300 (single crystal, ~60 µm)
+- TpPa-SO3H-COF
+- COF-284
+- COF-285
+- Non-fluorinated COF-284 analogue
+- IISERP-COF20-NO2
+- IISERP-COF20-NH2
+- IISERP-COF20-Pyr
+- IISERP-COF20-Ppy
+- HKCO-DANT-COF
+- TAACOF
+- TAACOF (Ethanol)
+- TAACOF (Water)
+- COF-S1
+- COF-S2
+- Fe3O4@COFS-1
+- Fe3O4@COFS-2
+- Fe3O4@COFS-3
+- Fe3O4@COFS-4
+- COF-F6N0
+- COF-F3N3
+- COF-F2N4
+- COF-F1N5
+- COF-F0N0
+- COF-F0N6
+- QL-COF-2
+- Hz-TPFTZ-COF
+- TATP-SO3H
+- TBDH (TAPB-DHTP)
+- [NH4]+[COF-SO3]
+- TpPa-(COOH)2
+- Co-COF-BT
+- COF
+- COF@NHC-CuCl/CO2
+- COF@NHC-CO2
+- COF@NHC-CuCl
+- CoPor-Dha
+- NiPor-Dha
+- CuPor-Dha
+- TiOCs
+∈
+COF-TZ
+- TiOCs@COF-TZ
+- TpHa COF
+- MnFe2O4@COF
+- MnFe2O4@COF-SO3H
+- COF-TAPP-PCBA
+- COF-H2
+- COF-H3
+- COF-H4
+- HIAM-0001
+- HIAM-0004
+- JUC-626
+- JUC-627
+- T1H1-COF
+- T1H1.2-COF
+- T1H1.5-COF
+- T1H1.8-COF
+- T1H2-COF
+- T1.2H1-COF
+- COF
+- NH2-Ti3C2Tx@COF
+- BTT-Hz-1
+- BTT-Hz-2
+- TFB-Hz-1
+- TFB-Hz-2
+- Por-PD-COF
+- COF-TMPT
+- iCOF-TMPT
+- EB-COF-TFSI
+- COFTTA-DHTA@MWCNT
+- TPT-DAHQ COF
+- DAAQ-TFP COF film on Au
+- SH-COF-1
+- SH-COF-2
+- NKCOF-28
+- NKCOF-28
+- NKCOF-28*
+- NKCOF-28**
+- NKCOF-29
+- NKCOF-30
+- NKCOF-30
+- NKCOF-31
+- NKCOF-32
+- NKCOF-33
+- NKCOF-34
+- NKCOF-35
+- NKCOF-36
+- NKCOF-28
+- NKCOF-28
+- Atmospheric Imine COF (Zamora)
+- Sonochemical Boronate Ester COF (Ahn)
+- H-SMON
+- Fluorescent Amine COF (Gong & Liu)
+- TpDh
+- TpAPH
+- HAPTP-TPA 2DCOF
+- HAPTP-TFPB 2DCOF
+- HAPTP-TFPA 2DCOF
+- PI-COF-4
+- PI-COF-5
+- TTA-DFP-nCOF
+- COF-TTADHTA
+- Imine-based 2D COF (Akyuz)
+- PI-CTF
+- TPA-Benzidine COF (Gong)
+- CF-25
+- cage-COF-TT
+- COF
+- g-C3N4@COF
+- COF
+- TpPa-SO3H powder
+- 0.50-TpPa-SO3H/CS aerogel
+- TpPa-1 powder
+- TpPa-1/CS aerogel
+- M-TpPa-1/CS aerogel
+- TpBD powder
+- TpBD/CS aerogel
+- Tp/CS aerogel
+- OCH3-COF
+- COF
+- COF-524-Cu
+- COF-525-Cu
+- COF-818
+- DEG-HEP-COF
+- DEG-COF
+- HEP-COF
+- DEG+HEP-COF
+- sDEG-COF
+- sHEP-COF
+- TP-BDDA COF
+- Isoreticular COFs based on TP (Method A)
+- Isoreticular COFs based on TP (Method B)
+- TAPT-COF-X (End-capped)
+- ETTA-TPA COF Monolith
+- ETTA-TPA COF Powder
+- ETBA-PDA COF Monolith
+- TAPB-TPA COF Monolith
+- COF-LZU1 Monolith
+- ETBA-PDA COFs (powder, conventional)
+- TAPB-TPA COFs (powder, conventional)
+- COF-LZU1 (powder, conventional)
+- (Azo)0.1-COF
+- (Azo)0.2-COF
+- (Azo)0.5-COF
+- (Azo)1.0-COF
+- MCOF2
+- TA-DH-COF
+- TA-DH-COF/GA
+- TpPa-COOH Nanosheets
+- dCOF-3 Membrane
+- dCOF-5 Membrane
+- dCOF-8.5 Membrane
+- dCOF-10.5 Membrane
+- Cu3-TPA-COF
+- Cu3-TAPB-COF
+- Cu3-TAPT-COF
+- TFPT-TPA-COF
+- B@DVA-COF
+- B@DMTP-COF
+- B@TP-COF
+- TpPa-SO3H
+- TpPa-COF microparticles
+- ZnP-Tp
+- COF-1BM
+- COF-1RAM
+- COF-102BM
+- COF-102RAM
+- TPy-COF-Co-H
+- TBp-COF-Co
+- TPy-COF-Cu
+- TPy-COF-Co/Cu
+- TPy-COF-Co-Cu
+- TPy-COF-Cu-Co
+- U-doped COF-PAN
+- COF-PAO
+- TpDz-COF
+- R-TPC
+- H-TPC
+- R-TPC (CTAB)
+- H-TPC (CTAB)
+- R-TPC (SDS)
+- H-TPC (SDS)
+- R-TPC (HTAB)
+- H-TPC (HTAB)
+- R-TPC (DTAB)
+- H-TPC (DTAB)
+- R-TPC (MTAB)
+- H-TPC (MTAB)
+- R-TPC (STAB)
+- H-TPC (STAB)
+- TPHZ COF fiber
+- H-TPC-TPHZ (SDS) TFC
+- COF-DH-OMe
+- COF-DH-Br
+- COF-DH-F
+- COF-TAPB-PD
+- NiNi-Salen-COF
+- CuCu-Salen-COF
+- PTH-SO-COF
+- PTH-SO2-COF
+- COF
+- WS2@COF
+- ACOF-1 powder
+- Free-standing ACOF-1 membrane (Acetic Acid)
+- Free-standing ACOF-1 membrane (PTSA)
+- ACOF-1-72 composite membrane (PTSA, Structural Study)
+- ACOF-1/PI2000-7 separation membrane (PTSA)
+- ACOF-1/PI2000-24 membrane (Acetic Acid)
+- TpHz powder
+- TpPa powder
+- Py-1P powder
+- Cu3-BTDE-COF
+- Cu3-BTDA-COF
+- Cu3-DT-COF
+- Naph-COF-Cu
+- Dha-COF-H
+- TP-DT-COF
+- TAQ-BQ-COF
+- IISERP-COF22
+- DAAQ-TFP-COF@GF
+- FePc-BBL COF
+- JUC-527
+- JUC-528
+- TAM-Tp
+- TAM-BPDA
+- CoFe-COFbpda
+- TAPTt COF
+- TTF (CTF from Terephthalonitrile)
+- COF-V0.2
+- COF-V0.33
+- COF-V0.5
+- COF-V0.67
+- COF-V1.0
+- COF-S0.2
+- COF-S0.33
+- COF-S0.5
+- COF-S0.67
+- COF-S1.0
+- TCN-PPDA-COF
+- DUT-177
+- S-DUT-177
+- COF-MF
+- THZ-DMTD COF
+- NO-CTF-1
+- NO-CTF-2
+- i-SCTF
+- ST-CMP
+- Co-NC@TpBD-Me2
+- TpPa-SO3Li
+- C@COF (Boroxane COF)
+- Ti3C2@iCON
+- HUT4
+- Fe3O4@COF (from 2,5-difluoroterephthalaldehyde and TAPB)
+- TPAPL-COF
+- TPAPL-COF-OX
+- TpBpy-2-COF
+- DASD-TFP-COF
+- ECOF-1
+- ECOF-2
+- ECOF-4
+- ECOF-5
+- ECOF-6
+- ECOF-6@β-CD
+- TPB/EM-2 (Control)
+- TPB/EM-3 (Control)
+- TPB/EM-4 (Control)
+- TPB/EM-5 (Control)
+- ECOF-TP (Control Linker Exchange)
+- TAPB-BDA COF
+- ACR-TAPB-BDA
+- TAPB-Py COF
+- ACR-TAPB-Py
+- DA-HATN COF
+- DAQ-HATN COF
+- TGCl-DMTP nanosheets
+- TGCl-DMTP bulk powder
+- TpPa2Cl (powder)
+- TTT-DTDA COF
+- TFB-TAPB COF
+- PEG1-COF
+- PEG2-COF
+- PAN/PEG1-COM
+- PAN/PEG2-COM
+- COF-BTT-BPy (Powder)
+- COF-BTT-TAPT (Powder)
+- COF-BTT-BPy@PTSA (Powder)
+- COF-BTT-TAPT@PTSA (Powder)
+- COF-BTT-BPy thin film
+- COF-BTT-TAPT thin film
+- COF-BTT-BPy@PTSA thin film
+- COF-BTT-TAPT@PTSA thin film
+- TTA-TP COF
+- COF-0
+- TAPB-DHTA COF film (Temp-Swing)
+- TAPB-DHTA COF powder (Temp-Swing)
+- TbPa COF film (Temp-Swing)
+- TpPa COF film (Temp-Swing)
+- TAPB-DHTA COF film (30°C)
+- TAPB-DHTA COF film (50°C)
+- TAPB-DHTA COF film (70°C)
+- TAPB-DHTA COF film (120°C)
+- D-PDC BTA COF (pristine film)
+- D-CCOF powder
+- COF-hcb-defect
+- NiSN3Por-PDAN-COF
+- NiN4Por-PDAN-COF
+- TPDA-DMTA-COF
+- TPDA-DHTA-COF
+- (S)-BHTP-COF
+- NiTpBpy
+- NiTpBpy@NCNTs
+- TpBpy@NCNTs
+- NiTpBpy@CNTs
+- COF-C4N
+- Co-COF-C4N
+- Ni-COF-C4N
+- SO3-COF
+- SO3-COF@Al2O3
+- COF-DAAQ-Tp
+- Hollow COF-DAAQ-Tp
+- TpBDMe COF
+- Ag@ZnPor-COF
+- TT-DTDA-COF
+- TB-DTDA-COF
+- OZBT-COF
+- Fe3O4@Ag@COF
+- HITMS-COF-10
+- HITMS-COF-11
+- THD-COF
+- Co-THD-COF
+- Cu-THD-COF
+- Fe-THD-COF
+- Ni-THD-COF
+- Methylated PDA-COF
+- Methylated BD-COF
+- 2,3-DhaTph COF
+- 2,5-DhaTph COF
+- Polyimide-linked COF (Amine 1)
+- Polyimide-linked COF (Amine 2)
+- Mechanochemical COF for U(VI) removal
+- Anionic COF for organic pollutant removal
+- NAA-COF
+- COF-GZU1
+- JUC-500
+- COF-NHOH
+- TADH COF
+- Cu(II)-TADH COF
+- TAPT-COF
+- TMFB-COF
+- Ni-TAPT-COF
+- Ni-TAPB-COF
+- Ni-TMFB-COF
+- TPH-TAPM COF
+- Benzothiadiazole-HHTP COF (in COF@CNT)
+- PM-TPI COF
+- NT-TPI COF
+- BPDA-COF
+- 4A2E-PDA-COF
+- 4A2E-BZ-COF
+- 4A2E-Naph-COF
+- 4A2E-TAD-COF
+- COF-Alkynyl (1)
+- Pt@COF (2)
+- Pt@COF-BDP (3)
+- TPB-PEO-9-COF-recovered
+- [E-4F-Azo]0.17-TPB-DMTP-COF
+- [E-4F-Azo]0.34-TPB-DMTP-COF
+- [E-4F-Azo]0.50-TPB-DMTP-COF
+- TK-COF-1
+- TK-COF-2
+- TK-COF-3
+- NUS-119 (optimal synthesis)
+- NUS-119 (for microED)
+- ACQ-COF
+- amide-COF-709
+- COF6v-72h
+- COF4v-72h
+- COF8v-72h
+- COF2v-72h
+- COF10v-72h
+- COF6v-36h
+- COF6v-48h
+- COF6v-120h
+- TAPB-DMPDA (Jiang's method)
+- TAPB-DMPDA (Marder's method)
+- TAPB-DHA
+- COF Onion Nanostructure (BTA+HKH)
+- TP-DBN
+- PCOF (TAPB-DMTP)
+- ECOF-1
+- ECOF-2
+- ECOF-4
+- ECOF-5
+- ECOF-6
+- TAPB-BTCA/PDA
+- TAPB-OMeTA/PDA
+- TP-DBN/PDA
+- NKCOF-12
+- TMT-TA
+- Py-1P·H2O
+- Py-1P-semiAB
+- Py-1P-AB
+- Py-1P-Ox
+- Py-1P-Ox-dry
+- Py-1P-CN-40%
+- Py-1P-CN-65%
+- Py-1P-CN-80%
+- DBTB-DETH-COF (Ultrasound)
+- DBTB-DETH-COF (Solvothermal)
+- DBTB-DETH-COF (Ultrasound 0°C)
+- DBTB-DETH-COF (Heating 60°C)
+- Graphene/DBTB-DETH-COF (Composite)
+- TAPP-DMTA
+- TAPP-TFPA
+- TAPA-TFPP
+- COF-TpBth/PES
+- COF-TpBth powder
+- COF-TpTph/PES
+- HBAB-TAPA-COF Membrane
+- HBAB-TAPA-COF Powder
+- HBAB-TAPA-COF Membrane without nanorods
+- GTUB5-COF
+- TPDA-TDTA-COF
+- TPDA-BT-COF
+- TPDA-VIBT-COF
+- COF Tp-TAPT
+- COF Tp-TAPA
+- COF Tp-DAP
+- COF-OH-1
+- COF-OH-2
+- iCOF-AB-1
+- iCOF-AB-2
+- PTTA-PTDE-COF
+- Fe-PYTA-PTDE-COF
+- Fe-PTTA-PTDE-COF
+- Fe-2D-COF
+- TPCH-mOBPy
+- TPCH-BPDA
+- TAPB-mOBPy
+- COF
+- MT-COF-S-SH
+- MT-COF-Au
+- MTS-COF
+- Py-NH2-COF
+- π-COF
+- SIOC-COF
+- COF-TAB-Hex
+- BTCH-PTA-COF
+- DATb-COFs
+- COF-BTT-TAB
+- COF-BTT-DAB
+- COF-BTT-DADP
+- COF-OH-50
+- COF-OH-35
+- COF-OH-100
+- COF-OH-50 (0.15 um thick)
+- COF-OH-50 (1.5 um thick)
+- COF-AzoSO3H-50
+- COF-Azo-50
+- COF-AzoCO2H-50
+- TFPA-TAPT-COF-Q (Gram scale)
+- CCF-1
+- NU-401Q
+- CPM-100a-InCo
+- PCN-161
+- TiCOF-spn
+- MCOF-Ti6Cu3
+- MCOF-Ti6BTT
+- Mn-Anderson-COFs
+- DUT-136_amide
+- Ni-TAP
+- mTPE-COF-1
+- mTPE-COF-2
+- TpBD-(OCH3)2
+- TpBD-(OH)2
+- TpBD-(SO3H)2
+- COF-304
+- Ti-MOF@DATp
+- TFB-BD COF
+- 33% OMe-TFB-BD COF
+- 50% OMe-TFB-BD COF
+- 67% OMe-TFB-BD COF
+- 100% OMe-TFB-BD COF
+- 50% OMe-TFB-BD COF (Solvothermal)
+- PIQ-COF
+- Tp-Ttba film
+- Tp-Tta film
+- Tp-Bpy film
+- RCOFs-DDS
+- RCOFs-SH
+- RCOFs-SH-Br
+- RCOFs-SH@BA-MIPs
+- HPs@RCOFS-SH@BA-MIPs
+- ZCS-COF-10
+- ZCS-COF-20
+- ZCS-COF-30
+- ZCS-COF-40
+- ZCS-P (Amorphous TpPa polymer hybrid)
+- COF-H (TpPaSO3H)
+- COF-Bmim
+- COF-MC4trim
+- COF-AC4trim
+- ECUT-COF-20
+- TpPa-(OH)2/rGO-1
+- TpPa-(OH)2/rGO-2
+- TpPa-(OH)2/rGO-3
+- TpPa-(OH)2/rGO-4
+- TpPa-(OH)2/rGO-5
+- CoPc-EA-COF
+- CoPc-BP-COF
+- Tb-BD
+- Tb-BD/rGO
+- Tb-BD-P
+- Tb-BD-P/rGO
+- ZnFe2O4-seed@TpTt-COF
+- ZnFe2O4@TpTt
+- CTF
+- JLNU-303
+- JLNU-304
+- PMDA-NiPc@Si
+- PMDA-NiPc@Si-1
+- PMDA-NiPc@Si-2
+- COF-366-Co (Sc(OTf)3 catalyzed)
+- PL-COF-1 (1.2 eq Bp, Sc(OTf)3 catalyzed)
+- PL-COF-2 (1.2 eq Pz, Sc(OTf)3 catalyzed)
+- COF-366-Co (AcOH catalyzed)
+- PL-COF-1 (AcOH catalyzed, 1.0 eq Bp)
+- PL-COF-2 (AcOH catalyzed, 0.5 eq Pz)
+- TTA-PDA
+- R-DhaTab COF
+- S-DhaTab COF
+- TNAu-COF
+- COF-SO3H
+- COF-SO3Zn0.5
+- BBT-ACN COF-1
+- BBT-ACN COF-2
+- Tph-BDP-COF
+- TP-Por CON
+- DC-COF
+- APCOF-2
+- TGCl-COF
+- DhaTph-COOH
+- TpMA
+- TAPB-DHBD COF
+- TPB-DHTA-COF
+- DhaTph (shell of M@DhaTph)
+- COF-TPA/TPB
+- Py-COF-aa
+- AICOF-1
+- AICOF-2
+- AICOF-3
+- AmCOF-3
+- AICOF-4
+- AmCOF-4
+- AICOF-5
+- AmCOF-5
+- AICOF-6
+- AmCOF-6
+- AICOF-7
+- AmCOF-7
+- AICOF-8
+- AmCOF-8
+- AICOF-9
+- AmCOF-9
+- DAAQ-TP-COF
+- TPPA-SO3H-COF
+- COF-SO3H
+- COF-SO3Zn0.5
+- TAT-TP membrane
+- TAT-TP-P membrane
+- TAT-TP-B membrane
+- TAB-TP membrane
+- TAB-TP-P membrane
+- TAB-BTA membrane
+- TAT-TP powder
+- TAT-TP-P powder
+- TAT-TP-B powder
+- TBA-COF
+- TCA-COF
+- TBA-COF1
+- TCA-COF1
+- COF-TpPa-1-CF3
+- COF-TFBPa-CF3
+- Py-sp²c-COF
+- TPAD-Py-COF
+- AMCOF-3
+- AMCOF-4
+- AMCOF-5
+- AMCOF-6
+- AMCOF-7
+- AMCOF-8
+- AMCOF-9
+- AMCOF-10
+- AMCOF-11
+- AMCOF-12
+- AMCOF-13
+- TFPT-BD-CF3 (amorphous powder)
+- AMCOF-1 (Solution-Refluxing)
+- TPDA-BDD COF
+- Freestanding TB-COF membrane
+- Freestanding ZIF-8@TB-COF membrane
+- TB-COF powder
+- ZIF-8@TB-COF powder
+- TB-COF-Zn2+ membrane (modification)
+- TB-COF-2-MIM membrane (modification)
+- TB-COF-Zn2+-2-MIM membrane (modification)
+- TB-COF-Zn2+ powder (modification)
+- TB-COF-2-MIM powder (modification)
+- DI-NM/Pt@TpBpy-COF
+- DE-NM/Pt@TpBpy-COF
+- OC-NM/Pt@TpBpy-COF
+- BFTDA COF
+- TFTDA COF
+- Zn-TFTDA COF
+- COF-Imine (Powder)
+- COF-QL-Ph (Powder)
+- COF-Imine Nanofiber (Hollow)
+- COF-QL-Ph Nanofiber (Hollow)
+- COFTAPB-PDA on Fe/Fe3C@SiO2-NH2 template (Sample T0 precursor)
+- SiO2@COFTAPB-PDA (Control Sample)
+- Fe/Fe3C@COFTAPB-PDA (Control Sample)
+- Fe3O4@COF-IL
+- Fe3O4@COF/IL
+- Triazine-based COF membrane (Pristine)
+- Fe-COF membrane (1.9 wt% Fe)
+- COF-TpBb
+- COF@g-C3N4-0.2
+- COF@g-C3N4-0.05
+- COF@g-C3N4-0.1
+- COF@g-C3N4-0.3
+- TAM-BFBIm-iCOF
+- TAM-BFBZ-COF
+- TAM-TPDA-COF
+- TAM-BFBIm-iCOF Membrane
+- TAM-BFBZ-COF Membrane
+- TAM-TPDA-COF Membrane
+- Py-N-COF
+- Py-N-S-COF
+- 3D-Py-BDA-COF
+- 3D-Py-BDA-S-COF-1
+- COFilm
+- COFilm/R-BBNA
+- R-chirCOFilm
+- S-chirCOFilm
+- N4-COF
+- N3C1-COF
+- Co-N4-COF
+- Co-N3C1-COF
+- Ni-N4-COF
+- Ni-N3C1-COF
+- TpPa-SCOF
+- TpPa-SCOF-An
+- TpPa-COF-An
+- TpPy-SCOF-An
+- TpPy-SCOF
+- TpPy-COF-An
+- TpPy-COF
+- TpBD-SCOF-An
+- TpBD-SCOF
+- TpBD-COF-An
+- SiO2@TpPa-An
+- CN-COF-3
+- CN-COF-4
+- Cu3L3-TAPT-COF

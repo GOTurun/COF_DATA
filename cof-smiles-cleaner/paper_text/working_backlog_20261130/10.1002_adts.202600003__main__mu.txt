@@ -1,0 +1,920 @@
+Machine Learning Prediction of Henry Coefficients of Polar and Nonpolar Gases in Covalent Organic Frameworks: Effects of Interlayer Shifts and Functionalization - Nurhuda - 2026 - Advanced Theory and Simulations - Wiley Online Library
+Advanced Hub Main Navigation Menu
+Advanced Theory and Simulations
+Volume 9, Issue 3 e00003
+RESEARCH ARTICLE Open Access
+Machine Learning Prediction of Henry Coefficients of Polar and Nonpolar Gases in Covalent Organic Frameworks: Effects of Interlayer Shifts and Functionalization
+Maryam Nurhuda ,
+Maryam Nurhuda
+Institute For Integrated Cell-Material Sciences (iCeMS), Kyoto University, Kyoto, Japan
+Search for more papers by this author
+Tiong Wei Teh ,
+Tiong Wei Teh
+Institute of Thermodynamics and Thermal Process Engineering, University of Stuttgart, Stuttgart, Germany
+Search for more papers by this author
+Daniel M. Packwood ,
+Corresponding Author
+Daniel M. Packwood
+[email&#160;protected]
+orcid.org/0000-0001-9387-728X
+Institute For Integrated Cell-Material Sciences (iCeMS), Kyoto University, Kyoto, Japan
+Search for more papers by this author
+Niels Hansen ,
+Corresponding Author
+Niels Hansen
+[email&#160;protected]
+Institute of Thermodynamics and Thermal Process Engineering, University of Stuttgart, Stuttgart, Germany
+Search for more papers by this author
+Maryam Nurhuda ,
+Maryam Nurhuda
+Institute For Integrated Cell-Material Sciences (iCeMS), Kyoto University, Kyoto, Japan
+Search for more papers by this author
+Tiong Wei Teh ,
+Tiong Wei Teh
+Institute of Thermodynamics and Thermal Process Engineering, University of Stuttgart, Stuttgart, Germany
+Search for more papers by this author
+Daniel M. Packwood ,
+Corresponding Author
+Daniel M. Packwood
+[email&#160;protected]
+orcid.org/0000-0001-9387-728X
+Institute For Integrated Cell-Material Sciences (iCeMS), Kyoto University, Kyoto, Japan
+Search for more papers by this author
+Niels Hansen ,
+Corresponding Author
+Niels Hansen
+[email&#160;protected]
+Institute of Thermodynamics and Thermal Process Engineering, University of Stuttgart, Stuttgart, Germany
+Search for more papers by this author
+First published: 19 March 2026
+https://doi-org.ezproxy.lb.polyu.edu.hk/10.1002/adts.202600003 Digital Object Identifier (DOI)
+view metrics
+EPUB
+PDF
+ABSTRACT
+Covalent organic frameworks (COFs) are promising materials for gas separation and carbon capture, however, the vast chemical and structural space of possible COFs makes conventional molecular simulation-based screening of adsorption properties such as Henry coefficients computationally infeasible. Here, we systematically investigate the performance of several physically motivated descriptors, the sine matrix, Ewald sum matrix, smooth overlap of atomic positions (SOAP), many-body tensor representation (MBTR), and a custom Lennard Jones-based descriptor for predicting Henry coefficients of small gas molecules (both polar and nonpolar) in COFs using machine learning. To account for realistic variability, we construct datasets including both chemically functionalized frameworks and interlayer displaced stacking configurations, and train relatively simple models (random forests, neural networks, and gaussian process regression) on these data. By comparing predictive performance across descriptor–model combinations, we demonstrate how various physical representations capture the key factors governing gas adsorption, including electrostatics, local atomic environments, and van der Waals interactions. Our results highlight the critical role of descriptor choice and provide physically interpretable guidance for designing efficient machine learning models, providing a foundation for scalable high throughput computational screening of COFs for gas separation applications.
+1 Introduction
+The demand for novel gas separation techniques [ 1 ] has granted much attention to adsorbent materials, such as zeolites, metal-organic frameworks (MOFs), and covalent organic frameworks (COFs). COFs are a class of porous crystalline materials constructed from covalently linked organic building blocks. COFs have high surface area, chemical tunability, and are highly crystalline, making them promising candidates for various applications such as gas storage [ 2 , 3 ], gas separation [ 4 , 5 ], and catalysis [ 6 ]. The adsorption behaviour of small gas molecules such as CO 2 , CH 4 in COFs is of great interest to carbon capture [ 7 ] and clean energy technologies [ 8 , 9 ]. In order to develop such technologies, it is important to identify COFs with optimal properties for specific gas adsorption applications.
+The number of potential COF structures is extremely large. Several hundreds of experimental COFs have been reported so far in the literature [ 10 , 11 ], each with the possibility of functionalization using various chemical groups [ 12 , 13 ]. Furthermore, hypothetical databases of COFs ranging between 10 4 to 3 × 10 5 structures have also been reported [ 14 , 15 ]. This large number of structures grows exponentially with functionalization [ 16 ]. To identify the best COF structure for a certain application using computational methods, one would have to perform high-throughput computational screening (HTCS) of adsorption properties of COFs in a quasi-infinite chemical space. However, standard methods for predicting gas adsorption are too inefficient for HTCS to be reasonable.
+Physisorption between a fluid and an adsorbent material can be characterized either with the loading at a single thermodynamic state or with the Henry coefficient. The Henry coefficient describes the slope of the adsorption isotherm at the so-called Henry regime. The Henry regime of an adsorption isotherm is where the pressure derivative of the loading is constant. Henry coefficients and loadings are conventionally computed through Widom Insertion or Grand Canonical Monte Carlo (GCMC). Molecular simulations, while accurate, are computationally too expensive and not easily scalable for HTCS of large COF databases. Due to these high computational costs, many reported HTCS based on molecular simulations usually use a narrowed-down list of candidate adsorbents, based on pore limiting diameter, largest cavity diameter, pore volume, and self-diffusion coefficient [ 17 , 18 ]. Such approaches have recently been applied to the cases of hydrogen purification [ 19 ], carbon capture [ 20 ], and SF6 capture [ 21 ].
+Machine learning (ML) has emerged as a powerful technique for accelerating molecular simulations [ 22 ]. By learning structure–property relationships from a training set of precomputed data, ML can enable rapid HTCS by bypassing the need to perform expensive molecular simulations. While ML has had spectacular success in predicting energies and related properties for molecules and solid-state materials, its application to more complicated properties such as Henry coefficient remains unclear. The essential challenge in developing a ML model is identifying an effective set of structural and chemical descriptors to represent the material [ 16 ]. For the case of MOF and COF materials, deep learning has been applied to learn descriptors for adsorption properties from large databases [ 23 - 26 ]. Recent studies have shown that deep learning models can learn adsorption-relevant representations directly from 3D structural or energetic inputs. Approaches based on transformer architectures, 3D convolutional neural networks, and geometric deep learning have demonstrated strong predictive performance and transferability across adsorbates and framework chemistries, often without relying on manually designed descriptors. While this progress is encouraging, simpler, ‘hand-crafted’ descriptors have two important advantages over ones obtained indirectly by deep learning: they are based on clearer physical concepts, and can be combined with simple machine-learning models that can be trained with relatively small amounts of data.
+In this work, we systematically investigate the performance of various descriptor types for predicting Henry coefficients of gas molecules in COFs using machine learning models. The descriptors considered include the sine matrix, Ewald sum matrix, smooth overlap of atomic positions (SOAP), the many-body tensor representation (MBTR), and a custom Lennard-Jones potential-based descriptor. These descriptors span a range of physical concepts, from periodicity and electrostatics to local atomic environments and van der Waals interactions, allowing us to explore how different physical representations capture the factors that govern gas adsorption. To account for structural variability our COF database, we introduce structural and chemical modifications. Structural modifications are applied through interlayer-displaced configurations by stacking multiple layers with controlled random shifts and assess the impact of these perturbations on adsorption behaviour. Chemical modification is applied through functionalisation of their organic groups. We train and evaluate three relatively simple ML models Random Forests, Neural Networks, and Gaussian Process Regression) on datasets constructed from both functionalized and interlayer-displaced COFs, comparing the predictive power of each descriptor across models. Our results highlight the importance of descriptor choice in adsorption modelling and provide insights into which structural features are most relevant for capturing the adsorption behaviour of small molecules in porous materials. This work therefore lays the foundation for efficient high-throughput computational screening of COF materials for gas separation applications.
+2 Methods
+2.1 Dataset
+A dataset of COF structures was created based on the CoRECOF database [ 10 ]. The CoRECOF database consists of experimentally reported COFs, curated to provide disorder-free, solvent-free structures for computational studies of adsorption and separation. To enhance the structural variation in our dataset, we expanded the CoRECOF database by modifying the COF structures in two complementary ways: (i) chemical functionalization of the organic linkers, and (ii) structural perturbation via interlayer slipping in stacked COFs. The pore features were calculated using zeo++ [ 27 ]. Specifically, the largest included sphere diameter, the accessible pore volume fraction, and the accessible surface area were calculated using a spherical probe with a radius of 1.65 Å. These three metrics were selected because they capture complementary aspects of pore geometry relevant to adsorption, namely pore size, accessible porosity, and available surface for host–guest interactions, while avoiding redundancy among closely related geometric descriptors. These procedures enable the generation of a broad set of structures that capture the effects of both chemical and structural diversity on adsorption properties.
+2.1.1 Functionalization of CoRECOF Database
+To systematically implement chemical modification, we developed a procedure that identifies potential substitution sites on the benzene linkers, aligns and places selected functional groups, and relaxes the resulting structures. The overall workflow consists of four steps, described below.
+In step 1, four functional groups were selected from ─NH 2 , ─F, ─OH, and ─CH 3 . Each functional group was initially oriented such that its local vector [0,1,0] was defined, with the coordinate [0,0,0] representing the carbon atom in the benzene linker. This standardized alignment ensures an easy rotation and translation for the placement the functional groups (see Figure S1 ).
+In step 2, benzenes in COF framework were identified. Benzene rings were defined as planar six-carbon cycles, where four of the carbon atoms are each bonded to a hydrogen atom. A breadth-first search algorithm was employed to detect these six-membered rings, treating atoms as nodes within the molecular graph.
+In step 3, functional groups are placed on the benzene linkers. The four of the carbon atoms of the ring bonded to a hydrogen atom were defined as the candidate substitution sites of the functional group. Their indices were placed in a list and randomly shuffled (e.g., [1,2,3,4] → [2,1,4,3]). The functional group were then iteratively placed on each candidate sites. At each trial, the functional group is rotated so that its [0,1,0] vector aligns with the C─H bond vector of the benzene ring (see Figure S1 ). After substitution, a spatial check is performed to ensure there is sufficient space for the functional group. This is achieved by checking the distances between the functional group atoms and the COF framework atoms, ensuring that none of them exceed the sum of their covalent radii. If any overlap is detected, the next candidate position in the shuffled list is tried.
+Lastly in step 4, geometry optimization is performed using the classical universal force field (UFF). This step ensures that the functionalized COF structures obtained above were in a minimum-energy configuration, the functionalized COF structure obtained above was relaxed using the Universal Force Field (UFF). During this optimization, only the functional group is allowed to move, while the positions of other atoms in the COF framework remain fixed to preserve the original geometry and the structural stability of the framework.
+Steps 1–3 were automated with a Python script, while Step 4 was performed using Pipeline Pilot software [ 28 ] An example of a functionalized COF obtained with this method is shown in Figure 1b .
+FIGURE 1 Open in figure viewer PowerPoint
+(a) The unit cell of COF-LZU1. The unit cell boundaries are shown in brown. (b) The unit cell of functionalized COF-LZU1, (NH 2 )-COF-LZU1, the nitrogen atom in the (─NH 2 ) functional groups are colored by purple. (c) Stacked COF-LZU1 with 3 Å amplitude shifts between layers (d) The representative structure of (c) used for the machine learning training dataset.
+2.1.2 Interlayer shifted COF Dataset
+In addition to the functionalized COF database above, another database was generated to simulate the effect of interlayer displacement in layered COFs. This database was also generated by modifying structures from the original CoRECOF dataset. For each original COF, five extended unit cells were constructed by stacking 15 layers along the c-axis. Adjacent layers were displaced relative to one another with random lateral shifts, where the maximum displacement amplitude was varied incrementally from 1 to 5 Å. The displacement patterns were generated using random paths obtained via the discrete 1D inverse Fourier transform. This structural generation process was implemented using a Fortran package provided by Kessler et al. [ 29 ]. Structures that exhibited atoms crossing all three periodic boundaries were excluded from the dataset. This was necessary because such configurations may lead to unrealistic atomic overlaps upon applying interlayer shifts.
+Henry adsorption coefficients were calculated for all five stacked structures using the same settings. However, due to the computational cost associated with the large size of the 15-layered COFs, a simplified representation was used for machine learning. Specifically, the input descriptors were computed on a reduced model consisting of just two layers, separated by a fixed interlayer distance corresponding to the maximum displacement in the original structure. The reduced two-layered representation is expected to capture the dominant electrostatic and dispersive interactions experienced by an adsorbate arising from slipped interlayer stacking, while avoiding the prohibitive cost of computing descriptors for the full 15-layer structure.
+2.1.3 Henry Coefficient Calculation
+The Henry adsorption coefficients were computed using Grand Canonical Monte Carlo implemented in RASPA2.0 [ 30 ]. For each calculation, 25,000 Widom insertion steps were performed. The adsorbate molecules were modelled using established force fields: alkanes were described with the TraPPE-UA [ 31 ] force field, while CO 2 was modelled using the standard TraPPE [ 32 ]. Interactions were truncated at a cut-off distance of 14 Å, with long-range corrections applied via tail correction. The framework atoms of the COFs were modelled using the Universal Force Field (UFF) [ 33 ], and the COF structures were treated as rigid throughout the simulations.
+To ensure both reliability and computational efficiency, filtering criteria were applied to reduce the size of the dataset. The COF size was limited to the range of 50–300 atoms, as matrix-based descriptors require fixed dimensionality. Structures outside this interval would result in excessive zero-padding of the descriptor matrices, which not only increases computational overhead but also dilutes the structural information represented in the feature vectors. By imposing this size constraint, the dataset was restricted to COFs that can be described consistently and meaningfully across all descriptors. Notably, a substantial fraction of the structures in the original dataset already falls within this size range, as shown in Figure S2 .
+In addition to structural size constraints, limits were applied to the Henry coefficient values used as model inputs. This was necessary to exclude extreme or outlier values that often originate from numerical noise or unphysical adsorption environments, which can otherwise bias the training process and impair predictive generalizability. The applied ranges were dataset- and molecule-specific, as reported in Table 1 . These ranges ensure that the training sets reflect physically meaningful adsorption behaviour while minimizing the influence of extreme values, thereby improving both robustness and interpretability of the resulting models. After applying all filtering criteria, the final dataset sizes used in this work are also reported in Table 1 .
+Dataset
+Molecule
+Henry coefficient range
+Dataset size
+Interlayer slipped COFs
+CO 2
+1e-7 to 1e-4
+1801
+Interlayer slipped COFs
+CH 4
+1e-7 to 5e-5
+1921
+Functionalised COFs
+CO 2
+1e-7 to 3e-5
+1768
+Functionalised COFs
+CH 4
+1e-7 to 15e-6
+1812
+2.2 COF Descriptors
+To effectively predict the Henry's coefficient of a covalent organic frameworks (COF) using machine learning models, it is first necessary to encode the essential structural and chemical features of these materials in a numerical representation. A machine learning model can then use these numerical representations as inputs for making predictions. This process of encoding involves the use of descriptors as mathematical representations of atomic configurations and interactions. In this study, we compare five types of descriptors: sine matrix [ 34 ], Ewald sum matrix [ 34 ], smooth overlap of atomic positions (SOAP) [ 35 ], many-body tensor representation (MBTR) [ 36 ], and Lennard-Jones parameters. Each of these encodes different aspects of atomic interactions, local geometries, and chemical environments, thereby providing complementary information that affects model performance in different ways.
+2.2.1 Sine Matrix
+The sine matrix [ 34 ] is a descriptor derived from the Coulomb matrix [ 37 ], adapted for periodic systems such as COFs. It therefore represents the system as essentially a set of point charges. It captures pairwise interactions between atoms using sine functions that respect the effects of periodic boundary conditions of our structures. Each element of the matrix represents the interaction between a pair of atoms based on their nuclear charges and positions within the unit cell. The diagonal elements encode self-interactions, while the off-diagonal elements capture interatomic potentials. The sine matrix is advantageous due to its invariance to translations and rotations and its ability to represent periodic systems in a compact, information-rich form. The sine matrix elements are defined by:
+M
+ij
+sine
+=
+0.5
+Z
+i
+2.4
+for
+i
+=
+j
+Z
+i
+Z
+j
+B
+·
+∑
+k
+=
+x
+,
+y
+,
+z
+e
+̂
+k
+sin
+2
+π
+B
+−
+1
+·
+R
+i
+−
+R
+j
+for
+i
+≠
+j
+$$\begin{equation*} {\mathrm{M}}_{\mathrm{ij}}^{\mathrm{sine}}=\left\{ \def\eqcellsep{&}\begin{array}{cc}0.5{\mathrm{Z}}_{\mathrm{i}}^{2.4}& \mathrm{for}\hspace*{0.28em}\mathrm{i}=\mathrm{j}\\ \frac{{\mathrm{Z}}_{\mathrm{i}}{\mathrm{Z}}_{\mathrm{j}}}{\left|\mathrm{B}\cdot {\sum}_{\mathrm{k}=\left\{\mathrm{x},\mathrm{y},\mathrm{z}\right\}}{\widehat{e}}_{k}{\sin}^{2}\left(\pi {\mathrm{B}}^{-1}\cdot \left({\mathrm{R}}_{\mathrm{i}}-{\mathrm{R}}_{\mathrm{j}}\right)\right)\right|}& \mathrm{for}\hspace*{0.28em}\mathrm{i}\ne \mathrm{j}\end{array} \right. \end{equation*}$$
+where 𝐁 represents a matrix composed of the lattice vectors, and 𝐞̂ 𝑘 denotes the Cartesian unit vectors. This functional form reflects some characteristics of the Coulomb interaction, such as the periodicity of the crystal lattice and an infinite energy when two atoms overlap.
+2.2.2 Ewald Sum Matrix
+The Ewald sum matrix [ 34 ] provides a physically more accurate representation of electrostatic interactions in periodic systems by employing Ewald summation techniques. This descriptor employs Ewald summation to decompose long-range Coulombic interactions into real-space and reciprocal-space contributions, ensuring a finite and well-defined electrostatic interaction matrix under periodic boundary conditions. It captures both local and global electrostatic environments within the COF lattice, which are relevant to guest-host interactions that influence adsorption behaviour and hence the Henry coefficient.
+2.2.3 Smooth Overlap of Atomic Positions
+Smooth overlap of atomic positions (SOAP) is a descriptor for local atomic environments that represents the 3D density of neighbouring atoms around a central atom using smooth Gaussian functions [ 35 ] These densities are then expanded in a basis of radial and spherical harmonics, producing rotationally and permutationally invariant vectors. SOAP excels at capturing subtle differences in local atomic environments, making it suitable for distinguishing COFs with similar topologies but different functional groups or local geometries [ 38 ]. In the DScribe package used here [ 39 , 40 ], SOAP output is represented by the partial power spectrum vector 𝐩(𝑟), containing information on the relative arrangement of pairs of species, where the elements are given by [ 41 ].
+p
+r
+n
+n
+′
+l
+Z
+1
+Z
+2
+=
+π
+8
+2
+l
++
+1
+∑
+m
+c
+n
+l
+m
+Z
+1
+r
+∗
+c
+n
+′
+l
+m
+Z
+2
+r
+$$\begin{equation*}p\;\left( r \right)_{nn^{\prime}l}^{{Z_1}{Z_2}} = \pi \sqrt {\frac{8}{{2l + 1}}} \sum_m c_{nlm}^{{Z_1}}{\left( r \right)^*}c_{n^{\prime}lm}^{{Z_2}}\left( r \right)\end{equation*}$$
+here 𝑛 and 𝑛′are indices for the different radial basis functions up to 𝑛 max , 𝑙 is the angular degree of the spherical harmonics up to 𝑙 max and 𝑍 1 and 𝑍 2 are atomic species. The coefficients
+c
+n
+l
+m
+Z
+1
+$c_{nlm}^{{Z_1}}$
+are defined as the following inner products:
+c
+n
+l
+m
+Z
+r
+=
+∫
+∫
+∫
+R
+3
+r
+d
+V
+g
+n
+r
+Y
+l
+m
+θ
+,
+ϕ
+ρ
+Z
+r
+$$\begin{equation*}c_{nlm}^Z{\rm{\;}}\left( r \right) = \int\!\!\!\int\!\!\!\int_{{{\cal R}^3}} {{\rm{r}}dV{\rm{\;}}{g_n}\left( r \right){Y_{lm}}\left( {{\rm{\theta }},\phi } \right){{\rm{\rho }}^Z}\left( r \right)}\end{equation*}$$
+where 𝑟 is a position in space, 𝑔 𝑛 (𝑟) is the radial basis function, 𝑌 𝑙𝑚 (𝜃,Φ) are the real spherical harmonics, and 𝜌 𝑍 (𝑟) is the Gaussian-smoothed atomic density for atoms with atomic number 𝑍.
+2.2.4 Many-Body Tensor Representation
+Many-body tensor representation (MBTR) encodes geometric and chemical information using a many-body expansion approach. It systematically captures distributions over atomic properties (e.g., atomic number), pairwise distances (two-body terms), and bond angles (three-body terms). It therefore includes the Coulomb matrix as a special case (where only two-body interactions are included). Each interaction order is represented as a weighted and broadened histogram, providing a rich, continuous representation of molecular structure.
+2.2.5 Lennard-Jones Matrix
+We formulated an original Lennard-Jones (LJ) descriptor to represent the intermolecular potentials of the COF framework. The matrix is derived from classical force field models and represent van der Waals interactions between atoms using the parameters ε (depth of the potential well) and σ (finite distance at which the inter-particle potential is zero). These parameters can be aggregated for a material based on its constituent atoms or functional groups. Since the Henry coefficient is sensitive to weak non-covalent interactions between gas molecules and the COF framework, LJ descriptors serve as a valuable feature to capture dispersion effects. This interaction is not directly encoded in the sine matrix or Ewald matrix descriptors outlined above. The LJ descriptor between atoms i and j is given by
+M
+i
+j
+Lennard
+Jones
+=
+0
+for
+i
+=
+j
+4
+ε
+i
+j
+σ
+i
+j
+r
+i
+j
+12
+−
+σ
+i
+j
+r
+i
+j
+6
+for
+i
+≠
+j
+$$\begin{equation*}M_{ij}^{{\mathrm{Lennard\;Jones}}} = \left\{ { \def\eqcellsep{&}\begin{array}{@{}*{2}{c}@{}} 0&{{\mathrm{for\;}}i = j}\\ {4{\varepsilon _{ij}}\left[ {{{\left( {\frac{{{\sigma _{ij}}}}{{{r_{ij}}}}} \right)}^{12}} - {{\left( {\frac{{{\sigma _{ij}}}}{{{r_{ij}}}}} \right)}^6}} \right]}&{{\mathrm{for\;}}i \ne j} \end{array} } \right.\end{equation*}$$
+where
+ε
+i
+j
+${\varepsilon _{ij}}$
+is the well depth,
+σ
+i
+j
+${\sigma _{ij}}$
+is the distance of atom
+i
+$i$
+and atom
+j
+$j$
+at which the intermolecular potential is zero and
+r
+i
+j
+${r_{ij}}$
+is the distance between atom
+i
+$i$
+and atom
+j
+$j$
+. Pair parameters
+ε
+i
+j
+${\varepsilon _{ij}}$
+and
+σ
+i
+j
+${\sigma _{ij}}$
+are obtained from the atomic data Universal Force Field (UFF) [ 33 ], and defined as
+σ
+ij
+=
+0.5
+·
+σ
+i
++
+σ
+j
+$$\begin{equation*}{{{\sigma}}_{{\mathrm{ij}}}} = 0.5 \cdot \left( {{{{\sigma}}_{\mathrm{i}}} + {{{\sigma}}_{\mathrm{j}}}} \right)\end{equation*}$$
+ε
+ij
+=
+ε
+i
+·
+ε
+j
+$$\begin{equation*}{{{\varepsilon}}_{{\mathrm{ij}}}} = \sqrt {{\varepsilon _i} \cdot {\varepsilon _j}} \end{equation*}$$
+where
+σ
+i
+${\sigma _i}$
+and
+σ
+j
+${\sigma _j}\;$
+is the atomic van der Waals distance of atom
+i
+$i$
+and atom
+j
+$j$
+, while
+ε
+i
+${\varepsilon _i}$
+and
+ε
+j
+${\varepsilon _j}$
+is the atomic van der Waals energy of atom
+i
+$i$
+and atom
+j
+$j$
+.
+2.3 Machine Learning Models
+To investigate structure–property relationships and enable predictive modelling, we trained three types of machine learning (ML) modes: a neural network (NN), a Gaussian process regression (GPR) model, and a random forest (RF). These models were chosen to capture different levels of complexity, interpretability, and flexibility in fitting the input–output relationships of the dataset. All models were trained using the same input descriptors and evaluated using the same performance metrics to allow fair comparison. Data pre-processing steps such as normalization or scaling were applied where necessary to ensure optimal model training and convergence.
+2.3.1 Neural Network (NN)
+The Neural Network (NN) model was implemented using a multi-layer perceptron (MLP) architecture. This feedforward network consists of an input layer corresponding to the number of descriptors, one or more hidden layers with nonlinear activation functions, and an output layer for regression prediction. In this study we use one to two hidden layers, with 10–1000 neurons in one layer. The NN was trained using backpropagation with Adam optimizer, and a L2 regularization term (a weight decay) were applied to prevent overfitting. Early stopping has also been examined in the training, however it led to a drop in the overall predictive performance, so we decided not to use it in the model. Neural networks are particularly useful for capturing complex, non-linear patterns in high-dimensional feature spaces, although they generally require more data and hyperparameter tuning compared to simpler models.
+2.3.2 Gaussian Process Regression (GPR)
+Gaussian process regression (GPR) is a probabilistic model that estimates the underlying function mapping input features to target values. It uses a kernel function to define similarity between data points and provides not only predictions but also uncertainty estimates. In this study, we employed GPR with a composite kernel (e.g., DotProduct + WhiteKernel + RationalQuadratic) to account for both linear trends and noise in the data. GPR is particularly advantageous for small-to-medium-sized datasets due to its ability to model uncertainty and its strong performance with limited data. Hyperparameters were optimized by maximizing the log marginal likelihood.
+2.3.3 Random Forest (RF)
+Random Forest (RF) is an ensemble learning method based on decision trees. It constructs multiple decision trees during training and aggregates their outputs to improve predictive accuracy and reduce overfitting. Each tree is trained on a bootstrap sample of the dataset with random subsets of features considered at each split, introducing diversity into the model. The number of trees used in this study is 100. RF is known for its robustness, interpretability via feature importance, and relatively low sensitivity to hyperparameters. In our application, RF provided a strong baseline and helped assess the relative importance of input descriptors.
+2.4 Implementation
+The machine learning training and prediction are implemented in Python code. The sine matrix, Ewald sum matrix, SOAP and MBTR descriptor are computed using DScribe package [ 39 , 40 ], while Lennard-jones matrix is coded by Python. All matrix-valued descriptors are transformed into vectors by using their eigenvalues sorted by their absolute value in descending order.
+t-distributed stochastic neighbor embedding (t-SNE) was applied to the descriptor feature vectors to visualize their latent-space organization, using a perplexity of 30, a learning rate of 90–100, and an early exaggeration factor of 5, with the embedding optimized for up to 1000 iterations. A 2D embedding was generated using the Barnes–Hut approximation. For visualization purposes, a small random jitter drawn from a normal (Gaussian) distribution was added to each point (mean 0, standard deviation 0.5) was applied to all the t-SNE plots to reduce point overlap and improve visual clarity.
+The three machine learning models were implemented using the Sklearn package. Training and testing were performed by splitting the dataset into train and test data randomly with a ratio 4:1. In the random forest model, 100 trees are used, a minimum of two samples required to split an internal node and a minimum of one sample required to be at a leaf node.
+In the GPR model, the kernel was constructed as a combination of a dot-product kernel (
+k
+D
+o
+t
+${k_{Dot}}$
+), a rational quadratic kernel (
+k
+R
+Q
+${k_{RQ}}$
+), and a white-noise kernel (
+k
+W
+h
+i
+t
+e
+${k_{White}}$
+). The dot-product kernel (
+k
+D
+o
+t
+${k_{Dot}}$
+) captures global linear trends in the descriptor space, while the rational quadratic kernel (
+k
+R
+Q
+${k_{RQ}}$
+​) models the nonlinear, multi-scale dependence of the Henry coefficient on the descriptors. The white-noise kernel (
+k
+W
+h
+i
+t
+e
+${k_{White}}$
+​) accounts for numerical noise and model mismatch. Although the radial basis function (
+k
+R
+B
+F
+${k_{RBF}}$
+) kernel was also tested, it did not show satisfactory performance on the dataset. We therefore adopted the rational quadratic kernel, which can be interpreted as a continuous scale mixture of
+k
+R
+B
+F
+${k_{RBF}}$
+with different characteristic length scales and is thus better suited than a single-length-scale
+k
+R
+B
+F
+${k_{RBF}}\;$
+for capturing multi-scale correlations in the adsorption behaviour of COFs.
+The composite kernel is given by
+k
+x
+1
+,
+x
+2
+=
+k
+D
+o
+t
+x
+1
+,
+x
+2
++
+k
+R
+Q
+x
+1
+,
+x
+2
++
+k
+W
+h
+i
+t
+e
+x
+1
+,
+x
+2
+$$\begin{equation*}k \left( {{x_1},{x_2}} \right) = {k_{Dot}}\left( {{x_1},{x_2}} \right) + {k_{RQ}}\left( {{x_1},{x_2}} \right) + {k_{White}}\left( {{x_1},{x_2}} \right)\end{equation*}$$
+k
+D
+o
+t
+x
+1
+,
+x
+2
+=
+σ
+0
+2
++
+x
+1
+·
+x
+2
+$$\begin{equation*}{k_{Dot}} \left( {{x_1},{x_2}} \right) = {{\sigma}}_0^2 + {x_1} \cdot {x_2}\end{equation*}$$
+k
+R
+Q
+x
+1
+,
+x
+2
+=
+1
++
+d
+x
+1
+,
+x
+2
+2
+2
+α
+l
+2
+−
+α
+$$\begin{equation*}{k_{RQ}}\left( {{x_1},{x_2}} \right) = {\left( {1 + \frac{{d{{\left( {{x_1},{x_2}} \right)}^2}}}{{2\alpha {l^2}}}} \right)^{ - \alpha }} \end{equation*}$$
+k
+W
+h
+i
+t
+e
+x
+1
+,
+x
+2
+=
+σ
+n
+2
+δ
+x
+1
+,
+x
+2
+$$\begin{equation*}{k_{White}} \left( {{x_1},{x_2}} \right) = \sigma _n^2 \delta \left( {{x_1},{x_2}} \right)\end{equation*}$$
+where
+σ
+0
+${\sigma _0}\;$
+is the kernel inhomogeneity,
+α
+$\alpha $
+is the scale mixture parameter,
+l
+$l$
+is the length scale,
+d
+(
+.
+,
+.
+)
+$d( {.,.} )$
+denotes the Euclidean distance between descriptors,
+σ
+n
+2
+$\sigma _n^2$
+is the noise variance, and
+δ
+(
+x
+1
+,
+x
+2
+)
+$\delta ( {{x_1},{x_2}} )$
+is the Kronecker delta.
+For the case of the NN model, both the inputs (descriptors) and the outputs (Henry coefficients) were scaled before training, using the same convention as in the GPR model. During the training, the hidden layer structure (number of nodes and layers) was optimized by a grid search. The half-squared error function is used as the loss function, and the rectified linear unit function (ReLU) is used for the activation function. The range of values of alpha and hidden layer is shown in Table 2 . The best model structure was determined by 5-fold cross validation. The negative mean squared error between the true and predicted Henry Coefficient was used to assess the performance between splits.
+Alpha
+Hidden Layers
+numpy.logspace(−10, −3, 10)
+(10,), (20,), (30,), (40,), (50,), (60,), (70,), (80,), (90,), (100,), (1000,), (10,10), (50,50), (100,100)
+3 Results and Discussion
+3.1 Dataset Distribution
+Figure 2a illustrates the influence of each functional group modification on the Henry coefficient. Overall, the distributions reveal that interlayer slipping has stronger impact on absorption compared to chemical functionalisation. For the original dataset, the mean Henry coefficients are 0.97×10 −5 mol Kg −1 Pa −1 for CH 4 and 1.44 × 10 −5 mol Kg −1 Pa −1 for CO 2 . After functionalization, the mean Henry coefficient increased slightly to 1.01 × 10 −5 mol Kg −1 Pa −1 for CH 4 and 1.58 × 10 −5 mol Kg −1 Pa −1 for CO 2 . In contrast, interlayer shifts lead to a more prominent increase, with mean Henry coefficients of 1.27 × 10 −5 mol Kg −1 Pa −1 for CH 4 and 2.67 × 10 −5 mol Kg −1 Pa −1 for CO 2 . Although functionalization tends to produce smaller increase, some COFs achieve higher Henry coefficient than their interlayer slipped versions, shown in the persistent tail in the higher region of the histogram plot.
+FIGURE 2 Open in figure viewer PowerPoint
+(a) The Henry coefficient distribution obtained from GCMC, (i) CO 2 in interlayer slipped dataset, (ii) CH 4 in Interlayer slipped dataset, (iii) CO 2 in functionalised dataset, and (iv) CH 4 in functionalised dataset. (b) The pore isosurfaces in GCMC with CO 2 loadings. (i) original COF-LZU1, (ii) interlayer slipped COF-LZU1, (iii) (─OH) functionalized COF-LZU1.
+The prominent effect of interlayer slipping compared to functionalization can be attributed to the fundamental way in which these modifications perturb the framework. Interlayer slipping alters the relative alignment of stacked layers across the entire COF, thereby modifying pore geometry, channel connectivity, and the degree of confinement experienced by guest molecules. This shift in layer arrangement also changes the overlap of dispersion and electrostatic potentials between adjacent layers, further reshaping adsorption environments and host–guest interactions. In contrast, chemical functionalization primarily introduces localised interaction sites at the pore walls. While these groups can strongly influence adsorption at specific regions, their effect is spatially limited and less pronounced when averaged over the whole structure (Tables 3 and 4 ).
+Dataset
+Henry Coefficient Distribution (x10–5)
+Structure
+Molecule
+Mean
+Q (0.50)
+Q (0.75)
+Q (0.98)
+Original
+CH 4
+0.97
+0.61
+0.87
+5.06
+Original
+CO 2
+1.44
+1.00
+1.48
+7.11
+Functionalised
+CH 4
+1.01
+0.61
+0.93
+5.37
+Functionalised
+CO 2
+1.58
+1.00
+1.55
+7.38
+Interlayer slipped
+CH 4
+1.27
+0.99
+1.54
+4.40
+Interlayer slipped
+CO 2
+2.69
+1.90
+3.72
+8.70
+Functionalised Dataset
+Interlayer Slipped Dataset
+Functional Group
+Henry coefficient CH 4 (x10-5)
+Henry coefficient CO 2 (x10-5)
+Amplitude Shifts
+Henry coefficient CH 4 (x10-5)
+Henry coefficient CO 2 (x10-5)
+F
+0.90
+1.45
+1.00 Å
+0.91
+1.42
+OH
+0.95
+1.54
+2.00 Å
+0.99
+1.68
+NH 2
+1.01
+1.57
+3.00 Å
+1.22
+2.39
+CH 3
+1.18
+1.78
+4.00 Å
+1.48
+3.39
+5.00 Å
+1.75
+4.81
+3.2 t-SNE Mapping of Descriptor Spaces
+To examine what information our descriptors encode, we projected each descriptor onto two dimensions using t-distributed Stochastic Neighbor Embedding (t-SNE). This nonlinear dimensionality reduction method projects the high-dimensional descriptor vectors into a 2D space, allowing us to visualize the landscape of COFs in terms of the similarity of their descriptors. These plots provide an intuitive way to evaluate whether local neighbourhoods in descriptor space correspond to variations in COF geometry and adsorption strength.
+3.2.1 Encoding of COF Geometry by the Descriptors
+In Figure 3 , the t-SNE maps are colored according to three computed pore metrics: largest included sphere diameter, accessible pore volume fraction, and surface area. Several landscapes reveal a physically meaningful organization. When colored by pore diameter, the Ewald sum matrix descriptors smoothly change across the map (Figure 3a ). This suggests that Ewald sum matrix descriptors have a meaningful correlation with pore diameter. The sine (Figure S3.i ) and Lennard-Jones matrix (Figure S3.iii ) also shows a clear correlation with pore diameter. While these descriptors tend to map the COFs into clusters, colors are internally consistent within clusters and vary smoothly across them, resulting an overall smooth gradient within the clusters. In contrast, when colored by surface area (Figure S4 ), the smooth color gradient seen for the Ewald sum matrix t-SNE map dissolves completely (Figure 3c ), while isolating only the extreme regions. In contrast, a clear, continuous gradient is observed in the SOAP t-sne map (Figure 3d ). Finally, when colored by accessible pore volume fraction, the Ewald sum matrix t-SNE map shows a similar trend to the pore diameter, however the gradient is heavily diffused or intermixed (Figure 3e ).
+FIGURE 3 Open in figure viewer PowerPoint
+t-SNE maps of descriptor spaces for the interlayer slipped COF dataset. Each point corresponds to one COF. Colors indicate (a,b) largest free sphere diameter, (c,d) surface area, and (e,f) accessible pore volume fraction. Panel (a,c,e) shows the Ewald-sum matrix and panel (b,d,f) shows SOAP descriptor.
+These behaviours are consistent with how the descriptors are formulated. Ewald sum and sine matrices compute the long-range electrostatic interactions between periodic images. Because these interactions scale as inverse distances, enlarging voids increases interatomic separations across many interatomic pairs and systematically reduces the cumulative electrostatic contributions. This results in the smooth variation seen in the t-SNE map. On the other hand, SOAP, which encodes the local atomic geometry, can describe the surface morphology (or roughness), which is strongly corelated with surface area. Moreover, volume fraction is not directly connected to any global or local structural features, explaining its weaker correlation with the descriptors considered here.
+3.2.2 Encoding of Adsorption Properties by Descriptors
+We again employed t-SNE to explore how each of the descriptors corelate to adsorption-relevant features. For the case of the slipped dataset, among the five descriptors visualised via t-SNE, the Ewald sum matrix exhibits the smoother colour gradients across the map (as shown in Figure 4a,c ), indicating a correlation with the Henry coefficient. By contrast, the remaining descriptors of the slipped dataset (Figures S9 and S10 ) tend to form dense overlapping clusters with irregular colour distributions. However, neighboring points reveal a degree of local colour consistency, indicating that similar Henry coefficient values are still grouped in close proximity despite the lack of an overall global gradient across the map.
+FIGURE 4 Open in figure viewer PowerPoint
+t-SNE maps of descriptor spaces. Each point corresponds to one COF. (a–d) Interlayer slipped COF dataset (e-f) functionalized COF dataset. Colors in panel (a, b, e, f) indicate the Henry coefficient for CH 4 , while panel (c, d, g, h) indicate the Henry coefficient for CO 2 . The (a, c, e, g) plots are the t-SNE maps for the Ewald-sum matrix, and the (b, d, f, h) are the t-SNE maps for SOAP.
+For the case of the functionalized dataset, the color in the t-SNE maps (Figure 4e–h ) appear scattered and do not exhibit a smooth gradient in Henry coefficients. Nonetheless, a local clustering of the COFs with the highest adsorption values is noticeable. This effect is visible for all descriptors except MBTR and Lennard-Jones matrix (Figures S11 and S12 ), where high Henry coefficient COFs tend to be in close proximity. Although the Lennard-Jones matrix also shows a dispersed distribution, two regions with a higher concentration of high-Henry coefficient COFs is observed. Again, nearby points show colour consistency, further supporting this observation. These results suggest that, while the descriptors do not encode continuous structure–adsorption property trends, they still retain discriminatory power for identifying extreme adsorption cases.
+3.3 Machine Learning Model Performance
+Across all models considered, the random forest (RF) shows the most robust and stable performance. In Figures 5 - 8 , the predictions tightly follow the parity (red) line, particularly for the case of the SOAP descriptor, where both training and test data cluster close to the diagonal. RF combined with SOAP achieves the highest accuracy among all models (all datasets achieve training R 2 > 0.95 and test R 2 > 0.63), confirming SOAP's ability to capture structural features most relevant for adsorption.
+FIGURE 5 Open in figure viewer PowerPoint
+Comparison of the random forest-predicted and GCMC-calculated Henry coefficients (K H ) for CH 4 adsorption in interlayer-slipped COFs, using (a) sine matrix, (b) Ewald sum matrix, (c) Lennard-Jones, (d) SOAP, and (e) MBTR descriptors. Colors represent the accessible volume fraction (AVF). The inset plots in (a)-(b) shows the root-mean square deviation (RMSD) of K H between GCMC and the machine learning prediction as a function of AVF.
+FIGURE 6 Open in figure viewer PowerPoint
+Comparison of the random forest-predicted and GCMC-calculated Henry coefficients (K H ) for CO 2 adsorption in interlayer-slipped COFs, using (a) sine matrix, (b) Ewald sum matrix, (c) Lennard-Jones, (d) SOAP, and (e) MBTR descriptors. Colors represent the accessible volume fraction (AVF). The inset plots in (a)-(b) shows the K H RMSD between GCMC and machine learning prediction as a function of AVF.
+FIGURE 7 Open in figure viewer PowerPoint
+Comparison between random forest-predicted and GCMC-calculated Henry coefficients (K H ) for CH 4 adsorption in functionalized COFs, using (a) sine matrix, (b) Ewald sum matrix, (c) Lennard-Jones, (d) SOAP, and (e) MBTR descriptors. Colors represent the accessible volume fraction (AVF). The inset plots in (a)-(b) shows the K H RMSD between GCMC and machine learning prediction as a function of AVF.
+FIGURE 8 Open in figure viewer PowerPoint
+Comparison between random forest-predicted and GCMC-calculated Henry coefficients (K H ) for CO 2 adsorption in functionalized COFs, using (a) sine matrix, (b) Ewald sum matrix, (c) Lennard-Jones, (d) SOAP, and (e) MBTR descriptors. Colors represent the accessible volume fraction (AVF). The inset plots in (a)-(b) shows the K H RMSD between GCMC and machine learning prediction as a function of AVF.
+The neural network models (Figures S13,S15,S17 , and S19 ), display more scatter in the predictions, especially for test data. While the training data often reach good R 2 , the test points deviate further from the identity line, suggesting some degree of overfitting. Only one NN model that can produce good prediction in both training and testing data, which is the model trained to predict K H of CH 4 in the interlayer slipped COFs using SOAP (Figure S13(iv) ) with training R 2 0.95 and test R 2 0.79.
+The Gaussian process regression model (Figures S14,S16,S18 , and S20 ) shows poor predictive performance across both training and testing sets for almost all descriptors apart from SOAP and MBTR. Notably, all four datasets generate comparatively good GPR models with SOAP descriptors (Figures S14.iv,S16.iv,S18.iv and S20.iv ). These models produce excellent prediction in both training and test data close to the parity line, the training data R 2 values achieve 0.99, 0.97, 0.94, 0.94 and the test data achieve R 2 0.74, 0.54, 0.73, 0.76. MBTR works well only when used for interlayered-slipped dataset (Figures S14 .v and S16 .v), achieving training data R 2 values 0.99, 0.99 and test data R 2 values 0.77, 0.64. By contrast, the remaining GPR models trained on other descriptors exhibit lower R 2 values overall. Despite this, their predicted versus actual distributions retain broadly similar shapes between training and test sets, suggesting that the models capture some consistent underlying trends but lacks the capacity to fit the data precisely. This consistent pattern suggests that GPR may be underfitting due to limitations in how the descriptors are mapped in feature space.
+3.4 COF Structure Descriptor Performance
+Among the five descriptors, SOAP descriptors consistently give excellent accuracy across both molecules and COF datasets. In the random forest model, all dataset trained with SOAP achieve R 2 > 0.95 on the training data and R 2 > 0.63 on the test data (Figures 5 - 8 (d)), outperforming the other descriptors. While the performance of most descriptors declines in NN and GPR models, SOAP remains robust, attaining R 2 > 0.94 for all training datasets. These results suggest that adsorption in COFs is governed primarily by structural confinement, which SOAP effectively encodes.
+The second-best descriptor depends on the type of COF dataset. For the interlayer-slipped datasets (both for the CO 2 and CH 4 molecule), MBTR performs well, with training-data R 2 of 0.96 (Figure 5e ) and 0.95 (Figure 6e ), and test-set R 2 of 0.68 (Figure 5e ) and 0.61 (Figure 6e ). By contrast, in the functionalized datasets, the Lennard-Jones matrix provides the next strongest performance, with training-data R 2 of 0.95 (Figure 7c ) and 0.95 (Figure 8c ), and test-set R 2 of 0.61 (Figure 7c ) and 0.64 (Figure 8c ).
+Interestingly, the electrostatics-inspired descriptors (sine and Ewald sum matrices) show no significant advantage when comparing polar (CO 2 ) and non-polar (CH 4 ) adsorption, nor across the different COF modifications. This lack of strong performance may, however, be attributed to the lack of model optimization, such as hyperparameter adjustments or kernel selection, which might not fully exploit the information encoded in the electrostatics-based descriptors.
+3.5 Physical Interpretation of Descriptor and Model Performance
+The observed trends can be explained in terms of the physical factors controlling the gas adsorption in COFs. The consistently strong performance of the SOAP descriptor reflects its ability to encode local structural confinement within the porous framework. Since Henry coefficients are largely determined by how well molecules are accommodated in pore environments [ 42 ], descriptors that capture short-range geometric and chemical features provide the most predictive power. SOAP's robustness across different models and datasets therefore underscores the dominant role of confinement effects over long-range electrostatics in these systems.
+The secondary importance of other descriptors aligns with the nature of the COF modifications. For interlayer-slipped structures, MBTR performs well because it encodes global geometric correlations, allowing it to capture the shifts between layers that alter accessible pore space. In contrast, for functionalized datasets, the Lennard-Jones matrix is more effective, consistent with adsorption being influenced by van der Waals interactions between guest molecules and newly introduced functional groups.
+By comparison, the electrostatics-based descriptors do not improve performance, even for CO 2 . This suggests that in these frameworks, electrostatic contributions are secondary to steric and dispersion effects, and are not strongly modulated by either interlayer slipping or functionalization in the Henry-law regime. However, this underperformance may also come from the absence of model-specific optimization which could limit the model's ability to fully exploit the information encoded in electrostatics-based descriptors.
+On the modelling side, random forest achieves reliable predictions because it does not assume feature smoothness or continuity, meaning that it can robustly map the nonlinear but relatively low-dimensional relationships present in the descriptors by decision trees. This is evident from the t-SNE maps, in which the descriptors form local clustering of similar Henry coefficients and lack of globally smooth structure–property gradient. Gaussian process regression, in contrast, assumes a globally smooth mapping controlled by kernel choice, which leads to underfitting when such smoothness does not exist. Neural networks show signs of overfitting, particularly with small or imbalanced datasets.
+The strong performance of the random forest model based on SOAP descriptors reflects an effective alignment between representation and learning algorithm. SOAP provides a physically meaningful, locally informed descriptor of pore environments, whereas random forest excels at mapping complex, nonlinear relationships in structured feature spaces through ensemble averaging. This combination enables accurate and stable predictions without the overfitting observed in neural networks or the underfitting seen in Gaussian process models.
+4 Summary
+Machine learning models were trained to predict Henry coefficients of CH 4 and CO 2 in COFs across functionalized and interlayer-slipped datasets, enabling a systematic evaluation of how structural representations encode adsorption-relevant information. It was found that interlayer slipping produces larger shifts in adsorption distributions than chemical functionalization, reflecting global changes in pore geometry that are more readily captured by structure-based descriptors. Analysis using low-dimensional embedding techniques showed that different descriptors emphasize distinct aspects of COF structure, with electrostatics-inspired representations primarily correlating with global pore dimensions, while local neighborhood–based descriptors exhibit stronger sensitivity to adsorption-relevant environments. Although none of the descriptors produce a globally smooth structure–property mapping, the embedding analyses reveal consistent local clustering of similar adsorption strengths, indicating that adsorption-relevant information is encoded in the descriptor spaces in a form that is amenable to machine learning.
+Across all datasets and models, random forest consistently provided the most robust and transferable predictions, with SOAP emerging as the most effective descriptor. SOAP enables high predictive accuracy for both polar and nonpolar adsorbates, indicating that local structural and chemical environments dominate adsorption behavior. The strong performance of the RF–SOAP combination arises from the complementary alignment between representation and learning algorithm: SOAP provides a physically meaningful encoding of local pore environments, while Random Forest effectively captures nonlinear, discontinuous structure–property relationships through ensemble learning, offering robust generalization in the limited-data regime without imposing global smoothness assumptions. In contrast, electrostatics-based descriptors offer limited predictive benefit, even for CO 2 , while MBTR and Lennard–Jones representations show dataset-dependent performance. These results highlight the critical role of descriptor selection in machine learning models for porous materials and demonstrate that representations capturing local geometric confinement yield superior generalization for adsorption prediction in COFs.
+Beyond rationalizing descriptor and model performance, this framework provides a practical route toward high-throughput screening of COFs for targeted gas adsorption applications. By combining physically informed descriptors with robust machine learning models, large libraries of hypothetical or modified COF structures can be rapidly evaluated without the need for expensive molecular simulations. This capability enables the efficient identification of promising candidates based on pore geometry, functionalization strategy, or stacking configuration, thereby accelerating the rational design and discovery of COFs with tailored gas adsorption properties.
+Acknowledgements
+This work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation), Project-ID 390740016 – EXC 2075/1 and Project-ID 358283783 – SFB 1333/2 2022. We acknowledge the support by the Stuttgart Center for Simulation Science (SimTech) and by the High Performance and Cloud Computing Group at the Zentrum für Datenverarbeitung of the University of Tübingen, the State of Baden-Württemberg through bwHPC and the DFG through Grant No. INST 37/935-1 FUGG.
+Conflicts of Interest
+The authors declare no conflicts of interest.
+Data Availability Statement
+The data that support the findings of this study are available from the corresponding author upon reasonable request.
+Supporting Information
+Filename
+Description
+adts70366-sup-0001-SuppMat.pdf 11.2 MB
+Supporting File : adts70366-sup-0001-SuppMat.pdf.
+Please note: The publisher is not responsible for the content or functionality of any supporting information supplied by the authors. Any queries (other than missing content) should be directed to the corresponding author for the article.
+References
+1 D. S. Sholl and R. P. Lively , “ Seven Chemical Separations to Change the World ,” Nature 532 ( 2016 ): 435 – 437 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1038/532435a .
+10.1038/532435a
+PubMed Web of Science® Google Scholar
+2 Y. Yin , Y. Zhang , X. Zhou , et al., “ Ultrahigh–Surface Area Covalent Organic Frameworks for Methane Adsorption ,” Science 386 ( 1979 ): 693 – 696 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1126/science.adr0936 .
+10.1126/science.adr0936
+Google Scholar
+3 L. Zhu and Y.-B. Zhang , “ Crystallization of Covalent Organic Frameworks for Gas Storage Applications ,” Molecules (Basel, Switzerland) 22 ( 2017 ): 1149, https://doi-org.ezproxy.lb.polyu.edu.hk/10.3390/molecules22071149 .
+10.3390/molecules22071149
+PubMed Web of Science® Google Scholar
+4 Z. Qu , C. Lai , G. Zhao , A. Knebel , H. Fan , and H. Meng , “ Pore Engineering in Covalent Organic Framework Membrane for Gas Separation ,” Advanced Membranes 2 : 100037, https://doi-org.ezproxy.lb.polyu.edu.hk/10.1016/j.advmem.2022.100037 .
+10.1016/j.advmem.2022.100037
+Google Scholar
+5 H. Fan , H. Wang , M. Peng , et al., “ Pore-in-Pore Engineering in a Covalent Organic Framework Membrane for Gas Separation ,” ACS Nano 17 ( 2023 ): 7584 – 7594 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1021/acsnano.2c12774 .
+10.1021/acsnano.2c12774
+CAS PubMed Web of Science® Google Scholar
+6 Z. Alsudairy , N. Brown , A. Campbell , et al., “ Covalent Organic Frameworks in Heterogeneous Catalysis: Recent Advances and Future Perspective ,” Materials Chemistry Frontiers 7 ( 2023 ): 3298 – 3331 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1039/D3QM00188A .
+10.1039/D3QM00188A
+CAS Web of Science® Google Scholar
+7 H. Li , Z. Zhou , T. Ma , et al., “ Bonding of Polyethylenimine in Covalent Organic Frameworks for CO 2 Capture From Air ,” Journal of the American Chemical Society 146 ( 2024 ): 35486 – 35492 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1021/jacs.4c14971 .
+10.1021/jacs.4c14971
+CAS PubMed Web of Science® Google Scholar
+8 L. Zhu , Y. Cao , T. Xu , et al., “ Covalent Organic Framework Membranes for Energy Storage and Conversion ,” Energy & Environmental Science 18 ( 2025 ): 5675 – 5739 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1039/D5EE00494B .
+10.1039/D5EE00494B
+CAS Web of Science® Google Scholar
+9 P. Dubey , V. Shrivastav , T. Boruah , et al., “ Unveiling the Potential of Covalent Organic Frameworks for Energy Storage: Developments, Challenges, and Future Prospects ,” Advanced Energy Materials 14 ( 2024 ): 2400521.
+10.1002/aenm.202400521
+CAS Web of Science® Google Scholar
+10 M. Tong , Y. Lan , Q. Yang , and C. Zhong , “ Exploring the Structure-Property Relationships of Covalent Organic Frameworks for Noble Gas Separations ,” Chemical Engineering Science 168 ( 2017 ): 456 – 464 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1016/j.ces.2017.05.004 .
+10.1016/j.ces.2017.05.004
+CAS Web of Science® Google Scholar
+11 D. Ongari , A. V. Yakutovich , L. Talirz , and B. Smit , “ Building a Consistent and Reproducible Database for Adsorption Evaluation in Covalent–Organic Frameworks ,” ACS Central Science 5 ( 2019 ): 1663 – 1675 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1021/acscentsci.9b00619 .
+10.1021/acscentsci.9b00619
+CAS PubMed Web of Science® Google Scholar
+12 M. S. Lohse and T. Bein , “ Covalent Organic Frameworks: Structures, Synthesis, and Applications ,” Advanced Functional Materials 28 ( 2018 ): 1705553, https://doi-org.ezproxy.lb.polyu.edu.hk/10.1002/adfm.201705553 .
+10.1002/adfm.201705553
+Web of Science® Google Scholar
+13 X. Feng , X. Ding , and D. Jiang , “ Covalent Organic frameworks ,” Chemical Society Reviews 41 ( 2012 ): 6010 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1039/c2cs35157a .
+10.1039/c2cs35157a
+CAS PubMed Web of Science® Google Scholar
+14 R. Mercado , R.-S. Fu , A. V. Yakutovich , L. Talirz , M. Haranczyk , and B. Smit , “ In Silico Design of 2D and 3D Covalent Organic Frameworks for Methane Storage Applications ,” Chemistry of Materials 30 ( 2018 ): 5069 – 5086 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1021/acs.chemmater.8b01425 .
+10.1021/acs.chemmater.8b01425
+CAS Web of Science® Google Scholar
+15 J. S. De Vos , S. Borgmans , P. Van Der Voort , S. M. J. Rogge , and V. Van Speybroeck , “ ReDD-COFFEE: A Ready-to-Use Database of Covalent Organic Framework Structures and Accurate Force Fields to Enable High-Throughput Screenings ,” Journal of Materials Chemistry A 11 ( 2023 ): 7468 – 7487 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1039/D3TA00470H .
+10.1039/D3TA00470H
+CAS Web of Science® Google Scholar
+16 M. Nurhuda , Y. Hafidh , C. Dogan , D. Packwood , C. C. Perry , and M. A. Addicoat , “ Machine Learning of Isomerization in Porous Molecular Frameworks: Exploring Functional Group Pair Distance Distributions ,” Inorganic Chemistry Frontiers 10 ( 2023 ): 5379 – 5390 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1039/D3QI01065A .
+10.1039/D3QI01065A
+CAS Web of Science® Google Scholar
+17 M. Feng , M. Cheng , J. Deng , et al., “ High-Throughput Computational Screening of Covalent−Organic Framework Membranes for Helium Purification ,” Results in Engineering 15 ( 2022 ): 100538, https://doi-org.ezproxy.lb.polyu.edu.hk/10.1016/j.rineng.2022.100538 .
+10.1016/j.rineng.2022.100538
+CAS Web of Science® Google Scholar
+18 J. Glover and E. Besley , “ A High-Throughput Screening of Metal–Organic Framework Based Membranes for Biogas Upgrading ,” Faraday Discussions 231 : 235 – 257 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1039/D1FD00005E .
+10.1039/D1FD00005E
+PubMed Web of Science® Google Scholar
+19 G. O. Aksu , I. Erucar , Z. P. Haslak , and S. Keskin , “ Accelerating discovery of COFs for CO 2 Capture and H 2 Purification Using Structurally Guided Computational Screening ,” Chemical Engineering Journal 427 ( 2022 ): 131574, https://doi-org.ezproxy.lb.polyu.edu.hk/10.1016/j.cej.2021.131574 .
+10.1016/j.cej.2021.131574
+CAS Web of Science® Google Scholar
+20 J. S. De Vos , S. Ravichandran , S. Borgmans , et al., “ High-Throughput Screening of Covalent Organic Frameworks for Carbon Capture Using Machine Learning ,” Chemistry of Materials 36 ( 2024 ): 4315 – 4330 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1021/acs.chemmater.3c03230 .
+10.1021/acs.chemmater.3c03230
+CAS Web of Science® Google Scholar
+21 J. Ning , K. Shen , R. Zhao , K. Gao , J. Cai , and L. Hou , “ Computer-Aided Design of Covalent Organic Frameworks for SF 6 Capture: The Combination of High-Throughput Screening and Machine Learning ,” The Journal of Physical Chemistry C 128 ( 2024 ): 11355 – 11366 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1021/acs.jpcc.4c01825 .
+10.1021/acs.jpcc.4c01825
+CAS Web of Science® Google Scholar
+22 D. Packwood , L. T. H. Nguyen , P. Cesana , et al., “ Machine Learning in Materials Chemistry: An Invitation ,” Machine Learning with Applications 8 : 100265, https://doi-org.ezproxy.lb.polyu.edu.hk/10.1016/j.mlwa.2022.100265 .
+10.1016/j.mlwa.2022.100265
+Google Scholar
+23 A. P. Sarikas , K. Gkagkas , and G. E. Froudakis , “ Gas Adsorption Meets Deep Learning: Voxelizing the Potential Energy Surface of Metal-Organic Frameworks ,” Science Reports 14 ( 2024 ): 2242 .
+10.1038/s41598-023-50309-8
+CAS PubMed Web of Science® Google Scholar
+24 J. Wang , J. Liu , H. Wang , et al., “ A Comprehensive Transformer-Based Approach for High-Accuracy Gas Adsorption Predictions in Metal-Organic Frameworks ,” Nature Communications 15 ( 2024 ): 1904 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1038/s41467-024-46276-x .
+10.1038/s41467-024-46276-x
+CAS PubMed Web of Science® Google Scholar
+25 I. B. Orhan , T. C. Le , R. Babarao , and A. W. Thornton , “ Accelerating the Prediction of CO2 Capture at Low Partial Pressures in Metal-Organic Frameworks Using New Machine Learning Descriptors ,” Communication Chemistry 6 ( 2023 ): 214 .
+10.1038/s42004-023-01009-x
+CAS PubMed Web of Science® Google Scholar
+26 A. P. Sarikas , K. Gkagkas , and G. E. Froudakis , “ Gas Adsorption Meets Geometric Deep Learning: Points, Set and Match ,” Science Reports 14 ( 2024 ): 27360.
+10.1038/s41598-024-76319-8
+CAS PubMed Web of Science® Google Scholar
+27 T. F. Willems , C. H. Rycroft , M. Kazi , J. C. Meza , and M. Haranczyk , “ Algorithms and Tools for High-Throughput Geometry-Based Analysis of Crystalline Porous Materials ,” Microporous and Mesoporous Materials 149 ( 2012 ): 134 – 141 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1016/j.micromeso.2011.08.020 .
+10.1016/j.micromeso.2011.08.020
+CAS Web of Science® Google Scholar
+28 A. Biovia , “ Biovia Pipeline Pilot Overview ,” can be found under https://www.3ds.com/products/biovia/pipeline-pilot , 2015 .
+Google Scholar
+29 C. Kessler , R. Schuldt , S. Emmerling , et al., “ Influence of layer Slipping on Adsorption of Light Gases in Covalent Organic Frameworks: A Combined Experimental and Computational Study ,” Microporous and Mesoporous Materials 336 ( 2022 ): 111796, https://doi-org.ezproxy.lb.polyu.edu.hk/10.1016/j.micromeso.2022.111796 .
+10.1016/j.micromeso.2022.111796
+CAS Web of Science® Google Scholar
+30 D. Dubbeldam , S. Calero , D. E. Ellis , and R. Q. Snurr , “ RASPA: Molecular Simulation Software for Adsorption and Diffusion in Flexible Nanoporous Materials ,” Molecular Simulation 42 ( 2016 ): 81 – 101 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1080/08927022.2015.1010082 .
+10.1080/08927022.2015.1010082
+CAS Web of Science® Google Scholar
+31 M. G. Martin and J. I. Siepmann , “ Transferable Potentials for Phase Equilibria. 1. United-Atom Description of n -Alkanes ,” The Journal of Physical Chemistry B 102 ( 1998 ): 2569 – 2577 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1021/jp972543+ .
+10.1021/jp972543+
+CAS Web of Science® Google Scholar
+32 J. J. Potoff and J. I. Siepmann , “ Vapor–Liquid Equilibria of Mixtures Containing Alkanes, Carbon Dioxide, and Nitrogen ,” AIChE Journal 47 ( 2001 ): 1676 – 1682 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1002/aic.690470719 .
+10.1002/aic.690470719
+CAS Web of Science® Google Scholar
+33 A. K. Rappe , C. J. Casewit , K. S. Colwell , W. A. Goddard , and W. M. Skiff , “ UFF, a Full Periodic Table Force Field for Molecular Mechanics and Molecular Dynamics Simulations ,” Journal of the American Chemical Society 114 ( 1992 ): 10024 – 10035 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1021/ja00051a040 .
+10.1021/ja00051a040
+CAS Web of Science® Google Scholar
+34 F. Faber , A. Lindmaa , O. A. von Lilienfeld , and R. Armiento , “ Crystal Structure Representations for Machine Learning Models of Formation Energies ,” International Journal of Quantum Chemistry 115 ( 2015 ): 1094 – 1101 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1002/qua.24917 .
+10.1002/qua.24917
+CAS Web of Science® Google Scholar
+35 A. P. Bartók , R. Kondor , and G. Csányi , “ On Representing Chemical Environments ,” Physical Review B 87 ( 2013 ): 184115.
+10.1103/PhysRevB.87.184115
+Web of Science® Google Scholar
+36 H. Huo and M. Rupp , “ Unified Representation of Molecules and Crystals for Machine Learning ,” Machine Learning: Science and Technology 3 ( 2022 ): 045017, https://doi-org.ezproxy.lb.polyu.edu.hk/10.1088/2632-2153/aca005 .
+10.1088/2632-2153/aca005
+Web of Science® Google Scholar
+37 M. Rupp , A. Tkatchenko , K.-R. Müller , and O. A. von Lilienfeld , “ Fast and Accurate Modeling of Molecular Atomization Energies With Machine Learning ,” Physical Review Letters 108 ( 2012 ): 58301, https://doi-org.ezproxy.lb.polyu.edu.hk/10.1103/PhysRevLett.108.058301 .
+10.1103/PhysRevLett.108.058301
+Web of Science® Google Scholar
+38 T. C. Nicholas , E. V. Alexandrov , V. A. Blatov , et al., “ Visualization and Quantification of Geometric Diversity in Metal–Organic Frameworks ,” Chemistry of Materials 33 ( 2021 ): 8289 – 8300 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1021/acs.chemmater.1c02439 .
+10.1021/acs.chemmater.1c02439
+CAS PubMed Web of Science® Google Scholar
+39 L. Himanen , M. O. J. Jäger , E. V. Morooka , et al., “ DScribe: Library of Descriptors for Machine Learning in Materials Science ,” Computer Physics Communications 247 ( 2020 ): 106949, https://doi-org.ezproxy.lb.polyu.edu.hk/10.1016/j.cpc.2019.106949 .
+10.1016/j.cpc.2019.106949
+CAS Web of Science® Google Scholar
+40 J. Laakso , L. Himanen , H. Homm , et al., “ Updates to the DScribe library: New Descriptors and Derivatives ,” The Journal of Chemical Physics 158 ( 2023 ): 234802, https://doi-org.ezproxy.lb.polyu.edu.hk/10.1063/5.0151031 .
+10.1063/5.0151031
+CAS PubMed Web of Science® Google Scholar
+41 S. De , A. P. Bartók , G. Csányi , and M. Ceriotti , “ Comparing Molecules and Solids Across Structural and Alchemical Space ,” Physical Chemistry Chemical Physics 18 ( 2016 ): 13754 – 13769 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1039/C6CP00415F .
+10.1039/C6CP00415F
+CAS PubMed Web of Science® Google Scholar
+42 M. Pera-Titus and J. Llorens , “ Evaluation of Confinement Effects in Zeolites Under Henry's Adsorption Regime ,” Applied Surface Science 256 ( 2010 ): 5305 – 5310 , https://doi-org.ezproxy.lb.polyu.edu.hk/10.1016/j.apsusc.2009.12.067 .
+10.1016/j.apsusc.2009.12.067
+CAS Web of Science® Google Scholar
+Volume 9 , Issue 3
+March 2026
+e00003
+Figures
+References
+Related
+Information
+Article Metrics
+Full text views/downloads:
+706 Total unique accesses to an article’s full text in HTML or PDF/ePDF format. More metric information
+Altmetrics:
+Scite metrics
+Scite uses AI to classify citations by whether they support, contradict, or merely mention the referenced claims.
+Explore this article's citation statements on scite.ai
+powered by
+Share QR Code
+Generating QR code
+QR code copied to clipboard!
+Select Format PNG
+SVG
+JPG
+PDF
+Something went wrong while generating your QR code. Please try again in a moment. If the issue persists, refresh the page or contact support.
+copy download
+back download
+retry
+Export citation
+Unable to load citation data. Please try again in a moment.
+RETRY
+How to cite
+M. Nurhuda ,
+T. W. Teh ,
+D. M. Packwood , and
+N. Hansen , “ Machine Learning Prediction of Henry Coefficients of Polar and Nonpolar Gases in Covalent Organic Frameworks: Effects of Interlayer Shifts and Functionalization .” Advanced Theory and Simulations 9 , no. 3 ( 2026 ): e00003. https://doi-org.ezproxy.lb.polyu.edu.hk/10.1002/adts.202600003
+How to cite text copied to clipboard!
+COPY TEXT
+Download Citation
+If you have the appropriate software installed, you can download article citation data to the citation manager of your choice.
+Simply select your manager software from the list below and click on download.
+Select format Plain text RIS (ProCite, Reference Manager) EndNote BibTeX Medlars RefWorks
+METADATA
+EXPAND
+Citation metadata copied to clipboard!
+COPY TEXT DOWNLOAD Submit to RefWorks
+Tips on downloading citation
+This feature enables you to download the bibliographic information (also called citation data, header data, or metadata) for the articles on our site.
+Citation manager file format
+Use the dropdown list to choose how to format the bibliographic data you're harvesting. Several citation manager formats are available, including EndNote and BibTex. You can then copy the formatted citation (as displayed) or download it as file, to your device. If the RefWorks format is chosen, the 'Download' button will be replaced with an option to directly export to RefWorks
+Close Figure Viewer
+Previous Figure Next Figure
+Caption
+Download PDF
+Log in to Wiley Online Library
+Email or Customer ID
+Password
+Forgot password?
+NEW USER >
+INSTITUTIONAL LOGIN >
+Change Password
+Old Password
+New Password
+Too Short
+Weak
+Medium
+Strong
+Very Strong
+Too Long
+Your password must have 10 characters or more:
+a lower case character,
+an upper case character,
+a special character
+or a digit
+Too Short
+Password Changed Successfully
+Your password has been changed
+Create a new account
+Email
+Returning user
+Forgot your password?
+Enter your email address below.
+Email
+Please check your email for instructions on resetting your password.
+If you do not receive an email within 10 minutes, your email address may not be registered,
+and you may need to create a new Wiley Online Library account.
+Request Username
+Can't sign in? Forgot your username?
+Enter your email address below and we will send you your username
+Email
+Close
+If the address matches an existing account you will receive an email with instructions to retrieve your username

@@ -1,0 +1,852 @@
+Interlocked Woven COFs as Molecular Metamaterials with Snap-
+through and Jamming Mechanics
+Moon-ki Choi,∥Jiseok Park,∥and Junpyo Kwon*
+Cite This: J. Am. Chem. Soc. 2026, 148, 17257−17265
+Read Online
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+ABSTRACT: Interlocking architectures in three-dimensional
+woven covalent organic frameworks (COFs) induce interesting
+molecular-scale mechanical responses, programmed through
+reticular chemistry and topology. Here, we use atomistic
+simulations to investigate the topology-driven properties of a
+copper-templated woven framework (COF-500-Cu) and its
+demetalated analogue (COF-500). The computational analysis
+indicates that Cu-ligand coordination in COF-500-Cu pins the
+interlocked ribbon topology, leading to a snap-through behavior
+under tension. Removal of Cu(I) allows enhanced ribbon mobility
+while preserving the mechanical interlocking, which becomes
+increasingly constrained under tension and compression due to a
+jamming transition. These results highlight that interlocked woven
+COFs can function as molecular-scale metamaterials, thereby extending their use beyond conventional chemical applications.
+■INTRODUCTION
+Historically, materials science advanced by discovering,
+understanding, and engineering natural substances, which led
+to technological development by focusing on the intrinsic
+properties of available materials.1 However, with the rapid
+progress of computational and nano/microfabrication tech-
+nologies,2,3 it has become possible to adopt an inverse design
+in which target properties are first specified and artificial
+structures are subsequently engineered to realize them.4,5
+Enabled by this paradigm shift, metamaterials with unprece-
+dented properties not found in nature have been created
+(Figure 1), deriving their emergent functionalities from
+engineered architectures rather than from the inherent
+characteristics of their constituents.6
+Scaling these concepts down to the atomic level, recent
+breakthroughs in reticular chemistry are driving a shift in
+materials designs beyond microstructural control toward
+molecular arrangement,7 enabling atomic-level fabrication
+and customization of the physical properties of materials.8
+This field predominantly centers on the synthesis of porous
+crystalline structures through the self-assembly of molecular
+building units, such as metal−organic frameworks (MOFs) and
+covalent organic frameworks (COFs), with their diverse
+applications, including gas storage,9,10 separation and cap-
+ture,11,12 catalysis,13,14 sensing,15,16 and biomedicine,17 etc.
+Recently, the interest has expanded beyond chemical
+functionalities toward their unusual mechanical behaviors,
+such as negative thermal expansion18,19 and negative linear
+compressibility,20 prompting growing efforts to explore their
+reconfigurable physical properties.21,22
+Molecular weaving via regularly interlaced organic threads
+has emerged as a promising structural motif within reticular
+chemistry.23−25 Unlike conventional covalent frameworks,
+where all atoms are fixed within a continuous network, the
+atomic backbones of woven COFs are noncovalently linked
+through mechanical interlocking.26−28 This structural feature
+with high degrees of freedom enables dynamic behavior, such
+as the adaptive inclusion of large guest molecules.29 Beyond
+weaving, these COFs may form interlocking networks of
+topologically constrained, closed organic ribbons.26,27 These
+structures enable tunable stiffness and shape morphing while
+maintaining structural integrity under deformation,30−32 there-
+by yielding programmable mechanical responses.33,34 These
+characteristics have motivated the development of related
+interlocked systems, including poly[n]catenanes35 and 3D
+polycatenated architected materials (3D PAMs).30
+However, the study of such interlocked architectures
+remains challenging. Because the properties of materials arise
+from their microscopic structures,36 it is essential to uncover
+the mechanisms at the atomic scale. In this regard, atomistic
+simulations provide a powerful means to capture behaviors
+otherwise inaccessible to direct observation.35,37,38 To ensure
+Received:
+February 2, 2026
+Revised:
+April 7, 2026
+Accepted:
+April 9, 2026
+Published: April 16, 2026
+Article
+pubs.acs.org/JACS
+© 2026 American Chemical Society
+17257
+https://doi.org/10.1021/jacs.6c02474
+J. Am. Chem. Soc. 2026, 148, 17257−17265
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​16/​17257/​64957307/​ja6c02474.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+the reliability of these calculations, an appropriate interatomic
+potential is essential,39 and the development of system-specific
+interatomic potentials to accurately capture COF behavior is
+ongoing.40,41 Nevertheless, for complex, 3D interlocked woven
+COFs, relevant data and systematic computational studies
+remain limited, and suitable interatomic potentials are still
+scarce. This lack makes it difficult to calculate mechanical
+responses and deformation pathways accurately.
+Recently, the development of machine-learning interatomic
+potentials (MLIPs)42 has accelerated, enabling more trans-
+ferable and generalizable descriptions of diverse atomistic
+structures. Among these, the Universal Models for Atoms
+(UMA),43 trained on an extensive data set, has emerged as one
+of the most versatile MLIPs.44−46 The model has been trained
+on hundreds of millions of atomic configurations spanning a
+wide range of chemical catalysts,47 materials,48 and molecular
+systems,49 and it learns effective interatomic potentials,
+allowing it to accurately describe the behavior of diverse
+atomistic structures across a broad chemical space.43,50 As
+such, UMA can provide a practical and reliable alternative for
+COF studies, where fully optimized, structure-specific
+interatomic potentials are often unavailable.41,51
+In this study, we investigated the mechanical responses of
+interlocked woven COFs, COF-500-Cu and its demetalated
+analogue, COF-500, under applied stress fields using atomistic
+simulations. These responses were first characterized through
+molecular statics (MS) simulations and subsequently validated
+by molecular dynamics (MD) across various conditions.
+Additionally, the UMA employed in this study was validated
+against DFT calculations.52,53 Our analysis focuses on the
+structural role of Cu-ligand coordination as nodal junctions
+that lock the interlocked ribbons and trigger unique
+mechanical characteristics. In COF-500-Cu, loading-induced
+geometric instability triggers snap-through behaviors through
+the rearrangement of Cu-ligand coordination. In contrast,
+demetalation yields COF-500, where the interlocked ribbons
+can move freely within the structural confinement. This allows
+COF-500 to undergo a jamming transition, where the
+unconstrained ribbons lose their mobility as they come into
+close contact under deformation. Together, these results
+identify interlocked woven COFs as promising molecular-
+scale metamaterials for atomically precise frameworks with
+programmable mechanics.
+Figure 1. Multiscale metamaterial architecture. The metamaterial design spans macro- and microscopic regimes down to an atomically precise
+nanoscale framework. At this scale, the interlocking structure gives rise to emergent snap-through and jamming transition, realizing metamaterial
+principles at a molecular level.
+Figure 2. Schematics of the COF-500-Cu structure. (a) The COF-500-Cu structure formed by imine linkages between two secondary building
+units, Cu(PDB)2 and ETTBA. (b) Simplified illustration of COF-500-Cu. (c) Schematic representation showing atoms and bonds.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.6c02474
+J. Am. Chem. Soc. 2026, 148, 17257−17265
+17258
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​16/​17257/​64957307/​ja6c02474.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+■RESULTS AND DISCUSSION
+3D Interlocked COFs
+COF-500-Cu27 is a 3D, copper-templated, imine-linked COF
+featuring a woven architecture of mechanically interlocked
+“square molecular ribbons” (Figure 2a). Cu(I) centers
+template framework assembly by registering, aligning, and
+interweaving the ribbons into a crystalline network with pts
+(platinum sulfide) topology.27,54,55 The structure arises from
+imine condensation between a tetrahedral, aldehyde-function-
+alized Cu(I) complex, Cu(PDB)2PO2Ph2 (Cu(PDB)2), and a
+rectangular tetratopic tetraamine linker, ethene-1,1,2,2-tetrayl-
+tetrakis[(1,1′-biphenyl)-4-amine] (ETTBA), where PDB
+denotes 4,4′-(1,10-phenanthroline-2,9-diyl)dibenzaldehyde.27
+Condensation first forms double-stranded, four-membered
+macrocycles that connect into 1D square ribbons, and the
+Cu(I) nodes act as alignment stitches that compel neighboring
+ribbons to pass through one another, propagating a woven,
+mechanically interlocked 3D pts network.
+Structural Parameters of COF
+The crystal is built from four symmetry-equivalent families of
+1D square ribbons, each composed of alternating Cu(PDB)2
+nodes and ETTBA linkers. Although compositionally identical,
+the four ribbon sets differ by orientation and translation,
+causing them to weave through one another as shown in Figure
+2b,c. Ribbon 1 (magenta) is arranged along the y-axis, as
+shown in Figure 2b. Relative to ribbon 1, ribbon 2 (dark blue)
+is rotated 90° and shifted along the same direction. Ribbon 2
+weaves out of plane through ribbon 1’s windows to form a
+mechanical interlock, while its windows are simultaneously
+threaded by ribbon 3 (violet). In this configuration, ribbons 3
+and 4 (light blue) penetrate in the same manner as ribbons 1
+and 2, forming additional interlocks within the framework and
+exhibiting the pts net topology.
+To quantify the geometric features of this interlocked
+structure, several parameters are defined in the left panel of
+Figure 3a. The first parameter, d1, denotes the interlocking
+width between two ribbons; d1 provides a quantitative measure
+of how tightly two distinct ribbons are mechanically
+interlocked at a given stitch. The second, d2, gauges the
+nearest intraribbon distance. This parameter captures the
+effective “opening size” presented by an individual ribbon. The
+third, d3, is the axial repeat of a stitch along a ribbon, which is
+defined as the translation along a ribbon between equivalent
+stitches or crossings; d3 reflects the stitch frequency and the
+repeat length of the weave along the ribbon direction. Finally,
+θ1 and θ2 denote the lateral angles of the ETTBA units at the
+ribbon windows in different 2D planes (yz- and xy-planes).
+Because square ribbons can adopt asymmetric configurations,
+the left and right angles within the same plane are
+distinguished as θ′ and θ″, respectively. Together, d1, d2, d3,
+θ1′, θ1″, θ2′, and θ2″ provide a compact, ribbon-resolved
+description of the pore geometry, sizes, stitch periodicity,
+and crossing geometry of the interlocked Cu(PDB)2-ETTBA
+ribbon array.
+Energy Minimization Results of COF-500-Cu
+After energy minimization, COF-500-Cu retains a highly
+ordered topology governed by the Cu(I) ions embedded
+within the Cu(PDB)2 complexes. Figure 3b,c illustrate the
+structural parameters, including displacements (d1, d2, and d3)
+and angles (θ1′, θ1″, θ2′, and θ2″), and how they change during
+the minimization process. The reduction in d2 (Figure 3b)
+indicates a contraction of the intraribbon distance, while the
+Figure 3. Energy minimization of COF-500-Cu and DFT validation of the building units. (a) Unit cell schematics of the initial and final
+configurations as a reference for interpreting the distance and angle plots. Plots showing changes in (b) distances and (c) angles during energy
+minimization. (d) Schematic of the Cu(PDB)2 complex, where l denotes the interligand distance. (e) Relative energy as a function of l for the
+Cu(PDB)2 complex, comparing UMA (black solid line) and DFT (red dashed line) results. (f) Schematic of the ETTBA linker, where h denotes
+the distance between the terminal nitrogen atoms. (g) Relative energy as a function of h for the ETTBA linker.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.6c02474
+J. Am. Chem. Soc. 2026, 148, 17257−17265
+17259
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​16/​17257/​64957307/​ja6c02474.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+slight increase in d1 suggests a local relaxation of the Cu-ligand
+coordination. The Cu(PDB)2 complexes are densely packed
+within the xy plane, whereas they are relatively loosely
+arranged in the yz plane defined along the z direction.
+Quantitatively, the areal density of Cu(I) ions in the
+Cu(PDB)2 units is 4.018 × 10−3 atoms per unit area (Å2) in
+the xy plane, while it decreases to 2.480 × 10−3 atoms per unit
+area (Å2) in the yz plane, as shown in Figure S2d,e. This
+packing anisotropy drives the direction-dependent deformation
+during structural relaxation. Specifically, it increases hinge
+flexibility between the ETTBA linker and the Cu(PDB)2
+complex in ribbon 4, enabling progressive unfolding. As a
+result, the dihedral angles θ1′ and θ1″ increase significantly
+(Figure 3c), accompanied by a pronounced decrease in the
+out-of-plane distance d2. The contraction of d2 induces the
+collapse of the initial symmetry in ribbon 1.
+Validation of the UMA against DFT
+To confirm the accuracy of the energy minimization for COF-
+500-Cu, the UMA interatomic potential was validated against
+DFT calculations. As shown in Figure 3d−g, this analysis
+focused on the primary building units of COF-500-Cu,
+specifically the Cu(PDB)2 complex and the ETTBA linker.
+The Cu(PDB)2 complex (Figure 3d) acts as a nodal junction
+that pins the interlocked ribbons, where loading-induced
+geometric instability triggers a unique mechanical response, as
+discussed in the following sections. Additionally, the ETTBA
+linker (Figure 3f) is critical as it connects these complexes to
+form the ribbons and governs the collective motion of the
+entire framework. To evaluate these units, we measured the
+relative energy by varying the interligand distance l in the
+Cu(PDB)2 complex and the terminal nitrogen distance h in the
+ETTBA linker (Figure 3d,f). These structural deformations
+were chosen because they closely resemble the y-axis strains
+primarily discussed in this study. As shown in Figure 3e,g, the
+energy profiles generated by UMA show good agreement with
+the DFT results for both structures. This consistency
+demonstrates that UMA provides reliable predictions for
+these key units, confirming its physical validity for the
+computational results.
+Snap-through Behavior of the Interlocked COF
+Following energy minimization, we investigated the mechan-
+ical responses under structural deformation by conducting MS
+simulations. A tensile strain of up to 0.10 was applied along the
+y-axis (indicated by arrows in Figure 4a), which allowed us to
+capture intrinsic structural changes by eliminating thermal
+fluctuations. The stress−strain response (Figure 4b) exhibits
+abrupt stress drops, which correspond to snap-through
+behavior.56,57 To elucidate this mechanism, we reconstructed
+the deformation pathway using snapshots along the loading
+path (Figure 4c). As the tensile strain increases, the upper and
+lower ribbons move apart while the Cu-ligand coordination
+remains distorted. At a critical strain threshold, a sudden
+atomic rearrangement occurs, characterized by a rapid
+contraction of the coordination geometry. This process begins
+in “Cu set A” at a strain of 0.0133, followed by “Cu set B” at a
+strain of 0.03, coinciding with the observed stress drops.
+This snap-through behavior is triggered by the gradual
+stretching of the initially distorted ribbons under tension. To
+quantitatively analyze these transitions, the local nonaffine
+squared displacement (Dmin
+2 ) was evaluated,58,59 capturing
+atomic deviations from affine deformation during the structural
+rearrangement. The color-mapped Dmin
+2
+distribution in Figure
+4d reveals that the most prominent peaks are localized
+specifically at Cu sets A and B at the critical strains. Consistent
+with these localized peaks, the Cu(I)-N coordination bond
+lengths for both sets abruptly decrease to the range of 1.9−2.1
+Figure 4. Snap-through in COF-500-Cu under uniaxial tension. (a) Simplified schematics illustrating the snap-through behavior in each Cu-ligand
+coordination set (Cu set). (b) Engineering stress−strain curve of COF-500-Cu exhibiting snap-through behavior. (c) Snapshots of structural
+deformation of COF-500-Cu during uniaxial tension, and (d) nonaffine squared displacement (Dmin
+2 ) color-mapped onto the atoms, with high-
+intensity regions highlighting snap-through behavior in Cu sets A and B. Cu−N bond distances (δ1−δ4) in (e) Cu set A and (f) Cu set B as a
+function of strain. Regions of snap-through behavior are highlighted with colors (cyan and orange).
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.6c02474
+J. Am. Chem. Soc. 2026, 148, 17257−17265
+17260
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​16/​17257/​64957307/​ja6c02474.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+Å, which is known for the equilibrium bond length of such
+complexes60,61 (Figure 4e,f). The coincidence of these local
+displacement peaks and the bond length convergence confirms
+that the observed stress drops originate from the snap-through
+behavior within these coordination units.
+To validate the observed response, MD simulations were
+performed at 300 K over strain rates of 0.01, 0.02, and 0.03
+ps−1 (see SI for details). In all cases, snap-through behavior
+consistently occurs at a strain of ∼0.03, in close agreement
+with the second critical strain obtained from MS (Figure S3).
+Simulations using a larger 2 × 1 × 2 supercell exhibit nearly
+identical stress−strain responses to those of the unit cell (1 × 1
+× 1) (Figure S7). Together, these results indicate that the
+snap-through behavior is largely insensitive to strain rate,
+temperature, and system size. This snap-through behavior
+originates from the abrupt rearrangement of distorted Cu-
+ligand coordination as the interlocked ribbons align under
+tension.62,63 Accordingly, this response, driven by the
+structural features of the framework, supports interpreting
+COF-500-Cu as a molecular-scale metamaterial.64,65
+Molecular Machinery Metamaterials
+The load-induced geometric instability of COF-500-Cu drives
+a snap-through behavior that is highly promising in diverse
+devices,65 such as energy absorbers,66,67 actuators,68,69
+sensors,70,71 switches,72,73 and valves.74 A critical requirement
+for such applications is structural reversibility, which we
+confirmed via tensile loading−unloading cycles. The frame-
+work demonstrates overlapping stress−strain paths (Figure
+4b), with Dmin
+2
+and Cu(I)-N bond lengths converging at
+identical strain points during both stages (Figure S8). This
+confirms a fully recoverable structural rearrangement rather
+than irreversible deformation. By enabling predictable and
+repeatable rapid motion at the molecular level, the 3D
+interlocked COF-500-Cu function as molecular machines,
+similar to rotaxanes.75,76 Consequently, they hold strong
+potential for practical engineering.
+Energy Minimization Results of COF-500
+COF-500-Cu allows for the removal of Cu(I) ions through
+demetalation to yield COF-500.26,27 Although this process
+leads to a loss of crystallinity, the overall structural integrity is
+preserved because the ribbons remain mechanically inter-
+locked.27 As such, removing Cu(I) ions allows the ribbons to
+move within the interlocking space without unzipping, thus
+improving the structural flexibility of the framework.27,77 This
+structural change results in a distinct difference in behavior
+compared to COF-500-Cu during energy minimization and
+under mechanical deformation. During energy minimization,
+COF-500 relaxes differently from COF-500-Cu because the
+absence of Cu-ligand coordination releases the constraints on
+d1. This difference in structural relaxation is most evident in
+the variations in d1 and d3. Although d2 still decreases during
+the structural rearrangement,78 the available clearance within
+the interlocking space allows ribbons 1 and 2 to approach each
+other, leading to an increase in d1 and a simultaneous decrease
+in d3 (Figure 5e,f). Consequently, unlike COF-500-Cu, COF-
+500 exhibits significant contraction along both the y- and z-
+axes (Figure 5b−e). These findings clearly show the key role of
+Cu-ligand coordination in governing both the local geometrical
+parameters (d1−d3, θ1′, θ1″, θ2′, and θ2″) and the overall structural
+changes of the COF-500.
+The accuracy of UMA for the demetalated COF-500 was
+also validated against DFT calculations using the PDB2 unit
+(Figure S10). This unit represents the mechanically
+interlocked region that governs the framework’s mechanical
+Figure 5. Structural relaxation of COF-500 during energy minimization. (a) Schematic representation of the demetalation process from COF-500-
+Cu to COF-500. (b) 3D schematics of COF-500 (3 × 2 × 3 unit cell replication) showing initial and final configurations, with unit cell boundaries
+indicated. (c) xy- and (d) yz-plane views of the initial and final configurations. (e) Unit cell schematics of initial and final configurations as a
+reference for interpreting the distance and angle plots. Plots of changes in (f) distances and (g) angles during energy minimization.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.6c02474
+J. Am. Chem. Soc. 2026, 148, 17257−17265
+17261
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​16/​17257/​64957307/​ja6c02474.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+response after demetalation. As shown in Figure S10b, the
+UMA-calculated relative energies for various interligand
+distances l are in good agreement with DFT results. This
+consistency demonstrates that UMA provides a robust
+description of the fundamental interactions driving the
+deformation of COF-500, thereby ensuring that it can reliably
+predict the mechanical response of the entire demetalated
+framework.
+Topology-driven Jamming Transition
+The demetalation effects are particularly pronounced under
+uniaxial deformation. When tensile and compressive strains of
+0.05 were applied along the y-axis, Young’s modulus of the
+interlocked COF decreases significantly from 10.43 GPa
+(COF-500-Cu) to 3.96 GPa (COF-500).26,77 The removal of
+Cu-ligand coordination reduces the mechanical rigidity, giving
+the ribbons a high degree of freedom to move independently.
+Under strains, these released ribbons frequently interact to
+trigger a jamming transition,79,80 indicated by the gradual
+steepening of the stress−strain curves (Figure 6a,b).
+Accordingly, Young’s modulus of COF-500 beyond the critical
+strain increases from 1.96 to 4.78 GPa under tension and from
+3.55 to 6.34 GPa under compression (Figure S11a,b).
+The interlocked framework exhibits structural anisotropy
+exclusively along the y-axis. In the small-strain regime (−0.01
+≤ε ≤0.01), the demetalated COF-500 shows Young’s moduli
+of 0.81, 3.96, and 0.38 GPa along the x, y, and z axes,
+respectively (Figure S12 and Table S1). COF-500-Cu shares a
+similar anisotropic profile (0.98, 10.43, and 3.14 GPa),
+indicating that the spatial arrangement of the ribbons is the
+key parameter driving these anisotropic mechanical character-
+istics.
+To reveal the structural origin of this direction-specific
+behavior, we quantified and validated the resulting jamming
+transition by calculating the contact number for each atom
+(see SI for details). Under tension, the upper and lower
+ribbons move away from the central ribbon, narrowing the
+interlocking spaces between the ribbon pairs 1 and 2 and 3 and
+4 (Figure 6c). Consistent with this, Figure S13a shows that the
+contact number increases most significantly for these specific
+pairs, demonstrating that such a narrowing is the dominant
+factor in tension-induced steric jamming. In contrast, under
+compression, the contact number increase is most pronounced
+for ribbon pair 1 and 3 (Figure S13b). This occurs as the
+ribbons are pushed into the narrow gaps created by the
+ETTBA linkers, significantly increasing contact number
+(Figure 6d). Thus, compression-induced steric jamming is
+primarily caused by the pressing together of in-plane ribbon
+pairs 1 and 3.
+MD simulations were performed at 300 K over strain rates of
+0.01, 0.02, and 0.03 ps−1 to further validate jamming transition
+under different loading rates. As shown in Figure 6e,f, the
+contact numbers of the critical ribbon pairs increase
+consistently during deformation, for both tension (pairs 1
+and 2 and 3 and 4) and compression (pair 1 and 3).
+Simulations using a larger 2 × 1 × 2 supercell at 300 K and
+0.01 ps−1 show a similar contact evolution to the unit cell (1 ×
+1 × 1) (Figure S15). These results demonstrate the robustness
+of the jamming transition against thermal, rate, and size
+variations. In contrast, the accessible strain range is
+asymmetric, with tension-induced jamming persisting up to
+∼0.1, whereas compression-induced jamming is limited to
+below −0.03. This asymmetry originates from the interlocking
+Figure 6. Jamming transition of COF-500 under uniaxial strain. Stress−strain curves under (a) tensile and (b) compressive loading. The insets
+illustrate the simplified mechanisms underlying tension- and compression-induced steric jamming, respectively. (c, d) Color-mapped snapshots of
+the relative variation in contact number in the jamming regimes. The corresponding ribbon schematics for each snapshot are shown on the right.
+(e, f) Changes in the number of physical contacts between the key ribbon pairs under tension and compression at different strain rates (0.01, 0.02,
+and 0.03 ps−1).
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.6c02474
+J. Am. Chem. Soc. 2026, 148, 17257−17265
+17262
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​16/​17257/​64957307/​ja6c02474.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+topology and ribbon geometry, which accommodate tensile
+deformation but restrict deformation under compression,
+leading to early structural collapse.
+Additionally, the vibrational density of states (VDOS),
+which describes the distribution of vibrational modes over
+frequency, was evaluated at representative strain states during
+the jamming transition (see SI for details),81,82 at strains of 0
+and 0.03 under tension and 0 and −0.015 under compression
+(Figure S17). Under tension, increasing strain leads to a
+reduction in low-frequency modes near 7 THz and a
+simultaneous increase and shift of high-frequency modes
+near 32 THz (Figure S17a). Under compression, while the
+low-frequency modes remain largely unchanged, the high-
+frequency modes exhibit a similar increase in intensity around
+30 THz (Figure S17b). These vibrational changes, particularly
+the enhancement of high-frequency modes, are consistent with
+the jamming mechanism described above, reflecting the
+increase in stiffness associated with interlocking under
+deformations.
+In summary, the jamming transition in COF-500 is
+fundamentally driven by its interlocking topology, making it
+robust against varying strain rates, system sizes, and temper-
+atures. Unlike conventional polymer networks or 2D COFs
+that rely on covalent bond deformation,83−85 deformation in
+COF-500 mechanically increases inter-ribbon contacts. These
+findings, which may extend to other interlocking 3D COFs like
+3D PAMs,30 highlight COF-500 as a tunable, molecular-scale
+mechanical metamaterial.
+■CONCLUSION
+Atomistic simulations reveal metamaterial-like behaviors, such
+as snap-through behavior and jamming transitions, in 3D
+interlocked COFs, governed by Cu-ligand coordination and
+interlocking ribbon topology. In COF-500-Cu, metal−ligand
+bonds act as molecular pins triggering a snap-through behavior
+characterized by abrupt changes in Cu−N bond lengths. After
+demetalation, the framework is held together entirely by
+mechanical interlocking, allowing the ribbons to move freely
+within structural confinement and leading to a topology-driven
+jamming transition under both tension and compression.
+These responses could be further explored through experi-
+ments, such as nanodynamic mechanical analysis (nano-
+DMA), and may serve as mechanisms for nanoscale functional
+elements. More broadly, these principles promote studies of
+temperature or guest/solvent effects and precise engineering
+for catalysis, water/energy harvesting, etc., advancing the
+inverse design of interlocked frameworks that realize
+molecular-scale metamaterial mechanics.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/jacs.6c02474.
+Snap-through behavior under tensile-loading and un-
+loading (Movie S1) (MP4)
+Jamming transition under tension (Movie S2) (MP4)
+Jamming transition under compression (Movie S3)
+(MP4)
+Computational methods including model construction
+and validation, additional analysis of structural aniso-
+tropy, snap-through mechanics, and jamming transitions
+(PDF)
+■AUTHOR INFORMATION
+Corresponding Author
+Junpyo Kwon −Department of Mechanical Engineering, Ajou
+University, Suwon 16499, Republic of Korea;
+orcid.org/
+0000-0002-7723-795X; Email: kwonjunpyo@ajou.ac.kr
+Authors
+Moon-ki Choi −Department of Mechanical Science and
+Engineering, University of Illinois UrbanaChampaign,
+Urbana, Illinois 61801, United States; Materials Research
+Laboratory, University of Illinois UrbanaChampaign,
+Urbana, Illinois 61801, United States;
+orcid.org/0000-
+0003-2887-5880
+Jiseok Park −Department of Mechanical Engineering, Ajou
+University, Suwon 16499, Republic of Korea
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/jacs.6c02474
+Author Contributions
+∥M.-k.C. and J.P. contributed equally to this work.
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+This work was supported by the National Research
+Foundation of Korea (NRF) grant funded by the Korean
+government (MSIT) (RS-2026-25472882). The authors
+acknowledge the prior collaboration with Professor Omar M.
+Yaghi (University of California, Berkeley) that inspired this
+study.■REFERENCES
+(1) Flemings, M. C. Materials Science and Engineering Its Past and
+Its Future. Trans. Iron Steel Inst. Jpn. 1986, 26, 93−100.
+(2) Bonfanti, S.; Hiemer, S.; Zulkarnain, R.; Guerra, R.; Zaiser, M.;
+Zapperi, S. Computational design of mechanical metamaterials. Nat.
+Comput. Sci. 2024, 4, 574−583.
+(3) Askari, M.; Hutchins, D. A.; Thomas, P. J.; Astolfi, L.; Watson, R.
+L.; Abdi, M.; Ricci, M.; Laureti, S.; Nie, L.; Freear, S.; et al. Additive
+manufacturing of metamaterials: A review. Addit. Manuf. 2020, 36,
+No. 101562.
+(4) Zheng, X.; Zhang, X.; Chen, T.-T.; Watanabe, I. Deep Learning
+in Mechanical Metamaterials: From Prediction and Generation to
+Inverse Design. Adv. Mater. 2023, 35, No. 2302530.
+(5) Chen, L.; Zhang, W.; Nie, Z.; Li, S.; Pan, F.Generative models
+for inverse design of inorganic solid materials J. Mater. Inf. 2021; Vol.
+1 4.
+(6) Jiao, P.; Mueller, J.; Raney, J. R.; Zheng, X.; Alavi, A. H.
+Mechanical metamaterials and beyond. Nat. Commun. 2023, 14,
+No. 6004.
+(7) Yaghi, O. M.; Kalmutzki, M. J.; Diercks, C. S. Introduction to
+Reticular Chemistry; Wiley-VCH: Weinheim, 2019; pp 1−34.
+(8) Yaghi, O. M. Reticular Chemistry in All Dimensions. ACS Cent.
+Sci. 2019, 5, 1295−1300.
+(9) Mason, J. A.; Veenstra, M.; Long, J. R. Evaluating metal−organic
+frameworks for natural gas storage. Chem. Sci. 2014, 5, 32−51.
+(10) Han, S. S.; Furukawa, H.; Yaghi, O. M.; Goddard Iii, W. A.
+Covalent Organic Frameworks as Exceptional Hydrogen Storage
+Materials. J. Am. Chem. Soc. 2008, 130, 11580−11581.
+(11) Li, J.-R.; Kuppler, R. J.; Zhou, H.-C. Selective gas adsorption
+and separation in metal−organic frameworks. Chem. Soc. Rev. 2009,
+38, 1477−1504.
+(12) Zhou, Z.; Ma, T.; Zhang, H.; Chheda, S.; Li, H.; Wang, K.;
+Ehrling, S.; Giovine, R.; Li, C.; Alawadhi, A. H.; et al. Carbon dioxide
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.6c02474
+J. Am. Chem. Soc. 2026, 148, 17257−17265
+17263
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​16/​17257/​64957307/​ja6c02474.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+capture from open air using covalent organic frameworks. Nature
+2024, 635, 96−101.
+(13) Lin, S.; Diercks, C. S.; Zhang, Y.-B.; Kornienko, N.; Nichols, E.
+M.; Zhao, Y.; Paris, A. R.; Kim, D.; Yang, P.; Yaghi, O. M.; Chang, C.
+J. Covalent organic frameworks comprising cobalt porphyrins for
+catalytic CO2 reduction in water. Science 2015, 349, 1208−1213.
+(14) Chizallet, C.; Lazare, S.; Bazer-Bachi, D.; Bonnier, F.; Lecocq,
+V.; Soyer, E.; Quoineaud, A.-A.; Bats, N. Catalysis of Trans-
+esterification by a Nonfunctionalized Metal−Organic Framework:
+Acido-Basicity at the External Surface of ZIF-8 Probed by FTIR and
+ab initio Calculations. J. Am. Chem. Soc. 2010, 132, 12365−12377.
+(15) Wei, L.; Sun, T.; Shi, Z.; Xu, Z.; Wen, W.; Jiang, S.; Zhao, Y.;
+Ma, Y.; Zhang, Y.-B. Guest-adaptive molecular sensing in a dynamic
+3D covalent organic framework. Nat. Commun. 2022, 13, No. 7936.
+(16) Han, Z.; Wang, K.-Y.; Liang, R.-R.; Guo, Y.; Yang, Y.; Wang,
+M.; Mao, Y.; Huo, J.; Shi, W.; Zhou, H.-C. Modular Construction of
+Multivariate Metal−Organic Frameworks for Luminescent Sensing. J.
+Am. Chem. Soc. 2025, 147, 3866−3873.
+(17) Zhang, G.; Li, X.; Liao, Q.; Liu, Y.; Xi, K.; Huang, W.; Jia, X.
+Water-dispersible PEG-curcumin/amine-functionalized covalent or-
+ganic framework nanocomposites as smart carriers for in vivo drug
+delivery. Nat. Commun. 2018, 9, No. 2785.
+(18) Lock, N.; Wu, Y.; Christensen, M.; Cameron, L. J.; Peterson, V.
+K.; Bridgeman, A. J.; Kepert, C. J.; Iversen, B. B. Elucidating Negative
+Thermal Expansion in MOF-5. J. Phys. Chem. C 2010, 114, 16181−
+16186.
+(19) Zhao, L.; Zhong, C. Negative Thermal Expansion in Covalent
+Organic Framework COF-102. J. Phys. Chem. C 2009, 113, 16860−
+16862.
+(20) Li, W.; Probert, M. R.; Kosa, M.; Bennett, T. D.;
+Thirumurugan, A.; Burwood, R. P.; Parinello, M.; Howard, J. A.;
+Cheetham, A. K. Negative Linear Compressibility of a Metal−Organic
+Framework. J. Am. Chem. Soc. 2012, 134, 11940−11943.
+(21) Coudert, F.-X.; Evans, J. D. Nanoscale metamaterials: Meta-
+MOFs and framework materials with anomalous behavior. Coord.
+Chem. Rev. 2019, 388, 48−62.
+(22) Muscat, G. A.; Cardona, M. A.; Farrugia, P.-S.; Dudek, K. K.;
+Grima, J. N.; Gatt, R. The potential of covalent organic frameworks to
+act as mechanical metamaterials. Comput. Mater. Sci. 2025, 248,
+No. 113555.
+(23) Zhang, Z.-H.; Andreassen, B. J.; August, D. P.; Leigh, D. A.;
+Zhang, L. Molecular weaving. Nat. Mater. 2022, 21, 275−283.
+(24) Chen, S.; Zhang, Z.-H.; Li, Y.; Chen, Y.; Yang, J.; He, X.;
+Zhang, L. Implications of weaving pattern on the material properties
+of two-dimensional molecularly woven fabrics. Matter 2025, 8,
+No. 102050, DOI: 10.1016/j.matt.2025.102050.
+(25) Xu, C.; Zhang, L. Poly [n] catenane from reticular chemistry.
+Matter 2023, 6, 1065−1068.
+(26) Liu, Y.; Ma, Y.; Zhao, Y.; Sun, X.; Gándara, F.; Furukawa, H.;
+Liu, Z.; Zhu, H.; Zhu, C.; Suenaga, K.; et al. Weaving of organic
+threads into a crystalline covalent organic framework. Science 2016,
+351, 365−369.
+(27) Liu, Y.; Diercks, C. S.; Ma, Y.; Lyu, H.; Zhu, C.; Alshmimri, S.
+A.; Alshihri, S.; Yaghi, O. M. 3D Covalent Organic Frameworks of
+Interlocking 1D Square Ribbons. J. Am. Chem. Soc. 2019, 141, 677−
+683.
+(28) Neumann, S. E.; Kwon, J.; Gropp, C.; Ma, L.; Giovine, R.; Ma,
+T.; Hanikel, N.; Wang, K.; Chen, T.; Jagani, S.; et al. The propensity
+for covalent organic frameworks to template polymer entanglement.
+Science 2024, 383, 1337−1343.
+(29) Liu, Y.; Ma, Y.; Yang, J.; Diercks, C. S.; Tamura, N.; Jin, F.;
+Yaghi, O. M. Molecular Weaving of Covalent Organic Frameworks for
+Adaptive Guest Inclusion. J. Am. Chem. Soc. 2018, 140, 16015−16019.
+(30) Zhou, W.; Nadarajah, S.; Li, L.; Izard, A. G.; Yan, H.; Prachet,
+A. K.; Patel, P.; Xia, X.; Daraio, C. 3D polycatenated architected
+materials. Science 2025, 387, 269−277.
+(31) Wang, Y.; Li, L.; Hofmann, D.; Andrade, J. E.; Daraio, C.
+Structured fabrics with tunable mechanical properties. Nature 2021,
+596, 238−243.
+(32) Tang, P.; Coros, S.; Thomaszewski, B. Beyond Chainmail:
+Computational Modeling of Discrete Interlocking Materials. ACM
+Trans. Graphics 2023, 42, 1−12.
+(33) Estrin, Y.; Krishnamurthy, V. R.; Akleman, E. Design of
+architectured materials based on topological and geometrical
+interlocking. J. Mater. Res. Technol. 2021, 15, 1165−1178.
+(34) Gazkoh, M. T.; Lin, X.; Zhou, A. Advancing Topological
+Interlocking Structures: Recent Developments, Applications, and
+Challenges in Civil Engineering. Int. J. Concr. Struct. Mater. 2024, 18,
+No. 91.
+(35) Wu, Q.; Rauscher, P. M.; Lang, X.; Wojtecki, R. J.; De Pablo, J.
+J.; Hore, M. J.; Rowan, S. J. Poly [n] catenanes: Synthesis of
+molecular interlocked chains. Science 2017, 358, 1434−1439.
+(36) Fratzl, P.; Weinkamer, R. Nature’s hierarchical materials. Prog.
+Mater. Sci. 2007, 52, 1263−1334.
+(37) To, T.; Sørensen, S. S.; Stepniewska, M.; Qiao, A.; Jensen, L.
+R.; Bauchy, M.; Yue, Y.; Smedskjaer, M. M. Fracture toughness of a
+metal−organic framework glass. Nat. Commun. 2020, 11, No. 2593.
+(38) Fang, Q.; Pang, Z.; Ai, Q.; Liu, Y.; Zhai, T.; Steinbach, D.; Gao,
+G.; Zhu, Y.; Li, T.; Lou, J. Superior mechanical properties of
+multilayer covalent-organic frameworks enabled by rationally tuning
+molecular interlayer interactions. Proc. Natl. Acad. Sci. U.S.A. 2023,
+120, No. e2208676120.
+(39) Becker, C. A.; Tavazza, F.; Trautt, Z. T.; De Macedo, R. A. B.
+Considerations for choosing and using force fields and interatomic
+potentials in materials science and engineering. Curr. Opin. Solid State
+Mater. Sci. 2013, 17, 277−283.
+(40) De Vos, J. S.; Borgmans, S.; Van Der Voort, P.; Rogge, S. M.;
+Van Speybroeck, V. ReDD-COFFEE: a ready-to-use database of
+covalent organic framework structures and accurate force fields to
+enable high-throughput screenings. J. Mater. Chem. A 2023, 11,
+7468−7487.
+(41) Acevedo, Y. M.; Sengar, N.; Min, M.; Clancy, P. Transferable
+Molecular Model of Woven Covalent Organic Framework Materials.
+ACS Appl. Mater. Interfaces 2020, 12, 48957−48968.
+(42) Deringer, V. L.; Caro, M. A.; Csányi, G. Machine Learning
+Interatomic Potentials as Emerging Tools for Materials Science. Adv.
+Mater. 2019, 31, No. 1902765.
+(43) Wood, B. M.; Dzamba, M.; Fu, X.; Gao, M.; Shuaibi, M.;
+Barroso-Luque, L.; Abdelmaqsoud, K.; Gharakhanyan, V.; Kitchin, J.
+R.; Levine, D. S.et al. UMA: A Family of Universal Models for Atoms,
+arXiv:2506.23971. arXiv.org e-Print archive, 2025 https://arxiv.org/
+abs/2506.23971.
+(44) Batatia, I.; Kovács, D. P.; Simm, G.; Ortner, C.; Csányi, G. In
+MACE: Higher Order Equivariant Message Passing Neural Networks for
+Fast and Accurate Force Fields, Advances in Neural Information
+Processing Systems; NeurIPS, 2022; pp 11423−11436.
+(45) Batzner, S.; Musaelian, A.; Sun, L.; Geiger, M.; Mailoa, J. P.;
+Kornbluth, M.; Molinari, N.; Smidt, T. E.; Kozinsky, B. E (3)-
+equivariant graph neural networks for data-efficient and accurate
+interatomic potentials. Nat. Commun. 2022, 13, No. 2453.
+(46) Wang, H.; Zhang, L.; Han, J.; E, W. DeePMD-kit: A deep
+learning package for many-body potential energy representation and
+molecular dynamics. Comput. Phys. Commun. 2018, 228, 178−184.
+(47) Chanussot, L.; Das, A.; Goyal, S.; Lavril, T.; Shuaibi, M.;
+Riviere, M.; Tran, K.; Heras-Domingo, J.; Ho, C.; Hu, W.; et al. The
+Open Catalyst 2020 (OC20) Dataset and Community Challenges.
+ACS Catal. 2021, 11, 6059−6072.
+(48) Barroso-Luque, L.; Shuaibi, M.; Fu, X.; Wood, B. M.; Dzamba,
+M.; Gao, M.; Rizvi, A.; Zitnick, C. L.; Ulissi, Z. W. Open Materials
+2024 (OMat24) Inorganic Materials Dataset and Models,
+arXiv:2410.12771. arXiv.org e-Print archive, 2024 https://arxiv.org/
+abs/2410.12771.
+(49) Levine, D. S.; Shuaibi, M.; Spotte-Smith, E. W. C.; Taylor, M.
+G.; Hasyim, M. R.; Michel, K.; Batatia, I.; Csányi, G.; Dzamba, M.;
+Eastman, P.et al. The Open Molecules 2025 (OMol25) Dataset,
+Evaluations, and Models, arXiv:2505.08762. arXiv.org e-Print archive,
+2025 https://arxiv.org/abs/2505.08762.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.6c02474
+J. Am. Chem. Soc. 2026, 148, 17257−17265
+17264
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​16/​17257/​64957307/​ja6c02474.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026
+
+(50) Anstine, D. M.; Zubatyuk, R.; Isayev, O. AIMNet2: a neural
+network potential to meet your neutral, charged, organic, and
+elemental-organic needs. Chem. Sci. 2025, 16, 10228−10244.
+(51) Huang, J.; Shin, S.-J.; Tolborg, K.; Ganose, A. M.; Krenzer, G.;
+Walsh, A. Room-temperature stacking disorder in layered covalent-
+organic frameworks from machine-learning force fields. Mater. Horiz.
+2023, 10, 2883−2891.
+(52) Hohenberg, P.; Kohn, W. Inhomogeneous Electron Gas. Phys.
+Rev. 1964, 136, No. B864.
+(53) Kohn, W.; Sham, L. J. Self-Consistent Equations Including
+Exchange and Correlation Effects. Phys. Rev. 1965, 140, No. A1133.
+(54) Yaghi, O. M.; O’Keeffe, M.; Ockwig, N. W.; Chae, H. K.;
+Eddaoudi, M.; Kim, J. Reticular synthesis and the design of new
+materials. Nature 2003, 423, 705−714.
+(55) Delgado-Friedrichs, O.; O’Keeffe, M.; Yaghi, O. M. Taxonomy
+of periodic nets and the design of materials. Phys. Chem. Chem. Phys.
+2007, 9, 1035−1043.
+(56) Radisson, B.; Kanso, E. Elastic Snap-Through Instabilities Are
+Governed by Geometric Symmetries. Phys. Rev. Lett. 2023, 130,
+No. 236102.
+(57) Rafsanjani, A.; Akbarzadeh, A.; Damiano, P. Snapping
+Mechanical Metamaterials under Tension. Adv. Mater. 2015, 27,
+5931−5935.
+(58) Falk, M. L.; Langer, J. S. Dynamics of viscoplastic deformation
+in amorphous solids. Phys. Rev. E 1998, 57, No. 7192.
+(59) Dong, J.; Peng, H.; Wang, H.; Tong, Y.; Wang, Y.; Dmowski,
+W.; Egami, T.; Sun, B.; Wang, W.; Bai, H. Non-affine atomic
+rearrangement of glasses through stress-induced structural anisotropy.
+Nat. Phys. 2023, 19, 1896−1903.
+(60) Raithby, P. R.; Shields, G. P.; Allen, F. H.; Motherwell, W. S.
+Structure correlation study of four-coordinate copper (I) and (II)
+complexes. Acta Crystallogr., Sect. B: Struct. Sci. 2000, 56, 444−454.
+(61) Gutierrez, L.; Alzuet, G.; Borrás, J.; Liu-González, M.; Sanz, F.;
+Castiñeiras, A. Influence of Tetrahedral Distortion of CuN4
+Complexes on Spectroscopic Properties. Synthesis, characterization
+and crystal structures of [Cu (N-(2-methylpyridyl) benzenesulfony-
+lamidate)2],[Cu (N-(2-methylpyridyl) Toluenesulfonylamidate)2]
+and [Cu (N-(2-methylpyridyl) naphthalenesulfonylamidate)2] Com-
+pounds. Polyhedron 2001, 20, 703−709.
+(62) Bersuker, I. B. Pseudo-Jahn-Teller Effect−A Two-State
+Paradigm in Formation, Deformation, and Transformation of
+Molecular Systems and Solids. Chem. Rev. 2013, 113, 1351−1390.
+(63) Deng, Y.; Lu, Z.-G.; Lai, S. K.-M.; Tang, M. P.; Mo, X.; He, S.;
+Phillips, D. L.; Tse, E. C. M.; Au-Yeung, H. Y. Structural Dependence
+of Catenand Effect: Thermodynamic and Kinetic odulation of
+Catenane Coordination Properties via Ring-size and Exocyclic
+Substituent Variation. Angew. Chem., Int. Ed. 2025, 64,
+No. e202514599.
+(64) Bertoldi, K.; Vitelli, V.; Christensen, J.; Van Hecke, M. Flexible
+mechanical metamaterials. Nat. Rev. Mater. 2017, 2, No. 17066.
+(65) Yan, S.; Wu, L.; Wen, Y.; Sun, J.; Zhou, J. Snap-through
+instability in mechanical metamaterials. Responsive Mater. 2025, 3,
+No. e20240035.
+(66) Tan, X.; Li, Y.; Wang, L.; Yao, K.; Ji, Q.; Wang, B.; Laude, V.;
+Kadic, M. Bioinspired Flexible and Programmable Negative Stiffness
+Mechanical Metamaterials. Adv. Intell. Syst. 2023, 5, No. 2200400.
+(67) Ha, C. S.; Lakes, R. S.; Plesha, M. E. Design, fabrication, and
+analysis of lattice exhibiting energy absorption via snap-through
+behavior. Mater. Des. 2018, 141, 426−437.
+(68) Chi, Y.; Hong, Y.; Zhao, Y.; Li, Y.; Yin, J. Snapping for high-
+speed and high-efficient butterfly stroke−like soft swimmer. Sci. Adv.
+2022, 8, No. eadd3788.
+(69) Overvelde, J. T. B.; Kloek, T.; D’haen, J. J.; Bertoldi, K.
+Amplifying the response of soft actuators by harnessing snap-through
+instabilities. Proc. Natl. Acad. Sci. U.S.A. 2015, 112, 10863−10868.
+(70) Kessler, Y.; Ilic, B. R.; Krylov, S.; Liberzon, A. Flow Sensor
+Based on the Snap-Through Detection of a Curved Micromechanical
+Beam. J. Microelectromech. Syst. 2018, 27, 945−947.
+(71) Skorjanc, T.; Shetty, D.; Valant, M. Covalent Organic Polymers
+and Frameworks for Fluorescence-Based Sensors. ACS Sens. 2021, 6,
+1461−1481.
+(72) Go, J. S.; Cho, Y.-H.; Kwak, B. M.; Park, K. Snapping
+microswitches with adjustable acceleration threshold. Sens. Actuators,
+A 1996, 54, 579−583.
+(73) Feringa, B. L. The Art of Building Small: From Molecular
+Switches to Molecular Motors. J. Org. Chem. 2007, 72, 6635−6652.
+(74) Rothemund, P.; Ainla, A.; Belding, L.; Preston, D. J.; Kurihara,
+S.; Suo, Z.; Whitesides, G. M. A soft, bistable valve for autonomous
+control of soft actuators. Sci. Rob. 2018, 3, No. eaar7986.
+(75) Balzani, V.; Credi, A.; Raymo, F. M.; Stoddart, J. F. Artificial
+Molecular Machines. Angew. Chem., Int. Ed. 2000, 39, 3348−3391.
+(76) Abendroth, J. M.; Bushuyev, O. S.; Weiss, P. S.; Barrett, C. J.
+Controlling Motion at the Nanoscale: Rise of the Molecular
+Machines. ACS Nano 2015, 9, 7746−7768.
+(77) Ma, T.; Zhou, Y.; Diercks, C. S.; Kwon, J.; Gándara, F.; Lyu, H.;
+Hanikel, N.; Pena-Sánchez, P.; Liu, Y.; Diercks, N. J.; et al. Catenated
+covalent organic frameworks constructed from polyhedra. Nat. Synth.
+2023, 2, 286−295.
+(78) Wieme, J.; Lejaeghere, K.; Kresse, G.; Van Speybroeck, V.
+Tuning the balance between dispersion and entropy to design
+temperature-responsive flexible metal-organic frameworks. Nat.
+Commun. 2018, 9, No. 4899.
+(79) Bi, D.; Zhang, J.; Chakraborty, B.; Behringer, R. P. Jamming by
+shear. Nature 2011, 480, 355−358.
+(80) O’hern, C. S.; Silbert, L. E.; Liu, A. J.; Nagel, S. R. Jamming at
+zero temperature and zero applied stress: The epitome of disorder.
+Phys. Rev. E 2003, 68, No. 011306.
+(81) Wyart, M.; Silbert, L. E.; Nagel, S. R.; Witten, T. A. Effects of
+compression on the vibrational modes of marginally jammed solids.
+Phys. Rev. E 2005, 72, No. 051306.
+(82) Arceri, F.; Corwin, E. I. Vibrational Properties of Hard and Soft
+Spheres Are Unified at Jamming. Phys. Rev. Lett. 2020, 124,
+No. 238002.
+(83) Storm, C.; Pastore, J. J.; MacKintosh, F. C.; Lubensky, T. C.;
+Janmey, P. A. Nonlinear elasticity in biological gels. Nature 2005, 435,
+191−194.
+(84) Broedersz, C. P.; MacKintosh, F. C. Modeling semiflexible
+polymer networks. Rev. Mod. Phys. 2014, 86, 995−1036.
+(85) Xiong, L.; Fu, C.; Tian, J.; Geng, Y.; Han, L.; Zhang, H.; Li, H.
+Intrinsic mechanical properties of two-dimensional covalent organic
+frameworks. Chem. Sci. 2025, 16, 15913−15925.
+Journal of the American Chemical Society
+pubs.acs.org/JACS
+Article
+https://doi.org/10.1021/jacs.6c02474
+J. Am. Chem. Soc. 2026, 148, 17257−17265
+17265
+Downloaded from pubs.​acs.​org/​jacsat/​article-pdf/​148/​16/​17257/​64957307/​ja6c02474.​pdf by HONG KONG POLYTECHNIC UNIV user on 04 December 2026

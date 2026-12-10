@@ -1,0 +1,1374 @@
+In silico discovery of covalent organic frameworks
+
+for carbon capture
+
+Kathryn S. Deeg,†,‡ Daiane Damasceno Borges,¶,‡ Daniele Ongari,‡ Nakul
+
+Rampal,§,∥Leopold Talirz,‡,⊥Aliaksandr V. Yakutovich,‡,⊥Johanna M. Huck,∥,‡
+
+and Berend Smit∗,‡,†,∥
+
+†Department of Chemistry, University of California, Berkeley, California, 94720, U.S.
+
+‡Laboratory of Molecular Simulation (LSMO), Institut des sciences et ing´enierie chimiques
+
+(ISIC), ´Ecole Polytechnique F´ed´erale de Lausanne (EPFL) Valais, 1951, Sion, Switzerland
+
+¶Instituto de F´ısica, Universidade Federal de Uberlˆandia, Uberlˆandia-MG 38408-100, Brasil
+
+§Adsorption and Advanced Materials Laboratory (AAML), Department of Chemical
+
+Engineering & Biotechnology, University of Cambridge, Cambridge, CB3 0AS, UK
+
+∥Department of Chemical and Biomolecular Engineering, University of California,
+
+Berkeley, California, 94720, U.S.
+
+⊥Theory and Simulation of Materials (THEOS), Facult´e des Sciences et Techniques de
+
+l'Ing´enieur, ´Ecole Polytechnique F´ed´erale de Lausanne (EPFL), 1015, Lausanne,
+
+Switzerland
+
+E-mail: berend.smit@epfl.ch
+
+Abstract
+
+We screen a database of more than 69,000 hypothetical covalent organic frameworks
+
+(COFs) for carbon capture, using parasitic energy as a metric. In order to compute
+
+CO2-framework interactions in molecular simulations, we develop a genetic algorithm
+
+to tune the charge equilibration method and derive accurate framework partial charges.
+
+1
+
+Nearly 400 COFs are identified with parasitic energy lower than that of an amine
+
+scrubbing process using monoethanolamine.
+Furthermore, we identify over 70 top
+
+performers that, based on the same metrics of evaluation, perform comparably to
+
+Mg-MOF-74 and outperform reported experimental COFs for this application. We
+
+analyze the effect of pore topology on carbon capture performance in order to guide
+
+development of improved carbon capture materials.
+
+Introduction
+
+Carbon capture and sequestration (CCS) is increasingly recognized as an important tool for
+
+lowering man-made CO2 emissions and avoiding the most severe consequences of climate
+
+change.1,2 An emerging method for CO2 capture from flue gas emissions is selective adsorp-
+
+tion of CO2 on nanoporous materials. Metal-organic frameworks (MOFs) and zeolites have
+
+been studied extensively for CO2 capture,3-6 and characteristics that lead to successful car-
+
+bon capture are relatively well understood.7 The well studied MOF-74 has been identified
+
+as one of the most promising MOFs for carbon capture from dry flue gas, as its unsaturated
+
+metal coordination sites strongly bind CO2 molecules and help lead to high CO2 uptake from
+
+low-pressure gas streams and to high selectivity for CO2 over other flue gas components.8
+
+Covalent organic frameworks (COFs) are a major class of nanoporous materials that,
+
+compared with MOFs and zeolites, have been understudied for carbon capture. COFs are
+
+defined by their composition: they include solely light elements, such as hydrogen, car-
+
+bon, nitrogen, and oxygen. They may be successful adsorbents for carbon capture because
+
+they have high porosities and internal surface areas like MOFs, as well as high thermal
+
+stabilities and low molecular weights.9 Furthermore, many COFs, such as COF-102 and -
+
+103,10,11 COF-105 and -108,12 and three-dimensional COF-05 variants,13 demonstrate high
+
+CO2 uptake, which is essential for efficient carbon capture. Additionally, previous studies
+
+suggest that COFs have high regenerability in a PSA, VSA, or TSA (pressure-, vacuum-,
+
+or temperature-swing adsorption) carbon capture process,14,15 and multiple COFs with high
+
+2
+
+CO2/N2 selectivity have been identified.9
+
+To advance our understanding of COFs as carbon capture materials, in this work16 we
+
+examine a recently published database of over 69,000 diverse, largely novel, in silico-designed
+
+COFs that represent a variety of topologies and organic linkers.17 We study these materials
+
+as adsorbents for a post-combustion carbon capture process at a coal-fired power plant
+
+using temperature-pressure swing adsorption (TPSA) for adsorbent regeneration. We use
+
+parasitic energy, as introduced by Lin et al.18 and described by Huck et al.,19 as the metric
+
+to evaluate each material's carbon capture performance.
+Parasitic energy is the energy
+
+load imposed on a power plant when applying CCS using a given material as the CO2
+
+adsorbent. Compared with other proposed carbon capture performance metrics, such as
+
+CO2 adsorption selectivity or heat of adsorption, parasitic energy more accurately captures
+
+the operational costs, taking into account both the CO2 separation and compression steps,
+
+and more accurately capturing the overall energetic penalty that CCS imposes on the power
+
+plant.19 Parasitic energy is calculated using quantities computed via molecular simulations
+
+regarding adsorption of major flue gas components (CO2 and N2) on these COFs.
+
+To predict the adsorption isotherms, we use grand-canonical Monte Carlo simulations in
+
+which we rely on conventional force fields as input. These force fields model the dispersive,
+
+van der Waals interactions, but for CO2 we also need to include the Coulombic (quadrupo-
+
+lar) interactions. To compute these interactions we need to assign partial charges to the
+
+framework atoms. To efficiently compute these charges for the 69,000 COFs, we develop a
+
+protocol that uses a genetic algorithm to tune the parameters for the charge equilibration
+
+method and derive accurate framework partial charges, in order to carry out the molecular
+
+simulations.
+
+The large scale of this screening allows elucidation of structure-performance trends that
+
+can help direct the discovery of promising new materials.
+To this end, we identify top
+
+performers and determine the topological and chemical causes of strong carbon capture
+
+performance in COFs.
+
+3
+
+Methods
+
+Geometric framework properties
+
+Geometric properties of each framework in the database were computed using the Zeo++
+
+software package.20,21 We define the pore volume of a material as the volume occupiable by
+
+a spherical probe following the method of Ongari et al.,22 who showed that this definition of
+
+pore volume can be directly related to experimentally measured pore volumes, unlike other
+
+methods of computing pore volume. The spherical probe has a radius of 1.82 ˚A, which
+
+corresponds to the kinetic radius of N2, following convention in experimental and simulation
+
+studies.23,24
+
+As we use grand-canonical Monte Carlo simulations to predict the adsorption isotherms,
+
+we need to block access of CO2 and N2 molecules to pockets that are inaccessible to these
+
+molecules. Location and radius of blocking spheres were computed for a spherical probe of a
+
+radius consistent with the TraPPE force field used in our molecular simulations (vide infra).
+
+For CO2, the probe has a radius of 1.525 ˚A; this value is half the Lennard-Jones σ of oxygen,
+
+the larger of the two atom types in CO2 in the TraPPE model. For N2, the probe has a
+
+radius of 1.655 ˚A, half the Lennard-Jones σ of nitrogen in N2. In all Zeo++ calculations,
+
+radii of framework atoms are from the DREIDING force field.25 Surface area and largest
+
+free sphere diameter are those reported by Mercado et al.17
+
+Since the probes used to compute blocking spheres for CO2 and N2 have different radii,
+
+and since the COFs are modeled as rigid in our Monte Carlo simulations, some COFs have
+
+pockets accessible to CO2 but not N2. This finding is consistent with the rigid framework
+
+assumption used in this work. However, further inspection is necessary since this can in-
+
+troduce artifacts: in simulations with a rigid framework, CO2 but not N2 may have access
+
+to small pores that make favorable adsorption sites, potentially resulting in artificially high
+
+selectivity for CO2 over N2. In contrast, in a flexible framework, both species may have
+
+access to the same pores.
+
+4
+
+Calculation of framework partial charges
+
+Atomic partial charges for the frameworks are needed to compute the Coulombic interactions
+
+with molecules such as CO2 that have partial charges.
+These can be derived from the
+
+electron density, as evaluated from a periodic density functional theory (DFT) calculation,
+
+using popular protocols such as REPEAT26 or DDEC27 methods. However, given the large
+
+number of structures under investigation and the large volume of their unit cells, the DFT
+
+calculations become prohibitively expensive, and one must rely on more empirical methods
+
+to obtain reliable partial charges for molecular simulations.
+Charge equilibration (Qeq)
+
+methods allow the computation of partial charges in a small fraction of the time required
+
+for the DFT calculations, i.e. in a few minutes instead of hundreds of cpu-hours. It is good
+
+practice to rely on Qeq methods only after validating the results against higher-accuracy
+
+DFT-derived charges, to choose the most adequate Qeq variant,28 and further training the
+
+Qeq parameters when necessary.29
+
+For this purpose we selected from the COF database two sets of 98 COFs each, one
+
+set for training and one set for validation. The structures were chosen from those with the
+
+smallest unit cells in the database but such that each set contains all the ligands and nodes
+
+from the library used to build the COFs.17 The electron density was computed at the DFT
+
+level using the CP2K program30 with the PBE functional,31 Godecker-Tetter-Hutter (GTH)
+
+pseudopotentials,32 the DZVP-MOLOPT-SR-GTH Gaussian basis set, and a plane wave
+
+auxiliary basis set with cutoffat 600 Ry. The DDEC06 charges were computed using the
+
+software chargemol.33
+
+As a first comparison, we see that the resulting partial charges from the original Qeq
+
+method34 and its recent variant, the extended charge equilibration (EQeq) protocol,35 show
+
+many discrepancies with DDEC charges, especially for non-organic atoms in the COFs, i.e. F,
+
+Si, and S (Figure S1). The standard input parameters, i.e. the atomic electronegativity and
+
+idempotential, were utilized for each variant: Qeq uses Generalized Mulliken-Pauling (GMP)
+
+parameters while EQeq takes directly measured experimental parameters28 (see details in
+
+5
+
+the SI). These discrepancies can lead to critical artifacts in the calculation of adsorption
+
+properties of molecules with partial charges, such as CO2 and N2. Overall, the Qeq protocol
+
+leads to better agreement with DDEC charges, and therefore we use this method as the
+
+starting point to improve the accuracy of the charges by tuning the atomic electronegativity
+
+and idempotential.
+
+To find the optimal values of the atomic electronegativity and idempotential, we used
+
+a genetic algorithm as implemented in the python package DEAP,36 utilizing these atomic
+
+parameters as genes. For the objective function, we used the root mean squared deviation
+
+of the Qeq charges from the DDEC charges. Within the objective function, we weighted
+
+the contribution of each element differently: the weights on N and O were set to 1 and the
+
+weights on F, Si, and S were set to 50, in order to specifically target these rare elements in
+
+the optimization. This procedure was used for all the atoms in the COFs of the training
+
+set, except H and C. Hydrogen was excluded from the optimization due to the particular
+
+treatment that this element has in Qeq and to avoid instabilities during the fitting, as
+
+suggested in a similar protocol.29 Carbon was also excluded, as for this element the initial
+
+agreement with DDEC charges was sufficient. Note that the overestimated partial charges on
+
+C (Qeq charges of ca. 1.1, see Figure S1) are for carbon atoms bonded to F, in trifluoromethyl
+
+groups. Therefore, they can be improved by adjusting the parameters of fluorine.
+
+The genetic algorithm was initialized with the GMP parameters, and both the electroneg-
+
+ativities and the idempotentials (10 genes per individual) were constrained to vary within
+
+the reasonable range of 2 and 15 eV. The following protocol was adopted for the tuning
+
+of the Qeq parameters. In a first evolution-stage, a population of 500 individuals was cre-
+
+ated, randomly choosing the value of the genes within +/- 2 eV of the initial GMP values.
+
+Twenty initial generations were performed, selecting the best individuals among randomly
+
+chosen tournaments of 5. Individuals evolve through uniform crossover and Gaussian mu-
+
+tation (with sigma of 0.2 ev), with probabilities of 20% for both. At the end of the first
+
+evolution-stage, the best individual was reinitialized for the same protocol: the next ini-
+
+6
+
+tial population was chosen by randomizing the genes of this best individual by +/- 1 eV.
+
+Finally, to allow for the fine-tuning of the genes, the new best individual of this second
+
+evolution-stage was reinitialized, randomizing the initial population's genes within +/- 0.1
+
+eV, decreasing the Gaussian mutation (sigma = 0.1 eV) and increasing the crossover and
+
+mutation probability to 60%, for 5 more generations. At the end of this third and final
+
+evolution-stage, the total number of Qeq calculations was on the order of one million, con-
+
+sidering 98 COFs in the training set, a population of 500 individuals, 45 total generations,
+
+and the crossover/mutation probabilities. This protocol led to the minimum value of the
+
+final objective function, over the different tested variants.
+
+The final electronegativities and the idempotentials are reported in Table S1 and com-
+
+pared with the original Qeq parameters from GMP. The root mean squared deviation with
+
+DDEC charges, reported in Table S2, shows a remarkable improvement over Qeq and EQeq,
+
+especially for F, Si, and S. Charges are also shown in the parity plot in Figure 1.
+
+Molecular simulations
+
+CO2 and N2 molecules were modeled using the TraPPE force field,37 while framework atoms
+
+were modeled using the DREIDING force field.25 Lorentz-Berthelot mixing rules were used
+
+to obtain mixed Lennard-Jones parameters. Lennard-Jones potentials were truncated at
+
+12.8 ˚A, with tail corrections, while Coulombic interactions were computed using the Ewald-
+
+summation method. Framework atomic partial charges were calculated as described in the
+
+previous section. The COF frameworks were modeled as rigid. The simulation box was
+
+created by replicating unit cells until the distance along each direction of the simulation box
+
+was longer than twice the Lennard-Jones cutoffdistance.
+
+CO2 Henry coefficients and heats of adsorption at zero loading were computed from
+
+Widom insertions38 using the RASPA software package.39 Each simulation consisted of at
+
+least 5 × 103 Monte Carlo cycles. Single-component CO2 and N2 adsorption isotherms and
+
+CO2 and N2 heats of adsorption at non-zero loading were obtained from grand-canonical
+
+7
+
+Figure 1: Parity plots of the charges obtained with the standard Qeq (upper plots) and
+with the parameters optimized via genetic algorithm (GA, lower plots). DFT-computed
+DDEC charges are taken as the reference. The values from the training and validation sets
+of structures are reported separately.
+
+8
+
+Monte Carlo (GCMC) simulations38 performed at 298 K. Heats of adsorption were com-
+
+puted from energy/particle fluctuations.40 103 equilibration and 104 production cycles of
+
+Monte Carlo moves were performed in each simulation. Radial distribution functions were
+
+calculated from Monte Carlo simulations in the NVT ensemble at 1 K. CO2 minimum-energy
+
+binding sites were determined by taking the lowest-energy result of 500 energy-minimization
+
+simulations of one CO2 molecule.
+
+Parasitic energy
+
+Parasitic energy is the total energy required to perform CCS at a power plant, per amount
+
+of CO2 captured and stored. In this work, following the method of Huck et al.,19 parasitic
+
+energy consists of two components: 1) the heat Qseparation required to separate CO2 from the
+
+flue gas and 2) the energy Wcompression required to compress the captured CO2 to 150 bar,
+
+the pressure required for a typical transport and storage process:1
+
+Eparasitic = Qseparation + Wcompression.
+(1)
+
+The first component of parasitic energy, Qseparation, consists of the energy Qthermal needed
+
+to heat the adsorbent to the desorption temperature and to desorb CO2 and N2, taking into
+
+account the Carnot efficiency (ηCarnot = 1 - Tc/Th) and the typical efficiency of a turbine
+
+(75%):
+
+Qseparation = 0.75QthermalηCarnot,
+(2)
+
+where
+
+Qthermal = Cpmsorbent∆T
+
+mCO2
+
++ ∆hCO2∆σCO2 + ∆hN2∆σN2
+
+mCO2
+
+.
+(3)
+
+Here, Cp denotes the specific heat capacity of the adsorbent. msorbent denotes the total mass
+
+of the adsorbent and depends on the framework density of the adsorbent as well as a fixed
+
+9
+
+void fraction of 0.35 in the adsorbing bed, due to the pelletization and packing of the adsor-
+
+bent. ∆T denotes the difference between the desorption and adsorption temperatures. mCO2
+
+denotes the mass of captured CO2, and ∆hadsorbate and ∆σadsorbate denote the heat of adsorp-
+
+tion and adsorbent working capacity, respectively, for each flue gas component. Adsorbent
+
+working capacity is defined as the difference in uptake by the adsorbent at adsorption and
+
+desorption conditions. In the remainder of this paper, any reported working capacity is that
+
+of the adsorbent bed, including CO2 adsorbed in the adsorbent as well as CO2 present in
+
+the bed void.
+
+The second component of parasitic energy, Wcompression, was computed using a functional
+
+representation developed by Huck et al.19 that depends on the desorption pressure and final
+
+CO2 gas purity. Parasitic energy is calculated at a range of desorption temperatures and
+
+pressures, and the parasitic energy reported for a given structure is that calculated at the
+
+desorption conditions that minimize the structure's parasitic energy.
+
+Coal flue gas conditions were taken to be 40 °C and 1 atm with a CO2:N2 molar ratio of
+
+14:86. Thermodynamic quantities needed for computing parasitic energy (single-component
+
+CO2 and N2 adsorption isotherms and CO2 and N2 heats of adsorption) were obtained
+
+from grand-canonical Monte Carlo (GCMC) simulations as described above. Ideal Adsorbed
+
+Solution Theory (IAST),41 as implemented in the pyIAST package,42 was used to compute
+
+the multi-component adsorption isotherms from single-component isotherms. CO2 and N2
+
+adsorbent working capacities were computed from the multi-component isotherms. Isotherms
+
+at 298 K computed via molecular simulation were extrapolated to other temperatures using
+
+the Clausius-Clapeyron equation. Otherwise, parasitic energy was computed as described
+
+by Huck et al.19
+
+Management of high-throughput simulations
+
+Henry coefficient and GCMC simulations were managed using the AiiDA framework.43 Since
+
+a similar sequence of simulations was performed for each structure, we developed workflows
+
+10
+
+in order to automate the running of these simulations. Managing simulations through the
+
+AiiDA infrastructure also facilitates reproduction of results, as all inputs and outputs of
+
+every calculation are tracked. Furthermore, results are more easily parsed and accessed.
+
+In addition, the results of each calculation can be accessed on the Materials Cloud, which
+
+include all scripts and input files such that each of our calculations can be reproduced by
+
+anyone having access to the programs that we have used.44
+
+The first workflow implements the simulations for computing Henry coefficients. For each
+
+structure, location and radii of blocking spheres, as well as geometric properties such as pore
+
+volume, are computed using Zeo++. When the simulation is done, the file containing the
+
+blocking spheres data is passed to the RASPA simulation to compute the Henry coefficient,
+
+and the RASPA simulation is performed.
+
+The second workflow implements the GCMC simulations used to obtain the thermody-
+
+namic adsorption data needed for computing parasitic energy. For each structure, CO2 and
+
+N2 Henry coefficients are computed. Single-component adsorption isotherms are then com-
+
+puted, using pressure points identified by a sampling method developed in our recent work.45
+
+The pressure points are identified from the Henry coefficient along with an estimation of the
+
+saturation loading made from the pore volume and the liquid density of the adsorbate.
+
+Graphs of example workflows are shown in Figures S2 and S3.
+
+Results
+
+Relationships between CO2 adsorption affinity and geometric frame-
+
+work properties
+
+CO2 adsorption affinity at low loading correlates with carbon capture performance, with
+
+greater adsorption affinity generally indicating a better material for carbon capture.18,19
+
+Thus we started our study by computing CO2 heat of adsorption at zero loading and CO2
+
+11
+
+Henry coefficient for all COFs in the database. With these quantities, we examined the
+
+relationship between CO2 adsorption affinity and geometric properties of the COFs (Figure
+
+2).
+
+(a)
+(b)
+
+(c)
+
+Figure 2: CO2 heat of adsorption at zero loading and 298 K as a function of a) accessible pore
+volume, b) accessible surface area, and c) framework density, for all COFs in the database.
+Data points are color coded according to the type of covalent bond connecting the linker
+molecules in each structure: orange = imine, blue = amide, green = carbon-carbon, red =
+amine, and purple = mixed. Mixed denotes a combination of the other four bond types and
+nitrogen-nitrogen double bonds.
+
+At high values of surface area and pore volume and at low values of framework density,
+
+the influence of pore topology is small, and the range of values of heat of adsorption is small.
+
+Meanwhile, as surface area and pore volume decrease and framework density increases, pore
+
+12
+
+topology exerts a greater influence on CO2 adsorption, and there is therefore a greater spread
+
+in values of heat of adsorption. Analogous analysis of CO2 Henry coefficients yields similar
+
+results (Figure S4). We note that the highest observed gravimetric surface areas, around
+
+10,000 m2/g, are remarkably high in the context of nanoporous materials.46
+
+Structures with carbon-carbon and imine bonds show the greatest spread in heat of
+
+adsorption.
+These two bond types also represent the majority of the database: 30% of
+
+the structures have carbon-carbon bonds, and 47% have imine bonds (Figure S5).
+The
+
+structures with the greatest heats of adsorption are carbon-carbon bonded. It is relevant
+
+to consider bond type since COFs with bond types for which synthetic pathways have been
+
+demonstrated may be more likely to be synthesizeable. Synthetic pathways to COFs with
+
+the four non-mixed bond types in this database have been established.17
+
+Identification of top-performing COFs for carbon capture
+
+To carry out the screening of the COF database, we exploited a common relationship be-
+
+tween CO2 Henry coefficient and parasitic energy that has been established for a range of
+
+nanoporous materials, including IZA and hypothetical zeolites, MOFs, and porous polymer
+
+networks (PPNs).18,19 Lin et al. have determined that the existence of a range of optimal val-
+
+ues of CO2 Henry coefficient minimizing parasitic energy is attributed to a tradeoffbetween
+
+the greater CO2 working capacity generally associated with higher CO2 Henry coefficient
+
+and the higher cost of regeneration with higher Henry coefficient.18
+
+Having computed the CO2 Henry coefficients of all COFs in the database, we selected 170
+
+COFs with a range of Henry coefficient values between 10−6 mol/kg/Pa and 10−2 mol/kg/Pa,
+
+corresponding to the lowest and highest observed Henry coefficients in the database. In Stage
+
+1 of the screening we computed parasitic energy for these COFs in order to establish the re-
+
+lationship between parasitic energy and CO2 Henry coefficient for the COF database (Figure
+
+3a). We note that computing parasitic energy for the entire COF database is computation-
+
+ally intractable due to the computing time of the GCMC simulations needed for calculating
+
+13
+
+parasitic energy. Based on the 170 COFs in Stage 1, we estimated the optimal range of
+
+Henry coefficient values and determined that the set of COFs with Henry coefficient above
+
+10−4 mol/kg/Pa, of which there are 888, should include those with minimum parasitic en-
+
+ergy. Stage 2 of the screening constituted computing the parasitic energy of this latter set
+
+of COFs (Figure 3a).
+
+As expected based on other classes of nanoporous materials, at low values of Henry
+
+coefficient, parasitic energy decreases with increasing Henry coefficient, and there exists a
+
+range of Henry coefficient values that minimizes the parasitic energy in the COF database.
+
+This range is approximately 10−4 mol/kg/Pa and above, and we refer to this range as the
+
+“optimal range” of Henry coefficient values. Therefore, we can be confident that the COFs
+
+displayed in Figure 3a include those in the database with lowest parasitic energy, as well as
+
+all COFs with parasitic energy below that of an amine scrubbing process using MEA (1060
+
+kJ/kg). MEA is widely used as the chemical absorbent in amine scrubbing processes and
+
+serves as the benchmark amine for CO2 capture at power plants.2 Promisingly, nearly 400
+
+COFs have parasitic energy below that of MEA.
+
+In Figure 3a there is a set of apparent outliers with Henry coefficient around 10−4
+
+mol/kg/Pa with parasitic energies that appear higher than expected. These COFs have
+
+strong CO2 binding sites, leading to a high Henry coefficient, yet these sites are quickly sat-
+
+urated as loading increases, and the pore volume is relatively high, leading to poor CO2/N2
+
+selectivity and therefore low working capacities (Figure S6a). There is a cluster of such
+
+structures with Henry coefficient around 10−4 mol/kg/Pa since this was the lower boundary
+
+established for the optimal range of Henry coefficients.
+
+For the group of COFs with Henry coefficient within the optimal range, a relatively
+
+large pressure swing combined with a relatively small temperature swing minimizes parasitic
+
+energy: the optimal desorption temperature for each COF is between 333 and 363 K (with
+
+an adsorption temperature of 313 K), while the optimal desorption pressure is between 0.03
+
+and 0.21 bar (with an adsorption pressure of 1.01 bar). In such a process, Qseparation is small
+
+14
+
+(a)
+
+(b)
+
+Figure 3: a) Parasitic energy vs. CO2 Henry coefficient. The COFs in Stage 1 of the screening
+(black triangles) have Henry coefficients that span the values observed in the COF database.
+The COFs in Stage 2 of the screening (blue circles) include all COFs in the database with
+Henry coefficient above 10−4 mol/kg/Pa. The horizontal line denotes the parasitic energy
+of an amine scrubbing process with MEA (1060 kJ/kg), as estimated by Huck et al.19 b)
+Parasitic energy vs. CO2 working capacity for the same COFs as shown in a). The grayshaded area contains the COFs defined in this work as top performers, with parasitic energy
+of 1060 kJ/kg or less and CO2 working capacity of 0.05 kg CO2/kg bed or greater. The
+square symbol with the black outline denotes Mg-MOF-74.
+
+15
+
+since the temperature swing is small, so parasitic energy is dominated by Wcompression. For
+
+these COFs, the proportion of parasitic energy attributed to compression work ranges from
+
+69% to 87%. In a contrasting example, this proportion is 32% for an amine scrubbing process
+
+using MEA, which involves a large temperature swing.
+
+The calculation of compression work does not take into account the amount of adsorbent
+
+material, only the desorption pressure and CO2 purity. Therefore, it is also important to
+
+consider the CO2 working capacity of a material, since working capacity reflects the amount
+
+of material needed to capture a given amount of CO2. A higher working capacity means that
+
+less material is needed, and therefore lower capital costs are entailed. Therefore, we define
+
+“top performers” as those COFs not only with low parasitic energy, but also with high CO2
+
+working capacity. These materials are located in the gray-shaded area in Figure 3b. Here
+
+it can also be seen that a greater CO2 heat of adsorption generally indicates lower parasitic
+
+energy but does not by itself predict parasitic energy.
+
+The top performers have parasitic energy and working capacity comparable to that of
+
+Mg-MOF-74, widely established as one of the best-performing MOFs for carbon capture,8,19
+
+with parasitic energy of 705 kJ/kg and CO2 working capacity of 0.11 kg CO2/kg bed, as
+
+computed in our recent work.45 This is notable given the lack of open metal sites in COFs.
+
+Furthermore, the lack of open metal sites could make COFs better candidates for carbon
+
+capture from wet flue gases, as water competes with CO2 for adsorption at open metal sites
+
+in MOFs and can reduce CO2 adsorption capacity.47,48
+
+The criteria for characteristics of top performers, of which there are 72 in the database,
+
+are defined here as having parasitic energy ≤1060 kJ/kg CO2, less than that of an amine
+
+scrubbing process using MEA, and CO2 gravimetric working capacity ≥0.05 kg CO2/kg
+
+bed, comparable to that of Mg-MOF-74.
+
+We compared these results with those for our CURATED COFs database of about 300
+
+experimentally reported, DFT-optimized COFs, as reported in our recent study.45 The CU-
+
+RATED COFs contain one top performer for carbon capture according to the criteria defined
+
+16
+
+in this work. In that database, the lowest observed parasitic energy is 819 kJ/kg, and the
+
+highest observed CO2 working capacity is 0.0506 kg CO2/kg bed. The database of hypotheti-
+
+cal COFs screened in the present work significantly improves both of these values: the lowest
+
+observed parasitic energy is 705 kJ/kg and the highest observed CO2 working capacity is
+
+0.140 kg CO2/kg bed. It is encouraging that there exist hypothetical COFs that outperform
+
+the best CURATED COFs. At this point it is important to mention that the CURATED
+
+COFs are optimized differently and that the method of assigning charges is slightly differ-
+
+ent, which makes it difficult to exactly state which structures are better in cases where the
+
+difference in parasitic energy is small.
+
+Examination of top performers
+
+In order to highlight common features associated with high CO2 capture performance, we
+
+analyzed the occurrences of nets, linkers, and linker-linker bond types among the 72 top-
+
+performing COFs and compared with their occurrences in the full database (Tables S3-S5).
+
+In the set of top-performing COFs, the topological nets pts and qtz, linkers linker91 and
+
+linker92, and carbon-carbon bonds between linkers have disproportionately high occur-
+
+rences in comparison with the database (Table 1). Examples of COFs with these linkers and
+
+nets are shown in Figure 4.
+
+Table 1: Disproportionately common linkers, topological nets, and linker-linker bond type
+among the set of 72 top performers.
+
+Percent occurrence
+in set of 72 top
+performers
+
+Percent occurrence
+in database
+
+linker92
+25%
+2.0%
+
+linker91
+13%
+2.3%
+
+pts
+15%
+0.45%
+
+qtz
+11%
+7.9%
+
+carbon-carbon bonded
+90%
+30%
+
+Figure 5 shows that parasitic energy correlates with pore volume. The COFs with the
+
+17
+
+c) linker92_C_linker92_C_utg 
+d) linker91_C_linker92_C_bpa
+
+e) linker100_C_linker105_C_pts 
+f) linker108_C_linker6_C_qtz
+
+b) linker 91 
+a) linker 92
+
+Figure 4: a), b) The two most common linkers found in the top-performing COFs, shown as
+carbon-carbon bond forming precursors. c)-f) Examples of top-performing COFs containing
+linkers and topological nets with disproportionately high occurrence compared with the rest
+of the database. Color key: carbon = gray, hydrogen = white, oxygen = red, nitrogen =
+blue, and green = dummy atom indicating the location of a bond with another linker. COF
+names follow the scheme used by Mercado et al.:17 linkerA linkerB net, where “linkerA” and
+“linkerB” indicate the linkers and their respective linker terminations, and “net” indicates
+the topology.
+
+largest pore volumes have low CO2 working capacity, contributing to their high parasitic
+
+energies. Nearly all COFs with parasitic energy lower than that of MEA have pore volume
+
+in the narrow range of 0-1 cm3/g. Meanwhile, other geometric properties such as surface
+
+area, largest free sphere diameter, and largest included sphere diameter are more weakly
+
+correlated with parasitic energy (Figure S6b-d).
+
+To identify connections between carbon capture performance, CO2-framework interac-
+
+tions, and framework properties, we determined each top performer's minimum-energy CO2
+
+binding site. Three examples showing a qualitatively varied set of binding sites are illus-
+
+trated in Figure 6. In the COFs shown in Figures 6a and 6b, CO2 interacts strongly with O
+
+and N, respectively, as reflected by the short distance (around 3 ˚A) of the first peak in the
+
+radial distribution functions. In contrast, in the COF shown in Figure 6c, CO2 is confined
+
+between two planar aromatic groups with which it interacts less strongly, as reflected by the
+
+greater distance (around 4 ˚A) of the first peak in the radial distribution functions.
+
+18
+
+500
+
+1000
+
+1500
+
+2000
+
+2500
+
+3000
+
+3500
+
+0
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+
+Parasitic energy (kJ/kg)
+
+Pore volume (cm3/g)
+
+0
+
+0.02
+
+0.04
+
+0.06
+
+0.08
+
+0.1
+
+0.12
+
+0.14
+
+Working capacity (kg CO2/kg bed)
+
+Figure 5: Parasitic energy vs. pore volume for all COFs shown in Figure 3 with CO2 Henry
+coefficient in the optimal range. The horizontal line denotes the parasitic energy of an amine
+scrubbing process using MEA, as estimated by Huck et al.19
+
+By analyzing the CO2 binding sites and radial distribution functions of the remaining
+
+top-performing COFs, we see that the CO2 minimum-energy binding sites show a variety
+
+of chemical environments, characterized by, for example, NO2 groups, OH groups, or planar
+
+aromatic systems composed solely of C and H. Thus good carbon capture performance is
+
+not dictated by the chemical environment of the binding sites. What the binding sites do
+
+have in common, however, is that CO2 is located either in a small pore, in an open recess on
+
+the edge of a larger pore, or between the two sheets of a 2-d structure. In fact, the smallest
+
+pore of each of these structures has a diameter around 4 ˚A, which is close to that of CO2
+
+(see pore size distributions in Figure S7).
+
+Some top performers have surprisingly weak binding energy.
+For example, the COF
+
+shown in Figure 6c has a CO2 binding energy of -27 kJ/mol, a relatively low-magnitude CO2
+
+binding energy for a good carbon capture material, compared with, for example, MOF-74
+
+variants.49 Accordingly, this COF has a CO2 Henry coefficient of 3.4 × 10−4 mol/kg/Pa,
+
+relatively low compared with other top-performing COFs. The weak binding energy and
+
+low Henry coefficient indicate that CO2 interacts relatively weakly with this COF. The
+
+explanation for its good carbon capture performance is that the topology leads to efficient
+
+19
+
+(a)
+linker99 C linker25 C qtz,
+2-fold interpenetrated
+(b)
+linker91 C linker92 C bpc
+(c) linker91 C linker92 C clh
+
+Figure 6: Minimum-energy CO2 binding sites (top row) and corresponding radial distribution
+functions (bottom row) for three of the top-performing COFs in the database. Dashed lines
+indicate the distance between atom pairs that corresponds to the first peak in each structure's
+radial distribution functions. Color key: carbon = gray, oxygen = red, nitrogen = blue, and
+hydrogen = white.
+
+20
+
+CO2 packing at higher loadings, as illustrated in Figure 7. Consequently, the magnitude
+
+of CO2 heat of adsorption increases quickly with loading, resulting in a very strong heat
+
+of adsorption of -40 kJ/mol at saturation (Figure S8). This phenomenon leads to a CO2
+
+working capacity of 0.097 kg CO2/kg bed, one of the highest in the database. The high
+
+working capacity, rather than a strong interaction between CO2 and the framework, results
+
+in this COF's good carbon capture performance. This COF, along with the binding site
+
+analysis for the other top performers, illustrate that strong CO2-framework interactions are
+
+not a requirement for good carbon capture performance. Rather, favorability of the pore
+
+topology for CO2 adsorption is important in determining carbon capture performance for
+
+the COFs in this database.
+
+Figure 7: CO2 packing in linker91 C linker92 C clh, a top performer. Snapshot from an
+NVT simulation at CO2 saturation loading at 298 K. Color key: carbon = gray, oxygen =
+red, nitrogen = blue, and hydrogen = white.
+
+The CO2 purity of the final gas stream is another important consideration in a carbon
+
+capture process. The top performers produce final streams with the highest CO2 purity
+
+(Figure 8), computed as CO2 working capacity divided by the sum of CO2 and N2 working
+
+capacities. Most materials' parasitic energy is dominated by compression work, and therefore
+
+21
+
+a mixture richer in CO2 implies lower loss due to unnecessary compression of N2.
+
+Figure 8: Parasitic energy vs. CO2 purity of the final gas stream (mol CO2 / (mol CO2 +
+mol N2)) for all COFs shown in Figure 3 with CO2 Henry coefficient in the optimal range.
+Horizontal line denotes the parasitic energy of an amine scrubbing process with MEA, as
+estimated by Huck et al.19
+
+Conclusion
+
+We have screened a database of over 69,000 diverse hypothetical COFs for carbon capture,
+
+evaluating their performance for a TPSA process at a coal-fired power plant using parasitic
+
+energy as the metric. In order to carry out the relevant molecular simulations, we have
+
+developed a genetic algorithm to tune the charge equilibration method and derive accurate
+
+framework partial charges for all structures in the database.
+By computing CO2 Henry
+
+coefficient for the entire database and determining a relationship between Henry coefficient
+
+and parasitic energy, we identify COFs with the lowest parasitic energy in the database.
+
+We identify nearly 400 COFs with parasitic energy lower than that of an amine scrubbing
+
+process using MEA, as well as over 70 that perform comparably to Mg-MOF-74. We show
+
+that the pore topology, rather than chemical environment, is important in determining the
+
+carbon capture performance of COFs in this database.
+
+22
+
+These results indicate that COFs are promising carbon capture materials and merit fur-
+
+ther study for this application. Ultimately, if appropriate COFs are discovered or developed,
+
+they could be used for a carbon capture process with lower parasitic energy than that of
+
+current technologies, resulting in more economical carbon capture.
+
+Now that this screening has identified promising COFs for carbon capture, future studies
+
+can focus on top performers and examine the effect of impurities and of different concen-
+
+trations of CO2 in the flue gas in order to obtain a more nuanced picture of COFs' carbon
+
+capture performance. Future studies can also evaluate the stability and regenerability of
+
+these COFs in a TPSA carbon capture process.
+
+Acknowledgement
+
+The research of D.O., A.V.Y., and B.S. was supported by the European Research Council
+
+(ERC) under the European Union's Horizon 2020 research and innovation program (Grant
+
+Agreement No. 666983, MaGic). K.S.D., N.R., and J.M.H. were supported as part of the
+
+Center for Gas Separations Relevant to Clean Energy Technologies, an Energy Frontier Re-
+
+search Center funded by the U.S. Department of Energy, Office of Science, Basic Energy
+
+Sciences under Award No. DE-SC0001015. K.S.D. also acknowledges support from the Na-
+
+tional Science Foundation Graduate Research Fellowship Program under Grant No. DGE
+
+1106400. D.D.B. thanks FAPESP Grant No. 2017/24753-9. L.T. and A.V.Y. acknowledge
+
+support from the NCCR MARVEL, funded by the Swiss National Science Foundation. L.T.
+
+also acknowledges the swissuniversities P-5 “Materials Cloud” project (ID: 182-008). The au-
+
+thors are grateful to Dr. Rocio Mercado for helpful conversations. The AiiDA workchain and
+
+database are available on the Materials Cloud Archive, and the results can be interactively
+
+explored in the Materials Cloud Discover section.
+
+23
+
+Supporting Information Available
+
+Parameters and additional results involved in our method for tuning parameters for the
+
+charge equilibration method; occurrences of linkers and topological nets in the COF database;
+
+representative graphs illustrating AiiDA workflows; CO2 Henry coefficients of all COFs in
+
+the database; and additional geometric and adsorption data for top-performing COFs.
+
+References
+
+(1) Smit, B.; Reimer, J. A.; Oldenburg, C. M.; Bourg, I. C. Introduction to Carbon Capture
+
+and Sequestration; Imperial College Press: London, 2014.
+
+(2) Bui, M. et al. Carbon capture and storage (CCS): the way forward. Energy & Environ-
+
+mental Science 2018, 11, 1062-1176.
+
+(3) Sumida, K.; Rogow, D. L.; Mason, J. A.; McDonald, T. M.; Bloch, E. D.; Herm, Z. R.;
+
+Bae, T.-H.; Long, J. R. Carbon Dioxide Capture in Metal-Organic Frameworks. Chem-
+
+ical Reviews 2012, 112, 724-781.
+
+(4) Lin, Y.; Kong, C.; Zhang, Q.; Chen, L. Metal-Organic Frameworks for Carbon Dioxide
+
+Capture and Methane Storage. Advanced Energy Materials 2017, 7, 1601296.
+
+(5) Choi, S.; Drese, J. H.; Jones, C. W. Adsorbent Materials for Carbon Dioxide Capture
+
+from Large Anthropogenic Point Sources. ChemSusChem 2009, 2, 796-854.
+
+(6) D'Alessandro, D. M.; Smit, B.; Long, J. R. Carbon Dioxide Capture: Prospects for
+
+New Materials. Angewandte Chemie International Edition 2010, 49, 6058-6082.
+
+(7) Trickett, C. A.; Helal, A.; Al-Maythalony, B. A.; Yamani, Z. H.; Cordova, K. E.;
+
+Yaghi, O. M. The chemistry of metal-organic frameworks for CO2 capture, regeneration
+
+and conversion. Nature Reviews Materials 2017, 2, 17045.
+
+24
+
+(8) Mason, J. A.; Sumida, K.; Herm, Z. R.; Krishna, R.; Long, J. R. Evaluating
+
+metal-organic frameworks for post-combustion carbon dioxide capture via tempera-
+
+ture swing adsorption. Energy & Environmental Science 2011, 4, 3030.
+
+(9) Zeng, Y.; Zou, R.; Zhao, Y. Covalent Organic Frameworks for CO2 Capture. Advanced
+
+Materials 2016, 28, 2855-2873.
+
+(10) Furukawa, H.; Yaghi, O. M. Storage of Hydrogen, Methane, and Carbon Dioxide in
+
+Highly Porous Covalent Organic Frameworks for Clean Energy Applications. Journal
+
+of the American Chemical Society 2009, 131, 8875-8883.
+
+(11) Babarao, R.; Jiang, J. Molecular Screening of Metal-Organic Frameworks for CO2
+
+Storage. Langmuir 2008, 24, 6270-6278.
+
+(12) Babarao, R.; Jiang, J. Exceptionally high CO2 storage in covalent-organic frameworks:
+
+Atomistic simulation study. Energy & Environmental Science 2008, 1, 139.
+
+(13) Choi, Y. J.; Choi, J. H.; Choi, K. M.; Kang, J. K. Covalent organic frameworks for ex-
+
+tremely high reversible CO2 uptake capacity: a theoretical approach. J. Mater. Chem.
+
+2011, 21, 1073-1078.
+
+(14) Tong, M.; Yang, Q.; Xiao, Y.; Zhong, C. Revealing the structure-property relationship
+
+of covalent organic frameworks for CO2 capture from postcombustion gas: a multi-scale
+
+computational study. Phys. Chem. Chem. Phys. 2014, 16, 15189-15198.
+
+(15) Zhao, Y.; Yao, K. X.; Teng, B.; Zhang, T.; Han, Y. A perfluorinated covalent triazine-
+
+based framework for highly selective and water-tolerant CO2 capture. Energy & Envi-
+
+ronmental Science 2013, 6, 3684.
+
+(16) Deeg, K. S. Computational investigation of nanoporous materials for clean energy ap-
+
+plications. Ph.D. Dissertation, University of California, Berkeley, 2019. Chapter 2 of
+
+this dissertation was a starting point for the present work.
+
+25
+
+(17) Mercado, R.; Fu, R.-S.; Yakutovich, A. V.; Talirz, L.; Haranczyk, M.; Smit, B. In Silico
+
+Design of 2D and 3D Covalent Organic Frameworks for Methane Storage Applications.
+
+Chemistry of Materials 2018, 30, 5069-5086.
+
+(18) Lin, L.-C.; Berger, A. H.; Martin, R. L.; Kim, J.; Swisher, J. A.; Jariwala, K.;
+
+Rycroft, C. H.; Bhown, A. S.; Deem, M. W.; Haranczyk, M.; Smit, B. In silico screening
+
+of carbon-capture materials. Nature Materials 2012, 11, 633-641.
+
+(19) Huck, J. M.; Lin, L.-C.; Berger, A. H.; Shahrak, M. N.; Martin, R. L.; Bhown, A. S.;
+
+Haranczyk, M.; Reuter, K.; Smit, B. Evaluating different classes of porous materials
+
+for carbon capture. Energy Environ. Sci. 2014, 7, 4132-4146.
+
+(20) Martin, R. L.; Smit, B.; Haranczyk, M. Addressing Challenges of Identifying Geomet-
+
+rically Diverse Sets of Crystalline Porous Materials. Journal of Chemical Information
+
+and Modeling 2012, 52, 308-318.
+
+(21) Willems, T. F.; Rycroft, C. H.; Kazi, M.; Meza, J. C.; Haranczyk, M. Algorithms
+
+and tools for high-throughput geometry-based analysis of crystalline porous materials.
+
+Microporous and Mesoporous Materials 2012, 149, 134-141.
+
+(22) Ongari, D.; Boyd, P. G.; Barthel, S.; Witman, M.; Haranczyk, M.; Smit, B. Accurate
+
+Characterization of the Pore Volume in Microporous Crystalline Materials. Langmuir
+
+2017, 33, 14529-14538.
+
+(23) Matteucci, S.; Yampolskii, Y.; Freeman, B. D.; Pinnau, I. Materials Science of Mem-
+
+branes for Gas and Vapor Separation; John Wiley & Sons, Ltd: Chichester, UK, 2006;
+
+pp 1-47.
+
+(24) Mehio, N.; Dai, S.; Jiang, D.-e. Quantum Mechanical Basis for Kinetic Diameters of
+
+Small Gaseous Molecules. The Journal of Physical Chemistry A 2014, 118, 1150-1154.
+
+26
+
+(25) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING: a generic force field for
+
+molecular simulations. The Journal of Physical Chemistry 1990, 94, 8897-8909.
+
+(26) Campana, C.; Mussard, B.; Woo, T. K. Electrostatic Potential Derived Atomic Charges
+
+for Periodic Systems Using a Modified Error Functional. J. Chem. Theory Comput.
+
+2009, 5, 2866-2878.
+
+(27) Manz, T. A.; Sholl, D. S. Chemically meaningful atomic charges that reproduce the
+
+electrostatic potential in periodic and nonperiodic materials. J. Chem. Theory Comput.
+
+2010, 6, 2455-2468.
+
+(28) Ongari, D.; Boyd, P. G.; Kadioglu, O.; Mace, A. K.; Keskin, S.; Smit, B. Evaluating
+
+charge equilibration methods to generate electrostatic fields in nanoporous materials.
+
+J. Chem. Theory Comput. 2019, 15, 382-401.
+
+(29) Kadantsev, E. S.; Boyd, P. G.; Daff, T. D.; Woo, T. K. Fast and Accurate Electrostatics
+
+in Metal Organic Frameworks with a Robust Charge Equilibration Parameterization
+
+for High-Throughput Virtual Screening of Gas Adsorption. J. Phys. Chem. Lett. 2013,
+
+4, 3056-3061.
+
+(30) VandeVondele, J.; Krack, M.; Mohamed, F.; Parrinello, M.; Chassaing, T.; Hutter, J.
+
+Quickstep: fast and accurate density functional calculations using a mixed Gaussian
+
+and plane waves approach. Comput. Phys. Commun. 2005, 167, 103-128.
+
+(31) Perdew, J. P.; Burke, K.; Ernzerhof, M. Generalized gradient approximation made
+
+simple. Physical Review Letters 1996, 77, 3865-3868.
+
+(32) Goedecker, S.; Teter, M. Separable dual-space Gaussian pseudopotentials. Physical Re-
+
+view B - Condensed Matter and Materials Physics 1996, 54, 1703-1710.
+
+(33) Manz, T. A.; Limas, N. G. Introducing DDEC6 atomic population analysis: part 1.
+
+Charge partitioning theory and methodology. RSC Adv. 2016, 6, 47771-47801.
+
+27
+
+(34) Rappe, A. K.; Goddard, W. A. Charge equilibration for molecular dynamics simula-
+
+tions. J. Phys. Chem. 1991, 95, 3358-3363.
+
+(35) Wilmer, C. E.; Kim, K. C.; Snurr, R. Q. An Extended Charge Equilibration Method.
+
+J. Phys. Chem. Lett. 2012, 3, 2506-2511.
+
+(36) Fortin, F.-A.; De Rainville, F.-M.; Gardner, M.-A.; Parizeau, M.; Gagn´e, C. DEAP:
+
+Evolutionary Algorithms Made Easy. Journal of Machine Learning Research 2012, 13,
+
+2171-2175.
+
+(37) Potoff, J. J.; Siepmann, J. I. Vapor-liquid equilibria of mixtures containing alkanes,
+
+carbon dioxide, and nitrogen. AIChE Journal 2001, 47, 1676-1682.
+
+(38) Frenkel, D.; Smit, B. Understanding Molecular Simulation: From Algorithms to Appli-
+
+cations, 2nd ed.; Elsevier, 2002.
+
+(39) Dubbeldam, D.; Calero, S.; Ellis, D. E.; Snurr, R. Q. RASPA: molecular simulation
+
+software for adsorption and diffusion in flexible nanoporous materials. Molecular Sim-
+
+ulation 2016, 42, 81-101.
+
+(40) Vlugt, T. J. H.; Garc´ıa-P´erez, E.; Dubbeldam, D.; Ban, S.; Calero, S. Computing
+
+the Heat of Adsorption using Molecular Simulations: The Effect of Strong Coulombic
+
+Interactions. Journal of Chemical Theory and Computation 2008, 4, 1107-1118.
+
+(41) Myers, A. L.; Prausnitz, J. M. Thermodynamics of mixed-gas adsorption. AIChE Jour-
+
+nal 1965, 11, 121-127.
+
+(42) Simon, C. M.; Smit, B.; Haranczyk, M. pyIAST: Ideal adsorbed solution theory (IAST)
+
+Python package. Computer Physics Communications 2016, 200, 364-380.
+
+(43) Pizzi, G.; Cepellotti, A.; Sabatini, R.; Marzari, N.; Kozinsky, B. AiiDA: automated
+
+interactive infrastructure and database for computational science. Computational Ma-
+
+terials Science 2016, 111, 218-230.
+
+28
+
+(44) Deeg, K. S.; Borges, D. D.; Ongari, D.; Rampal, N.; Talirz, L.; Yakutovich, A. V.;
+
+Huck, J. M.; Smit, B. In silico discovery of covalent organic frameworks for carbon
+
+capture, Materials Cloud Archive. 2020; doi:10.24435/materialscloud:xxx/v1.
+
+(45) Ongari, D.; Yakutovich, A. V.; Talirz, L.; Smit, B. Building a Consistent and Repro-
+
+ducible Database for Adsorption Evaluation in Covalent-Organic Frameworks. ACS
+
+Central Science 2019, acscentsci.9b00619.
+
+(46) Farha, O. K.; Eryazici, I.; Jeong, N. C.; Hauser, B. G.; Wilmer, C. E.; Sarjeant, A. A.;
+
+Snurr, R. Q.; Nguyen, S. T.; Yazaydın, A. ¨O.; Hupp, J. T. Metal-Organic Framework
+
+Materials with Ultrahigh Surface Areas: Is the Sky the Limit? Journal of the American
+
+Chemical Society 2012, 134, 15016-15021.
+
+(47) Yu, J.; Balbuena, P. B. Water Effects on Postcombustion CO 2 Capture in Mg-MOF-74.
+
+The Journal of Physical Chemistry C 2013, 117, 3383-3388.
+
+(48) Keskin, S.; van Heest, T. M.; Sholl, D. S. Can Metal-Organic Framework Materials
+
+Play a Useful Role in Large-Scale Carbon Dioxide Separations? ChemSusChem 2010,
+
+3, 879-891.
+
+(49) Lee, K.; Howe, J. D.; Lin, L.-C.; Smit, B.; Neaton, J. B. Small-Molecule Adsorption in
+
+Open-Site Metal-Organic Frameworks: A Systematic Density Functional Theory Study
+
+for Rational Design. Chemistry of Materials 2015, 27, 668-678.
+
+29
+
+Graphical TOC Entry
+
+30

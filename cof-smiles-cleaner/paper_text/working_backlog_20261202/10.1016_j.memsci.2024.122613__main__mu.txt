@@ -1,0 +1,2553 @@
+1
+
+Mapping TpPa-1 Covalent Organic Framework (COF) Molecular Interactions in Mixed 
+1
+
+Solvents via Atomistic Modeling and Experimental Study 
+2
+
+Anastasia Barnes1*, Mohammad M. Afroz1*, Yun Kyung Shin2, Adri C. T. van Duin2 and Katie D. 
+3
+
+Li-Oakey1† 
+4
+
+Affiliations: 
+5
+
+1Department of Chemical and Biomedical Engineering, University of Wyoming, Laramie, WY 
+6
+
+82070 USA. 
+7
+
+2Department of Mechanical Engineering, The Pennsylvania State University, University Park, PA 
+8
+
+16802, USA 
+9
+
+*Authors have equal contribution.   
+10
+
+†Corresponding author. Email: dli1@uwyo.edu 
+11
+
+Abstract 
+12
+
+Complex solvent environments continue to limit the widespread adoption of organic solvent 
+13
+
+nanofiltration (OSN) in many chemical industry applications. In this paper we employ a 
+14
+
+commercially available covalent organic framework (COF), TpPa-1, and force field models to 
+15
+
+molecularly map separation performance of TpPa-1 membrane in mixed solvents. To minimize 
+16
+
+time and length scale mismatch between atomistic modeling and experiments, solvent permeance 
+17
+
+was normalized with water in modeling and experimental results to enable direct comparison. 
+18
+
+Model outputs, such as organic solvent permeance and solute rejection rate, matched well with 
+19
+
+filtration results. Since the atomistic models assume that all mass transfer is via through-pore 
+20
+
+transport, the discrepancies between modeling and experimental results provide insights on the 
+21
+
+effect of linear polymer defects, adsorption and interstitial mass transfer on polycrystalline COF 
+22
+
+membrane performance. In sum, force field models can serve as digital twins of COF membranes 
+23
+
+to simulate separation processes while capturing the effects of COF structure, chemistry, and 
+24
+
+2
+
+crystallinity on membrane performance in complex organic solvent environments. This approach 
+25
+
+will provide insight into future COF design and synthesis for persisting separation challenges.  
+26
+
+Keywords: Mixed solvents, Force field modeling, TpPa-1 composite membrane, Organic solvent 
+27
+
+nanofiltration, Solvated dye in mixed solvents.   
+28
+
+1. Introduction 
+29
+
+Membrane filtration processes present an energy and cost saving alternative to many separation 
+30
+
+processes, such as distillation or evaporation, and are already commonly used in water purification, 
+31
+
+desalination, and gas separation.1-5 Organic solvent nanofiltration (OSN) is a pressure-driven 
+32
+
+membrane-based separation of solutes from organic solvents using membranes with pore sizes in 
+33
+
+the range of 0.2 - 2 nm. The traditional polymeric materials used for nanofiltration of water and 
+34
+
+gas mixtures often do not work well for OSN due to swelling and leaching of the polymers under 
+35
+
+the harsh organic solvent conditions present in OSN.6 Therefore, recent research has been 
+36
+
+conducted to find more chemically stable materials that provide high flux and selectivity. Carbon-
+37
+
+based materials such as carbon molecular sieves (CMS), diamond-like carbon, and graphene oxide 
+38
+
+(GO) have been made into OSN membranes due to their proven solvent stability.7 However, CMS 
+39
+
+and GO membranes exhibited very low solvent permeance.8,9  OSN polymeric membranes with 
+40
+
+graphene oxide fillers have also been developed to show enhanced anti-swelling, chemical 
+41
+
+stability, and selectivity, yet lack high permeability.10-12  Polymeric materials such as polymers of 
+42
+
+intrinsic microporosity (PIMs) and other cross-linked polymers provide good rejection rates and a 
+43
+
+wide range of permeance rates (16 to 450 L/m2•h•bar) permeance rates of hydrocarbons and 
+44
+
+organic solvents..4,13-16 Lastly, metal organic frameworks (MOFs) and covalent organic 
+45
+
+frameworks (COFs) have been investigated as potential materials for OSN membranes due to their 
+46
+
+tunability, high crystallinity, and stability. MOFs have been combined with polymers to form 
+47
+
+3
+
+mixed matrix membranes (MMM) or thin film composite (TFC) membranes exhibiting good 
+48
+
+selectivity but lacking high permeability.17-19 Additionally, MOFs have been combined with 
+49
+
+single-walled carbon nanotubes to produce a membrane with high solvent permeance and good 
+50
+
+selectivity further illustrating the potential these types of materials have for OSN applications.20 
+51
+
+Among these recently developed separation materials, 2-D COF membranes has been the most 
+52
+
+promising for liquid separations, particularly OSN, thanks to their theoretically high selectivity 
+53
+
+and high permeability (on the order of thousands of L/m2•h•bar), resulting from inherently ordered 
+54
+
+structure in highly crystalline materials.21 Additionally they provide tunable pore size and 
+55
+
+functionality and exhibit high chemical and thermal stability.22,23-25  Naturally these materials have 
+56
+
+been investigated extensively for OSN membranes recently.26 However, one of the biggest 
+57
+
+challenges facing COF membranes is to obtain a highly crystalline material. Polycrystalline COFs 
+58
+
+have been shown to primarily adsorb pollutants and not separate them via desirable pore-flow 
+59
+
+transport through specifically designed pores.27,28 Therefore, a systematic study of the performance 
+60
+
+and separation mechanisms of polycrystalline COF membranes needs to be carefully investigated 
+61
+
+to determine whether polycrystalline COFs have the potential to be used as functional OSN 
+62
+
+membranes.  
+63
+
+Understanding solvent and solute transport across COF membranes in different solvent systems is 
+64
+
+always key to advancing new separation materials for OSN. However, very limited research has 
+65
+
+been conducted on the effect of solvent environment on membrane performance, especially for 
+66
+
+mixed solvent environment. Shevate and Shaffer have concluded through experimental and 
+67
+
+modeling studies that solvent viscosity and polarity, and COF membrane thickness are governing 
+68
+
+parameters in single-solvent transport through single-digit nanopores of a TpPa-Py COF 
+69
+
+membrane.26 Solvent environment has previously been shown to affect solute selectivity in single 
+70
+
+4
+
+solvent flow through a highly crystalline carboxylated COF (C-COF) membrane by studying 
+71
+
+solute-solvent and solvent-membrane interactions of dyes in methanol through experiments and 
+72
+
+ReaxFF reactive force field molecular dynamics modeling.21 Phenomenological models have also 
+73
+
+been developed that show the importance of these interactions.29 The effect of hydrogen bonding 
+74
+
+on protic solvent permeance, as well as  the pH of methanol-dye solutions, was found  to affect 
+75
+
+dye rejection significantly.30 The effect of mixed solvent composition (water-ethanol) on 
+76
+
+permeance and selectivity of polymeric OSN membranes for sugars, lipid, and glycols has been 
+77
+
+reported. However, the contribution of interactions between the solvents, solute and membrane 
+78
+
+was not characterized.31 Mixed solvent and solute interactions have been investigated for dyes and 
+79
+
+other molecules by determining the solute solubility and/or preferential solvation experimentally 
+80
+
+and through modeling, but these findings have not been applied to study OSN membrane 
+81
+
+performance.32-37 The preferential solvation has been determined experimentally by calculating 
+82
+
+the molar electronic transition energy of the dye, the preferential solvation parameter from electron 
+83
+
+absorption spectra, the radial distribution function (RDF) and coordination numbers of specific 
+84
+
+solvent molecules, density profiles, and other modeling and experimental methods.32-37 In 
+85
+
+dimethylformamide (DMF)-methanol mixtures specifically, the solvation structures of Na+ and Cl- 
+86
+
+ions has been investigated experimentally and through molecular dynamics (MD) modeling and 
+87
+
+the solvation of 2 solvochromatic dyes has been examined experimentally through two-photon 
+88
+
+induced fluorescence.34,37  
+89
+
+Surprisingly, to the best of our knowledge no modeling has been carried out to determine the 
+90
+
+preferential solvation of any dye in DMF-methanol solutions by calculating the RDF and density 
+91
+
+profiles. Therefore, we chose to model the alcian blue (AB) dye (2.5-3.0 nm) because of its 
+92
+
+common use as a model solute in synthetic membrane testing and as a common stain in many 
+93
+
+5
+
+biological applications,21,30,38-47 in addition to the fact it is slightly bigger than the designed 1,3,5-
+94
+
+triformylphloroglucinol (Tp) with p-phenylenediamine (Pa-1) (TpPa-1) COF pore size (1.5-1.8 
+95
+
+nm). We note that creating a digital twin, which molecularly maps the COF effective pore size, 
+96
+
+solvated dye size, mass transfer channel, as well as external pressure in the model, could be very 
+97
+
+beneficial for predicting OSN and bioseparation performance as our field starts to incorporate 
+98
+
+machine learning into the feedback loop of membrane material design and final separation 
+99
+
+performance.15  
+100
+
+In addition to the mixed solvent pairs, we also report single solvent performance of the TpPa-1 
+101
+
+membrane, using a composite membrane, consisting of TpPa-1 COF and an anodized aluminum 
+102
+
+oxide (AAO) support. Tests on blank AAO will also be carried out to serve as a control. 
+103
+
+Sequentially, mixed solvent permeance through the membrane in three binary mixed solvents 
+104
+
+(alcohol-water, acetone-water and methanol-DMF) will be measured, along with the selectivity 
+105
+
+study of different dyes in methanol-DMF mixture of varying compositions. Molecular dynamics 
+106
+
+modeling will be compared and corroborated with the experimental data to provide insight on the 
+107
+
+complex nature of molecular interactions in OSN, especially in mixed solvent systems. 
+108
+
+Specifically, ReaxFF reactive force field molecular modeling will characterize the offset interlayer 
+109
+
+stacking behavior of the COF TpPa-1, resulting in narrower effective transport channel diameters 
+110
+
+than a well-aligned COF pore channel. A non-reactive force field will be used to apply an external 
+111
+
+pressure by adding a graphene piston to drive the solvent molecules through the COF pores, in 
+112
+
+order to simulate the external pressure applied in experimental conditions. Together with the 
+113
+
+modeled AB dye solvation state (Figure S1), we can simulate how molecular interactions affect 
+114
+
+not only permeance and selectivity in a single solvent, but also in mixed solvent environment. MD 
+115
+
+modeling of AB dye with methanol, DMF and TpPa-1 revealed nonlinear trend between solvated 
+116
+
+6
+
+AB size with increasing concentration of DMF in methanol, which matches well with the 
+117
+
+experimental AB dye rejection trend experimentally. 
+118
+
+2. Materials and Methods 
+119
+
+2.1. Materials  
+120
+
+The TpPa-1 COF was purchased from ACS Materials for this study as a COF platform. Whatman 
+121
+
+anodized aluminum oxide membranes (47 mm diameter, 0.02 m pore size) were purchased from 
+122
+
+Sigma Aldrich as a membrane support with cylindrical, uniform pore sizes. Dimethylformamide 
+123
+
+(DMF), methanol, ethanol, isopropanol (IPA), acetone, and acetonitrile were obtained from Sigma 
+124
+
+Aldrich and used as received. Alcian Blue (AB), Neocyanine (NC), and Safranin O (SO) dyes used 
+125
+
+as solutes for selectivity measurements were used as received. 
+126
+
+2.2. Membrane Formation  
+127
+
+Multiple (>=3) composite membranes were formed and tested to obtain statistically significant 
+128
+
+data. All thin film composite membranes were formed by exfoliating 200mL of 0.05 g/L TpPa-1 
+129
+
+in DMF 48 via bath sonication for 2 hours. The solution was allowed to settle for 24 hours, 
+130
+
+precipitating large particles. 180mL of COF supernatant solution was transferred to an anodized 
+131
+
+aluminum oxide (AAO) support via vacuum filtration.49 The composite membrane was then dried 
+132
+
+in a vacuum oven at 60C and 0.3 bar overnight to remove any residual solvent. The AAO support 
+133
+
+was weighed before and after adding TpPa-1 COF to calculate exact COF loading.  
+134
+
+2.3. Characterization  
+135
+
+The composite membrane and TpPa-1 COF material were characterized via x-ray diffraction 
+136
+
+spectroscopy (XRD). The crystallinity and structure of the TpPa-1 COF powder was characterized 
+137
+
+using a Rigaku Smartlab SE at 44kV and 44mA in a range of 2.5 to 40 degrees 2  The associated 
+138
+
+Smartlab Studio II software was used to analyze the resulting spectra.   The chemical structure was 
+139
+
+7
+
+analyzed using a Fourier Transform Infrared Spectrometer (FT-IR). Transmission electron 
+140
+
+microscopy (TEM) (FEI Tecnai G2 F20 200 kV (S)TEM) was also used to determine COF 
+141
+
+crystallinity.  The surface morphology and cross-sectional thickness of the TpPa-1 COF membrane 
+142
+
+before and after performance testing was characterized using scanning electron microscopy 
+143
+
+(SEM). Secondary electron images were taken using an FEI Quanta 250 SEM with a conventional 
+144
+
+tungsten filament at an accelerating voltage of 10kV and a working distance of 10.4mm. The XRD, 
+145
+
+TEM, and SEM used are housed in the Materials Characterization Laboratory at the University of 
+146
+
+Wyoming. 
+147
+
+2.4. Membrane Performance Testing  
+148
+
+Single solvent permeance was taken using solvents commonly used in industry: acetone, 
+149
+
+acetonitrile, methanol, ethanol, IPA, DMF and water.50,51 These solvents also represent a wide 
+150
+
+range of solvent polarity, viscosity, molecular diameter, and surface tension (Table S1).52 Mixed 
+151
+
+solvent permeance of water-methanol, water-ethanol, water-IPA, water-acetone and methanol-
+152
+
+DMF with concentrations of 0, 20, 50 , 80, and 100vol% were taken to represent protic-protic and 
+153
+
+protic-aprotic mixtures as well as a wide range of mixture viscosities, densities, surface tensions. 
+154
+
+Finally, permeance measurements were taken using 80 and 160 M NaOH and 10 and 20M HCl 
+155
+
+solutions of methanol and DMF, covering a pH range of ~2-10. The pH adjusted solutions were 
+156
+
+prepared in the same manner as Duong et. al..30  The mass of solvent permeated was recorded 
+157
+
+every second for a minimum of 10minutes to ensure stable solvent permeance. Permeance was 
+158
+
+calculated via the equation:  
+159
+
+Permeance =
+
+∆V
+
+∆t Aeff∆P  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(1) 
+160
+
+8
+
+where V(L) is the amount of solvent permeated through the membrane in given time t (h), Aeff 
+161
+
+(m2) is the effect membrane surface area, and P (bar) is the transmembrane pressure. 
+162
+
+Dye rejection measurements were taken using 20ppm solutions of 3 dyes of varying molecular 
+163
+
+weights, Alcian Blue (AB, 1299 g mol-1), Neocyanine (NC, 790 g mol-1) and Safranin O (SO, 351 
+164
+
+g mol-1) in both methanol and DMF. Dye rejection measurements of 20ppm AB in methanol-DMF 
+165
+
+mixed solutions of 0, 20, 50, 80, and 100 vol% were measured. Finally, rejection of 20ppm 
+166
+
+solutions of AB in the aforementioned pH adjusted DMF and methanol solutions was also 
+167
+
+recorded. Dye rejection (%) was calculated using the equation: 
+168
+
+ () =
+
+
+
+∆t Aeff∆P 
+ 
+ 
+ 
+ 
+ 
+                                                (2) 
+169
+
+% Rejection= 1 −
+
+Cp
+
+Cf × 100%  
+ 
+ 
+ 
+ 
+ 
+ 
+(3) 
+170
+
+where Cp and Cf are the concentration of dye in the permeate and feed respectively. Dye 
+171
+
+concentration was measured using an ultraviolet - visible range spectrophotometer (SpectraMax 
+172
+
+Plus 384 UV-Vis from Molecular Devices). All permeance and rejection measurements were taken 
+173
+
+using a Sterlitech dead-end filtration cell (HP4750X) with a suspended stir bar (for rejection 
+174
+
+measurements only), while applying a transmembrane pressure of 1 bar across a membrane with 
+175
+
+an effective area of 4.91cm2. We note that the rejection rate calculated using Eq. (3) will likely 
+176
+
+include unknown amount of adsorption, as well as the sieving effect of the composite membrane.  
+177
+
+2.5. Modeling Techniques  
+178
+
+All the molecular dynamics (MD) simulations were performed using the Large Scale 
+179
+
+Atomic/Molecular Massively Parallel Simulator (LAMMPS) software package.53 Initial 
+180
+
+configurations were generated using Avogadro, Moltemplate, and OVITO.54-56  
+181
+
+9
+
+2.6. ReaxFF modeling of TpPa-1 layer configuration  
+182
+
+Layer configuration of COF TpPa-1 was modeled using ReaxFF framework implemented in 
+183
+
+LAMMPS, combining the procedure described by Phuoc et. al. for a carboxylated COF (C-COF) 
+184
+
+and Afroz et. al. for polyurethane.21,57 It is validated that the ReaxFF parameters for C-COF model 
+185
+
+can also be used for layer stacking behavior of TpPa-1 COF as no unphysical bond breakage and 
+186
+
+formation are observed in the MD simulations, enabling future investigations of COF formation 
+187
+
+and reactivity using the same parameter set. Specifically, a periodic structure of TpPa-1 was 
+188
+
+generated using Avogadro and OVITO. Five layers of the periodic TpPa-1 were inserted halfway 
+189
+
+along the z direction and perpendicular to the same direction in a simulation box of dimension Lx 
+190
+
+= 39.0579 Å, Ly = 21.6444 Å and Lz = 40 Å. Initial interlayer spacing was ~3.8 Å. Periodic 
+191
+
+boundary conditions were applied in x, y and z directions. To initiate the simulation, an energy 
+192
+
+minimization step was performed using the conjugate gradient method. The timestep was 0.1 fs 
+193
+
+(femtoseconds). The system was brought to 300 K and 1 atm within 100 ps (picoseconds) using 
+194
+
+an isothermal-isobaric ensemble (constant number of particles, pressure and temperature, NPT). 
+195
+
+To equilibrate the system, another 1 ns (nanoseconds) of the simulation was conducted at 300 K 
+196
+
+and 1 atm. Layer stacking information was obtained after the equilibration run. Temperature and 
+197
+
+pressure were controlled using Berendsen thermostat and barostat with time constant values of 100 
+198
+
+fs and 1000 fs, respectively.58  
+199
+
+2.7. Non-reactive Force Field Modeling of Effective Pore Size  
+200
+
+Methanol, ethanol, isopropanol, dimethylformamide, acetone and acetonitrile were simulated with 
+201
+
+a single layer of TpPa-1 COF using an equilibrium MD simulation. The number of solvent 
+202
+
+molecules used to calculate RDF between TpPa-1 backbone and solvents includes: Methanol: 660; 
+203
+
+ethanol: 800; isopropanol: 540; acetone: 600; acetonitrile: 600; DMF: 600. The systems were 
+204
+
+10
+
+initially set up with an ensemble of 500+ solvent molecules surrounding one TpPa-1 COF 
+205
+
+molecule, located perpendicular to the z-axis at the zero point, in a box with periodic boundary 
+206
+
+conditions. Force field parameters for TpPa-1 and solvents were taken from the open literature. 
+207
+
+Specifically, an Optimized Potentials for Liquid Simulations - All Atoms (OPLS-AA) force field 
+208
+
+was used for the solvent molecules, generated from the LigParGen server; partial charges for the 
+209
+
+solvent atoms were obtained in the same manner.59-62 The TpPa-1 Lennard-Jones (L-J) parameters 
+210
+
+were obtained from the Dreiding force field.63 Partial charges for the molecule were taken from 
+211
+
+the ReaxFF simulations described in the previous section, which includes EEM charge 
+212
+
+equilibration.64   
+213
+
+Interactions between any pair of atoms i and j were defined combining Lennard-Jones potential 
+214
+
+and coulombic interactions as shown below: 65 
+215
+
+ !" # = 4% &'
+
+()*
++)*,
+
+-.
+
+−'
+
+()*
++)*,
+
+/
+
+0 +
+2)2*
+3456+)*  
+                                                            (4) 
+216
+
+where,  
+217
+
+rij = distance between two interacting atoms 
+218
+
+εo = vacuum permittivity 
+219
+
+εij = potential well depth 
+220
+
+σij = distance at zero interatomic potential 
+221
+
+qi, qj = atomic charge   
+222
+
+The cutoff for non-bonded interaction was set to 9 Å where interactions past this cutoff are 
+223
+
+computed in reciprocal space, and pairwise interactions within the cutoff are computed directly. 
+224
+
+Long range columbic interactions were calculated using a particle-particle particle-mesh solver.66 
+225
+
+The TpPa-1 molecule was kept frozen throughout the simulation. 67,68  The bonds and angles of all 
+226
+
+11
+
+the solvent molecules were maintained rigid using ‘rigid/nvt' command available in LAMMPS to 
+227
+
+reduce computing time because the movement of these molecules was not integral to the focus of 
+228
+
+the reported work here. Lorentz Berthelot mixing rule was used to model the interactions between 
+229
+
+atom types i and j per the equations below where is the depth of the potential well,  is the finite 
+230
+
+distance at which the inter-particle potential is zero.  
+231
+
+7 = 877  
+ 
+ 
+                                                                                               (5) 
+232
+
+9 =
+-
+
+. !9 + 9 # 
+ 
+ 
+                                                                                  (6) 
+233
+
+The initial input data file included the relevant masses, atom types, pair coefficients, angle 
+234
+
+coefficients, dihedral coefficients, bond coefficients, and atoms parameters for the TpPa-1 and 
+235
+
+relevant solvent molecules. The initial file was then updated as equilibration simulations were run 
+236
+
+as the iteration proceeded.  
+237
+
+The system was first equilibrated for 1 ns with a timestep of 0.1fs using an NPT calculation with 
+238
+
+the pressure held constant at 1 atm, and temperature at 300K followed by a 1 ns canonical ensemble 
+239
+
+(NVT) equilibration with temperature held at 300K. The radial distribution function (RDF) was 
+240
+
+calculated between the oxygen lining the COF pore and the center atom of the solvent molecule 
+241
+
+(Acetone: middle carbon, Acetonitrile: carbon next to nitrogen, DMF: nitrogen, Methanol: carbon, 
+242
+
+Ethanol: carbon next to the OH group, IPA: middle/second carbon). Standard thermodynamic data 
+243
+
+was tabulated every thousandth timestep. 
+244
+
+2.8. Modeling solvent permeance through COF TpPa-1  
+245
+
+Permeance of water, methanol, ethanol, isopropanol, acetone, acetonitrile and N, N-
+246
+
+Dimethylformamide (DMF) through TpPa-1 were calculated using non-equilibrium MD 
+247
+
+simulation maintaining approximate similarity to the experimental setup. The simulation setup was 
+248
+
+started by constructing an orthogonal simulation cell with dimensions Lx = 39.8692 Å, Ly = 44.188 
+249
+
+12
+
+Å and Lz = 200 Å. Periodic boundary conditions were applied in x, y and z directions. A single 
+250
+
+layer of TpPa-1 was placed halfway along the z direction and perpendicular to the same axis. Near 
+251
+
+the top end of the simulation cell along z axis, a graphene slab was placed perpendicular to the z 
+252
+
+axis so that it can be used as a piston during the permeance simulation. 67,69 The space between 
+253
+
+graphene piston and TpPa-1 layer was filled with solvent of interest (Figure 1). Seven different 
+254
+
+initial configurations were generated with the seven previously mentioned neat solvents. A 
+255
+
+pressure of 1 bar was applied on the graphene piston to push solvent molecules through the COF 
+256
+
+pores. To obtain the desired pressure of 1 bar, an external force was applied on each atom on the 
+257
+
+graphene piston towards the direction of the flow following the equation below:70 
+258
+
+: =
+
+∆; ∙ =
+
+> 
+ 
+ 
+                                                                                               (7) 
+259
+
+where, 
+260
+
+ΔP = desired external pressure, 1 bar in this study 
+261
+
+A = area of the TpPa-1 molecule perpendicular to the direction of flow 
+262
+
+n = number of atoms on the graphene piston 
+263
+
+During the non-equilibrium simulation, moles of solvents that passed through the COF layer were 
+264
+
+calculated. Using this information, solvent permeance was obtained as follows: 
+265
+
+Js = (?@ / B) / (ΔP × A)                                                                                                         (8) 
+266
+
+where, 
+267
+
+Ms = moles of solvent passed through COF layer 
+268
+
+ΔP = external pressure, 1 bar in this study 
+269
+
+A = area of the TpPa-1 molecule perpendicular to the direction of flow 
+270
+
+t = time needed for Ms mols of solvents to pass through COF layer   
+271
+
+13
+
+The system size was chosen to be large enough so that stable flowrates (mol/time) of the solvent 
+272
+
+molecules were obtained. The choice of system size also includes consideration of reducing 
+273
+
+computational cost. The number of solvent molecules for permeance study includes: water: 5472, 
+274
+
+Methanol: 1500; ethanol: 1050; isopropanol: 756; acetone: 840; acetonitrile: 1020; DMF: 720.  
+275
+
+Interactions were calculated in the same manner as the previous section. All the solvents and TpPa-
+276
+
+1 were modeled as stated in the previous section. For water, the SPCE model was implemented.71 
+277
+
+Carbon-carbon interaction within the graphene piston was adopted from the Lennard-Jones (L-J) 
+278
+
+model parameters of the AIREBO potential.72 The mixing, potential cutoff, and other parameters 
+279
+
+were the same as stated in the previous section. The system was allowed to run for 5 ps to stabilize 
+280
+
+the temperature of the solvents and then a 100 ps production run was carried out. Data of solvent 
+281
+
+molecules passing through the COF layer was obtained during the production run.  
+282
+
+14
+
+283
+
+Figure 1. Simulation setup to calculate solvent permeance through single TpPa-1 layer. Solvent 
+284
+
+molecules were placed between a graphene slab (piston) and TpPa-1. 1 bar pressure was applied 
+285
+
+on the piston along negative z direction to push the solvent molecules through TpPa-1. Permeance 
+286
+
+data was validated against the experimental measurements.      
+287
+
+2.9. Modeling Alcian Blue dye in mixed solvent environment using non-reactive force field  
+288
+
+A simulation box was constructed with dimensions Lx = 79.7384 Å, Ly = 88.376 Å and Lz = 81 Å. 
+289
+
+Periodic boundary conditions were maintained in all three directions. A single layer of TpPa-1 was 
+290
+
+placed near the bottom end of the box along z direction. One Alcian Blue (AB) molecule was 
+291
+
+15
+
+inserted into the system. The rest of the box was filled with solvent of interest. Five initial 
+292
+
+configurations were generated by changing the volume percent of DMF and methanol inserted in 
+293
+
+the simulation box: neat DMF, 80% DMF in methanol, 50 % DMF in methanol, 20% DMF in 
+294
+
+methanol and neat methanol. Table 1 lists the number of molecules from each solvent type that 
+295
+
+has been used for the mixed solvent simulation study. 
+296
+
+Table 1 
+297
+
+Number of DMF and methanol molecules used to model AB dye in mixed solvent. 
+298
+
+DMF percentage (vol) 
+100% 
+80% 
+50% 
+20% 
+0%
+
+Number of
+
+Molecules
+
+DMF 
+2640 
+1760 
+1080 
+456 
+0
+
+Methanol 
+0 
+768 
+1785 
+2805 
+4032
+
+299
+
+Alcian Blue molecule was generated using Avogadro software. The L-J parameters were taken 
+300
+
+from the UFF parameters.73 Partial charges of the atoms were obtained by slightly modifying the 
+301
+
+charges calculated with EQ/Eq charge equilibration method implemented in Atomic Charge 
+302
+
+Calculator.74 All the solvent molecules and the TpPa-1 were modeled using the same procedure as 
+303
+
+described in the previous section.   
+304
+
+To initiate the simulation, a timestep of 0.001 fs. A temperature of 300 K was maintained using 
+305
+
+NVT ensemble for 1 ps. During this time, the box was deformed along the z direction until the 
+306
+
+system density reached a value close to ~1 g/cm-3. At this point, the timestep value was increased 
+307
+
+to 0.1 fs. An NPT simulation was performed at 300 K and 1 atm for 100 ps to initiate equilibration 
+308
+
+and mixing of the solvent molecules. After this run, the timestep was increased to 1 fs and another 
+309
+
+NPT run was conducted at 300 K and 1 atm for 1 ns to ensure good equilibration of the system. 
+310
+
+Once the system was equilibrated, a production run of 1 ns at 300 K and 1 atm was performed 
+311
+
+16
+
+using 1 fs timestep. The radial distribution function was obtained during this production run. 
+312
+
+During the whole simulation, the TpPa-1 molecule was kept frozen. All the bonds and angles of 
+313
+
+AB dye and solvent molecules were maintained rigid as described in the previous section.   
+314
+
+3. Results and Discussion 
+315
+
+Figure 2 characterizes the commercial TpPa-1 COF. Figure 2A represents a periodic structure of 
+316
+
+the COF TpPa-1 used for force field modeling in this study. The ReaxFF model of TpPa-1 shows 
+317
+
+an offset stacking structure, similar to the modeling and experimental work previously 
+318
+
+reported.26,75,76 This offset stacking structure may be due to the fewer hydrogen bonding atoms in 
+319
+
+the pores of TpPa-1, as hydrogen bonding is reported to be one of the primary contributing factors 
+320
+
+responsible for the well-aligned layer stacking.77 To understand layer slippage of COF TpPa-1, a 
+321
+
+potential energy surface (PES) was constructed using ReaxFF simulation using 2 COF layers 
+322
+
+where one layer was kept immobilized while the other one was moved. The PES showed high 
+323
+
+potential energy spots representing unstable configurations and low potential energy spots 
+324
+
+indicating more stable configurations. Potential energy vs time plot is presented in Figure S2 that 
+325
+
+shows that the COF layers become offset stacked as the simulation progresses from an initial well 
+326
+
+aligned configuration. The ReaxFF simulation revealed that there are multiple possible ways the 
+327
+
+layers could configure themselves to form offset stacking. XRD in Figure 2C shows sharp peaks 
+328
+
+around 5 and 23 degrees in both the experimental and modeled data, corresponding well to the 
+329
+
+theoretical 100 and 001 planes, respectively, and indicating a high degree of crystallinity.78 A 
+330
+
+potential The FT-IR spectra in Figure 2D displays peaks at 1580, 1450, and 1254 cm-1 
+331
+
+corresponding to the primary C=C vibration, the secondary tensile C=O vibration, and the primary 
+332
+
+C-N bond vibration, respectively.25,76  The XRD and FT-IR spectra align well with the expected 
+333
+
+spectra from the ACS Materials website (Figure S3).79 The TEM bright field image in Figure 2E 
+334
+
+17
+
+displays a conglomeration of TpPa-1 COF flakes ranging in size from 20 to 50nm. Figure 2F 
+335
+
+presents a phase contrast TEM image of the overlapping flakes, displaying lattice fringes with an 
+336
+
+approximate interlayer spacing of 3.6 to 3.8 Å (ReaxFF simulation predicts the interlayers spacings 
+337
+
+to be between 3.3 and 3.6 Å).80 The presence of moiré fringes is due to the diffraction interference 
+338
+
+from overlapping lattice fringes on multiple COF flakes. The diffraction pattern shown in Figure 
+339
+
+2G is taken of the overlapping flakes seen in Figure 2F, displaying a characteristic polycrystalline 
+340
+
+pattern instead of the theoretically highly crystalline COF material. 49 We note that it was also very 
+341
+
+difficult to obtain TEM images as the COF degraded quickly under the electron beam, providing 
+342
+
+further evidence of a polycrystalline structure.  
+343
+
+18
+
+344
+
+Figure 2. Characterization of TpPa-1. (A) Periodic structure of TpPa-1 that was used as initial 
+345
+
+configuration for ReaxFF simulation, and structure of TpPa-1 monomer. (B) 3D color map of 
+346
+
+potential energy surface (PES) from ReaxFF simulation showing multiple possibilities of layer 
+347
+
+slippage between two adjacent COF layers. Blue spots represent lower potential energy indicating 
+348
+
+stable configurations, while red color indicates higher potential energy and unstable 
+349
+
+configurations. (C) Experimental and ReaxFF Modeled powder x-ray diffraction (XRD) pattern 
+350
+
+for TpPa-1 powder, showing significant amount of crystallinity. (D) Fourier transform infrared 
+351
+
+spectroscopy of TpPa-1 powder displaying the primary C=C vibration at 1580 cm-1, the primary 
+352
+
+19
+
+C-N bond vibration at 1254 cm-1 and the secondary tensile C=O vibration at 1450 cm-1. (E) and 
+353
+
+(F) Transmission electron microscopy (TEM) image of TpPa-1 at different scales, with (F) 
+354
+
+showing lattice fringes with an approximate spacing of 3.6 to 3.8 Å, and (G) TEM diffraction 
+355
+
+pattern of TpPa-1 exhibiting a d-spacing of 3.5 Å, and a polycrystalline structure. 
+356
+
+SEM images of the TpPa-1/AAO composite membranes revealed an average COF layer thickness 
+357
+
+of 5.7 µm (Figure 3A). Generally, the COF layer compresses to approximately 3 µm under the 
+358
+
+trans-membrane pressure of 1 bar after all single solvent, mixed solvent, and dye rejection tests, 
+359
+
+as reported in this paper (Figure 3D). The TpPa-1 membranes retain their mechanical integrity and 
+360
+
+an even coverage after solvent permeability and dye rejection testing as seen in Figures 3B and E.  
+361
+
+We like to note that the O-ring that is placed on the membrane in the filtration cell removes the 
+362
+
+COF when removed from the filtration cell as seen in Figures 3C and F. Figures 3F and 2G indeed 
+363
+
+reveal that there are noticeable amount of adsorption of AB dye (a.k.a. fouling) after several weeks 
+364
+
+of testing, most likely due to the polycrystalline nature of the TpPa-1 COF material.28 The fouling 
+365
+
+resulted in approximately 60% decrease in neat solvent permeance (methanol and DMF) from 
+366
+
+initial permeance measurements after dye separation testing as seen in Figure 3G. The 60% 
+367
+
+permeance decrease across the TpPa-1 COF membrane after mixed solvent permeance may be 
+368
+
+partially attributed to the compaction of the COF thin film from 5.7µm to 3µm thus reducing 
+369
+
+interstitial mass transport.49  Another factor may be the accumulation of solvent molecules in the 
+370
+
+TpPa-1 COF structure thus reducing the channel size and, consequently, the permeance of the 
+371
+
+membrane. We note that even after the decrease in solvent permeance, the solvent flux is still 
+372
+
+higher than almost all graphene oxide (GO) or polymeric OSN membranes.14,81-85 The further 
+373
+
+decrease (~70%) in permeance after dye rejection tests may result from the adsorption of the AB 
+374
+
+20
+
+dye onto the polycrystallinity of this TpPa-1 COF.28 This percent decrease is slightly higher than 
+375
+
+most polymeric membranes tested using relatively smaller dyes. 86-89  
+376
+
+377
+
+Figure 3. SEM images of (A) the cross-section (average of 5.7 µm) and (B) surface morphology 
+378
+
+of a fresh TpPa-1 membrane on AAO support, (D) the cross-section (average of 3 µm) and (E) 
+379
+
+surface morphology of the same membrane after permeance and dye rejection testing involving 
+380
+
+many organic solvents and AB dye over a duration of several weeks. Visual image of TpPa-1 
+381
+
+membrane (C) fresh and (F) after testing. (G) Neat methanol and DMF permeance at different 
+382
+
+stages of the filtration experiments: through a fresh TpPa-1 membrane (Initial), after mixed solvent 
+383
+
+100 µm
+10 µm
+
+10 µm
+
+A
+B
+
+D
+
+C
+
+E
+F
+
+100 µm
+
+Where O-ring from filtration cell sits
+
+Fresh Membrane
+Used Membrane
+
+Cross-section
+Surface Morphology
+Actual Membrane
+
+3μm
+
+5.7 μm
+
+0
+
+500
+
+1000
+
+1500
+
+2000
+
+2500
+
+3000
+
+3500
+
+4000
+
+Initial
+After Mixed
+
+Solvents
+
+After Selectivity
+
+Permeance (L/m2 h bar)
+
+DMF
+Methanol
+
+G
+
+21
+
+pair testing (after mixed solvents) and after dye rejection tests (After selectivity), indicating 
+384
+
+membrane fouling. 
+385
+
+To understand how the COF layer affects mass transfer, Figure 4A presents the comparison 
+386
+
+between the bare AAO support and the composite COF membrane for neat solvents. It is also of 
+387
+
+note that the neat solvent permeance through the TpPa-1 membrane are significantly larger than 
+388
+
+most literature reported COF membranes (Figure S4). Figure S5B provides additional information 
+389
+
+on significant AB rejection rate increase in methanol and DMF solvents, compared to bare AAO 
+390
+
+support. We note that the error bar on AB rejection of AAO support is large (up to 30%) due to 
+391
+
+variation of AAO pore size from membrane to membrane. Effective pore size of the COF 
+392
+
+membrane plays an important role in solvent permeance and rejection. The non-reactive MD 
+393
+
+model in this work showed that changing solvent environment significantly modified the effective 
+394
+
+TpPa-1 pore size as shown in Figure S6. Additionally, many solvent properties can contribute to 
+395
+
+solvent transport through a membrane such as viscosity, polarity, molecular diameter, and surface 
+396
+
+tension.67,90,91 Machado et. al. found that organic solvent transport through commercial polymeric 
+397
+
+membranes was dominated by solvent viscosity, surface tension, and molecular size.90 Wei et. al. 
+398
+
+reported, through a conventional MD modeling, that organic solvent viscosity and molecular 
+399
+
+diameter contributed most significantly to changes in solvent permeance.67 More recent work by 
+400
+
+Shevate et. al. on developing a model to describe organic solvent transport through a functionalized 
+401
+
+TpPa-1 COF membrane revealed that pore tortuosity, solvent viscosity, surface tension and 
+402
+
+polarity as well as membrane surface tension contribute to solvent transport through single-digit-
+403
+
+nanopores of COF membranes.26 While such pioneering work paved the road for molecularly 
+404
+
+characterizing separation processes theoretically, combined experimental and molecular modeling 
+405
+
+study has not been reported in literature using functional TpPa-1 membrane for single or mixed 
+406
+
+22
+
+solvents. For the composite TpPa-1 membrane in our study increasing solvent viscosity 
+407
+
+corresponds linearly to a decrease in solvent permeance (Figure 4B). This trend is also true for the 
+408
+
+neat AAO membrane support (Figure S5A). Non-functionalized TpPa-1 has limited hydrogen 
+409
+
+bonding (only on the backbone, and not in the pores), leading to an offset stacking structure, as 
+410
+
+revealed by Figure 2B and a  permeance trend similar to that in graphene oxide (GO) and other 
+411
+
+polymeric membranes reported in literature.21,26,92-94  
+412
+
+Using the same protocol established in our group, Figure S7 compares modeling and experimental 
+413
+
+flux/diffusivity between the TpPa-1 membrane (Figure S7 A, F, G, and H) and a carboxylated 
+414
+
+COF (C-COF) membrane (Figure S7 B, C, D and E), published by Duong et. al.21 Despite the 
+415
+
+difference in pore chemistry and layer stacking, a non-linear trend of solvent viscosity and water 
+416
+
+normalized flux, and a linear trend of Hansen hydrogen bonding parameter is observed for both 
+417
+
+COFs. For C-COF, ReaxFF MD modeling was implemented to calculate solvent diffusivity 
+418
+
+through a single layer of C-COF using the Einstein equation. The diffusivity and flux predictions 
+419
+
+matched experimental data well for protic solvents. The discrepancy between modeling and 
+420
+
+experimental results for aprotic solvents may result from some inherent limitations of the current 
+421
+
+ReaxFF MD simulation setup, such as the lack of external force. As a result, the modeling results 
+422
+
+only include solvent diffusion. To improve the previously reported model, non-reactive force field 
+423
+
+modeling was implemented in this work to include external pressure acting on the solvent 
+424
+
+molecules. Specifically, an external force was applied to drive the solvent molecules through 
+425
+
+TpPa-1 COF, and the flux was calculated, producing an improved prediction of permeance for 
+426
+
+aprotic solvents. The remaining discrepancies between the model prediction and experimental data 
+427
+
+for TpPa-1 membrane may primarily come from the defects and significant amount of 
+428
+
+polycrystallinity. Future modeling efforts using the same force field model parameters and quality 
+429
+
+23
+
+single-crystal COFs will be needed to prove this hypothesis. 
+430
+
+431
+
+432
+
+Figure 4. Experimental Permeance of protic and aprotic solvents (A and B), demonstrating mass 
+433
+
+transport resistance increase after TpPa-1 is added to the AAO membrane support (A), and effect 
+434
+
+of solvent viscosity on permeance through TpPa-1 composite membrane (B). (C) Comparison of 
+435
+
+experimental (empty) and modeled (solid) normalized flux (J/Jw, normalized by water flux) across 
+436
+
+TpPa-1 membrane. Function of permeance vs. solvent viscosity (D), hydrogen bonding parameter 
+437
+
+24
+
+(E), and combined hydrogen bonding parameter, viscosity and molecular diameter of protic 
+438
+
+solvents (F). Open squares: Experimental; Solid circles: Modeled.  
+439
+
+440
+
+As shown in Figure 5, the overall dye rejection rate of the TpPa-1 membrane (theoretical pore 
+441
+
+size: 1.83nm with offset stacking structure) is lower in both methanol and DMF (maximum 
+442
+
+rejection of 57% of AB in DMF than in C-COF (90% rejection AB in DMF).21  The rejection rate 
+443
+
+of this TpPa-1 membrane is also lower than other reported COF membranes as noted in Figure S4. 
+444
+
+Given that C-COF has a theoretical larger pore (2.62 nm) and aligned stacking structure (Figure 
+445
+
+S8 B,D), we postulate that the polycrystallinity and linear polymeric defects in the TpPa-1 COF 
+446
+
+may have created larger mass transfer channels. The lower rejection may also result from the lower 
+447
+
+adsorption capacity of the TpPa-1 COF material. This observation is consistent with what was 
+448
+
+reported by Fenton et. al.  and Burke et. al.27,28  
+449
+
+Despite the lower rejection rate, clear trends in solvent transport and dye transport/adsorption 
+450
+
+across the membrane can still be observed. The dye rejection rate for Alcian blue, Neocyanine and 
+451
+
+Safranin O dyes was significantly higher in DMF compared to methanol (Figure 5), consistent 
+452
+
+with the trend for C-COF (Figure S8 B, D, and F), confirming solvated dye size dominates dye 
+453
+
+transport/adsorption through COF membranes.21  
+454
+
+25
+
+455
+
+Figure 5. TpPa-1 Membrane rejection rate of 3 different dyes in (A) methanol and (B) DMF, 
+456
+
+respectively. AB: Alcian blue (MW: 1299 g mol-1), NC: Neocyanine (MW: 790 g mol-1), and SO: 
+457
+
+Safranin O (MW: 351 g mol-1.  
+458
+
+The effect of varying pH on AB dye rejection rate in methanol and DMF was measured for the 
+459
+
+TpPa-1 membrane using the same protocol as for the C-COF membrane.30 Results in Figure 6A 
+460
+
+indicate a statistically significant increase in dye rejection rate in methanol with an increase in pH. 
+461
+
+As the methanol solution becomes more basic the rejection rate increases drastically with relatively 
+462
+
+small additions of NaOH, consistent with the pH effect on C-COF in methanol (Figure S9D).30 
+463
+
+Duong et.al. revealed that the formation of water from the reaction of methanol and OH- ions 
+464
+
+contributed to an increase in solvated dye size.30 The small variation in methanol permeance with 
+465
+
+increasing NaOH concentration for TpPa-1 may be partially due to the fewer number of hydrogen 
+466
+
+bonding sites in the pore of TpPa-1 than in C-COF. As a result, Na+ ions are less likely to cluster 
+467
+
+around the COF pore as in C-COF, having less effect on pore size and permeance. The roughly 
+468
+
+constant permeance with increasing AB rejection as pH increases indicates that solvated dye size 
+469
+
+may primarily contribute to changes in dye rejection.  Conversely, for DMF there is a noticeable, 
+470
+
+26
+
+reverse trend observed, showing an increase in dye rejection for more acidic environment (Figure 
+471
+
+6). Similar to C-COF membranes, TpPa-1 also showed generally lower solvent permeance in DMF 
+472
+
+than methanol due to its large size.   
+473
+
+474
+
+475
+
+Figure 6. Effect of pH on (A) AB dye rejection rate, and (B) solvent permeance through a TpPa-
+476
+
+1 COF membrane, in methanol and DMF, respectively. 
+477
+
+With the established baselines for single solvent permeance and dye rejection, Figures 7 and S10 
+478
+
+show the solvent permeance data for mixed solvents through the TpPa-1 composite membrane 
+479
+
+(Figure 7) and the bare AAO support (Figure S10). The protic-protic mixtures of methanol-water 
+480
+
+and ethanol-water exhibited a significantly lower permeance compared to pure methanol, ethanol, 
+481
+
+or water respectively (Figure 7A). Pure acetone permeance was also significantly faster than any 
+482
+
+mixed acetone-water (aprotic-protic) mixture (Figure 7E). Mixture viscosity contributes 
+483
+
+significantly to permeance changes with composition (Figures 7B-D, F), showing mixture 
+484
+
+27
+
+permeance decrease for mixtures of methanol, ethanol, IPA and water with viscosity increase. The 
+485
+
+lower permeance than the neat solvents is likely due to hydrogen bonds being formed between the 
+486
+
+hydroxy group on the alcohol molecule and water, resulting in alcohol-water clusters and 
+487
+
+sequentially higher viscosity.95 The larger size and viscosity of the clusters increases the mass 
+488
+
+transport resistance of the solution through the COF pores, consequently decreased permeance. 
+489
+
+Mixture density and surface tension may also play a role in the mixture permeance trend as a 
+490
+
+polynomic trend is observed with increasing mixture density and surface tension caused by 
+491
+
+changes in composition (Figure S11). Similar trends of permeance vs. mixture viscosity, density 
+492
+
+and surface tension were observed for the AAO support (Figure S10), providing needed 
+493
+
+experimental results on how solvent interactions and mixture viscosity can drastically change 
+494
+
+permeance.  
+495
+
+496
+
+28
+
+497
+
+Figure 7. Effect of alcohol and acetone concentration in water-alcohol and water-acetone mixtures 
+498
+
+on TpPa-1 composite membrane performance: (A) permeance vs. alcohol (methanol, ethanol and 
+499
+
+isopropanol) concentration in water (volume), (B-D) solvent permeance vs. reciprocal viscosity of 
+500
+
+water-alcohol pairs: (B) methanol/water, (C) ethanol/water, and (D) isopropanol/water solvent 
+501
+
+502
+
+29
+
+mixtures, respectively. (E) Permeance vs. acetone concentration in water, and (F) Permeance vs. 
+503
+
+reciprocal viscosity of acetone/water mixture. 
+504
+
+Methanol and DMF solvent pair were selected to investigate how protic-aprotic mixtures affect 
+505
+
+separation performance, with AB dye being our model solute for selectivity evaluation. The 
+506
+
+rejection of AB in methanol-DMF mixtures shows a non-linear trend with increasing percent DMF 
+507
+
+(Figure 8A). There was a significant increase in rejection rate from 33% to 60% when 20% DMF 
+508
+
+was added to the methanol.  The rejection slowly decreased, reaching 23% rejection rate at 80% 
+509
+
+DMF in methanol, then increased to 55% in pure DMF. This dye rejection rate trend is not simply 
+510
+
+caused by changes in permeance, because the permeance linearly decreases with increasing 
+511
+
+percentage of DMF (Figure 8B). To understand this nonlinear rejection rate, the radial distribution 
+512
+
+function, measuring the distance from the nitrogen atom of DMF to the copper atom of the AB 
+513
+
+dye molecule, was calculated for the same DMF concentration in methanol (neat DMF, 20%, 50% 
+514
+
+and 80% DMF), as shown in Figure 8C. The first peak of the RDF corresponds to the first solvation 
+515
+
+layer. A smaller value of the first peak indicates a smaller solvation layer, and thus smaller 
+516
+
+effective dye size. Figure 8C shows a decrease in solvated dye size from 20 to 80% DMF in 
+517
+
+methanol, showing that the solvated AB dye size changes in the same fashion as the experimental 
+518
+
+rejection rate, clearly revealing that the solvated dye size in the mixed solvent pair is primarily 
+519
+
+responsible for the rejection rate. The RDF peaks from Figure 8C are plotted in Figure 8D to 
+520
+
+directly compare the trend in solvated AB dye size with experimental rejection results (Figure 8A). 
+521
+
+The comparison between Figure 8A and 8D showed that the non-reactive force field model 
+522
+
+successfully captured the non-linearity in experimental rejection result.  
+523
+
+524
+
+30
+
+525
+
+526
+
+527
+
+Figure 8. Experimental and modeled AB dye rejection rate change with methanol-DMF mixture 
+528
+
+composition. (A) Experimental rejection rate, (B) methanol-DMF solvent mixture permeance 
+529
+
+through TpPa-1 membranes, normalized by pure methanol flux. (C) RDF calculated from the 
+530
+
+nitrogen atom on DMF to the copper atom on the AB dye for systems containing one AB dye 
+531
+
+31
+
+molecule, a single layer of TpPa-1 COF, and different methanol-DMF composition (neat DMF, 
+532
+
+20vol%-80vol%, 50vol%-50vol%, or 80vol%-20vol%). (D) Change of peak positions from the 
+533
+
+RDF plot, representing solvated AB dye size, with the change of volume % DMF in methanol, 
+534
+
+revealing that the modeled trend of solvated AB dye size compared well with the experimental 
+535
+
+rejection trend. (E) The non-reactive force field simulation snapshot, mapping the COF separation 
+536
+
+system molecularly, including solvents, ions, COF membrane and Alcian Blue (external pressure 
+537
+
+is not shown in this snapshot). Js: permeance of solvent mixture; JMeOH: permeance of pure 
+538
+
+methanol.  
+539
+
+4. Conclusion 
+540
+
+The RDF of AB dye in DMF, methanol and methanol-DMF solvent pair has been calculated for 
+541
+
+the first time using a non-reactive force field model, revealing a nonlinear functional between 
+542
+
+solvated AB dye and solvent composition. The trend of dye rejection rate in mixed solvent agrees 
+543
+
+well with the solvated AB dye size, revealing that non-bonded forces, such as van der Waals and 
+544
+
+coulombic interactions, are mostly responsible for the formation of complex solvation layer of 
+545
+
+mixed solvents around solutes. The cumulative effect of the solvated dye size and effective 
+546
+
+membrane pore size contributed towards nonlinearity in solute rejection through a polycrystalline 
+547
+
+TpPa-1 composite membrane. The experimental observation and theoretical characterization also 
+548
+
+clearly demonstrate that small changes in solvent environment can have a significant effect on 
+549
+
+COF membrane performance despite differences in membrane stacking structure, chemistry, and 
+550
+
+crystallinity. While further optimization in modeling and additional COF study with known 
+551
+
+crystallinity is no doubt needed, the systematic study reported here sheds the light on a well-needed 
+552
+
+holistic approach to improving OSN membrane performance by broadening the scope of 
+553
+
+parameters considered in future membrane design. 
+554
+
+32
+
+Acknowledgements 
+555
+
+The authors acknowledge generous support from the U.S. Department of Energy (DOE), Office of 
+556
+
+Basic Energy Sciences-BES under Award Number DE-SC0020100, the University of Wyoming's 
+557
+
+School of Energy Resources Carbon Engineering Initiative, DOE National Energy Technology 
+558
+
+Laboratory (NETL) under Award Number DE-FE0032048. YKS and ACTvD were supported by 
+559
+
+Multi-Scale Fluid−Solid Interactions in Architected and Natural Materials (MUSE), an Energy 
+560
+
+Frontier Research Center funded by the U.S. Department of Energy, Office of Energy Efficiency 
+561
+
+and Renewable Energy under the Basic Energy Sciences Program, Award # DE-SC0019285. 
+562
+
+33
+
+References 
+563
+
+(1) Fane, A. G.; Wang, R.; Hu, M. X. Synthetic Membranes for Water Purification: Status and 
+564 
+Future. Angew. Chem. Int. Ed. 2015, 54 (11), 3368-3386. 
+565 
+https://doi.org/10.1002/anie.201409783. 
+566 
+(2) Galizia, M.; Bye, K. P. Advances in Organic Solvent Nanofiltration Rely on Physical 
+567 
+Chemistry and Polymer Chemistry. Front. Chem. 2018, 6, 511. 
+568 
+https://doi.org/10.3389/fchem.2018.00511. 
+569 
+(3) Ren, D.; Ren, S.; Lin, Y.; Xu, J.; Wang, X. Recent Developments of Organic Solvent Resistant 
+570 
+Materials for Membrane Separations. Chemosphere 2021, 271, 129425. 
+571 
+https://doi.org/10.1016/j.chemosphere.2020.129425. 
+572 
+(4) Thompson, K. A.; Mathias, R.; Kim, D.; Kim, J.; Rangnekar, N.; Johnson, J. R.; Hoy, S. J.; 
+573 
+Bechis, I.; Tarzia, A.; Jelfs, K. E.; McCool, B. A.; Livingston, A. G.; Lively, R. P.; Finn, M. G. N-
+574 
+Aryl-Linked Spirocyclic Polymers for Membrane Separations of Complex Hydrocarbon 
+575 
+Mixtures. Science 2020, 369 (6501), 310-315. https://doi.org/10.1126/science.aba9806. 
+576 
+(5) Brennecke, J. F.; Freeman, B. Reimagining Petroleum Refining. Science 2020, 369 (6501), 
+577 
+254-255. https://doi.org/10.1126/science.abd1307. 
+578 
+(6) Marchetti, P.; Jimenez Solomon, M. F.; Szekely, G.; Livingston, A. G. Molecular Separation 
+579 
+with Organic Solvent Nanofiltration: A Critical Review. Chem. Rev. 2014, 114 (21), 10735-
+580 
+10806. https://doi.org/10.1021/cr500006j. 
+581 
+(7) Liang, B.; He, X.; Hou, J.; Li, L.; Tang, Z. Membrane Separation in Organic Liquid: 
+582 
+Technologies, Achievements, and Opportunities. Adv. Mater. 2019, 31 (45), 1806090. 
+583 
+https://doi.org/10.1002/adma.201806090. 
+584 
+(8) Yang, Q.; Su, Y.; Chi, C.; Cherian, C. T.; Huang, K.; Kravets, V. G.; Wang, F. C.; Zhang, J. C.; 
+585 
+Pratt, A.; Grigorenko, A. N.; Guinea, F.; Geim, A. K.; Nair, R. R. Ultrathin Graphene-Based 
+586 
+Membrane with Precise Molecular Sieving and Ultrafast Solvent Permeation. Nature 
+587 
+Mater 2017, 16 (12), 1198-1202. https://doi.org/10.1038/nmat5025. 
+588 
+(9) Koh, D.-Y.; McCool, B. A.; Deckman, H. W.; Lively, R. P. Reverse Osmosis Molecular 
+589 
+Differentiation of Organic Liquids Using Carbon Molecular Sieve Membranes. Science 
+590 
+2016, 353 (6301), 804-807. https://doi.org/10.1126/science.aaf1343. 
+591 
+(10) da Silva Burgal, J.; Peeva, L. G.; Kumbharkar, S.; Livingston, A. Organic Solvent Resistant 
+592 
+Poly(Ether-Ether-Ketone) Nanofiltration Membranes. Journal of Membrane Science 2015, 
+593 
+479, 105-116. https://doi.org/10.1016/j.memsci.2014.12.035. 
+594 
+(11) Valtcheva, I. B.; Kumbharkar, S. C.; Kim, J. F.; Bhole, Y.; Livingston, A. G. Beyond Polyimide: 
+595 
+Crosslinked Polybenzimidazole Membranes for Organic Solvent Nanofiltration (OSN) in 
+596 
+Harsh Environments. Journal of Membrane Science 2014, 457, 62-72. 
+597 
+https://doi.org/10.1016/j.memsci.2013.12.069. 
+598 
+(12) Asadi Tashvigh, A.; Feng, Y.; Weber, M.; Maletzko, C.; Chung, T.-S. 110th Anniversary: 
+599 
+Selection of Cross-Linkers and Cross-Linking Procedures for the Fabrication of Solvent-
+600 
+Resistant Nanofiltration Membranes: A Review. Ind. Eng. Chem. Res. 2019, 58 (25), 10678-
+601 
+10691. https://doi.org/10.1021/acs.iecr.9b02408. 
+602 
+(13) Abdulhamid, M. A.; Hardian, R.; Szekely, G. Waltzing around the Stereochemistry of 
+603 
+Membrane Crosslinkers for Precise Molecular Sieving in Organic Solvents. Journal of 
+604 
+Membrane Science 2021, 638, 119724. https://doi.org/10.1016/j.memsci.2021.119724. 
+605
+
+34
+
+(14) Abdulhamid, M. A.; Szekely, G. Organic Solvent Nanofiltration Membranes Based on 
+606 
+Polymers of Intrinsic Microporosity. Current Opinion in Chemical Engineering 2022, 36, 
+607 
+100804. https://doi.org/10.1016/j.coche.2022.100804. 
+608 
+(15) Bruno, N. C.; Mathias, R.; Lee, Y. J.; Zhu, G.; Ahn, Y.-H.; Rangnekar, N. D.; Johnson, J. R.; 
+609 
+Hoy, S.; Bechis, I.; Tarzia, A.; Jelfs, K. E.; McCool, B. A.; Lively, R.; Finn, M. G. Solution-
+610 
+Processable Polytriazoles from Spirocyclic Monomers for Membrane-Based Hydrocarbon 
+611 
+Separations. Nat. Mater. 2023, 1-8. https://doi.org/10.1038/s41563-023-01682-2. 
+612 
+(16) Ma, G.; Zhao, S.; Wang, Y.; Wang, Z.; Wang, J. Conjugated Polyaniline Derivative 
+613 
+Membranes Enable Ultrafast Nanofiltration and Organic-Solvent Nanofiltration. Journal of 
+614 
+Membrane Science 2022, 645, 120241. https://doi.org/10.1016/j.memsci.2021.120241. 
+615 
+(17) Campbell, J.; Burgal, J. D. S.; Szekely, G.; Davies, R. P.; Braddock, D. C.; Livingston, A. Hybrid 
+616 
+Polymer/MOF Membranes for Organic Solvent Nanofiltration (OSN): Chemical 
+617 
+Modification and the Quest for Perfection. Journal of Membrane Science 2016, 503, 166-
+618 
+176. https://doi.org/10.1016/j.memsci.2016.01.024. 
+619 
+(18) Guo, X.; Liu, D.; Han, T.; Huang, H.; Yang, Q.; Zhong, C. Preparation of Thin Film 
+620 
+Nanocomposite Membranes with Surface Modified MOF for High Flux Organic Solvent 
+621 
+Nanofiltration. AIChE Journal 2017, 63 (4), 1303-1312. https://doi.org/10.1002/aic.15508. 
+622 
+(19) Echaide-Górriz, C.; Sorribas, S.; Téllez, C.; Coronas, J. MOF Nanoparticles of MIL-68(Al), 
+623 
+MIL-101(Cr) and ZIF-11 for Thin Film Nanocomposite Organic Solvent Nanofiltration 
+624 
+Membranes. RSC Adv. 2016, 6 (93), 90417-90426. https://doi.org/10.1039/C6RA17522H. 
+625 
+(20) Wu, M.; Fu, X.; Li, J.; Zhao, W.; Li, X. SWCNTs-Channeled MOF Nanosheet Membrane for 
+626 
+High-Efficient Organic Solvent Nanofiltration. Separation and Purification Technology 
+627 
+2024, 126328. https://doi.org/10.1016/j.seppur.2024.126328. 
+628 
+(21) Duong, P. H. H.; Shin, Y. K.; Kuehl, V. A.; Afroz, M. M.; Hoberg, J. O.; Parkinson, B.; van 
+629 
+Duin, A. C. T.; Li-Oakey, K. D. Molecular Interactions and Layer Stacking Dictate Covalent 
+630 
+Organic Framework Effective Pore Size. ACS Appl. Mater. Interfaces 2021, 13 (35), 42164-
+631 
+42175. https://doi.org/10.1021/acsami.1c10866. 
+632 
+(22) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger, A. J.; Yaghi, O. M. Porous, 
+633 
+Crystalline, Covalent Organic Frameworks. Science 2005, 310 (5751), 1166-1170. 
+634 
+https://doi.org/10.1126/science.1120411. 
+635 
+(23) Geng, K.; He, T.; Liu, R.; Dalapati, S.; Tan, K. T.; Li, Z.; Tao, S.; Gong, Y.; Jiang, Q.; Jiang, D. 
+636 
+Covalent Organic Frameworks: Design, Synthesis, and Functions. Chem. Rev. 2020, 120 
+637 
+(16), 8814-8933. https://doi.org/10.1021/acs.chemrev.9b00550. 
+638 
+(24) Geng, K.; Arumugam, V.; Xu, H.; Gao, Y.; Jiang, D. Covalent Organic Frameworks: Polymer 
+639 
+Chemistry and Functional Design. Progress in Polymer Science 2020, 108, 101288. 
+640 
+https://doi.org/10.1016/j.progpolymsci.2020.101288. 
+641 
+(25) Kandambeth, S.; Mallick, A.; Lukose, B.; Mane, M. V.; Heine, T.; Banerjee, R. Construction 
+642 
+of Crystalline 2D Covalent Organic Frameworks with Remarkable Chemical (Acid/Base) 
+643 
+Stability via a Combined Reversible and Irreversible Route. J. Am. Chem. Soc. 2012, 134 
+644 
+(48), 19524-19527. https://doi.org/10.1021/ja308278w. 
+645 
+(26) Shevate, R.; Shaffer, D. L. Large-Area 2D Covalent Organic Framework Membranes with 
+646 
+Tunable Single-Digit Nanopores for Predictable Mass Transport. ACS Nano 2022, 16 (2), 
+647 
+2407-2418. https://doi.org/10.1021/acsnano.1c08804. 
+648
+
+35
+
+(27) Burke, D. W.; Jiang, Z.; Livingston, A. G.; Dichtel, W. R. Two-Dimensional Covalent Organic 
+649 
+Framework Membranes for Liquid-Phase Molecular Separations: State of the Field, 
+650 
+Common Pitfalls, and Future Opportunities. Advanced Materials n/a (n/a), 2300525. 
+651 
+https://doi.org/10.1002/adma.202300525. 
+652 
+(28) Fenton, J. L.; Burke, D. W.; Qian, D.; Olvera de la Cruz, M.; Dichtel, W. R. Polycrystalline 
+653 
+Covalent Organic Framework Films Act as Adsorbents, Not Membranes. J. Am. Chem. Soc. 
+654 
+2021, 143 (3), 1466-1473. https://doi.org/10.1021/jacs.0c11159. 
+655 
+(29) Mishra, B.; P. Tripathi, B. Flexible Covalent Organic Framework Membranes with Linear 
+656 
+Aliphatic Amines for Enhanced Organic Solvent Nanofiltration. Journal of Materials 
+657 
+Chemistry A 2023, 11 (30), 16321-16333. https://doi.org/10.1039/D3TA02683C. 
+658 
+(30) Duong, P. H. H.; Shin, Y. K.; Kuehl, V. A.; Afroz, M. M.; Hoberg, J. O.; Parkinson, B.; van 
+659 
+Duin, A. C. T.; Li-Oakey, K. D. Mechanistic Study of pH Effect on Organic Solvent 
+660 
+Nanofiltration Using Carboxylated Covalent Organic Framework as a Modeling and 
+661 
+Experimental Platform. Separation and Purification Technology 2022, 282, 120028. 
+662 
+https://doi.org/10.1016/j.seppur.2021.120028. 
+663 
+(31) Tsui, E. M.; Cheryan, M. Characteristics of Nanofiltration Membranes in Aqueous Ethanol. 
+664 
+Journal of Membrane Science 2004, 237 (1), 61-69. 
+665 
+https://doi.org/10.1016/j.memsci.2004.02.026. 
+666 
+(32) da Silva, D. C.; Ricken, I.; Silva, M. A. do R.; Machado, V. G. Solute-solvent and solvent-
+667 
+solvent interactions in the preferential solvation of Brooker's merocyanine in binary 
+668 
+solvent mixtures. Journal of Physical Organic Chemistry 2002, 15 (7), 420-427. 
+669 
+https://doi.org/10.1002/poc.519. 
+670 
+(33) Pires, P. A. R.; El Seoud, O. A.; Machado, V. G.; de Jesus, J. C.; de Melo, C. E. A.; Buske, J. L. 
+671 
+O.; Cardozo, A. P. Understanding Solvation: Comparison of Reichardt's Solvatochromic 
+672 
+Probe and Related Molecular “Core” Structures. J. Chem. Eng. Data 2019, 64 (5), 2213-
+673 
+2220. https://doi.org/10.1021/acs.jced.8b01192. 
+674 
+(34) Ali, H.; Goswami, D. Demonstration of Solute-Specific Synergism in Binary Solvents. J 
+675 
+Fluoresc 2023. https://doi.org/10.1007/s10895-022-03141-8. 
+676 
+(35) Aryafard, M.; Karimi, A.; Harifi-Mood, A. R.; Minofar, B. Molecular Dynamics Simulations, 
+677 
+Solvatochromic Parameters, and Preferential Solvation in Aqueous Solutions of Ethaline, 
+678 
+Ethylene Glycol, and Choline Chloride. J. Chem. Eng. Data 2020, 65 (9), 4556-4566. 
+679 
+https://doi.org/10.1021/acs.jced.0c00381. 
+680 
+(36) Thomas, O. E.; Adegoke, O. A.; Kazeem, A. F.; Ezeuchenne, I. C. Preferential Solvation of 
+681 
+Mordant Black and Solochrome Dark Blue in Mixed Solvent Systems. Progress in Chemical 
+682 
+and Biochemical Research 2019, 2 (2), 40-52. 
+683 
+https://doi.org/10.33945/SAMI/PCBR.2019.2.2.1. 
+684 
+(37) Patil, U. N.; Tembe, B. L. Solvation Structures of Na+ Cl− Ion Pair in DMF-Water and DMF-
+685 
+Methanol Mixtures. Molecular Simulation 2020, 46 (10), 766-776. 
+686 
+https://doi.org/10.1080/08927022.2020.1770752. 
+687 
+(38) Li, Y.; Dai, R.; Zhou, H.; Li, X.; Wang, Z. Aramid Nanofiber Membranes Reinforced by MXene 
+688 
+Nanosheets for Recovery of Dyes from Textile Wastewater. ACS Applied Nano Materials 
+689 
+2021, 4 (6), 6328-6336. 
+690 
+(39) Liu, S.; Fang, X.; Lou, M.; Qi, Y.; Li, R.; Chen, G.; Li, Y.; Liu, Y.; Li, F. Construction of Loose 
+691 
+Positively Charged NF Membrane by Layer-by-Layer Grafting of Polyphenol and 
+692
+
+36
+
+Polyethyleneimine on the PES/Fe Substrate for Dye/Salt Separation. Membranes 2021, 11 
+693 
+(9), 699. 
+694 
+(40) Pan, F.; Guo, W.; Su, Y.; Khan, N. A.; Yang, H.; Jiang, Z. Direct Growth of Covalent Organic 
+695 
+Framework Nanofiltration Membranes on Modified Porous Substrates for Dyes 
+696 
+Separation. Separation and Purification Technology 2019, 215, 582-589. 
+697 
+https://doi.org/10.1016/j.seppur.2019.01.064. 
+698 
+(41) Srivastava, A.; Raval, H. D. Investigating the Role of Copper and Zinc Oxide Nanomaterials 
+699 
+in Abatement of Biofouling of Ultrafiltration Membrane in Dynamic Conditions. Journal of 
+700 
+Applied Polymer Science 2022, 139 (14), 51879. 
+701 
+(42) Marlina, M.; Rahmadian, R.; Armenia, A.; Widowati, W.; Rizal, R.; Kusuma, H. S. W.; 
+702 
+Wibowo, S. H. B.; Widodo, W. S.; Sholihah, I. A. Isolation, Characterization, Proliferation 
+703 
+and Differentiation of Synovial Membrane-Derived Mesenchymal Stem Cells (SM-MSCs) 
+704 
+from Osteoarthritis Patients. Molecular and Cellular Biomedical Sciences 2020, 4 (2), 76-
+705 
+82. 
+706 
+(43) Jagadeesh Babu, V.; Abdul Haroon Rashid, S. S. A.; Sundarrajan, S.; Ramakrishna, S. Metal 
+707 
+Oxide Electrospun Nanofibrous Membranes for Effective Dye Degradation and Sustainable 
+708 
+Photocatalysis. Sustainable Chemistry 2023, 4 (1), 26-37. 
+709 
+(44) Zhao, Q.; Lu, D.; Jiang, H.; Zhao, Y.; Sun, Y.; Li, Z.; Yang, M.; Wang, P.; Ma, J. 
+710 
+Peroxymonosulfate-Based Cleaning Technology for Metal Oxide-Coated Ceramic 
+711 
+Ultrafiltration Membrane Polluted by Alcian Blue 8GX Dye: Radical and Non-Radical 
+712 
+Oxidation Cleaning Mechanism. Journal of Membrane Science 2019, 573, 210-217. 
+713 
+(45) Xu, S.; Lu, D.; Wang, P.; Zhao, Y.; Sun, Y.; Qi, J.; Ma, J. Polyphenol Engineered Membranes 
+714 
+with Dually Charged Sandwich Structure for Low-Pressure Molecular Separation. Journal of 
+715 
+Membrane Science 2020, 601, 117885. 
+716 
+(46) Wu, Y.-F.; Lee, T.-Y.; Liao, W.-T.; Chuan, H.-H.; Cheng, N.-C.; Cheng, C.-M. Rapid Detection 
+717 
+of Biofilm with Modified Alcian Blue Staining: In-Vitro Protocol Improvement and 
+718 
+Validation with Clinical Cases. Wound Repair and Regeneration 2020, 28 (6), 834-843. 
+719 
+(47) Kameyama, A.; Dong, W. Succinylation-Alcian Blue Staining for Mucins. Glycoscience 
+720 
+Protocols (GlycoPODv2)[Internet] 2022. 
+721 
+(48) Tang, Y.; Feng, S.; Fan, L.; Pang, J.; Fan, W.; Kong, G.; Kang, Z.; Sun, D. Covalent Organic 
+722 
+Frameworks Combined with Graphene Oxide to Fabricate Membranes for H2/CO2 
+723 
+Separation. Separation and Purification Technology 2019, 223, 10-16. 
+724 
+https://doi.org/10.1016/j.seppur.2019.04.069. 
+725 
+(49) Kuehl, V. A.; Yin, J.; Duong, P. H. H.; Mastorovich, B.; Newell, B.; Li-Oakey, K. D.; Parkinson, 
+726 
+B. A.; Hoberg, J. O. A Highly Ordered Nanoporous, Two-Dimensional Covalent Organic 
+727 
+Framework with Modifiable Pores, and Its Application in Water Purification and Ion 
+728 
+Sieving. J. Am. Chem. Soc. 2018, 140 (51), 18200-18207. 
+729 
+https://doi.org/10.1021/jacs.8b11482. 
+730 
+(50) Darvishmanesh, S.; Firoozpour, L.; Vanneste, J.; Luis, P.; Degrève, J. der B.; Bart, V. 
+731 
+Performance of Solvent Resistant Nanofiltration Membranes for Purification of Residual 
+732 
+Solvent in the Pharmaceutical Industry: Experiments and Simulation. Green Chemistry 
+733 
+2011, 13 (12), 3476-3483. https://doi.org/10.1039/C1GC15462A. 
+734 
+(51) Grodowska, K.; Parczewski, A. ORGANIC SOLVENTS IN THE PHARMACEUTICAL INDUSTRY. 
+735 
+10. 
+736
+
+37
+
+(52) Reagents & Solvents: Solvents and Polarity. 
+737 
+http://www.chem.rochester.edu/notvoodoo/pages/reagents.php?page=solvent_polarity 
+738 
+(accessed 2022-07-07). 
+739 
+(53) Plimpton, S. Fast Parallel Algorithms for Short-Range Molecular Dynamics. Journal of 
+740 
+Computational Physics 1995, 117 (1), 1-19. https://doi.org/10.1006/jcph.1995.1039. 
+741 
+(54) Jewett, A. I.; Stelter, D.; Lambert, J.; Saladi, S. M.; Roscioni, O. M.; Ricci, M.; Autin, L.; 
+742 
+Maritan, M.; Bashusqeh, S. M.; Keyes, T.; Dame, R. T.; Shea, J.-E.; Jensen, G. J.; Goodsell, D. 
+743 
+S. Moltemplate: A Tool for Coarse-Grained Modeling of Complex Biological Matter and 
+744 
+Soft Condensed Matter Physics. Journal of Molecular Biology 2021, 433 (11), 166841. 
+745 
+https://doi.org/10.1016/j.jmb.2021.166841. 
+746 
+(55) Hanwell, M. D.; Curtis, D. E.; Lonie, D. C.; Vandermeersch, T.; Zurek, E.; Hutchison, G. R. 
+747 
+Avogadro: An Advanced Semantic Chemical Editor, Visualization, and Analysis Platform. 
+748 
+Journal of Cheminformatics 2012, 4 (1), 17. https://doi.org/10.1186/1758-2946-4-17. 
+749 
+(56) Stukowski, A. Visualization and Analysis of Atomistic Simulation Data with OVITO-the 
+750 
+Open Visualization Tool. Modelling Simul. Mater. Sci. Eng. 2009, 18 (1), 015012. 
+751 
+https://doi.org/10.1088/0965-0393/18/1/015012. 
+752 
+(57) Afroz, M. M.; Shin, Y. K.; van Duin, A. C. T.; Li-Oakey, K. D. ReaxFF Reactive Force Field 
+753 
+Model Enables Accurate Prediction of Physiochemical and Mechanical Properties of 
+754 
+Crystalline and Amorphous Shape-Memory Polyurethane. Journal of Applied Polymer 
+755 
+Science 2023, 140 (39), e54466. https://doi.org/10.1002/app.54466. 
+756 
+(58) Berendsen, H. J. C.; Postma, J. P. M.; van Gunsteren, W. F.; DiNola, A.; Haak, J. R. Molecular 
+757 
+Dynamics with Coupling to an External Bath. The Journal of Chemical Physics 1984, 81 (8), 
+758 
+3684-3690. https://doi.org/10.1063/1.448118. 
+759 
+(59) Jorgensen, W. L.; Tirado-Rives, J. Potential Energy Functions for Atomic-Level Simulations 
+760 
+of Water and Organic and Biomolecular Systems. Proceedings of the National Academy of 
+761 
+Sciences 2005, 102 (19), 6665-6670. https://doi.org/10.1073/pnas.0408037102. 
+762 
+(60) Dodda, L. S.; Vilseck, J. Z.; Tirado-Rives, J.; Jorgensen, W. L. 1.14*CM1A-LBCC: Localized 
+763 
+Bond-Charge Corrected CM1A Charges for Condensed-Phase Simulations. J. Phys. Chem. B 
+764 
+2017, 121 (15), 3864-3870. https://doi.org/10.1021/acs.jpcb.7b00272. 
+765 
+(61) Dodda, L. S.; Cabeza de Vaca, I.; Tirado-Rives, J.; Jorgensen, W. L. LigParGen Web Server: 
+766 
+An Automatic OPLS-AA Parameter Generator for Organic Ligands. Nucleic Acids Research 
+767 
+2017, 45 (W1), W331-W336. https://doi.org/10.1093/nar/gkx312. 
+768 
+(62) Jorgensen, W. L. Optimized Intermolecular Potential Functions for Liquid Alcohols. J. Phys. 
+769 
+Chem. 1986, 90 (7), 1276-1284. https://doi.org/10.1021/j100398a015. 
+770 
+(63) Mayo, S. L.; Olafson, B. D.; Goddard, W. A. DREIDING:  A Generic Force Field for Molecular 
+771 
+Simulations. J. Phys. Chem. 1990, 94 (26), 8897-8909. 
+772 
+https://doi.org/10.1021/j100389a010. 
+773 
+(64) Rappe, A. K.; Goddard, W. A. I. Charge Equilibration for Molecular Dynamics Simulations. J. 
+774 
+Phys. Chem. 1991, 95 (8), 3358-3363. https://doi.org/10.1021/j100161a070. 
+775 
+(65) Merlet, C.; Salanne, M.; Rotenberg, B. New Coarse-Grained Models of Imidazolium Ionic 
+776 
+Liquids for Bulk and Interfacial Molecular Simulations. J. Phys. Chem. C 2012, 116 (14), 
+777 
+7687-7693. https://doi.org/10.1021/jp3008877. 
+778 
+(66) Hockney, R. W.; Eastwood, J. W. Computer Simulation Using Particles; CRC Press, 2021. 
+779
+
+38
+
+(67) Wei, W.; Liu, J.; Jiang, J. Computational Design of 2D Covalent-Organic Framework 
+780 
+Membranes for Organic Solvent Nanofiltration. ACS Sustainable Chemistry & Engineering 
+781 
+2019, 7 (1), 1734-1744. https://doi.org/10.1021/acssuschemeng.8b05599. 
+782 
+(68) Bramastya Apriliyanto, Y.; Darmawan, N.; Faginas-Lago, N.; Lombardi, A. Two-Dimensional 
+783 
+Diamine-Linked Covalent Organic Frameworks for CO 2 /N 2 Capture and Separation: 
+784 
+Theoretical Modeling and Simulations. Physical Chemistry Chemical Physics 2020, 22 (44), 
+785 
+25918-25929. https://doi.org/10.1039/D0CP04258G. 
+786 
+(69) Zhang, K.; He, Z.; Gupta, K. M.; Jiang, J. Computational Design of 2D Functional Covalent-
+787 
+Organic Framework Membranes for Water Desalination. Environ. Sci.: Water Res. Technol. 
+788 
+2017, 3 (4), 735-743. https://doi.org/10.1039/C7EW00074J. 
+789 
+(70) Li, X.; Liu, Y.; Liu, Q.; Zheng, Z.; Guo, H. Single-Layer Membranes for Organic Solvent 
+790 
+Nanofiltration: A Molecular Dynamics Simulation and Comparative Experimental Study. 
+791 
+RSC Adv. 2022, 12 (12), 7189-7198. https://doi.org/10.1039/D1RA09061E. 
+792 
+(71) Berendsen, H. J. C.; Grigera, J. R.; Straatsma, T. P. The Missing Term in Effective Pair 
+793 
+Potentials. J. Phys. Chem. 1987, 91 (24), 6269-6271. 
+794 
+https://doi.org/10.1021/j100308a038. 
+795 
+(72) Stuart, S. J.; Tutein, A. B.; Harrison, J. A. A Reactive Potential for Hydrocarbons with 
+796 
+Intermolecular Interactions. The Journal of Chemical Physics 2000, 112 (14), 6472-6486. 
+797 
+https://doi.org/10.1063/1.481208. 
+798 
+(73) Rappe, A. K.; Casewit, C. J.; Colwell, K. S.; Goddard, W. A. I.; Skiff, W. M. UFF, a Full Periodic 
+799 
+Table Force Field for Molecular Mechanics and Molecular Dynamics Simulations. J. Am. 
+800 
+Chem. Soc. 1992, 114 (25), 10024-10035. https://doi.org/10.1021/ja00051a040. 
+801 
+(74) Raček, T.; Schindler, O.; Toušek, D.; Horský, V.; Berka, K.; Koča, J.; Svobodová, R. Atomic 
+802 
+Charge Calculator II: Web-Based Tool for the Calculation of Partial Atomic Charges. Nucleic 
+803 
+Acids Res 2020, 48 (W1), W591-W596. https://doi.org/10.1093/nar/gkaa367. 
+804 
+(75) Zhou, W.; Wei, M.; Zhang, X.; Xu, F.; Wang, Y. Fast Desalination by Multilayered Covalent 
+805 
+Organic Framework (COF) Nanosheets. ACS Appl. Mater. Interfaces 2019, 11 (18), 16847-
+806 
+16854. https://doi.org/10.1021/acsami.9b01883. 
+807 
+(76) Chandra, S.; Kandambeth, S.; Biswal, B. P.; Lukose, B.; Kunjir, S. M.; Chaudhary, M.; 
+808 
+Babarao, R.; Heine, T.; Banerjee, R. Chemically Stable Multilayered Covalent Organic 
+809 
+Nanosheets from Covalent Organic Frameworks via Mechanical Delamination. J. Am. 
+810 
+Chem. Soc. 2013, 135 (47), 17853-17861. https://doi.org/10.1021/ja408121p. 
+811 
+(77) Chen, X.; Addicoat, M.; Jin, E.; Zhai, L.; Xu, H.; Huang, N.; Guo, Z.; Liu, L.; Irle, S.; Jiang, D. 
+812 
+Locking Covalent Organic Frameworks with Hydrogen Bonds: General and Remarkable 
+813 
+Effects on Crystalline Structure, Physical Properties, and Photochemical Activity. J. Am. 
+814 
+Chem. Soc. 2015, 137 (9), 3241-3247. https://doi.org/10.1021/ja509602c. 
+815 
+(78) Karak, S.; Kandambeth, S.; Biswal, B. P.; Sasmal, H. S.; Kumar, S.; Pachfule, P.; Banerjee, R. 
+816 
+Constructing Ultraporous Covalent Organic Frameworks in Seconds via an Organic 
+817 
+Terracotta Process. J. Am. Chem. Soc. 2017, 139 (5), 1856-1862. 
+818 
+https://doi.org/10.1021/jacs.6b08815. 
+819 
+(79) Covalent Organic Framework-TpPa-1 (COF-TpPa-1) - Covalent Organic Frameworks - 
+820 
+Materials - Molecular Sieves. https://www.acsmaterial.com/covalent-organic-framework-
+821 
+tppa-1-cof-tppa-1.html (accessed 2023-08-18). 
+822
+
+39
+
+(80) Schneider, C. A.; Rasband, W. S.; Eliceiri, K. W. NIH Image to ImageJ: 25 Years of Image 
+823 
+Analysis. Nat Methods 2012, 9 (7), 671-675. https://doi.org/10.1038/nmeth.2089. 
+824 
+(81) Davood Abadi Farahani, M. H.; Chung, T.-S. A Novel Crosslinking Technique towards the 
+825 
+Fabrication of High-Flux Polybenzimidazole (PBI) Membranes for Organic Solvent 
+826 
+Nanofiltration (OSN). Separation and Purification Technology 2019, 209, 182-192. 
+827 
+https://doi.org/10.1016/j.seppur.2018.07.026. 
+828 
+(82) Jimenez Solomon, M. F.; Bhole, Y.; Livingston, A. G. High Flux Hydrophobic Membranes for 
+829 
+Organic Solvent Nanofiltration (OSN)--Interfacial Polymerization, Surface Modification 
+830 
+and Solvent Activation. Journal of Membrane Science 2013, 434, 193-203. 
+831 
+https://doi.org/10.1016/j.memsci.2013.01.055. 
+832 
+(83) Li, S.; Zhang, R.; Yao, Q.; Su, B.; Han, L.; Gao, C. High Flux Thin Film Composite (TFC) 
+833 
+Membrane with Non-Planar Rigid Twisted Structures for Organic Solvent Nanofiltration 
+834 
+(OSN). Separation and Purification Technology 2022, 286, 120496. 
+835 
+https://doi.org/10.1016/j.seppur.2022.120496. 
+836 
+(84) Li, P.; Xie, H.; Bi, Y.; Miao, C.; Chen, K.; Xie, T.; Zhao, S.; Sun, H.; Yang, X.; Hou, Y.; Jason Niu, 
+837 
+Q. Preparation of High Flux Organic Solvent Nanofiltration Membrane Based on 
+838 
+Polyimide/Noria Composite Ultrafiltration Membrane. Applied Surface Science 2023, 618, 
+839 
+156650. https://doi.org/10.1016/j.apsusc.2023.156650. 
+840 
+(85) Fei, F.; Cseri, L.; Szekely, G.; Blanford, C. F. Robust Covalently Cross-Linked 
+841 
+Polybenzimidazole/Graphene Oxide Membranes for High-Flux Organic Solvent 
+842 
+Nanofiltration. ACS Appl. Mater. Interfaces 2018, 10 (18), 16140-16147. 
+843 
+https://doi.org/10.1021/acsami.8b03591. 
+844 
+(86) Oxley, A.; Livingston, A. G. Anti-Fouling Membranes for Organic Solvent Nanofiltration 
+845 
+(OSN) and Organic Solvent Ultrafiltration (OSU): Graft Modified Polybenzimidazole (PBI). 
+846 
+Journal of Membrane Science 2022, 662, 120977. 
+847 
+https://doi.org/10.1016/j.memsci.2022.120977. 
+848 
+(87) Zhao, B.; Shi, G. M.; Wang, K. Y.; Lai, J.-Y.; Chung, T.-S. Employing a Green Cross-Linking 
+849 
+Method to Fabricate Polybenzimidazole (PBI) Hollow Fiber Membranes for Organic Solvent 
+850 
+Nanofiltration (OSN). Separation and Purification Technology 2021, 255, 117702. 
+851 
+https://doi.org/10.1016/j.seppur.2020.117702. 
+852 
+(88) Abadikhah, H.; Kalali, E. N.; Behzadi, S.; Khan, S. A.; Xu, X.; Shabestari, M. E.; Agathopoulos, 
+853 
+S. High Flux Thin Film Nanocomposite Membrane Incorporated with Functionalized 
+854 
+TiO2@reduced Graphene Oxide Nanohybrids for Organic Solvent Nanofiltration. Chemical 
+855 
+Engineering Science 2019, 204, 99-109. https://doi.org/10.1016/j.ces.2019.04.022. 
+856 
+(89) Zha, Z.; He, P.; Zhao, S.; Guo, R.; Wang, Z.; Wang, J. Interlayer-Modulated Polyamide 
+857 
+Composite Membrane for Organic Solvent Nanofiltration. Journal of Membrane Science 
+858 
+2022, 647, 120306. https://doi.org/10.1016/j.memsci.2022.120306. 
+859 
+(90) Machado, D. R.; Hasson, D.; Semiat, R. Effect of Solvent Properties on Permeate Flow 
+860 
+through Nanofiltration Membranes. Part I: Investigation of Parameters Affecting Solvent 
+861 
+Flux. Journal of Membrane Science 1999, 163 (1), 93-102. https://doi.org/10.1016/S0376-
+862 
+7388(99)00158-1. 
+863 
+(91) Van der Bruggen, B.; Schaep, J.; Wilms, D.; Vandecasteele, C. Influence of Molecular Size, 
+864 
+Polarity and Charge on the Retention of Organic Molecules by Nanofiltration. Journal of 
+865
+
+40
+
+Membrane Science 1999, 156 (1), 29-41. https://doi.org/10.1016/S0376-7388(98)00326-
+866 
+3. 
+867 
+(92) Zhang, Y.; Kim, D.; Dong, R.; Feng, X.; Osuji, C. O. Tunable Organic Solvent Nanofiltration in 
+868 
+Self-Assembled Membranes at the Sub-1 Nm Scale. Science Advances 2022, 8 (11), 
+869 
+eabm5899. https://doi.org/10.1126/sciadv.abm5899. 
+870 
+(93) Huang, T.; Moosa, B. A.; Hoang, P.; Liu, J.; Chisca, S.; Zhang, G.; AlYami, M.; Khashab, N. M.; 
+871 
+Nunes, S. P. Molecularly-Porous Ultrathin Membranes for Highly Selective Organic Solvent 
+872 
+Nanofiltration. Nat Commun 2020, 11 (1), 5882. https://doi.org/10.1038/s41467-020-
+873 
+19404-6. 
+874 
+(94) Lu, Y.; Zhang, L.; Shen, L.; Liu, W.; Karnik, R.; Zhang, S. Monolayer Graphene Membranes 
+875 
+for Molecular Separation in High-Temperature Harsh Organic Solvents. Proceedings of the 
+876 
+National Academy of Sciences 2021, 118 (37), e2111360118. 
+877 
+https://doi.org/10.1073/pnas.2111360118. 
+878 
+(95) Derlacki, Z. J.; Easteal, A. J.; Edge, A. V. J.; Woolf, L. A.; Roksandic, Z. Diffusion Coefficients 
+879 
+of Methanol and Water and the Mutual Diffusion Coefficient in Methanol-Water Solutions 
+880 
+at 278 and 298 K. J. Phys. Chem. 1985, 89 (24), 5318-5322. 
+881 
+https://doi.org/10.1021/j100270a039. 
+882 
+ 
+883

@@ -1,0 +1,1194 @@
+Mechanisms of Li-Ion Transport in Two-Dimensional Covalent
+Organic Framework-Polyethylene Glycol Composite Electrolytes
+
+Yize Jiang, Hanyin Zhang,* and Haoyuan Li*
+
+Cite This: Chem. Mater. 2025, 37, 4363−4374
+Read Online
+
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+
+ABSTRACT: Understanding the mechanisms of Li-ion transport in twodimensional covalent organic frameworks (2D COFs) is essential for the
+rational development of these solid-state electrolytes in metal batteries.
+However, as 2D COFs are frequently used in composition with other
+materials, elucidating the Li-ion transport mechanisms in such complex
+structures has proven challenging. Here, we employed 309 submicrosecond
+atomistic molecular dynamics simulations to unravel the intricacies of
+microscopic conformations and Li-ion transport mechanisms in a
+representative COF-5 and polyethylene glycol (PEG) composite electrolyte
+under experimental conditions. We identified 13 distinct Li-ion transport
+modes, providing detailed insights into the mechanisms governing Li-ion
+transport in 2D COF-based composite electrolytes and the effects of
+component ratios and temperature. At high temperatures, the 2D COF
+promotes intrachain Li-ion movement while suppressing interchain hopping, thereby reducing ionic motion. Conversely, at low
+temperatures, the 2D COF enhances the kinetics of PEG chains, facilitating vehicle Li-ion movement and resulting in accelerated ion
+transport. These findings highlight the unique Li-ion transport mechanisms in 2D COF-polymer composites, distinguishing them
+from conventional polymer electrolytes. This work establishes a comprehensive theoretical framework for describing Li-ion transport
+in 2D COF-based electrolytes and provides a valuable reference for the rational design of next-generation solid-state electrolytes for
+advanced energy storage applications.
+
+1. INTRODUCTION
+The wide use of lithium-ion batteries (LIBs) in consumer
+electronics and electric vehicles1−3 requires a broad operating
+temperature range and enhanced safety.4 LIBs utilizing organic
+liquid electrolytes face inherent safety challenges, including
+flammability, corrosiveness, and volatility.5,6 Solid-state electrolytes (SSEs) have attracted increasing research attention for
+their superior electrochemical and thermal stability, as well as
+robust mechanical properties.7,8 Among these, two-dimensional covalent organic frameworks (2D COFs) have emerged
+as promising candidates.9−12 Constructed from light elements
+(B, O, N, and C), 2D COFs feature periodic structures formed
+by strong covalent bonds between organic units.13−15 The
+stacked 2D layers create one-dimensional vertical pores, which
+are believed to act as ion transport channels.16−21 However,
+the ionic conductivities (σ) of conventional 2D COFs rarely
+exceed 10−5 S/cm, lagging significantly behind those of liquid
+organic electrolytes (∼10−3 S/cm) at room temperature.10,22−24 To address this limitation, various molecular
+design strategies have been explored. These include physically
+encapsulating or chemically anchoring ion-conducting polymer
+chains within the pores, adding organic solvents or inorganic
+ion-conducting materials,9,24−26 and introducing ionic building
+blocks to create ionic COFs.27,28 These strategies have been
+extensively utilized, sometimes combined together, yielding
+
+notable improvements in ionic conductivities,24,29 cycling
+stability30,31 and electrochemical window.25,32 Despite these
+advances, current 2D COF-based solid electrolytes still require
+further optimization to meet the demands of industrial
+production, particularly in terms of enhancing Li+ transport.10,33 As the fundamental mechanisms governing ion
+transport in 2D COFs remain poorly understood, their
+development has largely relied on empirical, trial-and-error
+approaches. Identifying optimal combinations of 2D COF
+structures, additives, and lithium salts to achieve desired
+properties has been challenging.10,27,34−37 Existing theories on
+ion transport in conventional organic SSEs are insufficient to
+explain the unique behaviors of 2D COFs,38 especially when
+they are combined with other materials such as polymers39,40
+
+and carbon41,42 in composite structures.43,44
+
+Over the past decade, studies have provided empirical
+insights into Li+ transport mechanisms in 2D COF-based
+
+Received:
+February 7, 2025
+Revised:
+May 29, 2025
+Accepted:
+May 29, 2025
+Published: June 3, 2025
+
+Article
+pubs.acs.org/cm
+
+© 2025 American Chemical Society
+
+4363
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+composite electrolytes. Adding organic solvents is believed to
+synergistically promote Li+ transport with the anions in the 2D
+COF pores, forming continuous transport paths at high
+concentrations.9,23,29 Polymer electrolytes such as polyethylene
+glycol (PEG) have also been added to 2D COFs (or vice
+versa), leading to increased ionic conductivities;24,39,40,45−47
+
+this effect was understood by 2D COF suppressing the
+crystallization of polymers, thereby increasing the segmental
+motion of polymer chains.29,40,46 However, these understandings are largely empirical and there lack effective methods
+for accurately probing the microstructure and ionic motion in
+2D COF-based composite SSEs. Addressing this gap is
+essential for advancing the rational design and optimization
+of these materials.
+
+In recent years, computer simulations have been shown to
+be useful in investigating the microscopic ion transport
+mechanisms in 2D COFs. Density functional theory has
+been instrumental in identifying the energy barriers associated
+with lithium-ion migration along parallel and perpendicular
+directions within 2D COF pores, revealing specific Li+ binding
+sites.29,48 To understand the dynamic Li+ transport process, ab
+initio molecular dynamics has been applied to systems like
+COF-5 with tetrahydrofuran on the picosecond time scale,
+providing insights into short-range ionic motion.23,49 However,
+the model of the complex 2DCOF-based composite electrolyte
+is intrinsically associated with large sizes and long times,
+making it difficult to apply ab initio methods. In contrast,
+classical force-field-based molecular dynamics (MD) has
+proven effective in describing larger dimensions and ion
+motion over longer time scales while maintaining a robust
+
+description of lithium-ion binding.9,50−52 For instance,
+hundred-nanosecond MD simulations have elucidated the
+influence of solvent molecules on Li+ transport,9 highlighting
+the potential of this approach to study 2D COF-based
+electrolytes with more complex structures. Despite these
+advancements, computational investigations into Li+ transport
+mechanisms in 2D COF-based electrolytes remain at a nascent
+stage. The microscopic ion transport modes in 2D COFs
+remain largely unknown. Furthermore, the effect of composition and factors such as the component variation have yet to be
+explored.53
+
+In this work, we employ high-throughput molecular
+dynamics simulations to elucidate the mechanisms of Li+
+
+transport in 2D COF-polymer electrolyte composites, marking
+an initial step toward a deeper understanding of the complex
+2D COF-based composite electrolytes. Currently, little is
+known about the conformational characteristics of polymer
+chains encapsulated within 2D COFs, the distribution and
+motion of Li-ions, and the influence of component ratios and
+temperatures on ion transport. To address these challenges, we
+modeled the classical PEG@COF-5 composite with LiClO4
+(see Figure 1a), which represents a class of 2D COF-polymer
+composite electrolytes. COF-5 has been a model system in
+mechanistic studies of 2D COFs and the PEG@COF-5
+composite has demonstrated good ionic conductivities at
+room temperature by Guo et al.23,24,54−58 Using 309
+submicrosecond molecular dynamics simulations, we explore
+Li+ coordination and transport under various PEG ratios,
+lithium salt concentrations, and temperatures, covering
+common experimental conditions. The results reveal that Li+
+
+Figure 1. (a) Chemical structures of COF-5, PEG-800, and LiClO4. Top and side views of the equilibrium structures (at 500 ns) of (b) COF-5 +
+50LiClO4, (c) 10PEG@COF-5, (d) 60PEG@COF-5, (e) 10PEG@COF-5 + 50LiClO4, and (f) 60PEG@COF-5 + 50LiClO4 at 298 K. Additional
+structures with varying LiClO4 and PEG-800 concentrations are shown in Figures S1−S4.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+4364
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+primarily coordinates with PEG chains, while the 2D COF
+affects Li+ movement indirectly by interacting with the PEG
+chains. Importantly, we identified 13 distinct Li+ transport
+modes within this class of 2D COF-based electrolytes,
+providing a comprehensive framework for understanding the
+complexity of Li+ transport mechanisms. At high temperatures,
+the 2D COF promotes the aggregation of Li+ and ClO4
+
+−,
+constrains PEG chain motion, and enhances intrachain Li+
+motion while suppressing interchain hopping, ultimately
+reducing overall ion transport. Conversely, at low temperatures, the 2D COF improves the kinetics of PEG chains,
+facilitating vehicle motion of Li+ and leading to faster ion
+transport. These effects significantly alter the temperature
+dependence of ionic conductivities of Li+, making the
+
+electrolyte particularly suitable for low-temperature applications. These findings underscore the unique characteristics of
+Li+ transport in 2D COF-polymer composite electrolytes,
+distinguishing them from conventional organic polymer
+electrolytes.
+
+2. RESULTS AND DISCUSSION
+
+In 2D COF-polymer composite electrolytes, the polymer
+loadings were reported to be in the range of 15 wt %−50 wt
+%,24,39,40 and the Lithium concentration ([Li]/[EO]) is 0.01−
+0.25.59−61 For the PEG@COF-5 composite, the experimental
+mass ratio of COF-5 to PEG-800 is 3:2 and the lithium salt
+loading in 5% (equivalent to 0.28 wt % lithium), as determined
+
+Figure 2. (a) Radial distribution functions (g(r)) between Li+ and O in ClO4
+
+−, corresponding coordination numbers (CNs) at different (b)
+temperatures and (c) [Li]/[EO] ratios for PEG + LiClO4 and PEG@COF-5 + LiClO4. The standard deviations of the data in Figure 2b are shown
+in Table S2. (d) Radial distribution functions between Li+ and O in PEG, corresponding coordination numbers at different (e) temperatures and
+(f) [Li]/[EO] ratios for PEG + LiClO4 and PEG@COF-5 + LiClO4. The radial distribution functions and CNs of the other systems are shown in
+Figures S7−S13.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+4365
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+from elemental analysis.24 This corresponds to mixing 60 PEG-
+800 chains ([Li]/[EO] molar ratio of 0.046, where EO refers
+to the ether oxygen unit) and 50 LiClO4 in a 2 × 2 × 20 COF-
+5 supercell. To explore the effects of polymer chain and lithium
+salt ratios, as well as to gain insights into the ion transport
+mechanisms distinct from conventional polymer electrolytes,
+we constructed six sets of molecular models: xPEG@COF-5,
+xPEG + 50LiClO4, xPEG@COF-5 + 50LiClO4, COF-5 +
+yLiClO4, 60PEG + yLiClO4, and 60PEG@COF-5 + yLiClO4.
+Simulations were conducted across temperatures ranging from
+263 to 403 K. For calculations focusing on coordination and
+diffusion, 4 parallel simulations were performed to reduce
+statistical errors. In total, 309 simulations were conducted (see
+Table S1 of the Supporting Information). We used the all-atom
+optimized potentials for liquid simulations (OPLS-AA).62 This
+force field is extensively applied in studies of 2D COFs and
+polymer electrolytes,60,63−66 and the parameters for COF-5
+were rigorously optimized against quantum chemical calculations in our previous work.55 Details of the calculation can be
+found in the Supporting Information.
+
+2.1. PEG Conformation and Ionic Coordination. To
+establish a foundation for the more complex molecular
+systems, we first discuss the situations of only LiClO4 within
+COF-5, and PEG@COF-5 without salt. As shown in Figures
+1b and S1, ionic clusters form due to the strong electrostatic
+interactions between Li+ and ClO4
+
+−and attach to the pore
+walls of the 2D COF. This finding aligns with our previous
+study.9 The conformation of PEG chains embedded within
+COF-5 was found to depend on both concentration and
+interaction with the salt. At 9.79 wt %, the PEG chains
+dispersedly attach to the pore walls of the 2D COF, as depicted
+in Figure 1c. The radius of gyration for PEG chains in this
+configuration exceeds that of pure PEG (Figure S5), indicative
+of more stretched chains. As the PEG concentration increased
+to approximately 30.27 wt %, the polymer chains underwent
+significant aggregation while occupying a larger portion of the
+pores, as depicted in Figure S2; the radius of gyration for PEG
+chains becomes smaller than that of pure PEG (Figure S5),
+suggesting more intertwined conformations, likely constrained
+by the 2D COF pores.
+
+When LiClO4 is added to PEG@COF-5, the electrostatic
+interactions between the oxygen atoms in PEG chains and Liions facilitate the dissociation of the lithium salt, forming a salt-
+PEG mixture as shown in Figure 1e,f. This leads to a more
+intertwined PEG chain conformation, as evidenced by the
+decreased radius of gyration (Figure S6).
+
+We further analyzed the coordination of Li+ in PEG +
+LiClO4 and PEG@COF + LiClO4. The radial distribution
+function (Figure 2a) reveals that Li+ coordinates with the O
+atoms in ClO4
+
+−, exhibiting a peak at a distance of 0.21 nm,
+accompanied by a second ClO4
+
+−shell located at 0.5−0.8 nm.
+The overall degree of Li+−O(ClO4
+
+−) coordination is low
+(coordination number <0.2 at [Li]/[EO] = 0.046) but exhibits
+a slight increase with temperature (Figure 2b). Compared to
+PEG + LiClO4, PEG@COF + LiClO4 displays stronger peaks
+in the radial distribution function and higher coordination
+numbers (Figure 2a,b), suggesting that the 2D COF
+framework mitigates PEG-promoted ionic dissociation, an
+effect more pronounced at elevated temperatures (Figure 2b).
+Additionally, the degree of Li+−O(ClO4
+
+−) coordination
+decreases with decreasing lithium salt concentration, as
+shown in Figure 2c.
+
+In contrast, Li+ demonstrates stronger coordination with the
+O atoms in PEG for both PEG + LiClO4 and PEG@COF +
+LiClO4. As shown in Figure 2d, the radial distribution function
+of Li+−O(PEG) features a stronger peak at 0.21 nm than that
+of Li+−O(ClO4
+
+−) in Figure 2a. The coordination number
+ranges from 4 to 6, showing a slight decline with increasing
+temperature (Figure 2e) and lithium salt concentration (Figure
+2f); these trends are opposite to those observed for Li+−
+O(ClO4
+
+−) coordination, reflecting competitive coordination
+between EO and ClO4
+
+−for Li+.
+It should be noted that Li+ coordinates with the O atom in
+COF-5 at low PEG and high lithium salt concentrations (e.g.,
+[Li]/[EO] = 0.278; see Figure S11b). However, this
+coordination gradually diminishes with increasing PEG ratios.
+This implies that the electrically neutral COF-5 does not
+directly provide ion transport pathways. Instead, its influence
+on ion transport is indirect, as we will see in subsequent
+sections.
+
+2.2. Ionic Diffusion and Conduction. Next, we discuss
+the transport of Li+. As a baseline, we first calculated the Li+
+
+diffusion coefficient (D) in PEG + LiClO4, yielding results
+consistent with the experimental data: 0.42 × 10−7 cm2/s at
+373 K and 2.5 M lithium salt concentration ([Li]/[EO] =
+0.12), see Figure S14a, which is close to the experimental value
+of 0.19 × 10−7 cm2/s at the same temperature and a [Li]/[EO]
+ratio of 0.125.67 As Figure 3a shows, the calculated diffusion
+coefficient of Li+ in PEG + LiClO4 decreases exponentially
+with temperature, from 2.89 × 10−7 cm2/s at 403 K to 1.56 ×
+10−10 cm2/s at 263 K, consistent with the behavior of Li+
+
+transport in polymer electrolytes.68−70 We also found that the
+
+Figure 3. (a) Li+ diffusion coefficient and (b) conductivity in PEG + LiClO4 and PEG@COF-5 + LiClO4 ([Li]/[EO] = 0.046) at different
+temperatures. The corresponding mean square displacements are shown in Figure S16.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+4366
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+Li+ diffusion coefficients in both PEG@COF + LiClO4 and
+PEG + LiClO4 decrease slowly with increasing lithium salt
+concentration, as shown in Figures S14 and S15.
+
+The temperature dependence of the Li+ diffusion coefficient
+in PEG@COF-5 is weaker than in PEG alone, decreasing from
+9.92 × 10−8 cm2/s at 403 K to 2.42 × 10−10 cm2/s at 263 K
+(Figure 3a). This reduced temperature dependence aligns with
+experimental findings showing lower activation energies in
+COF-polymer composite than pure polymer electrolytes.29,40
+
+At high temperatures (>290 K), Li+ diffusion is slower in
+PEG@COF-5 than in PEG, while the trend reverses at lower
+temperatures (<290 K) (Figure 3a).
+
+The ionic conductivity exhibits temperature-dependent
+behavior similar to diffusion coefficients (Figure 3b). However,
+due to the nonconductive COF skeleton, the overall ionic
+conductivity of PEG@COF + LiClO4 is lower than that of
+PEG + LiClO4 across the temperature range studied.
+
+These results suggest that the incorporation of 2D COF
+reduces Li+ kinetics at high temperatures but enhances it at low
+temperatures, making these electrolytes suitable for coldenvironment applications. It has been proposed that the
+incorporation of COFs may inhibit polymer crystallization,
+thereby improving the ion transport capacity.40,45,46 However,
+the PEG-800 considered in this study has a small molecular
+weight and did not exhibit obvious crystallization in our
+simulations. We will explore in detail the reason for COF-5
+improving the ion transport ability at low temperatures in
+Section 2.3.
+
+We note that our calculated Li+ conductivity in PEG@COF
++ LiClO4 exceeds experimental values reported by Guo et al.24
+
+(e.g., 1.45 × 10−6 S/cm vs 1.44 × 10−8 S/cm at 303 K). The
+fact that Nernst−Einstein equation overestimates the ionic
+conductivity (e.g., by a factor of ∼2)68 cannot explain this
+degree of discrepancy. Here, we have assumed fully integrated
+PEG chains in the pores of infinitely extended 2D COF
+
+Figure 4. (a) Schematic representation of different Li+ coordination states with PEG chains. Proportions of different Li+ coordination states with
+PEG chains at various [Li]/[EO] ratios for (b) PEG + LiClO4 and (c) PEG@COF-5 + LiClO4. Proportions of different Li+ coordination states
+with PEG chains at various temperatures for (d) PEG + LiClO4 and (e) PEG@COF-5 + LiClO4. Coordination states at additional [Li]/[EO]
+ratios for xPEG + LiClO4 and xPEG@COF-5 + LiClO4 are shown in Figure S23.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+4367
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+crystals, whereas experimental systems often feature phasesegregated composites with COF crystals of limited sizes
+enveloped by PEG.24 Further simulations of such systems
+show their negative impact on the ionic conductivity, estimated
+to be about 1 order of magnitude (see Figures S17−S19).
+Additionally, the presence of small COF fragments (due to
+incomplete reaction during material fabrication or hydrolysis in
+the 2D COF structure) may also reduce ion transport ability
+by ∼60% (see Figures S20−S22). These results underscore the
+importance of materials quality control in fabricating 2D COFbased electrolytes and point to opportunities to further
+improve their performance.
+
+2.3. Ion Transport Mechanisms. To elucidate the
+mechanism by which COF-5 influences Li+ transport, we
+conducted an in-depth analysis of the simulated trajectories of
+all Li-ions. Since Li-ions predominantly coordinate with PEG,
+our focus was on the impact of COF-5 on their coordination
+states with the chains and the associated transport modes.
+
+Our findings reveal that Li-ions exist in five distinct
+coordination states with PEG (Figure 4a): uncoordinated
+with PEG chains (free Li+) or coordinated simultaneously with
+1−4 PEG chains. Figure 4b−e depict the proportion of each
+coordination state (Pchain‑coor) at various Li+ concentrations
+([Li]/[EO] = 0.009−0.083) and temperatures (263 -403 K).
+Approximately 71.4%−90.2% of Li-ions are coordinated with a
+
+single PEG chain, while 9.5%−26.4% coordinate with two
+chains simultaneously. Li+ is less frequently coordinated with 3
+chains (less than 4%) and coordination with 0 or 4 chains is
+almost negligible. Further analysis indicates that the proportion
+of free Li+ becomes significant at higher lithium salt
+concentrations (e.g., 7.2%−7.7% at [Li]/[EO] = 0.278, see
+Figure S23). As illustrated in Figure 4b,c, the impact of Li+
+
+concentration on the coordination states is small, except at
+[Li]/[EO] = 0.009, where increasing Li+ concentration leads
+to a higher proportion of single-chain coordination and a
+corresponding reduction in two-chain coordination.
+
+A comparison of Figure 4b,c reveals that the incorporation
+of COF-5 increases single-chain coordination, while reducing
+multichain coordination. Additionally, higher lithium salt
+concentrations or elevated temperatures slightly enhance the
+proportion of single-chain coordination (Figure 4b−e).
+
+Building upon the insights into Li+ coordination with PEG
+chains, we identified 13 distinct Li+ transport modes (Figure
+5): movement of free Li+ (mode 1); transition among free Li+,
+single-chain, and multichain coordination states (modes 2−5);
+hopping between different single chains (mode 6); hopping
+between single- and multichain coordination or among
+multichain states (modes 7−9); moving together with a single
+chain or multiple chains (modes 10 and 11); and moving along
+a single chain or multiple chains (modes 12 and 13). These
+
+Figure 5. Schematic representation of different Li+ transport modes.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+4368
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+modes cover the various Li+ transport behaviors observed in
+traditional polymer electrolytes, including moving along
+chains, moving together with chain segments, and hopping
+between different chains.38,68,71
+
+At elevated temperatures (373 K), as illustrated in Figure
+6a,b, the majority of Li+ transport modes in both PEG +
+LiClO4 and PEG@COF-5 + LiClO4 systems are dominated by
+mode 10 (movement together with a single chain), mode 12
+(movement along a single chain), and mode 13 (movement
+along multiple chains), which collectively account for 85.0%−
+92.1% of the total transport modes, with mode 12 contributing
+51.0%−67.4%. Modes 7 and 9 (hopping between single and
+multiple chains) represent 2.9%−4.6% and 2.9%−4.7%
+respectively, while mode 6 (hopping between single chains)
+
+is exceedingly rare (<0.004%). Mode 1 (free Li+ motion) is
+even less frequent. These observations suggest that cross-chain
+movement, which is critical for long-range ion transport,
+predominantly occurs through multichain coordination rather
+than direct interchain hopping.
+
+Figure 6a,b also indicate that the proportion of each
+transport mode (Pmode) remains relatively stable across
+different Li+ concentrations, except at very low concentrations
+(e.g., [Li]/[EO] = 0.009) where increasing Li+ concentration
+decreases the proportion of mode 13 while increasing the
+proportion of mode 12 in the PEG + LiClO4 system; this is
+consistent with their coordination states shown in Figure 4b.
+These also explain the weak dependence of Li+ diffusion
+coefficients on Li+ concentration (Figure S15).
+
+Figure 6. Proportions of different transport modes (Pmode) at various [Li]/[EO] ratios for (a) PEG + LiClO4 and (b) PEG@COF-5 + LiClO4. (c)
+The occurring frequency, magnitude of each transport mode and their overall contributions to overall Li+ transport at 373 K. Proportions of
+different transport modes at various temperatures for (d) PEG + LiClO4 and (e) PEG@COF-5 + LiClO4. (f) The occurring frequency, magnitude
+of each transport mode and their overall contributions to overall Li+ transport at 263 K. The results in (c,f) depend on the time window used for
+analysis, and their trends are similar at other time windows (see Figure S24). Occurring frequencies of each transport mode of Li+ at additional
+temperatures and [Li]/[EO] ratios are shown in Figures S25−S28. The magnitude and contribution of each transport mode of Li+ at additional
+temperatures are shown in Figure S29.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+4369
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+To understand the microscopic mechanisms by which COF-
+5 influences Li+ transport, we calculated the occurring
+frequency of each Li+ transport mode (f mode, defined as the
+occurrences per second for each transport mode, averaged over
+all Li-ions, see eq S6) and the magnitude of each Li+ transport
+mode (Vmode, defined as the mean square displacement per
+time interval, see eq S7). The product f mode × Vmode represents
+the contribution of each mode to overall Li+ transport.
+
+As can be seen in Figure 6c, at 373 K, the introduction of
+COF-5 increases the occurring frequency of modes 10 and 12
+(movement with/along a single chain) in PEG@COF +
+LiClO4 compared to PEG + LiClO4 by 4.8% and 10.2%,
+respectively. Conversely, the occurring frequency of multichain-associated modes (7, 8, 9, 11 and 13) decrease by
+25.0%−58.2%. This reduction in intermediate coordination
+states likely reduces the probability of cross-chain movement,
+thereby affecting long-range transport.
+
+COF-5 also alters the magnitude of Li+ motion at 373 K.
+Specifically, Vmode increases slightly for modes 6−9 (by 1.0%−
+2.4%) but decreases for modes 10−13 (by 6.8%, 16.0%, 2.8%
+and 6.1%, respectively). Further analysis suggests that the 2D
+COF pores restrict PEG chains motion at high temperatures
+(Figures S30 and S31), thus suppressing the magnitude of
+associated Li+ transport modes.
+
+When both f mode and Vmode are considered, COF-5 enhances
+the contribution of mode 12 (movement along a single chain)
+by 7.0%, while reducing the contributions of modes 7−9
+(interchain hopping), 10 (movement together with a single
+chain), 11 (movement together with multiple chains), and 13
+(movement along multiple chains) by 2.3%−57.8%. Thus,
+COF-5 facilitates Li+ motion along single chains, while
+suppressing interchain hopping required for long-range
+transport, thereby weakening overall Li+ diffusion at high
+temperatures.
+
+It can also be seen from Figure 6c that direct interchain
+hopping (mode 6) exhibits the largest Vmode, yet its low
+frequency renders its contribution to overall Li+ transport
+negligible. Combined with the mechanism that COF-5 reduces
+interchain hopping and suppresses Li+ transport at high
+temperatures, it can be inferred that enhancing Li+
+coordination with multiple chains through molecular design
+may alleviate the confinement of Li+ to single chains, thus
+promoting long-range Li+ transport.
+
+We note that the absolute value of Vmode is affected by the
+time window used in the analysis. Detailed analysis at different
+time windows shows results with similar trends and further
+demonstrate that Li+ motion is more localized at higher
+temperatures (Figure S24).
+
+Temperature significantly impacts the proportions and
+contributions of Li+ transport modes. As shown in Figure
+6d,e, modes 10 and 12 dominate across all temperatures,
+comprising 15.1%−36.9% and 39.7%−69.9%, respectively.
+Lowering the temperature decreases the proportions of
+modes 7, 8, 9 (interchain hopping) and 12 (movement along
+a single chain) in PEG + LiClO4 and PEG@COF + LiClO4 by
+0.3%−22.0% (from 373 to 263 K), while increasing the
+proportions of modes 10, 11, and 13 by 2.9%−18.1%.
+Additional results can be found in Figures S25 and S26.
+
+At a low temperature, the presence of COF-5 enhances the
+proportions of modes 10 and 12 (movement with/along a
+single chain) while reducing modes 11 and 13 (movement
+with/along multiple chains), as can be seen in Figure 6f; this
+effect of 2D COF is similar to that at high temperatures
+
+(Figure 6c). However, at 263 K, COF-5 significantly increases
+Vmode for modes 7−13 (by 32.4%−67.3%), resulting in an
+overall enhancement of Li+ transport.
+
+As the temperature decreases, the proportion and contribution of mode 10 become larger, approaching those of
+mode 12 at 263 K (comparing Figure 6c−f). This indicates a
+stronger role for chain segment motion in Li+ transport at a
+low temperature. Our further analysis showed that COF-5
+promotes PEG chain segment motion at low temperatures (see
+mean square displacements and diffusion coefficients of PEG
+in Figures S30 and S31). The rigid COF-5 structure is
+insensitive to temperature changes and provides free space for
+PEG motion at low temperatures, as shown in Figure S32,
+thereby enhancing Li+ diffusion and making the electrolyte
+more suitable for cold environments.
+
+It should be noted that the Li+ conductivity decreases by
+98.3%−99.7% from 373 to 263 K in both PEO and PEO@
+COF-5. In contrast, the f mode × Vmode of modes 10 and 12 only
+decrease by 69.0%−92.8%. The reduced interchain motion
+(modes 7, 8, and 9, with f mode × Vmode decreasing by 95.0−
+99.3%) further limits Li+ transport at low temperatures. These
+findings highlight again the importance of multichain
+coordination states in Li+ transport.
+
+3. CONCLUSIONS AND OUTLOOK
+In summary, we employed 309 submicrosecond atomistic
+molecular dynamics simulations and successfully unraveled the
+complex mechanisms of Li-ion transport in 2D COF-polymer
+composite electrolytes, marking an important step toward fully
+understanding and rationally developing these increasingly
+utilized materials. Using the classical COF-5 and polyethylene
+glycol composite as a representative system, we meticulously
+designed molecular models to replicate experimental conditions and thoroughly examined the effects of PEG ratios, Lisalt concentrations, and temperature. Our findings provide a
+valuable theoretical reference for the design and development
+of COF-based solid-state electrolytes.
+
+Our results revealed that PEG chains are more stretched
+within COF-5 pores at low concentrations but become
+increasingly entangled at higher concentrations. While PEG
+chains enhance the dissociation and dispersion of Li+ and
+ClO4
+
+−, the 2D COF framework diminishes this effect,
+particularly at elevated temperatures. Li-ions primarily
+coordinate with oxygen atoms in PEG chains, with a
+coordination number of 4−6, while interactions with ClO4
+
+−
+and COF-5 are significantly weaker. These processes exhibit
+competing temperature and Li-salt concentration dependencies, suggesting that ClO4
+
+−indirectly influences Li+ mobility.
+A detailed analysis of Li+-PEG coordination revealed that
+80%−90% of Li-ions coordinate with a single PEG chain, while
+10%−20% form multichain coordination. Compared to pure
+PEG, the presence of COF-5 increases the proportion of
+single-chain coordination and reduces multichain coordination,
+an effect further amplified at higher temperatures.
+
+We identified 13 distinct Li-ion transport modes, covering
+free motion, interchain hopping (hops among chains), vehicle
+motion (movement with chain), and intrachain transport
+(moving along chains). These findings establish a comprehensive theoretical framework for describing Li-ion transport
+in this type of 2D COF-based electrolyte and unravel the
+intricate transport mechanisms within.
+
+At high temperatures (e.g., 373 K), intrachain transport
+dominates, followed by vehicle motion with a single chain and
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+4370
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+transport along multiple chains. Cross-chain movements
+accompany interchain coordination but do not occur as direct
+hops. The presence of COF-5 enhances intrachain transport
+while suppressing PEG chain dynamics and interchain motion,
+resulting in lower Li-ion diffusivity compared to pure PEG.
+
+In contrast, at low temperatures (e.g., 263 K), vehicle
+motion becomes significant, with reduced contributions from
+intrachain and interchain transport. The rigid COF-5 framework preserves free volume, facilitating faster chain motion and
+enhancing all Li-ion transport modes. This leads to higher Liion diffusivity in the composite electrolyte compared to pure
+PEG and reduces the temperature dependence of ionic
+conductivity, making this composite electrolyte advantageous
+for low-temperature applications. It is anticipated that the
+framework of the other 2D COFs could function by similar
+mechanisms, explaining their widely observed temperature
+dependence of ionic conductivities. It is also possible that
+other types of porous frameworks may work in a similar way,
+although the degrees require further investigation. For
+instance, the kinetics of MOFs or amorphous porous
+frameworks may differ significantly from those of 2D COFs.
+Further studies are necessary to reveal the ion transport
+mechanisms in electrolytes based on these materials.
+
+Considering the role of 2D COF framework discovered in
+this work, tuning the rigidity of the molecular structure and its
+interaction with polymer chains represents promising path to
+explore in the future. For example, molecular engineering of
+2D COF-polymer composite electrolytes can focus on
+optimizing the mechanical robustness of the 2D COF
+framework and increasing intermediate Li-ion coordination
+states. These will enhance chain dynamics, promote crosschain transport and prevent localized ion trapping, thereby
+facilitating fast ion motion in cold environments.
+
+We note that we have mainly modeled well-mixed 2D COF
+single crystals and polymer, while inferior material quality is
+present and phase segregation may occur experimentally. Here,
+our calculations suggest that higher ionic conductivities can be
+achieved than those measured on fabricated samples. This
+suggests that crystal quality and morphological control may be
+critical to improve the performance of these solid-state
+electrolytes.
+
+4. SIMULATION METHODS
+
+We first constructed a 2 × 2 × 20 COF-5 supercell, comprising 160
+hexahydroxy triphenylene and 240 diboronic acid units. The initial
+interlayer distance was set to 3.46 Å15. LiClO4 and PEG are blended
+into the system using the packmol package.72 Atomic charges were
+determined using the ChelpG method73 at the ωB97Xd/6-31G(d,p)
+level.74 The charges for Li+ and ClO4
+
+−were scaled by 0.7 to account
+for the polarization effect.9,75
+
+All MD simulations were performed using the GROMACS
+(2023.1) software.76 Electrostatic interactions were treated using
+the smooth particle-mesh Ewald method.77 The time step was set to 1
+fs. Velocity rescaling78 and Nose−Hoover79 thermostats were used for
+equilibration and production runs, respectively. The Berendsen
+Barostat80 (τP = 2.5 ps) was applied in the equilibration run. The
+short-range van der Waals interaction81 was truncated at 14 Å.
+Dispersion corrections82 were applied to energy and pressure. A
+leapfrog integrator83 had been used to evolve the atomic coordination.
+All systems were first equilibrated at 473 K for 200 ns at NPT
+conditions and subsequently cooled to the target temperature within
+10 ns. Following cooling, simulations continued under NPT
+conditions for 200 ns, and an additional 100 ns under NVT
+conditions was conducted for analysis. Details of the data analysis can
+be found in the Supporting Information.
+
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.chemmater.5c00310.
+
+List of all modeled systems, additional computational
+details, additional results on radial distribution functions,
+coordination numbers, diffusion coefficients, frequencies
+and amplitudes of ion transport modes at different time
+windows (PDF)
+■AUTHOR INFORMATION
+
+Corresponding Authors
+
+Hanyin Zhang −Key Laboratory of Advanced Display and
+
+System Applications, Ministry of Education, Shanghai
+University, Shanghai 200072, China; Email: zhanghanyin@
+shu.edu.cn
+Haoyuan Li −School of Microelectronics, Shanghai University,
+
+Shanghai 201800, China; Key Laboratory of Advanced
+Display and System Applications, Ministry of Education,
+Shanghai University, Shanghai 200072, China;
+
+orcid.org/0000-0002-2469-5842; Email: lihaoyuan@
+shu.edu.cn
+
+Author
+
+Yize Jiang −School of Microelectronics, Shanghai University,
+
+Shanghai 201800, China;
+orcid.org/0009-0008-3353-
+1701
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.chemmater.5c00310
+
+Author Contributions
+Y. Z. Jiang conducted molecular dynamics calculations,
+analyzed the data, and contributed to writing the manuscript.
+H. Y. Zhang and H. Y. Li conceived the idea, analyzed the data,
+and contributed to writing the manuscript. H. Y. Li supervised
+the project.
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+This work was supported by the National Natural Science
+Foundation of China (grant number: 22103053) and the
+Shanghai Technical Service Center of Science and Engineering
+Computing at Shanghai University.
+■REFERENCES
+
+(1) Armand, M.; Tarascon, J. M. Building better batteries. Nature
+2008, 451 (7179), 652−657.
+(2) Lu, J.; Chen, Z.; Ma, Z.; Pan, F.; Curtiss, L. A.; Amine, K. The
+role of nanotechnology in the development of battery materials for
+electric vehicles. Nat. Nanotechnol. 2016, 11 (12), 1031−1038.
+
+(3) Diouf, B.; Pode, R. Potential of lithium-ion batteries in
+renewable energy. Renewable Energy 2015, 76, 375−380.
+
+(4) Hubble, D.; Brown, D. E.; Zhao, Y.; Fang, C.; Lau, J.;
+McCloskey, B. D.; Liu, G. Liquid electrolyte development for lowtemperature lithium-ion batteries. Energy Environ. Sci. 2022, 15 (2),
+550−578.
+(5) Chen, Z.; Wang, K.; Pei, P.; Zuo, Y.; Wei, M.; Wang, H.; Zhang,
+P.; Shang, N. Advances in electrolyte safety and stability of ion
+batteries under extreme conditions. Nano Res. 2023, 16 (2), 2311−
+2324.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+4371
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(6) Lim, J. J. N.; Lim, G. J. H.; Cai, Y.; Chua, R.; Guo, Y.; Yan, Y.;
+Srinivasan, M. Electrolyte designs for safer Lithium-ion and Lithiummetal Batteries. J. Mater. Chem. A 2023, 11 (42), 22688−22717.
+
+(7) Chen, R.; Li, Q.; Yu, X.; Chen, L.; Li, H. Approaching Practically
+Accessible Solid-State Batteries: Stability Issues Related to Solid
+Electrolytes and Interfaces. Chem. Rev. 2020, 120 (14), 6820−6877.
+
+(8) Hao, S.-M.; Liang, S.; Sewell, C. D.; Li, Z.; Zhu, C.; Xu, J.; Lin,
+Z. Lithium-Conducting Branched Polymers: New Paradigm of Solid-
+State Electrolytes for Batteries. Nano Lett. 2021, 21 (18), 7435−7447.
+
+(9) Zhang, H.; Li, H. Lithium-ion distribution and motion in twodimensional covalent organic frameworks: the example of TAPB-PDA
+COF. J. Mater. Chem. C 2022, 10 (37), 13834−13843.
+
+(10) Gao, Z.; Liu, Q.; Zhao, G.; Sun, Y.; Guo, H. Covalent organic
+frameworks for solid-state electrolytes of lithium metal batteries. J.
+Mater. Chem. A 2022, 10 (14), 7497−7516.
+
+(11) Haldar, S.; Schneemann, A.; Kaskel, S. Covalent Organic
+Frameworks as Model Materials for Fundamental and Mechanistic
+Understanding of Organic Battery Design Principles. J. Am. Chem. Soc.
+2023, 145 (25), 13494−13513.
+(12) Dantas, R.; Ribeiro, C.; Souto, M. Organic electrodes based on
+redox-active covalent organic frameworks for lithium batteries. Chem.
+Commun. 2023, 60 (2), 138−149.
+
+(13) Geng, K.; He, T.; Liu, R.; Dalapati, S.; Tan, K. T.; Li, Z.; Tao,
+S.; Gong, Y.; Jiang, Q.; Jiang, D. Covalent Organic Frameworks:
+Design, Synthesis, and Functions. Chem. Rev. 2020, 120 (16), 8814−
+8933.
+(14) Diercks, C. S.; Yaghi, O. M. The atom, the molecule, and the
+covalent organic framework. Science 2017, 355 (6328), No. eaal1585.
+
+(15) Côté, A. P.; Benin, A. I.; Ockwig, N. W.; O'Keeffe, M.; Matzger,
+A. J.; Yaghi, O. M. Porous, Crystalline, Covalent Organic Frameworks.
+Science 2005, 310 (5751), 1166−1170.
+
+(16) Vazquez-Molina, D. A.; Mohammad-Pour, G. S.; Lee, C.;
+Logan, M. W.; Duan, X.; Harper, J. K.; Uribe-Romo, F. J.
+Mechanically Shaped Two-Dimensional Covalent Organic Frameworks Reveal Crystallographic Alignment and Fast Li-Ion Conductivity. J. Am. Chem. Soc. 2016, 138 (31), 9767−9770.
+
+(17) Sheng, L.; Wang, L.; Wang, J.; Xu, H.; He, X. Accelerated
+lithium-ion conduction in covalent organic frameworks. Chem.
+Commun. 2020, 56 (72), 10465−10468.
+
+(18) Alcoutlabi, M.; McKenna, G. B. Effects of confinement on
+material behaviour at the nanometre size scale. J. Phys.: Condens.
+Matter 2005, 17 (15), R461−R524.
+
+(19) Chaban, V. V.; Kalugin, O. N. Structure and dynamics in
+methanol and its lithium ion solution confined by carbon nanotubes.
+J. Mol. Liq. 2009, 145 (3), 145−151.
+
+(20) Uemura, T.; Yanai, N.; Kitagawa, S. Polymerization reactions in
+porous coordination polymers. Chem. Soc. Rev. 2009, 38 (5), 1228−
+1236.
+(21) Ellison, M. D.; Menges, S.; Nebel, L.; D'Arcangelo, G.; Kramer,
+A.; Drahushuk, L.; Benck, J.; Shimizu, S.; Strano, M. S. Electrokinetic
+Transport of Methanol and Lithium Ions Through a 2.25-nm-
+Diameter Carbon Nanotube Nanopore. J. Phys. Chem. C 2017, 121
+(3), 2005−2013.
+
+(22) Xu, K. Nonaqueous Liquid Electrolytes for Lithium-Based
+Rechargeable Batteries. Chem. Rev. 2004, 104 (10), 4303−4418.
+
+(23) Zhang, K.; Zhang, B.; Weng, M.; Zheng, J.; Li, S.; Pan, F.
+Lithium ion diffusion mechanism in covalent organic framework
+based solid state electrolyte. Phys. Chem. Chem. Phys. 2019, 21 (19),
+9883−9888.
+(24) Guo, Z.; Zhang, Y.; Dong, Y.; Li, J.; Li, S.; Shao, P.; Feng, X.;
+Wang, B. Fast Ion Transport Pathway Provided by Polyethylene
+Glycol Confined in Covalent Organic Frameworks. J. Am. Chem. Soc.
+2019, 141 (5), 1923−1927.
+(25) Zhang, G.; Hong, Y.; Nishiyama, Y.; Bai, S.; Kitagawa, S.;
+Horike, S. Accumulation of Glassy Poly(ethylene oxide) Anchored in
+a Covalent Organic Framework as a Solid-State Li+ Electrolyte. J. Am.
+Chem. Soc. 2019, 141 (3), 1227−1234.
+
+(26) Jia, B.; Yu, H.; Wang, Z.; Yao, C.; Xie, W.; Jiang, N.; Zhang, S.;
+Xu, Y.-H.; Sun, H.; Huang, N. Covalent Organic Framework/
+
+Aluminum Oxide Composite Nanosheets as a Separator for High-
+Performance Lithium−Sulfur Batteries. ACS Appl. Polym. Mater.
+2024, 6 (10), 5910−5919.
+(27) Du, Y.; Yang, H.; Whiteley, J. M.; Wan, S.; Jin, Y.; Lee, S.-H.;
+Zhang, W. Ionic Covalent Organic Frameworks with Spiroborate
+Linkage. Angew. Chem., Int. Ed. 2016, 55 (5), 1737−1741.
+
+(28) Dong, D.; Zhang, H.; Zhou, B.; Sun, Y.; Zhang, H.; Cao, M.; Li,
+J.; Zhou, H.; Qian, H.; Lin, Z.; Chen, H. Porous covalent organic
+frameworks for high transference number polymer-based electrolytes.
+Chem. Commun. 2019, 55 (10), 1458−1461.
+
+(29) Yang, J.; Lin, C.; Wang, Y.; Xu, Y.; Pham, D. T.; Meng, X.;
+Tran, K. V.; Cao, S.; Kardjilov, N.; Hilger, A.; Epping, J. D.; Manke, I.;
+Thomas, A.; Lu, Y. Enhancing ionic conductivity and suppressing Li
+dendrite formation in lithium batteries using a vinylene-linked
+covalent organic framework solid polymer electrolyte. J. Mater.
+Chem. A 2024, 12 (3), 1694−1702.
+
+(30) Wang, Y.; Zhang, K.; Jiang, X.; Liu, Z.; Bian, S.; Pan, Y.; Shan,
+Z.; Wu, M.; Xu, B.; Zhang, G. Branched Poly(ethylene glycol)-
+Functionalized Covalent Organic Frameworks as Solid Electrolytes.
+ACS Appl. Energy Mater. 2021, 4 (10), 11720−11725.
+
+(31) Liu, Z.; Zhang, K.; Huang, G.; Xu, B.; Hong, Y.; Wu, X.;
+Nishiyama, Y.; Horike, S.; Zhang, G.; Kitagawa, S. Highly Processable
+Covalent Organic Framework Gel Electrolyte Enabled by Side-Chain
+Engineering for Lithium-Ion Batteries. Angew. Chem., Int. Ed. 2022, 61
+(2), No. e202110695.
+
+(32) Zhang, J.; Luo, D.; Xiao, H.; Zhao, H.; Ding, B.; Dou, H.;
+Zhang, X. Post-synthetic Covalent Organic Framework to Improve
+the Performance of Solid-State Li+ Electrolytes. ACS Appl. Mater.
+Interfaces 2023, 15 (29), 34704−34710.
+
+(33) Li, J.; Jing, X.; Li, Q.; Li, S.; Gao, X.; Feng, X.; Wang, B. Bulk
+COFs and COF nanosheets for electrochemical energy storage and
+conversion. Chem. Soc. Rev. 2020, 49 (11), 3565−3604.
+
+(34) Chen, H.; Tu, H.; Hu, C.; Liu, Y.; Dong, D.; Sun, Y.; Dai, Y.;
+Wang, S.; Qian, H.; Lin, Z.; Chen, L. Cationic Covalent Organic
+Framework Nanosheets for Fast Li-Ion Conduction. J. Am. Chem. Soc.
+2018, 140 (3), 896−899.
+(35) Jeong, K.; Park, S.; Jung, G. Y.; Kim, S. H.; Lee, Y.-H.; Kwak, S.
+K.; Lee, S. Y. Solvent-Free, Single Lithium-Ion Conducting Covalent
+Organic Frameworks. J. Am. Chem. Soc. 2019, 141 (14), 5880−5885.
+
+(36) Hu, Y.; Dunlap, N.; Wan, S.; Lu, S.; Huang, S.; Sellinger, I.;
+Ortiz, M.; Jin, Y.; Lee, S.; Zhang, W. Crystalline Lithium Imidazolate
+Covalent Organic Frameworks with High Li-Ion Conductivity. J. Am.
+Chem. Soc. 2019, 141 (18), 7518−7525.
+
+(37) Liang, X.; Tian, Y.; Yuan, Y.; Kim, Y. Ionic Covalent Organic
+Frameworks for Energy Devices. Adv. Mater. 2021, 33 (52), 2105647.
+
+(38) Zhang, D.; Meng, X.; Hou, W.; Hu, W.; Mo, J.; Yang, T.;
+Zhang, W.; Fan, Q.; Liu, L.; Jiang, B.; Chu, L.; Li, M. Solid polymer
+electrolytes: Ion conduction mechanisms and enhancement strategies.
+Nano Res. Energy 2023, 2 (2), No. e9120050.
+
+(39) Xie, Z.; Wang, B.; Yang, Z.; Yang, X.; Yu, X.; Xing, G.; Zhang,
+Y.; Chen, L. Stable 2D Heteroporous Covalent Organic Frameworks
+for Efficient Ionic Conduction. Angew. Chem., Int. Ed. 2019, 58 (44),
+15742−15746.
+(40) Liu, Z.; Zhang, K.; Huang, G.; Bian, S.; Huang, Y.; Jiang, X.;
+Pan, Y.; Wang, Y.; Xia, X.; Xu, B.; Zhang, G. Lithium-ion transport in
+covalent organic framework membrane. Chem. Eng. J. 2022, 433,
+133550.
+(41) Wang, J.; Qin, W.; Zhu, X.; Teng, Y. Covalent organic
+frameworks (COF)/CNT nanocomposite for high performance and
+wide operating temperature lithium−sulfur batteries. Energy 2020,
+199, 117372.
+(42) Yan, D.; Song, L.; Kang, F.; Mo, X.; Lv, Y.; Sun, J.; Tang, H.;
+Zhou, X.; Zhang, Q. In Situ Growth of Covalent Organic Frameworks
+on Carbon Nanotubes for High-Performance Potassium-Ion Batteries.
+Angew. Chem., Int. Ed. 2025, 64, No. e202422851.
+
+(43) Loo, K. L.; Ho, J. W.; Chung, C.-H.; Moon, M.-W.; Yoo, P. J.
+Ion-transporting channel-embedded MOF-in-COF structures as
+composite quasi-solid electrolytes with highly enhanced electrochemical properties. J. Mater. Chem. A 2024, 12 (13), 7875−7885.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+4372
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(44) Wei, C.; Wang, Y.; Zhang, Y.; Tan, L.; Qian, Y.; Tao, Y.; Xiong,
+S.; Feng, J. Flexible and stable 3D lithium metal anodes based on selfstanding MXene/COF frameworks for high-performance lithiumsulfur batteries. Nano Res. 2021, 14 (10), 3576−3584.
+
+(45) Li, Y.; Chen, J.; Cai, P.; Wen, Z. An electrochemically
+neutralized energy-assisted low-cost acid-alkaline electrolyzer for
+energy-saving electrolysis hydrogen generation. J. Mater. Chem. A
+2018, 6 (12), 4948−4954.
+(46) Chen, J.; Zhang, J.; Wang, X.; Fu, N.; Yang, Z. Fast ion
+conduction assisted by covalent organic frameworks in poly(ethylene
+oxide)-based composite electrolyte enabling high-energy and strongstability all-solid-state lithium metal batteries. Electrochim. Acta 2023,
+449, 142267.
+(47) Liu, X.; Liang, Q.; Chen, L.; Tang, J.; Liu, J.; Tang, M.; Wang,
+Z. PEO-Based Solid-State Electrolytes Reinforced by High Strength,
+Interconnected MOF Networks. ACS Appl. Energy Mater. 2023, 6 (9),
+4881−4891.
+(48) Liu, X.; Wang, S.; Liu, S.; Liu, C.; Li, X.; Wu, J.; Li, D.; Xu, S.;
+Liu, C.; Lai, W.-Y. Polyimide covalent organic frameworks as efficient
+solid-state Li+ electrolytes. Sci. China Chem. 2024, 67, 1647−1652.
+
+(49) Niu, C.; Luo, W.; Dai, C.; Yu, C.; Xu, Y. High-Voltage-Tolerant
+Covalent Organic Framework Electrolyte with Holistically Oriented
+Channels for Solid-State Lithium Metal Batteries with Nickel-Rich
+Cathodes. Angew. Chem., Int. Ed. 2021, 60 (47), 24915−24923.
+
+(50) Wen, Y.; Ding, J.; Yang, Y.; Lan, X.; Liu, J.; Hu, R.; Zhu, M.
+Introducing NO3−into Carbonate-Based Electrolytes via Covalent
+Organic Framework to Incubate Stable Interface for Li-Metal
+Batteries. Adv. Funct. Mater. 2022, 32 (15), 2109377.
+
+(51) Kartha, T. R.; Mallik, B. S. Revisiting LiClO4 as an electrolyte
+for Li-ion battery: Effect of aggregation behavior on ion-pairing
+dynamics and conductance. J. Mol. Liq. 2020, 302, 112536.
+
+(52) Cheng, L.; Deng, Y.; Huang, J.; Zhang, Z.; Duan, H.; Kim, Y.;
+Wang, Y. Atomistic Transport Mechanisms in Lithium Salt-Doped
+Ionic Covalent Organic Framework Electrolytes. Batteries Supercaps
+2024, 8, No. e202400580.
+(53) Zhang, H.; Geng, Y.; Huang, J.; Wang, Z.; Du, K.; Li, H.
+Charge and mass transport mechanisms in two-dimensional covalent
+organic frameworks (2D COFs) for electrochemical energy storage
+devices. Energy Environ. Sci. 2023, 16 (3), 889−951.
+
+(54) Hao, D.; Zhang, J.; Lu, H.; Leng, W.; Ge, R.; Dai, X.; Gao, Y.
+Fabrication of a COF-5 membrane on a functionalized α-Al2O3
+ceramic support using a microwave irradiation method. Chem.
+Commun. 2014, 50 (12), 1462−1464.
+
+(55) Li, H.; Chavez, A. D.; Li, H.; Li, H.; Dichtel, W. R.; Bredas, J.-L.
+Nucleation and Growth of Covalent Organic Frameworks from
+Solution: The Example of COF-5. J. Am. Chem. Soc. 2017, 139 (45),
+16310−16318.
+(56) Castano, I.; Evans, A. M.; Reis, R. d.; Dravid, V. P.; Gianneschi,
+N. C.; Dichtel, W. R. Mapping Grains, Boundaries, and Defects in 2D
+Covalent Organic Framework Thin Films. Chem. Mater. 2021, 33 (4),
+1341−1352.
+(57) Dighe, A. V.; Bhawnani, R. R.; Podupu, P. K. R.; Dandu, N. K.;
+Ngo, A. T.; Chaudhuri, S.; Singh, M. R. Microkinetic insights into the
+role of catalyst and water activity on the nucleation, growth, and
+dissolution during COF-5 synthesis. Nanoscale 2023, 15 (21), 9329−
+9338.
+(58) Tian, J.; Treaster, K. A.; Xiong, L.; Wang, Z.; Evans, A. M.; Li,
+H. Taming Two-Dimensional Polymerization by a Machine-Learning
+Discovered Crystallization Model. Angew. Chem., Int. Ed. 2024, 63
+(39), No. e202408937.
+
+(59) Molinari, N.; Mailoa, J. P.; Kozinsky, B. Effect of Salt
+Concentration on Ion Clustering and Transport in Polymer Solid
+Electrolytes: A Molecular Dynamics Study of PEO−LiTFSI. Chem.
+Mater. 2018, 30 (18), 6298−6306.
+
+(60) Kang, P.; Wu, L.; Chen, D.; Su, Y.; Zhu, Y.; Lan, J.; Yang, X.;
+Sui, G. Dynamical Ion Association and Transport Properties in PEO−
+LiTFSI Electrolytes: Effect of Salt Concentration. J. Phys. Chem. B
+2022, 126 (24), 4531−4542.
+
+(61) Xiong, Z.; Wang, Z.; Zhou, W.; Liu, Q.; Wu, J.-F.; Liu, T.-H.;
+Xu, C.; Liu, J. 4.2V polymer all-solid-state lithium batteries enabled by
+high-concentration PEO solid electrolytes. Energy Storage Mater.
+2023, 57, 171−179.
+(62) Jorgensen, W. L.; Maxwell, D. S.; Tirado-Rives, J. Development
+and Testing of the OPLS All-Atom Force Field on Conformational
+Energetics and Properties of Organic Liquids. J. Am. Chem. Soc. 1996,
+118 (45), 11225−11236.
+(63) Li, H.; Brédas, J.-L. Impact of Structural Defects on the Elastic
+Properties of Two-Dimensional Covalent Organic Frameworks (2D
+COFs) under Tensile Stress. Chem. Mater. 2021, 33 (12), 4529−
+4540.
+(64) Li, H.; Brédas, J.-L. Nanoscrolls Formed from Two-Dimensional Covalent Organic Frameworks. Chem. Mater. 2019, 31 (9),
+3265−3273.
+(65) Sajid, H. Effect of interlayer slipping on the geometric, thermal
+and adsorption properties of 2D covalent organic frameworks: a
+comprehensive review based on computational modelling studies.
+Phys. Chem. Chem. Phys. 2024, 26 (11), 8577−8603.
+
+(66) Lv, Y.; Ruan, C. Molecular dynamics simulation of nonisothermal crystallization of a single polyethylene chain and short
+polyethylene chains based on OPLS force field. E-Polymers 2022, 22
+(1), 136−146.
+
+(67) Gorecki, W.; Andreani, R.; Berthier, C.; Armand, M.; Mali, M.;
+Roos, J.; Brinkmann, D. NMR, DSC, and conductivity study of a
+poly(ethylene oxide) complex electrolyte: PEO(LiClO4)x. Solid State
+Ionics 1986, 18−19, 295−299.
+
+(68) Borodin, O.; Smith, G. D. Mechanism of Ion Transport in
+Amorphous Poly(ethylene oxide)/LiTFSI from Molecular Dynamics
+Simulations. Macromolecules 2006, 39 (4), 1620−1629.
+
+(69) Timachova, K.; Watanabe, H.; Balsara, N. P. Effect of
+Molecular Weight and Salt Concentration on Ion Transport and
+the Transference Number in Polymer Electrolytes. Macromolecules
+2015, 48 (21), 7882−7888.
+(70) Zheng, Q.; Pesko, D. M.; Savoie, B. M.; Timachova, K.; Hasan,
+A. L.; Smith, M. C.; Miller, T. F. I.; Coates, G. W.; Balsara, N. P.
+Optimizing Ion Transport in Polyether-Based Electrolytes for Lithium
+Batteries. Macromolecules 2018, 51 (8), 2847−2858.
+
+(71) Maitra, A.; Heuer, A. Cation Transport in Polymer Electrolytes:
+A Microscopic Approach. Phys. Rev. Lett. 2007, 98 (22), 227802.
+
+(72) Martínez, L.; Andrade, R.; Birgin, E. G.; Martínez, J. M.
+PACKMOL: A package for building initial configurations for
+molecular dynamics simulations. J. Comput. Chem. 2009, 30 (13),
+2157−2164.
+(73) Breneman, C. M.; Wiberg, K. B. Determining atom-centered
+monopoles from molecular electrostatic potentials. The need for high
+sampling density in formamide conformational analysis. J. Comput.
+Chem. 1990, 11 (3), 361−373.
+
+(74) Chai, J.-D.; Head-Gordon, M. Long-range corrected hybrid
+density functionals with damped atom−atom dispersion corrections.
+Phys. Chem. Chem. Phys. 2008, 10 (44), 6615−6620.
+
+(75) Gudla, H.; Zhang, C.; Brandell, D. Effects of Solvent Polarity
+on Li-ion Diffusion in Polymer Electrolytes: An All-Atom Molecular
+Dynamics Study with Charge Scaling. J. Phys. Chem. B 2020, 124
+(37), 8124−8131.
+
+(76) Pronk, S.; Páll, S.; Schulz, R.; Larsson, P.; Bjelkmar, P.;
+Apostolov, R.; Shirts, M. R.; Smith, J. C.; Kasson, P. M.; van der
+Spoel, D.; Hess, B.; Lindahl, E. GROMACS 4.5: a high-throughput
+and highly parallel open source molecular simulation toolkit.
+Bioinformatics 2013, 29 (7), 845−854.
+
+(77) Essmann, U.; Perera, L.; Berkowitz, M. L.; Darden, T.; Lee, H.;
+Pedersen, L. G. A smooth particle mesh Ewald method. J. Chem. Phys.
+1995, 103 (19), 8577−8593.
+(78) Bussi, G.; Donadio, D.; Parrinello, M. Canonical sampling
+through velocity rescaling. J. Chem. Phys. 2007, 126 (1), 014101.
+
+(79) Hoover, W. G. Canonical dynamics: Equilibrium phase-space
+distributions. Phys. Rev. A 1985, 31 (3), 1695−1697.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+4373
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026
+
+(80) Parrinello, M.; Rahman, A. Polymorphic transitions in single
+crystals: A new molecular dynamics method. J. Appl. Phys. 1981, 52
+(12), 7182−7190.
+
+(81) Halgren, T. A. The representation of van der Waals (vdW)
+interactions in molecular mechanics force fields: potential form,
+combination rules, and vdW parameters. J. Am. Chem. Soc. 1992, 114
+(20), 7827−7843.
+
+(82) Jablonka, K. M.; Ongari, D.; Smit, B. Applicability of Tail
+Corrections in the Molecular Simulations of Porous Materials. J.
+Chem. Theory Comput. 2019, 15 (10), 5635−5641.
+
+(83) Chen, J. The Development and Comparison of Molecular
+Dynamics Simulation and Monte Carlo Simulation. IOP Conf. Ser.:
+Earth Environ. Sci. 2018, 128 (1), 012110.
+
+Chemistry of Materials
+pubs.acs.org/cm
+Article
+
+https://doi.org/10.1021/acs.chemmater.5c00310
+
+Chem. Mater. 2025, 37, 4363−4374
+4374
+
+Downloaded from pubs.​acs.​org/​cmatex/​article-pdf/​37/​12/​4363/​41188140/​cm5c00310.​pdf by HONG KONG POLYTECHNIC UNIV user on 30 November 2026

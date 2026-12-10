@@ -1,0 +1,861 @@
+Bioinspired Iron Porphyrin Covalent Organic Frameworks-Based
+Nanozymes Sensor Array: Machine Learning-Assisted Identification
+and Detection of Thiols
+Cong Hu, Wen Xie, Jin Liu, Yajing Zhang, Ying Sun, Zongwei Cai, and Zian Lin*
+Cite This: ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+Read Online
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+ABSTRACT: Given the crucial role of thiols in maintaining normal
+physiological functions, it is essential to establish a high-throughput and
+sensitive analytical method to identify and quantify various thiols accurately.
+Inspired by the iron porphyrin active center of natural horseradish peroxidase
+(HRP), we designed and synthesized two iron porphyrin covalent organic
+frameworks (Fe-COF-H and Fe-COF-OH) with notable peroxidase-like
+(POD) activity, capable of catalyzing 3,3′,5,5′-tetramethylbenzidine (TMB)
+into oxidized TMB with three distinct absorption peaks. Based on these, a
+six-channel nanozyme colorimetric sensor array was constructed, which could
+map the specific fingerprints of various thiols. Subsequently, machine
+learning techniques, including supervised learning with linear discriminant
+analysis (LDA), decision trees (DT) and artificial neural networks (ANN),
+unsupervised learning with hierarchical cluster analysis (HCA), and ensemble
+learning with random forests (RF), were used for precise identification of thiols in complex systems, with a detection limit as low as
+50 nM. Significantly, the sensor array demonstrated strong potential for practical applications, including analyzing homocysteine
+(Hcy) in human serum, mercaptoacetic acid (TGA) in depilatory creams, and glutathione (GSH) in cell lysates, thereby showing
+promise for use in disease diagnosis.
+KEYWORDS: biomimetic strategy, iron porphyrin covalent organic frameworks, nanozymes sensor array, machine learning, thiols
+■INTRODUCTION
+Thiols, including glutathione (GSH), cysteine (Cys), and
+homocysteine (Hcy), are organic compounds containing
+sulfhydryl groups that play critical roles in various physiological
+processes.1 GSH, for instance, is a key intracellular antioxidant
+that directly neutralizes free radicals, thereby protecting cells
+from oxidative stress.2,3 Cys contributes not only as a building
+block of proteins but also in maintaining their structural
+integrity and functional capacity.4 Another important biothiol
+is Hcy, which may cause cardiovascular disease and other
+health problems at high concentrations in the body.5
+Mercaptoacetic acid (TGA), also a type of thiols, is extensively
+utilized in the cosmetic industry, particularly in perm solutions
+and depilatory creams, due to its ability to disrupt disulfide
+bonds in hair keratin. However, prolonged exposure to TGA is
+suspected to pose carcinogenic risks.6 Therefore, it is crucial to
+develop simple and sensitive methods for thiol detection.
+In 2024, Liu et al. developed a real-time thiols detection
+system that integrated a chemiluminescent probe for thiols
+with a hand-held detection device.7 Currently, most spectro-
+scopic methods for detecting thiols rely on “key-lock” model
+sensors,8−10 similar to those described above. In contrast,
+sensor arrays inspired by mammalian olfactory and gustatory
+systems employ multipoint and multiangle data collection to
+analyze various parameters in complex matrices.11 Particularly,
+colorimetric sensor arrays offer clear visual outputs without
+expensive instruments like chromatography or mass spectrom-
+etry, as color changes can be qualitatively and quantitatively
+assessed using just the naked eye or a simple spectropho-
+tometer.12,13 Excitingly, the integration of machine learning
+techniques significantly enhances the capabilities of colori-
+metric sensor arrays, allowing for complex data processing that
+generates unique fingerprints for each analyte, thereby
+facilitating the identification and detection of multiple
+substances. For example, Zheng et al. accurately distinguished
+three biothiols using principal component analysis (PCA) and
+hierarchical cluster analysis (HCA) based on metal ion-doped
+carbon dots.14 Niu’s group differentiated artificially ripened
+from naturally ripened fruits utilizing linear discriminant
+analysis (LDA) and HCA, leveraging the superior enzyme-
+Received:
+October 23, 2024
+Revised:
+December 3, 2024
+Accepted:
+December 4, 2024
+Published: December 12, 2024
+Research Article
+www.acsami.org
+© 2024 American Chemical Society
+71048
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+like activity of porous single-atom iron.15 Current machine
+learning algorithms employed in these arrays primarily focus
+on unsupervised methods such as PCA and HCA, as well as
+supervised techniques like LDA. In fact, other methods, such as
+decision trees (DT), which provide intuitive discrimination of
+different components, can also be applied to colorimetric
+sensor arrays. The combination of multiple methods can
+shorten training time and improve learning efficiency, leading
+to more accurate assessments of sensor array performance.16
+Nanozymes are artificial nanomaterials that exhibit enzyme-
+like catalytic activity.17 Compared to natural enzymes,
+nanozymes offer greater stability and can maintain catalytic
+function across various temperatures and pH levels. For
+instance, Cheng et al. used the colorimetric detection of GSH
+by the photoregulated oxidase-like activity of pyridine covalent
+organic frameworks (COFs).18 The material has good
+structural stability in buffers with different pH values and in
+NaCl solutions of varying concentrations. Most COFs-based
+Figure 1. (a) Synthesis process and structure of porphyrin COFs and Fe-COFs. Experimental and simulated PXRD patterns of (b) COF-H and (c)
+COF-OH. (d) FT-IR spectra of Tph, PA, DHA, COF-H, and COF-OH. (e) Solid-state 13C CP-MAS NMR spectra of COF-H and COF-OH. (f)
+XPS spectra of Fe-COF-H and Fe-COF-OH. (g) Zeta potential of COF-H, Fe-COF-H, COF-OH, and Fe-COF-OH.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+71049
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+nanozyme sensors similarly require external light sources for
+activation, and their enzyme-like activity typically falls short of
+that of natural enzymes. Therefore, mimicking the structure
+and catalytic mechanisms of natural enzymes is considered an
+effective strategy to enhance nanozyme efficiency.2,19 For-
+tunately, Metal covalent organic frameworks (MCOFs)
+combine the excellent thermal and chemical stability of
+COFs with the high catalytic activity of MOFs by emulating
+the metal nodes found in natural enzyme active centers, which
+endows MCOFs with significant potential for enzyme-like
+catalytic reactions.
+Herein, inspired by the iron porphyrin active center of
+natural horseradish peroxidase (HRP), we designed and
+synthesized two iron porphyrin covalent organic frameworks
+(Fe-COF-H and Fe-COF-OH). Leveraging their outstanding
+peroxidase-like (POD-like) activity, a six-channel nanozyme
+colorimetric sensor array was constructed and further
+converted into an intuitive two-dimensional (2D) map using
+machine learning techniques such as LDA, DT, random forests
+(RF), artificial neural network (ANN), and HCA to identify
+the thiols in multiple and complex systems accurately. To
+assess the practical feasibility of the sensor array, it was
+successfully applied to differentiate cardiovascular disease
+patients by detecting varying levels of Hcy in serum samples.
+It also distinguished between different types of depilatory
+creams and identified normal and cancerous cells based on
+GSH levels. This work demonstrates a simple, rapid, high-
+throughput nanozyme sensor array capable of highly sensitive
+thiol analysis, with significant potential for clinical applications
+in disease detection and diagnosis, and also provides new ideas
+for sensor arrays based on bioinspired framework materials.
+■EXPERIMENTS SECTION
+Synthesis of Porphyrin-COFs. Synthesis of COF-OH: COF-OH
+was synthesized according to the previous report.20 2,5-dihydroxyter-
+ephthalaldehyde (DHA) (13.3 mg, 0.08 mmol) and 5,10,15,20-
+tetrakis(4-aminophenyl)porphyrin (Tph) (27.0 mg, 0.04 mmol) were
+added in a 10 mL pyrex tube with a solvent of o-dichlorobenzene (o-
+DCB), n-butyl alcohol (n-BuOH), and 6 M acetic acid (HAc)
+(15:15:2 v/v/v, 3.2 mL). After 5 min sonication and then degassing
+with three freeze-pump-thaw cycles, the tube was sealed and heated at
+120 °C for 3 days. After cooling down to room temperature, the
+resulting powder was collected by centrifugation and washed three
+times with anhydrous tetrahydrofuran (THF) and acetone,
+respectively. The solid was collected by centrifugation and dried
+under vacuum at 60 °C for 24 h to obtain COF-OH.
+COF-H was synthesized similarly to COF-OH. Terephthalalde-
+hyde (PA) (10.8 mg, 0.08 mmol) and Tph (27.0 mg, 0.04 mmol)
+were added in a 10 mL pyrex tube with a solvent of ethanol (EtOH)
+and mesitylene (Mes), and 6 M acetic acid (HAc) (15:15:2 v/v/v, 3.2
+mL).
+Synthesis of Fe-COFs. Porphyrin-COFs (50 mg) were dispersed
+in a 25 mL ethanol solution containing 100 mg of C4H7FeO5·nH2O,
+followed by 30 min of sonication. The resulting mixtures were
+refluxed at 40 °C overnight. After cooling to room temperature, the
+precipitates were collected via centrifugation and thoroughly washed
+with water and ethanol. Finally, the solids were dried under vacuum at
+60 °C for 24 h to yield Fe-COFs.
+Kinetics Parameters Studies of Fe-COFs. Steady-state kinetic
+experiments were performed on both materials in HAc-NaAc buffer
+(pH = 3.5, 0.1 M) containing Fe-COFs (20 μL, 1.0 mg mL−1),
+3,3′,5,5′-tetramethylbenzidine (TMB) (20 μL, 10 mM), and different
+concentrations of H2O2. Similarly, when TMB was chosen as the
+substrate, the concentration of H2O2 was fixed at 100 mM, and then
+different concentrations of TMB were added to the reaction system
+for kinetic experiments. The kinetics of the nanozymes were then
+evaluated using the Lineweaver−Burk eq 1
+=
+× [ ]
++ [ ]
+v
+v
+S
+K
+S
+max
+m
+(1)
+where vmax, [S], and Km correspond to the maximal reaction velocity,
+substrate concentration, and Michaelis constant, respectively.
+Specific Activity Studies of Fe-COFs. First, different concen-
+trations of Fe-COFs, H2O2 (50 μL, 50 mM), and TMB (20 μL, 10
+mM) were added into 1.5 mL centrifuge tubes, and then the volume
+of the solution was adjusted to 1.0 mL with HAc-NaAc buffer solution
+(pH = 3.5, 0.1 M). After that, the above mixed solution was reacted at
+37 °C for 2 min and the absorbance of the solution was recorded.
+Discrimination and Detection of Thiols. Fe-COF-H (20 μL, 10
+mg mL−1) or Fe-COF-OH (20 μL, 5 mg mL−1), TMB (20 μL, 10
+mM), H2O2 (50 μL, 50 mM), and 20 μL of different thiols were
+added to a 1.5 mL centrifuge tube. The total volume of the reaction
+system was then adjusted to 500 μL with HAc-NaAc buffer solution
+(pH = 3.5, 0.1 M) and incubated for 18 min at 37 °C. At the end of
+the reaction, the reaction mixture was centrifuged and the absorbance
+of the supernatant was monitored at 370, 450, and 652 nm. Five
+parallel experiments were performed for all thiol analyses, and a
+training data matrix of “2 Fe-COFs-based POD-like nanozymes × 3
+detection wavelengths × 6 targets × 5 replicates” was obtained and
+processed by LDA in SPSS Statistics 27.0.1.
+Real Sample Analysis. To simulate serum samples from healthy
+individuals and cardiovascular disease patients, serum from healthy
+volunteers was diluted 100-fold with saline, followed by spiking with
+varying concentrations of Hcy standard solution. Similarly, five brands
+of hair removal creams (100 mg each) were dissolved in 10 mL of
+methanol, sonicated, and filtered through a 0.22 μm membrane. For
+cell-based samples, lysates (5 × 105 cells mL−1) were prepared from
+human embryonic kidney (HEK-293), human breast cancer (MCF-7
+and MDA-MB-231), mouse breast cancer (4T1), and human cervical
+cancer (HeLa). In all cases, subsequent analyses followed the same
+procedures used for thiol identification.
+■RESULTS AND DISCUSSION
+Synthesis and Characterization of COFs. Two
+porphyrin COFs were synthesized using a solvothermal
+method (Figure 1a), with the reaction solvents for COF-H
+optimized to achieve better crystallinity. As shown in Figure
+S1, EtOH and Mes were selected as the reaction solvents for
+COF-H synthesis. The crystal structures of the two porphyrin
+COFs were determined by powder X-ray diffraction (PXRD)
+and compared with theoretically simulated PXRD patterns.
+COF-H and COF-OH exhibited strong diffraction peaks at
+3.47° and 3.44°, respectively, corresponding to the (100)
+crystal plane, indicating excellent crystallinity (Figure 1b,c).21
+The peak positions and intensities of the simulated AA
+stacking matched well with the PXRD experimental data
+through Pawley refinement. In the Fourier transform infrared
+(FT-IR) spectra (Figure 1d), the −NH2 stretching vibration
+peaks of Tph at 3000−3400 cm−1, along with the CO
+stretching vibration peaks from the aldehydes of PA at ∼1680
+cm−1 and DHA at ∼1660 cm−1, nearly disappeared, while the
+−CN stretching vibration peaks appeared in COF−H and
+COF−OH at ∼1620 cm−1, indicating successful Schiff base
+condensation between the monomers. In addition, the solid-
+state 13C cross-polarization magic-angle-spinning (CP-MAS)
+NMR spectra of the COFs displayed a peak at ∼160 ppm,
+attributed to the chemical shift of the carbon atom in −CN,
+further confirming the successful synthesis of the porphyrin
+COFs (Figure 1e).22
+In the structure of HRP, the redox reaction occurred at the
+catalytically active center of tetrapyrrole Fe−N4, which led to
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+71050
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+the selection of iron for chelation.23 After chelating Fe3+, the
+FT-IR spectra of Fe-COF-H and Fe-COF-OH showed no
+significant changes, and the positions of the diffraction peaks in
+the PXRD spectra remained unchanged, with only a slight
+decrease in intensity (Figure S2). To confirm successful Fe3+
+chelation, we analyzed the elemental composition and states of
+the two Fe-COFs using X-ray photoelectron spectroscopy
+(XPS) (Figure 1f). The high-resolution Fe 2p spectra revealed
+two main Fe3+ peaks, 2p3/2 and 2p1/2, along with two
+vibrational satellite peaks. The N 2p spectra were consistent
+with imine N and Fe−N coordination (Figure S3).24 The
+metallization process was further evidenced by changes in zeta
+potential, which shifted from 12.77 to 19.84 mV for COF-H
+and from −25.41 to −20.09 mV for COF-OH, indicating
+successful Fe3+ chelation in the porphyrin ring (Figure 1g).
+The morphology of the Fe-COFs was observed by scanning
+electron microscopy (SEM), revealing irregular lumps. Energy
+dispersive spectroscopy (EDS) mapping (Figures S4 and S5)
+showed that C, N, and Fe in Fe-COF-H, and C, N, O, and Fe
+in Fe-COF-OH, were uniformly distributed. Inductively
+coupled plasma−mass spectrometry (ICP−MS) analysis
+confirmed that the Fe content in Fe-COF-H and Fe-COF-
+OH was 1.00 and 0.87 wt %, respectively. The permanent
+porosity of the material was determined at 77 K using nitrogen
+adsorption isotherms. As shown in Figure S6a, Fe-COF-OH
+(640.25 m2 g−1) exhibited a larger specific surface area
+compared to Fe-COF-H (364.80 m2 g−1), and the pore sizes of
+both materials were approximately the same, around 2.0 nm
+(Figure S6b). The higher surface area facilitated substrate
+adsorption, thereby enhancing the catalytic activity of the
+nanozymes.25,26
+Figure 2. (a) UV−vis absorption spectra of different control experiments of Fe-COF-H. (b) UV−vis absorption spectra of different control
+experiments of Fe-COF-OH. (c) SA determination of two Fe-COFs nanozymes. (d) Michaelis−Menten curve with TMB as substrate and (e) the
+corresponding double reciprocal curves. (f) Michaelis−Menten curve with H2O2 as substrate and (g) the corresponding double reciprocal curves.
+(h) Comparison of Km and vmax toward H2O2 with HRP and other nanozymes. (i) Fluorescence spectra of different control experiments.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+71051
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+The unique advantage of MCOFs nanozymes lies in
+combining the metal active center of MOFs with the structural
+stability of COFs, which is crucial for developing robust
+biosensors. Therefore, we assessed the thermal and chemical
+stability of two Fe-COFs. Thermogravimetric analysis (TGA)
+revealed that Fe-COFs retained 80% of their mass at 500 °C in
+an argon atmosphere, indicating good thermal stability (Figure
+S7a). Furthermore, after being immersed in different solvents
+for 3 days, the crystal structures of the Fe-COFs remained
+intact, demonstrating their chemical stability (Figure S7b,c).
+Additionally, both materials had good dispersion in water,
+acetate buffer solution, ethanol, and acetonitrile, which
+Figure 3. (a) Bar charts, (b) heat map, (c) LDA discrimination score plots, (d) DT algorithm dendrograms, (e) confusion matrix heat map for the
+DT algorithm test set, (f) confusion matrix heat map for the RF algorithm test set, (g) schematic diagram of the ANN algorithm, (h) confusion
+matrix heat map for the ANN algorithm test set, and (i) HCA dendrograms of the constructed sensor array for the absorbance change of the six
+thiols (50 μM).
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+71052
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+contributed to the stability of the subsequent sensor array
+(Figure S8).
+POD-like Activity of Fe-COFs. TMB, a typical peroxidase
+chromogenic substrate, was selected to evaluate the POD-like
+activity of the two iron porphyrin COFs (Fe-COFs). As shown
+in Figure 2a,b, colorless TMB was catalytically oxidized by
+H2O2 to produce oxTMB only when both Fe-COFs and H2O2
+were present, with negligible color and absorbance changes
+observed in control experiments, indicating that both Fe-COFs
+exhibited POD-like activity. To objectively assess this activity,
+specific activity (SA) was measured. As illustrated in Figure 2c,
+the SA of Fe-COF-H and Fe-COF-OH was 2.45 and 7.53 U
+mg−1, respectively, surpassing most reported POD-like
+materials (Table S1). Moreover, the Michaelis−Menten
+constants (Km) and maximum reaction velocities (vmax) of
+Fe-COFs were determined through steady-state kinetic
+experiments (Figure 2d−g). For Fe-COF-H, the Km and vmax
+were 2.301 mM and 3.806 × 10−7 M s−1, respectively, when
+H2O2 was the substrate. Compared to Fe-COF-H and other
+POD-like nanomaterials (Figure 2h), Fe-COF-OH exhibited a
+lower Km (1.421 mM) and a higher vmax (8.571 × 10−7 M s−1)
+(Table S2), indicating a higher affinity for H2O2 and a faster
+reaction rate.
+The intrinsic mechanism underlying the POD-like catalytic
+activity of Fe-COFs was also investigated. Previous studies
+have shown that nanomaterial catalysts with POD-like
+properties accelerate the decomposition of H2O2, generating
+reactive oxygen species (ROS) that oxidize the colorless
+substrate TMB into oxTMB.27,28 To identify the specific ROS
+involved, p-benzoquinone (•O2
+−scavenger), isopropanol
+(•OH scavenger), and
+L-histidine (1O2 scavenger) were
+added to the TMB-H2O2 chromogenic system at varying
+concentrations. As shown in Figure S9, only isopropanol
+significantly decreased the absorption of systems at 652 nm,
+indicating that Fe-COFs catalyze the production of •OH from
+H2O2. Additionally, fluorescence analysis was employed to
+monitor •OH, as terephthalic acid (TA) reacts with·•OH to
+produce fluorescent 2-hydroxyterephthalic acid. As illustrated
+in Figure 2i, only the Fe-COFs system exhibited strong
+fluorescence compared to the control, further confirming the
+superior POD-like activity of Fe-COFs. In addition, after
+colorimetric experiments, it was found that the crystal structure
+of both materials remained (Figure S10).
+Construction of Nanozyme Sensor Array Based on
+Fe-COFs. Benzidine served as the core molecular structure for
+the chromogenic substrate TMB.29,30 The •OH produced by
+Fe-COFs catalyzing H2O2 oxidized colorless benzidine, leading
+to the loss of one electron and the formation of a blue charge−
+transfer complex between the parent diamine and diimine (λ =
+370 nm and λ = 652 nm). In acidic solutions, benzidine lost
+another electron, producing a quinone-like diimine (λ = 450
+nm),29 thus creating a sensing element with three absorption
+wavelengths for thiol identification (Figure S11a). The
+buffered environment was established at pH 3.5 to ensure
+stable absorbance readings at the three wavelengths (Figure
+S11b,c). Due to the strong reducing properties of thiols, the
+POD-like catalytic activity of the Fe-COFs was affected,
+resulting in varying degrees of color attenuation in the TMB-
+H2O2 system (Figure S12). To ensure experimental accuracy,
+five parallel detection experiments were conducted for each of
+the six thiols (Table S3). Consequently, a nanozyme sensor
+array (2 Fe-COFs-based POD-like nanozymes × 3 detection
+wavelengths × 6 targets × 5 replicates) was constructed. LDA
+was employed to transform complex training data matrices into
+visualized 2D score plots, facilitating the detection and
+identification of different thiols. Additionally, other machine
+learning algorithms, including DT, RF, ANN, and HCA were
+utilized further to validate the reliability of the constructed
+sensor array. Key experimental parameters, including Fe-COFs
+Figure 4. LDA discrimination score plots for six thiols at concentrations of (a) 20 nM, (b) 50 nM, (c) 100 nM, (d) 200 nM, (e) 4 μM, and (f) 100
+μM.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+71053
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+concentration, reaction time, and temperature, were optimized
+for improved analytical performance (Figure S13).
+Identification and Detection of Thiols. The discrim-
+ination ability of the nanozyme sensor array for different thiols
+at the same concentration was evaluated using 50 μM thiols as
+an example. Characteristic fingerprint bar charts revealed
+distinct A0 −A values for the six thiols at three absorption
+wavelengths of the two Fe-COFs nanozymes (Figure 3a),
+Figure 5. (a) Heat map and (b) LDA discrimination score plots of the constructed sensor array for different concentrations of GSH. (c) The linear
+relationship between GSH concentration (0.5−80 μM) and Factor 1. (d) LDA discrimination score plots, (e) confusion matrix heat map for the
+DT algorithm test set, (f) confusion matrix heat map for the RF algorithm test set, and (g) HCA dendrogram of the change absorbance of sensor
+array for different species and different concentrations of biothiols. LDA discrimination scores plots of the constructed sensor array for (h) binary
+and (i) ternary biothiols mixtures (with different molar ratios and a total concentration of 100 μM). LDA discrimination scores plots of sensor array
+for recognizing six thiols and other interferents [(j) biological enzymes and small molecules, (k) amino acids, and (l) inorganic salts].
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+71054
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+Figure 6. (a) Schematic diagram of the constructed sensor array for practical sample analysis. (b) LDA discriminant score plots and (c) HCA
+dendrogram of serum samples with various Hcy concentrations based on sensor array responses. (d) Violin plot of four serum samples based on
+Factor 1. (e) LDA discriminant score plots, (f) HCA dendrogram, and (g) confusion matrix of the RF algorithm of five depilatory cream samples
+based on sensor array responses. (h) LDA discriminant score plots and (i) HCA dendrogram of five cells based on sensor array responses. (j)
+Comparison of GSH concentrations in various cells measured by the sensor array versus commercial GSH kit.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+71055
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+which were visualized in a heat map (Figure 3b) and further
+analyzed via LDA to generate a score plot (Figure 3c). The
+data points for each thiol formed nonoverlapping regions that
+exhibited strong clustering properties and were categorized
+into six distinct groups, demonstrating the strong ability of this
+sensor array to identify thiols. The DT algorithm used a tree
+structure in which each internal node represented a judgment
+on an attribute, thus using layers of reasoning to achieve the
+final classification.31 As shown in Figure 3d, when the
+absorbance change value of H652 was less than 0.432, the
+Hcy group was separated, and eventually the six thiols could be
+effectively distinguished. Using 60% of the data as the training
+set and 40% of the data as the test set also revealed that the
+discrimination result of the DT algorithm for each thiol is
+100% correct (Figure 3e). RF, an integrated learning algorithm
+that consists of multiple decision trees, also used 60% of the
+data as the training set and 40% of the data as the test set and
+also found that all the test samples of the RF algorithm were
+located on the diagonal of the matrix (Figure 3f), suggesting
+that there is a very good match between the predictions and
+the actual classification results.32 Building on these, ANN,
+which emulates the structure and function of biological neural
+networks, was employed to evaluate the effectiveness of the
+sensor array.33,34 As illustrated in Figure 3g, the ANN featured
+a hidden layer with four nodes, and the confusion matrix
+revealed that the predicted outcomes align closely with the
+actual results, achieving an overall accuracy of 100% (Figure
+3h). To further assess the resolution capability of the
+colorimetric sensor array, HCA was conducted (Figure 3i).
+The unsupervised HCA method classified the thiols based on
+Euclidean distances within the data set, validating the LDA
+results and confirming the effectiveness of the Fe-COFs
+nanozyme-based sensor array in distinguishing between the six
+thiols at 50 μΜ. The above five machine learning algorithms
+demonstrated that the constructed iron porphyrin sensor array
+could effectively distinguish six thiols at 50 μM.
+Additionally, six other concentrations (20 nM, 50 nM, 100
+nM, 200 nM, 4 μM, 100 μM) were analyzed (Figure 4a−f). At
+20 nM, overlap and misidentification occurred among different
+thiols, with the colorimetric sensor array only distinguishing
+between GSH, Cys, and DTT. However, within the 50 nM to
+100 μM range, the thiols exhibited distinct responses to the
+sensor array, demonstrating good discriminatory ability.
+Consequently, the sensor array was able to sensitively detect
+thiols at concentrations as low as 50 nM, which is significantly
+lower than typical serum thiol levels, indicating its potential for
+real sample identification.35
+To further validate the quantitative ability of the constructed
+sensor array, different concentrations of thiols were detected,
+and it was found that the absorbance of the system had
+different degrees of changes with increasing thiol concen-
+trations, and the changes in absorbance were plotted with a
+heat map (Figure 5a) as well as the data were processed by
+LDA. As shown in Figure 5b, different concentrations of GSH
+were well distinguished and clustered into separate groups
+without overlap. It was surprising to find that the discriminant
+score value of Factor 1 increased as the concentration of thiols
+increased (Figure 5c), and the value of Factor 1 showed a good
+linear relationship with the concentration of GSH in the range
+of 0.5−80 μM, with the detection limit as low as 0.023 μM.
+The heat maps, LDA plots, and working curves of the other
+five thiols were also plotted (Figures S14−S18) and the linear
+ranges and detection limits are shown in Table S4. These
+results demonstrated the wide linear range and high sensitivity
+of the constructed nanozyme sensor array for thiols
+determination.
+The constructed sensor array was also used to discriminate
+between different types of thiols with different concentrations
+(three biothiols: GSH, Cys, and Hcy, for example), and it was
+found that they were well distinguished in LDA scoring plot
+(Figure 5d). There was also a pattern that Hcy was located in
+the upper half of the LDA plot and GSH was located in the
+lower half of the LDA plot in the two-dimensional plot. The
+DT and RF algorithms could also realize the accurate
+differentiation of the three biothiols with different species
+and different concentrations (Figure 5e,f), in addition, the
+recognition process of the DT algorithm was easier to
+understand, and clearly showed the classification process and
+rules (Figure S19). The reliability of the sensor array detection
+was further validated by the ANN algorithm (Figure S20),
+demonstrating an accuracy of 100% in the confusion matrix.
+Importantly, the HCA diagram even clustered the same kind of
+biothiols into one cluster (Figure 5g), which further proved
+that the constructed iron porphyrin nanozyme sensor array
+could realize the accurate identification of different kinds of
+thiols with different concentrations.
+In addition, to verify the ability of the prepared sensor array
+to analyze and recognize a variety of mixtures, we chose to
+prepare binary mixtures and ternary mixtures (with a total
+concentration of 100 μM) with three kinds of biothiols,
+namely, GSH, Cys, and Hcy, as experimental subjects. The
+binary and ternary mixtures were accurately recognized with
+each other in LDA plots in five replicate experiments, which
+with different molar ratios could be well clustered into different
+groups (Figure 5h,i), and there was also a pattern of increasing
+discrimination scores of Factor 1 with the increase of GSH
+concentration. This suggested that the constructed Fe-COFs
+nanozyme sensor array had great potential for application in
+the identification of complex components. Subsequently, the
+ability of the sensor array to discriminate thiols in complex
+solution systems was also confirmed by testing several potential
+interfering substances including enzymes, proteins, small
+molecule compounds, amino acids, and inorganic salts in
+living organisms (Figure 5j−l). The thiols could be found
+clustered together from LDA plots, indicating that the
+presence of the interfering substances did not affect the
+analysis and discrimination of the six thiols, which suggested
+that the sensor array had good anti-interference ability for
+thiols and laid the foundation for subsequent identification and
+detection of real samples.
+Identification of Actual Samples. The practical potential
+of the nanozyme sensor array was assessed by using real
+samples (Figure 6a). The concentrations of Hcy in normal
+human serum typically range from 5 to 15 μM, whereas levels
+are often significantly elevated in patients with cardiovascular
+disease.36 To simulate serum samples from healthy individuals
+and patients, we spiked diluted normal human serum with four
+different Hcy concentrations (10, 15, 30, and 60 μM). The
+sensor array converted these serum samples into a score map
+using the LDA model (Figure 6b). Notably, samples with Hcy
+concentrations below 15 μM were distinctly clustered on the
+left side of the score plot without overlap. In the HCA plot
+(Figure 6c), the healthy and diseased samples formed clearly
+separated clusters, demonstrating the sensor array effectively
+identified cardiovascular disease based on varying Hcy
+concentrations in serum. The violin plot (Figure 6d) further
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+71056
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+illustrated that the Factor 1 discrimination scores increase with
+rising Hcy concentrations, with a significant difference between
+normal and abnormal samples. As shown in Table S5, the
+constructed method had high recoveries ranging from 98.93%
+to 104.30% with relative standard deviations (RSD) as low as
+1.50%, demonstrating its potential for application in clinical
+diagnosis. Additionally, the sensor array was employed to
+distinguish different types of depilatory creams. TGA,
+commonly found in these creams for its ability to break
+disulfide bonds in keratin, poses potential carcinogenic risks
+with prolonged exposure.37 As shown in Figure 6e,f, LDA and
+HCA analyses successfully distinguished five different brands
+of depilatory creams, with no overlap between the samples,
+despite their visual similarity. Moreover, the RF algorithm
+(Figure 6g) accurately classified all test samples, further
+validating the sensor array’s potential for real sample analysis.
+Since cancer cells exhibited higher intracellular GSH levels
+than normal cells,38,39 we selected five cells for analysis: human
+embryonic kidney (HEK-293), human breast cancer (MCF-7
+and MDA-MB-231), mouse breast cancer (4T1), and human
+cervical cancer (HeLa). As illustrated in Figure 6h,i, the sensor
+array effectively distinguished all five cell types, including the
+different subtypes of breast cancer (MCF-7, MDA-MB-231,
+and 4T1). Additionally, GSH levels in cell lysates, measured
+using the sensor array, were consistent with results from
+commercial GSH kits (Figure 6j), confirming the platform’s
+reliability for GSH detection. These results proved that the
+designed iron porphyrin covalent organic framework nano-
+zyme sensor array possessed strong discrimination capabilities
+for real samples, suggesting promising applications in disease
+diagnosis and brand identification.
+■CONCLUSIONS
+In summary, a six-channel colorimetric sensor array was
+developed utilizing the remarkable peroxidase-like activities of
+two iron porphyrin covalent organic frameworks. This array
+successfully identified and quantified six thiols in complex
+matrices through machine learning algorithms, including LDA,
+DT, RF, ANN, and HCA. Additionally, it demonstrated
+practical applicability by analyzing GSH in cell lysates, Hcy in
+human serum, and TGA in depilatory creams. This study not
+only introduces innovative approaches for thiol detection
+related to various diseases but also broadens the use of metal
+covalent organic frameworks in the design of colorimetric
+sensor arrays.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acsami.4c18284.
+Materials and reagents; Instrumentation; Optimization
+of solvent for COF-H synthesis reaction; PXRD and FT-
+IR of materials before and after metallization; XPS
+accurate spectra, SEM graphs, and nitrogen adsorption
+and desorption curves of Fe-COF-H and Fe-COF-OH;
+optimization of experimental conditions for the sensor
+array; experiments on the thermal and chemical stability
+of the materials; influence of different scavengers on the
+activity of POD species; standard curves of five thiols;
+molecular weights and structural formulas of six thiols;
+detection limits and linear ranges of the sensor array
+(PDF)
+■AUTHOR INFORMATION
+Corresponding Author
+Zian Lin −Ministry of Education Key Laboratory of Analytical
+Science for Food Safety and Biology, Fujian Provincial Key
+Laboratory of Analysis and Detection Technology for Food
+Safety, College of Chemistry, Fuzhou University, Fuzhou,
+Fujian 350108, China;
+orcid.org/0000-0002-0866-
+0711; Email: zianlin@fzu.edu.cn; Fax: 86-591-22866135
+Authors
+Cong Hu −Ministry of Education Key Laboratory of
+Analytical Science for Food Safety and Biology, Fujian
+Provincial Key Laboratory of Analysis and Detection
+Technology for Food Safety, College of Chemistry, Fuzhou
+University, Fuzhou, Fujian 350108, China
+Wen Xie −Ministry of Education Key Laboratory of Analytical
+Science for Food Safety and Biology, Fujian Provincial Key
+Laboratory of Analysis and Detection Technology for Food
+Safety, College of Chemistry, Fuzhou University, Fuzhou,
+Fujian 350108, China
+Jin Liu −Ministry of Education Key Laboratory of Analytical
+Science for Food Safety and Biology, Fujian Provincial Key
+Laboratory of Analysis and Detection Technology for Food
+Safety, College of Chemistry, Fuzhou University, Fuzhou,
+Fujian 350108, China;
+orcid.org/0000-0002-7072-7024
+Yajing Zhang −Ministry of Education Key Laboratory of
+Analytical Science for Food Safety and Biology, Fujian
+Provincial Key Laboratory of Analysis and Detection
+Technology for Food Safety, College of Chemistry, Fuzhou
+University, Fuzhou, Fujian 350108, China
+Ying Sun −Ministry of Education Key Laboratory of
+Analytical Science for Food Safety and Biology, Fujian
+Provincial Key Laboratory of Analysis and Detection
+Technology for Food Safety, College of Chemistry, Fuzhou
+University, Fuzhou, Fujian 350108, China
+Zongwei Cai −State Key Laboratory of Environmental and
+Biological Analysis, Department of Chemistry, Hong Kong
+Baptist University, Hong Kong 999077 Special
+Administrative Region, P. R. China;
+orcid.org/0000-
+0002-8724-7684
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acsami.4c18284
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+We gratefully acknowledge the financial support from the
+National Natural Science Foundation of China (22274021 and
+22036001), and the Natural Science Foundation of Fujian
+Province (2022J01535).
+■REFERENCES
+(1) Zhang, R.; Yong, J.; Yuan, J.; Ping Xu, Z. Recent advances in the
+development of responsive probes for selective detection of cysteine.
+Coord. Chem. Rev. 2020, 408, 213182.
+(2) Chen, D.; Xia, Z.; Guo, Z.; Gou, W.; Zhao, J.; Zhou, X.; Tan, X.;
+Li, W.; Zhao, S.; Tian, Z.; et al. Bioinspired porous three-coordinated
+single-atom Fe nanozyme with oxidase-like activity for tumor visual
+identification via glutathione. Nat. Commun. 2023, 14 (1), 7127.
+(3) Wroblewska, J.; Wroblewski, M.; Holynska-Iwan, I.;
+Modrzejewska, M.; Nuszkiewicz, J.; Wroblewska, W.; Wozniak, A.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+71057
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+The Role of Glutathione in Selected Viral Diseases. Antioxidants
+2023, 12 (7), 1325.
+(4) Chen, Z.; Sun, Q.; Yao, Y.; Fan, X.; Zhang, W.; Qian, J. Highly
+sensitive detection of cysteine over glutathione and homo-cysteine:
+New insight into the Michael addition of mercapto group to
+maleimide. Biosens. Bioelectron. 2017, 91, 553−559.
+(5) Wang, W.; Escobedo, J. O.; Lawrence, C. M.; Strongin, R. M.
+Direct Detection of Homocysteine. J. Am. Chem. Soc. 2004, 126 (11),
+3400−3401.
+(6) Uter, W.; Johansen, J. D.; Macan, J.; Symanzik, C.; John, S. M.
+Diagnostics and Prevention of Occupational Allergy in Hairdressers.
+Curr. Allergy Asthma Rep. 2023, 23 (5), 267−275.
+(7) Zhu, J.; Xu, S.; Zhou, L.; Zeng, Q.; Wang, Y.; Yan, M.; Liu, H.
+Point-of-Care Testing of Whole Blood for Liver Injury Auxiliary
+Diagnosis with Biothiols Activable Chemiluminescent Probe. Anal.
+Chem. 2024, 96 (30), 12584−12592.
+(8) Liu, X.; Zhang, P.; Song, H.; Tang, X.; Hao, Y.; Guan, Y.; Chong,
+T.; Hussain, S.; Gao, R. Unveiling a pH-Responsive Dual-Androgen-
+Blocking Magnetic Molecularly Imprinted Polymer for Enhanced
+Synergistic Therapy of Prostate Cancer. ACS Appl. Mater. Interfaces
+2024, 16 (4), 4348−4360.
+(9) Tian, X.; Wang, P.; Wang, Y.; Shi, X.; Zhang, L.; Liu, J.; Wang,
+Y.; Gao, R. In situ imprinted cavity fabrication within BiOBr@
+porphyrin composites for selective and efficient degradation of trace
+norfloxacin. J. Mater. Chem. A 2024, 12 (29), 18381−18392.
+(10) Yang, Y.; Yu, L.; Jiang, X.; Li, Y.; He, X.; Chen, L.; Zhang, Y.
+Textural Precursor Compositions Harvested for Independent Signal
+Generators: Scaling Micron-Sized Flower-Like Metal−Organic
+Frameworks as Amplifying Units for Dual-Mode Glycoprotein
+Assay. Anal. Chem. 2024, 96 (23), 9503−9511.
+(11) Li, T.; Zhu, X.; Hai, X.; Bi, S.; Zhang, X. Recent Progress in
+Sensor Arrays: From Construction Principles of Sensing Elements to
+Applications. ACS Sens. 2023, 8 (3), 994−1016.
+(12) Ma, C.; Jiang, N.; Sun, X.; Kong, L.; Liang, T.; Wei, X.; Wang,
+P. Progress in optical sensors-based uric acid detection. Biosens.
+Bioelectron. 2023, 237, 115495.
+(13) Yang, Y.; Yu, L.; Jiang, X.; Li, Y.; He, X.; Chen, L.; Zhang, Y.
+Recent advances in photonic crystal-based chemical sensors. Chem.
+Commun. 2024, 60 (69), 9177−9193.
+(14) Zhou, X.; Li, L.; Wang, Y.; Kong, T.; Cao, Z.; Xie, H.; Liang,
+W.; Wang, Y.; Qian, S.; Chao, J.; Zheng, J. Nanozyme Inhibited
+Sensor Array for Biothiol Detection and Disease Discrimination Based
+on Metal Ion-Doped Carbon Dots. Anal. Chem. 2023, 95 (23), 8906−
+8913.
+(15) Wu, L.; Lin, J.; Wang, H.; Pan, K.; Shi, X.; Niu, X. Portable
+Colorimetric Sensor Array Based on a Porous Single-Atom Fe
+Nanozyme with Different Surface Sites for Identifying Artificially
+Ripened Fruits. Adv. Funct. Mater. 2024, 2413154.
+(16) Li, Y.; Zhang, W.; Cui, Z.; Shi, L.; Shang, Y.; Ji, Y.; Wang, J.
+Machine learning-assisted nanosensor arrays: An efficiently high-
+throughput food detection analysis. Trends Food Sci. Technol. 2024,
+149, 104564.
+(17) Chen, Z.; Yu, Y.; Gao, Y.; Zhu, Z. Rational Design Strategies for
+Nanozymes. ACS Nano 2023, 17 (14), 13062−13080.
+(18) Cui, Q.; Zhou, M.; Wen, Q.; Li, L.; Xiong, C.; Adeli, M.;
+Cheng, L.; Xu, X.; Ren, X.; Cheng, C. Pyridine-Bridged Covalent
+Organic Frameworks with Adjustable Band Gaps as Intelligent
+Artificial Enzymes for Light-Augmented Biocatalytic Sensing. Small
+2024, 20 (37), 2401673.
+(19) Xu, W.; Wu, Y.; Wang, X.; Qin, Y.; Wang, H.; Luo, Z.; Wen, J.;
+Hu, L.; Gu, W.; Zhu, C. Bioinspired Single-Atom Sites Enable
+Efficient Oxygen Activation for Switching Anodic/Cathodic Electro-
+chemiluminescence. Angew. Chem., Int. Ed. 2023, 62 (29),
+No. e202304625.
+(20) Tao, X.; Wang, Z.; Zhang, Q.-P.; Liu, N.; Sun, Y.-L.; Niu, R.-X.;
+Sun, R.; Wang, X.; Tan, B.; Zhang, C. Covalent Organic Framework
+Nanohydrogels. J. Am. Chem. Soc. 2023, 145 (46), 25471−25477.
+(21) Huang, N.; Chen, X.; Krishna, R.; Jiang, D. Two-Dimensional
+Covalent Organic Frameworks for Carbon Dioxide Capture through
+Channel-Wall Functionalization. Angew. Chem., Int. Ed. 2015, 54 (10),
+2986−2990.
+(22) Ji, W. Y.; Zhang, P.; Feng, G. Y.; Cheng, Y. Z.; Wang, T. X.;
+Yuan, D. Q.; Cha, R. T.; Ding, X. S.; Lei, S. B.; Han, B. H. Synthesis of
+a covalent organic framework with hetero-environmental pores and its
+medicine co-delivery application. Nat. Commun. 2023, 14 (1), 6049.
+(23) Fan, J.; Zhang, X.; Tan, W.; Feng, Z.; Li, K. Bioinspired Surface
+Ligand Engineering Regulates Electron Transfers in Gold Cluster-
+zymes to Enhance the Catalytic Activity for Improving Sensing
+Performance. Nano Lett. 2024, 24 (25), 7800−7808.
+(24) Hu, H. Y.; Miao, R. Y.; Yang, F. L.; Duan, F.; Zhu, H.; Hu, Y.
+M.; Du, M. L.; Lu, S. L. Intrinsic Activity of Metalized Porphyrin-
+based Covalent Organic Frameworks for Electrocatalytic Nitrate
+Reduction. Adv. Energy Mater. 2024, 14 (6), 2302608.
+(25) Hu, C.; Li, G.; Xue, Y.; Liu, J.; Cai, Z.; Lin, Z. Light-activated
+bifunctional nanozymes based on three-component covalent organic
+frameworks for colorimetric and ratiometric fluorescence dual-mode
+detection of alkaline phosphatase. Sens. Actuators, B 2025, 422,
+136593.
+(26) Liang, L.; Jiang, Y.; Liu, F.; Li, S.; Wu, J.; Zhao, S.; Ye, F. Three-
+in-one covalent organic framework nanozyme: Self-reporting, self-
+correcting and light-responsive for fluorescence sensing 3-nitro-
+tyrosine. Biosens. Bioelectron. 2023, 237, 115542.
+(27) Chen, Y.; Zhang, J.; Li, J. Y.; Hu, Y. L.; Ge, K.; Li, G. K.; Liu, S.
+C. Bifunctional Mo2N Nanoparticles with Nanozyme and SERS
+Activity: A Versatile Platform for Sensitive Detection of Biomarkers in
+Serum Samples. Anal. Chem. 2024, 96 (7), 2998−3007.
+(28) Chang, Q.; Wu, J.; Zhang, R.; Wang, S.; Zhu, X.; Xiang, H.;
+Wan, Y.; Cheng, Z.; Jin, M.; Li, X.; et al. Optimizing single-atom
+cerium nanozyme activity to function in a sequential catalytic system
+for colorimetric biosensing. Nano Today 2024, 56, 102236.
+(29) Zhang, X.; Yang, Q.; Lang, Y.; Jiang, X.; Wu, P. Rationale of
+3,3′,5,5′-Tetramethylbenzidine as the Chromogenic Substrate in
+Colorimetric Analysis. Anal. Chem. 2020, 92 (18), 12400−12406.
+(30) Li, F.; Jiang, J.; Peng, H.; Li, C.; Li, B.; He, J. Platinum
+nanozyme catalyzed multichannel colorimetric sensor array for
+identification and detection of pesticides. Sens. Actuators, B 2022,
+369, 132334.
+(31) Yang, X.; Bi, Z.; Yin, C.; Zhang, S.; Song, D.; Huang, H.; Li, Y.
+A colorimetric sensor array based on peroxidase activity nanozyme for
+the highly efficient differential sensing of tea polyphenols and
+Tieguanyin adulteration. Food Chem. 2024, 432, 137265.
+(32) Mo, Y.; Xu, J.; Zhou, H.; Zhao, Y.; Chen, K.; Zhang, J.; Deng,
+L.; Zhang, S. A machine learning-assisted fluorescent sensor array
+utilizing silver nanoclusters for coffee discrimination. Spectrochim.
+Acta, Part A 2024, 322, 124760.
+(33) Yu, Z.; Gong, H.; Li, M.; Tang, D. Hollow prussian blue
+nanozyme-richened liposome for artificial neural network-assisted
+multimodal colorimetric-photothermal immunoassay on smartphone.
+Biosens. Bioelectron. 2022, 218, 114751.
+(34) Jing, W.; Yang, Y.; Shi, Q.; Wang, Y.; Liu, F. Machine Learning-
+Based Nanozyme Sensor Array as an Electronic Tongue for the
+Discrimination of Endogenous Phenolic Compounds in Food. Anal.
+Chem. 2024, 96 (40), 16027−16035.
+(35) Zhu, X.; Li, T.; Hai, X.; Bi, S. A nanozyme-based colorimetric
+sensor array as electronic tongue for thiols discrimination and disease
+identification. Biosens. Bioelectron. 2022, 213, 114438.
+(36) Hankey, G. J.; Eikelboom, J. W. Homocysteine and vascular
+disease. Lancet 1999, 354 (9176), 407−413.
+(37) Huang, Y.; Lin, T.; Hou, L.; Ye, F.; Zhao, S. Colorimetric
+detection of thioglycolic acid based on the enhanced Fe3+ ions Fenton
+reaction. Microchem. J. 2019, 144, 190−194.
+(38) Ren, E.; Qiu, H.; Yu, Z.; Cao, M.; Sohail, M.; Lu, G.-P.; Zhang,
+X.; Lin, Y. Nanozyme sensor array based on Fe, Se co-doped carbon
+material for the discrimination of Sulfur-containing compounds. J.
+Hazard. Mater. 2024, 470, 134127.
+(39) Wang, L.; Chen, Y.; Ji, Y.; Wang, L.; Liu, X.; Wang, F.; Li, C.
+Nanozyme-Inhibited SERS Multichannel Paper-Based Sensor Array
+for the Quantification and Identification of Biothiols and Cancer Cells
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+71058
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026
+
+Based on Three Ag-Based Nanomaterials. Anal. Chem. 2024, 96 (28),
+11353−11365.
+ACS Applied Materials & Interfaces
+www.acsami.org
+Research Article
+https://doi.org/10.1021/acsami.4c18284
+ACS Appl. Mater. Interfaces 2024, 16, 71048−71059
+71059
+Downloaded from pubs.​acs.​org/​aamick/​article-pdf/​16/​51/​71048/​1331409/​am4c18284.​pdf by HONG KONG POLYTECHNIC UNIV user on 03 December 2026

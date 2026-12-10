@@ -1,0 +1,73 @@
+# Web leads 20261031
+
+lead files: _nodoi_web_search_0_20261031.json, _nodoi_web_search_10_20261031.json, _nodoi_web_search_11_20261031.json, _nodoi_web_search_L2_0_20261031.json, _nodoi_web_search_L2_1_20261031.json
+
+rows with at least one candidate DOI: **42** | leads: **43** | rejected: **7**
+
+| idx | COF | DOI | year | title | conf | in queue |
+|---|---|---|---|---|---|---|
+| 39 | M-TpBD-OMe2 | 10.1002/adma.201603945 | 2017 | Selective Molecular Sieving in Self-Standing Porous Covalent-Organic-F | low | NO |
+| 40 | M-TpBD-Me2 | 10.1002/adma.201603945 | 2017 | Selective Molecular Sieving in Self-Standing Porous Covalent-Organic-F | low | NO |
+| 57 | AZO-3 | 10.1002/aenm.202003735 | 2021 | Thiazole-Linked Covalent Organic Framework Promoting Fast Two-Electron | medium | NO |
+| 59 | AZO-2@CNT | 10.1002/aenm.202003735 | 2021 | Thiazole-Linked Covalent Organic Framework Promoting Fast Two-Electron | low | NO |
+| 65 | TF50-COF | 10.1002/anie.202202328 | 2022 | A Crystalline Partially Fluorinated Triazine Covalent Organic Framewor | high | NO |
+| 88 | surface COF BTA-PDA | 10.1002/anie.201400273 | 2014 | Surface-Confined Single-Layer Covalent Organic Framework on Single-Lay | medium | NO |
+| 88 | surface COF BTA-PDA | 10.1021/acsomega.9b02739 | 2019 | Two-Dimensional Covalent Organic Framework-Graphene Photodetectors: In | low | NO |
+| 102 | Fe3O4@COF(TpBD) | 10.1039/c9ra01879d | 2019 | Facile construction of magnetic core-shell covalent organic frameworks | medium | NO |
+| 211 | COFTPDA-PDA | 10.1002/anie.202100870 | 2021 | A Covalent Organic Framework Film for Three-State Near-Infrared Electr | high | NO |
+| 215 | Amorphous TAPT-PA membrane | 10.1002/anie.202102965 | 2021 | Scalable Fabrication of Crystalline COF Membranes from Amorphous Polym | high | NO |
+| 218 | Amorphous TAPT-DHTA membrane | 10.1002/anie.202102965 | 2021 | Scalable Fabrication of Crystalline COF Membranes from Amorphous Polym | medium | NO |
+| 221 | ivCOF-1-Br | 10.1002/anie.202104375 | 2021 | Synthesis of Ionic Vinylene-Linked Covalent Organic Frameworks through | high | NO |
+| 222 | ivCOF-2-Br | 10.1002/anie.202104375 | 2021 | Synthesis of Ionic Vinylene-Linked Covalent Organic Frameworks through | medium | NO |
+| 223 | ivCOF-2-I | 10.1002/anie.202104375 | 2021 | Synthesis of Ionic Vinylene-Linked Covalent Organic Frameworks through | high | NO |
+| 311 | SDD-COF-3 | 10.1002/anie.202400985 | 2024 | Increasing the Accessibility of Internal Catalytic Sites in Covalent O | high | yes |
+| 312 | control COF-3 | 10.1002/anie.202400985 | 2024 | Increasing the Accessibility of Internal Catalytic Sites in Covalent O | medium | yes |
+| 313 | TBTN-COF | 10.1002/anie.202400999 | 2024 | Cyanide-based Covalent Organic Frameworks for Enhanced Overall Photoca | high | yes |
+| 360 | g-COF-DMDP-1 | 10.1002/anie.202418895 | 2024 | Vinylene-Linking of Polycyclic Aromatic Hydrocarbons to pi-Conjugated  | high | yes |
+| 361 | g-COF-DMDP-2 | 10.1002/anie.202418895 | 2024 | Vinylene-Linking of Polycyclic Aromatic Hydrocarbons to pi-Conjugated  | high | yes |
+| 388 | TPB-DBBA-COF | 10.1021/jacs.2c08214 | 2022 | Tunable Interlayer Shifting in Two-Dimensional Covalent Organic Framew | medium | yes |
+| 392 | P-COF-1 | 10.1002/chem.202002150 | 2020 | Triphenylphosphine-Based Covalent Organic Frameworks and Heterogeneous | high | yes |
+| 465 | COF-TZ-1 | 10.1016/j.apcatb.2023.123070 | 2023 | Blue light photocatalytic oxidation of sulfides to sulfoxides with oxy | high | NO |
+| 466 | COF-TZ-2 | 10.1016/j.apcatb.2023.123070 | 2023 | Blue light photocatalytic oxidation of sulfides to sulfoxides with oxy | high | NO |
+| 531 | TTO-COF | 10.1016/j.apcatb.2020.118799 | 2020 | Triazine functionalized fully conjugated covalent organic framework fo | medium | yes |
+| 532 | TpPaCl2 | 10.1016/j.cej.2021.129984 | 2021 | Structure-Property relationship in beta-keto-enamine-based covalent or | medium | NO |
+| 543 | TpPa-(SO3H-Py) | 10.1021/acs.chemmater.5b04947 | 2016 | Interplaying Intrinsic and Extrinsic Proton Conductivities in Covalent | high | yes |
+| 549 | JUC-518 | 10.1021/jacs.9b06908 | 2019 | Three-Dimensional Tetrathiafulvalene-Based Covalent Organic Frameworks | medium | yes |
+| 550 | JUC-519 | 10.1021/jacs.9b06908 | 2019 | Three-Dimensional Tetrathiafulvalene-Based Covalent Organic Frameworks | medium | yes |
+| 602 | NUS-14 (SSA) | 10.1021/acs.chemmater.6b01954 | 2016 | Room Temperature Batch and Continuous Flow Synthesis of Water-Stable C | medium | yes |
+| 603 | NUS-15 (SSA) | 10.1021/acs.chemmater.6b01954 | 2016 | Room Temperature Batch and Continuous Flow Synthesis of Water-Stable C | low | yes |
+| 605 | TFB-HZ (SSA) | 10.1021/acs.chemmater.6b01954 | 2016 | Room Temperature Batch and Continuous Flow Synthesis of Water-Stable C | high | yes |
+| 645 | Tx-COF-2 | 10.1021/acs.macromol.1c00574 | 2021 | A Dual-Function Highly Crystalline Covalent Organic Framework for HCl  | high | yes |
+| 1895 | 0.50-TpPa-SO3H/CS aerogel | 10.1016/j.cej.2023.144966 | 2023 | Robust self-floating covalent organic framework/chitosan aerogels for  | medium | NO |
+| 1897 | TpPa-1/CS aerogel | 10.1016/j.cej.2023.144966 | 2023 | Robust self-floating covalent organic framework/chitosan aerogels for  | low | NO |
+| 1940 | TA-DH-COF/GA | 10.1002/adfm.202415402 | 2024 | A Novel Hierarchical Porous Covalent Organic Framework as Multi-Active | high | NO |
+| 1966 | COF-1BM | 10.1002/anie.202404539 | 2024 | Mechanochemical Synthesis of Boroxine-linked Covalent Organic Framewor | high | NO |
+| 1967 | COF-1RAM | 10.1002/anie.202404539 | 2024 | Mechanochemical Synthesis of Boroxine-linked Covalent Organic Framewor | high | NO |
+| 1968 | COF-102BM | 10.1002/anie.202404539 | 2024 | Mechanochemical Synthesis of Boroxine-linked Covalent Organic Framewor | high | NO |
+| 1969 | COF-102RAM | 10.1002/anie.202404539 | 2024 | Mechanochemical Synthesis of Boroxine-linked Covalent Organic Framewor | high | NO |
+| 2469 | ZCS-COF-10 | 10.1016/j.cej.2024.150571 | 2024 | Harnessing interfacial pi-d conjugation in covalently linked COFs with | medium | NO |
+| 2470 | ZCS-COF-20 | 10.1016/j.cej.2024.150571 | 2024 | Harnessing interfacial pi-d conjugation in covalently linked COFs with | medium | NO |
+| 2471 | ZCS-COF-30 | 10.1016/j.cej.2024.150571 | 2024 | Harnessing interfacial pi-d conjugation in covalently linked COFs with | medium | NO |
+| 2472 | ZCS-COF-40 | 10.1016/j.cej.2024.150571 | 2024 | Harnessing interfacial pi-d conjugation in covalently linked COFs with | medium | NO |
+
+## Rows the search came back empty for (11)
+- idx 1187: tried `"Py-1POH COF (Bulk)" covalent organic framework synthesis NH2 dioxane` / `Europe PMC exact-phrase search: "Py-1POH"` / `"tetrakis(4-aminophenyl)pyrene" AND "dihydroxybenzene-1,4-dicarbaldehyde" (Europe PMC)` / `"pyrene" "2,5-dihydroxybenzene-1,4-dicarbaldehyde" covalent organic framework bulk solvothermal` - The label 'Py-1POH COF (Bulk)' occurs only inside an indexable citing review (10.1002/smtd.70844, Luminescent COFs, no OA full text retrievable); every other hit is a review/monomer list. No publisher article page showing synthesis of a pyrene-tetraamine + 2,5-dihydroxybenzene-1,4-dicarbaldehyde COF labelled Py-1POH was found, so no DOI can be reported without guessing.
+- idx 1898: tried `"M-TpPa-1/CS aerogel" covalent organic framework synthesis CS MNP-NH2` / `magnetic covalent organic framework chitosan aerogel Fe3O4@SiO2-NH2 TpPa-1 freeze-drying adsorption` / `"self-endowed magnetic" TpPa-1 chitosan aerogel carbamazepine adsorption` / `Europe PMC: "chitosan aerogel" AND "TpPa"` - Only reviews, unrelated magnetic-COF (Fe3O4@TpPa-1 powder, MOF/chitosan aerogels) and the non-magnetic COF/chitosan-aerogel papers surface; no publisher page reports the Fe3O4@SiO2-NH2 + TpPa-1 + chitosan + Tp-crosslinked aerogel named M-TpPa-1/CS.
+- idx 2117: tried `"DASD-TFP-COF" covalent organic framework synthesis DASD TFP` / `"4,4'-diamino-2,2'-stilbenedisulfonic acid" 1,3,5-triformylphloroglucinol covalent organic framework` / `Europe PMC: "stilbenedisulfonic acid" AND "triformylphloroglucinol"` / `"DASD" covalent organic framework sulfonic acid Tp synthesis room temperature proton` - DASD/BDSA + Tp appears only in papers making different materials: the zwitterionic EB-DASD COFs (10.1039/d6sc02080a, review data) and EB-BDSA Z-COF (10.1007/s40820-025-02017-3), both of which require ethidium bromide, and the pS-COF made solvothermally (10.1126/sciadv.adk9752). No article matching a room-temperature DASD + Tp (dropwise, 48 h stationary) synthesis with that label was located.
+- idx 56: tried `"AZO-2" covalent organic framework synthesis TB AZO-NH2` / `"4,4'-diaminoazobenzene" "1,3,5-triformylbenzene" covalent organic framework synthesis` / `"AZO-1" "AZO-2" covalent organic framework azobenzene azo-linked synthesis` / `Europe PMC: "AZO-2" AND "covalent organic framework"` - AZO-1/AZO-2/AZO-3 are named only in secondary sources (e.g. the D-A COF review 10.1039/d5sc01267h describing 'AZO-2 COF connected with imine', and the Angew 2022 azo energy-storage review 10.1002/anie.202206093 quoting their HOMO-LUMO gaps); no publisher article page for the 1,3,5-triformylbenzene + azo-diamine (120 C, 5 days) parent synthesis could be verified, so the DOI is left unreported.
+- idx 256: tried `TAPT DATA DMTA covalent organic framework 2,5-dimethoxyterephthalaldehyde mixed linker` / `"TAPT-DATA-DMTA" covalent organic framework` / `multivariate COF TAPT DATA DMTA isomeric 50` - Label TAPT-DATA-DMTA-50 (ternary multivariate imine COF) not found on any publisher/Crossref page; only reviews citing TAPT-DMTA binaries surfaced
+- idx 301: tried `"PD2+-COF16.7"` / `phenanthroline covalent organic framework Pd2+ photocatalytic hydrogen peroxide 2023` / `COF "phenanthroline-5,6-dione" "triazine-2,4,6-triyl)trianiline" Pd phenazine` - Material confirmed to exist (2023 ResearchGate figure for PD-COF/PD2+-COF16.7/PD2+-COF33.3, H2O2 photocatalysis) but original publisher page/DOI not yet seen on allowed sources
+- idx 302: tried `"PD2+-COF33.3" covalent organic framework TTA PD` / `"1,10-phenanthroline-5,6-dione" "triazine" trianiline covalent organic framework palladium synthesis` / `"Cooperative Electronic Programming by Phenanthroline" covalent organic framework doi JACS` - Exact label returned nothing on publisher pages. A ResearchGate citing-text snippet shows a paper condensing 1,10-phenanthroline-5,6-dione (PD) with TTA 'producing PD-COF, Pd2+...' but the primary article was not identifiable on a publisher host within budget; also saw a ChemRxiv preprint (10.26434/chemrxiv.15009198, T. Irie, phenanthroline-COF + metal) which is a preprint and unconfirmed for this label. Secondary mentions only => miss.
+- idx 303: tried `"Poly-PD-TTA" covalent organic framework phenanthroline` / `"PD-COF" phenanthroline-dione TTA covalent organic framework (query rejected, >100 chars)` - No publisher page names 'Poly-PD-TTA'. Searches surfaced only secondary material: ResearchGate entry 'Phenanthroline-Decorated Covalent Organic Framework for Catalytic Synthesis of 2-Aminobenzothiazoles in Water' (citing page), reviews, and the ChemRxiv phenanthroline-COF preprint. Primary synthesis paper not pinned within budget => miss.
+- idx 359: tried `"AN-COF" "2,6-anthracenediamine" triazine carbaldehyde covalent organic framework synthesis` / `"tris(4-formylphenyl)triazine" "2,6-anthracenediamine" covalent organic framework` / `"AN-COF" anthracene covalent organic framework diamine triazine fluorescence sensor` - Exact label only appears secondarily: Chem. Soc. Rev. 2019 review (pubs.rsc.org) mentions 'An-COF' among 2D imine COFs for TNP fluorescence sensing; a luminescent-COF review mentions a different '3D-An-COF'; ACS paper uses 'Ph-An-COF' (anthracene catechol, not this system). No publisher research-articles page naming AN-COF from triazine trisaldehyde + 2,6-anthracenediamine surfaced within budget => miss.
+- idx 447: tried `"NUS-55" covalent organic framework bipyridine dicarbohydrazide 1,3,5-triformylphloroglucinol` / `"NUS-55" COF bipyridine hydrazide photocatalytic hydrogen evolution triformylphloroglucinol doi` / `NUS-55 hydrazone COF bipyridine dicarbohydrazide Co(bpy)3 photocatalytic hydrogen evolution article` - Only secondary citations surfaced, never the primary paper: chemistry-europe review 10.1002/cssc.202200901 ('the improved performance of NUS-55/[Co(bpy)3]Cl2 ... BPDC units in NUS-55'), Cryst. Growth Des. review 10.1021/acs.cgd.3c00390 ('they synthesized NUS-55 COF ... polycondensation of 1,3,5-triformylphloroglucinol'), MDPI Energies 16/16/5888, and a review table crediting 'Biswal et al., NUS-55 COF, [Co(bpy)3]Cl2, >420 nm'. No publisher page for the synthesis paper (hence no DOI) appeared within budget.
+- idx 492: tried `"Py-TD-COF" covalent organic framework pyrene thienothiophene dicarbaldehyde` / `pyrene thienothiophene covalent organic framework photocatalytic hydrogen peroxide synthesis` / `"Pyrene-Based Covalent Organic Frameworks" hydrogen peroxide production Angewandte Chemie doi` / `"Py-TD-COF" OR "TD-COF" pyrene thienothiophene covalent organic framework` - The exact label 'Py-TD-COF' was never printed on any publisher page found. Best candidate is Sun et al., Angew. Chem. Int. Ed. 2023, 62, e202216719 (10.1002/anie.202216719; PubMed 36897555) 'Four highly porous pyrene-based covalent organic frameworks ... for photocatalytic H2O2 generation', which plausibly contains the tetrakis(4-aminophenyl)pyrene + thieno[3,2-b]thiophene-2,5-dicarbaldehyde COF, but no snippet confirmed the label, so it is not reported as a lead. A 2026 Chem. Sci. review (PMC13195521) names different 'TD-COF'/'TT-COF' thiophene COFs, not this material.
+
+## Rejected (7)
+- idx 238 10.1002/anie.202107915: row already carries a DOI (a write is yours to revoke, not a lead's to replace)
+- idx 239 10.1002/anie.202107915: row already carries a DOI (a write is yours to revoke, not a lead's to replace)
+- idx 240 10.1002/anie.202107915: row already carries a DOI (a write is yours to revoke, not a lead's to replace)
+- idx 241 10.1002/anie.202107915: row already carries a DOI (a write is yours to revoke, not a lead's to replace)
+- idx 242 10.1002/anie.202107915: row already carries a DOI (a write is yours to revoke, not a lead's to replace)
+- idx 243 10.1002/anie.202107915: row already carries a DOI (a write is yours to revoke, not a lead's to replace)
+- idx 244 10.1002/anie.202107915: row already carries a DOI (a write is yours to revoke, not a lead's to replace)
