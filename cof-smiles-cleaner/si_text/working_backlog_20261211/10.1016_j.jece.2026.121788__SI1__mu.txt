@@ -1,0 +1,182 @@
+Supporting Information
+Molecular Insights into the Transport Mechanism of Covalent Organic Framework Membranes Supported with Ionic Liquids for improving CO2/N2 Separation
+Lingqi Wang a, Yu Qiao a, Shishen Zhang a, Li Zhang a*
+a School of Chemistry and Chemical Engineering, Zhejiang Sci-Tech University, Hangzhou, 310018, People’s Republic of China
+These authors contributed equally to this work.
+E-mail addresses: lizhang@zstu.edu.cn. 
+
+1. Simulation and analysis details
+1.1 RESP Charge Calculation
+The entire process was carried out using the Gaussian[1] packages. Firstly, 3D molecular structures of the cation ([APMIm]⁺) and the COF linker molecules were built. Secondly, a full geometry optimization was performed for these molecules, the B3LYP hybrid with 6-311+G (d, p) basis set were employed for calculation all atoms. This optimization step ensures that the molecular geometry used for the electrostatic potential (ESP) calculation is at a minimum on the potential energy surface, which is critical for obtaining physically meaningful charges. Subsequently, a single-point calculation was performed on the optimized geometry at the B3LYP/6-311+G (d, p)) level to generate the ESP. As to the RESP fitting protocol, they include two stage, (1) optimization of all atomic charges, with only the total charge (integer) constrained.(2) Further optimize non-polar atoms (C, H) and freeze polar atoms (O, N, P, S, halogen); Simultaneously, the hyperbolic limit of a=0.0005 and b=0.1 (default values) was applied to prevent excessive charge polarization. The final output from the antechamber RESP procedure was a set of partial atomic charges for each molecule. These charges were then directly used as input for the GAFF force field in our molecular dynamics simulations. 
+1.2 Interaction energy calculation
+As to the bond interaction, it is determined by using LINCS[2] constraints for key length. The Lagrangian multiplier contribution, which is still included in the constraint after constraint, no longer explicitly appears in the potential energy summation. The non-bond interaction energy between the COF and CO₂ molecules include the non-bonded interaction within the short-range (smaller than the cutoff distance), treat with automatic extension of LJ energy pressure correction. While the long-range electrostatic interaction treated with using the Particle Mesh Ewald (PME)[3] method with a Fourier spacing of 0.16 nm. The topology file defaults to excluding 1-2, 1-3, and most 1-4 particle pairs from the short-range non key list; 1-4 Lennard-Jones interactions are scaled by a factor of 0.5.1-4 Coulomb interactions are scaled by a factor of 0.8333. The command “gmx-energy” can perform time averaging on any interval, and the error bars are presented based on the averaged data. The total interaction energy between CO2 and ILs as well as that for the framework and CO2 are evaluated by reprocessing the already well equilibrium simulation trajectory. It includes potential energy and non-bonded interaction energies, inherently include the contributions from the long-range PME calculation.
+1.3 Accessible volume calculation
+The accessible volume analysis was performed using the Zeo++ software with a probe radius of 0 Å，1.4 Å,1.6 Å, and 1.8Å respectively. During the calculation, the grid spacing is set to be 0.2 Å, covering all non-hydrogen atoms of the ILs. 
+1.4 The Permeability calculation
+The gas flux (Jz) was calculated by counting the net number of molecules that cross an xy-plane of the membrane, then it was obtained by dividing the counting number by the selected simulation duration time (Δt) and the cross-sectional area of the membrane (Axy). Taking the COF-SILM with 40IL system as an example, the relative information for calculation is listed firstly, for example, the number of permeated CO₂ molecules ∆Ni= 1187 molecules, and the simulation time used for calculation the permeability (Δt) is 10 ns (10 × 10⁻⁹ s), the length of the membrane (lmem) is 3.075 nm (3.075 × 10⁻⁹ m), while the area of membrane Axy can be calculated by plus the length of membrane in x and y-direction (Axy=lx×ly= 5.849×10−17 m²). The partial pressure for each gas is 1MPa (1 × 10⁶ Pa).
+Number of permeated CO₂ molecules ∆Ni = 1187 molecules
+Simulation duration time (Δt) = 10 ns = 10 × 10⁻⁹ s
+lmem= 3.075 nm = 3.075 × 10⁻⁹ m
+Axy=lx×ly= 5.849×10−17 m²
+pi = 1 MPa = 1 × 10⁶ Pa
+ 2.029×1027 molecules·m-2·s-1
+= 1.036×10-11 mol·m-1·s-1·pa-1 
+1 barrer= 10-10
+Vm=22.414×10-3 m3·mol-1=22414 cm3·mol-1
+1 cmHg=10 mmHg=133.22 Pa
+1 barrer= 10-10=10-10 =3.35×10-16 mol·m-1·s-1·pa-1
+1.036×10-11 mol·m-1·s-1·pa-1 =3.096×104 Barrer
+1.5 Data Available 
+The topology files, coordinate files, parameter files, mdp files, and related scripts with a readme file are now publicly available on GitHub. https://github.com/wang00-gift/CO2-N2-separation.git.The script can only be run on gromacs-2019.6 version, and errors may occur when running on higher versions
+2. Ionic Liquid Selection
+With the aim of exploring the effect of -NH₂ group in ILs on the separation performance, the same amount of 1-butyl-3-methylimidazolium bromide ([BMIm][Br]) was also loaded into channels of EB-COF: Br membrane. The permeation behavior of CO2 and N2 in these composite membranes are shown in Figure S1, and their permeability and selectivity for CO2/N2 mixture were calculated and listed in Table S1.
+Figure S1 The permeation behavior of EB-COF: Br loaded with different ILs at the same amount for CO2/N2 mixture (a) Ionic liquid ([AMPIm] [Br]) (b) Ionic liquid ([BMIM] [Br]).
+Table S1 The Permeability and selectivity of EB-COF: Br loaded with different ILs at the same amount for CO2/N2 mixture.
+3. The two-dimensional density distribution of Br- ions in EB-COF: Br
+To evaluate the mobility of Br- ions during the simulation process, the two-dimensional density maps of Br- ions in the skeleton structure at the stage of simulation beginning of the simulation the last 5ns are analyzed and plotted in Figure S2. The electrostatic interaction between the positively charged framework and Br- ions causes little change in the density of most Br- ions. Therefore, it is believed that the mobility of Br- has little effect on the permeability selectivity of the SILM membrane.
+Figure S2 Two-dimension density maps for the Br– in the framework of EB-COF: Br at the stage of simulation beginning (left) and the last 5ns (right) during the simulation.
+
+
+4. Effect of framework flexibility on gas permeation properties
+We selected some representative systems (loaded with 0 IL, 40ILs,60ILs in the pores), the permeability of CO2 and N2 molecules as well the separation factor in these membranes is also calculated and listed in supporting information.
+Table S2 The permeability and selectivity of CO2 and N2 in [APMIm][Br] @ EB-COF: Br membrane between rigid and flexible-framework simulations.
+5.The detail information for the CGD-MD method
+Figure S3 Schematic flowchart of the CGD-MD method used in this work.
+Table S3 The related parameter employed in the CGD-MD method 
+6. General AMBER Force Field validation
+According to the method reported by Pfaendtner[4], the density and the enthalpy of evaporation for [AMPIm][Br] were calculated and compared with the experimental data. After multiple rounds of NVT and NPT relaxation of the system. The density of [AMPIm][Br] is around 1.41, it is close to the density data reported by Qingdao Aoli New Materials Company (1.397). While the evaporation enthalpy is approximately ~159KJ.mol-1. However, we have not been able to find the evaporation enthalpy experimental data on for [AMPIm] [Br]. With the aim of validating the General AMBER Force Field, we also calculate the density of [Bmim][Tf2N] by adopting the GAFF force field, then we compared it with the experiment data. The density of [Bmim][Tf2N] at 298K is ~1.449. This value is in good agreement with the experimental result (1.436)[5]. The enthalpy of evaporation for [Bmim][Tf2N] is          ~155.8 kJ. mol ⁻ ¹, this is a little larger than the experiment value of 135 kJ. mol-1[6]. 
+As to the COF membrane, a 10-ns NPT with fully flexible and rigid GAFF parameters are also conducted, the averaged simulated interlayer spacing is about 3.3 Å. with GAFF force field, this is very close to that obtained from experimental (3.23 Å). In addition, the PXRD is also calculated according to the final configuration after 10ns MD simulation with flexible and rigid GAFF parameters. As shown in Figure S4, it is not difficult to find that the PXRD patterns of the two are almost identical, and the calculated PXRD is similar with the experiment data taken from references[7].
+Figure S4 The Powder X-ray Diffraction (PXRD) curves (a) taken from the reference[7],(b) simulated results based on the rigid and flexible EB-COF: Br
+7. The atomic partial charge and the LJ parameters for COF/ILs/gas molecules
+The corresponding structures for calculating the atomic charge information in EB-COF: Br and [APMIm]+ are shown in Figure S5 and S6, respectively. The LJ parameters and charge information for atoms in the cluster of EB-COF: Br and [APMIm]+ as well as that for CO₂ or N₂ molecules are listed in Table S4-S6, respectively. 
+Figure S5. Illustration of atom types for EB-COF:Br.
+Table S4.　The Lennard-Jones (LJ) parameters and atomic charge information for the cluster of EB-COF: Br.
+Table S5　The Lennard-Jones (LJ) parameter and atomic charges of CO2 and N2
+Figure S6 Illustration of atom types for [APMIm]+
+Table S6　The Lennard-Jones (LJ) parameter and atomic charges of [APMIm]+
+8. Interaction energy analysis
+Table S7 The averaged interaction between per CO2 molecules and the framework of EB-COF: Br 
+Table S8 The averaged interaction between per CO2 molecules and ILs
+Table S9 The averaged interaction between per CO2 molecules and Br- ions in ILs
+Figure S7 The averaged interaction energy between all adsorbed CO2 molecule and (a) the framework of EB-COF: Br, (b) ILs, (c) Br- ions in systems loaded with different ILs amount.
+9. The potential of mean force and distribution maps for gas molecules 
+The RDFs between gas molecules and ILs and PMF curves for CO2/N2 passing through the membrane with 40 ILs loaded within EB-COF: Br are calculated and shown in Figure S8a. Two-dimension density maps for the CO2(c) and N2(d) in the [APMIm][Br]@ EB-COF: Br membrane loading with 40 ILs are shown in Figure S8.  The snapshots of selected CO2 and N2 molecules permeation through the [APMIm][Br]@ EB-COF: Br membranes with 40 IL loaded in its pores are also listed in Figure S9 and S10. As shown in Figure S8 (a), the RDF peak of CO₂ is significantly higher than that of N₂, indicating that CO₂ molecules are closer to ILs. The two-dimensional density map Figure S8(c) and (d) reveal that CO₂ is readily adsorbed by both the COF framework and the ionic liquid, whereas N₂ tends to pass through the more open pore channels. Due to the stronger interactions between CO₂ and both the COF pores and the ionic liquid, CO₂ exhibits a deep potential well in the PMF diagram.
+Figure S8 (a) The Radial distribution function between the N atom in [APMIm][Br] and CO2/N2 molecules (b) the potential of mean force (PMF) curves for CO2 and N2 passing through the [APMIm][Br]@ EB-COF: Br membrane loading with 40 ILs. Two-dimension density maps for the CO2(c) and N2(d) in the [APMIm][Br]@ EB-COF: Br membrane loading with 40 ILs.
+Figure S9 The typical dynamic process of one selected CO2 passing through the [APMIm][Br]@ EB-COF: Br membrane loading with 40 ILs, other gas molecules are shown as point of virtualization.
+Figure S10 The typical dynamic process of one selected N2 passing through the [APMIm][Br]@ EB-COF: Br membrane loading with 40 ILs, other gas molecules are shown as point of virtualization.
+10. The diffusion coefficients of Br⁻ ions in the framework
+Table S10 The diffusion coefficient of Br- in [APMIm][Br] @ EB-COF: Br membrane loading with different amount of ILs.
+11 Effect of different probe molecule sizes
+Figure S11 The achievable volume obtained by adopting a probe molecule with different size, (a) 0 Å (b) 1.4 Å (c) 1.6 Å (d) 1.8 Å
+Reference
+[1] J.F. M., G, W. Trucks, H.B. Schlegel, G.E. Scuseria, M.A. Robb, J.R. Cheeseman, G. Scalmani, V. Barone, B. Mennucci, G.A. Petersson, Gaussian 09, Revision A. 1; Gaussian,  (2009).
+[2] B. Hess, H. Bekker, H.J.C. Berendsen, J.G.E.M. Fraaije, LINCS: A linear constraint solver for molecular simulations, J. Comput. Chem. 18 (1997) 1463-1472. https://doi.org/10.1002/(SICI)1096-987X(199709)18:12<1463::AID-JCC4>3.0.CO;2-H.
+[3] T. Darden, D. York, L. Pedersen, Particle mesh Ewald: An N⋅log(N) method for Ewald sums in large systems, J. Chem. Phys. 98 (1993) 10089-10092. https://doi.org/10.1063/1.464397.
+[4] K.G. Sprenger, V.W. Jaeger, J. Pfaendtner, The General AMBER Force Field (GAFF) Can Accurately Predict Thermodynamic and Transport Properties of Many Ionic Liquids, J. Phys. Chem. B 119 (2015) 5882-5895. https://doi.org/10.1021/acs.jpcb.5b00689.
+[5] C.A. Nieto de Castro, E. Langa, A.L. Morais, M.L.M. Lopes, M.J.V. Lourenço, F.J.V. Santos, M.S.C.S. Santos, J.N.C. Lopes, H.I.M. Veiga, M. Macatrão, J.M.S.S. Esperança, C.S. Marques, L.P.N. Rebelo, C.A.M. Afonso, Studies on the density, heat capacity, surface tension and infinite dilution diffusion with the ionic liquids [C4mim][NTf2], [C4mim][dca], [C2mim][EtOSO3] and [Aliquat][dca], Fluid Phase Equilib. 294 (2010) 157-179. https://doi.org/10.1016/j.fluid.2010.03.010.
+[6] S.P. Verevkin, D.H. Zaitsau, V.N. Emel’yanenko, A.V. Yermalayeu, C. Schick, H. Liu, E.J. Maginn, S. Bulut, I. Krossing, R. Kalb, Making Sense of Enthalpy of Vaporization Trends for Ionic Liquids: New Experimental and Simulation Data Show a Simple Linear Relationship and Help Reconcile Previous Data, J. Phys. Chem. B 117 (2013) 6473-6486. https://doi.org/10.1021/jp311429r.
+[7] Y. Zhao, G. Li, Construction of H3PMo12O40@EB-COF for Biodiesel Preparation by Heterogeneous Catalytical Esterification of Oleic Acid and Rapeseed Oil, J. Inorg. Organomet. Polym. Mater 35 (2025) 46-57. https://doi.org/10.1007/s10904-023-02932-1.
+Performance | [APMIm][Br] | [BMIm][Br]
+CO2 permeability (Barrer) | 37772.18 | 33747.70
+N2 permeability (Barrer) | 6367.18 | 5837.44
+Selectivity | 5.93 | 5.78
+System | Permeability CO2 (Barrer) | Permeability N2 (Barrer) | Selectivity
+0-IL-rigidity | 38299.51±415.60 | 7131.75±404.01 | 5.11±0.32
+0-IL-flexibility | 38555.77±1676.88 | 6515.31±479.11 | 5.92±0.18
+40-IL-rigidity | 30898.47±1068.88 | 3500.73±250.41 | 8.96±0.24
+40-IL-flexibility | 31288.22±1172.62 | 3359.50±104.49 | 9.31±0.20
+60-IL-rigidity | 27293.51±152.70 | 3674.33±93.91 | 7.34±0.04
+60-IL-flexibility | 26750.59±165.84 | 3583.25±128.99 | 7.47±0.22
+Parameters | Simulation Setup
+Simulation time | 20ns
+Time interval | 200ps
+Each gas number | 100
+Partial Pressure | 1MPa
+Box size | 101 Å × 59 Å × 276 Å
+nwall | 2
+wall type | 9-3
+wall atomtype | SiO2 SiO2
+wall density | 200 200
+wall ewald_zfac | 3
+Atom type | σ(nm) | ε(kJ/mol) | charge
+N1 | 0.3250 | 0.7113 | -0.1649
+N2 | 0.3250 | 0.7113 | -0.0391
+O1 | 0.2960 | 0.8786 | -0.5426
+C1 | 0.3400 | 0.4577 | -0.3257
+C2 | 0.3400 | 0.4577 | 0.0857
+C3 | 0.3400 | 0.3598 | -0.2025
+C4 | 0.3400 | 0.3598 | 0.2487
+C5 | 0.3400 | 0.3598 | -0.3605
+C6 | 0.3400 | 0.3598 | -0.0034
+C7 | 0.3400 | 0.3598 | -0.1415
+C8 | 0.3400 | 0.3598 | -0.2128
+C9 | 0.3400 | 0.3598 | 0.1581
+C10 | 0.3400 | 0.3598 | -0.2793
+C11 | 0.3400 | 0.3598 | 0.0816
+C12 | 0.3400 | 0.3598 | -0.3459
+C13 | 0.3400 | 0.3598 | 0.1223
+C14 | 0.3400 | 0.3598 | -0.5418
+Atom type | σ(nm) | ε(kJ/mol) | charge
+C | 0.2800 | 0.2245 | 0.7000
+O1 | 0.3050 | 0.6568 | -0.3500
+O2 | 0.3050 | 0.6568 | -0.3500
+M1 | 0.0000 | 0.0000 | 0.0000
+M2 | 0.0000 | 0.0000 | 0.0000
+N21 | 0.3310 | 0.2993 | -0.4820
+N11 | 0.3310 | 0.2993 | -0.4820
+MW | 0.0000 | 0.0000 | 0.9640
+Atom type | σ(nm) | ε(kJ/mol) | charge
+C1 | 0.3400 | 0.3598 | -0.3064
+C2 | 0.3400 | 0.3598 | -0.1472
+C3 | 0.3400 | 0.3598 | -0.1766
+N4 | 0.3250 | 0.7113 | 0.3487
+H5 | 0.2511 | 0.0628 | 0.2902
+H6 | 0.2511 | 0.0628 | 0.2282
+H7 | 0.2421 | 0.0628 | 0.2359
+N8 | 0.3250 | 0.7113 | 0.2154
+C9 | 0.3400 | 0.4577 | -0.3358
+H10 | 0.2471 | 0.0657 | 0.1699
+H11 | 0.2471 | 0.0657 | 0.1699
+H12 | 0.2471 | 0.0657 | 0.1699
+C13 | 0.3400 | 0.4577 | -0.4659
+H14 | 0.2471 | 0.0657 | 0.1705
+H15 | 0.2471 | 0.0657 | 0.1705
+C16 | 0.3400 | 0.4577 | 0.1719
+H17 | 0.2650 | 0.0657 | 0.0067
+H18 | H18 | 0.2650 | 0.0657 | 0.0067
+C19 | 0.3400 | 0.4577 | 0.3211
+H20 | 0.2471 | 0.0657 | -0.0141
+H21 | 0.2471 | 0.0657 | -0.0141
+N22 | 0.3250 | 0.7113 | -0.944
+H23 | 0.1069 | 0.0657 | 0.3643
+H24 | 0.1069 | 0.0657 | 0.3643
+The number of loaded ILs | Coul-COF-CO2 (KJ.mol-1) | Coul-COF-CO2 (KJ.mol-1) | LJ-COF-CO2 (KJ.mol-1)
+0 | 0 | -10.978±0.070 | -7.764±0.027
+10 | 10 | -10.971±0.034 | -7.416±0.048
+20 | 20 | -10.880±0.182 | -7.749±0.068
+30 | 30 | -10.924±0.105 | -7.901±0.070
+40 | 40 | -10.969±0.161 | -7.922±0.082
+50 | 50 | -10.789±0.184 | -7.722±0.136
+60 | 60 | -10.890±0.082 | -7.724±0.010
+The number of loaded ILs | Coul-IL-CO2 (KJ.mol-1) | LJ-IL-CO2 (KJ.mol-1)
+10 | -0.476±0.009 | -0.282±0.020
+20 | -0.804±0.037 | -0.550±0.036
+30 | -1.030±0.049 | -0.803±0.050
+40 | -1.199±0.069 | -0.984±0.062
+50 | -1.397±0.054 | -1.126±0.071
+60 | -1.847±0.091 | -1.333±0.095
+The number of loaded ILs | Coul-Br--CO2 (KJ.mol-1) | LJ-Br--CO2 (KJ.mol-1)
+10 | -0.407±0.001 | -0.034±0.006
+20 | -0.596±0.049 | -0.064±0.014
+30 | -0.793±0.065 | -0.090±0.007
+40 | -0.856±0.044 | -0.110±0.008
+50 | -1.0523±0.048 | -0.144±0.008
+60 | -1.444±0.111 | -0.188±0.011
+The Number of loaded ILs | Diffusion Coefficient (cm2/s)
+0 | 1.933±0.397×10-8
+10 | 1.810±0.453×10-8
+20 | 1.032±0.199×10-8
+30 | 1.097±0.118×10-8
+40 | 0.906±0.1587×10-8
+50 | 0.704±0.1428×10-8
+60 | 0.579±0.1190×10-8
